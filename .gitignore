@@ -1,0 +1,44 @@
+# Large model files
+*.gguf
+*.bin
+
+# Piper voice models (large binaries - download separately)
+XKPBDn/flutter/backend/voices/*.onnx
+
+# ChromaDB data (regenerated on server startup)
+XKPBDn/flutter/backend/chroma_data/
+
+# SQLite database
+XKPBDn/flutter/backend/nizam.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.env
+
+# Flutter build artifacts
+XKPBDn/flutter/nizam_e_qanoon/build/
+XKPBDn/flutter/nizam_e_qanoon/.dart_tool/
+XKPBDn/flutter/nizam_e_qanoon/.flutter-plugins-dependencies
+XKPBDn/flutter/nizam_e_qanoon/.flutter-plugins
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Claude Code settings
+.claude/
+
+# Large zip archives
+*.zip

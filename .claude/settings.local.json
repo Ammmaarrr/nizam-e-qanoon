@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"C:\\\\Users\\\\hamza\\\\.claude\\\\projects\\\\C--Users-hamza-OneDrive-Desktop-fyp-simulation\\\\memory\")",
+      "PowerShell(python --version)",
+      "PowerShell(pip --version)",
+      "PowerShell(flutter --version 2>$null)",
+      "PowerShell(ollama --version 2>$null)",
+      "PowerShell(\\(Get-Item \"D:\\\\fyp simulation\\\\nizam-law-Q4_K_M.gguf\"\\).Length / 1GB)"
+    ]
+  }
+}
