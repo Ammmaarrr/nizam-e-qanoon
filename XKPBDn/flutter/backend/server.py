@@ -39,7 +39,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 
 FIREWORKS_API_KEY = os.environ.get("FIREWORKS_API_KEY", "")
 FIREWORKS_URL = "https://api.fireworks.ai/inference/v1/chat/completions"
-FIREWORKS_MODEL = "accounts/fireworks/models/llama-v3p1-8b-instruct"
+FIREWORKS_MODEL = "accounts/fireworks/models/deepseek-v4-pro"
 
 PIPER_VOICES = {
     "judge":    "voices/en_US-lessac-medium.onnx",
@@ -313,7 +313,7 @@ Reply ONLY with strict JSON:
 #  LLM call
 # ============================================================
 
-async def llm(prompt: str, temperature: float = 0.7, max_tokens: int = 512) -> dict:
+async def llm(prompt: str, temperature: float = 0.3, max_tokens: int = 2000) -> dict:
     """Call Fireworks AI API (AMD Instinct GPUs)."""
     headers = {
         "Authorization": f"Bearer {FIREWORKS_API_KEY}",
@@ -322,7 +322,15 @@ async def llm(prompt: str, temperature: float = 0.7, max_tokens: int = 512) -> d
     body = {
         "model": FIREWORKS_MODEL,
         "messages": [
-            {"role": "system", "content": "You are a legal simulation AI. Always respond with valid JSON only. No markdown, no explanation, no code blocks."},
+            {"role": "system", "content": (
+                "You are a legal simulation AI for a Pakistani courtroom. "
+                "Always respond with valid JSON only. No markdown, no explanation, no code blocks. "
+                "STRICT RULE: Only cite these real cases and laws — do NOT invent any citations: "
+                "Section 302 PPC, Section 311 PPC, Section 34 PPC, Article 46 QSO, Article 9 QSO, "
+                "Article 133 QSO, Naveed Asghar v State PLD 2021 SC 600, "
+                "Muhammad Akram v State 2009 SCMR 230, Ghulam Qadir v State PLD 2008 SC 433. "
+                "If you do not know a citation, do not mention one."
+            )},
             {"role": "user", "content": prompt},
         ],
         "temperature": temperature,
