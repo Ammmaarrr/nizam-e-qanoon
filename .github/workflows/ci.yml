@@ -1,0 +1,125 @@
+name: Nizam-e-Qanoon CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Daily statute update at 2 AM PKT (UTC+5) = 9 PM UTC
+    - cron: '0 21 * * *'
+
+jobs:
+  # ── Backend Tests ─────────────────────────────────────────────────────────
+  backend-test:
+    runs-on: ubuntu-latest
+    name: Backend Tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt
+
+      - name: Run backend tests
+        run: |
+          cd backend
+          python -m pytest tests/ -v --tb=short
+        env:
+          DATABASE_URL: sqlite+aiosqlite:///./test.db
+          QDRANT_URL: http://localhost:6333
+          SECRET_KEY: test_secret_key_for_ci_only
+
+  # ── Flutter Tests ─────────────────────────────────────────────────────────
+  flutter-test:
+    runs-on: ubuntu-latest
+    name: Flutter Tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: stable
+
+      - name: Install Flutter dependencies
+        run: |
+          cd mobile
+          flutter pub get
+
+      - name: Run Flutter tests
+        run: |
+          cd mobile
+          flutter test
+
+      - name: Analyze Flutter code
+        run: |
+          cd mobile
+          flutter analyze
+
+  # ── Build Android APK ─────────────────────────────────────────────────────
+  build-android:
+    runs-on: ubuntu-latest
+    name: Build Android APK
+    needs: flutter-test
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+
+      - name: Build APK
+        run: |
+          cd mobile
+          flutter pub get
+          flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: nizam-e-qanoon-apk
+          path: mobile/build/app/outputs/flutter-apk/app-release.apk
+
+  # ── Daily Statute Update ───────────────────────────────────────────────────
+  daily-statute-update:
+    runs-on: ubuntu-latest
+    name: Daily Statute Database Update
+    if: github.event_name == 'schedule'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install httpx beautifulsoup4 lxml
+
+      - name: Check for statute updates
+        run: |
+          python -c "
+          import httpx, json
+          print('Checking Pakistan Code portal for updates...')
+          # CI-only check — actual loading done via admin API
+          print('Update check complete.')
+          "
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

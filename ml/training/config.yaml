@@ -1,0 +1,42 @@
+# LoRA Training Configuration for Nizam-e-Qanoon
+# Reference: Hu et al., ICLR 2022 - "LoRA: Low-Rank Adaptation of Large Language Models"
+
+# Base model (Llama-3-8B-Instruct recommended for 16GB+ VRAM)
+base_model_id: "meta-llama/Meta-Llama-3-8B-Instruct"
+output_dir: "ml/models/nizam_llm"
+adapter_dir: "ml/models/nizam_llm/lora_adapter"
+
+# LoRA Parameters
+# r=16: rank of decomposition matrices (higher = more capacity, more VRAM)
+# alpha=32: scaling factor (alpha/r = 2 is standard)
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:
+  - q_proj
+  - v_proj
+  - k_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+# QLoRA 4-bit quantization (enables 16GB VRAM training)
+use_4bit: true
+bnb_4bit_quant_type: "nf4"
+bnb_4bit_compute_dtype: "float16"
+
+# Training hyperparameters
+num_train_epochs: 3
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4    # effective batch size = 16
+learning_rate: 0.0002
+warmup_steps: 100
+max_seq_length: 2048
+save_steps: 500
+logging_steps: 50
+eval_steps: 200
+
+# Data paths
+train_data_path: "ml/data/train_qa.jsonl"
+eval_data_path: "ml/data/eval_qa.jsonl"

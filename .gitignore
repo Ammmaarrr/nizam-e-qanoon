@@ -1,0 +1,80 @@
+# ============================================================
+# Nizam-e-Qanoon — Root .gitignore
+# ============================================================
+
+# ── SECRETS — NEVER COMMIT THESE ─────────────────────────────
+backend/.env
+**/.env
+**/.env.local
+**/.env.production
+**/secrets.json
+**/credentials.json
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ── ML Models (too large for git) ────────────────────────────
+ml/models/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.gguf
+
+# ── Data files (load from official sources) ──────────────────
+data/statutes/*.pdf
+data/statutes/*.txt
+data/judgments/
+data/generated_pdfs/
+data/bm25_index/
+
+# ── Flutter / Dart ────────────────────────────────────────────
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/build/
+mobile/*.iml
+mobile/.idea/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/key.properties
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/Flutter.framework
+mobile/ios/Flutter/Flutter.podspec
+
+# ── IDE ───────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Docker ───────────────────────────────────────────────────
+docker-volumes/
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+logs/

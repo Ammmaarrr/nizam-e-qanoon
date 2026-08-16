@@ -1,0 +1,343 @@
+Build an interactive Virtual Courtroom Simulation for "Nizam-e-Qanoon" (نظام قانون) — Pakistan's Intelligent Legal Infrastructure. This is a practice environment where law students and lawyers argue cases against an AI opponent and AI judge.
+
+DESIGN SYSTEM:
+- Primary Green: #1B5E20 (deep Islamic green)
+- Light Green: #2E7D32
+- Accent Gold: #FFB300 (legal gold)
+- Background: #FFFBF0 (warm cream/paper)
+- Dark panels: #1a1a2e
+- Error/Prosecution: #B71C1C
+- Success/Defense: #1B5E20
+- Fonts: Playfair Display for headings, Inter/system-ui for body
+- Border radius: 12px for cards, 20px for chat bubbles
+- Mobile-first layout (max-width 430px centered, phone-frame feel)
+
+APP STRUCTURE — 4 screens connected by navigation:
+
+---
+
+SCREEN 1: Case Selection
+
+Header: Green AppBar with gavel icon + "Virtual Courtroom" title + Urdu subtitle "مجازی عدالت"
+
+Body: 5 case cards in a scrollable list. Each card has:
+- Case icon (relevant emoji or icon)
+- Case title (English + Urdu)
+- Category badge (Criminal / Family / Civil / Constitutional / Labour)
+- 1-line description
+- Difficulty badge (Beginner / Intermediate / Advanced)
+
+The 5 cases:
+
+1. State vs. Ahmed Khan | جنائی مقدمہ
+   Category: Criminal (red badge) | Difficulty: Advanced
+   "Murder charge under PPC Section 302. Circumstantial evidence, no eyewitness."
+
+2. Fatima Bibi vs. Rashid Ali | خاندانی مقدمہ
+   Category: Family (purple badge) | Difficulty: Beginner
+   "Wife seeks Khula under DMMA 1939 citing cruelty and non-maintenance."
+
+3. Aslam vs. Property Dealer | دیوانی مقدمہ
+   Category: Civil (blue badge) | Difficulty: Intermediate
+   "Tenant illegally evicted. Seeks possession under Specific Relief Act."
+
+4. Habeas Corpus Petition | آئینی مقدمہ
+   Category: Constitutional (gold badge) | Difficulty: Advanced
+   "Citizen detained 5 days without FIR. Family challenges under Article 199."
+
+5. Worker vs. Factory | محنت کش مقدمہ
+   Category: Labour (teal badge) | Difficulty: Intermediate
+   "Wrongful termination after 12 years. No notice, no hearing."
+
+After selecting a case, show a role picker: "Choose your side" with 2 large buttons:
+- Prosecution/Plaintiff (left, with sword of justice icon)
+- Defense/Defendant (right, with shield icon)
+
+Then a "Begin Trial" button transitions to Screen 2.
+
+---
+
+SCREEN 2: Case Briefing
+
+Split into tabs or accordion sections:
+
+Tab 1: Case Facts
+- Summary paragraph of what happened
+- Key dates and events as a timeline
+- Parties involved with their roles
+
+Tab 2: Applicable Law
+- List of relevant statutes with section numbers
+- Each statute is a card showing: Statute name, Section #, Key provision text (1-2 lines)
+- Example for Case 1: "Pakistan Penal Code 1860, Section 302: Punishment of qatl-i-amd (intentional murder)"
+
+Tab 3: Evidence
+- Bullet list of evidence items available
+- Each marked as: Physical / Documentary / Testimonial
+- Strength indicator (Strong / Moderate / Weak)
+
+Tab 4: Your Strategy Tips
+- 3-4 bullet points suggesting angles to argue
+- Example: "Focus on the lack of direct eyewitness testimony (Ref: Ghulam Qadir v. State, PLD 2008 SC 66)"
+
+Bottom: "Enter Courtroom" button
+
+---
+
+SCREEN 3: Courtroom Session (Main Interaction)
+
+This is the core screen — a VISUAL NOVEL / COURTROOM SIMULATION style interface with animated character illustrations. NOT a chat bubble interface. Think Phoenix Wright: Ace Attorney meets Pakistani courtroom.
+
+OVERALL LAYOUT (top to bottom):
+
+- TOP BAR (5%): Case title + Round counter ("Round 2 of 5")
+- COURTROOM SCENE (top 45%): Visual background of a Pakistani courtroom with character positions
+- DIALOGUE BOX (middle 25%): Character portrait + name + typewriter dialogue text
+- PLAYER INPUT (bottom 25%): Text field + argument chips + Submit button
+
+---
+
+THE COURTROOM SCENE (visual, not chat):
+
+Render a stylized courtroom background using CSS/SVG. The scene should show:
+
+- Background: Warm wood-paneled courtroom with Pakistani flag, coat of arms, green marble-like accents. Rendered with CSS gradients and shapes — clean illustrated/stylized look.
+- JUDGE position: Elevated center, behind a raised wooden bench with brass nameplate and gavel
+- OPPONENT position: Left podium/lectern
+- PLAYER position: Right podium (empty or show silhouette from behind)
+
+---
+
+CHARACTER ILLUSTRATIONS (the key visual element):
+
+Each character should be a detailed illustrated portrait (shoulders-up, like a visual novel sprite). Use CSS illustration or SVG art style — clean, semi-realistic, not cartoonish. These are NAMED NPCs with personality.
+
+THE JUDGE — "Justice Khalil-ur-Rahman Malik" (nicknamed "The Hawk"):
+- Older Pakistani man (60s), dignified
+- Silver/white beard, neatly trimmed
+- Black judicial robe with gold trim
+- Gold-rimmed reading glasses, sometimes pushed down on nose
+- Sitting behind elevated wooden bench with brass nameplate
+- Gavel in hand or resting on bench
+- Personality: Patient but razor-sharp. Lets you finish, then asks one devastating question. Has dry humor. Hates repetition. Respects courage.
+- Expression states (render each as a different visual state):
+  - Neutral/Listening: Slight lean forward, attentive eyes, one hand on chin
+  - Questioning: Glasses pushed down, eyebrow raised, direct stare
+  - Impressed: Subtle nod, slight half-smile, eyes engaged
+  - Displeased: Lips pressed tight, looking over glasses, one finger tapping
+  - Amused (dry humor): Corner of mouth upturned, eyes glinting
+  - Delivering verdict: Standing, gavel raised, full authority pose
+
+THE OPPONENT — "Barrister Zara Jehangir" (nicknamed "The Surgeon"):
+- Pakistani woman (mid-30s), sharp and professional
+- Black advocate's court dress — black coat (sherwani-style), white band at collar, advocate's gown
+- Hair pulled back neatly, carrying a thick red case file binder
+- Standing at the left podium/lectern
+- Personality: Calm and methodical — the quieter she gets, the more dangerous. Always has the perfect counter-precedent. Cross-examination specialist: asks exactly 5 rapid-fire yes/no questions, then delivers the kill shot.
+- Expression states:
+  - Neutral/Confident: Slight smile, one hand on lectern, case file open
+  - Arguing: Leaning forward, one hand gesturing, emphatic expression
+  - Cross-examining: Direct stare at the player, pen pointed, eyes narrowed
+  - Conceding a point: Slight head tilt, gracious nod
+  - After player scores: Looking down at case file, flipping pages (recalibrating)
+  - Delivering final blow: Standing tall, case file closed, confident half-smile
+
+THE PLAYER (user's perspective):
+- Show from behind (shoulders/back of head) at the right podium, or just show the podium with a green glow when speaking
+
+---
+
+HOW DIALOGUE WORKS (visual novel style, NOT chat bubbles):
+
+When a character speaks:
+1. Their illustration in the courtroom scene LIGHTS UP / becomes vibrant (other characters dim slightly)
+2. The DIALOGUE BOX at the bottom shows:
+   - Character portrait (small, circular, left side of the dialogue box)
+   - Character name + title in a colored nameplate bar
+   - Dialogue text appearing with a TYPEWRITER EFFECT (one character at a time)
+   - Tap/click to advance or reveal full text
+3. Citation cards slide in from the right when a statute or case is mentioned
+4. After all dialogue in a turn completes, the input area activates for the player
+
+Dialogue box styling per character:
+
+- Judge dialogue: Gold nameplate bar (#FFB300), cream dialogue background (#FFFBF0), serif font. Portrait shows current expression.
+  Nameplate: "Hon'ble Justice — The Court"
+
+- Opponent dialogue: Dark red nameplate bar (#8B0000), light gray dialogue background. Portrait shows current expression.
+  Nameplate: "Btr. Zara Jehangir — Opposing Counsel"
+
+- Player dialogue: Green nameplate bar (#1B5E20), the text the user typed appears here after submission. No portrait (first-person).
+  Nameplate: "You — Counsel for [Defense/Prosecution]"
+
+---
+
+ANIMATIONS & TRANSITIONS:
+
+- Character entrance: When it's someone's turn, their illustration slides in or scales up slightly (0.3s ease)
+- Expression changes: Cross-fade between expression states
+- Gavel strike: When judge calls order or delivers verdict — gavel animation with visual screen shake
+- OBJECTION: If the player types "I object" or clicks the objection chip, flash "OBJECTION!" in large red text across the screen (Phoenix Wright style) before the judge rules on it
+- Round transitions: Brief overlay "Round 2 — Substantive Arguments" with a visual courtroom bell
+- Thinking states with character personality:
+  - Opponent thinking: Portrait shifts to "looking at case file" + animated dots + "Opposing counsel is consulting her brief..."
+  - Opponent after user scores: Portrait shows flipping pages + "Opposing counsel pauses..."
+  - Judge thinking: Portrait shifts to "hand on chin" + "The Court is considering the submission..."
+  - Judge before verdict: Portrait shows writing + "The Court is composing the order..."
+
+---
+
+ROUND STRUCTURE — Pre-built dialogue for Case 1 (Murder - Section 302):
+
+Simulate this as a turn-based flow. The user picks Defense side for this demo.
+
+ROUND 1 — Opening Statements:
+
+Justice Malik opens (Judge expression: Neutral, then shifts to Listening):
+Judge portrait lights up. Dialogue box gold nameplate.
+"Bismillah. This Court is now in session. The matter before us is State versus Ahmed Khan, under Section 302 of the Pakistan Penal Code. The charge is qatl-i-amd."
+[pause — tap to continue]
+"Before we proceed — this Court expects precision from both sides. Vague submissions will not be entertained. Counsel for the prosecution, you may begin."
+
+Barrister Zara speaks (Opponent expression: Confident, then Arguing):
+Opponent portrait lights up. Dark red nameplate.
+"My Lord, I humbly submit on behalf of the State. The prosecution will establish beyond reasonable doubt that the accused committed qatl-i-amd under Section 302 PPC. Three pillars, My Lord. First: established motive — a property dispute documented over nine years. Second: forensic evidence placing the accused at the crime scene within the window of death. Third: the accused's contradictory statements under Section 161 CrPC, which constitute incriminating conduct under Article 8 of the Qanun-e-Shahadat Order 1984."
+[citation card slides in: PPC S.302 | Qanun-e-Shahadat Art. 8]
+"My Lord, the law on this point is settled beyond controversy."
+
+Player input activates. Chips: "My Lord, the defense submits..." / "The prosecution's case is built on sand..." / "I humbly submit that the burden..."
+
+After user types, Justice Malik (expression: Neutral):
+"The Court notes the submissions of both learned counsel. Proceed to substantive arguments. And counsel — this Court has a long cause list today. Be concise."
+
+ROUND 2 — Substantive Arguments:
+
+After user submits argument, Zara responds (expression: Arguing, structured in threes):
+"With the greatest respect to my learned friend, that submission is misconceived. First, the defense challenges the forensic report but offers no counter-expert opinion — mere assertion is not rebuttal. Second, my learned friend conveniently omits that the accused was seen in the vicinity by PW-3, whose testimony under Section 154 CrPC remains unchallenged. Third, I refer the Court to Tariq Mehmood v. State, PLD 2017 Lahore 412, where this very bench held that proximity evidence combined with established motive satisfies the evidentiary threshold."
+[citation card: PLD 2017 Lahore 412]
+
+Justice Malik interjects (expression: Questioning — glasses pushed down, eyebrow raised):
+"Learned counsel for the defense — the Court notes your challenge to the forensic evidence. However, this Court would like to understand: are you challenging the chain of custody under the Punjab Forensic Science Agency Act 2007, or the scientific methodology itself? Be specific. This Court will not accept a general objection."
+
+Show a "Relevance Score" badge on each argument (Strong/Moderate/Weak — color coded green/orange/red)
+
+ROUND 3 — More Arguments + Judge Probing:
+
+After user responds, Zara makes a strategic concession (expression: Conceding, then back to Confident):
+"My Lord, my learned friend is correct that the FIR was registered with a delay of 36 hours. I concede that point. However, this Court has repeatedly held that mere delay, without more, does not discredit the prosecution case. I refer to Muhammad Akram v. State, 2019 SCMR 2014, where a 48-hour delay was held immaterial in the presence of corroborating forensic evidence."
+
+Justice Malik, if impressed (expression: Impressed — slight half-smile):
+"That is a submission of some force. Noted."
+
+Justice Malik, if user repeats a point (expression: Displeased — looking over glasses):
+"Counsel, you have made this point. Twice. The Court heard it the first time. What else do you have?"
+
+ROUND 4 — Cross-Examination:
+
+Zara shifts mode (expression: Cross-examining — direct stare, pen pointed):
+"I put it to you, learned counsel. Question one: the accused was present in the city on the night of the incident? Question two: the accused had an active property dispute with the deceased spanning nine years? Question three: the accused's mobile CDR places his device within two kilometers of the crime scene — Muhammad Akhtar v. State, 2021 SCMR 1834 — admissible and probative? Question four: the accused gave three different accounts to police under Section 161? Question five: the defense has produced no alibi witness willing to testify on oath?"
+[pause]
+(Expression shifts to: Delivering final blow — standing tall, case file closed)
+"My Lord, the chain is complete."
+
+If user clicks "OBJECTION!" chip:
+Flash "OBJECTION!" across the screen in red. Then:
+Justice Malik (expression: Questioning):
+"The objection is noted. Learned counsel for the prosecution, rephrase your question if the Court sustains the objection. If overruled — counsel for the defense, you must answer."
+
+ROUND 5 — Closing Statements:
+
+Justice Malik (expression: Neutral, authoritative):
+"Before closing arguments, this Court directs both counsel to address whether the principle established in Naveed Asghar v. State, PLD 2021 SC 600 — that circumstantial evidence must form an unbroken chain — is satisfied in the present case. This is not optional."
+
+After both closings, Justice Malik (expression shifts to: Delivering verdict):
+"The Court has heard both learned counsel. This Court will now deliberate."
+[screen transitions to verdict with gavel animation — screen shake, dramatic pause]
+
+Suggested user response chips throughout:
+- "My Lord, I object — this is hearsay"
+- "The prosecution has failed to establish..."
+- "I refer the Court to [case name]..."
+- "My Lord, with respect, the chain of evidence is broken"
+- "I humbly submit that the burden of proof..."
+- "OBJECTION!" (triggers Phoenix Wright flash)
+
+---
+
+SCREEN 4: Verdict & Scorecard
+
+Transition: Courtroom dims, spotlight on the judge. His illustration shifts to "delivering verdict" expression — standing, gavel raised.
+
+- Gavel strike animation (visual screen shake + flash)
+- "VERDICT" fades in, gold Playfair Display, centered
+- Outcome badge pulses in: "CONVICTION" (red) or "ACQUITTAL" (green)
+
+Judge's full illustration shown large on left. Verdict text on right in gold-bordered card:
+
+"The Court has considered the submissions of both learned counsel with care. After weighing the evidence — the forensic report, the CDR records, the testimony of prosecution witnesses, and the defense's challenge to the evidentiary chain — this Court finds that the prosecution has [succeeded/failed] in establishing the charge beyond reasonable doubt."
+
+"The principle in Naveed Asghar v. State (PLD 2021 SC 600) requires that circumstantial evidence form an unbroken chain pointing to the guilt of the accused and no one else. In the present case, [specific reasoning based on user's arguments]."
+
+"Accordingly, the accused Ahmed Khan is hereby [convicted under Section 302 PPC / acquitted of all charges]. This Court is adjourned."
+
+---
+
+JUDGE'S PERSONAL FEEDBACK (mentoring tone, in-chambers feel):
+
+Show the judge's portrait in a more relaxed expression. Card with gold border:
+
+"A word, counsel. Off the record."
+
+Legal Reasoning — 7/10
+"You understood the core issue. But you spent too long on motive when the real battle was the forensic evidence. Pick your ground and fight there."
+
+Use of Precedent — 6/10
+"Your citation of [case] was directly on point. Good. But when Barrister Jehangir cited Tariq Mehmood, you had no answer. In this court, if opposing counsel cites a case, you must distinguish it or concede it — silence is the worst option."
+
+Persuasiveness — 8/10
+"Your closing was the strongest part of your case. You found your voice there. Bring that confidence to the opening next time."
+
+Procedural Awareness — 7/10
+"You addressed the bench correctly and your objection during cross-examination was well-timed. One note: when I asked you a direct question in Round 2, you answered the question you wished I had asked, not the one I actually asked. I noticed."
+
+Overall: 28/40 — Grade B+
+"Not bad, counsel. You have instinct. Now build the discipline to match it. You may appear before this Court again."
+
+---
+
+OPPONENT'S POST-TRIAL COMMENT:
+
+Scene changes: Courtroom hallway. Opponent illustration in casual/friendly expression — gown draped over arm, case file closed, slight smile. Smaller card:
+
+"Well argued, learned friend. Though next time, I would suggest preparing for the CDR evidence — I could see you didn't expect that. No hard feelings. See you in court."
+
+---
+
+Buttons at bottom:
+- "Try Again" — restart same case
+- "New Case" — return to case selection
+- "Share Result" — (disabled/coming soon badge)
+
+---
+
+ADDITIONAL UX DETAILS:
+
+1. Citation cards: When any participant cites a statute or precedent, show it as a small expandable card below the dialogue:
+   [Book icon] PPC Section 302
+   Punishment of qatl-i-amd (intentional murder)
+
+2. Bilingual toggle: Small EN|UR toggle in the top bar. When set to Urdu, judge and opponent messages appear in Urdu. Courtroom title changes to "مجازی عدالت".
+
+3. Dark mode: The courtroom should also work in dark mode (dark navy #1a1a2e background, gold accents).
+
+4. Disclaimer banner at bottom of Screen 1:
+   "This is a practice simulation for educational purposes only. It is completely separated from the main legal search engine. No real legal advice is provided."
+
+5. Pakistani Court Header on Screen 3:
+   IN THE HIGH COURT OF LAHORE
+   CRIMINAL APPELLATE JURISDICTION
+   Criminal Appeal No. 247/2026
+
+6. The OBJECTION! feature should be the most visually dramatic element — large red text, screen flash, slight screen shake — just like Phoenix Wright.
+
+Make the entire experience feel like a real Pakistani courtroom — formal, authoritative, and educational. The characters should feel like real people you're standing in front of. The user should feel the weight of arguing before Justice Malik and the pressure of facing Barrister Jehangir.

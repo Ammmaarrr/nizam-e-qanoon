@@ -1,0 +1,59 @@
+# ============================================================
+# Nizam-e-Qanoon — Backend Python Dependencies
+# ============================================================
+
+# ── Web Framework ──────────────────────────────────────────
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+python-multipart==0.0.9
+
+# ── Database ───────────────────────────────────────────────
+sqlalchemy[asyncio]==2.0.35
+asyncpg==0.29.0
+alembic==1.13.2
+
+# ── Authentication ─────────────────────────────────────────
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+pydantic-settings==2.4.0
+pydantic[email]==2.8.2
+
+# ── AI / ML — Embeddings & Retrieval ─────────────────────
+sentence-transformers==3.1.1
+rank-bm25==0.2.2
+qdrant-client==1.11.0
+
+# ── AI / ML — LLM & Fine-Tuning ───────────────────────────
+torch==2.4.1
+transformers==4.44.2
+peft==0.12.0
+bitsandbytes==0.44.0
+accelerate==0.34.0
+datasets==2.21.0
+trl==0.11.1
+
+# ── Translation (NLLB-200) ─────────────────────────────────
+# transformers already includes NLLB support
+sentencepiece==0.2.0
+sacremoses==0.1.1
+
+# ── NLP / PII Detection ────────────────────────────────────
+spacy>=3.8.2,<3.9
+# Run after install: python -m spacy download en_core_web_sm
+
+# ── Document Generation ────────────────────────────────────
+jinja2==3.1.4
+
+# ── Web Scraping ───────────────────────────────────────────
+httpx==0.27.2
+beautifulsoup4==4.12.3
+lxml==5.3.0
+
+# ── OCR ────────────────────────────────────────────────────
+pytesseract==0.3.13
+Pillow==10.4.0
+
+# ── Utilities ──────────────────────────────────────────────
+python-dotenv==1.0.1
+pyyaml==6.0.2
+numpy==1.26.4
