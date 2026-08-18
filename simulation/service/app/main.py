@@ -1,0 +1,211 @@
+from __future__ import annotations
+
+import json
+from contextlib import asynccontextmanager
+from typing import Any
+
+import yaml
+from fastapi import FastAPI, HTTPException, Request
+
+from .config import Settings
+from .llm import GoogleClient, LLMClient, LLMUnavailable, OllamaClient, ScriptedClient
+from .models import AgentReply, AgentReplyData, Readiness, Scorecard, ScorecardData, SessionRequest, StateReplyData
+from .packet import CasePacket, PacketError
+
+
+SCRIPTED_BANNER = "SCRIPTED DEMONSTRATION — NOT LIVE AI"
+
+
+def _load_generation(settings: Settings, prompt_version: str) -> dict[str, Any]:
+    config_name = "judge_v1" if prompt_version == "state_v1" else prompt_version
+    config = yaml.safe_load((settings.config_dir / f"{config_name}.yaml").read_text(encoding="utf-8"))
+    return {
+        "temperature": config["temperature"],
+        "seed": config["seed"],
+        "num_predict": config["token_limit"],
+    }
+
+
+def _prompt_payload(
+    packet: CasePacket,
+    body: SessionRequest,
+    settings: Settings,
+    prompt_name: str | None = None,
+) -> tuple[str, dict[str, Any]]:
+    prompt = (settings.prompt_dir / f"{prompt_name or body.prompt_version}.txt").read_text(encoding="utf-8")
+    context = packet.context_for_round(body.round)
+    is_state_counsel = body.prompt_version == "state_v1"
+    actor = "State counsel" if is_state_counsel else "the appellate judge"
+    model_transcript: list[dict[str, str]] = []
+    unsupported_authority_claim_present = False
+    for turn in body.transcript:
+        text = turn.text
+        if turn.speaker == "student":
+            text, found = packet.sanitize_student_text(text)
+            unsupported_authority_claim_present |= found
+        model_transcript.append({"speaker": turn.speaker, "text": text})
+    latest_student = next((turn["text"] for turn in reversed(model_transcript) if turn["speaker"] == "student"), "")
+    payload = {
+        "case_id": body.case_id,
+        "user_side": body.user_side,
+        "round": body.round,
+        "record_excerpt": context["record_excerpt"],
+        "issues": context["issues"],
+        "standing_burden": context["standing_burden"],
+        "issue_burdens": context["issue_burdens"],
+        "allowed_authorities": context["authorities"],
+        "transcript": model_transcript,
+        "latest_student_submission": latest_student,
+        "unsupported_authority_claim_present": unsupported_authority_claim_present,
+        "prompt_version": body.prompt_version,
+        "packet_version": packet.version,
+        "generation": _load_generation(settings, body.prompt_version),
+        "mandatory_action": (
+            (
+                "Select exactly one allowed_state_arguments ID that answers the latest student submission. "
+                "Return only speaker and argument_id; do not generate response prose."
+                if is_state_counsel
+                else "Respond now as the appellate judge. Begin text with 'Counsel,'. State whether the latest "
+                "submission is supported, unsupported, or only partly supported; give a reason tied to a named "
+                "record fact, issue, or standing burden; and end with one focused appellate question."
+            )
+            + " The response text must not equal, repeat, or merely paraphrase latest_student_submission."
+        ),
+    }
+    if is_state_counsel:
+        payload["allowed_state_arguments"] = [
+            {"id": item["id"], "when_to_use": item["when_to_use"]}
+            for item in packet.state_arguments.values()
+        ]
+        payload = {
+            key: payload[key]
+            for key in (
+                "case_id",
+                "user_side",
+                "round",
+                "latest_student_submission",
+                "unsupported_authority_claim_present",
+                "prompt_version",
+                "packet_version",
+                "generation",
+                "mandatory_action",
+                "allowed_state_arguments",
+            )
+        }
+    return prompt, payload
+
+
+def create_app(settings: Settings | None = None, llm_client: LLMClient | None = None) -> FastAPI:
+    settings = settings or Settings()
+    packet = CasePacket.load(settings.packet_dir)
+    frozen_digests = {
+        yaml.safe_load((settings.config_dir / f"{version}.yaml").read_text(encoding="utf-8"))["model_digest"]
+        for version in ("judge_v0", "judge_v1")
+    }
+    if len(frozen_digests) != 1:
+        raise ValueError("judge_v0 and judge_v1 must use the same frozen model digest")
+    expected_digest = frozen_digests.pop()
+    if llm_client is not None:
+        client = llm_client
+    elif settings.llm_mode == "scripted":
+        client = ScriptedClient()
+    elif settings.llm_mode == "google":
+        client = GoogleClient(settings.google_api_key, settings.google_model, settings.request_timeout_seconds)
+    else:
+        client = OllamaClient(settings.ollama_url, settings.model, settings.request_timeout_seconds, expected_digest)
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI):
+        application.state.packet = packet
+        application.state.llm_client = client
+        yield
+
+    application = FastAPI(
+        title="Nizam-e-Qanoon Appellate Courtroom",
+        version="1.0.0",
+        lifespan=lifespan,
+    )
+
+    @application.get("/health")
+    async def health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @application.get("/ready", response_model=Readiness)
+    async def ready(request: Request) -> Readiness:
+        active: LLMClient = request.app.state.llm_client
+        is_ready, digest, detail = await active.ready()
+        model = active.model if isinstance(active, (OllamaClient, GoogleClient)) else "scripted-demo"
+        return Readiness(ready=is_ready, mode=active.mode, model=model, model_digest=digest, provider=active.provider, detail=detail)
+
+    @application.get("/cases/ahmed_appeal")
+    async def case_summary() -> dict[str, Any]:
+        return {
+            "case_id": packet.case_id,
+            "packet_version": packet.version,
+            "overview": packet.overview,
+            "record": packet.record,
+            "issues": list(packet.issues.values()),
+            "authorities": list(packet.authorities.values()),
+            "reviewer_approved": packet.reviewer_approved(settings.packet_dir),
+        }
+
+    @application.post("/session/respond", response_model=AgentReply)
+    async def respond(body: SessionRequest, request: Request) -> AgentReply:
+        if body.prompt_version == "state_v1" and body.user_side != "appellant":
+            raise HTTPException(422, "State counsel is only the opponent when the user appears for the appellant")
+        system, payload = _prompt_payload(packet, body, settings)
+        active: LLMClient = request.app.state.llm_client
+        try:
+            schema = StateReplyData if body.prompt_version == "state_v1" else AgentReplyData
+            result = await active.generate(system, payload, schema)
+            if schema is StateReplyData:
+                data = StateReplyData.model_validate(result.data)
+                text, authority_ids = packet.render_state_reply(data.argument_id)
+            else:
+                data = AgentReplyData.model_validate(result.data)
+                text, authority_ids = packet.normalize_reply(data.text)
+            return AgentReply(
+                speaker=data.speaker,
+                text=text,
+                citations=packet.citations(authority_ids),
+                prompt_version=body.prompt_version,
+                packet_version=packet.version,
+                model=result.model,
+                model_digest=result.digest,
+                provider=active.provider,
+                mode=active.mode,
+                banner=SCRIPTED_BANNER if active.mode == "scripted" else None,
+            )
+        except (LLMUnavailable, PacketError) as exc:
+            raise HTTPException(503, str(exc)) from exc
+
+    @application.post("/session/scorecard", response_model=Scorecard)
+    async def scorecard(body: SessionRequest, request: Request) -> Scorecard:
+        system, payload = _prompt_payload(packet, body, settings, "scorecard_v1")
+        payload["task"] = "scorecard"
+        active: LLMClient = request.app.state.llm_client
+        try:
+            result = await active.generate(system, payload, ScorecardData)
+            data = ScorecardData.model_validate(result.data)
+            for item in data.items:
+                if item.reference_id not in packet.authorities and item.reference_id not in packet.record_references:
+                    raise PacketError(f"unsupported scorecard reference: {item.reference_id}")
+                if not any(item.transcript_quote in turn.text for turn in body.transcript if turn.speaker == "student"):
+                    raise PacketError("scorecard quote is not an exact student transcript excerpt")
+            return Scorecard(
+                items=data.items,
+                prompt_version=body.prompt_version,
+                packet_version=packet.version,
+                model=result.model,
+                model_digest=result.digest,
+                provider=active.provider,
+                mode=active.mode,
+                banner=SCRIPTED_BANNER if active.mode == "scripted" else None,
+            )
+        except (LLMUnavailable, PacketError) as exc:
+            raise HTTPException(503, str(exc)) from exc
+
+    return application
+
+
+app = create_app()

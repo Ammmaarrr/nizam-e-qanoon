@@ -78,3 +78,20 @@ docker-volumes/
 # ── Logs ─────────────────────────────────────────────────────
 *.log
 logs/
+
+# Courtroom simulation local/runtime artifacts
+simulation/.venv/
+simulation/**/.dart_tool/
+simulation/**/.flutter-plugins
+simulation/**/.flutter-plugins-dependencies
+simulation/**/.packages
+simulation/**/build/
+simulation/**/*.iml
+simulation/**/.idea/
+simulation/**/android/.gradle/
+simulation/**/android/local.properties
+simulation/models/
+simulation/voices/
+ollama-models/
+# Added by code-review-graph
+.code-review-graph/

@@ -1,0 +1,192 @@
+from __future__ import annotations
+
+import json
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from typing import Any
+
+import httpx
+from pydantic import BaseModel, ValidationError
+
+from .models import AgentReplyData, ScoreItem, ScorecardData, StateReplyData
+
+
+class LLMUnavailable(RuntimeError):
+    """The requested model response could not be obtained or validated."""
+
+
+@dataclass(frozen=True)
+class LLMResult:
+    data: BaseModel
+    model: str
+    digest: str
+
+
+class LLMClient(ABC):
+    mode: str
+    provider: str
+
+    @abstractmethod
+    async def ready(self) -> tuple[bool, str | None, str]: ...
+
+    @abstractmethod
+    async def generate(self, system: str, payload: dict[str, Any], schema: type[BaseModel]) -> LLMResult: ...
+
+
+class OllamaClient(LLMClient):
+    mode = "live"
+    provider = "ollama"
+
+    def __init__(self, base_url: str, model: str, timeout: float, expected_digest: str | None = None) -> None:
+        self.base_url = base_url.rstrip("/")
+        self.model = model
+        self.timeout = timeout
+        self.expected_digest = expected_digest
+
+    async def ready(self) -> tuple[bool, str | None, str]:
+        try:
+            async with httpx.AsyncClient(timeout=3) as client:
+                response = await client.get(f"{self.base_url}/api/tags")
+                response.raise_for_status()
+            models = response.json().get("models", [])
+            selected = next((item for item in models if item.get("name") == self.model), None)
+            if not selected:
+                return False, None, f"Ollama is running but model {self.model!r} is not installed"
+            digest = selected.get("digest")
+            if self.expected_digest and digest != self.expected_digest:
+                return False, digest, "installed model digest does not match the frozen configuration"
+            return True, digest, "Ollama and selected model are ready"
+        except (httpx.HTTPError, ValueError) as exc:
+            return False, None, f"Ollama is unavailable: {exc}"
+
+    async def generate(self, system: str, payload: dict[str, Any], schema: type[BaseModel]) -> LLMResult:
+        ready, digest, detail = await self.ready()
+        if not ready or not digest:
+            raise LLMUnavailable(detail)
+        body = {
+            "model": self.model,
+            "stream": False,
+            "think": False,
+            "format": schema.model_json_schema(),
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+            ],
+            "options": payload["generation"],
+        }
+        try:
+            async with httpx.AsyncClient(timeout=self.timeout) as client:
+                response = await client.post(f"{self.base_url}/api/chat", json=body)
+                response.raise_for_status()
+            content = response.json()["message"]["content"]
+            return LLMResult(schema.model_validate_json(content), self.model, digest)
+        except (httpx.HTTPError, KeyError, ValueError, ValidationError) as exc:
+            raise LLMUnavailable(f"Ollama response failed validation: {type(exc).__name__}: {exc}") from exc
+
+
+class ScriptedClient(LLMClient):
+    mode = "scripted"
+    provider = "scripted"
+    banner = "SCRIPTED DEMONSTRATION — NOT LIVE AI"
+
+    async def ready(self) -> tuple[bool, str | None, str]:
+        return True, "scripted-demo", self.banner
+
+    async def generate(self, system: str, payload: dict[str, Any], schema: type[BaseModel]) -> LLMResult:
+        del system
+        if schema is ScorecardData:
+            student_turns = [turn["text"] for turn in payload["transcript"] if turn["speaker"] == "student"]
+            quote = student_turns[-1] if student_turns else "No student submission was recorded."
+            data = ScorecardData(items=[ScoreItem(
+                transcript_quote=quote,
+                issue="Connect each submission to a decisive appellate issue.",
+                explanation="The court must test the claimed evidentiary link against the fixed record and standing burden.",
+                reference_id="SC-NAVEED-2021",
+                improvement="Name the missing link, quote the relevant record fact, and state the precise appellate relief requested.",
+            )])
+        elif schema is StateReplyData:
+            data = StateReplyData(speaker="state_counsel", argument_id="cumulative_subject_to_links")
+        else:
+            actor = "state_counsel" if payload["prompt_version"] == "state_v1" else "judge"
+            if actor == "state_counsel":
+                text = "The State relies on the circumstances cumulatively, but accepts that motive and opportunity cannot replace a missing link in identification. Address why the recovery and CDR do not corroborate one another. [SC-NAVEED-2021]"
+            elif payload["round"] == "closing_order":
+                text = "The Court reserves its order. Counsel must identify whether the record proves every link beyond reasonable doubt and request only relief available on a conviction appeal. [SC-NAVEED-2021] [CRPC-423]"
+            else:
+                text = "Counsel, identify the precise record fact that completes—or fails to complete—the circumstantial chain. Confidence is not evidence, and the legal burden remains with the State. [SC-NAVEED-2021] [SC-RAJA-KHURRAM-2020]"
+            data = AgentReplyData(speaker=actor, text=text)
+        return LLMResult(data=data, model="scripted-demo", digest="scripted-demo")
+
+
+def _google_schema(value: Any) -> Any:
+    if isinstance(value, list):
+        return [_google_schema(item) for item in value]
+    if not isinstance(value, dict):
+        return value
+    allowed = {
+        "$defs", "$ref", "type", "format", "title", "description", "enum", "items",
+        "minItems", "maxItems", "minLength", "maxLength", "minimum", "maximum", "anyOf",
+        "oneOf", "properties", "additionalProperties", "required",
+    }
+    cleaned: dict[str, Any] = {}
+    for key, item in value.items():
+        if key not in allowed:
+            continue
+        if key in {"properties", "$defs"}:
+            cleaned[key] = {name: _google_schema(schema) for name, schema in item.items()}
+        else:
+            cleaned[key] = _google_schema(item)
+    if "const" in value:
+        cleaned["enum"] = [value["const"]]
+    return cleaned
+
+
+class GoogleClient(LLMClient):
+    mode = "live"
+    provider = "google"
+
+    def __init__(self, api_key: str, model: str, timeout: float) -> None:
+        self.api_key = api_key
+        self.model = model
+        self.timeout = timeout
+        self.base_url = "https://generativelanguage.googleapis.com/v1beta"
+
+    @property
+    def _headers(self) -> dict[str, str]:
+        return {"x-goog-api-key": self.api_key, "Content-Type": "application/json"}
+
+    async def ready(self) -> tuple[bool, str | None, str]:
+        try:
+            async with httpx.AsyncClient(timeout=5) as client:
+                response = await client.get(f"{self.base_url}/models/{self.model}", headers=self._headers)
+                response.raise_for_status()
+            version = response.json().get("version", self.model)
+            return True, f"google:{version}", "Google AI Studio model is ready"
+        except (httpx.HTTPError, ValueError) as exc:
+            return False, None, f"Google AI Studio is unavailable: {type(exc).__name__}: {exc}"
+
+    async def generate(self, system: str, payload: dict[str, Any], schema: type[BaseModel]) -> LLMResult:
+        body = {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": [{"text": json.dumps(payload, ensure_ascii=False)}]}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "responseJsonSchema": _google_schema(schema.model_json_schema()),
+                "maxOutputTokens": payload["generation"]["num_predict"],
+                "thinkingConfig": {"thinkingLevel": "minimal"},
+            },
+        }
+        try:
+            async with httpx.AsyncClient(timeout=self.timeout) as client:
+                response = await client.post(
+                    f"{self.base_url}/models/{self.model}:generateContent",
+                    headers=self._headers,
+                    json=body,
+                )
+                response.raise_for_status()
+            result = response.json()
+            text = result["candidates"][0]["content"]["parts"][0]["text"]
+            version = response.headers.get("x-goog-model-version", self.model)
+            return LLMResult(schema.model_validate_json(text), self.model, f"google:{version}")
+        except (httpx.HTTPError, KeyError, IndexError, ValueError, ValidationError) as exc:
+            raise LLMUnavailable(f"Google response failed validation: {type(exc).__name__}: {exc}") from exc

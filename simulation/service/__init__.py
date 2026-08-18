@@ -1,0 +1,1 @@
+"""Standalone courtroom simulation service."""
