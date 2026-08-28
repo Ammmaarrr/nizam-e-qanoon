@@ -11,6 +11,8 @@ from .config import Settings
 from .llm import GoogleClient, LLMClient, LLMUnavailable, OllamaClient, ScriptedClient
 from .models import AgentReply, AgentReplyData, Readiness, Scorecard, ScorecardData, SessionRequest, StateReplyData
 from .packet import CasePacket, PacketError
+from .trial import TrialStore, create_trial_router
+from .voice import LocalVoiceService, create_voice_router
 
 
 SCRIPTED_BANNER = "SCRIPTED DEMONSTRATION — NOT LIVE AI"
@@ -125,6 +127,8 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
         version="1.0.0",
         lifespan=lifespan,
     )
+    application.include_router(create_voice_router(LocalVoiceService(settings)))
+    application.include_router(create_trial_router(TrialStore(settings.trial_runtime_dir)))
 
     @application.get("/health")
     async def health() -> dict[str, str]:

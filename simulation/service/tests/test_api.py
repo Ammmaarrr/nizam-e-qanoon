@@ -43,6 +43,22 @@ def test_health_is_distinct_from_readiness():
         assert readiness["detail"] == "model missing"
 
 
+def test_voice_readiness_is_local_and_disabled_voice_rejects_audio():
+    settings = Settings(llm_mode="scripted", voice_enabled=False)
+    with TestClient(create_app(settings=settings)) as client:
+        readiness = client.get("/voice/ready")
+        rejected = client.post("/voice/stt", content=b"RIFF", headers={"content-type": "audio/wav"})
+    assert readiness.status_code == 200
+    assert readiness.json()["enabled"] is False
+    assert rejected.status_code == 503
+
+
+def test_voice_stt_requires_the_unity_wav_contract_before_loading_a_model():
+    with TestClient(create_app(settings=Settings(llm_mode="scripted"))) as client:
+        response = client.post("/voice/stt", content=b"not wav", headers={"content-type": "text/plain"})
+    assert response.status_code == 415
+
+
 def test_live_failure_is_visible_and_never_scripted():
     with TestClient(create_app(llm_client=BrokenClient())) as client:
         response = client.post("/session/respond", json=REQUEST)

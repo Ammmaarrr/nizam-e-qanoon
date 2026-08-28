@@ -92,6 +92,8 @@ simulation/**/android/.gradle/
 simulation/**/android/local.properties
 simulation/models/
 simulation/voices/
+simulation/service/voice_models/
+simulation/service/runtime/
 ollama-models/
 # Added by code-review-graph
 .code-review-graph/

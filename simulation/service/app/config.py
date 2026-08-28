@@ -31,6 +31,12 @@ class Settings:
     google_api_key: str = os.getenv("GOOGLE_API_KEY", "")
     google_model: str = os.getenv("NQ_GOOGLE_MODEL", "gemini-3.6-flash")
     request_timeout_seconds: float = float(os.getenv("NQ_LLM_TIMEOUT", "650"))
+    voice_enabled: bool = os.getenv("NQ_VOICE_ENABLED", "true").lower() == "true"
+    voice_stt_model: str = os.getenv("NQ_VOICE_STT_MODEL", "base")
+    voice_stt_language: str = os.getenv("NQ_VOICE_STT_LANGUAGE", "en")
+    voice_max_audio_bytes: int = int(os.getenv("NQ_VOICE_MAX_AUDIO_BYTES", str(10 * 1024 * 1024)))
+    voice_dir: Path = SIMULATION_ROOT / "service" / "voice_models"
+    trial_runtime_dir: Path = SIMULATION_ROOT / "service" / "runtime"
     case_id: str = "ahmed_appeal"
     packet_dir: Path = SIMULATION_ROOT / "legal" / "cases" / "ahmed_appeal"
     prompt_dir: Path = SIMULATION_ROOT / "service" / "prompts"
@@ -41,3 +47,5 @@ class Settings:
             raise ValueError("NQ_LLM_MODE must be 'ollama', 'google', or 'scripted'")
         if self.llm_mode == "google" and not self.google_api_key:
             raise ValueError("GOOGLE_API_KEY is required when NQ_LLM_MODE=google")
+        if self.voice_max_audio_bytes <= 0:
+            raise ValueError("NQ_VOICE_MAX_AUDIO_BYTES must be positive")

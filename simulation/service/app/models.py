@@ -109,3 +109,61 @@ class Readiness(BaseModel):
     model_digest: str | None = None
     provider: Literal["ollama", "google", "scripted"]
     detail: str
+
+
+ActionType = Literal["CALL_WITNESS", "ASK_QUESTION", "OBJECT", "PRESENT_EVIDENCE", "EXAMINE_EVIDENCE", "END_EXAMINATION", "SUBMIT_CLOSING"]
+
+
+class PlayerAction(BaseModel):
+    type: ActionType
+    text: str | None = Field(default=None, max_length=2000)
+    subtype: str | None = Field(default=None, max_length=64)
+    evidence_id: str | None = Field(default=None, max_length=64)
+
+    @field_validator("text")
+    @classmethod
+    def no_blank_action_text(cls, value: str | None) -> str | None:
+        return value.strip() if value and value.strip() else None
+
+
+class TrialEvent(BaseModel):
+    type: str
+    speaker_id: str = "system"
+    text: str
+    metadata: dict[str, str] = Field(default_factory=dict)
+
+
+class EvidenceItem(BaseModel):
+    id: str
+    title: str
+    kind: Literal["document", "image", "video"]
+    summary: str
+    metadata: dict[str, str]
+    inspected: bool = False
+    presented: bool = False
+
+
+class Objective(BaseModel):
+    id: str
+    text: str
+    complete: bool
+
+
+class ActionOption(BaseModel):
+    type: ActionType
+    label: str
+    subtypes: list[str] = Field(default_factory=list)
+
+
+class TrialState(BaseModel):
+    session_id: str
+    case_id: str
+    stage: str
+    current_turn: Literal["player", "court"]
+    available_actions: list[ActionOption]
+    objectives: list[Objective]
+    evidence: list[EvidenceItem]
+    witness_state: str
+    score: int
+    events: list[TrialEvent]
+    feedback: TrialEvent | None = None
