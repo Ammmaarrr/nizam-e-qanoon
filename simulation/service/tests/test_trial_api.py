@@ -5,8 +5,9 @@ from fastapi.testclient import TestClient
 
 from service.app.config import Settings
 from service.app.case_rag import CaseRag
-from service.app.llm import LLMClient, LLMUnavailable
+from service.app.llm import LLMClient, LLMResult, LLMUnavailable
 from service.app.main import create_app
+from service.app.models import WitnessReplyData
 from service.app.packet import CasePacket
 
 
@@ -146,6 +147,54 @@ def test_unavailable_witness_model_does_not_advance_or_persist_action(tmp_path):
     assert response.status_code == 503
     assert after["score"] == before["score"]
     assert after["events"] == before["events"]
+
+
+class _FixedWitnessClient(LLMClient):
+    mode = "live"
+    provider = "google"
+
+    def __init__(self, answer: str, record_refs=("record.cdr",), answerable: bool = True) -> None:
+        self._reply = WitnessReplyData(answer=answer, answerable=answerable, record_refs=list(record_refs))
+
+    async def ready(self):
+        return True, "fixed", "ready"
+
+    async def generate(self, system, payload, schema):
+        return LLMResult(data=self._reply, model="fixed", digest="fixed")
+
+
+def test_faithful_witness_answer_quoting_record_clock_times_is_not_rejected_as_verbose(tmp_path):
+    # A grounded two-sentence CDR answer contains "p.m." twice; the conciseness check must count
+    # sentences, not dots, or every truthful CDR/CCTV answer 503s (observed live with gemini-3.6-flash).
+    answer = (
+        "The CDR showed that Ahmed's mobile phone connected to a broad-area tower between "
+        "7:58 p.m. and 8:42 p.m. It does not place him inside Bilal's office."
+    )
+    settings = Settings(llm_mode="scripted", voice_enabled=False, trial_runtime_dir=tmp_path)
+    with TestClient(create_app(settings, _FixedWitnessClient(answer))) as client:
+        session_id = client.post("/sessions").json()["session_id"]
+        url = f"/sessions/{session_id}/actions"
+        client.post(url, json={"type": "CALL_WITNESS"})
+        response = client.post(url, json={"type": "ASK_QUESTION", "text": "What did the CDR show about Ahmed's phone location?"})
+    assert response.status_code == 200
+    events = response.json()["events"]
+    assert events[1]["type"] == "WitnessSpeak"
+    assert events[1]["text"] == answer
+
+
+def test_genuinely_verbose_witness_answer_is_still_rejected_without_state_change(tmp_path):
+    answer = "One sentence here. Two sentences now. Three of them. And a fourth. Plus a fifth."
+    settings = Settings(llm_mode="scripted", voice_enabled=False, trial_runtime_dir=tmp_path)
+    with TestClient(create_app(settings, _FixedWitnessClient(answer))) as client:
+        session_id = client.post("/sessions").json()["session_id"]
+        url = f"/sessions/{session_id}/actions"
+        before = client.post(url, json={"type": "CALL_WITNESS"}).json()
+        response = client.post(url, json={"type": "ASK_QUESTION", "text": "What did the CDR show?"})
+        after = client.get(f"/sessions/{session_id}").json()
+    assert response.status_code == 503
+    assert after["events"] == before["events"]
+    assert after["score"] == before["score"]
+    assert "SCRIPTED" not in json.dumps(after)
 
 
 def test_evidence_points_are_awarded_once_per_item_and_action_after_restart(tmp_path):

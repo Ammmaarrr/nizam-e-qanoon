@@ -110,7 +110,10 @@ class TrialStore:
     @staticmethod
     def _validate_witness_reply(reply: WitnessReplyData, references: set[str], relevant: bool) -> None:
         if not set(reply.record_refs).issubset(references): raise PacketError("witness cited a record reference that was not retrieved")
-        if len(re.findall(r"[.!?]", reply.answer)) > 3: raise PacketError("witness answer is not concise")
+        # ponytail: count sentence-final punctuation (a terminator that ends the string or precedes whitespace + a
+        # capital/quote/digit), not every dot, so a faithful answer citing record clock times like "7:58 p.m." is not
+        # mis-flagged. May over-count before a capitalised abbreviation ("Mr. Khan"); swap for a real sentence splitter if witness answers ever get longer.
+        if len(re.findall(r"[.!?]+(?=\s+[\"'(\[]?[A-Z0-9]|\s*$)", reply.answer)) > 3: raise PacketError("witness answer is not concise")
         if re.search(r"\b(guilty|convict(?:ion|ed)?|acquit|liable|legal conclusion)\b", reply.answer, re.I): raise PacketError("witness answer contains a legal conclusion")
         if not relevant and (reply.answerable or reply.answer.casefold() != "the agreed record does not establish the requested fact."): raise PacketError("unsupported question was not identified as unsupported")
 
