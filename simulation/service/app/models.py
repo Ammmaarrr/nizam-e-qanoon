@@ -60,6 +60,20 @@ class StateReplyData(BaseModel):
     )
 
 
+class WitnessReplyData(BaseModel):
+    answer: str = Field(min_length=1, max_length=700)
+    answerable: bool
+    record_refs: list[str] = Field(min_length=1, max_length=3)
+
+    @field_validator("answer")
+    @classmethod
+    def concise_answer(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("answer cannot be blank")
+        return value
+
+
 class AgentReply(BaseModel):
     model_config = ConfigDict(protected_namespaces=())
 
@@ -111,7 +125,7 @@ class Readiness(BaseModel):
     detail: str
 
 
-ActionType = Literal["CALL_WITNESS", "ASK_QUESTION", "OBJECT", "PRESENT_EVIDENCE", "EXAMINE_EVIDENCE", "END_EXAMINATION", "SUBMIT_CLOSING"]
+ActionType = Literal["CALL_WITNESS", "ASK_QUESTION", "OBJECTION", "PRESENT_EVIDENCE", "EXAMINE_EVIDENCE", "END_EXAMINATION", "SUBMIT_CLOSING"]
 
 
 class PlayerAction(BaseModel):
@@ -139,6 +153,7 @@ class EvidenceItem(BaseModel):
     kind: Literal["document", "image", "video"]
     summary: str
     metadata: dict[str, str]
+    metadata_text: str = ""
     inspected: bool = False
     presented: bool = False
 
@@ -147,6 +162,11 @@ class Objective(BaseModel):
     id: str
     text: str
     complete: bool
+
+
+class PerformanceMetric(BaseModel):
+    category: str
+    score: int
 
 
 class ActionOption(BaseModel):
@@ -165,5 +185,7 @@ class TrialState(BaseModel):
     evidence: list[EvidenceItem]
     witness_state: str
     score: int
+    performance: list[PerformanceMetric]
     events: list[TrialEvent]
     feedback: TrialEvent | None = None
+    scored_actions: list[str] = Field(default_factory=list)

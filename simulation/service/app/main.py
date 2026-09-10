@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import json
 from contextlib import asynccontextmanager
+from time import perf_counter
 from typing import Any
+from uuid import uuid4
 
 import yaml
 from fastapi import FastAPI, HTTPException, Request
@@ -10,6 +12,7 @@ from fastapi import FastAPI, HTTPException, Request
 from .config import Settings
 from .llm import GoogleClient, LLMClient, LLMUnavailable, OllamaClient, ScriptedClient
 from .models import AgentReply, AgentReplyData, Readiness, Scorecard, ScorecardData, SessionRequest, StateReplyData
+from .monitoring import ExecutionMonitor
 from .packet import CasePacket, PacketError
 from .trial import TrialStore, create_trial_router
 from .voice import LocalVoiceService, create_voice_router
@@ -99,7 +102,9 @@ def _prompt_payload(
 
 def create_app(settings: Settings | None = None, llm_client: LLMClient | None = None) -> FastAPI:
     settings = settings or Settings()
+    monitor = ExecutionMonitor(settings.monitor_dir, settings.monitor_enabled, settings.monitor_include_voice_text, settings.monitor_hmac_key)
     packet = CasePacket.load(settings.packet_dir)
+    monitor.record("packet.loaded", case_id=packet.case_id, version=packet.version, issue_ids=sorted(packet.issues), authority_ids=sorted(packet.authorities), state_argument_ids=sorted(packet.state_arguments))
     frozen_digests = {
         yaml.safe_load((settings.config_dir / f"{version}.yaml").read_text(encoding="utf-8"))["model_digest"]
         for version in ("judge_v0", "judge_v1")
@@ -120,18 +125,36 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
     async def lifespan(application: FastAPI):
         application.state.packet = packet
         application.state.llm_client = client
+        application.state.monitor = monitor
+        monitor.record("service.ready", provider=client.provider, mode=client.mode, packet_version=packet.version)
         yield
+        monitor.record("service.stopped")
 
     application = FastAPI(
         title="Nizam-e-Qanoon Appellate Courtroom",
         version="1.0.0",
         lifespan=lifespan,
     )
-    application.include_router(create_voice_router(LocalVoiceService(settings)))
-    application.include_router(create_trial_router(TrialStore(settings.trial_runtime_dir)))
+    application.include_router(create_voice_router(LocalVoiceService(settings), monitor))
+    application.include_router(create_trial_router(TrialStore(settings.trial_runtime_dir, packet, client, monitor), monitor))
+
+    @application.middleware("http")
+    async def monitor_http(request: Request, call_next):
+        started = perf_counter()
+        request_id = uuid4().hex
+        with monitor.request(request_id):
+            monitor.record("http.started", method=request.method, path=request.url.path, request_bytes=request.headers.get("content-length"))
+            try:
+                response = await call_next(request)
+            except Exception as exc:
+                monitor.record("http.failed", method=request.method, path=request.url.path, error=f"{type(exc).__name__}: {exc}", elapsed_seconds=round(perf_counter() - started, 3))
+                raise
+            monitor.record("http.completed", method=request.method, path=request.url.path, status_code=response.status_code, request_bytes=request.headers.get("content-length"), elapsed_seconds=round(perf_counter() - started, 3))
+            return response
 
     @application.get("/health")
     async def health() -> dict[str, str]:
+        monitor.record("health.checked")
         return {"status": "ok"}
 
     @application.get("/ready", response_model=Readiness)
@@ -139,10 +162,12 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
         active: LLMClient = request.app.state.llm_client
         is_ready, digest, detail = await active.ready()
         model = active.model if isinstance(active, (OllamaClient, GoogleClient)) else "scripted-demo"
+        monitor.record("readiness.checked", ready=is_ready, provider=active.provider, mode=active.mode, model=model, model_digest=digest, detail=detail)
         return Readiness(ready=is_ready, mode=active.mode, model=model, model_digest=digest, provider=active.provider, detail=detail)
 
     @application.get("/cases/ahmed_appeal")
     async def case_summary() -> dict[str, Any]:
+        monitor.record("case.summary.read", case_id=packet.case_id, packet_version=packet.version, issue_count=len(packet.issues), authority_count=len(packet.authorities), reviewer_approved=packet.reviewer_approved(settings.packet_dir))
         return {
             "case_id": packet.case_id,
             "packet_version": packet.version,
@@ -155,20 +180,27 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
 
     @application.post("/session/respond", response_model=AgentReply)
     async def respond(body: SessionRequest, request: Request) -> AgentReply:
+        monitor.record("appellate.response.received", round=body.round, prompt_version=body.prompt_version, user_side=body.user_side, transcript_turns=len(body.transcript), transcript_characters=sum(len(turn.text) for turn in body.transcript))
         if body.prompt_version == "state_v1" and body.user_side != "appellant":
+            monitor.record("appellate.response.rejected", round=body.round, prompt_version=body.prompt_version, reason="state_counsel_requires_appellant")
             raise HTTPException(422, "State counsel is only the opponent when the user appears for the appellant")
         system, payload = _prompt_payload(packet, body, settings)
+        monitor.record("appellate.prompt.built", round=body.round, prompt_version=body.prompt_version, system_characters=len(system), payload_keys=sorted(payload), issue_ids=[issue["id"] for issue in payload.get("issues", [])], unsupported_authority_claim_present=payload.get("unsupported_authority_claim_present", False))
         active: LLMClient = request.app.state.llm_client
         try:
             schema = StateReplyData if body.prompt_version == "state_v1" else AgentReplyData
+            monitor.record("appellate.generation.started", round=body.round, provider=active.provider, mode=active.mode, schema=schema.__name__)
             result = await active.generate(system, payload, schema)
+            monitor.record("appellate.generation.completed", round=body.round, provider=active.provider, model=result.model, model_digest=result.digest)
             if schema is StateReplyData:
                 data = StateReplyData.model_validate(result.data)
+                monitor.record("appellate.state_argument.selected", round=body.round, argument_id=data.argument_id)
                 text, authority_ids = packet.render_state_reply(data.argument_id)
             else:
                 data = AgentReplyData.model_validate(result.data)
                 text, authority_ids = packet.normalize_reply(data.text)
-            return AgentReply(
+                monitor.record("appellate.reply.normalized", round=body.round, response_characters=len(text), authority_ids=authority_ids)
+            reply = AgentReply(
                 speaker=data.speaker,
                 text=text,
                 citations=packet.citations(authority_ids),
@@ -180,23 +212,31 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
                 mode=active.mode,
                 banner=SCRIPTED_BANNER if active.mode == "scripted" else None,
             )
+            monitor.record("appellate.response.completed", round=body.round, prompt_version=body.prompt_version, transcript_turns=len(body.transcript), speaker=reply.speaker, citation_ids=[citation.id for citation in reply.citations], provider=reply.provider, mode=reply.mode, model_digest=reply.model_digest)
+            return reply
         except (LLMUnavailable, PacketError) as exc:
+            monitor.record("appellate.response.failed", round=body.round, prompt_version=body.prompt_version, error=f"{type(exc).__name__}: {exc}")
             raise HTTPException(503, str(exc)) from exc
 
     @application.post("/session/scorecard", response_model=Scorecard)
     async def scorecard(body: SessionRequest, request: Request) -> Scorecard:
+        monitor.record("appellate.scorecard.received", transcript_turns=len(body.transcript), transcript_characters=sum(len(turn.text) for turn in body.transcript))
         system, payload = _prompt_payload(packet, body, settings, "scorecard_v1")
         payload["task"] = "scorecard"
+        monitor.record("appellate.scorecard.prompt.built", system_characters=len(system), payload_keys=sorted(payload))
         active: LLMClient = request.app.state.llm_client
         try:
+            monitor.record("appellate.scorecard.generation.started", provider=active.provider, mode=active.mode)
             result = await active.generate(system, payload, ScorecardData)
+            monitor.record("appellate.scorecard.generation.completed", provider=active.provider, model=result.model, model_digest=result.digest)
             data = ScorecardData.model_validate(result.data)
             for item in data.items:
                 if item.reference_id not in packet.authorities and item.reference_id not in packet.record_references:
                     raise PacketError(f"unsupported scorecard reference: {item.reference_id}")
                 if not any(item.transcript_quote in turn.text for turn in body.transcript if turn.speaker == "student"):
                     raise PacketError("scorecard quote is not an exact student transcript excerpt")
-            return Scorecard(
+            monitor.record("appellate.scorecard.validated", item_count=len(data.items), reference_ids=[item.reference_id for item in data.items])
+            response = Scorecard(
                 items=data.items,
                 prompt_version=body.prompt_version,
                 packet_version=packet.version,
@@ -206,7 +246,10 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
                 mode=active.mode,
                 banner=SCRIPTED_BANNER if active.mode == "scripted" else None,
             )
+            monitor.record("appellate.scorecard.completed", transcript_turns=len(body.transcript), item_count=len(response.items), reference_ids=[item.reference_id for item in response.items], provider=response.provider, mode=response.mode, model_digest=response.model_digest)
+            return response
         except (LLMUnavailable, PacketError) as exc:
+            monitor.record("appellate.scorecard.failed", transcript_turns=len(body.transcript), error=f"{type(exc).__name__}: {exc}")
             raise HTTPException(503, str(exc)) from exc
 
     return application

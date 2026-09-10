@@ -37,6 +37,10 @@ class Settings:
     voice_max_audio_bytes: int = int(os.getenv("NQ_VOICE_MAX_AUDIO_BYTES", str(10 * 1024 * 1024)))
     voice_dir: Path = SIMULATION_ROOT / "service" / "voice_models"
     trial_runtime_dir: Path = SIMULATION_ROOT / "service" / "runtime"
+    monitor_enabled: bool = os.getenv("NQ_MONITOR_ENABLED", "true").lower() == "true"
+    monitor_include_voice_text: bool = os.getenv("NQ_MONITOR_INCLUDE_VOICE_TEXT", "false").lower() == "true"
+    monitor_hmac_key: str = os.getenv("NQ_MONITOR_HMAC_KEY", "")
+    monitor_dir: Path = SIMULATION_ROOT / "service" / "runtime" / "monitor"
     case_id: str = "ahmed_appeal"
     packet_dir: Path = SIMULATION_ROOT / "legal" / "cases" / "ahmed_appeal"
     prompt_dir: Path = SIMULATION_ROOT / "service" / "prompts"

@@ -14,6 +14,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from .config import Settings
+from .monitoring import ExecutionMonitor
 
 
 class TtsRequest(BaseModel):
@@ -100,40 +101,64 @@ class LocalVoiceService:
             return self._piper[key]
 
 
-def create_voice_router(service: LocalVoiceService) -> APIRouter:
+def create_voice_router(service: LocalVoiceService, monitor: ExecutionMonitor) -> APIRouter:
     router = APIRouter(prefix="/voice", tags=["voice"])
 
     @router.get("/ready")
     async def ready() -> dict[str, object]:
-        return service.ready()
+        state = service.ready()
+        monitor.record("voice.readiness.checked", **state)
+        return state
 
     @router.post("/stt")
     async def stt(request: Request) -> dict[str, str]:
         if not service.settings.voice_enabled:
+            monitor.record("voice.listen.rejected", reason="voice_disabled")
             raise HTTPException(503, "Local voice is disabled")
         if request.headers.get("content-type", "").split(";", 1)[0] != "audio/wav":
+            monitor.record("voice.listen.rejected", reason="invalid_content_type", content_type=request.headers.get("content-type"))
             raise HTTPException(415, "Expected audio/wav")
         audio = await request.body()
         if len(audio) > service.settings.voice_max_audio_bytes:
+            monitor.record("voice.listen.rejected", reason="audio_too_large", audio_bytes=len(audio))
             raise HTTPException(413, "Audio exceeds local voice limit")
+        model_was_loaded = service._whisper is not None
+        monitor.record("voice.listen.started", audio_bytes=len(audio), language=service.settings.voice_stt_language, model=service.settings.voice_stt_model, model_preloaded=model_was_loaded)
+        if not model_was_loaded:
+            monitor.record("voice.listen.model_load.started", model=service.settings.voice_stt_model, device="cpu", compute_type="int8")
+        monitor.record("voice.listen.transcription.started", audio_bytes=len(audio), vad_filter=True, beam_size=1)
         try:
             text = await run_in_threadpool(service.transcribe, audio)
         except ValueError as exc:
+            monitor.record("voice.listen.failed", reason="no_speech", error=str(exc))
             raise HTTPException(422, "No speech was received") from exc
         except Exception as exc:
+            monitor.record("voice.listen.failed", reason="recognition_unavailable", error=f"{type(exc).__name__}: {exc}")
             raise HTTPException(503, "Speech recognition is unavailable") from exc
+        if not model_was_loaded:
+            monitor.record("voice.listen.model_load.completed", model=service.settings.voice_stt_model)
+        details: dict[str, object] = {"text_length": len(text), "word_count": len(text.split()), "model_loaded": service._whisper is not None}
+        if monitor.include_voice_text:
+            details["text"] = text
+        monitor.record("voice.listen.completed", **details)
         return {"text": text}
 
     @router.post("/tts", response_class=Response)
     async def tts(request: TtsRequest) -> Response:
         if not service.settings.voice_enabled:
+            monitor.record("voice.speak.rejected", reason="voice_disabled")
             raise HTTPException(503, "Local voice is disabled")
+        monitor.record("voice.speak.started", character_id=request.characterId, voice=request.voice, language=request.language, text_length=len(request.text))
+        monitor.record("voice.speak.synthesis.started", voice=request.voice, default_voice_present=service.default_voice_path.is_file())
         try:
             audio = await run_in_threadpool(service.synthesize, request)
         except FileNotFoundError as exc:
+            monitor.record("voice.speak.failed", reason="voice_model_missing", error=str(exc))
             raise HTTPException(503, "Text-to-speech voice model is unavailable") from exc
         except Exception as exc:
+            monitor.record("voice.speak.failed", reason="synthesis_unavailable", error=f"{type(exc).__name__}: {exc}")
             raise HTTPException(503, "Text-to-speech is unavailable") from exc
+        monitor.record("voice.speak.completed", audio_bytes=len(audio), voice=request.voice)
         return Response(content=audio, media_type="audio/wav")
 
     return router
