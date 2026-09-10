@@ -1,0 +1,114 @@
+From 339400c2fff745939fc017a472f78d16322bac8a Mon Sep 17 00:00:00 2001
+From: Muhammad Ammar <m.ammar.63.64@gmail.com>
+Date: Thu, 10 Sep 2026 21:40:13 +0500
+Subject: [PATCH] Count sentences not dots in witness conciseness check
+
+_validate_witness_reply counted every '.'/'!'/'?' and rejected the answer
+above 3. The agreed record states times as '7:58 p.m.' etc; each 'p.m.'
+adds two dots, so any faithful CDR or CCTV witness answer scored 5+ and
+returned HTTP 503 despite correct retrieval and a correct model reply.
+Scripted mode hid this (its canned answer has no times); confirmed live
+twice against gemini-3.6-flash.
+
+Count a sentence-final terminator instead: one that ends the string or
+precedes whitespace + a capital/quote/digit. Faithful CDR/CCTV answers
+now pass; a genuinely 5-sentence answer is still rejected.
+
+Adds two regression tests (also covers the PacketError -> 503 + no state
+change path, previously only LLMUnavailable was tested at the trial layer).
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+---
+ simulation/service/app/trial.py            |  5 ++-
+ simulation/service/tests/test_trial_api.py | 51 +++++++++++++++++++++-
+ 2 files changed, 54 insertions(+), 2 deletions(-)
+
+diff --git a/simulation/service/app/trial.py b/simulation/service/app/trial.py
+index adc7e28..19eb85e 100644
+--- a/simulation/service/app/trial.py
++++ b/simulation/service/app/trial.py
+@@ -110,7 +110,10 @@ class TrialStore:
+     @staticmethod
+     def _validate_witness_reply(reply: WitnessReplyData, references: set[str], relevant: bool) -> None:
+         if not set(reply.record_refs).issubset(references): raise PacketError("witness cited a record reference that was not retrieved")
+-        if len(re.findall(r"[.!?]", reply.answer)) > 3: raise PacketError("witness answer is not concise")
++        # ponytail: count sentence-final punctuation (a terminator that ends the string or precedes whitespace + a
++        # capital/quote/digit), not every dot, so a faithful answer citing record clock times like "7:58 p.m." is not
++        # mis-flagged. May over-count before a capitalised abbreviation ("Mr. Khan"); swap for a real sentence splitter if witness answers ever get longer.
++        if len(re.findall(r"[.!?]+(?=\s+[\"'(\[]?[A-Z0-9]|\s*$)", reply.answer)) > 3: raise PacketError("witness answer is not concise")
+         if re.search(r"\b(guilty|convict(?:ion|ed)?|acquit|liable|legal conclusion)\b", reply.answer, re.I): raise PacketError("witness answer contains a legal conclusion")
+         if not relevant and (reply.answerable or reply.answer.casefold() != "the agreed record does not establish the requested fact."): raise PacketError("unsupported question was not identified as unsupported")
+ 
+diff --git a/simulation/service/tests/test_trial_api.py b/simulation/service/tests/test_trial_api.py
+index a4b3544..8494dd7 100644
+--- a/simulation/service/tests/test_trial_api.py
++++ b/simulation/service/tests/test_trial_api.py
+@@ -5,8 +5,9 @@ from fastapi.testclient import TestClient
+ 
+ from service.app.config import Settings
+ from service.app.case_rag import CaseRag
+-from service.app.llm import LLMClient, LLMUnavailable
++from service.app.llm import LLMClient, LLMResult, LLMUnavailable
+ from service.app.main import create_app
++from service.app.models import WitnessReplyData
+ from service.app.packet import CasePacket
+ 
+ 
+@@ -148,6 +149,54 @@ def test_unavailable_witness_model_does_not_advance_or_persist_action(tmp_path):
+     assert after["events"] == before["events"]
+ 
+ 
++class _FixedWitnessClient(LLMClient):
++    mode = "live"
++    provider = "google"
++
++    def __init__(self, answer: str, record_refs=("record.cdr",), answerable: bool = True) -> None:
++        self._reply = WitnessReplyData(answer=answer, answerable=answerable, record_refs=list(record_refs))
++
++    async def ready(self):
++        return True, "fixed", "ready"
++
++    async def generate(self, system, payload, schema):
++        return LLMResult(data=self._reply, model="fixed", digest="fixed")
++
++
++def test_faithful_witness_answer_quoting_record_clock_times_is_not_rejected_as_verbose(tmp_path):
++    # A grounded two-sentence CDR answer contains "p.m." twice; the conciseness check must count
++    # sentences, not dots, or every truthful CDR/CCTV answer 503s (observed live with gemini-3.6-flash).
++    answer = (
++        "The CDR showed that Ahmed's mobile phone connected to a broad-area tower between "
++        "7:58 p.m. and 8:42 p.m. It does not place him inside Bilal's office."
++    )
++    settings = Settings(llm_mode="scripted", voice_enabled=False, trial_runtime_dir=tmp_path)
++    with TestClient(create_app(settings, _FixedWitnessClient(answer))) as client:
++        session_id = client.post("/sessions").json()["session_id"]
++        url = f"/sessions/{session_id}/actions"
++        client.post(url, json={"type": "CALL_WITNESS"})
++        response = client.post(url, json={"type": "ASK_QUESTION", "text": "What did the CDR show about Ahmed's phone location?"})
++    assert response.status_code == 200
++    events = response.json()["events"]
++    assert events[1]["type"] == "WitnessSpeak"
++    assert events[1]["text"] == answer
++
++
++def test_genuinely_verbose_witness_answer_is_still_rejected_without_state_change(tmp_path):
++    answer = "One sentence here. Two sentences now. Three of them. And a fourth. Plus a fifth."
++    settings = Settings(llm_mode="scripted", voice_enabled=False, trial_runtime_dir=tmp_path)
++    with TestClient(create_app(settings, _FixedWitnessClient(answer))) as client:
++        session_id = client.post("/sessions").json()["session_id"]
++        url = f"/sessions/{session_id}/actions"
++        before = client.post(url, json={"type": "CALL_WITNESS"}).json()
++        response = client.post(url, json={"type": "ASK_QUESTION", "text": "What did the CDR show?"})
++        after = client.get(f"/sessions/{session_id}").json()
++    assert response.status_code == 503
++    assert after["events"] == before["events"]
++    assert after["score"] == before["score"]
++    assert "SCRIPTED" not in json.dumps(after)
++
++
+ def test_evidence_points_are_awarded_once_per_item_and_action_after_restart(tmp_path):
+     with TestClient(_app(tmp_path)) as client:
+         session_id = client.post("/sessions").json()["session_id"]
+-- 
+2.51.1.windows.1
+
