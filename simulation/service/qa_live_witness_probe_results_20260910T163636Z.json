@@ -1,0 +1,41 @@
+{
+  "scratch": "D:\\temp\\nq_live_probe_atxmcv5i",
+  "fake_client_checks": [
+    {
+      "probe": "llm_unavailable_503",
+      "status": 503,
+      "detail": "Witness response is unavailable. Your question is still saved in the draft; please retry.",
+      "state_unchanged": true,
+      "no_scripted_leak": true
+    },
+    {
+      "probe": "malformed_json_503",
+      "status": 503,
+      "detail": "Witness response is unavailable. Your question is still saved in the draft; please retry.",
+      "state_unchanged": true,
+      "no_scripted_leak": true
+    },
+    {
+      "probe": "legal_conclusion_blocked_503",
+      "status": 503,
+      "detail": "Witness response is unavailable. Your question is still saved in the draft; please retry.",
+      "state_unchanged": true,
+      "no_scripted_leak": true
+    },
+    {
+      "probe": "unretrieved_ref_blocked_503",
+      "status": 503,
+      "detail": "Witness response is unavailable. Your question is still saved in the draft; please retry.",
+      "state_unchanged": true,
+      "no_scripted_leak": true
+    },
+    {
+      "probe": "deterministic_paths_survive_model_outage",
+      "speculation_ruling": "Objection sustained.",
+      "hearsay_ruling": "Objection overruled.",
+      "stage_after_end_exam": "closing",
+      "stage_after_closing": "complete",
+      "final_score": 6
+    }
+  ]
+}
