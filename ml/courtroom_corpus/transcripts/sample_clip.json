@@ -1,0 +1,82 @@
+{
+  "video_id": "sample_clip",
+  "detected_languages": [
+    "ar",
+    "en",
+    "ur"
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.2,
+      "text": "بسم اللہ الرحمن الرحیم",
+      "language": "ur"
+    },
+    {
+      "start": 4.2,
+      "end": 7.3,
+      "text": "ایسیک پرمیشن of the honourable chief justice",
+      "language": "ur"
+    },
+    {
+      "start": 7.3,
+      "end": 9.200000000000001,
+      "text": "to commence the proceedings",
+      "language": "ur"
+    },
+    {
+      "start": 9.200000000000001,
+      "end": 10.8,
+      "text": "Thank you",
+      "language": "ur"
+    },
+    {
+      "start": 10.8,
+      "end": 12.200000000000001,
+      "text": "Now I request",
+      "language": "ur"
+    },
+    {
+      "start": 12.200000000000001,
+      "end": 14.200000000000001,
+      "text": "کاری افتخار علی مفسد",
+      "language": "ur"
+    },
+    {
+      "start": 14.200000000000001,
+      "end": 17.2,
+      "text": "to recite few verses from Holy Quran",
+      "language": "ur"
+    },
+    {
+      "start": 40.0,
+      "end": 58.0,
+      "text": "In the name of Allah, the Most Gracious, the Most Merciful.",
+      "language": "en"
+    },
+    {
+      "start": 60.0,
+      "end": 79.0,
+      "text": "إن الذين آمنوا وعملوا صالحات",
+      "language": "ar"
+    },
+    {
+      "start": 80.0,
+      "end": 96.0,
+      "text": "أولاكهم خير البرية",
+      "language": "ar"
+    },
+    {
+      "start": 100.0,
+      "end": 117.88,
+      "text": "جزاؤ ہون عِل تَرَبْبِهِم جَنُونَا تُعَتْنِنِمْ تَجْرِفِ",
+      "language": "ur"
+    },
+    {
+      "start": 120.0,
+      "end": 140.0,
+      "text": "Jannah tu'ad min tajri min tahti hal anha",
+      "language": "en"
+    }
+  ]
+}

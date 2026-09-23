@@ -1,0 +1,5 @@
+yt-dlp>=2026.1.1
+faster-whisper>=1.1.0
+pyannote.audio>=3.3.0
+pydub>=0.25.1
+PyYAML>=6.0

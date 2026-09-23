@@ -1,0 +1,9 @@
+sample_clip:
+  case_context: "Supreme Court of Pakistan Live Proceedings (25-10-2024) -- opening minutes only, ceremonial ~3 min clip"
+  speakers:
+    # Opens the session and calls the reciter forward -- procedural, not argument.
+    SPEAKER_00: registrar_officer
+    # This is the Qari performing the opening Quran recitation, not a legal role at
+    # all -- marked unknown deliberately so the cleaning script drops it, since a
+    # ceremonial recitation has no place in an argument/decision training corpus.
+    SPEAKER_01: unknown

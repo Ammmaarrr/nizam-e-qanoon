@@ -1,0 +1,14 @@
+# Copy to roster.yaml and fill in per hearing after listening to a sample of
+# each SPEAKER_xx label. This mapping is the only place role labels come
+# from -- nothing upstream infers "judge" vs "counsel" automatically.
+#
+# speaker_role should be one of:
+#   judge, counsel_petitioner, counsel_respondent, counsel_state,
+#   registrar_officer, unknown (drop at cleaning time)
+
+video_id_here:
+  case_context: "Short human description of the hearing, e.g. '26th Amendment challenge, full bench'"
+  speakers:
+    SPEAKER_00: judge
+    SPEAKER_01: counsel_petitioner
+    SPEAKER_02: counsel_respondent

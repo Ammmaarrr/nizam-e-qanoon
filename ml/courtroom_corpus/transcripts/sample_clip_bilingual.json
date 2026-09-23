@@ -1,0 +1,106 @@
+{
+  "video_id": "sample_clip",
+  "detected_languages": [
+    "ar",
+    "en",
+    "ur"
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.2,
+      "text": "بسم اللہ الرحمن الرحیم",
+      "language": "ur",
+      "text_ur": "بسم اللہ الرحمن الرحیم",
+      "translation_status": "already_urdu"
+    },
+    {
+      "start": 4.2,
+      "end": 7.3,
+      "text": "ایسیک پرمیشن of the honourable chief justice",
+      "language": "ur",
+      "text_ur": "ایسیک پرمیشن of the honourable chief justice",
+      "translation_status": "already_urdu"
+    },
+    {
+      "start": 7.3,
+      "end": 9.200000000000001,
+      "text": "to commence the proceedings",
+      "language": "ur",
+      "text_ur": "to commence the proceedings",
+      "translation_status": "already_urdu"
+    },
+    {
+      "start": 9.200000000000001,
+      "end": 10.8,
+      "text": "Thank you",
+      "language": "ur",
+      "text_ur": "Thank you",
+      "translation_status": "already_urdu"
+    },
+    {
+      "start": 10.8,
+      "end": 12.200000000000001,
+      "text": "Now I request",
+      "language": "ur",
+      "text_ur": "Now I request",
+      "translation_status": "already_urdu"
+    },
+    {
+      "start": 12.200000000000001,
+      "end": 14.200000000000001,
+      "text": "کاری افتخار علی مفسد",
+      "language": "ur",
+      "text_ur": "کاری افتخار علی مفسد",
+      "translation_status": "already_urdu"
+    },
+    {
+      "start": 14.200000000000001,
+      "end": 17.2,
+      "text": "to recite few verses from Holy Quran",
+      "language": "ur",
+      "text_ur": "to recite few verses from Holy Quran",
+      "translation_status": "already_urdu"
+    },
+    {
+      "start": 40.0,
+      "end": 58.0,
+      "text": "In the name of Allah, the Most Gracious, the Most Merciful.",
+      "language": "en",
+      "text_ur": "اللہ کے نام سے جو بڑا مہربان بڑا رحم کرنے والا ہے",
+      "translation_status": "translated"
+    },
+    {
+      "start": 60.0,
+      "end": 79.0,
+      "text": "إن الذين آمنوا وعملوا صالحات",
+      "language": "ar",
+      "text_ur": "[Quranic Arabic recitation -- not machine-translated; consult an authoritative Urdu translation of the Quran, not this pipeline]",
+      "translation_status": "quranic_excluded"
+    },
+    {
+      "start": 80.0,
+      "end": 96.0,
+      "text": "أولاكهم خير البرية",
+      "language": "ar",
+      "text_ur": "[Quranic Arabic recitation -- not machine-translated; consult an authoritative Urdu translation of the Quran, not this pipeline]",
+      "translation_status": "quranic_excluded"
+    },
+    {
+      "start": 100.0,
+      "end": 117.88,
+      "text": "جزاؤ ہون عِل تَرَبْبِهِم جَنُونَا تُعَتْنِنِمْ تَجْرِفِ",
+      "language": "ur",
+      "text_ur": "جزاؤ ہون عِل تَرَبْبِهِم جَنُونَا تُعَتْنِنِمْ تَجْرِفِ",
+      "translation_status": "already_urdu"
+    },
+    {
+      "start": 120.0,
+      "end": 140.0,
+      "text": "Jannah tu'ad min tajri min tahti hal anha",
+      "language": "en",
+      "text_ur": "Jannah tu'ad min tajri min tahti hal anha",
+      "translation_status": "skipped: langdetect uncertain (top guess: id @ 0.71)"
+    }
+  ]
+}

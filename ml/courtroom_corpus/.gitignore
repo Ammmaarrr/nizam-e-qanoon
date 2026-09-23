@@ -1,0 +1,13 @@
+.venv/
+downloads/
+raw/
+models/
+ffmpeg-shared/
+*.log
+*.partial.json
+check_*.txt
+onnx_*.txt
+pip_verbose.log
+pipeline_inspect*.txt
+pytorch_speed.txt
+model_sig.txt
