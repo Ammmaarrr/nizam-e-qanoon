@@ -503,9 +503,18 @@ namespace NizamEQanoon.Unity
             foreach (var item in events ?? Array.Empty<TrialEvent>())
                 history.Add($"<b>{CourtroomCharacterIds.DisplayName(item.speaker_id)}</b>\n{PlainText(item.text)}");
             var recent = history.GetRange(Math.Max(0, history.Count - 8), Math.Min(8, history.Count));
-            SetScrollableText(dialogue, dialogueScroll, history.Count == 0 ? "Review the case record, then open Court Actions to begin." : string.Join("\n\n", recent), false);
+            SetScrollableText(dialogue, dialogueScroll, history.Count == 0 ? "Review the case record, then open Court Actions to begin." : TranscriptText(recent), false);
         }
         public void ReviewTrial(TrialEvent[] events, string sessionId) => StartCoroutine(simulation.ReviewTrial(events, sessionId));
+        // The gold speaker header already names the latest speaker, so the latest turn drops its bold name line; in the
+        // short scrolled-to-bottom viewport that repeated name was clipped half-visible under the header.
+        private static string TranscriptText(List<string> turns)
+        {
+            if (turns.Count == 0) return string.Empty;
+            var lines = new List<string>(turns); var latest = lines[lines.Count - 1];
+            if (latest.StartsWith("<b>", StringComparison.Ordinal)) { var nameEnd = latest.IndexOf("</b>\n", StringComparison.Ordinal); if (nameEnd >= 0) lines[lines.Count - 1] = latest.Substring(nameEnd + 5); }
+            return string.Join("\n\n", lines);
+        }
         private static string PlainText(string value) => (value ?? string.Empty).Replace("<", "‹").Replace(">", "›");
         public void ConfigureCaseNavigation(Action onBeginHearing)
         {
@@ -1080,7 +1089,7 @@ namespace NizamEQanoon.Unity
             // alone, re-reading it) can catch things like a witness contradicting an earlier answer.
             const int visibleTurns = 8;
             var recentTurns = history.GetRange(Math.Max(0, history.Count - visibleTurns), Math.Min(visibleTurns, history.Count));
-            SetScrollableText(dialogue, dialogueScroll, string.Join("\n\n", recentTurns), false);
+            SetScrollableText(dialogue, dialogueScroll, TranscriptText(recentTurns), false);
             status.text = courtroomEvent.type == CourtroomEventType.SystemNotice ? courtroomEvent.text : "Listen to the court. Your turn will be highlighted when you can respond.";
             if (courtroomEvent.type == CourtroomEventType.Verdict || courtroomEvent.type == CourtroomEventType.CourtAdjourned) { trialStage = "complete"; trialPrompt = null; ShowCaseOutcome(courtroomEvent.text); }
             UpdateActionButton();
