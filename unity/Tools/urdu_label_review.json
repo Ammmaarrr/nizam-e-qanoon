@@ -1,0 +1,183 @@
+[
+ {
+  "en": "BEGIN HEARING",
+  "ur": "سماعت شروع کریں",
+  "ok": true,
+  "suggestion": "سماعت شروع کریں"
+ },
+ {
+  "en": "OPEN CASE FILE",
+  "ur": "مقدمے کی فائل کھولیں",
+  "ok": true,
+  "suggestion": "مقدمے کی فائل کھولیں"
+ },
+ {
+  "en": "TUTORIAL",
+  "ur": "رہنمائی",
+  "ok": true,
+  "suggestion": "رہنمائی کا طریقہ کار"
+ },
+ {
+  "en": "SETTINGS",
+  "ur": "ترتیبات",
+  "ok": true,
+  "suggestion": "ترتیبات"
+ },
+ {
+  "en": "Settings",
+  "ur": "ترتیبات",
+  "ok": true,
+  "suggestion": "ترتیبات وں"
+ },
+ {
+  "en": "EXIT",
+  "ur": "باہر نکلیں",
+  "ok": true,
+  "suggestion": "باہر نکل جائیں"
+ },
+ {
+  "en": "Court Actions",
+  "ur": "عدالتی کارروائی",
+  "ok": true,
+  "suggestion": "عدالتی کارروائیوں"
+ },
+ {
+  "en": "COURT ACTIONS",
+  "ur": "عدالتی کارروائی",
+  "ok": true,
+  "suggestion": "عدالتی کارروائیوں"
+ },
+ {
+  "en": "Case File",
+  "ur": "مقدمے کی فائل",
+  "ok": true,
+  "suggestion": "مقدمہ کی فائل",
+  "reason": "The word 'مقدمہ' is more common and used in court settings."
+ },
+ {
+  "en": "Exit Case",
+  "ur": "مقدمہ بند کریں",
+  "ok": true,
+  "suggestion": "مقدمہ بند کریں"
+ },
+ {
+  "en": "Submit",
+  "ur": "جمع کرائیں",
+  "ok": true,
+  "suggestion": "جمع کریں"
+ },
+ {
+  "en": "Speak",
+  "ur": "بولیں",
+  "ok": true,
+  "suggestion": "بولیں"
+ },
+ {
+  "en": "Continue",
+  "ur": "جاری رکھیں",
+  "ok": true,
+  "suggestion": "جاری رکھیں"
+ },
+ {
+  "en": "SKIP TUTORIAL",
+  "ur": "رہنمائی چھوڑیں",
+  "ok": true,
+  "suggestion": "رہنمائی چھوڑیں نہیں، بلکہ 'رہنمائی کو بائی پاس کریں' یا 'رہنمائی سے گزر یں' استعمال کریں"
+ },
+ {
+  "en": "HEARING TRANSCRIPT",
+  "ur": "سماعت کی کارروائی",
+  "ok": true,
+  "suggestion": "سماعت کی ریکارڈنگ"
+ },
+ {
+  "en": "CASE OUTCOME",
+  "ur": "مقدمے کا نتیجہ",
+  "ok": true,
+  "suggestion": "مقدمے کا نتیجہ"
+ },
+ {
+  "en": "THE COURT IS CONVENING",
+  "ur": "عدالت کا اجلاس شروع ہو رہا ہے",
+  "ok": true,
+  "suggestion": "عدالت کا اجلاس شروع ہو رہا ہے"
+ },
+ {
+  "en": "HEARING COMPLETE",
+  "ur": "سماعت مکمل",
+  "ok": true,
+  "suggestion": "سماعت مکمل ہو گئی ہے"
+ },
+ {
+  "en": "YOUR TURN",
+  "ur": "آپ کی باری",
+  "ok": true,
+  "suggestion": "آپ کی باری ہے"
+ },
+ {
+  "en": "COURT SPEAKING",
+  "ur": "عدالت بول رہی ہے",
+  "ok": true,
+  "suggestion": "عدالت بول رہی ہے"
+ },
+ {
+  "en": "CONNECTION REQUIRED",
+  "ur": "رابطہ درکار ہے",
+  "ok": true,
+  "suggestion": "رابطہ درکار ہے"
+ },
+ {
+  "en": "Close",
+  "ur": "بند کریں",
+  "ok": true,
+  "suggestion": "بند کریں"
+ },
+ {
+  "en": "PRESENT YOUR OWN EXHIBIT",
+  "ur": "اپنا ثبوت پیش کریں",
+  "ok": true,
+  "suggestion": "اپنے ثبوت پیش کریں"
+ },
+ {
+  "en": "LAHORE HIGH COURT, LAHORE",
+  "ur": "لاہور ہائی کورٹ، لاہور",
+  "ok": true,
+  "suggestion": "لاہور ہائی کورٹ، لاہور"
+ },
+ {
+  "en": "CRIMINAL APPEAL No. 247/2026  ·  AHMED KHAN v. THE STATE",
+  "ur": "فوجداری اپیل — احمد خان بنام سرکار",
+  "ok": true,
+  "suggestion": "فوجداری اپیل نمبر 247/2026 احمد خان بنام سرکار"
+ },
+ {
+  "en": "COURT! ALL RISE.",
+  "ur": "عدالت! سب کھڑے ہو جائیں",
+  "ok": true,
+  "suggestion": "عدالت! سب کھڑے ہو جائیں"
+ },
+ {
+  "en": "The naib court announces the bench.",
+  "ur": "نائب کورٹ جج صاحب کی آمد کا اعلان کرتے ہیں",
+  "ok": true,
+  "suggestion": "نائب کورٹ جج صاحب کی آمد کا اعلان کرتی ہے"
+ },
+ {
+  "en": "THE HON'BLE JUDGE TAKES THE BENCH",
+  "ur": "معزز جج صاحب تشریف لا رہے ہیں",
+  "ok": true,
+  "suggestion": "معزز جج صاحب تشریف لائے ہیں"
+ },
+ {
+  "en": "Counsel remain standing until the court is seated.",
+  "ur": "عدالت کے تشریف رکھنے تک وکلاء کھڑے رہتے ہیں",
+  "ok": true,
+  "suggestion": "عدالت کے تشریف آوری تک وکلاء کھڑے رہتے ہیں"
+ },
+ {
+  "en": "SKIP INTRO",
+  "ur": "تعارف چھوڑیں",
+  "ok": true,
+  "suggestion": "تعارف چھوڑیں"
+ }
+]

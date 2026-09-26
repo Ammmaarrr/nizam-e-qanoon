@@ -30,14 +30,14 @@ namespace NizamEQanoon.Unity
             ["HEARING TRANSCRIPT"] = "\ufbfd\ufe8b\ufe8d\ufeed\ufead\ufead\ufe8e\ufb90 \ufbfd\ufb90 \ufe96\ufecb\ufe8e\ufee4\ufeb3", // سماعت کی کارروائی
             ["CASE OUTCOME"] = "\ufba7\ufea0\ufbff\ufe98\ufee7 \ufe8e\ufb90 \ufbaf\ufee3\ufeaa\ufed8\ufee3", // مقدمے کا نتیجہ
             ["THE COURT IS CONVENING"] = "\ufbaf\ufba8 \ufe8e\ufba8\ufead \ufeee\ufba8 \ufec9\ufeed\ufeae\ufeb7 \ufeb1\ufefc\ufe9f\ufe8d \ufe8e\ufb90 \ufe96\ufedf\ufe8d\ufeaa\ufecb", // عدالت کا اجلاس شروع ہو رہا ہے
-            ["HEARING COMPLETE"] = "\ufede\ufee4\ufb91\ufee3 \ufe96\ufecb\ufe8e\ufee4\ufeb3", // سماعت مکمل
+            ["HEARING COMPLETE"] = "\ufbfd\ufe8c\ufb94 \ufeee\ufba8 \ufede\ufee4\ufb91\ufee3 \ufe96\ufecb\ufe8e\ufee4\ufeb3", // سماعت مکمل ہو گئی
             ["YOUR TURN"] = "\ufbfc\ufead\ufe8e\ufe91 \ufbfd\ufb90 \ufb56\ufe81", // آپ کی باری
             ["COURT SPEAKING"] = "\ufbaf\ufba8 \ufbfd\ufba8\ufead \ufedd\ufeee\ufe91 \ufe96\ufedf\ufe8d\ufeaa\ufecb", // عدالت بول رہی ہے
             ["CONNECTION REQUIRED"] = "\ufbaf\ufba8 \ufead\ufe8e\ufb90\ufead\ufea9 \ufba7\ufec4\ufe91\ufe8d\ufead", // رابطہ درکار ہے
             ["Close"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufeaa\ufee8\ufe91", // بند کریں
             ["PRESENT YOUR OWN EXHIBIT"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufeb6\ufbff\ufb58 \ufe95\ufeee\ufe92\ufe9b \ufe8e\ufee8\ufb58\ufe8d", // اپنا ثبوت پیش کریں
             ["LAHORE HIGH COURT, LAHORE"] = "\ufead\ufeee\ufba8\ufefb \u060c\ufb66\ufead\ufeee\ufb90 \ufbfd\ufe8b\ufe8e\ufba8 \ufead\ufeee\ufba8\ufefb", // لاہور ہائی کورٹ، لاہور
-            ["CRIMINAL APPEAL No. 247/2026  ·  AHMED KHAN v. THE STATE"] = "\ufead\ufe8e\ufb90\ufeae\ufeb3 \ufee1\ufe8e\ufee8\ufe91 \ufee5\ufe8e\ufea7 \ufeaa\ufee4\ufea3\ufe8d \u2014 \ufede\ufbff\ufb58\ufe8d \ufbfc\ufead\ufe8d\ufeaa\ufe9f\ufeee\ufed3", // فوجداری اپیل — احمد خان بنام سرکار
+            ["CRIMINAL APPEAL No. 247/2026  ·  AHMED KHAN v. THE STATE"] = "\ufead\ufe8e\ufb90\ufeae\ufeb3 \ufee1\ufe8e\ufee8\ufe91 \ufee5\ufe8e\ufea7 \ufeaa\ufee4\ufea3\ufe8d \u2014 247/2026 \ufeae\ufe92\ufee4\ufee7 \ufede\ufbff\ufb58\ufe8d \ufbfc\ufead\ufe8d\ufeaa\ufe9f\ufeee\ufed3", // فوجداری اپیل نمبر 247/2026 — احمد خان بنام سرکار
             ["COURT! ALL RISE."] = "\ufb9f\ufbff\ufe8b\ufe8e\ufe9f \ufeee\ufba8 \ufbae\ufb8d\ufbad\ufb90 \ufe90\ufeb3 !\ufe96\ufedf\ufe8d\ufeaa\ufecb", // عدالت! سب کھڑے ہو جائیں
             ["The naib court announces the bench."] = "\ufb9f\ufbff\ufba8 \ufbaf\ufe97\ufeae\ufb90 \ufee5\ufefc\ufecb\ufe8d \ufe8e\ufb90 \ufeaa\ufee3\ufe81 \ufbfd\ufb90 \ufe90\ufea3\ufe8e\ufebb \ufe9e\ufe9f \ufb66\ufead\ufeee\ufb90 \ufe90\ufe8b\ufe8e\ufee7", // نائب کورٹ جج صاحب کی آمد کا اعلان کرتے ہیں
             ["THE HON'BLE JUDGE TAKES THE BENCH"] = "\ufb9f\ufbff\ufba8 \ufbaf\ufba8\ufead \ufefb \ufed2\ufbfe\ufeae\ufeb8\ufe97 \ufe90\ufea3\ufe8e\ufebb \ufe9e\ufe9f \ufeaf\ufeb0\ufecc\ufee3", // معزز جج صاحب تشریف لا رہے ہیں
