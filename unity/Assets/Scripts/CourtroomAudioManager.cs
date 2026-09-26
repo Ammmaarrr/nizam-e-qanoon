@@ -6,10 +6,11 @@ namespace NizamEQanoon.Unity
     public sealed class CourtroomAudioManager : MonoBehaviour
     {
         private AudioSource voice; private AudioSource music; private AudioSource sfx; private AudioSource ambient;
-        public float VoiceVolume { get => voice.volume; set => voice.volume = Mathf.Clamp01(value); }
-        public float MusicVolume { get => music.volume; set => music.volume = Mathf.Clamp01(value); }
-        public float SfxVolume { get => sfx.volume; set => sfx.volume = Mathf.Clamp01(value); }
-        public float AmbientVolume { get => ambient.volume; set => ambient.volume = Mathf.Clamp01(value); }
+        public bool IsVoicePlaying => voice != null && voice.isPlaying;
+        public float VoiceVolume { get => voice.volume; set => SetVolume(voice, value); }
+        public float MusicVolume { get => music.volume; set => SetVolume(music, value); }
+        public float SfxVolume { get => sfx.volume; set => SetVolume(sfx, value); }
+        public float AmbientVolume { get => ambient.volume; set => SetVolume(ambient, value); }
 
         public void Initialize()
         {
@@ -20,6 +21,17 @@ namespace NizamEQanoon.Unity
             if (clip == null) return; voice.pitch = Mathf.Clamp(pitch, .5f, 2f); voice.PlayOneShot(clip);
         }
         public void StopVoice() { voice.Stop(); }
-        private AudioSource CreateChannel(string name) { var source = new GameObject("Audio " + name).AddComponent<AudioSource>(); source.transform.SetParent(transform, false); return source; }
+        private static void SetVolume(AudioSource source, float value)
+        {
+            source.volume = Mathf.Clamp01(value);
+            PlayerPrefs.SetFloat("NizamEQanoon." + source.name, source.volume);
+            PlayerPrefs.Save();
+        }
+        private AudioSource CreateChannel(string name)
+        {
+            var source = new GameObject("Audio " + name).AddComponent<AudioSource>(); source.transform.SetParent(transform, false);
+            source.playOnAwake = false; source.mute = false; source.spatialBlend = 0f; source.volume = PlayerPrefs.GetFloat("NizamEQanoon." + source.name, 1f);
+            return source;
+        }
     }
 }

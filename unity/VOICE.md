@@ -10,7 +10,7 @@ Voice is an optional adapter around the existing text turn path. The player can 
 
 `POST $NQ_UNITY_TTS_URL` receives JSON `{ "characterId", "text", "voice", "language" }` and returns a WAV audio body. It may receive the non-secret `X-Nizam-Speech-Model` routing hint from `NQ_UNITY_TTS_MODEL`. The Unity client plays it through the dialogue channel and keeps the speaking character in the `Speak` animation until playback ends.
 
-The current default language is `en-PK`. Provider selection has not been made, so Urdu and Roman Urdu quality are intentionally not claimed as validated. The reproducible phrase set and results table is [VOICE_TEST_SET.md](VOICE_TEST_SET.md); it records no measurements yet. Before release, test English (Pakistani accent), Urdu, and Roman Urdu with consented recordings; record recognition accuracy, p50/p95 STT and TTS latency, timeout/error behaviour, and whether legal names are transcribed correctly. Do not send actual case recordings to a third party without a retention and consent review.
+The current default language is `en-PK`, with local Whisper STT and configured Piper voices. The capture window is 120 seconds; the configuration loader raises the request timeout to at least that window. The phrase set in [VOICE_TEST_SET.md](VOICE_TEST_SET.md) includes earlier endpoint and English microphone checks; Pakistani English legal terminology, long arguments, noise, Urdu and Roman Urdu remain pending physical trials. Record recognition accuracy, p50/p95 latency and name-transcription errors before claiming those conditions are validated.
 
 ## Manual test checklist
 

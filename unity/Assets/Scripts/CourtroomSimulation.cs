@@ -18,15 +18,22 @@ namespace NizamEQanoon.Unity
         private bool loadFailed;
         private bool lastRequestSucceeded;
         private string pendingPromptVersion;
+        private bool scorecardFailed;
+        private string scorecardCacheKey;
+        public Scorecard Scorecard { get; private set; }
+        public bool IsComplete => roundIndex >= Rounds.Length;
 
         public event Action<CourtroomEvent> EventRaised;
         public event Action StateChanged;
         public bool CanSubmit => loaded && !busy && !responseFailed && roundIndex < Rounds.Length;
-        public bool CanRetry => !busy && ((loaded && responseFailed && !string.IsNullOrWhiteSpace(pendingPromptVersion)) || (!loaded && loadFailed));
+        public bool CanRetry => !busy && (scorecardFailed || (loaded && responseFailed && !string.IsNullOrWhiteSpace(pendingPromptVersion)) || (!loaded && loadFailed));
         public string CurrentStage => roundIndex < Rounds.Length ? Rounds[roundIndex] : "adjourned";
         public long LastBackendMilliseconds { get; private set; }
 
         public CourtroomSimulation(ICourtroomBackend backend) { this.backend = backend; }
+
+        public IEnumerator GetAuthority(string authorityId, Action<AuthorityInfo> success, Action<string> failure) => backend.GetAuthority(authorityId, success, failure);
+        public IEnumerator GetPracticeHistory(Action<PracticeHistory> success, Action<string> failure) => backend.GetPracticeHistory(success, failure);
 
         public IEnumerator LoadCase()
         {
@@ -35,7 +42,7 @@ namespace NizamEQanoon.Unity
             yield return backend.LoadCase(caseInfo =>
             {
                 loaded = true;
-                Raise(new CourtroomEvent(CourtroomEventType.CourtStart, CourtroomCharacterIds.Judge, "The educational trial record is loaded. First inspect an exhibit or call Sana Tariq using the court actions. The system will clearly show YOUR TURN when a spoken response is needed.", CourtroomCameraTarget.Judge, CourtroomAnimationAction.Gavel));
+                Raise(new CourtroomEvent(CourtroomEventType.CourtStart, CourtroomCharacterIds.Judge, "The appeal record is loaded. Begin with the relief you seek and your grounds of appeal.", CourtroomCameraTarget.Judge, CourtroomAnimationAction.Gavel));
                 if (!caseInfo.reviewer_approved) Raise(new CourtroomEvent(CourtroomEventType.SystemNotice, CourtroomCharacterIds.System, "Educational prototype: legal packet review is pending.", CourtroomCameraTarget.WideCourtroom, CourtroomAnimationAction.Idle));
             }, message => { loadFailed = true; Error(message); });
             busy = false;
@@ -61,6 +68,7 @@ namespace NizamEQanoon.Unity
             if (!CanRetry) yield break;
             if (loadFailed) { yield return LoadCase(); yield break; }
             busy = true;
+            if (scorecardFailed) { yield return RequestScorecard(); busy = false; NotifyStateChanged(); yield break; }
             var promptVersion = pendingPromptVersion;
             yield return Request(promptVersion);
             if (lastRequestSucceeded && promptVersion == "judge_v1") yield return AdvanceAfterJudgeReply();
@@ -72,7 +80,9 @@ namespace NizamEQanoon.Unity
         {
             if (roundIndex == Rounds.Length - 1)
             {
-                Raise(new CourtroomEvent(CourtroomEventType.CourtAdjourned, CourtroomCharacterIds.Judge, "The Court reserves its order. Request the scorecard through the existing client in the next milestone.", CourtroomCameraTarget.Judge, CourtroomAnimationAction.Gavel));
+                roundIndex++;
+                Raise(new CourtroomEvent(CourtroomEventType.CourtAdjourned, CourtroomCharacterIds.Judge, "The Court reserves its order. Your practice feedback will appear in Case File.", CourtroomCameraTarget.Judge, CourtroomAnimationAction.Gavel));
+                yield return RequestScorecard();
             }
             else
             {
@@ -80,6 +90,34 @@ namespace NizamEQanoon.Unity
                 // Mirrors the current Flutter client: State counsel opens round four only for an appellant.
                 if (roundIndex == 3 && backend.UserSide == "appellant") yield return Request("state_v1");
             }
+        }
+
+        private IEnumerator RequestScorecard()
+        {
+            scorecardFailed = false;
+            yield return backend.GetScorecard(new RespondRequest { case_id = backend.CaseId, user_side = backend.UserSide, round = "closing_order", prompt_version = "judge_v1", transcript = transcript.ToArray() },
+                value => { Scorecard = value; if (scorecardCacheKey != null) { PlayerPrefs.SetString(scorecardCacheKey, JsonUtility.ToJson(value)); PlayerPrefs.Save(); } }, message => { scorecardFailed = true; Error("Feedback unavailable. Retry to request feedback without repeating your closing. " + message); });
+        }
+
+        public IEnumerator ReviewTrial(TrialEvent[] events, string sessionId = null)
+        {
+            if (busy) yield break;
+            scorecardCacheKey = string.IsNullOrEmpty(sessionId) ? null : "NizamEQanoon.Scorecard." + sessionId;
+            roundIndex = Rounds.Length;
+            if (scorecardCacheKey != null && PlayerPrefs.HasKey(scorecardCacheKey))
+            {
+                try { Scorecard = JsonUtility.FromJson<Scorecard>(PlayerPrefs.GetString(scorecardCacheKey)); }
+                catch (ArgumentException) { PlayerPrefs.DeleteKey(scorecardCacheKey); }
+                if (Scorecard?.items != null) { NotifyStateChanged(); yield break; }
+            }
+            transcript.Clear();
+            foreach (var item in events ?? Array.Empty<TrialEvent>())
+                if (item.type == "StudentSpeak") transcript.Add(new TranscriptTurn("student", item.text));
+            if (transcript.Count == 0) yield break;
+            if (transcript.Count > 60) transcript.RemoveRange(0, transcript.Count - 60);
+            roundIndex = Rounds.Length; busy = true;
+            yield return RequestScorecard();
+            busy = false; NotifyStateChanged();
         }
 
         private IEnumerator Request(string promptVersion)

@@ -9,7 +9,14 @@ namespace NizamEQanoon.Unity
 
         public void Initialize(IEnumerable<CourtroomCharacterController> values)
         {
-            foreach (var character in values) characters[character.CharacterId] = character;
+            // A controller whose Initialize(...) was never called (e.g. a stray prefab instance)
+            // has a null CharacterId; Dictionary.set_Item throws ArgumentNullException on a null
+            // key, which would otherwise abort CourtroomBootstrap.Start() for every character.
+            foreach (var character in values)
+            {
+                if (string.IsNullOrEmpty(character.CharacterId)) { Debug.LogWarning($"Skipping uninitialized CourtroomCharacterController on '{character.gameObject.name}'.", character); continue; }
+                characters[character.CharacterId] = character;
+            }
         }
 
         public void Play(string characterId, CourtroomAnimationAction action)

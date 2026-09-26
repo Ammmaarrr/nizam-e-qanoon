@@ -5,11 +5,17 @@ using UnityEngine.Networking;
 
 namespace NizamEQanoon.Unity
 {
-    [Serializable] public class VoiceConfig { public string sttUrl; public string ttsUrl; public string language; public string sttModel; public string ttsModel; public int timeoutSeconds; public VoiceProfile[] characterVoices; }
+    // recordingSeconds is the microphone capture window; timeoutSeconds is the per-request STT/TTS
+    // HTTP timeout. They never overlap in time: UnityWebRequest's timeout clock starts at
+    // SendWebRequest (after EndRecording), so it only bounds upload + server processing + download.
+    // One shared setting still coupled them - raising it for network head-room also lengthened every
+    // mic buffer, and shrinking the mic window starved the STT/TTS timeout - so they are split here.
+    [Serializable] public class VoiceConfig { public string sttUrl; public string ttsUrl; public string language; public string sttModel; public string ttsModel; public int timeoutSeconds; public int recordingSeconds; public VoiceProfile[] characterVoices; }
     [Serializable] public class VoiceProfile { public string characterId; public string voice; public float rate = 1f; public float pitch = 1f; }
     [Serializable] public class SpeechText { public string text; }
     [Serializable] public class SpeechRequest { public string characterId; public string text; public string voice; public string language; }
     public interface ISpeechToTextService { System.Collections.IEnumerator Transcribe(byte[] wav, Action<string> success, Action<string> failure); }
+    // Successful synthesis transfers ownership of the generated clip to the caller.
     public interface ITextToSpeechService { IEnumerator Speak(SpeechRequest request, Action<AudioClip> success, Action<string> failure); }
     public interface ISpeechAnimationController { void StartSpeech(string characterId); void StopSpeech(string characterId); }
     public static class CourtroomVoiceConfig
@@ -23,7 +29,12 @@ namespace NizamEQanoon.Unity
             config.language = Environment.GetEnvironmentVariable("NQ_UNITY_STT_LANGUAGE") ?? (config.language ?? "en-PK");
             config.sttModel = Environment.GetEnvironmentVariable("NQ_UNITY_STT_MODEL") ?? config.sttModel;
             config.ttsModel = Environment.GetEnvironmentVariable("NQ_UNITY_TTS_MODEL") ?? config.ttsModel;
-            if (config.timeoutSeconds <= 0) config.timeoutSeconds = 20;
+            if (int.TryParse(Environment.GetEnvironmentVariable("NQ_UNITY_RECORDING_SECONDS"), out var recording) && recording > 0) config.recordingSeconds = recording;
+            if (int.TryParse(Environment.GetEnvironmentVariable("NQ_UNITY_TIMEOUT_SECONDS"), out var timeout) && timeout > 0) config.timeoutSeconds = timeout;
+            if (config.recordingSeconds <= 0) config.recordingSeconds = 15;                 // spoken-submission window; ~480 KB WAV at 16-bit 16 kHz mono
+            else if (config.recordingSeconds > 120) config.recordingSeconds = 120;          // stay well under the 10 MB server audio cap
+            if (config.timeoutSeconds <= 0) config.timeoutSeconds = 45;                     // cold faster-whisper 'base' load (~6 s) + transcription of a full window (~0.5-2x realtime) + transfer, with margin; warm requests finish in ~1-5 s
+            if (config.timeoutSeconds < config.recordingSeconds) config.timeoutSeconds = config.recordingSeconds; // floor only: an HTTP budget below the mic window cannot carry a full-length WAV upload
             return config;
         }
     }

@@ -27,6 +27,12 @@ The event model supports `CourtStart`, `JudgeSpeak`, `LawyerSpeak`, `WitnessCall
 
 If initial case loading or a submitted turn returns an error, the Submit button becomes **Retry**. A failed turn repeats the same pending typed request; it never advances the round or adds a duplicate student turn.
 
+The opening checks backend health before starting. Trial startup failures expose Retry without discarding the saved session. Trial transcripts are restored from the backend (up to 500 events; legacy/truncated histories are labelled). Camera cycling exits player-follow; manually using the camera button also releases a QA camera lock. Trial practice and appellate mode have distinct labels.
+
+Completed appellate hearings request `/session/scorecard`; failed feedback can be retried without repeating the closing. Completed trial exercises also request qualitative argument feedback from the same endpoint using recorded student submissions. Feedback is AI practice advice with exact student quotes and packet reference IDs, not validated legal assessment. Trial points still measure procedural completion; the outcome reports completed evidence steps rather than inventing a judgment of guilt.
+
+Case File > Practice History shows retained local completed sessions. Custom exhibits support local PNG/JPG/TXT previews (4 MB maximum; images up to 4096 pixels per side). Only filename/caption go to the trial service; document contents are neither uploaded nor analysed as case facts. The evidence prop is a labelled record summary, not a fabricated photograph of the underlying event.
+
 The EditMode tests protect adapter mapping and retry behavior. `CourtroomEventFixtures.DemoSequence()` supplies a backend-independent flow (court start, judge/witness speech, objection, ruling, adjournment); the PlayMode dispatcher test verifies that it updates a character action, camera target, and dialogue event.
 
 ## Step 3 prototype

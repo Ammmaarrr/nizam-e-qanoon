@@ -7,7 +7,7 @@ namespace NizamEQanoon.Unity
     {
         CourtStart, StudentSpeak, JudgeSpeak, LawyerSpeak, WitnessCalled, WitnessSpeak,
         Objection, JudgeRuling, EvidencePresented, ArgumentStarted, ArgumentEnded, Verdict,
-        CourtAdjourned, SystemNotice
+        CourtAdjourned, WitnessReturned, SystemNotice, CustomExhibitPresented, WitnessFlagged
     }
 
     // Asset-facing actions, deliberately independent of model rigs and animation clips.
@@ -69,9 +69,17 @@ namespace NizamEQanoon.Unity
     [Serializable] public class ApiError { public string detail; }
     [Serializable] public class TranscriptTurn { public string speaker; public string text; public TranscriptTurn(string speaker, string text) { this.speaker = speaker; this.text = text; } }
     [Serializable] public class RespondRequest { public string case_id; public string user_side; public string round; public string prompt_version; public TranscriptTurn[] transcript; }
-    [Serializable] public class TrialAction { public string type; public string text; public string subtype; public string evidence_id; }
-    [Serializable] public class TrialEvent { public string type; public string speaker_id; public string text; }
-    [Serializable] public class TrialEvidence { public string id; public string title; public string summary; public bool inspected; public bool presented; }
+    [Serializable] public class ScoreItem { public string transcript_quote; public string issue; public string explanation; public string reference_id; public string improvement; }
+    [Serializable] public class Scorecard { public ScoreItem[] items; public string banner; }
+    [Serializable] public class PracticeHistory { public string summary; }
+    [Serializable] public class TrialAction { public string type; public string text; public string subtype; public string evidence_id; public string filename; }
+    [Serializable] public class TrialEventMetadata { public string evidence_id; }
+    [Serializable] public class TrialEvent { public string type; public string speaker_id; public string text; public TrialEventMetadata metadata; }
+    [Serializable] public class TrialEvidence { public string id; public string title; public string kind; public string summary; public string metadata_text; public bool inspected; public bool presented; }
+    [Serializable] public class TrialObjective { public string id; public string text; public bool complete; }
+    [Serializable] public class TrialPerformanceMetric { public string category; public int score; }
     [Serializable] public class TrialActionOption { public string type; public string label; public string[] subtypes; }
-    [Serializable] public class TrialState { public string session_id; public string stage; public string current_turn; public TrialActionOption[] available_actions; public TrialEvidence[] evidence; public TrialEvent[] events; public TrialEvent feedback; public int score; }
+    [Serializable] public class CustomExhibit { public string filename; public string caption; }
+    [Serializable] public class AuthorityInfo { public string id; public string title; public string citation; public string proposition; }
+    [Serializable] public class TrialState { public string session_id; public string stage; public string current_turn; public string witness_state; public string difficulty; public TrialActionOption[] available_actions; public TrialObjective[] objectives; public TrialEvidence[] evidence; public TrialPerformanceMetric[] performance; public TrialEvent[] events; public TrialEvent[] history; public bool history_truncated; public TrialEvent feedback; public int score; public bool witness_flagged; public string witness_flag_reason; public CustomExhibit[] custom_exhibits; }
 }

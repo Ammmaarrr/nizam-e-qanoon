@@ -19,6 +19,7 @@ namespace NizamEQanoon.Unity
                 : action == CourtroomAnimationAction.Gavel ? "Judge_Gavel"
                 : action == CourtroomAnimationAction.Gesture ? "Judge_Gesture" : "Judge_Idle";
             if (animator != null) animator.Play(LastClipName, 0, 0f);
+            CourtroomGestureLayer.Play(animator, LastClipName);
         }
     }
 }

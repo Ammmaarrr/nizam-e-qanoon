@@ -3,7 +3,9 @@
   "rootNamespace": "NizamEQanoon.Unity",
   "references": [
     "UnityEngine.UI",
-    "UnityEngine.UnityWebRequestModule"
+    "UnityEngine.UnityWebRequestModule",
+    "Unity.TextMeshPro",
+    "Unity.Postprocessing.Runtime"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

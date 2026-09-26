@@ -4,7 +4,8 @@
   "language": "en-PK",
   "sttModel": "base",
   "ttsModel": "piper-local",
-  "timeoutSeconds": 20,
+  "timeoutSeconds": 45,
+  "recordingSeconds": 120,
   "characterVoices": [
     { "characterId": "judge_01", "voice": "en_US-lessac-medium", "rate": 1.0, "pitch": 1.0 },
     { "characterId": "defence_01", "voice": "en_US-ryan-medium", "rate": 1.0, "pitch": 1.0 },
