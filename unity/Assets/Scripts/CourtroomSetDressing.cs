@@ -36,6 +36,7 @@ namespace NizamEQanoon.Unity
             DeepenWindowViews();
             RemoveDeskLamps();
             CreateBenchProps();
+            ReplaceWitnessMicrophone();
             CreatePlainChair("Accused Chair", new Vector3(-3.30f, 0f, -2.38f), -1f);
             CreatePlainChair("Reader Chair", new Vector3(-3.10f, 0f, 2.92f), 1f);
             CreateWallClock(new Vector3(-7.45f, 3.3f, 7.93f));
@@ -58,7 +59,7 @@ namespace NizamEQanoon.Unity
             Object.DestroyImmediate(surface.GetComponent<Collider>());
             surface.transform.SetPositionAndRotation(new Vector3(bounds.center.x, bounds.max.y + .003f, bounds.center.z), Quaternion.Euler(90f, 0f, 0f));
             surface.transform.localScale = new Vector3(bounds.size.x, bounds.size.z, 1f);
-            var material = Mat(new Color(.95f, .93f, .88f), .25f); material.mainTexture = albedo;
+            var material = Mat(new Color(.95f, .93f, .88f), .48f); material.mainTexture = albedo;
             material.mainTextureScale = new Vector2(bounds.size.x, bounds.size.z) / metresPerTextureRepeat;
             if (normal != null) { material.SetTexture("_BumpMap", normal); material.SetTextureScale("_BumpMap", material.mainTextureScale); material.SetFloat("_BumpScale", .35f); material.EnableKeyword("_NORMALMAP"); }
             surface.GetComponent<Renderer>().sharedMaterial = material;
@@ -73,19 +74,21 @@ namespace NizamEQanoon.Unity
 
         private static void CreateNichePanels()
         {
-            // The niches above the judges' doors formerly held acoustic slats. A licensed portrait can be
-            // dropped in as Resources/Art/Environment/Materials/quaid-portrait.png; the motto is the fallback.
-            var left = Resources.Load<Texture2D>(MaterialsPath + "quaid-portrait");
-            if (left == null) left = Resources.Load<Texture2D>(MaterialsPath + "court-quaid-motto");
-            var right = Resources.Load<Texture2D>(MaterialsPath + "court-verse-justice");
-            if (left != null) CreateFramedPanel("Quaid-e-Azam Panel", left, new Vector3(-5f, 4.15f, 7.79f));
-            if (right != null) CreateFramedPanel("Justice Verse Panel", right, new Vector3(5f, 4.15f, 7.79f));
+            // The Quaid-e-Azam portrait hangs behind the presiding judge, in the centre raised panel of the bench
+            // panelling (field front z 6.506), clear of the chair crest (3.32) and below the centre crest (4.72).
+            // The niches above the judges' doors formerly held acoustic slats: the motto and the justice verse.
+            var portrait = Resources.Load<Texture2D>(MaterialsPath + "quaid-portrait");
+            var motto = Resources.Load<Texture2D>(MaterialsPath + "court-quaid-motto");
+            var verse = Resources.Load<Texture2D>(MaterialsPath + "court-verse-justice");
+            if (portrait != null) CreateFramedPanel("Quaid-e-Azam Portrait", portrait, new Vector3(0f, 3.98f, 6.484f), 1.02f);
+            if (motto != null) CreateFramedPanel("Quaid Motto Panel", motto, new Vector3(-5f, 4.15f, 7.79f), 1.5f);
+            if (verse != null) CreateFramedPanel("Justice Verse Panel", verse, new Vector3(5f, 4.15f, 7.79f), 1.5f);
         }
 
-        private static void CreateFramedPanel(string name, Texture2D texture, Vector3 center)
+        private static void CreateFramedPanel(string name, Texture2D texture, Vector3 center, float height)
         {
             var root = new GameObject(name).transform;
-            var height = 1.5f; var width = height * texture.width / texture.height;
+            var width = height * texture.width / texture.height;
             Box("Frame", root, center, new Vector3(width + .14f, height + .14f, .04f), Mat(Walnut, .35f));
             Box("Fillet", root, center + new Vector3(0, 0, -.022f), new Vector3(width + .04f, height + .04f, .006f), Mat(Gilt, .5f, .7f));
             CreatePicture("Artwork", texture, center + new Vector3(0, 0, -.027f), new Vector2(width, height), .12f).transform.SetParent(root, true);
@@ -175,7 +178,8 @@ namespace NizamEQanoon.Unity
             var root = new GameObject("Case Bundles").transform;
             if (TopAt(bench, -1.35f, 4.9f, 5.4f, 1.6f, out var top)) Bundles(root, top, 3, 5f);
             if (TopAt(bench, 1.45f, 4.9f, 5.4f, 1.6f, out top)) Bundles(root, top, 2, -7f);
-            if (TopAt(bench, -.55f, 4.9f, 5.4f, 1.6f, out top)) Microphone(root, top, Quaternion.Euler(-30f, 180f, 0));
+            if (TopAt(bench, -.9f, 4.9f, 5.4f, 1.6f, out top)) Microphone(root, top, Quaternion.Euler(-30f, 180f, 0)); // beside the book rest
+            if (TopAt(bench, 0f, 4.9f, 5.4f, 1.6f, out top)) BookRest(root, top);
             // Front half of each desk only: the pen tray runs along the middle.
             if (TopAt(stateDesk, 3.7f, -.78f, -.5f, .6f, out top)) Bundles(root, top, 2, 12f);
             if (TopAt(stateDesk, 2.25f, -.78f, -.5f, .6f, out top)) Bundles(root, top, 1, -4f);
@@ -190,7 +194,7 @@ namespace NizamEQanoon.Unity
         private static void RemodelBench()
         {
             var root = new GameObject("Remodel Judge Bench").transform;
-            var body = WoodMat(new Color(.42f, .27f, .17f), .34f); var trim = WoodMat(new Color(.30f, .18f, .11f), .40f); var field = WoodMat(new Color(.47f, .31f, .20f), .30f);
+            var body = WoodMat(new Color(.34f, .17f, .10f), .46f); var trim = WoodMat(new Color(.22f, .11f, .06f), .54f); var field = WoodMat(new Color(.40f, .21f, .12f), .44f); // polished sheesham: the darkest, glossiest wood
             // Steps (chamfered plans traced from the authored dais), then the bench on the upper step.
             Prism("Remodel Dais Step Lower", root, new[] { new Vector2(-4.58f, 4.67f), new Vector2(-3.28f, 3.68f), new Vector2(3.28f, 3.68f), new Vector2(4.58f, 4.67f), new Vector2(4.58f, 7.82f), new Vector2(-4.58f, 7.82f) }, 0f, .405f, body);
             Prism("Remodel Dais Step Upper", root, new[] { new Vector2(-4.03f, 4.98f), new Vector2(-3.03f, 4.14f), new Vector2(3.03f, 4.14f), new Vector2(4.03f, 4.98f), new Vector2(4.03f, 7.82f), new Vector2(-4.03f, 7.82f) }, .405f, .72f, body);
@@ -251,8 +255,8 @@ namespace NizamEQanoon.Unity
                 var collider = filter.GetComponent<MeshCollider>(); if (collider != null) collider.sharedMesh = mesh;
             }
             var root = new GameObject("Remodel Bench Chairs").transform;
-            var wood = WoodMat(new Color(.30f, .18f, .11f), .40f);
-            var leather = Mat(new Color(.36f, .05f, .06f), .45f);
+            var wood = WoodMat(new Color(.17f, .09f, .05f), .62f);
+            var leather = Mat(new Color(.30f, .045f, .04f), .68f); // buttoned oxblood leather: tight specular sheen
             JudgeChair(root, 0f, 3.22f, .86f, wood, leather);     // presiding judge: tall back
             JudgeChair(root, -1.75f, 2.78f, .72f, wood, leather); // puisne judges
             JudgeChair(root, 1.75f, 2.78f, .72f, wood, leather);
@@ -273,7 +277,7 @@ namespace NizamEQanoon.Unity
             // A crisp panelled backboard 1 cm in front of it hides that surface; the chairs stand against it.
             const float face = 6.53f, floor = 1.71f, top = 4.88f, half = 3.58f;
             var root = new GameObject("Remodel Bench Back Panelling").transform;
-            var body = WoodMat(new Color(.36f, .22f, .14f), .30f); var trim = WoodMat(new Color(.28f, .17f, .10f), .40f); var field = WoodMat(new Color(.44f, .28f, .18f), .28f);
+            var body = WoodMat(new Color(.50f, .34f, .21f), .20f); var trim = WoodMat(new Color(.34f, .21f, .12f), .34f); var field = WoodMat(new Color(.60f, .42f, .26f), .18f); // oiled walnut: lighter, low sheen
             WoodBox("Backboard", root, new Vector3(0f, (floor + top) / 2f, face + .035f), new Vector3(half * 2f, top - floor, .07f), body);
             WoodBox("Skirting", root, new Vector3(0f, floor + .08f, face - .01f), new Vector3(half * 2f, .16f, .04f), trim);
             WoodBox("Dado Rail", root, new Vector3(0f, 2.62f, face - .015f), new Vector3(half * 2f, .06f, .05f), trim);
@@ -350,7 +354,7 @@ namespace NizamEQanoon.Unity
                 filter.sharedMesh = mesh;
             }
             // Leather writing mats cover the lamp footprints (the trim opens the desk top where each foot stood).
-            var leather = Mat(new Color(.07f, .17f, .11f), .38f); var edge = Mat(Gilt, .5f, .7f);
+            var leather = Mat(new Color(.06f, .16f, .10f), .55f); var edge = Mat(Gilt, .5f, .7f);
             var mats = new GameObject("Counsel Writing Mats").transform;
             foreach (var lamp in lamps)
             {
@@ -421,7 +425,7 @@ namespace NizamEQanoon.Unity
         private static void CreatePlainChair(string name, Vector3 seatCentre, float backZ)
         {
             var root = new GameObject(name).transform; root.position = seatCentre;
-            var wood = WoodMat(new Color(.34f, .21f, .13f), .32f); var back = .2f * backZ;
+            var wood = WoodMat(new Color(.52f, .36f, .22f), .24f); var back = .2f * backZ;
             WoodBox("Seat", root, seatCentre + new Vector3(0, .44f, 0), new Vector3(.48f, .04f, .44f), wood);
             foreach (var x in new[] { -.21f, .21f }) foreach (var z in new[] { -.19f, .19f })
                 WoodBox("Leg", root, seatCentre + new Vector3(x, .21f, z), new Vector3(.04f, .42f, .04f), wood);
@@ -449,6 +453,17 @@ namespace NizamEQanoon.Unity
             return best > minHeight;
         }
 
+        private static void BookRest(Transform root, Vector3 benchTop)
+        {
+            // Raised book rest in front of the presiding judge; it also screens the seated gown's lap folds (which the
+            // Tripo mesh tears at the knees) from the well-side cameras.
+            var wood = WoodMat(new Color(.22f, .11f, .06f), .5f);
+            WoodBox("Book Rest Riser", root, benchTop + new Vector3(0f, .09f, 0f), new Vector3(1.3f, .18f, .34f), wood);
+            var board = WoodBox("Book Rest Board", root, benchTop + new Vector3(0f, .2f, 0f), new Vector3(1.36f, .03f, .38f), wood).transform;
+            board.rotation = Quaternion.Euler(10f, 0f, 0f); // slopes down towards the judge
+            Box("Book Rest Leather", root, benchTop + new Vector3(0f, .217f, 0f), new Vector3(1.1f, .004f, .3f), Mat(new Color(.06f, .16f, .10f), .55f)).transform.rotation = board.rotation;
+        }
+
         private static void Bundles(Transform root, Vector3 top, int count, float yaw)
         {
             var covers = new[] { new Color(.84f, .58f, .54f), new Color(.80f, .66f, .42f), new Color(.52f, .64f, .78f) };
@@ -473,6 +488,24 @@ namespace NizamEQanoon.Unity
             Cylinder("Mic Base", parent, basePoint + new Vector3(0, .01f, 0), new Vector3(.09f, .01f, .09f), dark);
             var neck = Cylinder("Mic Gooseneck", parent, basePoint + new Vector3(0, .16f, 0), new Vector3(.012f, .15f, .012f), dark).transform;
             var head = Cylinder("Mic Head", parent, basePoint + new Vector3(0, .33f, 0), new Vector3(.028f, .05f, .028f), dark).transform; head.rotation = headTilt;
+        }
+
+        private static void ReplaceWitnessMicrophone()
+        {
+            // The authored witness mic is a 0.5 m black post with a fist-sized capsule, oversized beside the witness.
+            // A slim gooseneck like the bench's stands on the box's front rail instead, angled up towards her.
+            var rail = GameObject.Find("WitnessStandTop"); if (rail == null) return;
+            Hide("WitnessMicrophoneStem", "WitnessMicrophoneCapsule");
+            var railTop = rail.GetComponent<Renderer>().bounds.max.y;
+            // A raised reading ledge in front of the witness lifts the parapet by 20 cm where she stands, so the rail
+            // (not the Tripo mesh's frayed shawl hem and clasped hands) is what the well-side cameras see at her waist.
+            var root = new GameObject("Witness Reading Ledge").transform;
+            var wood = WoodMat(new Color(.66f, .46f, .28f), .42f);
+            // The box's front rail runs along z at x ~3.27 (where the authored mic stood); she stands behind it at z 1.5.
+            const float ledge = .18f, x = 3.27f, z = 1.5f, length = 1.2f, depth = .2f;
+            WoodBox("Ledge Block", root, new Vector3(x, railTop + ledge / 2f, z), new Vector3(depth, ledge, length), wood);
+            WoodBox("Ledge Cap", root, new Vector3(x, railTop + ledge + .02f, z), new Vector3(depth + .05f, .04f, length + .05f), wood);
+            Microphone(root, new Vector3(x, railTop + ledge + .04f, z - .38f), Quaternion.Euler(0f, 0f, -40f));
         }
 
         private static void CreateWallClock(Vector3 center)

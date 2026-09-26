@@ -27,7 +27,7 @@ namespace NizamEQanoon.Unity
             {
                 if (authoredEnvironment != null)
                     foreach (var renderer in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
-                        if (!renderer.transform.IsChildOf(authoredEnvironment)) { renderer.enabled = false; hidden.Add(renderer); }
+                        if (renderer.enabled && !renderer.transform.IsChildOf(authoredEnvironment)) { renderer.enabled = false; hidden.Add(renderer); } // restore only what this hid
                 preview.transform.SetPositionAndRotation(camera.transform.position, camera.transform.rotation);
                 preview.CopyFrom(camera); preview.targetTexture = renderTexture; preview.Render(); RenderTexture.active = renderTexture;
                 texture = new Texture2D(CaptureWidth, CaptureHeight, TextureFormat.RGB24, false); texture.ReadPixels(new Rect(0, 0, CaptureWidth, CaptureHeight), 0, 0); texture.Apply();

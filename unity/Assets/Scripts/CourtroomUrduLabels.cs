@@ -36,6 +36,13 @@ namespace NizamEQanoon.Unity
             ["CONNECTION REQUIRED"] = "\ufbaf\ufba8 \ufead\ufe8e\ufb90\ufead\ufea9 \ufba7\ufec4\ufe91\ufe8d\ufead", // رابطہ درکار ہے
             ["Close"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufeaa\ufee8\ufe91", // بند کریں
             ["PRESENT YOUR OWN EXHIBIT"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufeb6\ufbff\ufb58 \ufe95\ufeee\ufe92\ufe9b \ufe8e\ufee8\ufb58\ufe8d", // اپنا ثبوت پیش کریں
+            ["LAHORE HIGH COURT, LAHORE"] = "\ufead\ufeee\ufba8\ufefb \u060c\ufb66\ufead\ufeee\ufb90 \ufbfd\ufe8b\ufe8e\ufba8 \ufead\ufeee\ufba8\ufefb", // لاہور ہائی کورٹ، لاہور
+            ["CRIMINAL APPEAL No. 247/2026  ·  AHMED KHAN v. THE STATE"] = "\ufead\ufe8e\ufb90\ufeae\ufeb3 \ufee1\ufe8e\ufee8\ufe91 \ufee5\ufe8e\ufea7 \ufeaa\ufee4\ufea3\ufe8d \u2014 \ufede\ufbff\ufb58\ufe8d \ufbfc\ufead\ufe8d\ufeaa\ufe9f\ufeee\ufed3", // فوجداری اپیل — احمد خان بنام سرکار
+            ["COURT! ALL RISE."] = "\ufb9f\ufbff\ufe8b\ufe8e\ufe9f \ufeee\ufba8 \ufbae\ufb8d\ufbad\ufb90 \ufe90\ufeb3 !\ufe96\ufedf\ufe8d\ufeaa\ufecb", // عدالت! سب کھڑے ہو جائیں
+            ["The naib court announces the bench."] = "\ufb9f\ufbff\ufba8 \ufbaf\ufe97\ufeae\ufb90 \ufee5\ufefc\ufecb\ufe8d \ufe8e\ufb90 \ufeaa\ufee3\ufe81 \ufbfd\ufb90 \ufe90\ufea3\ufe8e\ufebb \ufe9e\ufe9f \ufb66\ufead\ufeee\ufb90 \ufe90\ufe8b\ufe8e\ufee7", // نائب کورٹ جج صاحب کی آمد کا اعلان کرتے ہیں
+            ["THE HON'BLE JUDGE TAKES THE BENCH"] = "\ufb9f\ufbff\ufba8 \ufbaf\ufba8\ufead \ufefb \ufed2\ufbfe\ufeae\ufeb8\ufe97 \ufe90\ufea3\ufe8e\ufebb \ufe9e\ufe9f \ufeaf\ufeb0\ufecc\ufee3", // معزز جج صاحب تشریف لا رہے ہیں
+            ["Counsel remain standing until the court is seated."] = "\ufb9f\ufbff\ufba8 \ufbaf\ufe98\ufba8\ufead \ufbae\ufb8d\ufbad\ufb90 \ufe80\ufefc\ufb90\ufeed \ufb8f\ufe97 \ufbaf\ufee8\ufbad\ufb90\ufead \ufed2\ufbfe\ufeae\ufeb8\ufe97 \ufbaf\ufb90 \ufe96\ufedf\ufe8d\ufeaa\ufecb", // عدالت کے تشریف رکھنے تک وکلاء کھڑے رہتے ہیں
+            ["SKIP INTRO"] = "\ufb9f\ufbfe\ufb8c\ufeee\ufbad\ufb7c \ufed1\ufead\ufe8e\ufecc\ufe97", // تعارف چھوڑیں
         };
         private static readonly HashSet<string> Inline = new HashSet<string> { "COURT SPEAKING", "HEARING COMPLETE", "THE COURT IS CONVENING", "YOUR TURN" };
         private float nextScan;

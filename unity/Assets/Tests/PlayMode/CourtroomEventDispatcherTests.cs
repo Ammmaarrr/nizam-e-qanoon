@@ -465,14 +465,15 @@ namespace NizamEQanoon.Unity.Tests
             var sawOpening = false;
             while (Object.FindFirstObjectByType<CourtroomOpeningSequence>().Diagnostics != "Opening completed." && Time.realtimeSinceStartup < deadline)
             {
-                sawOpening |= presentation.LastEvent != null && presentation.LastEvent.type == CourtroomEventType.JudgeSpeak && presentation.LastEvent.text == "All rise. This Court is now in session.";
+                sawOpening |= presentation.LastEvent != null && presentation.LastEvent.type == CourtroomEventType.JudgeSpeak && presentation.LastEvent.text == CourtroomOpeningSequence.OpeningLine;
                 yield return null;
             }
             Assert.IsTrue(sawOpening, "Opening narration must occur before restoring saved-session events.");
             Assert.AreEqual("Opening completed.", Object.FindFirstObjectByType<CourtroomOpeningSequence>().Diagnostics);
             Assert.AreEqual(CourtroomCameraTarget.Defence, Object.FindFirstObjectByType<CourtroomCameraController>().CurrentTarget);
             var ui = GameObject.Find("Courtroom UI").transform;
-            StringAssert.Contains("AHMED APPEAL", ui.Find("Courtroom Opening/Opening Title").GetComponent<TMP_Text>().text);
+            StringAssert.Contains("AHMED KHAN v. THE STATE", ui.Find("Courtroom Opening/Opening Title").GetComponent<TMP_Text>().text);
+            Assert.IsNotNull(GameObject.Find("Student Input"), "The hearing HUD must be restored after the cinematic opening.");
             Assert.IsFalse(GameObject.Find("Student Input").GetComponent<TMP_InputField>().interactable);
         }
 

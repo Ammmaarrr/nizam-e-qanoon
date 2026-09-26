@@ -16,6 +16,14 @@ PAIRS = {
     "THE COURT IS CONVENING": "عدالت کا اجلاس شروع ہو رہا ہے", "HEARING COMPLETE": "سماعت مکمل",
     "YOUR TURN": "آپ کی باری", "COURT SPEAKING": "عدالت بول رہی ہے", "CONNECTION REQUIRED": "رابطہ درکار ہے",
     "Close": "بند کریں", "PRESENT YOUR OWN EXHIBIT": "اپنا ثبوت پیش کریں",
+    # Opening of court (captions in CourtroomOpeningSequence).
+    "LAHORE HIGH COURT, LAHORE": "لاہور ہائی کورٹ، لاہور",
+    "CRIMINAL APPEAL No. 247/2026  ·  AHMED KHAN v. THE STATE": "فوجداری اپیل — احمد خان بنام سرکار",
+    "COURT! ALL RISE.": "عدالت! سب کھڑے ہو جائیں",
+    "The naib court announces the bench.": "نائب کورٹ جج صاحب کی آمد کا اعلان کرتے ہیں",
+    "THE HON'BLE JUDGE TAKES THE BENCH": "معزز جج صاحب تشریف لا رہے ہیں",
+    "Counsel remain standing until the court is seated.": "عدالت کے تشریف رکھنے تک وکلاء کھڑے رہتے ہیں",
+    "SKIP INTRO": "تعارف چھوڑیں",
 }
 
 # Single-line banners: the Urdu goes on the same line after a separator instead of underneath.

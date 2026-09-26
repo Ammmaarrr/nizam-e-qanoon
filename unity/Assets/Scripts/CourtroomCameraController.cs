@@ -124,7 +124,7 @@ namespace NizamEQanoon.Unity
         private static CameraPreset[] WithUniversal(params CameraPreset[] speakerViews)
         {
             var all = new CameraPreset[speakerViews.Length + 2]; speakerViews.CopyTo(all, 0);
-            all[all.Length - 2] = new CameraPreset("Full Court - Centre", new Vector3(0, 6.35f, -22f), new Vector3(0, 4.25f, 2.05f));
+            all[all.Length - 2] = new CameraPreset("Full Court - Centre", new Vector3(0, 3.8f, -9.6f), new Vector3(0, 2.2f, 3.5f)); // bench, counsel and witness fill the frame
             all[all.Length - 1] = new CameraPreset("Full Court - Side", new Vector3(6.15f, 3.25f, -8.4f), new Vector3(0, 2.5f, 3.2f));
             return all;
         }

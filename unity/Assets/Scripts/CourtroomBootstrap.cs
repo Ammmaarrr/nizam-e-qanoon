@@ -62,7 +62,7 @@ namespace NizamEQanoon.Unity
                 if (collider.Raycast(new Ray(new Vector3(-2.05f, 3f, -.35f), Vector3.down), out var hit, 3f)) evidencePosition = hit.point + Vector3.up * .015f;
             }
             positions.Get(CourtroomPositionId.EvidencePresentation).position = evidencePosition;
-            CreatePakistanFlag(new Vector3(-3.4f, 0f, 6.0f));
+            CreatePakistanFlag(new Vector3(1.17f, 1.71f, 6.30f)); // on the dais beside the presiding judge, draping over the side bay
             var navigation = gameObject.AddComponent<CourtroomNavigation>(); navigation.Build(); positions.ValidateWalkable();
             var choreography = gameObject.AddComponent<CourtroomChoreographyController>();
             CreateAudience(choreography);
@@ -75,6 +75,7 @@ namespace NizamEQanoon.Unity
             var defence = CreatePerson("Defence Lawyer - Student Counsel", CourtroomCharacterIds.Defence, CourtroomCharacterRole.DefenceLawyer, positions, CourtroomPositionId.DefenceStanding, new Color(.1f, .17f, .35f));
             var witness = CreatePerson("Witness", CourtroomCharacterIds.Witness, CourtroomCharacterRole.Witness, positions, CourtroomPositionId.WitnessStand, new Color(.3f, .3f, .3f));
             var accused = CreatePerson("Accused", CourtroomCharacterIds.Accused, CourtroomCharacterRole.Accused, positions, CourtroomPositionId.AccusedSeat, new Color(.25f, .25f, .25f));
+            if (witness != null) witness.localScale *= 1.05f; // matched to the old 1.56 m model; reads small in the raised box
             CourtroomAdvocateGown.Dress(prosecutor); CourtroomAdvocateGown.Dress(defence); // open black gown over the black coat
             foreach (var clasped in new[] { defence, witness, judge }) // sculpted with hands joined: keep the arms exactly as sculpted
                 if (clasped.GetComponent<Animator>() != null && clasped.GetComponent<CourtroomSculptedArms>() == null) clasped.gameObject.AddComponent<CourtroomSculptedArms>();
@@ -89,9 +90,9 @@ namespace NizamEQanoon.Unity
             var prosecutionView = CreateAnchor("Camera Prosecution", new Vector3(5.2f, 2.7f, -5.2f));
             var witnessView = CreateAnchor("Camera Witness", new Vector3(-5.8f, 2.8f, -3.7f));
             var accusedView = CreateAnchor("Camera Accused", new Vector3(-5.9f, 2.9f, .3f));
-            var wideView = CreateAnchor("Camera Wide Courtroom", new Vector3(0, 6.35f, -22f));
+            var wideView = CreateAnchor("Camera Wide Courtroom", new Vector3(0, 3.8f, -9.6f));
             var judgeFraming = CreateAnchor("Camera Focus Judge", new Vector3(0, 2.62f, 2.05f));
-            var wideFraming = CreateAnchor("Camera Focus Wide", new Vector3(0, 4.25f, 2.05f));
+            var wideFraming = CreateAnchor("Camera Focus Wide", new Vector3(0, 2.2f, 3.5f));
             var defenceFraming = CreateAnchor("Camera Focus Defence To Judge", new Vector3(-.35f, 2.18f, 4.5f));
             var backend = new BackendClient();
             var simulation = new CourtroomSimulation(backend);
@@ -157,7 +158,8 @@ namespace NizamEQanoon.Unity
                 foreach (var renderer in judge.GetComponentsInChildren<SkinnedMeshRenderer>())
                     foreach (var material in renderer.materials) material.shader = fabricShader;
             // JudgeHero is authored in metres; the prior stylized FBX required centimetre compensation.
-            judge.transform.localScale = Vector3.one;
+            // The Tripo judge matched the old 1.56 m model and read as a child in the presiding chair; 1.72 m sits right.
+            judge.transform.localScale = Vector3.one * 1.1f;
             ApplyModelFacingCorrection(judge.transform, 180f);
             var controller = judge.GetComponent<CourtroomCharacterController>() ?? judge.AddComponent<CourtroomCharacterController>();
             controller.Initialize(CourtroomCharacterIds.Judge, CourtroomCharacterRole.Judge, positions, CourtroomPositionId.JudgeSeat); controller.SetNavigationEnabled(false); controller.PlaceAt(positions.Get(CourtroomPositionId.JudgeSeat).position); controller.Play(CourtroomAnimationAction.Sit);
@@ -325,7 +327,7 @@ namespace NizamEQanoon.Unity
                 foreach (var material in renderer.sharedMaterials)
                 {
                     if (material == null || !configured.Add(material)) continue;
-                    if (material.name.Contains("Dark_Satin_Teak")) { ApplyMaps(material, teak, teakNormal, .30f); material.SetFloat("_BumpScale", .30f); material.color = new Color(.56f, .40f, .27f); }
+                    if (material.name.Contains("Dark_Satin_Teak")) { ApplyMaps(material, teak, teakNormal, .42f); material.SetFloat("_BumpScale", .30f); material.color = new Color(.74f, .52f, .31f); } // golden teak railings, lighter than the bench
                     else if (material.name.Contains("Dark_Aged_Bronze")) { material.SetFloat("_Metallic", .78f); material.SetFloat("_Glossiness", .46f); material.color = new Color(.32f, .19f, .075f); }
                     else if (material.name.Contains("Pale_Stone")) { ApplyMaps(material, marble, marbleNormal, .43f); material.mainTextureScale = new Vector2(.67f, .83f); material.SetTextureScale("_BumpMap", new Vector2(.67f, .83f)); material.color = new Color(.94f, .93f, .89f); }
                     else if (material.name.Contains("Warm_Cream_Plaster"))
@@ -352,10 +354,10 @@ namespace NizamEQanoon.Unity
         private static void ConfigureApprovedExternalMaterials(GameObject environment)
         {
             // Dais wood and upholstery now use separate authored material slots and planar wood UVs.
-            ApplyExternalMaterial(environment, "Approved_GalleryPew", "Art/Environment/External/ApprovedGalleryPew_BaseColor", new Color(.58f, .14f, .13f), .30f);
+            ApplyExternalMaterial(environment, "Approved_GalleryPew", "Art/Environment/External/ApprovedGalleryPew_BaseColor", new Color(.58f, .14f, .13f), .12f); // one atlas for frame + upholstery: kept mostly matte
             // Window wood, fabric and metal are separated in the Blender finishing recipe.
             ApplyExternalMaterial(environment, "Approved_Chandelier", "Art/Environment/External/ApprovedChandelier_BaseColor", Color.white, .42f);
-            ApplyExternalMaterial(environment, "Approved_CounselDesk", "Art/Environment/External/ApprovedCounselDesk_BaseColor", new Color(.85f, .72f, .60f), .28f);
+            ApplyExternalMaterial(environment, "Approved_CounselDesk", "Art/Environment/External/ApprovedCounselDesk_BaseColor", new Color(.98f, .80f, .58f), .40f); // honey-toned counsel tables
             var doubleSided = Resources.Load<Shader>("Art/Environment/External/DoubleSidedStandard");
             if (doubleSided == null) return;
             foreach (var renderer in environment.GetComponentsInChildren<Renderer>())
@@ -473,17 +475,21 @@ namespace NizamEQanoon.Unity
 
         private static void ConfigureLighting()
         {
-            RenderSettings.ambientMode = AmbientMode.Trilight; RenderSettings.ambientSkyColor = new Color(.36f, .40f, .46f); RenderSettings.ambientEquatorColor = new Color(.23f, .21f, .19f); RenderSettings.ambientGroundColor = new Color(.15f, .12f, .09f); RenderSettings.fog = false;
+            RenderSettings.ambientMode = AmbientMode.Trilight; RenderSettings.ambientSkyColor = new Color(.27f, .30f, .35f); RenderSettings.ambientEquatorColor = new Color(.18f, .16f, .14f); RenderSettings.ambientGroundColor = new Color(.10f, .08f, .06f); RenderSettings.fog = false;
             var key = FindFirstObjectByType<Light>() ?? new GameObject("Courtroom Key Light", typeof(Light)).GetComponent<Light>(); key.type = LightType.Directional; key.color = new Color(1f, .95f, .88f); key.intensity = 1.1f; key.shadows = LightShadows.Soft; key.transform.rotation = Quaternion.Euler(28, -65, 0);
             CreateAccentLight("Window Fill Left", new Vector3(-9.5f, 6.8f, -2f), new Color(.78f, .86f, 1f), 22, 1f);
             CreateAccentLight("Window Fill Right", new Vector3(9.5f, 6.8f, -2f), new Color(.78f, .86f, 1f), 22, 1f);
             CreateAccentLight("Bench Warmth", new Vector3(0, 4.4f, 3.4f), new Color(1f, .78f, .56f), 10, .65f);
             CreateAccentLight("Gallery Fill", new Vector3(0, 3.6f, -3.8f), new Color(1f, .78f, .58f), 12, .55f);
             // The directional key is blocked by the ceiling, so interior contact shadows come from ceiling-mounted spots.
-            CreateShadowSpot("Bench Spot", new Vector3(0f, 9.3f, 1.2f), new Vector3(0f, 1.8f, 6.0f), 48f, 1.1f);
+            CreateShadowSpot("Bench Spot", new Vector3(0f, 9.3f, 1.2f), new Vector3(0f, 1.8f, 6.0f), 48f, 1.6f);
+            // Low side spots rake across the bench panelling so its mouldings and gloss read (shadowless: fill only).
+            CreateShadowSpot("Panelling Rake Left", new Vector3(-5.8f, 6.2f, 2.2f), new Vector3(-.6f, 3.2f, 6.4f), 38f, .9f).shadows = LightShadows.None;
+            CreateShadowSpot("Panelling Rake Right", new Vector3(5.8f, 6.2f, 2.2f), new Vector3(.6f, 3.2f, 6.4f), 38f, .9f).shadows = LightShadows.None;
+            CreateShadowSpot("Bench Front Glow", new Vector3(0f, 3.4f, -1.6f), new Vector3(0f, 1.3f, 4.6f), 50f, .55f).shadows = LightShadows.None;
             // Broad fill over the well; shadowless because its wide cone gives only soft, costly pew shadows.
             CreateShadowSpot("Well Spot", new Vector3(0f, 9.3f, -.6f), new Vector3(0f, 0f, 1.0f), 58f, .55f).shadows = LightShadows.None;
-            CreateShadowSpot("Witness Spot", new Vector3(1.6f, 9.2f, -2.4f), new Vector3(3.8f, 1.2f, 1.5f), 36f, .75f);
+            CreateShadowSpot("Witness Spot", new Vector3(1.6f, 9.2f, -2.4f), new Vector3(3.8f, 1.2f, 1.5f), 36f, 1.0f);
             // ponytail: one room probe captures the static chamber once; moving-room reflections would need refresh scheduling.
             var probe = new GameObject("Courtroom architectural reflection", typeof(ReflectionProbe)).GetComponent<ReflectionProbe>();
             probe.transform.position = new Vector3(0, 4.5f, -3f); probe.size = new Vector3(24, 12, 32);

@@ -46,11 +46,11 @@ namespace NizamEQanoon.Unity
             grade.postExposure.Override(.65f);
             grade.temperature.Override(3f);
             grade.saturation.Override(-2f);
-            grade.contrast.Override(10f);
+            grade.contrast.Override(18f);
 
             var vignette = profile.AddSettings<Vignette>();
             vignette.enabled.Override(true);
-            vignette.intensity.Override(.10f);
+            vignette.intensity.Override(.16f);
             vignette.smoothness.Override(.35f);
             vignette.roundness.Override(1f);
 

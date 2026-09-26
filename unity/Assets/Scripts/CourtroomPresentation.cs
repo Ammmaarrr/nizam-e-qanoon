@@ -743,10 +743,44 @@ namespace NizamEQanoon.Unity
             FadeInPanel(caseOutcomePanel);
         }
         public void SetOpeningActive(bool active) { openingActive = active; UpdateActionButton(); }
+
+        // Cinematic part of the opening: the hearing HUD steps aside for letterbox bars and a bilingual caption.
+        private readonly List<GameObject> hiddenForCinematic = new List<GameObject>();
+        private RectTransform letterboxTop, letterboxBottom; private GameObject openingCaption; private TMP_Text captionHeading, captionDetail;
+        private bool cinematicActive; private Button skipOpeningButton;
+        public event Action OpeningSkipRequested;
+        public void SetCinematic(bool active)
+        {
+            if (openingOverlay == null) CreateOpeningOverlay();
+            cinematicActive = active;
+            if (active)
+            {
+                foreach (Transform child in uiRoot)
+                    if (child.gameObject != openingOverlay && child.gameObject.activeSelf) { hiddenForCinematic.Add(child.gameObject); child.gameObject.SetActive(false); }
+                openingOverlay.SetActive(true); openingOverlay.transform.SetAsLastSibling();
+                skipOpeningButton.gameObject.SetActive(true);
+                return;
+            }
+            foreach (var hidden in hiddenForCinematic) if (hidden != null) hidden.SetActive(true);
+            hiddenForCinematic.Clear(); SetOpeningLetterbox(0f); SetOpeningCaption(null, null); skipOpeningButton.gameObject.SetActive(false);
+        }
+        public void SetOpeningLetterbox(float amount)
+        {
+            if (openingOverlay == null) CreateOpeningOverlay();
+            var height = .11f * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(amount));
+            letterboxTop.anchorMin = new Vector2(0f, 1f - height); letterboxBottom.anchorMax = new Vector2(1f, height);
+        }
+        public void SetOpeningCaption(string heading, string detail)
+        {
+            if (openingOverlay == null) CreateOpeningOverlay();
+            openingCaption.SetActive(!string.IsNullOrEmpty(heading));
+            captionHeading.text = heading ?? string.Empty; captionDetail.text = detail ?? string.Empty;
+            if (openingCaption.activeSelf) FadeInPanel(openingCaption);
+        }
         public void SetOpeningOverlay(float fade, string title)
         {
             if (openingOverlay == null) CreateOpeningOverlay();
-            openingOverlay.SetActive(fade > 0f);
+            openingOverlay.SetActive(fade > 0f || cinematicActive);
             openingFade.color = new Color(0f, 0f, 0f, Mathf.Clamp01(fade));
             openingTitle.text = title;
             openingTitle.color = new Color(.9f, .8f, .55f, string.IsNullOrEmpty(title) ? 0f : Mathf.Clamp01(fade * 2f));
@@ -1114,6 +1148,35 @@ namespace NizamEQanoon.Unity
             openingFade = openingOverlay.GetComponent<Image>(); openingFade.raycastTarget = false;
             openingTitle = CreateText(openingOverlay.transform, "Opening Title", new Vector2(90, 230), new Vector2(-90, -230), TextAnchor.MiddleCenter, DefaultFont(), 30);
             openingTitle.raycastTarget = false;
+            letterboxTop = LetterboxBar("Letterbox Top", new Vector2(0f, 1f), Vector2.one);
+            letterboxBottom = LetterboxBar("Letterbox Bottom", Vector2.zero, new Vector2(1f, 0f));
+            // Lower-left caption card: gold heading, ivory detail; CourtroomUrduLabels appends the Urdu under each line.
+            openingCaption = new GameObject("Opening Caption", typeof(Image));
+            openingCaption.transform.SetParent(openingOverlay.transform, false);
+            var card = openingCaption.GetComponent<RectTransform>(); card.anchorMin = card.anchorMax = new Vector2(0f, 0f); card.pivot = new Vector2(0f, 0f);
+            card.anchoredPosition = new Vector2(40f, 0f); card.sizeDelta = new Vector2(500f, 112f);
+            card.anchorMin = card.anchorMax = new Vector2(0f, .125f); // sits just above the bottom letterbox bar
+            var cardImage = openingCaption.GetComponent<Image>(); cardImage.color = new Color(.03f, .035f, .045f, .72f); cardImage.raycastTarget = false;
+            var rule = new GameObject("Gold Rule", typeof(Image)).GetComponent<Image>(); rule.transform.SetParent(openingCaption.transform, false); rule.color = new Color(.86f, .70f, .35f); rule.raycastTarget = false;
+            var ruleRect = rule.rectTransform; ruleRect.anchorMin = Vector2.zero; ruleRect.anchorMax = new Vector2(0f, 1f); ruleRect.sizeDelta = new Vector2(4f, 0f); ruleRect.anchoredPosition = new Vector2(2f, 0f);
+            captionHeading = CreateTextAt(openingCaption.transform, "Caption Heading", new Vector2(0f, .5f), Vector2.one, new Vector2(20f, -2f), new Vector2(-14f, -6f), TextAnchor.LowerLeft, DefaultFont(), 20);
+            captionHeading.color = new Color(.92f, .78f, .45f); captionHeading.fontStyle = FontStyles.Bold; captionHeading.raycastTarget = false;
+            captionDetail = CreateTextAt(openingCaption.transform, "Caption Detail", Vector2.zero, new Vector2(1f, .5f), new Vector2(20f, 6f), new Vector2(-14f, -4f), TextAnchor.UpperLeft, DefaultFont(), 13);
+            captionDetail.color = new Color(.90f, .88f, .82f); captionDetail.raycastTarget = false;
+            openingCaption.SetActive(false);
+            // Skip: bottom-right, just above the letterbox bar (Space / Enter / Esc do the same).
+            skipOpeningButton = CreateMenuButton(openingOverlay.transform, "SKIP INTRO", Vector2.zero, new Vector2(160f, 50f), new Color(.10f, .12f, .15f, .9f));
+            var skipRect = skipOpeningButton.GetComponent<RectTransform>(); skipRect.anchorMin = skipRect.anchorMax = new Vector2(1f, .125f); skipRect.pivot = new Vector2(1f, 0f); skipRect.anchoredPosition = new Vector2(-40f, 8f);
+            skipOpeningButton.onClick.AddListener(() => OpeningSkipRequested?.Invoke());
+            skipOpeningButton.gameObject.SetActive(false);
+        }
+
+        private RectTransform LetterboxBar(string name, Vector2 anchorMin, Vector2 anchorMax)
+        {
+            var bar = new GameObject(name, typeof(Image)).GetComponent<Image>(); bar.transform.SetParent(openingOverlay.transform, false);
+            bar.color = Color.black; bar.raycastTarget = false;
+            var rect = bar.rectTransform; rect.anchorMin = anchorMin; rect.anchorMax = anchorMax; rect.offsetMin = rect.offsetMax = Vector2.zero;
+            return rect;
         }
 
         private static TMP_Text CreateText(Transform parent, string name, Vector2 min, Vector2 max, TextAnchor alignment, TMP_FontAsset font, int size)
