@@ -7,6 +7,7 @@ a rule-based verdict on top of this store.
 """
 from __future__ import annotations
 
+import asyncio
 import os
 import re
 from datetime import datetime, timezone
@@ -19,13 +20,14 @@ from pydantic import BaseModel, Field, field_validator
 
 from .models import AgentReply, RoundId, SessionRequest, Side, Speaker, TranscriptTurn
 from .monitoring import ExecutionMonitor
+from .register import ArgumentEntry, ArgumentRegister, Concession, case_memory
 
 ROUNDS: list[RoundId] = ["opening", "grounds", "bench", "response_rebuttal", "closing_order"]
 ROUND_LABELS = {"opening": "opening submissions", "grounds": "grounds of appeal", "bench": "questions from the bench",
                 "response_rebuttal": "the State's response and rebuttal", "closing_order": "closing submissions"}
-# SessionRequest caps a transcript at 60 turns; until the structured memory (argument register, bench notes) lands,
-# the models see the most recent window of the whole case, across hearings.
-MODEL_WINDOW = 60
+# The models read the case memory (argument register, concessions) plus the most recent turns, so early points of a
+# long, multi-hearing case are not lost to the transcript window (SessionRequest caps a transcript at 60 turns).
+MODEL_WINDOW = 24
 
 Reply = Callable[[SessionRequest], Awaitable[AgentReply]]
 
@@ -59,6 +61,9 @@ class CaseDiary(BaseModel):
     round: RoundId = "opening"
     hearings: list[Hearing]
     turns: list[DiaryTurn] = []
+    arguments: list[ArgumentEntry] = []
+    concessions: list[Concession] = []
+    indexed_turns: list[int] = []  # counsel turns already on the argument register
     created_at: str
     updated_at: str
 
@@ -95,6 +100,9 @@ class AdjournRequest(BaseModel):
 class DiaryUpdate(BaseModel):
     diary: CaseDiary
     new_turns: list[DiaryTurn]
+    new_arguments: list[ArgumentEntry] = []
+    new_concessions: list[Concession] = []
+    indexing_pending: bool = False  # the submission is being added to the register in the background
 
 
 def _shorten(text: str, limit: int) -> str:
@@ -119,14 +127,20 @@ def recap(diary: CaseDiary, previous: Hearing) -> str:
     pending = _pending_direction(last_judge) if last_judge else None
     if pending: parts.append(f"The Court's {'question' if pending.endswith('?') else 'direction'} remains pending: “{pending}”")
     if previous.adjournment_note: parts.append(f"The matter was adjourned {previous.adjournment_note.rstrip('.')}.")
+    open_arguments = [entry for entry in diary.arguments if entry.status == "unanswered"]
+    if open_arguments:
+        listed = "; ".join(f"{entry.id} ({entry.issue_id.replace('_', ' ')}): {_shorten(entry.claim, 90)}" for entry in open_arguments[-3:])
+        parts.append(f"Unanswered submissions on record: {listed}.")
+    if diary.concessions: parts.append(f"{len(diary.concessions)} concession(s) are recorded and bind the party that made them.")
     parts.append("Counsel may continue.")
     return " ".join(parts)
 
 
 class DiaryStore:
-    def __init__(self, directory: Path, reply: Reply, monitor: ExecutionMonitor) -> None:
+    def __init__(self, directory: Path, reply: Reply, monitor: ExecutionMonitor, register: ArgumentRegister) -> None:
         self.directory = directory; self.directory.mkdir(parents=True, exist_ok=True)
-        self.reply = reply; self.monitor = monitor
+        self.reply = reply; self.monitor = monitor; self.register = register
+        self.locks: dict[str, asyncio.Lock] = {}; self.pending: dict[str, asyncio.Task] = {}
 
     def _path(self, diary_id: str) -> Path:
         if not re.fullmatch(r"[0-9a-f]{32}", diary_id): raise KeyError(diary_id)
@@ -161,50 +175,110 @@ class DiaryStore:
 
     async def _ask(self, diary: CaseDiary, prompt_version: str) -> DiaryTurn:
         window = [TranscriptTurn(speaker=turn.speaker, text=turn.text) for turn in diary.turns[-MODEL_WINDOW:]]
-        reply = await self.reply(SessionRequest(case_id=diary.case_id, user_side=diary.user_side, round=diary.round, transcript=window, prompt_version=prompt_version))
+        reply = await self.reply(SessionRequest(case_id=diary.case_id, user_side=diary.user_side, round=diary.round, transcript=window,
+                                                prompt_version=prompt_version, case_memory=case_memory(diary)))
         return self._turn(diary, reply.speaker, "reply", reply.text, [citation.id for citation in reply.citations])
 
+    # ---- register indexing ------------------------------------------------------------------------------------------
+    # Indexing a submission is a model call about as slow as a judge reply on modest hardware, so counsel gets the judge's
+    # reply first and the turn is indexed in the background. Every later operation on the diary (next submission,
+    # adjournment, a GET with wait=true) first settles any pending indexing, and after a restart any unindexed counsel
+    # turn is caught up, so the register is always complete before anything reads it.
+    def _lock(self, diary_id: str) -> asyncio.Lock:
+        return self.locks.setdefault(diary_id, asyncio.Lock())
+
+    @staticmethod
+    def _unindexed(diary: CaseDiary) -> list[int]:
+        return [index for index, turn in enumerate(diary.turns) if turn.speaker in ("student", "state_counsel") and index not in diary.indexed_turns]
+
+    async def _index(self, diary: CaseDiary, turn_index: int) -> None:
+        await self.register.index_turn(diary, turn_index); diary.indexed_turns.append(turn_index)
+
+    async def settle(self, diary_id: str) -> CaseDiary:
+        """Wait for background indexing, then index anything still missing (e.g. after a restart); returns the diary."""
+        task = self.pending.get(diary_id)
+        if task is not None: await task
+        async with self._lock(diary_id):
+            diary = self.get(diary_id)
+            missing, caught_up = self._unindexed(diary), []
+            for turn_index in missing:
+                try:
+                    await self._index(diary, turn_index); caught_up.append(turn_index)
+                except Exception as exc:  # never let a register fault block the hearing; the turn stays unindexed for a later retry
+                    self.monitor.record("diary.register.index_failed", diary_id=diary_id, turn=turn_index, error=f"{type(exc).__name__}: {exc}")
+            if caught_up: self._save(diary); self.monitor.record("diary.register.caught_up", diary_id=diary_id, turns=caught_up)
+            return diary
+
+    async def _index_in_background(self, diary_id: str) -> None:
+        try:
+            async with self._lock(diary_id):
+                diary = self.get(diary_id)
+                for turn_index in self._unindexed(diary): await self._index(diary, turn_index)
+                self._save(diary)
+        except Exception as exc:  # the next settle() retries; the hearing itself is already saved
+            self.monitor.record("diary.register.background_failed", diary_id=diary_id, error=f"{type(exc).__name__}: {exc}")
+        finally:
+            self.pending.pop(diary_id, None)
+
+    # ---- hearing operations ------------------------------------------------------------------------------------------
     async def submit(self, diary_id: str, request: SubmitTurnRequest) -> DiaryUpdate:
-        diary = self.get(diary_id)
-        if diary.status == "adjourned": raise ValueError("the case is adjourned; resume it before submitting")
-        if diary.status == "arguments_closed": raise ValueError("arguments are closed in this case")
-        start = len(diary.turns)  # work on the loaded copy; nothing is saved unless every model call succeeds
-        diary.turns.append(self._turn(diary, "student", "submission", request.text))
-        diary.turns.append(await self._ask(diary, "judge_v1"))
-        if request.advance:
-            if diary.round == ROUNDS[-1]: diary.status = "arguments_closed"
-            else:
-                diary.round = ROUNDS[ROUNDS.index(diary.round) + 1]
-                # Mirrors the clients: State counsel opens the response round only when the user appears for the appellant.
-                if diary.round == "response_rebuttal" and diary.user_side == "appellant": diary.turns.append(await self._ask(diary, "state_v1"))
-        self._save(diary)
-        self.monitor.record("diary.turn", diary_id=diary_id, round=diary.round, status=diary.status, new_turns=len(diary.turns) - start, total_turns=len(diary.turns))
-        return DiaryUpdate(diary=diary, new_turns=diary.turns[start:])
+        await self.settle(diary_id)
+        async with self._lock(diary_id):
+            diary = self.get(diary_id)
+            if diary.status == "adjourned": raise ValueError("the case is adjourned; resume it before submitting")
+            if diary.status == "arguments_closed": raise ValueError("arguments are closed in this case")
+            # Work on the loaded copy; nothing is saved unless every judge / State-counsel call succeeds.
+            start, arguments_before, concessions_before = len(diary.turns), len(diary.arguments), len(diary.concessions)
+            diary.turns.append(self._turn(diary, "student", "submission", request.text))
+            submission = len(diary.turns) - 1
+            diary.turns.append(await self._ask(diary, "judge_v1"))
+            if request.advance:
+                if diary.round == ROUNDS[-1]: diary.status = "arguments_closed"
+                else:
+                    diary.round = ROUNDS[ROUNDS.index(diary.round) + 1]
+                    # Mirrors the clients: State counsel opens the response round only when the user appears for the appellant.
+                    if diary.round == "response_rebuttal" and diary.user_side == "appellant":
+                        await self._index(diary, submission)  # State counsel must see counsel's points on the register
+                        diary.turns.append(await self._ask(diary, "state_v1"))
+                        await self._index(diary, len(diary.turns) - 1)
+            self._save(diary)
+            background = bool(self._unindexed(diary))
+            self.monitor.record("diary.turn", diary_id=diary_id, round=diary.round, status=diary.status, new_turns=len(diary.turns) - start,
+                                total_turns=len(diary.turns), new_arguments=len(diary.arguments) - arguments_before, indexing_in_background=background)
+        if background: self.pending[diary_id] = asyncio.create_task(self._index_in_background(diary_id))
+        return DiaryUpdate(diary=diary, new_turns=diary.turns[start:], new_arguments=diary.arguments[arguments_before:],
+                           new_concessions=diary.concessions[concessions_before:], indexing_pending=background)
 
-    def adjourn(self, diary_id: str, note: str | None) -> CaseDiary:
-        diary = self.get(diary_id)
-        if diary.status != "in_hearing": raise ValueError("only a case in hearing can be adjourned")
-        diary.hearings[-1].closed_at = _now(); diary.hearings[-1].adjournment_note = note; diary.status = "adjourned"
-        self._save(diary); self.monitor.record("diary.adjourned", diary_id=diary_id, hearing=diary.hearings[-1].number)
-        return diary
+    async def adjourn(self, diary_id: str, note: str | None) -> CaseDiary:
+        await self.settle(diary_id)
+        async with self._lock(diary_id):
+            diary = self.get(diary_id)
+            if diary.status != "in_hearing": raise ValueError("only a case in hearing can be adjourned")
+            diary.hearings[-1].closed_at = _now(); diary.hearings[-1].adjournment_note = note; diary.status = "adjourned"
+            self._save(diary); self.monitor.record("diary.adjourned", diary_id=diary_id, hearing=diary.hearings[-1].number)
+            return diary
 
-    def resume(self, diary_id: str) -> DiaryUpdate:
-        diary = self.get(diary_id)
-        if diary.status != "adjourned": raise ValueError("only an adjourned case can be resumed")
-        previous = diary.hearings[-1]
-        diary.hearings.append(Hearing(number=previous.number + 1, opened_at=_now())); diary.status = "in_hearing"
-        start = len(diary.turns); diary.turns.append(self._turn(diary, "judge", "recap", recap(diary, previous)))
-        self._save(diary); self.monitor.record("diary.resumed", diary_id=diary_id, hearing=diary.hearings[-1].number)
-        return DiaryUpdate(diary=diary, new_turns=diary.turns[start:])
+    async def resume(self, diary_id: str) -> DiaryUpdate:
+        await self.settle(diary_id)  # the recap lists the register, so it must be complete
+        async with self._lock(diary_id):
+            diary = self.get(diary_id)
+            if diary.status != "adjourned": raise ValueError("only an adjourned case can be resumed")
+            previous = diary.hearings[-1]
+            diary.hearings.append(Hearing(number=previous.number + 1, opened_at=_now())); diary.status = "in_hearing"
+            start = len(diary.turns); diary.turns.append(self._turn(diary, "judge", "recap", recap(diary, previous)))
+            self._save(diary); self.monitor.record("diary.resumed", diary_id=diary_id, hearing=diary.hearings[-1].number)
+            return DiaryUpdate(diary=diary, new_turns=diary.turns[start:])
 
 
 def create_diary_router(store: DiaryStore) -> APIRouter:
     router = APIRouter(prefix="/diaries", tags=["case diary"])
 
-    def load(call):
-        try: return call()
+    async def guarded(operation):
+        try: return await operation()
         except KeyError: raise HTTPException(404, "Case diary not found")
         except ValueError as exc: raise HTTPException(409, str(exc))
+
+    async def read(diary_id: str) -> CaseDiary: return store.get(diary_id)
 
     @router.post("", response_model=CaseDiary)
     async def create(body: CreateDiaryRequest) -> CaseDiary: return store.create(body.user_side)
@@ -213,18 +287,17 @@ def create_diary_router(store: DiaryStore) -> APIRouter:
     async def list_diaries() -> list[DiarySummary]: return store.list()
 
     @router.get("/{diary_id}", response_model=CaseDiary)
-    async def get(diary_id: str) -> CaseDiary: return load(lambda: store.get(diary_id))
+    async def get(diary_id: str, wait: bool = False) -> CaseDiary:
+        """wait=true returns only once the argument register includes every turn so far."""
+        return await guarded(lambda: store.settle(diary_id) if wait else read(diary_id))
 
     @router.post("/{diary_id}/turns", response_model=DiaryUpdate)
-    async def submit(diary_id: str, body: SubmitTurnRequest) -> DiaryUpdate:
-        try: return await store.submit(diary_id, body)
-        except KeyError: raise HTTPException(404, "Case diary not found")
-        except ValueError as exc: raise HTTPException(409, str(exc))
+    async def submit(diary_id: str, body: SubmitTurnRequest) -> DiaryUpdate: return await guarded(lambda: store.submit(diary_id, body))
 
     @router.post("/{diary_id}/adjourn", response_model=CaseDiary)
-    async def adjourn(diary_id: str, body: AdjournRequest) -> CaseDiary: return load(lambda: store.adjourn(diary_id, body.note))
+    async def adjourn(diary_id: str, body: AdjournRequest) -> CaseDiary: return await guarded(lambda: store.adjourn(diary_id, body.note))
 
     @router.post("/{diary_id}/resume", response_model=DiaryUpdate)
-    async def resume(diary_id: str) -> DiaryUpdate: return load(lambda: store.resume(diary_id))
+    async def resume(diary_id: str) -> DiaryUpdate: return await guarded(lambda: store.resume(diary_id))
 
     return router

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any
@@ -106,6 +107,15 @@ class ScriptedClient(LLMClient):
             )])
         elif schema is StateReplyData:
             data = StateReplyData(speaker="state_counsel", argument_id="cumulative_subject_to_links")
+        elif schema.__name__ == "RegisterExtractionData":
+            # Deterministic demo indexing: the first substantive sentence, filed under the issue sharing most words.
+            words = lambda text: set(re.findall(r"[a-z]{4,}", text.casefold()))
+            first = next((item for item in payload["sentences"] if len(item["text"]) >= 40), None)
+            arguments = []
+            if first:
+                issue = max(payload["issues"], key=lambda item: len(words(item["question"]) & words(first["text"])))
+                arguments.append({"sentences": [first["n"]], "issue_id": issue["id"], "responds_to": []})
+            data = schema.model_validate({"arguments": arguments})
         elif schema is WitnessReplyData:
             passages = payload["retrieved_passages"]
             identification = next((item for item in passages if item["reference_id"] == "record.identification"), None)

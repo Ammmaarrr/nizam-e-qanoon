@@ -183,6 +183,25 @@ class CasePacket:
             raise PacketError("legal citations must use only packet authority markers")
         return text, authority_ids
 
+    def mark_statute_sections(self, text: str) -> str:
+        """Case-diary only (the frozen study keeps strict validation): rewrite a bare "section 161 CrPC" / "Article 122
+        QSO" as its packet marker when the number belongs to exactly one statute authority; anything else is left for
+        normalize_reply to reject as before."""
+        owners: dict[str, set[str]] = {}
+        for authority_id in self.authorities:
+            if authority_id.startswith("SC-"):
+                continue  # case-law ids carry years, not section numbers
+            for number in re.findall(r"\d+", authority_id):
+                owners.setdefault(number, set()).add(authority_id)
+        statute = r"(?:\s+(?:of\s+the\s+)?(?:CrPC|Cr\.\s?P\.\s?C\.?|PPC|P\.\s?P\.\s?C\.?|QSO|Qanun-e-Shahadat(?:\s+Order)?|Code\s+of\s+Criminal\s+Procedure|Pakistan\s+Penal\s+Code))?"
+        pattern = rf"\b(?:sections?|ss?\.|articles?|arts?\.)\s*(\d+)(?:\(\w+\))*(?:\s*(?:,|and|-|to)\s*\d+(?:\(\w+\))*)*{statute}"
+
+        def replace(match: re.Match[str]) -> str:
+            candidates = owners.get(match.group(1), set())
+            return f"[{next(iter(candidates))}]" if len(candidates) == 1 else match.group(0)
+
+        return re.sub(pattern, replace, text, flags=re.I)
+
     def validate_reply(self, text: str, authority_ids: list[str]) -> None:
         normalized, derived_ids = self.normalize_reply(text)
         if normalized != text or derived_ids != authority_ids:

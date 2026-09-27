@@ -15,6 +15,7 @@ from .models import AgentReply, AgentReplyData, Authority, Readiness, Scorecard,
 from .monitoring import ExecutionMonitor
 from .packet import CasePacket, PacketError
 from .diary import DiaryStore, create_diary_router
+from .register import ArgumentRegister
 from .trial import TrialStore, create_trial_router
 from .voice import LocalVoiceService, create_voice_router
 
@@ -78,6 +79,10 @@ def _prompt_payload(
             + " The response text must not equal, repeat, or merely paraphrase latest_student_submission."
         ),
     }
+    if body.case_memory is not None:
+        payload["case_memory"] = body.case_memory
+        payload["mandatory_action"] += (" Use case_memory: engage with arguments still marked unanswered and never contradict a "
+                                        "recorded concession; refer to arguments by their claim, not by id.")
     if is_state_counsel:
         payload["allowed_state_arguments"] = [
             {"id": item["id"], "when_to_use": item["when_to_use"]}
@@ -96,7 +101,9 @@ def _prompt_payload(
                 "generation",
                 "mandatory_action",
                 "allowed_state_arguments",
+                "case_memory",
             )
+            if key in payload
         }
     return prompt, payload
 
@@ -210,7 +217,10 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
                 text, authority_ids = packet.render_state_reply(data.argument_id)
             else:
                 data = AgentReplyData.model_validate(result.data)
-                text, authority_ids = packet.normalize_reply(data.text)
+                # Case-diary turns (they carry case_memory) accept a bare "section 161" that resolves to one packet
+                # statute; the frozen study keeps its strict marker-only validation.
+                raw = packet.mark_statute_sections(data.text) if body.case_memory is not None else data.text
+                text, authority_ids = packet.normalize_reply(raw)
                 monitor.record("appellate.reply.normalized", round=body.round, response_characters=len(text), authority_ids=authority_ids)
             reply = AgentReply(
                 speaker=data.speaker,
@@ -234,7 +244,8 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
     async def respond(body: SessionRequest) -> AgentReply:
         return await generate_reply(body)
 
-    application.include_router(create_diary_router(DiaryStore(settings.trial_runtime_dir / "diaries", generate_reply, monitor)))
+    register = ArgumentRegister(packet, client, monitor, (settings.prompt_dir / "register_v1.txt").read_text(encoding="utf-8"))
+    application.include_router(create_diary_router(DiaryStore(settings.trial_runtime_dir / "diaries", generate_reply, monitor, register)))
 
     @application.post("/session/scorecard", response_model=Scorecard)
     async def scorecard(body: SessionRequest, request: Request) -> Scorecard:

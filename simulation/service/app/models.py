@@ -31,6 +31,8 @@ class SessionRequest(BaseModel):
     round: RoundId
     transcript: list[TranscriptTurn] = Field(max_length=60)
     prompt_version: Literal["judge_v0", "judge_v1", "state_v1"]
+    # Case-diary memory (argument register, concessions). Absent for the frozen study, whose payload is unchanged.
+    case_memory: dict | None = None
 
     @field_validator("prompt_version")
     @classmethod
