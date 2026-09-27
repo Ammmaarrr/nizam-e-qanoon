@@ -107,6 +107,20 @@ class ScriptedClient(LLMClient):
             )])
         elif schema is StateReplyData:
             data = StateReplyData(speaker="state_counsel", argument_id="cumulative_subject_to_links")
+        elif schema.__name__ == "ReasonsData":
+            # Deterministic demo reasons: each finding restated from its recorded basis.
+            data = schema.model_validate({"paragraphs": [
+                {"issue_id": finding["issue_id"],
+                 "text": " ".join([f"({item['id']})" for item in finding["basis_arguments"]]
+                                  + [finding["recorded_reason"] or "No supported submission moved this issue during the hearing."])}
+                for finding in payload["findings"]]})
+        elif schema.__name__ == "IssueJudgement":
+            # Deterministic demo assessment: a supported appellant argument shows a gap; the State never proves past the limits.
+            issue, arguments = payload["issue"], payload["arguments"]
+            appellant = bool(arguments) and arguments[0]["side"] == "appellant"
+            limit = (issue["evidentiary_limits"] or [issue["question"]])[0]
+            data = schema.model_validate({"answer": appellant, "argument_ids": [item["id"] for item in arguments],
+                                          "reason": f"On the fixed record: {limit}" if appellant else "The record's limits remain."})
         elif schema.__name__ == "RegisterExtractionData":
             # Deterministic demo indexing: the first substantive sentence, filed under the issue sharing most words.
             words = lambda text: set(re.findall(r"[a-z]{4,}", text.casefold()))

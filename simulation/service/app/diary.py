@@ -20,7 +20,9 @@ from pydantic import BaseModel, Field, field_validator
 
 from .models import AgentReply, RoundId, SessionRequest, Side, Speaker, TranscriptTurn
 from .monitoring import ExecutionMonitor
+from .issues import BenchQuestion, IssueAssessor, IssueState, issue_memory, pending_direction
 from .register import ArgumentEntry, ArgumentRegister, Concession, case_memory
+from .verdict import Verdict, VerdictWriter
 
 ROUNDS: list[RoundId] = ["opening", "grounds", "bench", "response_rebuttal", "closing_order"]
 ROUND_LABELS = {"opening": "opening submissions", "grounds": "grounds of appeal", "bench": "questions from the bench",
@@ -57,13 +59,16 @@ class CaseDiary(BaseModel):
     diary_id: str
     case_id: Literal["ahmed_appeal"] = "ahmed_appeal"
     user_side: Side
-    status: Literal["in_hearing", "adjourned", "arguments_closed"] = "in_hearing"
+    status: Literal["in_hearing", "adjourned", "arguments_closed", "decided"] = "in_hearing"
     round: RoundId = "opening"
     hearings: list[Hearing]
     turns: list[DiaryTurn] = []
     arguments: list[ArgumentEntry] = []
     concessions: list[Concession] = []
     indexed_turns: list[int] = []  # counsel turns already on the argument register
+    issues: list[IssueState] = []
+    bench_questions: list[BenchQuestion] = []
+    verdict: Verdict | None = None
     created_at: str
     updated_at: str
 
@@ -109,14 +114,6 @@ def _shorten(text: str, limit: int) -> str:
     return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
 
 
-def _pending_direction(text: str) -> str | None:
-    """The bench's last question, or failing that its direction to counsel ("Counsel, identify ...")."""
-    sentences = [sentence.strip() for sentence in re.split(r"(?<=[.?!])\s+", text) if sentence.strip()]
-    questions = [sentence for sentence in sentences if sentence.endswith("?")]
-    if questions: return questions[-1]
-    return next((sentence for sentence in sentences if sentence.startswith("Counsel,")), None)
-
-
 def recap(diary: CaseDiary, previous: Hearing) -> str:
     """Deterministic recap from the stored record only (no model call, so nothing can be invented)."""
     last_submission = next((turn.text for turn in reversed(diary.turns) if turn.speaker == "student"), None)
@@ -124,22 +121,33 @@ def recap(diary: CaseDiary, previous: Hearing) -> str:
     opened = (previous.closed_at or previous.opened_at)[:10]
     parts = [f"Hearing {len(diary.hearings)}. When the Court last rose on {opened}, the appeal was at the stage of {ROUND_LABELS[diary.round]}."]
     if last_submission: parts.append(f"Learned counsel had submitted: “{_shorten(last_submission, 220)}”")
-    pending = _pending_direction(last_judge) if last_judge else None
-    if pending: parts.append(f"The Court's {'question' if pending.endswith('?') else 'direction'} remains pending: “{pending}”")
+    open_questions = [question for question in diary.bench_questions if question.status == "open"]
+    if open_questions:
+        for question in open_questions[-2:]:
+            kind = "question" if question.text.endswith("?") else "direction"
+            parts.append(f"The Court's {kind} on {question.issue_id.replace('_', ' ')} remains pending: “{question.text}”")
+    elif not diary.bench_questions:  # diaries from before bench notes
+        pending = pending_direction(last_judge) if last_judge else None
+        if pending: parts.append(f"The Court's {'question' if pending.endswith('?') else 'direction'} remains pending: “{pending}”")
     if previous.adjournment_note: parts.append(f"The matter was adjourned {previous.adjournment_note.rstrip('.')}.")
     open_arguments = [entry for entry in diary.arguments if entry.status == "unanswered"]
     if open_arguments:
         listed = "; ".join(f"{entry.id} ({entry.issue_id.replace('_', ' ')}): {_shorten(entry.claim, 90)}" for entry in open_arguments[-3:])
         parts.append(f"Unanswered submissions on record: {listed}.")
     if diary.concessions: parts.append(f"{len(diary.concessions)} concession(s) are recorded and bind the party that made them.")
+    assessed = [issue for issue in diary.issues if issue.status != "open"]
+    if assessed:
+        labels = {"established": "established", "not_established": "not established"}
+        parts.append("On the issues so far: " + "; ".join(f"{issue.issue_id.replace('_', ' ')}: {labels[issue.status]}" for issue in assessed) + ".")
     parts.append("Counsel may continue.")
     return " ".join(parts)
 
 
 class DiaryStore:
-    def __init__(self, directory: Path, reply: Reply, monitor: ExecutionMonitor, register: ArgumentRegister) -> None:
+    def __init__(self, directory: Path, reply: Reply, monitor: ExecutionMonitor, register: ArgumentRegister, assessor: IssueAssessor,
+                 writer: VerdictWriter) -> None:
         self.directory = directory; self.directory.mkdir(parents=True, exist_ok=True)
-        self.reply = reply; self.monitor = monitor; self.register = register
+        self.reply = reply; self.monitor = monitor; self.register = register; self.assessor = assessor; self.writer = writer
         self.locks: dict[str, asyncio.Lock] = {}; self.pending: dict[str, asyncio.Task] = {}
 
     def _path(self, diary_id: str) -> Path:
@@ -149,7 +157,9 @@ class DiaryStore:
     def get(self, diary_id: str) -> CaseDiary:
         path = self._path(diary_id)
         if not path.is_file(): raise KeyError(diary_id)
-        return CaseDiary.model_validate_json(path.read_text(encoding="utf-8"))
+        diary = CaseDiary.model_validate_json(path.read_text(encoding="utf-8"))
+        self.assessor.ensure_issues(diary)  # diaries from before the issue record get every issue as "open"
+        return diary
 
     def _save(self, diary: CaseDiary) -> None:
         diary.updated_at = _now(); path = self._path(diary.diary_id); temporary = path.with_suffix(".tmp")
@@ -167,7 +177,7 @@ class DiaryStore:
     def create(self, user_side: Side) -> CaseDiary:
         now = _now()
         diary = CaseDiary(diary_id=uuid4().hex, user_side=user_side, hearings=[Hearing(number=1, opened_at=now)], created_at=now, updated_at=now)
-        self._save(diary); self.monitor.record("diary.created", diary_id=diary.diary_id, user_side=user_side)
+        self.assessor.ensure_issues(diary); self._save(diary); self.monitor.record("diary.created", diary_id=diary.diary_id, user_side=user_side)
         return diary
 
     def _turn(self, diary: CaseDiary, speaker: Speaker, kind: str, text: str, citations: list[str] | None = None) -> DiaryTurn:
@@ -176,8 +186,9 @@ class DiaryStore:
     async def _ask(self, diary: CaseDiary, prompt_version: str) -> DiaryTurn:
         window = [TranscriptTurn(speaker=turn.speaker, text=turn.text) for turn in diary.turns[-MODEL_WINDOW:]]
         reply = await self.reply(SessionRequest(case_id=diary.case_id, user_side=diary.user_side, round=diary.round, transcript=window,
-                                                prompt_version=prompt_version, case_memory=case_memory(diary)))
-        return self._turn(diary, reply.speaker, "reply", reply.text, [citation.id for citation in reply.citations])
+                                                prompt_version=prompt_version, case_memory={**case_memory(diary), **issue_memory(diary)}))
+        text = reply.text.replace("**", "")  # the local model sometimes bolds words in Markdown; the courtroom shows plain speech
+        return self._turn(diary, reply.speaker, "reply", text, [citation.id for citation in reply.citations])
 
     # ---- register indexing ------------------------------------------------------------------------------------------
     # Indexing a submission is a model call about as slow as a judge reply on modest hardware, so counsel gets the judge's
@@ -192,7 +203,10 @@ class DiaryStore:
         return [index for index, turn in enumerate(diary.turns) if turn.speaker in ("student", "state_counsel") and index not in diary.indexed_turns]
 
     async def _index(self, diary: CaseDiary, turn_index: int) -> None:
-        await self.register.index_turn(diary, turn_index); diary.indexed_turns.append(turn_index)
+        arguments, _ = await self.register.index_turn(diary, turn_index)
+        self.assessor.mark_answered(diary, arguments)
+        await self.assessor.assess(diary, arguments, turn_index)
+        diary.indexed_turns.append(turn_index)
 
     async def settle(self, diary_id: str) -> CaseDiary:
         """Wait for background indexing, then index anything still missing (e.g. after a restart); returns the diary."""
@@ -226,12 +240,13 @@ class DiaryStore:
         async with self._lock(diary_id):
             diary = self.get(diary_id)
             if diary.status == "adjourned": raise ValueError("the case is adjourned; resume it before submitting")
-            if diary.status == "arguments_closed": raise ValueError("arguments are closed in this case")
+            if diary.status in ("arguments_closed", "decided"): raise ValueError("arguments are closed in this case")
             # Work on the loaded copy; nothing is saved unless every judge / State-counsel call succeeds.
             start, arguments_before, concessions_before = len(diary.turns), len(diary.arguments), len(diary.concessions)
             diary.turns.append(self._turn(diary, "student", "submission", request.text))
             submission = len(diary.turns) - 1
             diary.turns.append(await self._ask(diary, "judge_v1"))
+            self.assessor.record_question(diary, len(diary.turns) - 1)
             if request.advance:
                 if diary.round == ROUNDS[-1]: diary.status = "arguments_closed"
                 else:
@@ -269,6 +284,18 @@ class DiaryStore:
             self._save(diary); self.monitor.record("diary.resumed", diary_id=diary_id, hearing=diary.hearings[-1].number)
             return DiaryUpdate(diary=diary, new_turns=diary.turns[start:])
 
+    async def deliver_verdict(self, diary_id: str) -> CaseDiary:
+        """Decide the appeal once arguments are closed: rules over the complete issue record, then reasons."""
+        await self.settle(diary_id)  # the verdict must see every argument and issue change
+        async with self._lock(diary_id):
+            diary = self.get(diary_id)
+            if diary.verdict is not None: return diary  # delivered once; asking again returns the same judgment
+            if diary.status != "arguments_closed": raise ValueError("the verdict is delivered only after closing submissions")
+            if self.writer.rules is None: raise ValueError(f"no decision rules are configured for case {diary.case_id}")
+            diary.verdict = await self.writer.deliver(diary); diary.status = "decided"
+            self._save(diary)
+            return diary
+
 
 def create_diary_router(store: DiaryStore) -> APIRouter:
     router = APIRouter(prefix="/diaries", tags=["case diary"])
@@ -296,6 +323,9 @@ def create_diary_router(store: DiaryStore) -> APIRouter:
 
     @router.post("/{diary_id}/adjourn", response_model=CaseDiary)
     async def adjourn(diary_id: str, body: AdjournRequest) -> CaseDiary: return await guarded(lambda: store.adjourn(diary_id, body.note))
+
+    @router.post("/{diary_id}/verdict", response_model=CaseDiary)
+    async def verdict(diary_id: str) -> CaseDiary: return await guarded(lambda: store.deliver_verdict(diary_id))
 
     @router.post("/{diary_id}/resume", response_model=DiaryUpdate)
     async def resume(diary_id: str) -> DiaryUpdate: return await guarded(lambda: store.resume(diary_id))

@@ -15,7 +15,9 @@ from .models import AgentReply, AgentReplyData, Authority, Readiness, Scorecard,
 from .monitoring import ExecutionMonitor
 from .packet import CasePacket, PacketError
 from .diary import DiaryStore, create_diary_router
+from .issues import IssueAssessor
 from .register import ArgumentRegister
+from .verdict import DecisionRules, VerdictWriter
 from .trial import TrialStore, create_trial_router
 from .voice import LocalVoiceService, create_voice_router
 
@@ -83,6 +85,9 @@ def _prompt_payload(
         payload["case_memory"] = body.case_memory
         payload["mandatory_action"] += (" Use case_memory: engage with arguments still marked unanswered and never contradict a "
                                         "recorded concession; refer to arguments by their claim, not by id.")
+        if "issues" in body.case_memory:
+            payload["mandatory_action"] += (" Do not repeat a question listed in open_bench_questions; aim your closing question at the "
+                                            "most important issue whose status is still open.")
     if is_state_counsel:
         payload["allowed_state_arguments"] = [
             {"id": item["id"], "when_to_use": item["when_to_use"]}
@@ -245,7 +250,11 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
         return await generate_reply(body)
 
     register = ArgumentRegister(packet, client, monitor, (settings.prompt_dir / "register_v1.txt").read_text(encoding="utf-8"))
-    application.include_router(create_diary_router(DiaryStore(settings.trial_runtime_dir / "diaries", generate_reply, monitor, register)))
+    rules = DecisionRules.load(settings.decision_rules_dir, packet)
+    assessor = IssueAssessor(packet, client, monitor, register, (settings.prompt_dir / "issues_v1.txt").read_text(encoding="utf-8"),
+                             rules.material_issues if rules else None)
+    writer = VerdictWriter(packet, client, monitor, rules, (settings.prompt_dir / "verdict_v1.txt").read_text(encoding="utf-8"))
+    application.include_router(create_diary_router(DiaryStore(settings.trial_runtime_dir / "diaries", generate_reply, monitor, register, assessor, writer)))
 
     @application.post("/session/scorecard", response_model=Scorecard)
     async def scorecard(body: SessionRequest, request: Request) -> Scorecard:
