@@ -8,7 +8,7 @@ from typing import Any
 import httpx
 from pydantic import BaseModel, ValidationError
 
-from .models import AgentReplyData, ScoreItem, ScorecardData, StateReplyData
+from .models import AgentReplyData, ConsistencyCheckData, ScoreItem, ScorecardData, StateReplyData, WitnessReplyData
 
 
 class LLMUnavailable(RuntimeError):
@@ -106,6 +106,16 @@ class ScriptedClient(LLMClient):
             )])
         elif schema is StateReplyData:
             data = StateReplyData(speaker="state_counsel", argument_id="cumulative_subject_to_links")
+        elif schema is WitnessReplyData:
+            passages = payload["retrieved_passages"]
+            identification = next((item for item in passages if item["reference_id"] == "record.identification"), None)
+            if identification:
+                data = WitnessReplyData(answer="I saw a man of Ahmed's general build leaving the building, but the poor lighting prevented me from identifying his face.", answerable=True, record_refs=["record.identification"])
+            else:
+                data = WitnessReplyData(answer="The agreed record does not establish the requested fact.", answerable=False, record_refs=[passages[0]["reference_id"]])
+        elif schema is ConsistencyCheckData:
+            # Scripted mode is a deterministic demo, not a live consistency check - never flags.
+            data = ConsistencyCheckData(contradicts=False, explanation="")
         else:
             actor = "state_counsel" if payload["prompt_version"] == "state_v1" else "judge"
             if actor == "state_counsel":

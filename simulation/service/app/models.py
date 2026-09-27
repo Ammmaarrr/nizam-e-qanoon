@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 RoundId = Literal["opening", "grounds", "bench", "response_rebuttal", "closing_order"]
 Side = Literal["appellant", "state"]
+Difficulty = Literal["low", "medium", "hard"]
 Speaker = Literal["student", "judge", "state_counsel"]
 StateArgumentId = Literal["motive_and_timing", "identification_weight", "cumulative_subject_to_links"]
 
@@ -37,11 +38,27 @@ class SessionRequest(BaseModel):
         return value
 
 
+class CreateSessionRequest(BaseModel):
+    difficulty: Difficulty = "medium"
+
+
 class Citation(BaseModel):
     id: str
     title: str
     citation: str
     source_url: str
+
+
+class Authority(BaseModel):
+    id: str
+    title: str
+    citation: str
+    proposition: str
+
+
+class ConsistencyCheckData(BaseModel):
+    contradicts: bool
+    explanation: str = Field(default="", max_length=300)
 
 
 class AgentReplyData(BaseModel):
@@ -58,6 +75,20 @@ class StateReplyData(BaseModel):
     argument_id: StateArgumentId = Field(
         description="Select exactly one ID from allowed_state_arguments; the server renders its packet-authored text.",
     )
+
+
+class WitnessReplyData(BaseModel):
+    answer: str = Field(min_length=1, max_length=700)
+    answerable: bool
+    record_refs: list[str] = Field(min_length=1, max_length=3)
+
+    @field_validator("answer")
+    @classmethod
+    def concise_answer(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("answer cannot be blank")
+        return value
 
 
 class AgentReply(BaseModel):
@@ -111,7 +142,7 @@ class Readiness(BaseModel):
     detail: str
 
 
-ActionType = Literal["CALL_WITNESS", "ASK_QUESTION", "OBJECT", "PRESENT_EVIDENCE", "EXAMINE_EVIDENCE", "END_EXAMINATION", "SUBMIT_CLOSING"]
+ActionType = Literal["CALL_WITNESS", "ASK_QUESTION", "OBJECTION", "PRESENT_EVIDENCE", "EXAMINE_EVIDENCE", "END_EXAMINATION", "SUBMIT_CLOSING", "PRESENT_CUSTOM_EXHIBIT"]
 
 
 class PlayerAction(BaseModel):
@@ -119,6 +150,9 @@ class PlayerAction(BaseModel):
     text: str | None = Field(default=None, max_length=2000)
     subtype: str | None = Field(default=None, max_length=64)
     evidence_id: str | None = Field(default=None, max_length=64)
+    # PRESENT_CUSTOM_EXHIBIT only: the filename the player picked from the CaseUploads folder.
+    # Only the name travels here - the file's bytes/content are never read or transmitted.
+    filename: str | None = Field(default=None, max_length=260)
 
     @field_validator("text")
     @classmethod
@@ -139,14 +173,25 @@ class EvidenceItem(BaseModel):
     kind: Literal["document", "image", "video"]
     summary: str
     metadata: dict[str, str]
+    metadata_text: str = ""
     inspected: bool = False
     presented: bool = False
+
+
+class CustomExhibit(BaseModel):
+    filename: str
+    caption: str
 
 
 class Objective(BaseModel):
     id: str
     text: str
     complete: bool
+
+
+class PerformanceMetric(BaseModel):
+    category: str
+    score: int
 
 
 class ActionOption(BaseModel):
@@ -158,6 +203,7 @@ class ActionOption(BaseModel):
 class TrialState(BaseModel):
     session_id: str
     case_id: str
+    difficulty: Difficulty = "medium"
     stage: str
     current_turn: Literal["player", "court"]
     available_actions: list[ActionOption]
@@ -165,5 +211,15 @@ class TrialState(BaseModel):
     evidence: list[EvidenceItem]
     witness_state: str
     score: int
+    performance: list[PerformanceMetric]
     events: list[TrialEvent]
+    history: list[TrialEvent] = Field(default_factory=list)
+    history_truncated: bool = False
     feedback: TrialEvent | None = None
+    scored_actions: list[str] = Field(default_factory=list)
+    # Every answerable witness reply, oldest first - the basis the consistency check compares a new
+    # answer against. Not shown to the player directly; the Hearing Transcript already shows this.
+    witness_answer_log: list[str] = Field(default_factory=list)
+    witness_flagged: bool = False
+    witness_flag_reason: str | None = None
+    custom_exhibits: list[CustomExhibit] = Field(default_factory=list)

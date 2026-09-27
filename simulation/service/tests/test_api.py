@@ -1,12 +1,17 @@
+import copy
+import json
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
+from show_monitor import verify
 
 from service.app.config import SIMULATION_ROOT, Settings
 from service.app.llm import LLMClient, LLMUnavailable, _google_schema
 from service.app.main import SCRIPTED_BANNER, _prompt_payload, create_app
 from service.app.models import SessionRequest
 from service.app.packet import CasePacket
+from service.app.voice import LocalVoiceService
 
 
 REQUEST = {
@@ -57,6 +62,25 @@ def test_voice_stt_requires_the_unity_wav_contract_before_loading_a_model():
     with TestClient(create_app(settings=Settings(llm_mode="scripted"))) as client:
         response = client.post("/voice/stt", content=b"not wav", headers={"content-type": "text/plain"})
     assert response.status_code == 415
+
+
+@pytest.mark.parametrize("voice", ["en_US-lessac-medium", "en_US-amy-medium", "en_US-ryan-medium"])
+def test_voice_tts_returns_wav_for_every_configured_voice(monkeypatch, voice):
+    received = []
+
+    def synthesize(self, request):
+        received.append(request.voice)
+        return b"RIFFvoice-contract"
+
+    monkeypatch.setattr(LocalVoiceService, "synthesize", synthesize)
+    with TestClient(create_app(settings=Settings(llm_mode="scripted", voice_enabled=True))) as client:
+        response = client.post("/voice/tts", json={
+            "characterId": "judge_01", "voice": voice, "language": "en-PK", "text": "Counsel, proceed."
+        })
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "audio/wav"
+    assert response.content == b"RIFFvoice-contract"
+    assert received == [voice]
 
 
 def test_live_failure_is_visible_and_never_scripted():
@@ -141,3 +165,58 @@ def test_scripted_state_response_is_rendered_from_packet_argument():
     assert data["text"].startswith("The State submits")
     assert "cannot mutually convert an unproved link into proof" in data["text"]
     assert [citation["id"] for citation in data["citations"]] == ["SC-NAVEED-2021"]
+
+
+def test_runtime_monitor_records_courtroom_and_voice_events(tmp_path, monkeypatch):
+    monkeypatch.setattr(LocalVoiceService, "transcribe", lambda self, audio: "I heard the witness clearly")
+    settings = Settings(
+        llm_mode="scripted",
+        voice_enabled=True,
+        trial_runtime_dir=tmp_path / "trial",
+        monitor_dir=tmp_path / "monitor",
+        monitor_hmac_key="test-monitor-signing-key",
+    )
+    with TestClient(create_app(settings=settings)) as client:
+        assert client.post("/session/respond", json=REQUEST).status_code == 200
+        session_id = client.post("/sessions").json()["session_id"]
+        assert client.post(f"/sessions/{session_id}/actions", json={"type": "EXAMINE_EVIDENCE", "evidence_id": "cdr"}).status_code == 200
+        assert client.post("/voice/stt", content=b"RIFF", headers={"content-type": "audio/wav"}).status_code == 200
+
+    log = next((tmp_path / "monitor").glob("courtroom-*.jsonl"))
+    entries = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+    assert verify([entry.copy() for entry in entries], "test-monitor-signing-key") is True
+    altered_entries = copy.deepcopy(entries)
+    next(entry for entry in altered_entries if entry["event"] == "packet.loaded")["case_id"] = "altered_case"
+    with pytest.raises(AssertionError, match="event content has changed"):
+        verify(altered_entries, "test-monitor-signing-key")
+    with pytest.raises(AssertionError, match="HMAC signature is invalid"):
+        verify([entry.copy() for entry in entries], "wrong-monitor-signing-key")
+    events = {entry["event"] for entry in entries}
+    assert {
+        "service.started", "http.started", "http.completed", "appellate.response.received",
+        "appellate.prompt.built", "appellate.generation.started", "appellate.generation.completed",
+        "appellate.reply.normalized", "appellate.response.completed", "trial.action.received",
+        "trial.action.validated", "trial.action.completed", "trial.persistence.completed",
+        "voice.listen.started", "voice.listen.transcription.started", "voice.listen.completed", "service.stopped",
+    } <= events
+    assert "text" not in next(entry for entry in entries if entry["event"] == "voice.listen.completed")
+    response_events = [entry for entry in entries if entry["event"].startswith("appellate.")]
+    assert len({entry["request_id"] for entry in response_events}) == 1
+
+
+def test_authority_lookup_returns_real_packet_text():
+    settings = Settings(llm_mode="scripted")
+    with TestClient(create_app(settings=settings)) as client:
+        response = client.get("/cases/ahmed_appeal/authorities/SC-NAVEED-2021")
+        assert response.status_code == 200
+        body = response.json()
+        assert body["id"] == "SC-NAVEED-2021"
+        assert body["title"] and body["citation"] and body["proposition"]
+        assert response.json() != {"id": "SC-NAVEED-2021", "title": "", "citation": "", "proposition": ""}
+
+
+def test_authority_lookup_rejects_unknown_id_and_case():
+    settings = Settings(llm_mode="scripted")
+    with TestClient(create_app(settings=settings)) as client:
+        assert client.get("/cases/ahmed_appeal/authorities/NOT-A-REAL-ID").status_code == 404
+        assert client.get("/cases/some_other_case/authorities/SC-NAVEED-2021").status_code == 404

@@ -7,7 +7,7 @@ from typing import get_args
 
 import yaml
 
-from .models import Citation, RoundId, StateArgumentId
+from .models import Authority, Citation, RoundId, StateArgumentId
 
 
 class PacketError(RuntimeError):
@@ -104,6 +104,13 @@ class CasePacket:
                 for item in sorted(authority_ids)
             ],
         }
+
+    def authority(self, authority_id: str) -> Authority:
+        try:
+            entry = self.authorities[authority_id]
+        except KeyError as exc:
+            raise PacketError(f"unknown authority id: {authority_id}") from exc
+        return Authority(**{key: entry[key] for key in Authority.model_fields})
 
     def citations(self, authority_ids: list[str]) -> list[Citation]:
         unknown = set(authority_ids) - self.authorities.keys()
