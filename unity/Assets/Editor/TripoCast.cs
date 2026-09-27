@@ -21,6 +21,18 @@ namespace NizamEQanoon.Unity.Editor
             foreach (var path in AssetDatabase.FindAssets("Rigged t:Model", new[] { "Assets/Art/Characters" }).Select(AssetDatabase.GUIDToAssetPath))
             {
                 if (!path.EndsWith("Rigged.fbx") || !(AssetImporter.GetAtPath(path) is ModelImporter importer)) continue;
+                // Re-exporting a role from a different Tripo copy (e.g. its HD re-texture) renames the rig root, so the
+                // saved Humanoid description names bones that no longer exist and avatar creation fails. Start that
+                // model over from automatic mapping and its own takes.
+                var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                var bones = model == null ? null : new HashSet<string>(model.GetComponentsInChildren<Transform>(true).Select(t => t.name));
+                var skeleton = importer.humanDescription.skeleton;
+                if (bones != null && skeleton != null && skeleton.Skip(1).Any(bone => !bones.Contains(bone.name)))
+                {
+                    importer.humanDescription = new HumanDescription(); importer.autoGenerateAvatarMappingIfUnspecified = true;
+                    importer.clipAnimations = new ModelImporterClipAnimation[0]; importer.SaveAndReimport();
+                    Debug.Log($"{path}: rig changed since the last import; Humanoid mapping regenerated.");
+                }
                 var changed = importer.animationType != ModelImporterAnimationType.Human;
                 importer.animationType = ModelImporterAnimationType.Human; importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
                 var clips = importer.clipAnimations.Length > 0 ? importer.clipAnimations : importer.defaultClipAnimations;

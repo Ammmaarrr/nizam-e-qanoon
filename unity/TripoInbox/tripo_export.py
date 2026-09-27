@@ -59,16 +59,33 @@ ADVOCATES = {"Prosecutor", "DefenceLawyer"}
 
 def advocate_dress(path):
     """Pakistani advocates' court dress: grey suit -> black coat, maroon tie -> black tie (shirt and skin untouched)."""
-    import colorsys
-    image = bpy.data.images.load(path); px = list(image.pixels); changed = 0
-    for i in range(0, len(px), 4):
-        h, s, v = colorsys.rgb_to_hsv(px[i], px[i + 1], px[i + 2])
-        if s < 0.18 and v < 0.5: v2 = v * 0.42
-        elif (h > 0.92 or h < 0.03) and s > 0.35 and v < 0.45: v2 = v * 0.35; s *= 0.2
-        else: continue
-        px[i], px[i + 1], px[i + 2] = colorsys.hsv_to_rgb(h, s * 0.6, v2); changed += 1
-    image.pixels = px; image.save(); bpy.data.images.remove(image)
-    print("DRESSED", path, changed)
+    # Soft thresholds (texture_ops): a hard per-pixel cut left speckled dark blotches on faces and hair edges.
+    import numpy as np
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from texture_ops import advocate_dress as dress
+    image = bpy.data.images.load(path); w, h = image.size
+    px = np.empty(w * h * 4, np.float32); image.pixels.foreach_get(px); px = px.reshape(h, w, 4)
+    px[..., :3] = dress(px[..., :3]); image.pixels.foreach_set(px.ravel()); image.save(); bpy.data.images.remove(image)
+    print("DRESSED", path)
+
+
+def unify_seam_weights(mesh):
+    """Tripo splits vertices along UV seams, and the copies can carry different skin weights, so posing pulls them
+    apart into rows of small tears (e.g. across the witness's shawl at the waist). Give every copy the averaged weights."""
+    data = mesh.data; copies = {}
+    for v in data.vertices: copies.setdefault(tuple(round(c, 5) for c in v.co), []).append(v.index)
+    unified = 0
+    for members in copies.values():
+        if len(members) < 2: continue
+        total = {}
+        for i in members:
+            for g in data.vertices[i].groups: total[g.group] = total.get(g.group, 0.0) + g.weight / len(members)
+        for i in members:
+            for g in list(data.vertices[i].groups):
+                if g.group not in total: mesh.vertex_groups[g.group].remove([i])
+            for group, weight in total.items(): mesh.vertex_groups[group].add([i], weight, 'REPLACE')
+        unified += 1
+    print("SEAMS", mesh.name, unified, "split vertices unified")
 
 
 def smooth_leg_weights(mesh, factor=0.6, repeat=6):
@@ -106,9 +123,12 @@ def main():
         if obj.type != 'ARMATURE' or obj.parent is not None: continue
         role = role_of(obj.name)
         if not role: continue
-        # Prefer the copy with the most animations; among equals, the newest send.
+        # Prefer the copy with the most animations; among equals, the newest send. (Not the sharpest texture: the
+        # defence lawyer's HD re-texture came back in a white suit, and its face kept the same baked marks.)
         score = (len(own_actions(obj)), suffix_rank(obj.name))
         if role not in chosen or score > chosen[role][0]: chosen[role] = (score, obj)
+    only = {role.strip() for role in os.environ.get("TRIPO_ROLES", "").split(",") if role.strip()}
+    if only: chosen = {role: pick for role, pick in chosen.items() if role in only}  # e.g. TRIPO_ROLES=DefenceLawyer
     report = {"actions": [a.name for a in bpy.data.actions], "characters": {}}
     for role, (_, armature) in chosen.items():
         actions = own_actions(armature)
@@ -122,7 +142,7 @@ def main():
         objects = descendants(armature)
         # Tripo's auto-weights give a hard thigh/shin boundary; seated knees then tear long garments (the judge's gown).
         # Smoothing only the leg groups spreads the bend over the knee without touching arms, hands or face.
-        for mesh in [o for o in objects if o.type == 'MESH']: smooth_leg_weights(mesh)
+        for mesh in [o for o in objects if o.type == 'MESH']: unify_seam_weights(mesh); smooth_leg_weights(mesh)
         bpy.ops.object.select_all(action='DESELECT')  # export only this character
         for obj in objects: obj.hide_set(False); obj.select_set(True)
         bpy.context.view_layer.objects.active = armature

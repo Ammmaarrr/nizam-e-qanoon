@@ -90,9 +90,9 @@ namespace NizamEQanoon.Unity
             var prosecutionView = CreateAnchor("Camera Prosecution", new Vector3(5.2f, 2.7f, -5.2f));
             var witnessView = CreateAnchor("Camera Witness", new Vector3(-5.8f, 2.8f, -3.7f));
             var accusedView = CreateAnchor("Camera Accused", new Vector3(-5.9f, 2.9f, .3f));
-            var wideView = CreateAnchor("Camera Wide Courtroom", new Vector3(0, 3.8f, -9.6f));
+            var wideView = CreateAnchor("Camera Wide Courtroom", new Vector3(0, 3.5f, -9.2f));
             var judgeFraming = CreateAnchor("Camera Focus Judge", new Vector3(0, 2.62f, 2.05f));
-            var wideFraming = CreateAnchor("Camera Focus Wide", new Vector3(0, 2.2f, 3.5f));
+            var wideFraming = CreateAnchor("Camera Focus Wide", new Vector3(0, 1.95f, 3.5f));
             var defenceFraming = CreateAnchor("Camera Focus Defence To Judge", new Vector3(-.35f, 2.18f, 4.5f));
             var backend = new BackendClient();
             var simulation = new CourtroomSimulation(backend);
@@ -327,7 +327,7 @@ namespace NizamEQanoon.Unity
                 foreach (var material in renderer.sharedMaterials)
                 {
                     if (material == null || !configured.Add(material)) continue;
-                    if (material.name.Contains("Dark_Satin_Teak")) { ApplyMaps(material, teak, teakNormal, .42f); material.SetFloat("_BumpScale", .30f); material.color = new Color(.74f, .52f, .31f); } // golden teak railings, lighter than the bench
+                    if (material.name.Contains("Dark_Satin_Teak")) { ApplyMaps(material, teak, teakNormal, .42f); material.SetFloat("_BumpScale", .30f); material.color = new Color(.74f, .52f, .31f); material.mainTextureScale = Vector2.one * 1.8f; material.SetTextureScale("_BumpMap", Vector2.one * 1.8f); } // golden teak railings, lighter than the bench; grain at furniture scale
                     else if (material.name.Contains("Dark_Aged_Bronze")) { material.SetFloat("_Metallic", .78f); material.SetFloat("_Glossiness", .46f); material.color = new Color(.32f, .19f, .075f); }
                     else if (material.name.Contains("Pale_Stone")) { ApplyMaps(material, marble, marbleNormal, .43f); material.mainTextureScale = new Vector2(.67f, .83f); material.SetTextureScale("_BumpMap", new Vector2(.67f, .83f)); material.color = new Color(.94f, .93f, .89f); }
                     else if (material.name.Contains("Warm_Cream_Plaster"))
@@ -490,12 +490,27 @@ namespace NizamEQanoon.Unity
             // Broad fill over the well; shadowless because its wide cone gives only soft, costly pew shadows.
             CreateShadowSpot("Well Spot", new Vector3(0f, 9.3f, -.6f), new Vector3(0f, 0f, 1.0f), 58f, .55f).shadows = LightShadows.None;
             CreateShadowSpot("Witness Spot", new Vector3(1.6f, 9.2f, -2.4f), new Vector3(3.8f, 1.2f, 1.5f), 36f, 1.0f);
+            // Separation lights: a cool-neutral rim from behind each principal lifts dark hair, gowns and coats off the
+            // brown woodwork without brightening the room. Narrow and shadowless.
+            CreateRimLight("Judge Rim", new Vector3(0f, 4.5f, 6.35f), new Vector3(0f, 2.55f, 5.85f), 34f, 1.1f);
+            CreateRimLight("Witness Rim", new Vector3(5.4f, 3.3f, 2.6f), new Vector3(3.7f, 1.95f, 1.5f), 28f, 1.0f);
+            CreateRimLight("Defence Rim", new Vector3(-2.2f, 3.6f, 3.4f), new Vector3(-2.55f, 1.55f, .65f), 26f, .8f);
+            CreateRimLight("Prosecution Rim", new Vector3(2.2f, 3.6f, 3.4f), new Vector3(2.55f, 1.55f, .65f), 26f, .8f);
+            CreateRimLight("Accused Rim", new Vector3(-3.3f, 3.2f, .2f), new Vector3(-3.3f, 1.0f, -2.4f), 26f, .7f);
             // ponytail: one room probe captures the static chamber once; moving-room reflections would need refresh scheduling.
             var probe = new GameObject("Courtroom architectural reflection", typeof(ReflectionProbe)).GetComponent<ReflectionProbe>();
             probe.transform.position = new Vector3(0, 4.5f, -3f); probe.size = new Vector3(24, 12, 32);
             probe.mode = ReflectionProbeMode.Realtime; probe.refreshMode = ReflectionProbeRefreshMode.OnAwake;
             probe.timeSlicingMode = ReflectionProbeTimeSlicingMode.AllFacesAtOnce; probe.resolution = 128;
             probe.boxProjection = true; probe.intensity = .65f; probe.shadowDistance = 0f;
+        }
+
+        private static void CreateRimLight(string name, Vector3 position, Vector3 target, float angle, float intensity)
+        {
+            var light = new GameObject(name, typeof(Light)).GetComponent<Light>(); light.type = LightType.Spot;
+            light.transform.SetPositionAndRotation(position, Quaternion.LookRotation(target - position));
+            light.spotAngle = angle; light.innerSpotAngle = angle * .5f; light.range = Vector3.Distance(position, target) + 1.5f;
+            light.intensity = intensity; light.color = new Color(.92f, .95f, 1f); light.shadows = LightShadows.None;
         }
 
         private static void CreateAccentLight(string name, Vector3 position, Color color, float range, float intensity)

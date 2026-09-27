@@ -305,15 +305,15 @@ namespace NizamEQanoon.Unity
             var depth = back - front; var centreZ = (front + back) / 2f;
             WoodBox("Chair Base", root, new Vector3(x, (floor + seatTop - .1f) / 2f, centreZ), new Vector3(width - .06f, seatTop - .1f - floor, depth - .06f), wood);
             WoodBox("Chair Seat Frame", root, new Vector3(x, seatTop - .07f, centreZ), new Vector3(width, .06f, depth), wood);
-            Box("Chair Seat Cushion", root, new Vector3(x, seatTop - .02f, centreZ + .02f), new Vector3(width - .1f, .07f, depth - .08f), leather);
+            WoodBox("Chair Seat Cushion", root, new Vector3(x, seatTop - .02f, centreZ + .02f), new Vector3(width - .1f, .07f, depth - .08f), leather, .025f); // plush, rounded upholstery
             WoodBox("Chair Back Frame", root, new Vector3(x, (seatTop + backTop) / 2f, back + .05f), new Vector3(width, backTop - seatTop + .1f, .1f), wood);
-            Box("Chair Back Cushion", root, new Vector3(x, (seatTop + backTop) / 2f + .03f, back - .02f), new Vector3(width - .14f, backTop - seatTop - .16f, .06f), leather);
+            WoodBox("Chair Back Cushion", root, new Vector3(x, (seatTop + backTop) / 2f + .03f, back - .02f), new Vector3(width - .14f, backTop - seatTop - .16f, .06f), leather, .025f);
             WoodBox("Chair Crest", root, new Vector3(x, backTop + .06f, back + .05f), new Vector3(width + .06f, .07f, .14f), wood);
             foreach (var side in new[] { -1f, 1f })
             {
                 var armX = x + side * (width / 2f - .04f);
                 WoodBox("Chair Arm", root, new Vector3(armX, seatTop + .24f, centreZ - .02f), new Vector3(.08f, .05f, depth - .02f), wood);
-                Box("Chair Arm Pad", root, new Vector3(armX, seatTop + .275f, centreZ), new Vector3(.07f, .025f, depth - .18f), leather);
+                WoodBox("Chair Arm Pad", root, new Vector3(armX, seatTop + .275f, centreZ), new Vector3(.07f, .025f, depth - .18f), leather, .012f);
                 WoodBox("Chair Arm Post", root, new Vector3(armX, seatTop + .1f, front + .06f), new Vector3(.06f, .26f, .06f), wood);
             }
         }
@@ -372,27 +372,52 @@ namespace NizamEQanoon.Unity
             return material;
         }
 
-        // A box whose UVs are scaled to its real dimensions (grain along the longest face axis), so wood never stretches.
-        private static GameObject WoodBox(string name, Transform parent, Vector3 center, Vector3 size, Material material)
+        // A wood box with 8 mm rounded (bevelled, smooth-shaded) edges so exposed edges catch light like real joinery,
+        // UVs scaled to its real dimensions (grain along each face's longer side, so wood never stretches), and a
+        // per-piece grain offset so neighbouring boards don't repeat the same figure.
+        private static GameObject WoodBox(string name, Transform parent, Vector3 center, Vector3 size, Material material, float bevelSize = .008f)
         {
-            const float metresPerRepeat = .9f;
+            const float metresPerRepeat = .5f;
             var item = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer)); item.transform.SetParent(parent, false); item.transform.position = center;
-            var h = size / 2f; var vertices = new List<Vector3>(); var normals = new List<Vector3>(); var uvs = new List<Vector2>(); var triangles = new List<int>();
-            void Face(Vector3 normal, Vector3 u, Vector3 v, float uLength, float vLength)
+            var h = size / 2f; var bevel = Mathf.Min(bevelSize, Mathf.Min(size.x, Mathf.Min(size.y, size.z)) * .3f); var inner = h - Vector3.one * bevel;
+            var seed = new System.Random((name + center.ToString("F2")).GetHashCode()); var grainOffset = new Vector2((float)seed.NextDouble(), (float)seed.NextDouble());
+            var faces = new[] { (n: Vector3.forward, u: Vector3.left, v: Vector3.up), (n: Vector3.back, u: Vector3.right, v: Vector3.up), (n: Vector3.right, u: Vector3.forward, v: Vector3.up),
+                                (n: Vector3.left, u: Vector3.back, v: Vector3.up), (n: Vector3.up, u: Vector3.right, v: Vector3.forward), (n: Vector3.down, u: Vector3.right, v: Vector3.back) };
+            var vertices = new List<Vector3>(); var normals = new List<Vector3>(); var uvs = new List<Vector2>(); var triangles = new List<int>();
+            int Vertex(Vector3 position, Vector3 normal)
             {
-                // Grain runs along the face's longer side.
-                var swap = vLength > uLength; var start = vertices.Count; var c = Vector3.Scale(normal, h);
-                var corners = new[] { c - u * .5f - v * .5f, c + u * .5f - v * .5f, c + u * .5f + v * .5f, c - u * .5f + v * .5f };
-                var uv = new[] { new Vector2(0, 0), new Vector2(uLength, 0), new Vector2(uLength, vLength), new Vector2(0, vLength) };
-                for (var i = 0; i < 4; i++) { vertices.Add(corners[i]); normals.Add(normal); uvs.Add((swap ? new Vector2(uv[i].y, uv[i].x) : uv[i]) / metresPerRepeat); }
-                triangles.AddRange(new[] { start, start + 2, start + 1, start, start + 3, start + 2 });
+                var face = faces[System.Array.FindIndex(faces, f => f.n == normal)];
+                float uLength = Mathf.Abs(Vector3.Dot(face.u, size)), vLength = Mathf.Abs(Vector3.Dot(face.v, size));
+                var uv = new Vector2(Vector3.Dot(position, face.u) + uLength / 2f, Vector3.Dot(position, face.v) + vLength / 2f);
+                if (vLength > uLength) uv = new Vector2(uv.y, uv.x);
+                vertices.Add(position); normals.Add(normal); uvs.Add(uv / metresPerRepeat + grainOffset); return vertices.Count - 1;
             }
-            Face(Vector3.forward, new Vector3(-size.x, 0, 0), new Vector3(0, size.y, 0), size.x, size.y);
-            Face(Vector3.back, new Vector3(size.x, 0, 0), new Vector3(0, size.y, 0), size.x, size.y);
-            Face(Vector3.right, new Vector3(0, 0, size.z), new Vector3(0, size.y, 0), size.z, size.y);
-            Face(Vector3.left, new Vector3(0, 0, -size.z), new Vector3(0, size.y, 0), size.z, size.y);
-            Face(Vector3.up, new Vector3(size.x, 0, 0), new Vector3(0, 0, size.z), size.x, size.z);
-            Face(Vector3.down, new Vector3(size.x, 0, 0), new Vector3(0, 0, -size.z), size.x, size.z);
+            void Triangle(int a, int b, int c, Vector3 outward)
+            {
+                if (Vector3.Dot(Vector3.Cross(vertices[b] - vertices[a], vertices[c] - vertices[a]), outward) < 0f) (b, c) = (c, b);
+                triangles.Add(a); triangles.Add(b); triangles.Add(c);
+            }
+            foreach (var f in faces) // flat faces, inset by the bevel
+            {
+                var c = Vector3.Scale(f.n, h); float eu = Mathf.Abs(Vector3.Dot(f.u, inner)), ev = Mathf.Abs(Vector3.Dot(f.v, inner));
+                int a = Vertex(c - f.u * eu - f.v * ev, f.n), b = Vertex(c + f.u * eu - f.v * ev, f.n), d = Vertex(c + f.u * eu + f.v * ev, f.n), e = Vertex(c - f.u * eu + f.v * ev, f.n);
+                Triangle(a, b, d, f.n); Triangle(a, d, e, f.n);
+            }
+            for (var i = 0; i < faces.Length; i++) // 12 edge strips; each side keeps its face normal, so shading rounds across the strip
+                for (var j = i + 1; j < faces.Length; j++)
+                {
+                    Vector3 ni = faces[i].n, nj = faces[j].n; if (Mathf.Abs(Vector3.Dot(ni, nj)) > .5f) continue;
+                    var axis = Vector3.Cross(ni, nj); var extent = Mathf.Abs(Vector3.Dot(axis, inner)); var outward = ni + nj;
+                    Vector3 onI = Vector3.Scale(ni, h) + Vector3.Scale(nj, inner), onJ = Vector3.Scale(nj, h) + Vector3.Scale(ni, inner);
+                    int a = Vertex(onI - axis * extent, ni), b = Vertex(onI + axis * extent, ni), c = Vertex(onJ + axis * extent, nj), d = Vertex(onJ - axis * extent, nj);
+                    Triangle(a, b, c, outward); Triangle(a, c, d, outward);
+                }
+            foreach (var sx in new[] { -1f, 1f }) foreach (var sy in new[] { -1f, 1f }) foreach (var sz in new[] { -1f, 1f }) // 8 corner caps
+            {
+                var corner = Vector3.Scale(new Vector3(sx, sy, sz), inner);
+                int a = Vertex(corner + new Vector3(sx * bevel, 0, 0), new Vector3(sx, 0, 0)), b = Vertex(corner + new Vector3(0, sy * bevel, 0), new Vector3(0, sy, 0)), c = Vertex(corner + new Vector3(0, 0, sz * bevel), new Vector3(0, 0, sz));
+                Triangle(a, b, c, new Vector3(sx, sy, sz));
+            }
             var mesh = new Mesh { name = name }; mesh.SetVertices(vertices); mesh.SetNormals(normals); mesh.SetUVs(0, uvs); mesh.SetTriangles(triangles, 0); mesh.RecalculateTangents(); mesh.RecalculateBounds();
             item.GetComponent<MeshFilter>().sharedMesh = mesh; item.GetComponent<MeshRenderer>().sharedMaterial = material;
             return item;
@@ -466,18 +491,21 @@ namespace NizamEQanoon.Unity
 
         private static void Bundles(Transform root, Vector3 top, int count, float yaw)
         {
-            var covers = new[] { new Color(.84f, .58f, .54f), new Color(.80f, .66f, .42f), new Color(.52f, .64f, .78f) };
+            // Real case files differ: vary thickness, footprint, cover colour, stagger and skew (seeded by position, so stable).
+            var covers = new[] { new Color(.84f, .58f, .54f), new Color(.80f, .66f, .42f), new Color(.52f, .64f, .78f), new Color(.86f, .80f, .62f), new Color(.70f, .52f, .40f) };
             var pages = Mat(new Color(.90f, .87f, .78f), .1f); var tape = Mat(new Color(.62f, .07f, .08f), .25f);
+            var random = new System.Random(Mathf.RoundToInt(top.x * 100f) * 31 + Mathf.RoundToInt(top.z * 100f));
+            float Range(float min, float max) => min + (float)random.NextDouble() * (max - min);
             var y = top.y;
             for (var index = 0; index < count; index++)
             {
-                var thickness = .05f + index % 2 * .025f;
+                var thickness = Range(.035f, .085f); var length = Range(.30f, .345f); var width = Range(.21f, .245f);
                 var bundle = new GameObject("Case Bundle").transform; bundle.SetParent(root, false);
-                bundle.SetPositionAndRotation(new Vector3(top.x + index * .015f, y, top.z - index * .01f), Quaternion.Euler(0, yaw + index * 6f, 0));
-                LocalBox(bundle, new Vector3(0, thickness / 2f, 0), new Vector3(.32f, thickness, .23f), pages);
-                LocalBox(bundle, new Vector3(0, thickness + .002f, 0), new Vector3(.325f, .004f, .235f), Mat(covers[index % covers.Length], .15f));
-                LocalBox(bundle, new Vector3(.06f, thickness / 2f + .002f, 0), new Vector3(.018f, thickness + .008f, .238f), tape);
-                LocalBox(bundle, new Vector3(0, thickness / 2f + .002f, .03f), new Vector3(.328f, thickness + .008f, .018f), tape);
+                bundle.SetPositionAndRotation(new Vector3(top.x + Range(-.025f, .025f), y, top.z + Range(-.02f, .02f)), Quaternion.Euler(0, yaw + Range(-9f, 9f), 0));
+                LocalBox(bundle, new Vector3(0, thickness / 2f, 0), new Vector3(length, thickness, width), pages);
+                LocalBox(bundle, new Vector3(0, thickness + .002f, 0), new Vector3(length + .005f, .004f, width + .005f), Mat(covers[random.Next(covers.Length)], .15f));
+                LocalBox(bundle, new Vector3(Range(.03f, .09f), thickness / 2f + .002f, 0), new Vector3(.018f, thickness + .008f, width + .008f), tape);
+                LocalBox(bundle, new Vector3(0, thickness / 2f + .002f, Range(-.03f, .05f)), new Vector3(length + .008f, thickness + .008f, .018f), tape);
                 y += thickness + .006f;
             }
         }

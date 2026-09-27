@@ -1,0 +1,316 @@
+{
+ "summary": {
+  "nllb": {
+   "mean_seconds": 14.31,
+   "mean_number_recall": 1.0,
+   "passages_with_latin_left": 0,
+   "mean_length_ratio": 1.02,
+   "mean_urdu_script_share": 0.96
+  },
+  "qalb": {
+   "mean_seconds": 70.49,
+   "mean_number_recall": 1.0,
+   "passages_with_latin_left": 0,
+   "mean_length_ratio": 1.02,
+   "mean_urdu_script_share": 0.97
+  }
+ },
+ "rows": [
+  {
+   "id": 1,
+   "source": "The fictional Additional Sessions Judge, Lahore convicted Ahmed Khan under section 302(b) PPC and sentenced him to imprisonment for life. Ahmed appeals the conviction.",
+   "nllb": {
+    "urdu": "لاہور کے خیالی اضافی سیشن جج نے احمد خان کو سیکشن 302 (ب) پی پی سی کے تحت مجرم قرار دیا اور اسے عمر قید کی سزا سنائی۔ احمد نے اس سزا کی اپیل کی۔",
+    "seconds": 17.4,
+    "numbers_expected": [
+     "302"
+    ],
+    "numbers_kept": [
+     "302"
+    ],
+    "number_recall": 1.0,
+    "latin_words_left": [],
+    "length_ratio": 0.86,
+    "urdu_script_share": 0.95
+   },
+   "qalb": {
+    "urdu": "عدالتِ اضافی سیشنز لاہور نے احمد خان کو سیکشن 302 (ب) پی سی او کے تحت مجرم قرار دیا اور اسے زندگی بھر کی قید کی سزا سنائی۔ احمد نے اپنی سزا کے خلاف اپیل دائر کر دی۔",
+    "seconds": 88.38,
+    "numbers_expected": [
+     "302"
+    ],
+    "numbers_kept": [
+     "302"
+    ],
+    "number_recall": 1.0,
+    "latin_words_left": [],
+    "length_ratio": 0.98,
+    "urdu_script_share": 0.96
+   }
+  },
+  {
+   "id": 2,
+   "source": "Bilal Hussain died from a single stab wound at his Lahore office on 14 January 2026 between 8:10 p.m. and 8:35 p.m.",
+   "nllb": {
+    "urdu": "بلال حسین 14 جنوری 2026 کو شام 8:10 بجے سے رات 8:35 بجے کے درمیان اپنے لاہور کے دفتر میں ایک ہی چھری کے زخم سے انتقال کر گئے۔",
+    "seconds": 14.67,
+    "numbers_expected": [
+     "14",
+     "2026",
+     "8:10",
+     "8:35"
+    ],
+    "numbers_kept": [
+     "14",
+     "2026",
+     "8:10",
+     "8:35"
+    ],
+    "number_recall": 1.0,
+    "latin_words_left": [],
+    "length_ratio": 1.09,
+    "urdu_script_share": 0.86
+   },
+   "qalb": {
+    "urdu": "بلال حسین کو اپنے لاہور دفتر میں ایک ہی چاقو کا زخم لگ کر 14 جنوری 2026 کی رات 8:10 بجے اور 8:35 بجے کے درمیان موت آئی۔",
+    "seconds": 81.25,
+    "numbers_expected": [
+     "14",
+     "2026",
+     "8:10",
+     "8:35"
+    ],
+    "numbers_kept": [
+     "14",
+     "2026",
+     "8:10",
+     "8:35"
+    ],
+    "number_recall": 1.0,
+    "latin_words_left": [],
+    "length_ratio": 1.03,
+    "urdu_script_share": 0.85
+   }
+  },
+  {
+   "id": 3,
+   "source": "Ahmed Khan and Bilal had a documented dispute about PKR 900,000.",
+   "nllb": {
+    "urdu": "احمد خان اور بلال کے درمیان 900،000 پی کے آر کے بارے میں ایک دستاویزی تنازعہ تھا۔",
+    "seconds": 9.08,
+    "numbers_expected": [
+     "900,000"
+    ],
+    "numbers_kept": [
+     "900,000"
+    ],
+    "number_recall": 1.0,
+    "latin_words_left": [],
+    "length_ratio": 1.27,
+    "urdu_script_share": 0.91
+   },
+   "qalb": {
+    "urdu": "احمد خان اور بلال کے درمیان ایک لکھی ہوئی تنازعہ تھا جس میں 900،000 روپے کی رقم شامل تھی۔",
+    "seconds": 54.68,
+    "numbers_expected": [
+     "900,000"
+    ],
+    "numbers_kept": [
+     "900,000"
+    ],
+    "number_recall": 1.0,
+    "latin_words_left": [],
+    "length_ratio": 1.39,
+    "urdu_script_share": 0.92
+   }
+  },
+  {
+   "id": 4,
+   "source": "A knife recovered two days later from a shared storeroom in Ahmed's apartment building bore human blood, but the serology report did not identify the deceased and no usable fingerprints were recovered.",
+   "nllb": {
+    "urdu": "احمد کے اپارٹمنٹ کی عمارت میں ایک مشترکہ اسٹوریج سے دو دن بعد ایک چاقو بازیافت کیا گیا جس میں انسانی خون تھا، لیکن سیرولوجی رپورٹ میں مردہ کی شناخت نہیں کی گئی اور کوئی قابل استعمال فنگر پرنٹ بازیافت نہیں کیے گئے۔",
+    "seconds": 21.33,
+    "numbers_expected": [],
+    "numbers_kept": [],
+    "number_recall": null,
+    "latin_words_left": [],
+    "length_ratio": 1.06,
+    "urdu_script_share": 1.0
+   },
+   "qalb": {
+    "urdu": "دو دن بعد احمد کے اپارٹمنٹ بلڈنگ میں شیئرڈ اسٹوریج روم سے ایک چاقو برآمد ہوا جس پر انسانی خون کی نشاندہی کی گئی تھی، لیکن سرولوجی رپورٹ میں کسی بھی شناخت نہیں کی گئی اور کوئی قابل استعمال دباؤ لگایا گیا تھا۔",
+    "seconds": 92.99,
+    "numbers_expected": [],
+    "numbers_kept": [],
+    "number_recall": null,
+    "latin_words_left": [],
+    "length_ratio": 1.03,
+    "urdu_script_share": 1.0
+   }
+  },
+  {
+   "id": 5,
+   "source": "Her section 161 CrPC statement recorded that poor lighting prevented facial identification. At trial she identified Ahmed for the first time.",
+   "nllb": {
+    "urdu": "اس کی سیکشن 161 سی آر پی سی بیان میں ریکارڈ کیا گیا ہے کہ خراب روشنی نے چہرے کی شناخت کو روک دیا ہے۔ مقدمے کے دوران اس نے احمد کی پہلی بار شناخت کی۔",
+    "seconds": 14.22,
+    "numbers_expected": [
+     "161"
+    ],
+    "numbers_kept": [
+     "161"
+    ],
+    "number_recall": 1.0,
+    "latin_words_left": [],
+    "length_ratio": 1.05,
+    "urdu_script_share": 0.97
+   },
+   "qalb": {
+    "urdu": "اس کا سٹیشن 161 سی آر پی سی بیان ریکارڈ کیا گیا تھا کہ خراب روشنی کی وجہ سے وہ چہرے کی شناخت نہیں کر سکتی تھی۔ پہلی بار عدالت میں اس نے احمد کو شناخت کیا۔",
+    "seconds": 68.13,
+    "numbers_expected": [
+     "161"
+    ],
+    "numbers_kept": [
+     "161"
+    ],
+    "number_recall": 1.0,
+    "latin_words_left": [],
+    "length_ratio": 1.09,
+    "urdu_script_share": 0.97
+   }
+  },
+  {
+   "id": 6,
+   "source": "The circumstances do not form a complete chain excluding reasonable hypotheses consistent with innocence.",
+   "nllb": {
+    "urdu": "حالات معصومیت کے ساتھ مطابقت رکھنے والے معقول مفروضوں کو خارج کرنے کے ساتھ مکمل سلسلہ نہیں بناتے ہیں۔",
+    "seconds": 9.43,
+    "numbers_expected": [],
+    "numbers_kept": [],
+    "number_recall": null,
+    "latin_words_left": [],
+    "length_ratio": 0.96,
+    "urdu_script_share": 1.0
+   },
+   "qalb": {
+    "urdu": "حالات ایک مکمل زنجیر تشکیل نہیں دیتے جس میں کسی بھی قابل قبول نظریہ کو انصاف کی بنیاد پر مسترد کر دیا گیا ہو۔",
+    "seconds": 44.91,
+    "numbers_expected": [],
+    "numbers_kept": [],
+    "number_recall": null,
+    "latin_words_left": [],
+    "length_ratio": 1.04,
+    "urdu_script_share": 1.0
+   }
+  },
+  {
+   "id": 7,
+   "source": "The prosecution's legal burden to prove guilt beyond reasonable doubt does not shift merely because a fact is said to be especially within the accused's knowledge.",
+   "nllb": {
+    "urdu": "پراسیکیوٹر کا الزام ثابت کرنے کے لئے قانونی بوجھ صرف اس وجہ سے نہیں بدلتا ہے کیونکہ کہا جاتا ہے کہ ایک حقیقت خاص طور پر ملزم کے علم میں ہے۔",
+    "seconds": 12.46,
+    "numbers_expected": [],
+    "numbers_kept": [],
+    "number_recall": null,
+    "latin_words_left": [],
+    "length_ratio": 0.85,
+    "urdu_script_share": 1.0
+   },
+   "qalb": {
+    "urdu": "قانونی ذمہ داری سے مجرم ہونے کا ثبوت فراہم کرنا صرف اس لئے نہیں کہ ایک حقیقت خاص طور پر مجرم کی جانب سے معلوم ہوتی ہے۔",
+    "seconds": 69.5,
+    "numbers_expected": [],
+    "numbers_kept": [],
+    "number_recall": null,
+    "latin_words_left": [],
+    "length_ratio": 0.72,
+    "urdu_script_share": 1.0
+   }
+  },
+  {
+   "id": 8,
+   "source": "Under section 423(1)(b) CrPC, the appellate court may dismiss the appeal for insufficient grounds to interfere; reverse the finding and sentence and acquit or discharge; or order retrial by a competent subordinate court.",
+   "nllb": {
+    "urdu": "سیکشن 423 ((1) ((ب) سی آر پی سی کے تحت، اپیل عدالت مداخلت کرنے کے لئے ناکافی بنیادوں پر اپیل کو مسترد کر سکتی ہے؛ نتیجے اور سزا کو واپس لے سکتی ہے اور بری یا مسترد کر سکتی ہے؛ یا کسی مجاز ماتحت عدالت کی طرف سے دوبارہ سماعت کا حکم دے سکتی ہے.",
+    "seconds": 26.51,
+    "numbers_expected": [
+     "423",
+     "1"
+    ],
+    "numbers_kept": [
+     "423",
+     "1"
+    ],
+    "number_recall": 1.0,
+    "latin_words_left": [],
+    "length_ratio": 1.1,
+    "urdu_script_share": 0.94
+   },
+   "qalb": {
+    "urdu": "سیکشن 423(1)(ب) کے تحت، اپیلٹ عدالت غیر کافی وجوہات کی بنا پر اپیل کو مسترد کر سکتی ہے؛ فیصلہ اور سزا کو پلٹا سکتی ہے اور بری یا فارغ کر سکتی ہے؛ یا ایک قابل عمل ذیلی عدالت کے ذریعہ دوبارہ مقدمہ چلانا حکم دے سکتی ہے۔",
+    "seconds": 104.39,
+    "numbers_expected": [
+     "423",
+     "1"
+    ],
+    "numbers_kept": [
+     "423",
+     "1"
+    ],
+    "number_recall": 1.0,
+    "latin_words_left": [],
+    "length_ratio": 0.98,
+    "urdu_script_share": 0.95
+   }
+  },
+  {
+   "id": 9,
+   "source": "A material reasonable doubt benefits the accused as of right.",
+   "nllb": {
+    "urdu": "مادی معقول شکوک و شبہات ملزم کو حق کے طور پر فائدہ پہنچاتے ہیں۔",
+    "seconds": 7.79,
+    "numbers_expected": [],
+    "numbers_kept": [],
+    "number_recall": null,
+    "latin_words_left": [],
+    "length_ratio": 1.03,
+    "urdu_script_share": 1.0
+   },
+   "qalb": {
+    "urdu": "ایک قابل قب معقول شک برائے حق مجرم کو فائدہ پہنچاتا ہے۔",
+    "seconds": 30.56,
+    "numbers_expected": [],
+    "numbers_kept": [],
+    "number_recall": null,
+    "latin_words_left": [],
+    "length_ratio": 0.9,
+    "urdu_script_share": 1.0
+   }
+  },
+  {
+   "id": 10,
+   "source": "The State accepts that it bears the legal burden and that confidence alone cannot cure a missing evidentiary link.",
+   "nllb": {
+    "urdu": "ریاست تسلیم کرتی ہے کہ وہ قانونی بوجھ اٹھاتی ہے اور کہ صرف اعتماد ہی ثبوت کے غائب لنک کو دور نہیں کرسکتا ہے۔",
+    "seconds": 10.18,
+    "numbers_expected": [],
+    "numbers_kept": [],
+    "number_recall": null,
+    "latin_words_left": [],
+    "length_ratio": 0.95,
+    "urdu_script_share": 1.0
+   },
+   "qalb": {
+    "urdu": "حکومت تسلیم کرتی ہے کہ اس پر قانونی ذمہ داری عائد ہوتی ہے اور اعتماد ہی ایک غائب ثبوت کی کمی کو درست نہیں کر سکتا۔",
+    "seconds": 70.09,
+    "numbers_expected": [],
+    "numbers_kept": [],
+    "number_recall": null,
+    "latin_words_left": [],
+    "length_ratio": 1.0,
+    "urdu_script_share": 1.0
+   }
+  }
+ ]
+}

@@ -32,7 +32,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7118124320492686897}
+  - {fileID: 4509242463033510121}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &5834738041289621668
@@ -82,7 +82,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clipPrefix: DefenceLawyer
---- !u!1001 &7296413202688272858
+--- !u!1001 &4115926518109384450
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -164,8 +164,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a6d2b5d48536b2c4d9c008265b1df3fa, type: 3}
---- !u!4 &7118124320492686897 stripped
+--- !u!4 &4509242463033510121 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a6d2b5d48536b2c4d9c008265b1df3fa, type: 3}
-  m_PrefabInstance: {fileID: 7296413202688272858}
+  m_PrefabInstance: {fileID: 4115926518109384450}
   m_PrefabAsset: {fileID: 0}

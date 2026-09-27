@@ -124,7 +124,7 @@ namespace NizamEQanoon.Unity
         private static CameraPreset[] WithUniversal(params CameraPreset[] speakerViews)
         {
             var all = new CameraPreset[speakerViews.Length + 2]; speakerViews.CopyTo(all, 0);
-            all[all.Length - 2] = new CameraPreset("Full Court - Centre", new Vector3(0, 3.8f, -9.6f), new Vector3(0, 2.2f, 3.5f)); // bench, counsel and witness fill the frame
+            all[all.Length - 2] = new CameraPreset("Full Court - Centre", new Vector3(0, 3.5f, -9.2f), new Vector3(0, 1.95f, 3.5f)); // establishing view: bench, counsel and witness fill the frame
             all[all.Length - 1] = new CameraPreset("Full Court - Side", new Vector3(6.15f, 3.25f, -8.4f), new Vector3(0, 2.5f, 3.2f));
             return all;
         }
@@ -135,9 +135,11 @@ namespace NizamEQanoon.Unity
                 new CameraPreset("Judge J1 - Bench", new Vector3(0, 2.6f, .9f), new Vector3(0, 2.25f, 5.95f)),
                 new CameraPreset("Judge J2 - From Counsel", new Vector3(0, 2.85f, -5.2f), new Vector3(0, 2.35f, 3.5f)));
             if (target == CourtroomCameraTarget.Defence) return WithUniversal(
-                new CameraPreset("Defence D1 - Wide", new Vector3(-2.8f, 3.6f, -11f), new Vector3(-2.2f, 1.8f, 2.0f)));
+                new CameraPreset("Defence D1 - Counsel", new Vector3(-1.0f, 1.68f, 1.6f), new Vector3(-2.55f, 1.45f, .6f)), // across the well: the left wall, not the open rear, is behind
+                new CameraPreset("Defence D2 - Wide", new Vector3(-2.8f, 3.6f, -11f), new Vector3(-2.2f, 1.8f, 2.0f)));
             if (target == CourtroomCameraTarget.Prosecution) return WithUniversal(
-                new CameraPreset("Prosecution P1 - Wide", new Vector3(2.8f, 3.6f, -10.5f), new Vector3(2.2f, 1.8f, 2.0f)));
+                new CameraPreset("Prosecution P1 - Counsel", new Vector3(1.0f, 1.8f, 1.6f), new Vector3(2.55f, 1.58f, .6f)),
+                new CameraPreset("Prosecution P2 - Wide", new Vector3(2.8f, 3.6f, -10.5f), new Vector3(2.2f, 1.8f, 2.0f)));
             if (target == CourtroomCameraTarget.Witness) return WithUniversal(
                 new CameraPreset("Witness W1 - Box", new Vector3(.9f, 2.15f, 3.1f), new Vector3(3.7f, 1.95f, 1.5f)),
                 new CameraPreset("Witness W2 - Courtroom", new Vector3(-2.8f, 3.6f, -11f), new Vector3(2.8f, 1.8f, 1.9f)));
