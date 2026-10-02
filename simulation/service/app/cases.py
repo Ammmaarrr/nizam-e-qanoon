@@ -321,11 +321,12 @@ class CaseEngine:
     writer: object
     rules: object
     state_schema: type[BaseModel] | None = None  # None: the frozen study's StateReplyData
+    client: object | None = None  # a per-case client (LocalOnlyGuard for real client facts); None: the service's client
     meta: CaseMeta | None = None
     directory: Path | None = field(default=None)
 
 
-EngineFactory = Callable[[CasePacket, object, str, bool, str], CaseEngine]
+EngineFactory = Callable[[CasePacket, object, str, bool, str, bool], CaseEngine]
 
 
 class CaseLibrary:
@@ -343,7 +344,7 @@ class CaseLibrary:
         meta = CaseMeta.model_validate_json((folder / "case.json").read_text(encoding="utf-8"))
         packet = CasePacket.load(folder, study=False)
         rules = self.load_rules(self.rules_dir, packet, meta.rules_id, meta.material_issues)
-        engine = self.make_engine(packet, rules, meta.title, False, meta.review_status)
+        engine = self.make_engine(packet, rules, meta.title, False, meta.review_status, meta.real_case)
         engine.state_schema = state_reply_schema(packet); engine.meta = meta; engine.directory = folder
         return engine
 

@@ -317,3 +317,27 @@ def test_party_labels_alone_do_not_raise_an_evidentiary_limit(tmp_path):
     photograph = entry("The complainant was shown the appellant's photograph at the police station before the identification parade, so his choice at the parade proves only that he remembered the photograph.")
     assert assessor.raised_limit(opening) is None
     assert assessor.raised_limit(photograph) == "The complainant was shown the appellant's photograph before the identification parade."
+
+
+class CloudModel(DraftingModel):
+    """Stands in for the Google client: records whether any case content reached it."""
+    def __init__(self):
+        super().__init__("google"); self.payloads = []
+
+    async def generate(self, system, payload, schema):
+        self.payloads.append(payload)
+        return await self.fallback.generate(system, payload, schema)
+
+
+def test_a_real_clients_case_never_reaches_the_cloud_model(tmp_path):
+    cloud = CloudModel()
+    with TestClient(_app(tmp_path, cloud)) as client:
+        real = _create(client, {**FORM, "real_case": True})["case_id"]
+        fictional = _create(client)["case_id"]
+        real_diary = client.post("/diaries", json={"case_id": real}).json()["diary_id"]
+        response = client.post(f"/diaries/{real_diary}/turns", json={"text": "The complainant was shown the appellant's photograph before the parade."})
+        assert response.status_code == 503 and "real client's facts" in response.json()["detail"]
+        assert cloud.payloads == [] and client.get(f"/diaries/{real_diary}").json()["turns"] == []  # nothing sent, nothing half-saved
+        fictional_diary = client.post("/diaries", json={"case_id": fictional}).json()["diary_id"]
+        assert client.post(f"/diaries/{fictional_diary}/turns", json={"text": "The parade identification is unsafe."}).status_code == 200
+        assert cloud.payloads  # an ordinary practice case may use the configured model

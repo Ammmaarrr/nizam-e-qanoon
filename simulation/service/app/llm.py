@@ -85,6 +85,23 @@ class OllamaClient(LLMClient):
             raise LLMUnavailable(f"Ollama response failed validation: {type(exc).__name__}: {exc}") from exc
 
 
+class LocalOnlyGuard(LLMClient):
+    """Stands in for a cloud client on a case that holds a real client's facts: every model call is refused, so nothing
+    from the case leaves this machine. The deterministic parts of the case diary (register coverage, packet limits, record
+    reasons) still work; judge and State-counsel turns need the local model (NQ_LLM_MODE=ollama)."""
+    mode = "live"
+    REASON = "This practice case holds a real client's facts, so it runs only on the local model; restart the service with NQ_LLM_MODE=ollama."
+
+    def __init__(self, wrapped: LLMClient) -> None:
+        self.provider = wrapped.provider; self.model = getattr(wrapped, "model", "cloud")
+
+    async def ready(self) -> tuple[bool, str | None, str]:
+        return False, None, self.REASON
+
+    async def generate(self, system: str, payload: dict[str, Any], schema: type[BaseModel]) -> LLMResult:
+        raise LLMUnavailable(self.REASON)
+
+
 class ScriptedClient(LLMClient):
     mode = "scripted"
     provider = "scripted"

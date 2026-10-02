@@ -15,7 +15,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
 from .config import Settings
-from .llm import GoogleClient, LLMClient, LLMUnavailable, OllamaClient, ScriptedClient
+from .llm import GoogleClient, LLMClient, LLMUnavailable, LocalOnlyGuard, OllamaClient, ScriptedClient
 from .models import AgentReply, AgentReplyData, Authority, Readiness, Scorecard, ScorecardData, SessionRequest, StateReplyData
 from .monitoring import ExecutionMonitor
 from .packet import CasePacket, PacketError
@@ -211,14 +211,17 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
         monitor.record("case.authority.read", case_id=case_id, authority_id=authority_id)
         return result
 
-    def make_engine(case_packet: CasePacket, rules: DecisionRules | None, title: str, builtin: bool, review_status: str) -> CaseEngine:
-        """The register, assessor and verdict writer for one case packet (the built-in appeal or a user-built case)."""
-        register = ArgumentRegister(case_packet, client, monitor, (settings.prompt_dir / "register_v1.txt").read_text(encoding="utf-8"))
-        assessor = IssueAssessor(case_packet, client, monitor, register, (settings.prompt_dir / "issues_v1.txt").read_text(encoding="utf-8"),
+    def make_engine(case_packet: CasePacket, rules: DecisionRules | None, title: str, builtin: bool, review_status: str,
+                    real_case: bool = False) -> CaseEngine:
+        """The register, assessor and verdict writer for one case packet (the built-in appeal or a user-built case). A case
+        holding a real client's facts never reaches a cloud model: its calls go to a guard that refuses them."""
+        case_client: LLMClient = LocalOnlyGuard(client) if real_case and client.provider == "google" else client
+        register = ArgumentRegister(case_packet, case_client, monitor, (settings.prompt_dir / "register_v1.txt").read_text(encoding="utf-8"))
+        assessor = IssueAssessor(case_packet, case_client, monitor, register, (settings.prompt_dir / "issues_v1.txt").read_text(encoding="utf-8"),
                                  rules.material_issues if rules else None)
-        writer = VerdictWriter(case_packet, client, monitor, rules, (settings.prompt_dir / "verdict_v1.txt").read_text(encoding="utf-8"))
+        writer = VerdictWriter(case_packet, case_client, monitor, rules, (settings.prompt_dir / "verdict_v1.txt").read_text(encoding="utf-8"))
         return CaseEngine(case_id=case_packet.case_id, title=title, builtin=builtin, review_status=review_status, packet=case_packet,
-                          register=register, assessor=assessor, writer=writer, rules=rules)
+                          register=register, assessor=assessor, writer=writer, rules=rules, client=None if case_client is client else case_client)
 
     builtin_engine = make_engine(packet, DecisionRules.load(settings.decision_rules_dir, packet), "Ahmed Khan v. The State (criminal appeal)", True,
                                  "Fictional teaching case; packet draft pending legal review.")
@@ -235,7 +238,7 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
             raise HTTPException(422, "State counsel is only the opponent when the user appears for the appellant")
         system, payload = _prompt_payload(packet, body, settings)
         monitor.record("appellate.prompt.built", round=body.round, prompt_version=body.prompt_version, system_characters=len(system), payload_keys=sorted(payload), issue_ids=[issue["id"] for issue in payload.get("issues", [])], unsupported_authority_claim_present=payload.get("unsupported_authority_claim_present", False))
-        active: LLMClient = application.state.llm_client
+        active: LLMClient = engine.client or application.state.llm_client
         try:
             schema = (engine.state_schema or StateReplyData) if body.prompt_version == "state_v1" else AgentReplyData
             monitor.record("appellate.generation.started", round=body.round, provider=active.provider, mode=active.mode, schema=schema.__name__)
