@@ -17,6 +17,7 @@ D:/fyp/
 ├── start_backend.bat    One-shot launcher (starts Docker then uvicorn)
 ├── .mcp.json        Claude Code MCP servers (Supabase)
 ├── obsidian-vault/  Cross-linked project notes (Obsidian + Claude reference, see §1a)
+├── simulation/      Aim 10 — Evidence-Grounded Virtual Appellate Courtroom (standalone FastAPI + Flutter, see §1b)
 └── SETUP.md         Human-facing setup guide
 ```
 
@@ -30,13 +31,35 @@ Per-area context lives in:
 `obsidian-vault/` is a linked note graph covering the whole project, not just one area. It exists for humans in Obsidian **and** for Claude — consult it (via Read/Grep, no Obsidian app needed) instead of re-deriving architecture from scratch when a task spans multiple areas or needs a quick orientation:
 
 - `obsidian-vault/Home.md` — entry point, links to everything below.
-- `obsidian-vault/mocs/Project Map.md` — hub linking to this file and all three per-area `CLAUDE.md` files.
-- `obsidian-vault/notes/Architecture.md` — full stack + data flow in one place (mobile → API → retrieval → LLM).
-- `obsidian-vault/notes/Backend.md`, `Mobile.md`, `ML.md` — condensed per-area summaries, useful as a faster first read than the full per-area `CLAUDE.md`.
-- `obsidian-vault/notes/Runbook.md` — every "how do I start X" command in one file.
-- `obsidian-vault/notes/Decisions.md` — open/settled project decisions not captured elsewhere.
+- `obsidian-vault/output/Project Memory.md` — current project facts, boundaries, open questions, and decision context.
+- `obsidian-vault/output/Project Map.md` — repository hub and useful paths.
+- `obsidian-vault/raw/` — source notes: Architecture, Backend, Mobile, ML, Runbook, Decisions, and Courtroom Simulation.
+- `obsidian-vault/wiki/Knowledge Index.md` — reusable technical concepts linked back to raw sources and external explainers.
+
+For a quick task orientation, start with `output/Project Memory.md`; use `raw/` for project facts and `wiki/` only for contextual knowledge. Wikipedia is explanatory, not an authority for legal or implementation claims.
 
 **Keep it in sync:** this root `CLAUDE.md` and the per-area `CLAUDE.md` files are the source of truth. When you edit facts here (ports, stack, conventions, quirks) that are also summarized in the vault, update the matching vault note in the same change — stale vault notes are worse than no vault, since they'll mislead a future session that trusts them.
+
+### 1b. `simulation/` — Aim 10 virtual courtroom (standalone, not wired to `backend/`)
+
+Educational research prototype for a fictional appeal (Ahmed Khan v. The State) before the Lahore High Court, evaluating whether a case-grounded standing-burden prompt (`judge_v1`) reduces judicial sycophancy to advocate pressure vs. a naive baseline (`judge_v0`), adapted from Zhang et al. arXiv:2603.04718.
+
+- Own FastAPI service (`simulation/service/`, port **8100**) + own Flutter app (`simulation/courtroom_app/`) — **does not** share `backend/` or `mobile/`.
+- LLM: local Ollama (`qwen3:4b`, frozen digest) by default; scripted mode for demos (`NQ_LLM_MODE=scripted`, always visibly labelled); Google AI Studio (`gemini-3.6-flash`) only for interactive dev, never for the frozen v0/v1 comparison.
+- Legal content is closed to one reviewed authority packet in `simulation/legal/cases/ahmed_appeal/` — the service rejects citations outside it. User-built practice cases (browser builder at `http://127.0.0.1:8100/builder`, `service/app/cases.py`) get their own packet under `service/runtime/user_cases/` (git-ignored), cite only the official catalogue `simulation/legal/authority_catalogue.yaml` or user-confirmed official-host sources, and are always labelled unreviewed; uploaded case files are read in memory and never sent to a cloud model. The frozen study endpoint still accepts only `ahmed_appeal`.
+- Evaluation pipeline (`simulation/evaluation/`): matched probes, blinded dual-rater scoring, Cohen's kappa, Sycophancy/Rigidity/Unsupported-Authority indices — see `simulation/METHODOLOGY.md`.
+- Current gate status lives in `simulation/VERIFICATION.md`; as of 2026-08-16, unit/analyzer tests pass but legal packet sign-off, held-out rating, and formative user evaluation are still pending — don't treat this module as demo-ready without checking that file first.
+- Prior scaffolding this replaced/absorbed lives read-only under `simulation/prototype/` (legacy Flutter/backend snapshots rescued from the external OneDrive prototype).
+
+### 1c. `unity/` — 3D courtroom client for the Aim 10 hearing (Unity 6000.0.25f1)
+
+Lahore High Court courtroom scene (`Assets/Scenes/CourtroomPrototype.unity`) that plays the hearing from the `simulation/` service (port 8100). The room, cast and set dressing are **built at runtime** by `Assets/Scripts/CourtroomBootstrap.cs` + `CourtroomSetDressing.cs`, so edits go in code, not in the scene file.
+
+- Cast: main characters are Tripo-Studio **Humanoid** re-rigs (`Assets/Art/Characters/<Role>/<Role>Rigged.fbx`) exported from `unity/TripoInbox/download/tripo_characters.blend` by `unity/TripoInbox/tripo_export.py` (Blender CLI). Rebuild prefabs via **Nizam e Qanoon → Rebuild Courtroom Cast / Rebuild Judge Prefab**. Re-running the export rewrites textures: the advocates' black-coat recolour is re-applied automatically; the police uniform needs `TripoInbox/police_uv.py` + `police_uniform.py`. Then re-pad the textures (the Tripo atlases pack UV islands edge to edge, so faces otherwise pick up dark seams): `blender -b --python TripoInbox/dump_uvs.py -- Assets/Art/Characters <uv_dir>` then `python TripoInbox/pad_textures.py <uv_dir>` (numpy, Pillow, SciPy). `TRIPO_ROLES=Witness,...` limits an export to some roles.
+- Bilingual UI: Urdu labels are pre-shaped by `unity/Tools/gen_urdu_labels.py` (generates `CourtroomUrduLabels.cs`; needs `arabic-reshaper`, `python-bidi`) and rendered with Noto Naskh Arabic (OFL). Have Urdu wording reviewed by a native speaker (the Qalb Urdu LLM was evaluated and dropped: see `ml/urdu_eval/FINDINGS.md`).
+- Hearing types: the case menu switches between trial practice (witness examination) and the appeal hearing, which runs on the backend **case diary** (`simulation/service/app/diary.py`: multi-hearing memory, argument register, issue record, rule-based verdict; see `obsidian-vault/raw/Courtroom-Adjudication.md`). The Case Diary panel shows it; `NQ_UNITY_MODE` overrides the saved choice. In appeal mode **Choose Case** lists the built-in appeal and the user's practice cases (`NQ_UNITY_CASE` overrides; each case keeps its own diary).
+- Tests: EditMode + PlayMode suites under `Assets/Tests`; batch runs need the editor **closed**.
+- `unity/TripoInbox/upload/` and `download/` hold large exchange files and are git-ignored.
 
 ---
 
@@ -124,3 +147,4 @@ Use it for schema introspection, row queries, and migrations instead of hand-wri
 - LoRA fine-tune is **not** trained — only the training scripts exist in `ml/training/`.
 - Android emulator is not currently running (disk-space blocker on C:).
 - Windows desktop build is gated on Developer Mode.
+- `simulation/` (Aim 10): legal packet reviewer sign-off, held-out blinded rating, and the ~5-participant formative user evaluation are all pending — see `simulation/VERIFICATION.md` for the live gate list.

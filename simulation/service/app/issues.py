@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING, Literal
 
 from pydantic import BaseModel, Field
 
-from .case_rag import CaseRag
+from .case_rag import record_passages
 from .llm import LLMClient, LLMUnavailable
 from .models import Side
 from .monitoring import ExecutionMonitor
@@ -38,9 +38,15 @@ MIN_RECORD_OVERLAP = 3  # shared content words with a record passage before an a
 MIN_LIMIT_OVERLAP = 3   # shared content words with a reviewed evidentiary limit before an argument counts as raising it
 GENERATION = {"temperature": 0, "seed": 7, "num_predict": 160}
 TARGET: dict[Side, IssueStatus] = {"state": "established", "appellant": "not_established"}
+# Party and courtroom labels occur in nearly every submission and limit ("the appellant's photograph", "the complainant
+# was shown ..."), so they never count towards an overlap: a live run filed "the parade identification ... cannot
+# sustain the conviction" as raising the photograph limit on "appellant" + "parade" + "identification" alone.
+GENERIC_STEMS = {"appel", "compl", "accus", "state", "court", "prose", "respo", "couns", "learn", "submi", "trial", "recor", "convi"}
+
+
 def _stems(text: str) -> set[str]:
     """Content words cut to a 5-letter stem, so "recovered" meets "recovery" and "identified" meets "identification"."""
-    return {word[:5] for word in _words(text)}
+    return {word[:5] for word in _words(text)} - GENERIC_STEMS
 
 
 DIRECTION = re.compile(r"^Counsel,\s+(?:please\s+)?(?:identify|explain|address|show|tell|state|point|clarify|confirm|indicate|answer|deal with|take the court)\b", re.I)
@@ -96,7 +102,7 @@ class IssueAssessor:
         self.packet = packet; self.client = client; self.monitor = monitor; self.register = register; self.system_prompt = system_prompt
         # Only the links the case's decision rules rest on are argued to a status ("reasonable_doubt" and "relief" follow from them).
         self.assessable = [issue_id for issue_id in packet.issues if assessable is None or issue_id in assessable]
-        self.record = {chunk.reference_id: chunk.text for chunk in CaseRag(packet).chunks if chunk.reference_id.startswith("record.")}
+        self.record = record_passages(packet)
 
     # ---- setup -------------------------------------------------------------------------------------------------------
     def ensure_issues(self, diary: "CaseDiary") -> None:

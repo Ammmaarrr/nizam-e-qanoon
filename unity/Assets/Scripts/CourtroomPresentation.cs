@@ -574,6 +574,7 @@ namespace NizamEQanoon.Unity
             if (caseHome == null) caseHome = CreateCaseHome();
             caseHome.transform.Find("Case Summary").GetComponent<TMP_Text>().text = trialStage == "complete" ? "HEARING COMPLETE\nReview your performance, then practise the case again." : "Review the record. Test the evidence. Make the argument.";
             caseHome.transform.Find("Continue Case/Label").GetComponent<TMP_Text>().text = trialStage == "complete" ? "PRACTISE AGAIN" : LastEvent == null ? "BEGIN HEARING" : "CONTINUE CASE";
+            ApplyCaseIdentity();
             caseHome.transform.SetAsLastSibling();
             caseHome.SetActive(true);
             FadeInPanel(caseHome);
@@ -616,7 +617,7 @@ namespace NizamEQanoon.Unity
             var dividerRect = divider.GetComponent<RectTransform>(); dividerRect.anchorMin = dividerRect.anchorMax = new Vector2(.5f, .5f); dividerRect.sizeDelta = new Vector2(240, 1); dividerRect.anchoredPosition = new Vector2(0, 56);
             var dividerImage = divider.GetComponent<Image>(); dividerImage.color = new Color(1f, 1f, 1f, .1f); dividerImage.raycastTarget = false;
             var continueButton = CreateMenuButton(root.transform, "Continue Case", new Vector2(0, -36), new Vector2(290, 44), new Color(.62f, .43f, .14f));
-            continueButton.onClick.AddListener(() => { root.SetActive(false); if (trialStage == "complete") { PlayerPrefs.DeleteKey("NizamEQanoon.TrialSession"); CourtroomSimulation.ForgetDiary(); SceneManager.LoadScene(SceneManager.GetActiveScene().name); } else beginHearing?.Invoke(); });
+            continueButton.onClick.AddListener(() => { root.SetActive(false); if (trialStage == "complete") { PlayerPrefs.DeleteKey("NizamEQanoon.TrialSession"); CourtroomSimulation.ForgetDiary(simulation?.CaseId); SceneManager.LoadScene(SceneManager.GetActiveScene().name); } else beginHearing?.Invoke(); });
             var caseFileButton = CreateMenuButton(root.transform, "Open Case File", new Vector2(0, -90), new Vector2(290, 44), new Color(.08f, .21f, .28f));
             caseFileButton.onClick.AddListener(() => ShowCaseFile(true));
             var settingsButton = CreateMenuButton(root.transform, "Settings", new Vector2(0, -144), new Vector2(290, 44), new Color(.07f, .12f, .17f));
@@ -637,6 +638,7 @@ namespace NizamEQanoon.Unity
             var exitButton = CreateMenuButton(root.transform, "Exit", new Vector2(0, -252), new Vector2(290, 44), new Color(.07f, .12f, .17f));
             exitButton.onClick.AddListener(() => Application.Quit());
             AddHearingTypeSwitch(root.transform);
+            AddCaseChooser(root.transform);
             var footer = CreateTextAt(root.transform, "Footer", new Vector2(0, 0), new Vector2(1, 0), new Vector2(40, 18), new Vector2(-40, 44), TextAnchor.MiddleCenter, font, 11);
             footer.text = "Fictional educational case for advocacy practice; not legal advice."; footer.color = new Color(.73f, .78f, .82f); footer.raycastTarget = false;
             var menuIndex = 0;
@@ -649,6 +651,7 @@ namespace NizamEQanoon.Unity
         {
             caseFileFromHome = fromHome;
             if (caseFilePanel == null) caseFilePanel = CreateCaseFilePanel();
+            ApplyCaseBriefing();
             caseFilePanel.SetActive(true);
             FadeInPanel(caseFilePanel);
             caseFilePanel.transform.SetAsLastSibling();
@@ -701,7 +704,8 @@ namespace NizamEQanoon.Unity
                 var record = caseBriefing.IndexOf("<b>TRIAL RECORD</b>", StringComparison.Ordinal);
                 var witness = caseBriefing.IndexOf("<b>CURRENT WITNESS</b>", StringComparison.Ordinal);
                 var task = caseBriefing.IndexOf("<b>YOUR TASK</b>", StringComparison.Ordinal);
-                value = section == "Evidence" ? caseBriefing.Substring(record, witness - record)
+                value = record < 0 || witness < record || task < witness ? caseBriefing  // a briefing without the section headings is shown whole
+                    : section == "Evidence" ? caseBriefing.Substring(record, witness - record)
                     : section == "Witnesses" ? caseBriefing.Substring(witness, task - witness)
                     : caseBriefing.Substring(0, record) + caseBriefing.Substring(task);
             }

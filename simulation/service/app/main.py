@@ -3,18 +3,25 @@ from __future__ import annotations
 import json
 from contextlib import asynccontextmanager
 from time import perf_counter
+from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
+import base64
+import binascii
+
 import yaml
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse
 
 from .config import Settings
 from .llm import GoogleClient, LLMClient, LLMUnavailable, OllamaClient, ScriptedClient
 from .models import AgentReply, AgentReplyData, Authority, Readiness, Scorecard, ScorecardData, SessionRequest, StateReplyData
 from .monitoring import ExecutionMonitor
 from .packet import CasePacket, PacketError
+from .cases import CaseBuildError, CaseEngine, CaseForm, CaseLibrary, CaseNotFound, load_catalogue
 from .diary import DiaryStore, create_diary_router
+from .drafting import DraftRequest, UnreadableFile, draft_case
 from .issues import IssueAssessor
 from .register import ArgumentRegister
 from .verdict import DecisionRules, VerdictWriter
@@ -193,17 +200,35 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
 
     @application.get("/cases/{case_id}/authorities/{authority_id}", response_model=Authority)
     async def authority_lookup(case_id: str, authority_id: str) -> Authority:
-        if case_id != packet.case_id:
+        try:
+            case_packet = library.engine(case_id).packet
+        except CaseNotFound:
             raise HTTPException(404, "Case not found")
         try:
-            result = packet.authority(authority_id)
+            result = case_packet.authority(authority_id)
         except PacketError as exc:
             raise HTTPException(404, str(exc)) from exc
         monitor.record("case.authority.read", case_id=case_id, authority_id=authority_id)
         return result
 
-    async def generate_reply(body: SessionRequest) -> AgentReply:
-        """One judge / State-counsel turn; shared by the stateless study endpoint and the case diary."""
+    def make_engine(case_packet: CasePacket, rules: DecisionRules | None, title: str, builtin: bool, review_status: str) -> CaseEngine:
+        """The register, assessor and verdict writer for one case packet (the built-in appeal or a user-built case)."""
+        register = ArgumentRegister(case_packet, client, monitor, (settings.prompt_dir / "register_v1.txt").read_text(encoding="utf-8"))
+        assessor = IssueAssessor(case_packet, client, monitor, register, (settings.prompt_dir / "issues_v1.txt").read_text(encoding="utf-8"),
+                                 rules.material_issues if rules else None)
+        writer = VerdictWriter(case_packet, client, monitor, rules, (settings.prompt_dir / "verdict_v1.txt").read_text(encoding="utf-8"))
+        return CaseEngine(case_id=case_packet.case_id, title=title, builtin=builtin, review_status=review_status, packet=case_packet,
+                          register=register, assessor=assessor, writer=writer, rules=rules)
+
+    builtin_engine = make_engine(packet, DecisionRules.load(settings.decision_rules_dir, packet), "Ahmed Khan v. The State (criminal appeal)", True,
+                                 "Fictional teaching case; packet draft pending legal review.")
+    library = CaseLibrary(settings.trial_runtime_dir / "user_cases", builtin_engine, load_catalogue(settings.authority_catalogue),
+                          settings.decision_rules_dir, make_engine, DecisionRules.for_case)
+
+    async def generate_reply(body: SessionRequest, engine: CaseEngine | None = None) -> AgentReply:
+        """One judge / State-counsel turn; shared by the stateless study endpoint (built-in packet, unchanged) and the case diary."""
+        engine = engine or builtin_engine
+        packet = engine.packet
         monitor.record("appellate.response.received", round=body.round, prompt_version=body.prompt_version, user_side=body.user_side, transcript_turns=len(body.transcript), transcript_characters=sum(len(turn.text) for turn in body.transcript))
         if body.prompt_version == "state_v1" and body.user_side != "appellant":
             monitor.record("appellate.response.rejected", round=body.round, prompt_version=body.prompt_version, reason="state_counsel_requires_appellant")
@@ -212,12 +237,12 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
         monitor.record("appellate.prompt.built", round=body.round, prompt_version=body.prompt_version, system_characters=len(system), payload_keys=sorted(payload), issue_ids=[issue["id"] for issue in payload.get("issues", [])], unsupported_authority_claim_present=payload.get("unsupported_authority_claim_present", False))
         active: LLMClient = application.state.llm_client
         try:
-            schema = StateReplyData if body.prompt_version == "state_v1" else AgentReplyData
+            schema = (engine.state_schema or StateReplyData) if body.prompt_version == "state_v1" else AgentReplyData
             monitor.record("appellate.generation.started", round=body.round, provider=active.provider, mode=active.mode, schema=schema.__name__)
             result = await active.generate(system, payload, schema)
             monitor.record("appellate.generation.completed", round=body.round, provider=active.provider, model=result.model, model_digest=result.digest)
-            if schema is StateReplyData:
-                data = StateReplyData.model_validate(result.data)
+            if body.prompt_version == "state_v1":
+                data = schema.model_validate(result.data)
                 monitor.record("appellate.state_argument.selected", round=body.round, argument_id=data.argument_id)
                 text, authority_ids = packet.render_state_reply(data.argument_id)
             else:
@@ -249,12 +274,58 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
     async def respond(body: SessionRequest) -> AgentReply:
         return await generate_reply(body)
 
-    register = ArgumentRegister(packet, client, monitor, (settings.prompt_dir / "register_v1.txt").read_text(encoding="utf-8"))
-    rules = DecisionRules.load(settings.decision_rules_dir, packet)
-    assessor = IssueAssessor(packet, client, monitor, register, (settings.prompt_dir / "issues_v1.txt").read_text(encoding="utf-8"),
-                             rules.material_issues if rules else None)
-    writer = VerdictWriter(packet, client, monitor, rules, (settings.prompt_dir / "verdict_v1.txt").read_text(encoding="utf-8"))
-    application.include_router(create_diary_router(DiaryStore(settings.trial_runtime_dir / "diaries", generate_reply, monitor, register, assessor, writer)))
+    diaries = DiaryStore(settings.trial_runtime_dir / "diaries", generate_reply, monitor, library.engine)
+    application.include_router(create_diary_router(diaries))
+
+    # ---- user-built practice cases (cases.py, drafting.py) ----------------------------------------------------------------
+    @application.get("/cases")
+    async def list_cases() -> list[dict[str, Any]]:
+        return [listing.model_dump() for listing in library.list()]
+
+    @application.get("/cases/{case_id}")
+    async def case_detail(case_id: str) -> dict[str, Any]:
+        try: return library.summary(case_id)
+        except CaseNotFound: raise HTTPException(404, "Case not found")
+
+    @application.get("/user-cases/catalogue")
+    async def case_catalogue() -> dict[str, Any]:
+        return library.public_catalogue()
+
+    @application.post("/user-cases")
+    async def create_case(body: CaseForm) -> dict[str, Any]:
+        try: meta = library.create(body)
+        except CaseBuildError as exc:
+            monitor.record("cases.build.rejected", error_count=len(exc.errors))
+            raise HTTPException(422, {"errors": exc.errors})
+        monitor.record("cases.created", case_id=meta.case_id, source=meta.source, real_case=meta.real_case, material_issues=meta.material_issues)
+        return meta.model_dump()
+
+    @application.get("/user-cases/{case_id}")
+    async def read_case(case_id: str) -> dict[str, Any]:
+        try: engine = library.engine(case_id)
+        except CaseNotFound: raise HTTPException(404, "Case not found")
+        if engine.meta is None: raise HTTPException(404, "Built-in cases are not user cases")
+        return engine.meta.model_dump()
+
+    @application.delete("/user-cases/{case_id}")
+    async def delete_case(case_id: str) -> dict[str, Any]:
+        try: library.delete(case_id)
+        except CaseNotFound: raise HTTPException(404, "Case not found")
+        removed = diaries.delete_for_case(case_id)
+        monitor.record("cases.deleted", case_id=case_id, diaries_removed=removed)
+        return {"deleted": case_id, "diaries_removed": removed}
+
+    @application.post("/user-cases/draft")
+    async def draft_from_file(body: DraftRequest) -> dict[str, Any]:
+        try: data = base64.b64decode(body.content_base64, validate=True)
+        except (binascii.Error, ValueError): raise HTTPException(422, "content_base64 is not valid base64")
+        try: draft = await draft_case(client, monitor, (settings.prompt_dir / "draft_case_v1.txt").read_text(encoding="utf-8"), body.filename, data)
+        except UnreadableFile as exc: raise HTTPException(422, str(exc))
+        return draft.model_dump()
+
+    @application.get("/builder", response_class=HTMLResponse)
+    async def case_builder() -> str:
+        return (Path(__file__).parent / "static" / "case_builder.html").read_text(encoding="utf-8")
 
     @application.post("/session/scorecard", response_model=Scorecard)
     async def scorecard(body: SessionRequest, request: Request) -> Scorecard:

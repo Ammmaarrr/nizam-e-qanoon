@@ -127,3 +127,8 @@ class CaseRag:
                 on_topic = False
         # The overview is a case-scoped citation for an explicit unsupported answer, never a source of facts.
         return (top, True) if (top and on_topic) else ([self.chunks[0]], False)
+
+
+def record_passages(packet: CasePacket) -> dict[str, str]:
+    """Agreed-record passages by reference id: tagged lines for user-built packets, the positional index for Ahmed."""
+    return packet.tagged_record or {chunk.reference_id: chunk.text for chunk in CaseRag(packet).chunks if chunk.reference_id.startswith("record.")}

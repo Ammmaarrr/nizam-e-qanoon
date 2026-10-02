@@ -38,7 +38,18 @@ namespace NizamEQanoon.Unity
     }
 
     [Serializable] public class DiaryUpdateData { public CaseDiaryData diary; public DiaryTurnData[] new_turns; public bool indexing_pending; }
-    [Serializable] public class CreateDiaryBody { public string user_side; }
+    [Serializable] public class CreateDiaryBody { public string user_side; public string case_id; }
+
+    // The cases a hearing can be argued on (GET /cases): the built-in appeal and the user's own practice cases, which are
+    // built in the browser case builder (GET /builder) from a guided form or an uploaded case file.
+    public interface ICaseLibraryBackend
+    {
+        string BuilderUrl { get; }
+        IEnumerator ListCases(Action<CaseListingData[]> success, Action<string> failure);
+    }
+
+    [Serializable] public class CaseListingData { public string case_id; public string title; public bool builtin; public string case_type; public string review_status; public string created_at; }
+    [Serializable] public class CaseListingList { public CaseListingData[] items; }
     [Serializable] public class DiaryTurnBody { public string text; public bool advance = true; }
     [Serializable] public class AdjournBody { public string note; }
 }

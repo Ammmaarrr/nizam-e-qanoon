@@ -69,6 +69,10 @@ namespace NizamEQanoon.Unity
             ["NEW CASE"] = "\ufba7\ufee3\ufeaa\ufed8\ufee3 \ufe8e\ufbff\ufee7", // نیا مقدمہ
             ["SWITCH TO APPEAL HEARING"] = "\ufb9f\ufbff\ufe8b\ufe8e\ufe9f \ufeae\ufb58 \ufe96\ufecb\ufe8e\ufee4\ufeb3 \ufbfd\ufb90 \ufede\ufbff\ufb58\ufe8d", // اپیل کی سماعت پر جائیں
             ["SWITCH TO TRIAL PRACTICE"] = "\ufb9f\ufbff\ufe8b\ufe8e\ufe9f \ufeae\ufb58 \ufed6\ufeb8\ufee3 \ufbfd\ufb90 \ufede\ufe8b\ufe8d\ufeae\ufb68", // ٹرائل کی مشق پر جائیں
+            ["CHOOSE CASE"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufe90\ufea8\ufe98\ufee8\ufee3 \ufba7\ufee3\ufeaa\ufed8\ufee3", // مقدمہ منتخب کریں
+            ["PRACTICE CASES"] = "\ufe95\ufe8e\ufee3\ufeaa\ufed8\ufee3 \ufbfd\ufed8\ufeb8\ufee3", // مشقی مقدمات
+            ["BUILD A NEW CASE"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufead\ufe8e\ufbff\ufe97 \ufba7\ufee3\ufeaa\ufed8\ufee3 \ufe8e\ufbff\ufee7", // نیا مقدمہ تیار کریں
+            ["REFRESH"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufba6\ufeaf\ufe8e\ufe97", // تازہ کریں
         };
         private static readonly HashSet<string> Inline = new HashSet<string> { "COURT SPEAKING", "HEARING ADJOURNED", "HEARING COMPLETE", "THE COURT IS CONVENING", "YOUR TURN" };
         private float nextScan;

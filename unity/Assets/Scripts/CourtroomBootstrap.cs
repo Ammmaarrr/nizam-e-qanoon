@@ -121,11 +121,11 @@ namespace NizamEQanoon.Unity
             }, choreography);
             presentation.ConfigureMode(backend.TrialMode);
             presentation.ConfigureCaseDiary();
-            presentation.SetConnectionRetry(() => StartCoroutine(BeginWhenReady(backend, presentation, opening)));
-            presentation.ConfigureCaseNavigation(() => StartCoroutine(BeginWhenReady(backend, presentation, opening)));
+            presentation.SetConnectionRetry(() => StartCoroutine(BeginWhenReady(backend, simulation, presentation, opening)));
+            presentation.ConfigureCaseNavigation(() => StartCoroutine(BeginWhenReady(backend, simulation, presentation, opening)));
         }
 
-        private IEnumerator BeginWhenReady(BackendClient backend, CourtroomPresentation presentation, CourtroomOpeningSequence opening)
+        private IEnumerator BeginWhenReady(BackendClient backend, CourtroomSimulation simulation, CourtroomPresentation presentation, CourtroomOpeningSequence opening)
         {
             if (opening.HasStarted || checkingConnection) yield break;
             checkingConnection = true;
@@ -135,6 +135,11 @@ namespace NizamEQanoon.Unity
             checkingConnection = false;
             if (!ready) { presentation.SetTrialUnavailable("The hearing service is offline. Start the service, then press Retry."); yield break; }
             presentation.SetTrialStage("preparation");
+            if (!backend.TrialMode)
+            {
+                yield return simulation.PreviewCase();  // a user-built practice case opens under its own name
+                if (simulation.Case != null && simulation.Case.IsUserCase) opening.UseCase(simulation.Case.title);
+            }
             opening.Begin();
         }
 

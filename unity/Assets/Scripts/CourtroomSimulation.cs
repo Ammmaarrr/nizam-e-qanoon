@@ -46,6 +46,15 @@ namespace NizamEQanoon.Unity
             : roundIndex < Rounds.Length ? Rounds[roundIndex] : "adjourned";
         public long LastBackendMilliseconds { get; private set; }
 
+        /// <summary>The case being heard (built-in appeal or a user-built practice case), once loaded.</summary>
+        public CaseSummary Case { get; private set; }
+        public string CaseId => backend.CaseId;
+        public ICaseLibraryBackend Library => backend as ICaseLibraryBackend;
+
+        /// <summary>Each case remembers its own diary; the built-in appeal keeps the original key.</summary>
+        public static string DiaryKeyFor(string caseId) =>
+            string.IsNullOrEmpty(caseId) || caseId == BackendClient.DefaultCaseId ? DiaryPrefsKey : DiaryPrefsKey + "." + caseId;
+
         public CourtroomSimulation(ICourtroomBackend backend, bool useCaseDiary = false)
         {
             this.backend = backend;
@@ -61,25 +70,38 @@ namespace NizamEQanoon.Unity
             loadFailed = false;
             CaseSummary summary = null;
             yield return backend.LoadCase(caseInfo => summary = caseInfo, message => { loadFailed = true; Error(message); });
+            Case = summary;
             if (summary != null && diaryBackend != null) yield return OpenDiary();
             if (summary != null && !loadFailed)
             {
                 loaded = true;
                 if (diaryBackend == null || Diary.turns == null || Diary.turns.Length == 0)
                     Raise(new CourtroomEvent(CourtroomEventType.CourtStart, CourtroomCharacterIds.Judge, "The appeal record is loaded. Begin with the relief you seek and your grounds of appeal.", CourtroomCameraTarget.Judge, CourtroomAnimationAction.Gavel));
-                if (!summary.reviewer_approved) Raise(new CourtroomEvent(CourtroomEventType.SystemNotice, CourtroomCharacterIds.System, "Educational prototype: legal packet review is pending.", CourtroomCameraTarget.WideCourtroom, CourtroomAnimationAction.Idle));
+                if (summary.IsUserCase) Raise(new CourtroomEvent(CourtroomEventType.SystemNotice, CourtroomCharacterIds.System, summary.review_status, CourtroomCameraTarget.WideCourtroom, CourtroomAnimationAction.Idle));
+                else if (!summary.reviewer_approved) Raise(new CourtroomEvent(CourtroomEventType.SystemNotice, CourtroomCharacterIds.System, "Educational prototype: legal packet review is pending.", CourtroomCameraTarget.WideCourtroom, CourtroomAnimationAction.Idle));
             }
             busy = false;
             NotifyStateChanged();
         }
 
+        /// <summary>Fetch the case summary for the menus before the hearing begins (opens no diary; silent if offline).</summary>
+        public IEnumerator PreviewCase()
+        {
+            if (Case != null) yield break;
+            CaseSummary summary = null;
+            yield return backend.LoadCase(value => summary = value, _ => { });
+            if (summary != null && Case == null) { Case = summary; NotifyStateChanged(); }
+        }
+
         // Continue the saved case (a new hearing if it was adjourned) or open a new one.
         private IEnumerator OpenDiary()
         {
-            var diaryId = PlayerPrefs.GetString(DiaryPrefsKey, string.Empty);
+            var key = DiaryKeyFor(backend.CaseId);
+            var diaryId = PlayerPrefs.GetString(key, string.Empty);
             string failure = null; var missing = string.IsNullOrEmpty(diaryId);
             if (!missing) yield return diaryBackend.GetDiary(diaryId, false, value => SetDiary(value), value => failure = value, () => missing = true);
-            if (missing) yield return diaryBackend.CreateDiary(backend.UserSide, value => { SetDiary(value); PlayerPrefs.SetString(DiaryPrefsKey, value.diary_id); PlayerPrefs.Save(); }, value => failure = value);
+            if (!missing && Diary != null && !string.IsNullOrEmpty(Diary.case_id) && Diary.case_id != backend.CaseId) { missing = true; Diary = null; }  // saved for another case
+            if (missing) yield return diaryBackend.CreateDiary(backend.UserSide, value => { SetDiary(value); PlayerPrefs.SetString(key, value.diary_id); PlayerPrefs.Save(); }, value => failure = value);
             if (failure != null || Diary == null) { loadFailed = true; Error(failure ?? "the case diary could not be opened"); yield break; }
             if (Diary.status == "adjourned") yield return Resume();
             else if (Diary.turns != null && Diary.turns.Length > 0)
@@ -133,7 +155,7 @@ namespace NizamEQanoon.Unity
         }
 
         /// <summary>Leave the saved case; the next hearing starts a fresh diary.</summary>
-        public static void ForgetDiary() { PlayerPrefs.DeleteKey(DiaryPrefsKey); PlayerPrefs.Save(); }
+        public static void ForgetDiary(string caseId = null) { PlayerPrefs.DeleteKey(DiaryKeyFor(caseId)); PlayerPrefs.Save(); }
 
         private IEnumerator SubmitToDiary(string text)
         {

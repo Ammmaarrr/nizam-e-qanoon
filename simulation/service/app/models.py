@@ -40,6 +40,11 @@ class SessionRequest(BaseModel):
         return value
 
 
+class DiarySessionRequest(SessionRequest):
+    """A case-diary turn: any loaded case (the built-in appeal or a user-built practice case), never the study endpoint."""
+    case_id: str  # type: ignore[assignment]
+
+
 class CreateSessionRequest(BaseModel):
     difficulty: Difficulty = "medium"
 

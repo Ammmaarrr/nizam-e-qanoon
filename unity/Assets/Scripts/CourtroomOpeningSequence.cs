@@ -28,6 +28,19 @@ namespace NizamEQanoon.Unity
         private CourtroomChoreographyController choreography;
         private Action completed;
         private bool started, skipRequested;
+        // The built-in appeal's words unless a user-built practice case is being heard (UseCase).
+        private string openingLine = OpeningLine, caseTitle = CaseTitle, caseCaption = CaseCaption;
+        public string SpokenOpening => openingLine;
+
+        /// <summary>Open the court on a user-built practice case instead of the built-in appeal.</summary>
+        public void UseCase(string title)
+        {
+            if (string.IsNullOrWhiteSpace(title)) return;
+            var plain = title.Replace("<", "‹").Replace(">", "›").Trim();
+            openingLine = $"Please be seated. This is a practice hearing in {plain}. Learned counsel for the appellant, you may begin.";
+            caseTitle = $"{CourtCaption}\nPRACTICE CASE\n{plain.ToUpperInvariant()}";
+            caseCaption = $"PRACTICE CASE  ·  {plain.ToUpperInvariant()}";
+        }
         public bool HasStarted => started;
         public string Diagnostics { get; private set; } = "Waiting to begin.";
 
@@ -74,7 +87,7 @@ namespace NizamEQanoon.Unity
             if (cinematic)
             {
                 StartCoroutine(Fade(1f, 0f, 1.2f, string.Empty));
-                presentation.SetOpeningCaption(CourtCaption, CaseCaption);
+                presentation.SetOpeningCaption(CourtCaption, caseCaption);
                 yield return Dolly(new Vector3(0f, 5.0f, -14.5f), new Vector3(0f, 3.0f, 5f), new Vector3(0f, 3.9f, -9.8f), new Vector3(0f, 2.5f, 4.5f), 7f);
             }
             else yield return Fade(1f, 0f, .6f, string.Empty);
@@ -125,7 +138,7 @@ namespace NizamEQanoon.Unity
             presentation.SetOpeningOverlay(0f, string.Empty);
 
             // 5. The judge calls the case and invites the appellant's counsel.
-            dispatcher.Dispatch(new CourtroomEvent(CourtroomEventType.JudgeSpeak, CourtroomCharacterIds.Judge, OpeningLine, CourtroomCameraTarget.Judge, CourtroomAnimationAction.Speak));
+            dispatcher.Dispatch(new CourtroomEvent(CourtroomEventType.JudgeSpeak, CourtroomCharacterIds.Judge, openingLine, CourtroomCameraTarget.Judge, CourtroomAnimationAction.Speak));
             Diagnostics = "Waiting for opening narration.";
             yield return new WaitForSeconds(1.8f);
             // A cold local voice model (first synthesis call on a freshly started backend) can take
@@ -146,9 +159,9 @@ namespace NizamEQanoon.Unity
             if (voice != null && voice.IsNpcSpeaking) Debug.LogWarning("Opening voice did not complete in time; continuing the hearing so player controls are not blocked.");
             Diagnostics = "Completing opening sequence.";
             // Title card as the hand-over to the player's first submission.
-            yield return Fade(showedPreparingTitle ? .38f : 0f, .38f, .35f, CaseTitle);
+            yield return Fade(showedPreparingTitle ? .38f : 0f, .38f, .35f, caseTitle);
             yield return new WaitForSeconds(1.2f);
-            yield return Fade(.38f, 0f, .45f, CaseTitle);
+            yield return Fade(.38f, 0f, .45f, caseTitle);
             presentation.SetOpeningActive(false);
             dispatcher.BeginAdvocateTurn();
             completed?.Invoke();

@@ -24,9 +24,11 @@ namespace NizamEQanoon.Unity
         IEnumerator SubmitTrialAction(string sessionId, TrialAction action, Action<TrialState> success, Action<string> failure);
     }
 
-    public sealed class BackendClient : ICourtroomBackend, ITrialBackend, ICaseDiaryBackend
+    public sealed class BackendClient : ICourtroomBackend, ITrialBackend, ICaseDiaryBackend, ICaseLibraryBackend
     {
         public const string HearingModePrefsKey = "NizamEQanoon.HearingMode";
+        public const string CasePrefsKey = "NizamEQanoon.CaseId";
+        public const string DefaultCaseId = "ahmed_appeal";
         private readonly string baseUrl;
         public string CaseId { get; }
         public string UserSide { get; }
@@ -37,12 +39,16 @@ namespace NizamEQanoon.Unity
             var configAsset = Resources.Load<TextAsset>("BackendConfig");
             var config = configAsset == null ? new BackendConfig() : JsonUtility.FromJson<BackendConfig>(configAsset.text);
             baseUrl = (Environment.GetEnvironmentVariable("NQ_UNITY_BACKEND_URL") ?? config.baseUrl).TrimEnd('/');
-            CaseId = string.IsNullOrWhiteSpace(config.caseId) ? "ahmed_appeal" : config.caseId;
             UserSide = (Environment.GetEnvironmentVariable("NQ_UNITY_USER_SIDE") ?? config.userSide ?? "appellant").ToLowerInvariant();
             if (UserSide != "appellant" && UserSide != "state") UserSide = "appellant";
             // Precedence: environment (developer/CI) > the player's choice on the case menu > BackendConfig.
             var chosen = PlayerPrefs.HasKey(HearingModePrefsKey) ? PlayerPrefs.GetString(HearingModePrefsKey) : null;
             TrialMode = !string.Equals(Environment.GetEnvironmentVariable("NQ_UNITY_MODE") ?? chosen ?? config.mode, "appellate", StringComparison.OrdinalIgnoreCase);
+            // Trial practice examines the built-in case's witness; an appeal hearing may be argued on any case, chosen on the case
+            // menu (environment > the player's choice > BackendConfig).
+            var configured = string.IsNullOrWhiteSpace(config.caseId) ? DefaultCaseId : config.caseId;
+            var pickedCase = PlayerPrefs.HasKey(CasePrefsKey) ? PlayerPrefs.GetString(CasePrefsKey) : null;
+            CaseId = TrialMode ? configured : FirstNonEmpty(Environment.GetEnvironmentVariable("NQ_UNITY_CASE"), pickedCase, configured);
             Debug.Log($"Courtroom API configured for {baseUrl}, case {CaseId}, side {UserSide}, mode {(TrialMode ? "trial" : "appellate")}.");
         }
 
@@ -53,6 +59,7 @@ namespace NizamEQanoon.Unity
                 Debug.Log($"Courtroom API GET {request.url}");
                 request.timeout = 90;
                 yield return request.SendWebRequest();
+                if (request.responseCode == 404 && CaseId != DefaultCaseId) { failure("This practice case no longer exists. Choose another case from the case menu."); yield break; }
                 if (request.result != UnityWebRequest.Result.Success) { failure(ErrorDetail(request)); yield break; }
                 try { success(JsonUtility.FromJson<CaseSummary>(request.downloadHandler.text)); }
                 catch (Exception exception) { failure($"Invalid case response: {exception.Message}"); }
@@ -164,7 +171,33 @@ namespace NizamEQanoon.Unity
         private const int DiaryTurnTimeoutSeconds = 1800;
 
         public IEnumerator CreateDiary(string userSide, Action<CaseDiaryData> success, Action<string> failure) =>
-            SendJson($"{baseUrl}/diaries", UnityWebRequest.kHttpVerbPOST, JsonUtility.ToJson(new CreateDiaryBody { user_side = userSide }), 30, success, failure, null);
+            SendJson($"{baseUrl}/diaries", UnityWebRequest.kHttpVerbPOST, JsonUtility.ToJson(new CreateDiaryBody { user_side = userSide, case_id = CaseId }), 30, success, failure, null);
+
+        // ---- case library ------------------------------------------------------------------------------------------
+        public string BuilderUrl => $"{baseUrl}/builder";
+
+        public IEnumerator ListCases(Action<CaseListingData[]> success, Action<string> failure)
+        {
+            using (var request = UnityWebRequest.Get($"{baseUrl}/cases"))
+            {
+                request.timeout = 30;
+                yield return request.SendWebRequest();
+                if (request.result != UnityWebRequest.Result.Success) { failure(ErrorDetail(request)); yield break; }
+                CaseListingData[] cases;
+                try { cases = ParseCaseList(request.downloadHandler.text); }
+                catch (Exception exception) { failure($"Invalid case list: {exception.Message}"); yield break; }
+                success(cases);
+            }
+        }
+
+        /// <summary>JsonUtility cannot read a top-level JSON array, so the list is wrapped first.</summary>
+        public static CaseListingData[] ParseCaseList(string json) => JsonUtility.FromJson<CaseListingList>("{\"items\":" + json + "}").items ?? Array.Empty<CaseListingData>();
+
+        private static string FirstNonEmpty(params string[] values)
+        {
+            foreach (var value in values) if (!string.IsNullOrWhiteSpace(value)) return value.Trim();
+            return DefaultCaseId;
+        }
 
         public IEnumerator GetDiary(string diaryId, bool wait, Action<CaseDiaryData> success, Action<string> failure, Action notFound) =>
             SendJson($"{baseUrl}/diaries/{UnityWebRequest.EscapeURL(diaryId)}{(wait ? "?wait=true" : string.Empty)}", UnityWebRequest.kHttpVerbGET, null, wait ? DiaryTurnTimeoutSeconds : 30, success, failure, notFound);

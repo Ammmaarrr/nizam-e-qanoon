@@ -25,6 +25,8 @@ namespace NizamEQanoon.Unity
             diaryButton.onClick.AddListener(ShowCaseDiary);
             simulation.DiaryChanged += RefreshCaseDiary;
             simulation.StateChanged += RefreshCaseDiaryControls;
+            simulation.StateChanged += ApplyCaseIdentity;
+            StartCoroutine(simulation.PreviewCase());  // the home screen names the chosen case before the hearing begins
         }
 
         public void ShowCaseDiary()
@@ -54,7 +56,7 @@ namespace NizamEQanoon.Unity
             diaryVerdictButton = CreateMenuButton(root.transform, "Deliver Verdict", new Vector2(102, -234), new Vector2(200, 40), new Color(.62f, .43f, .14f));
             diaryVerdictButton.onClick.AddListener(() => StartCoroutine(simulation.DeliverVerdict()));
             diaryNewCaseButton = CreateMenuButton(root.transform, "New Case", new Vector2(102, -234), new Vector2(200, 40), new Color(.28f, .22f, .10f));
-            diaryNewCaseButton.onClick.AddListener(() => { CourtroomSimulation.ForgetDiary(); SceneManager.LoadScene(SceneManager.GetActiveScene().name); });
+            diaryNewCaseButton.onClick.AddListener(() => { CourtroomSimulation.ForgetDiary(simulation.CaseId); SceneManager.LoadScene(SceneManager.GetActiveScene().name); });
             var close = CreateMenuButton(root.transform, "Close", new Vector2(348, -234), new Vector2(136, 40), new Color(.08f, .21f, .28f));
             close.onClick.AddListener(() => root.SetActive(false));
             RefreshCaseDiaryControls();
@@ -64,7 +66,7 @@ namespace NizamEQanoon.Unity
         private void RefreshCaseDiary()
         {
             if (caseDiaryPanel == null || caseDiaryText == null) return;
-            SetScrollableText(caseDiaryText, caseDiaryScroll, CaseDiaryFormatter.Format(simulation.Diary), false);
+            SetScrollableText(caseDiaryText, caseDiaryScroll, CaseDiaryFormatter.Format(simulation.Diary, CaseDiaryTitle), false);
             RefreshCaseDiaryControls();
         }
 

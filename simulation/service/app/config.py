@@ -44,6 +44,7 @@ class Settings:
     case_id: str = "ahmed_appeal"
     packet_dir: Path = SIMULATION_ROOT / "legal" / "cases" / "ahmed_appeal"
     decision_rules_dir: Path = SIMULATION_ROOT / "legal" / "decision_rules"
+    authority_catalogue: Path = SIMULATION_ROOT / "legal" / "authority_catalogue.yaml"
     prompt_dir: Path = SIMULATION_ROOT / "service" / "prompts"
     config_dir: Path = SIMULATION_ROOT / "service" / "config"
 

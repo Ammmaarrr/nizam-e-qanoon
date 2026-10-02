@@ -45,11 +45,18 @@ class DecisionRules(BaseModel):
         cases = yaml.safe_load((directory / "cases.yaml").read_text(encoding="utf-8")) if (directory / "cases.yaml").is_file() else {}
         entry = (cases or {}).get(packet.case_id)
         if not entry: return None
-        rules = cls(**yaml.safe_load((directory / f"{entry['rules']}.yaml").read_text(encoding="utf-8")), material_issues=entry["material_issues"])
+        return cls.for_case(directory, packet, entry["rules"], entry["material_issues"])
+
+    @classmethod
+    def for_case(cls, directory: Path, packet: CasePacket, rules_id: str, material_issues: list[str]) -> "DecisionRules":
+        """A rules template applied to one case's material issues (user-built cases name theirs in case.json)."""
+        if not re.fullmatch(r"[a-z0-9_]+", rules_id) or not (directory / f"{rules_id}.yaml").is_file():
+            raise PacketError(f"unknown decision rules: {rules_id!r}")
+        rules = cls(**yaml.safe_load((directory / f"{rules_id}.yaml").read_text(encoding="utf-8")), material_issues=material_issues)
         unknown_issues = set(rules.material_issues) - packet.issues.keys()
         unknown_authorities = set(rules.authority_refs) - packet.authorities.keys()
         bad_rules = [rule for rule in rules.rules if rule["when"] not in CONDITIONS or rule["outcome"] not in rules.outcomes]
-        if unknown_issues or unknown_authorities or bad_rules or rules.rules[-1]["when"] != "otherwise":
+        if unknown_issues or unknown_authorities or bad_rules or not rules.material_issues or rules.rules[-1]["when"] != "otherwise":
             raise PacketError(f"decision rules {rules.id!r} do not fit case {packet.case_id!r}: issues {sorted(unknown_issues)}, "
                               f"authorities {sorted(unknown_authorities)}, rules {bad_rules}, last rule must be 'otherwise'")
         return rules

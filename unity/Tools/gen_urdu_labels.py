@@ -36,6 +36,8 @@ PAIRS = {
     "ADJOURN HEARING": "سماعت ملتوی کریں", "RESUME HEARING": "سماعت دوبارہ شروع کریں",
     "DELIVER VERDICT": "فیصلہ سنائیں", "NEW CASE": "نیا مقدمہ",
     "SWITCH TO APPEAL HEARING": "اپیل کی سماعت پر جائیں", "SWITCH TO TRIAL PRACTICE": "ٹرائل کی مشق پر جائیں",
+    # Case library (user-built practice cases).
+    "CHOOSE CASE": "مقدمہ منتخب کریں", "PRACTICE CASES": "مشقی مقدمات", "BUILD A NEW CASE": "نیا مقدمہ تیار کریں", "REFRESH": "تازہ کریں",
 }
 
 # Single-line banners: the Urdu goes on the same line after a separator instead of underneath.

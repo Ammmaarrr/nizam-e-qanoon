@@ -18,11 +18,12 @@ from uuid import uuid4
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
-from .models import AgentReply, RoundId, SessionRequest, Side, Speaker, TranscriptTurn
+from .cases import CaseEngine, CaseNotFound
+from .models import AgentReply, DiarySessionRequest, RoundId, Side, Speaker, TranscriptTurn
 from .monitoring import ExecutionMonitor
-from .issues import BenchQuestion, IssueAssessor, IssueState, issue_memory, pending_direction
-from .register import ArgumentEntry, ArgumentRegister, Concession, case_memory
-from .verdict import Verdict, VerdictWriter
+from .issues import BenchQuestion, IssueState, issue_memory, pending_direction
+from .register import ArgumentEntry, Concession, case_memory
+from .verdict import Verdict
 
 ROUNDS: list[RoundId] = ["opening", "grounds", "bench", "response_rebuttal", "closing_order"]
 ROUND_LABELS = {"opening": "opening submissions", "grounds": "grounds of appeal", "bench": "questions from the bench",
@@ -31,7 +32,7 @@ ROUND_LABELS = {"opening": "opening submissions", "grounds": "grounds of appeal"
 # long, multi-hearing case are not lost to the transcript window (SessionRequest caps a transcript at 60 turns).
 MODEL_WINDOW = 24
 
-Reply = Callable[[SessionRequest], Awaitable[AgentReply]]
+Reply = Callable[[DiarySessionRequest, CaseEngine], Awaitable[AgentReply]]
 
 
 def _now() -> str:
@@ -57,7 +58,7 @@ class Hearing(BaseModel):
 
 class CaseDiary(BaseModel):
     diary_id: str
-    case_id: Literal["ahmed_appeal"] = "ahmed_appeal"
+    case_id: str = "ahmed_appeal"  # the built-in appeal or a user-built practice case (cases.py)
     user_side: Side
     status: Literal["in_hearing", "adjourned", "arguments_closed", "decided"] = "in_hearing"
     round: RoundId = "opening"
@@ -75,6 +76,7 @@ class CaseDiary(BaseModel):
 
 class DiarySummary(BaseModel):
     diary_id: str
+    case_id: str = "ahmed_appeal"
     user_side: Side
     status: str
     round: RoundId
@@ -85,6 +87,7 @@ class DiarySummary(BaseModel):
 
 class CreateDiaryRequest(BaseModel):
     user_side: Side = "appellant"
+    case_id: str = Field(default="ahmed_appeal", pattern=r"^[a-z0-9_]{3,40}$")
 
 
 class SubmitTurnRequest(BaseModel):
@@ -144,10 +147,10 @@ def recap(diary: CaseDiary, previous: Hearing) -> str:
 
 
 class DiaryStore:
-    def __init__(self, directory: Path, reply: Reply, monitor: ExecutionMonitor, register: ArgumentRegister, assessor: IssueAssessor,
-                 writer: VerdictWriter) -> None:
+    def __init__(self, directory: Path, reply: Reply, monitor: ExecutionMonitor, engines: Callable[[str], CaseEngine]) -> None:
+        """engines(case_id) gives the case's packet, register, assessor and verdict writer (raises CaseNotFound)."""
         self.directory = directory; self.directory.mkdir(parents=True, exist_ok=True)
-        self.reply = reply; self.monitor = monitor; self.register = register; self.assessor = assessor; self.writer = writer
+        self.reply = reply; self.monitor = monitor; self.engines = engines
         self.locks: dict[str, asyncio.Lock] = {}; self.pending: dict[str, asyncio.Task] = {}
 
     def _path(self, diary_id: str) -> Path:
@@ -158,7 +161,7 @@ class DiaryStore:
         path = self._path(diary_id)
         if not path.is_file(): raise KeyError(diary_id)
         diary = CaseDiary.model_validate_json(path.read_text(encoding="utf-8"))
-        self.assessor.ensure_issues(diary)  # diaries from before the issue record get every issue as "open"
+        self.engines(diary.case_id).assessor.ensure_issues(diary)  # diaries from before the issue record get every issue as "open"
         return diary
 
     def _save(self, diary: CaseDiary) -> None:
@@ -170,23 +173,34 @@ class DiaryStore:
         for path in sorted(self.directory.glob("*.json")):
             try: diary = CaseDiary.model_validate_json(path.read_text(encoding="utf-8"))
             except ValueError: continue
-            diaries.append(DiarySummary(diary_id=diary.diary_id, user_side=diary.user_side, status=diary.status, round=diary.round,
+            diaries.append(DiarySummary(diary_id=diary.diary_id, case_id=diary.case_id, user_side=diary.user_side, status=diary.status, round=diary.round,
                                         hearing_count=len(diary.hearings), turn_count=len(diary.turns), updated_at=diary.updated_at))
         return sorted(diaries, key=lambda item: item.updated_at, reverse=True)
 
-    def create(self, user_side: Side) -> CaseDiary:
-        now = _now()
-        diary = CaseDiary(diary_id=uuid4().hex, user_side=user_side, hearings=[Hearing(number=1, opened_at=now)], created_at=now, updated_at=now)
-        self.assessor.ensure_issues(diary); self._save(diary); self.monitor.record("diary.created", diary_id=diary.diary_id, user_side=user_side)
+    def create(self, user_side: Side, case_id: str = "ahmed_appeal") -> CaseDiary:
+        engine = self.engines(case_id); now = _now()
+        diary = CaseDiary(diary_id=uuid4().hex, case_id=case_id, user_side=user_side, hearings=[Hearing(number=1, opened_at=now)], created_at=now, updated_at=now)
+        engine.assessor.ensure_issues(diary); self._save(diary)
+        self.monitor.record("diary.created", diary_id=diary.diary_id, case_id=case_id, user_side=user_side)
         return diary
+
+    def delete_for_case(self, case_id: str) -> int:
+        """Remove every diary of a deleted user case (its hearings cannot run without the case)."""
+        removed = 0
+        for path in self.directory.glob("*.json"):
+            try: diary = CaseDiary.model_validate_json(path.read_text(encoding="utf-8"))
+            except ValueError: continue
+            if diary.case_id == case_id: path.unlink(); self.pending.pop(diary.diary_id, None); removed += 1
+        return removed
 
     def _turn(self, diary: CaseDiary, speaker: Speaker, kind: str, text: str, citations: list[str] | None = None) -> DiaryTurn:
         return DiaryTurn(speaker=speaker, kind=kind, text=text, round=diary.round, hearing=diary.hearings[-1].number, at=_now(), citations=citations or [])
 
     async def _ask(self, diary: CaseDiary, prompt_version: str) -> DiaryTurn:
         window = [TranscriptTurn(speaker=turn.speaker, text=turn.text) for turn in diary.turns[-MODEL_WINDOW:]]
-        reply = await self.reply(SessionRequest(case_id=diary.case_id, user_side=diary.user_side, round=diary.round, transcript=window,
-                                                prompt_version=prompt_version, case_memory={**case_memory(diary), **issue_memory(diary)}))
+        reply = await self.reply(DiarySessionRequest(case_id=diary.case_id, user_side=diary.user_side, round=diary.round, transcript=window,
+                                                     prompt_version=prompt_version, case_memory={**case_memory(diary), **issue_memory(diary)}),
+                                 self.engines(diary.case_id))
         text = reply.text.replace("**", "")  # the local model sometimes bolds words in Markdown; the courtroom shows plain speech
         return self._turn(diary, reply.speaker, "reply", text, [citation.id for citation in reply.citations])
 
@@ -203,9 +217,10 @@ class DiaryStore:
         return [index for index, turn in enumerate(diary.turns) if turn.speaker in ("student", "state_counsel") and index not in diary.indexed_turns]
 
     async def _index(self, diary: CaseDiary, turn_index: int) -> None:
-        arguments, _ = await self.register.index_turn(diary, turn_index)
-        self.assessor.mark_answered(diary, arguments)
-        await self.assessor.assess(diary, arguments, turn_index)
+        engine = self.engines(diary.case_id)
+        arguments, _ = await engine.register.index_turn(diary, turn_index)
+        engine.assessor.mark_answered(diary, arguments)
+        await engine.assessor.assess(diary, arguments, turn_index)
         diary.indexed_turns.append(turn_index)
 
     async def settle(self, diary_id: str) -> CaseDiary:
@@ -246,7 +261,7 @@ class DiaryStore:
             diary.turns.append(self._turn(diary, "student", "submission", request.text))
             submission = len(diary.turns) - 1
             diary.turns.append(await self._ask(diary, "judge_v1"))
-            self.assessor.record_question(diary, len(diary.turns) - 1)
+            self.engines(diary.case_id).assessor.record_question(diary, len(diary.turns) - 1)
             if request.advance:
                 if diary.round == ROUNDS[-1]: diary.status = "arguments_closed"
                 else:
@@ -291,8 +306,9 @@ class DiaryStore:
             diary = self.get(diary_id)
             if diary.verdict is not None: return diary  # delivered once; asking again returns the same judgment
             if diary.status != "arguments_closed": raise ValueError("the verdict is delivered only after closing submissions")
-            if self.writer.rules is None: raise ValueError(f"no decision rules are configured for case {diary.case_id}")
-            diary.verdict = await self.writer.deliver(diary); diary.status = "decided"
+            writer = self.engines(diary.case_id).writer
+            if writer.rules is None: raise ValueError(f"no decision rules are configured for case {diary.case_id}")
+            diary.verdict = await writer.deliver(diary); diary.status = "decided"
             self._save(diary)
             return diary
 
@@ -302,13 +318,16 @@ def create_diary_router(store: DiaryStore) -> APIRouter:
 
     async def guarded(operation):
         try: return await operation()
+        except CaseNotFound: raise HTTPException(404, "Case not found")
         except KeyError: raise HTTPException(404, "Case diary not found")
         except ValueError as exc: raise HTTPException(409, str(exc))
 
     async def read(diary_id: str) -> CaseDiary: return store.get(diary_id)
 
     @router.post("", response_model=CaseDiary)
-    async def create(body: CreateDiaryRequest) -> CaseDiary: return store.create(body.user_side)
+    async def create(body: CreateDiaryRequest) -> CaseDiary:
+        async def make() -> CaseDiary: return store.create(body.user_side, body.case_id)
+        return await guarded(make)
 
     @router.get("", response_model=list[DiarySummary])
     async def list_diaries() -> list[DiarySummary]: return store.list()

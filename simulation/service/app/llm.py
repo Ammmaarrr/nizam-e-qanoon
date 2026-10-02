@@ -107,6 +107,12 @@ class ScriptedClient(LLMClient):
             )])
         elif schema is StateReplyData:
             data = StateReplyData(speaker="state_counsel", argument_id="cumulative_subject_to_links")
+        elif schema.__name__ == "CaseStateReplyData":
+            # User-built case: the case's own State argument whose when_to_use shares most words with the submission.
+            words = lambda text: set(re.findall(r"[a-z]{4,}", text.casefold()))
+            submission = words(payload.get("latest_student_submission", ""))
+            chosen = max(payload["allowed_state_arguments"], key=lambda item: len(words(item["when_to_use"]) & submission))
+            data = schema.model_validate({"speaker": "state_counsel", "argument_id": chosen["id"]})
         elif schema.__name__ == "ReasonsData":
             # Deterministic demo reasons: each finding restated from its recorded basis.
             data = schema.model_validate({"paragraphs": [
@@ -148,6 +154,10 @@ class ScriptedClient(LLMClient):
                 text = "The Court reserves its order. Counsel must identify whether the record proves every link beyond reasonable doubt and request only relief available on a conviction appeal. [SC-NAVEED-2021] [CRPC-423]"
             else:
                 text = "Counsel, identify the precise record fact that completes—or fails to complete—the circumstantial chain. Confidence is not evidence, and the legal burden remains with the State. [SC-NAVEED-2021] [SC-RAJA-KHURRAM-2020]"
+            allowed = [item["id"] for item in payload.get("allowed_authorities", [])]
+            if allowed and any(marker not in allowed for marker in re.findall(r"\[([A-Z][A-Z0-9-]+)\]", text)):
+                # A user-built case without the Ahmed authorities: the same bench, citing only what this case allows.
+                text = re.sub(r"\s*\[[A-Z][A-Z0-9-]+\]", "", text).replace("the circumstantial chain", "the State's case") + f" [{allowed[0]}]"
             data = AgentReplyData(speaker=actor, text=text)
         return LLMResult(data=data, model="scripted-demo", digest="scripted-demo")
 

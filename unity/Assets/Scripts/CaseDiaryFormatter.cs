@@ -11,12 +11,15 @@ namespace NizamEQanoon.Unity
     {
         private const string Gold = "#E0B866", Green = "#8FD19E", Red = "#E88C7D", Muted = "#9AA7B0";
 
-        public static string Format(CaseDiaryData diary)
+        /// <param name="caseTitle">A user-built practice case's title; null for the built-in appeal.</param>
+        public static string Format(CaseDiaryData diary, string caseTitle = null)
         {
             if (diary == null) return "The case diary is loading.";
             var text = new StringBuilder();
             var hearing = diary.HearingNumber;
-            text.Append($"<b>CASE DIARY  |  CRIMINAL APPEAL 247/2026</b>\nAHMED KHAN v. THE STATE  |  you appear for the {(diary.user_side == "state" ? "State" : "appellant")}\n");
+            var side = diary.user_side == "state" ? "State" : "appellant";
+            if (string.IsNullOrEmpty(caseTitle)) text.Append($"<b>CASE DIARY  |  CRIMINAL APPEAL 247/2026</b>\nAHMED KHAN v. THE STATE  |  you appear for the {side}\n");
+            else text.Append($"<b>CASE DIARY  |  PRACTICE CASE (UNREVIEWED)</b>\n{Plain(caseTitle).ToUpperInvariant()}  |  you appear for the {side}\n");
             text.Append($"<color={Muted}>Hearing {hearing}  ·  {StatusLabel(diary)}</color>\n");
 
             if (diary.HasVerdict) AppendVerdict(text, diary.verdict);

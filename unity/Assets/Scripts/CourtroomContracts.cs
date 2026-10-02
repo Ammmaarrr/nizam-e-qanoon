@@ -64,7 +64,15 @@ namespace NizamEQanoon.Unity
     }
 
     [Serializable] public class BackendConfig { public string baseUrl; public string caseId; public string userSide; public string mode; }
-    [Serializable] public class CaseSummary { public string case_id; public string overview; public bool reviewer_approved; }
+    [Serializable] public class CaseIssueData { public string id; public string question; }
+    [Serializable]
+    public class CaseSummary
+    {
+        public string case_id; public string overview; public bool reviewer_approved;
+        // User-built practice cases (GET /cases/{id}) also carry these; the built-in appeal's summary leaves them empty.
+        public string title; public string record; public string review_status; public bool builtin; public CaseIssueData[] issues; public string[] material_issues;
+        public bool IsUserCase => !builtin && !string.IsNullOrEmpty(review_status);
+    }
     [Serializable] public class AgentReply { public string speaker; public string text; public string banner; }
     [Serializable] public class ApiError { public string detail; }
     [Serializable] public class TranscriptTurn { public string speaker; public string text; public TranscriptTurn(string speaker, string text) { this.speaker = speaker; this.text = text; } }

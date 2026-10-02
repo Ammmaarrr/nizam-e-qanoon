@@ -6,7 +6,7 @@ tags:
 ---
 # Courtroom Adjudication, Memory and User Cases (design, 2026-09-27)
 
-Status: **all five steps built and tested 2026-09-28** (service committed `d2a8480`, `fab9378`, `8fa329f`; Unity client committed 2026-10-02 after EditMode 36/36 and PlayMode 45/45). Built on the Ahmed appeal first, then user-built cases. See [[raw/Courtroom-Sim]], [[raw/Decisions]].
+Status: **all six steps built and tested** (steps 1-5 on 2026-09-28, service `d2a8480`, `fab9378`, `8fa329f`, Unity client `9d43b62`; step 6, user-built practice cases, on 2026-10-02). Built on the Ahmed appeal first, then user-built cases. See [[raw/Courtroom-Sim]], [[raw/Decisions]].
 
 ## Problem (as of 2026-09-27)
 - Trial mode's "verdict" is a fixed procedural summary; it never decides the case (`service/app/trial.py`, deliberately, after free-text grading proved unreliable: `service/WITNESS_GROUNDING_FOLLOWUPS.md`).
@@ -57,7 +57,15 @@ Status: **all five steps built and tested 2026-09-28** (service committed `d2a84
    - Appeal hearings run on the backend diary: the case (id in PlayerPrefs `NizamEQanoon.CaseDiary`) continues across sessions, an adjourned case resumes with the recap, closing submissions trigger the verdict.
    - "Case Diary" panel: judgment, issue record, pending bench questions, both sides' submissions, concessions, hearings; buttons Adjourn / Resume / Deliver Verdict / New Case. Urdu labels added.
    - Diary requests use a 30-minute timeout (a local-model turn can take minutes).
-Then: user-built cases (upload or guided form → packet; authorities only from official sources, user-confirmed; local-only processing of client files; "unreviewed practice case" label).
+6. User-built practice cases. **Built 2026-10-02** (`service/app/cases.py`, `drafting.py`, `static/case_builder.html`, `tests/test_user_cases.py`; Unity `CourtroomPresentation.CaseLibrary.cs`, `CaseFileFormatter.cs`, `Tests/EditMode/CaseLibraryClientTests.cs`):
+   - Guided form at `http://<service>/builder` (English headings with Urdu): case, record facts (each a short name), trial finding, grounds, State position, authorities, issues (question, record passages, evidentiary limits, material yes/no), State arguments. `POST /user-cases` turns it into a packet in the Ahmed format under `service/runtime/user_cases/<id>/` (git-ignored, this machine only) and loads it before the case exists; every problem is listed at once (422).
+   - Upload: `POST /user-cases/draft` reads .txt/.md/.pdf/.docx in memory (not stored) and fills the form for review. Facts are always the file's own paragraphs (the local model only picks paragraph numbers); evidentiary limits are never pre-filled (a live qwen3:4b run inverted the record in its proposed limit). With the Google provider no model is used: a client file never leaves the machine.
+   - Authorities: the official catalogue (`legal/authority_catalogue.yaml`, Pakistan Code / Supreme Court URLs from the Ahmed packet) or a user-added https source on an official government host, confirmed by the user (`origin: user-confirmed`). The case type adds what its rules need (criminal appeal: CRPC-423, QSO-117-122, SC-RAJA-KHURRAM-2020).
+   - Engine: each case gets its own register, assessor, verdict writer and State-argument schema (`CaseEngine`); decision rules come from the case type (`DecisionRules.for_case`), material issues from the form. Diaries carry `case_id`; deleting a case deletes its diaries. The study endpoint `/session/respond` still accepts only `ahmed_appeal`, and the Ahmed packet loads with its fixed State argument ids.
+   - Label everywhere: "Unreviewed practice case built by the user: practice only, not legal advice or a prediction of any real outcome."
+   - Unity: appeal home → Choose Case (list from `GET /cases`, Build a New Case opens the builder in the browser); each case keeps its own diary (PlayerPrefs `NizamEQanoon.CaseDiary.<id>`, the built-in keeps the old key); home, header, opening caption and spoken opening, Case File and Case Diary name the chosen case.
+   - Live check (qwen3:4b, 2026-10-02, 25.5 min): upload draft in 271 s with verbatim facts; a five-submission appeal on a user case, judge citing only the case's authorities and record tags, State counsel answering from the case's own arguments; both material issues decided from the user's evidentiary limits; acquittal under s. 423(1)(b) CrPC. It exposed that party labels ("appellant", "complainant", "State") counted towards limit overlap, so a generic opening sentence became an issue's basis; they are now excluded (`issues.GENERIC_STEMS`, regression test).
+   - Limits: one case type (criminal appeal against conviction); no reviewer workflow for user cases; Urdu wording needs native review.
 
 ## Data for realism (see `ml/courtroom_corpus/`)
 - Written judgments (LHC / SC, official portals): main source to derive decision rules, train the assessor, and test the engine against real outcomes.

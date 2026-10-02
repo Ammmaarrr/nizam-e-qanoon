@@ -40,13 +40,67 @@ namespace NizamEQanoon.Unity.Tests
 
         private string savedDiary;
 
-        [SetUp] public void RememberSavedCase() { savedDiary = PlayerPrefs.GetString(CourtroomSimulation.DiaryPrefsKey, null); PlayerPrefs.DeleteKey(CourtroomSimulation.DiaryPrefsKey); }
+        private static readonly string[] PracticeCaseIds = { "user_aaaaaaaaaaaa", "user_bbbbbbbbbbbb", "user_cccccccccccc" };
+
+        [SetUp]
+        public void RememberSavedCase()
+        {
+            savedDiary = PlayerPrefs.GetString(CourtroomSimulation.DiaryPrefsKey, null); PlayerPrefs.DeleteKey(CourtroomSimulation.DiaryPrefsKey);
+            foreach (var caseId in PracticeCaseIds) PlayerPrefs.DeleteKey(CourtroomSimulation.DiaryKeyFor(caseId));
+        }
 
         [TearDown]
         public void RestoreSavedCase()
         {
+            foreach (var caseId in PracticeCaseIds) PlayerPrefs.DeleteKey(CourtroomSimulation.DiaryKeyFor(caseId));
             if (string.IsNullOrEmpty(savedDiary)) PlayerPrefs.DeleteKey(CourtroomSimulation.DiaryPrefsKey);
             else PlayerPrefs.SetString(CourtroomSimulation.DiaryPrefsKey, savedDiary);
+        }
+
+        [Test]
+        public void EachCaseKeepsItsOwnDiaryAcrossSessions()
+        {
+            var backend = new FakeDiaryBackend();
+            Drain(new CourtroomSimulation(backend, useCaseDiary: true).LoadCase());              // the built-in appeal: d1
+            backend.CaseId = "user_aaaaaaaaaaaa";
+            var practice = new CourtroomSimulation(backend, useCaseDiary: true);
+            var events = new List<CourtroomEvent>(); practice.EventRaised += events.Add;
+            Drain(practice.LoadCase());                                                          // the practice case: d2
+            Assert.AreEqual(2, backend.created);
+            Assert.AreEqual("d2", PlayerPrefs.GetString(CourtroomSimulation.DiaryKeyFor("user_aaaaaaaaaaaa")));
+            Assert.AreEqual("d1", PlayerPrefs.GetString(CourtroomSimulation.DiaryPrefsKey), "the built-in appeal keeps its diary under the original key");
+            Assert.IsTrue(practice.Case.IsUserCase);
+            Assert.IsTrue(events.Any(item => item.type == CourtroomEventType.SystemNotice && item.text.Contains("Unreviewed practice case")));
+
+            backend.CaseId = "ahmed_appeal";
+            var back = new CourtroomSimulation(backend, useCaseDiary: true);
+            Drain(back.LoadCase());
+            Assert.AreEqual(2, backend.created, "returning to a case continues its own diary");
+            Assert.AreEqual("d1", back.Diary.diary_id);
+        }
+
+        [Test]
+        public void ADiarySavedForAnotherCaseIsNotReused()
+        {
+            var backend = new FakeDiaryBackend();
+            Drain(new CourtroomSimulation(backend, useCaseDiary: true).LoadCase());              // d1 belongs to the built-in appeal
+            backend.CaseId = "user_bbbbbbbbbbbb";
+            PlayerPrefs.SetString(CourtroomSimulation.DiaryKeyFor(backend.CaseId), "d1");        // a stale or copied preference
+            var simulation = new CourtroomSimulation(backend, useCaseDiary: true);
+            Drain(simulation.LoadCase());
+            Assert.AreEqual("d2", simulation.Diary.diary_id);
+            Assert.AreEqual("user_bbbbbbbbbbbb", simulation.Diary.case_id);
+        }
+
+        [Test]
+        public void ThePreviewNamesTheCaseWithoutOpeningADiary()
+        {
+            var backend = new FakeDiaryBackend { CaseId = "user_cccccccccccc" };
+            var simulation = new CourtroomSimulation(backend, useCaseDiary: true);
+            Drain(simulation.PreviewCase());
+            Assert.AreEqual("Rashid Ali v. The State", simulation.Case.title);
+            Assert.AreEqual(0, backend.created);
+            Assert.IsNull(simulation.Diary);
         }
 
         [Test]
@@ -149,14 +203,19 @@ namespace NizamEQanoon.Unity.Tests
 
         private sealed class FakeDiaryBackend : ICourtroomBackend, ICaseDiaryBackend
         {
-            public string CaseId => "ahmed_appeal";
+            public string CaseId { get; set; } = "ahmed_appeal";
             public string UserSide => "appellant";
             public int created, resumed, verdicts;
             public bool withState, closeAfterNext, failNextTurn;
             public readonly List<string> submitted = new List<string>();
             private readonly Dictionary<string, CaseDiaryData> diaries = new Dictionary<string, CaseDiaryData>();
 
-            public IEnumerator LoadCase(Action<CaseSummary> success, Action<string> failure) { success(new CaseSummary { case_id = CaseId, reviewer_approved = true }); yield break; }
+            public IEnumerator LoadCase(Action<CaseSummary> success, Action<string> failure)
+            {
+                success(CaseId == "ahmed_appeal" ? new CaseSummary { case_id = CaseId, reviewer_approved = true }
+                    : new CaseSummary { case_id = CaseId, title = "Rashid Ali v. The State", review_status = "Unreviewed practice case built by the user." });
+                yield break;
+            }
             public IEnumerator Respond(RespondRequest body, Action<AgentReply> success, Action<string> failure) { failure("the diary path must not use /session/respond"); yield break; }
             public IEnumerator GetAuthority(string authorityId, Action<AuthorityInfo> success, Action<string> failure) { yield break; }
             public IEnumerator GetScorecard(RespondRequest body, Action<Scorecard> success, Action<string> failure) { yield break; }
@@ -164,7 +223,7 @@ namespace NizamEQanoon.Unity.Tests
 
             public IEnumerator CreateDiary(string userSide, Action<CaseDiaryData> success, Action<string> failure)
             {
-                created++; var diary = new CaseDiaryData { diary_id = "d" + created, user_side = userSide, status = "in_hearing", round = "opening",
+                created++; var diary = new CaseDiaryData { diary_id = "d" + created, case_id = CaseId, user_side = userSide, status = "in_hearing", round = "opening",
                     hearings = new[] { new DiaryHearingData { number = 1, opened_at = "2026-09-27T10:00:00+00:00" } }, turns = new DiaryTurnData[0], verdict = new VerdictData() };
                 diaries[diary.diary_id] = diary; success(diary); yield break;
             }

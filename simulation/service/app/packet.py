@@ -14,6 +14,22 @@ class PacketError(RuntimeError):
     pass
 
 
+# Issues the judge reads in each round of the Ahmed appeal (the frozen study's mapping). A packet may give its own
+# "round_issues"; user-built practice cases put every issue before the court in every round.
+STUDY_ROUND_ISSUES = {
+    "opening": ["relief"],
+    "grounds": ["chain", "identification", "recovery"],
+    "bench": ["chain", "reasonable_doubt"],
+    "response_rebuttal": ["chain", "identification", "recovery"],
+    "closing_order": ["reasonable_doubt", "relief"],
+}
+def is_case_law(authority_id: str, authority: dict) -> bool:
+    return authority.get("kind") == "judgment" or authority_id.startswith("SC-")
+
+
+RECORD_TAG = re.compile(r"^\s*-\s*\[(record\.[a-z0-9_]+)\]\s*(.+?)\s*$")
+
+
 @dataclass(frozen=True)
 class CasePacket:
     case_id: str
@@ -24,9 +40,12 @@ class CasePacket:
     burden_map: dict
     authorities: dict[str, dict]
     state_arguments: dict[str, dict]
+    round_issues: dict[str, list[str]] | None = None
 
     @classmethod
-    def load(cls, directory: Path) -> "CasePacket":
+    def load(cls, directory: Path, study: bool = True) -> "CasePacket":
+        """study=True (the Ahmed packet) also requires the State argument ids the frozen study's schema fixes; a
+        user-built practice case names its own State arguments and is answered through a per-case schema."""
         required = {
             "overview.md",
             "agreed_record.md",
@@ -48,8 +67,16 @@ class CasePacket:
         authorities = {entry["id"]: entry for entry in authorities_doc["authorities"]}
         issues = {entry["id"]: entry for entry in issues_doc["issues"]}
         state_arguments = {entry["id"]: entry for entry in issues_doc["state_arguments"]}
-        if set(state_arguments) != set(get_args(StateArgumentId)):
+        if study and set(state_arguments) != set(get_args(StateArgumentId)):
             raise PacketError("packet State argument IDs do not match the structured model schema")
+        if not state_arguments:
+            raise PacketError("case packet has no State arguments")
+        round_issues = issues_doc.get("round_issues")
+        if round_issues is not None:
+            unknown_rounds = set(round_issues) ^ set(get_args(RoundId))
+            unknown_issues = {issue_id for listed in round_issues.values() for issue_id in listed} - issues.keys()
+            if unknown_rounds or unknown_issues:
+                raise PacketError(f"round_issues must cover every round with packet issues: rounds {sorted(unknown_rounds)}, issues {sorted(unknown_issues)}")
         referenced = {
             authority_id
             for issue in issues.values()
@@ -72,19 +99,19 @@ class CasePacket:
             burden_map=burden,
             authorities=authorities,
             state_arguments=state_arguments,
+            round_issues=round_issues,
         )
+        tagged = packet.tagged_record
+        if tagged:
+            missing_refs = {reference for issue in issues.values() for reference in issue["record_refs"]} - tagged.keys()
+            if missing_refs:
+                raise PacketError(f"issues cite record passages that are not in the agreed record: {sorted(missing_refs)}")
         for argument_id in state_arguments:
             packet.render_state_reply(argument_id)
         return packet
 
     def context_for_round(self, round_id: RoundId) -> dict:
-        issue_ids = {
-            "opening": ["relief"],
-            "grounds": ["chain", "identification", "recovery"],
-            "bench": ["chain", "reasonable_doubt"],
-            "response_rebuttal": ["chain", "identification", "recovery"],
-            "closing_order": ["reasonable_doubt", "relief"],
-        }[round_id]
+        issue_ids = (self.round_issues or STUDY_ROUND_ISSUES)[round_id]
         issues = [self.issues[issue_id] for issue_id in issue_ids]
         authority_ids = set(self.burden_map["standing_burden"]["authority_refs"])
         for issue in issues:
@@ -127,6 +154,12 @@ class CasePacket:
         if set(authority_ids) != set(argument["authority_refs"]):
             raise PacketError(f"State argument {argument_id!r} has inconsistent authority markers")
         return text, authority_ids
+
+    @property
+    def tagged_record(self) -> dict[str, str]:
+        """Record passages written as "- [record.key] text" (user-built packets); empty for the Ahmed packet, whose
+        passages are indexed by position in case_rag.CaseRag."""
+        return {match.group(1): match.group(2) for line in self.record.splitlines() if (match := RECORD_TAG.match(line))}
 
     @property
     def record_references(self) -> set[str]:
@@ -188,8 +221,8 @@ class CasePacket:
         QSO" as its packet marker when the number belongs to exactly one statute authority; anything else is left for
         normalize_reply to reject as before."""
         owners: dict[str, set[str]] = {}
-        for authority_id in self.authorities:
-            if authority_id.startswith("SC-"):
+        for authority_id, authority in self.authorities.items():
+            if is_case_law(authority_id, authority):
                 continue  # case-law ids carry years, not section numbers
             for number in re.findall(r"\d+", authority_id):
                 owners.setdefault(number, set()).add(authority_id)

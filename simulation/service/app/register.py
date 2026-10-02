@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 from .llm import LLMClient, LLMUnavailable
 from .models import Side
 from .monitoring import ExecutionMonitor
-from .packet import CasePacket
+from .packet import CasePacket, is_case_law
 
 if TYPE_CHECKING:
     from .diary import CaseDiary
@@ -95,8 +95,8 @@ class ArgumentRegister:
                             for issue_id, issue in packet.issues.items()}
         self.state_texts = {self.packet.render_state_reply(argument_id)[0]: argument_id for argument_id in packet.state_arguments}
         self.statute_owners: dict[str, set[str]] = {}
-        for authority_id in packet.authorities:
-            if authority_id.startswith("SC-"): continue  # case-law ids carry years, not section numbers
+        for authority_id, authority in packet.authorities.items():
+            if is_case_law(authority_id, authority): continue  # case-law ids carry years, not section numbers
             for number in re.findall(r"\d+", authority_id): self.statute_owners.setdefault(number, set()).add(authority_id)
 
     # ---- deterministic helpers ------------------------------------------------------------------------------------
