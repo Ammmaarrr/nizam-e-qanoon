@@ -13,6 +13,9 @@ namespace NizamEQanoon.Unity
         private const string FontTag = "<font=\"NotoNaskhArabic SDF\">";
         private static readonly Dictionary<string, string> Urdu = new Dictionary<string, string>
         {
+            ["HEARING ADJOURNED"] = "\ufbfd\ufe8c\ufb94 \ufeee\ufba8 \ufbfc\ufeee\ufe98\ufee0\ufee3 \ufe96\ufecb\ufe8e\ufee4\ufeb3", // سماعت ملتوی ہو گئی
+            ["PREVIOUS"] = "\ufefc\ufbad\ufb7d\ufb58", // پچھلا
+            ["NEXT"] = "\ufefc\ufb94\ufe8d", // اگلا
             ["BEGIN HEARING"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufec9\ufeed\ufeae\ufeb7 \ufe96\ufecb\ufe8e\ufee4\ufeb3", // سماعت شروع کریں
             ["OPEN CASE FILE"] = "\ufb9f\ufbff\ufedf\ufeee\ufbad\ufb90 \ufede\ufe8b\ufe8e\ufed3 \ufbfd\ufb90 \ufbaf\ufee3\ufeaa\ufed8\ufee3", // مقدمے کی فائل کھولیں
             ["TUTORIAL"] = "\ufbfd\ufe8b\ufe8e\ufee4\ufee8\ufba8\ufead", // رہنمائی
@@ -36,6 +39,21 @@ namespace NizamEQanoon.Unity
             ["CONNECTION REQUIRED"] = "\ufbaf\ufba8 \ufead\ufe8e\ufb90\ufead\ufea9 \ufba7\ufec4\ufe91\ufe8d\ufead", // رابطہ درکار ہے
             ["Close"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufeaa\ufee8\ufe91", // بند کریں
             ["PRESENT YOUR OWN EXHIBIT"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufeb6\ufbff\ufb58 \ufe95\ufeee\ufe92\ufe9b \ufe8e\ufee8\ufb58\ufe8d", // اپنا ثبوت پیش کریں
+            ["CLOSE"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufeaa\ufee8\ufe91", // بند کریں
+            ["SUMMARY"] = "\ufba7\ufebb\ufefc\ufea7", // خلاصہ
+            ["EVIDENCE"] = "\ufeaa\ufba8\ufe8d\ufeee\ufeb7", // شواہد
+            ["WITNESSES"] = "\ufba6\ufe8d\ufeee\ufb94", // گواہ
+            ["FEEDBACK"] = "\ufbaf\ufe8b\ufe8d\ufead", // رائے
+            ["PRACTICE HISTORY"] = "\ufea6\ufbfe\ufead\ufe8e\ufe97 \ufbfd\ufb90 \ufed6\ufeb8\ufee3", // مشق کی تاریخ
+            ["CONTINUE CASE"] = "\ufb9f\ufbff\ufbad\ufb90\ufead \ufbfc\ufead\ufe8e\ufe9f \ufba7\ufee3\ufeaa\ufed8\ufee3", // مقدمہ جاری رکھیں
+            ["PRACTISE AGAIN"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufed6\ufeb8\ufee3 \ufba6\ufead\ufe8e\ufe91\ufeed\ufea9", // دوبارہ مشق کریں
+            ["Submit question"] = "\ufb9f\ufbff\ufe8b\ufe8d\ufeae\ufb90 \ufeca\ufee4\ufe9f \ufedd\ufe8d\ufeee\ufeb3", // سوال جمع کرائیں
+            ["Submit closing"] = "\ufb9f\ufbff\ufe8b\ufe8d\ufeae\ufb90 \ufeca\ufee4\ufe9f \ufede\ufe8b\ufefb\ufea9 \ufbfd\ufee3\ufe8e\ufe98\ufe98\ufea7\ufe8d", // اختتامی دلائل جمع کرائیں
+            ["ASK QUESTION"] = "\ufb9f\ufbff\ufbad\ufb7c\ufeee\ufb58 \ufedd\ufe8d\ufeee\ufeb3", // سوال پوچھیں
+            ["RAISE OBJECTION"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufebd\ufe8d\ufeae\ufe98\ufecb\ufe8d", // اعتراض کریں
+            ["CONCLUDE EXAMINATION"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufede\ufee4\ufb91\ufee3 \ufe95\ufefb\ufe8d\ufeee\ufeb3", // سوالات مکمل کریں
+            ["Retry"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufeb6\ufeb7\ufeee\ufb90 \ufba6\ufead\ufe8e\ufe91\ufeed\ufea9", // دوبارہ کوشش کریں
+            ["Stop & transcribe"] = "\ufb9f\ufbff\ufe8b\ufe8e\ufee8\ufe91 \ufee6\ufe98\ufee3 \ufead\ufeed\ufe8d \ufb9f\ufbff\ufb90\ufeed\ufead", // روکیں اور متن بنائیں
             ["LAHORE HIGH COURT, LAHORE"] = "\ufead\ufeee\ufba8\ufefb \u060c\ufb66\ufead\ufeee\ufb90 \ufbfd\ufe8b\ufe8e\ufba8 \ufead\ufeee\ufba8\ufefb", // لاہور ہائی کورٹ، لاہور
             ["CRIMINAL APPEAL No. 247/2026  ·  AHMED KHAN v. THE STATE"] = "\ufead\ufe8e\ufb90\ufeae\ufeb3 \ufee1\ufe8e\ufee8\ufe91 \ufee5\ufe8e\ufea7 \ufeaa\ufee4\ufea3\ufe8d \u2014 247/2026 \ufeae\ufe92\ufee4\ufee7 \ufede\ufbff\ufb58\ufe8d \ufbfc\ufead\ufe8d\ufeaa\ufe9f\ufeee\ufed3", // فوجداری اپیل نمبر 247/2026 — احمد خان بنام سرکار
             ["COURT! ALL RISE."] = "\ufb9f\ufbff\ufe8b\ufe8e\ufe9f \ufeee\ufba8 \ufbae\ufb8d\ufbad\ufb90 \ufe90\ufeb3 !\ufe96\ufedf\ufe8d\ufeaa\ufecb", // عدالت! سب کھڑے ہو جائیں
@@ -43,8 +61,16 @@ namespace NizamEQanoon.Unity
             ["THE HON'BLE JUDGE TAKES THE BENCH"] = "\ufb9f\ufbff\ufba8 \ufbaf\ufba8\ufead \ufefb \ufed2\ufbfe\ufeae\ufeb8\ufe97 \ufe90\ufea3\ufe8e\ufebb \ufe9e\ufe9f \ufeaf\ufeb0\ufecc\ufee3", // معزز جج صاحب تشریف لا رہے ہیں
             ["Counsel remain standing until the court is seated."] = "\ufb9f\ufbff\ufba8 \ufbaf\ufe98\ufba8\ufead \ufbae\ufb8d\ufbad\ufb90 \ufe80\ufefc\ufb90\ufeed \ufb8f\ufe97 \ufbaf\ufee8\ufbad\ufb90\ufead \ufed2\ufbfe\ufeae\ufeb8\ufe97 \ufbaf\ufb90 \ufe96\ufedf\ufe8d\ufeaa\ufecb", // عدالت کے تشریف رکھنے تک وکلاء کھڑے رہتے ہیں
             ["SKIP INTRO"] = "\ufb9f\ufbfe\ufb8c\ufeee\ufbad\ufb7c \ufed1\ufead\ufe8e\ufecc\ufe97", // تعارف چھوڑیں
+            ["Case Diary"] = "\ufbfc\ufeae\ufe8b\ufe8d\ufb88 \ufbfd\ufb90 \ufbaf\ufee3\ufeaa\ufed8\ufee3", // مقدمے کی ڈائری
+            ["CASE DIARY"] = "\ufbfc\ufeae\ufe8b\ufe8d\ufb88 \ufbfd\ufb90 \ufbaf\ufee3\ufeaa\ufed8\ufee3", // مقدمے کی ڈائری
+            ["ADJOURN HEARING"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufbfc\ufeee\ufe98\ufee0\ufee3 \ufe96\ufecb\ufe8e\ufee4\ufeb3", // سماعت ملتوی کریں
+            ["RESUME HEARING"] = "\ufb9f\ufbfe\ufeae\ufb90 \ufec9\ufeed\ufeae\ufeb7 \ufba6\ufead\ufe8e\ufe91\ufeed\ufea9 \ufe96\ufecb\ufe8e\ufee4\ufeb3", // سماعت دوبارہ شروع کریں
+            ["DELIVER VERDICT"] = "\ufb9f\ufbff\ufe8b\ufe8e\ufee8\ufeb3 \ufba7\ufee0\ufebc\ufbff\ufed3", // فیصلہ سنائیں
+            ["NEW CASE"] = "\ufba7\ufee3\ufeaa\ufed8\ufee3 \ufe8e\ufbff\ufee7", // نیا مقدمہ
+            ["SWITCH TO APPEAL HEARING"] = "\ufb9f\ufbff\ufe8b\ufe8e\ufe9f \ufeae\ufb58 \ufe96\ufecb\ufe8e\ufee4\ufeb3 \ufbfd\ufb90 \ufede\ufbff\ufb58\ufe8d", // اپیل کی سماعت پر جائیں
+            ["SWITCH TO TRIAL PRACTICE"] = "\ufb9f\ufbff\ufe8b\ufe8e\ufe9f \ufeae\ufb58 \ufed6\ufeb8\ufee3 \ufbfd\ufb90 \ufede\ufe8b\ufe8d\ufeae\ufb68", // ٹرائل کی مشق پر جائیں
         };
-        private static readonly HashSet<string> Inline = new HashSet<string> { "COURT SPEAKING", "HEARING COMPLETE", "THE COURT IS CONVENING", "YOUR TURN" };
+        private static readonly HashSet<string> Inline = new HashSet<string> { "COURT SPEAKING", "HEARING ADJOURNED", "HEARING COMPLETE", "THE COURT IS CONVENING", "YOUR TURN" };
         private float nextScan;
 
         private void LateUpdate()

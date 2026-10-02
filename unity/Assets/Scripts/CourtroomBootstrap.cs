@@ -95,7 +95,7 @@ namespace NizamEQanoon.Unity
             var wideFraming = CreateAnchor("Camera Focus Wide", new Vector3(0, 1.95f, 3.5f));
             var defenceFraming = CreateAnchor("Camera Focus Defence To Judge", new Vector3(-.35f, 2.18f, 4.5f));
             var backend = new BackendClient();
-            var simulation = new CourtroomSimulation(backend);
+            var simulation = new CourtroomSimulation(backend, useCaseDiary: !backend.TrialMode);  // appeals are kept in the backend case diary
             var presentation = gameObject.AddComponent<CourtroomPresentation>(); presentation.Initialize(simulation);
             var animations = gameObject.AddComponent<CourtroomAnimationController>(); animations.Initialize(FindObjectsByType<CourtroomCharacterController>(FindObjectsSortMode.None));
             var cameraController = gameObject.AddComponent<CourtroomCameraController>(); cameraController.Initialize(judge, defence, prosecutor, witness, accused, judgeView, defenceView, prosecutionView, witnessView, accusedView, wideView); cameraController.SetFramingTargets(judgeFraming, wideFraming, defenceFraming);
@@ -120,6 +120,7 @@ namespace NizamEQanoon.Unity
                 else StartCoroutine(simulation.LoadCase());
             }, choreography);
             presentation.ConfigureMode(backend.TrialMode);
+            presentation.ConfigureCaseDiary();
             presentation.SetConnectionRetry(() => StartCoroutine(BeginWhenReady(backend, presentation, opening)));
             presentation.ConfigureCaseNavigation(() => StartCoroutine(BeginWhenReady(backend, presentation, opening)));
         }

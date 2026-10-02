@@ -24,8 +24,9 @@ namespace NizamEQanoon.Unity
         IEnumerator SubmitTrialAction(string sessionId, TrialAction action, Action<TrialState> success, Action<string> failure);
     }
 
-    public sealed class BackendClient : ICourtroomBackend, ITrialBackend
+    public sealed class BackendClient : ICourtroomBackend, ITrialBackend, ICaseDiaryBackend
     {
+        public const string HearingModePrefsKey = "NizamEQanoon.HearingMode";
         private readonly string baseUrl;
         public string CaseId { get; }
         public string UserSide { get; }
@@ -39,7 +40,9 @@ namespace NizamEQanoon.Unity
             CaseId = string.IsNullOrWhiteSpace(config.caseId) ? "ahmed_appeal" : config.caseId;
             UserSide = (Environment.GetEnvironmentVariable("NQ_UNITY_USER_SIDE") ?? config.userSide ?? "appellant").ToLowerInvariant();
             if (UserSide != "appellant" && UserSide != "state") UserSide = "appellant";
-            TrialMode = !string.Equals(Environment.GetEnvironmentVariable("NQ_UNITY_MODE") ?? config.mode, "appellate", StringComparison.OrdinalIgnoreCase);
+            // Precedence: environment (developer/CI) > the player's choice on the case menu > BackendConfig.
+            var chosen = PlayerPrefs.HasKey(HearingModePrefsKey) ? PlayerPrefs.GetString(HearingModePrefsKey) : null;
+            TrialMode = !string.Equals(Environment.GetEnvironmentVariable("NQ_UNITY_MODE") ?? chosen ?? config.mode, "appellate", StringComparison.OrdinalIgnoreCase);
             Debug.Log($"Courtroom API configured for {baseUrl}, case {CaseId}, side {UserSide}, mode {(TrialMode ? "trial" : "appellate")}.");
         }
 
@@ -153,6 +156,46 @@ namespace NizamEQanoon.Unity
                 if (request.result != UnityWebRequest.Result.Success) { failure(ErrorDetail(request)); yield break; }
                 try { success(JsonUtility.FromJson<TrialState>(request.downloadHandler.text)); }
                 catch (Exception exception) { failure($"Invalid trial response: {exception.Message}"); }
+            }
+        }
+
+        // ---- case diary ------------------------------------------------------------------------------------------------
+        // A diary turn waits for the judge's reply, which on a CPU-bound local model can take several minutes.
+        private const int DiaryTurnTimeoutSeconds = 1800;
+
+        public IEnumerator CreateDiary(string userSide, Action<CaseDiaryData> success, Action<string> failure) =>
+            SendJson($"{baseUrl}/diaries", UnityWebRequest.kHttpVerbPOST, JsonUtility.ToJson(new CreateDiaryBody { user_side = userSide }), 30, success, failure, null);
+
+        public IEnumerator GetDiary(string diaryId, bool wait, Action<CaseDiaryData> success, Action<string> failure, Action notFound) =>
+            SendJson($"{baseUrl}/diaries/{UnityWebRequest.EscapeURL(diaryId)}{(wait ? "?wait=true" : string.Empty)}", UnityWebRequest.kHttpVerbGET, null, wait ? DiaryTurnTimeoutSeconds : 30, success, failure, notFound);
+
+        public IEnumerator SubmitDiaryTurn(string diaryId, string text, bool advance, Action<DiaryUpdateData> success, Action<string> failure) =>
+            SendJson($"{baseUrl}/diaries/{UnityWebRequest.EscapeURL(diaryId)}/turns", UnityWebRequest.kHttpVerbPOST, JsonUtility.ToJson(new DiaryTurnBody { text = text, advance = advance }), DiaryTurnTimeoutSeconds, success, failure, null);
+
+        public IEnumerator AdjournDiary(string diaryId, string note, Action<CaseDiaryData> success, Action<string> failure) =>
+            SendJson($"{baseUrl}/diaries/{UnityWebRequest.EscapeURL(diaryId)}/adjourn", UnityWebRequest.kHttpVerbPOST, JsonUtility.ToJson(new AdjournBody { note = note }), DiaryTurnTimeoutSeconds, success, failure, null);
+
+        public IEnumerator ResumeDiary(string diaryId, Action<DiaryUpdateData> success, Action<string> failure) =>
+            SendJson($"{baseUrl}/diaries/{UnityWebRequest.EscapeURL(diaryId)}/resume", UnityWebRequest.kHttpVerbPOST, "{}", DiaryTurnTimeoutSeconds, success, failure, null);
+
+        public IEnumerator DeliverVerdict(string diaryId, Action<CaseDiaryData> success, Action<string> failure) =>
+            SendJson($"{baseUrl}/diaries/{UnityWebRequest.EscapeURL(diaryId)}/verdict", UnityWebRequest.kHttpVerbPOST, "{}", DiaryTurnTimeoutSeconds, success, failure, null);
+
+        private IEnumerator SendJson<T>(string url, string method, string body, int timeout, Action<T> success, Action<string> failure, Action notFound)
+        {
+            using (var request = new UnityWebRequest(url, method))
+            {
+                if (body != null) { request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(body)); request.SetRequestHeader("Content-Type", "application/json"); }
+                request.downloadHandler = new DownloadHandlerBuffer();
+                request.timeout = timeout;
+                Debug.Log($"Courtroom API {method} {url}");
+                yield return request.SendWebRequest();
+                if (request.responseCode == 404 && notFound != null) { notFound(); yield break; }
+                if (request.result != UnityWebRequest.Result.Success) { failure(ErrorDetail(request)); yield break; }
+                T value;
+                try { value = JsonUtility.FromJson<T>(request.downloadHandler.text); }
+                catch (Exception exception) { failure($"Invalid case diary response: {exception.Message}"); yield break; }
+                success(value);
             }
         }
 

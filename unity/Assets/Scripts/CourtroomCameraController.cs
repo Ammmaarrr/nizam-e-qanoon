@@ -27,6 +27,8 @@ namespace NizamEQanoon.Unity
         private Transform wideFraming;
         private Transform defenceFraming;
         private Transform playerFollow;
+        private Transform portraitHead;
+        private Renderer[] portraitRenderers;
 
         public void Initialize(Transform judgeTarget, Transform defenceTarget, Transform prosecutionTarget, Transform witnessTarget)
             => Initialize(judgeTarget, defenceTarget, prosecutionTarget, witnessTarget, witnessTarget, null, null, null, null, null, null);
@@ -87,7 +89,7 @@ namespace NizamEQanoon.Unity
             if (hasPreset)
             {
                 Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, presets[presetIndex].position, Time.deltaTime * 3f);
-                Camera.main.transform.rotation = Quaternion.Slerp(Camera.main.transform.rotation, Quaternion.LookRotation(presets[presetIndex].lookAt - Camera.main.transform.position), Time.deltaTime * 4f);
+                Camera.main.transform.rotation = Quaternion.Slerp(Camera.main.transform.rotation, Quaternion.LookRotation(PresetLookAt() - Camera.main.transform.position), Time.deltaTime * 4f);
                 return;
             }
             if (desiredCamera != null) Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, desiredCamera.position, Time.deltaTime * 3f);
@@ -110,6 +112,13 @@ namespace NizamEQanoon.Unity
                 : target == CourtroomCameraTarget.Witness ? witnessView : target == CourtroomCameraTarget.Accused ? accusedView
                 : target == CourtroomCameraTarget.Evidence ? judgeView : target == CourtroomCameraTarget.Judge ? judgeView : wide;
             var actor = target == CourtroomCameraTarget.Defence ? defence : target == CourtroomCameraTarget.Prosecution ? prosecution : target == CourtroomCameraTarget.Witness ? witness : target == CourtroomCameraTarget.Accused ? accused : judge;
+            portraitHead = null; portraitRenderers = null;
+            if (actor != null && target != CourtroomCameraTarget.WideCourtroom && target != CourtroomCameraTarget.Evidence)
+            {
+                var animator = actor.GetComponentInChildren<Animator>();
+                if (animator != null && animator.isHuman) portraitHead = animator.GetBoneTransform(HumanBodyBones.Head);
+                if (portraitHead == null) portraitRenderers = actor.GetComponentsInChildren<Renderer>();
+            }
             foreach (var ik in FindObjectsByType<CourtroomFootIk>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)) ik.IsFocused = actor != null && ik.transform == actor;
         }
 
@@ -127,6 +136,30 @@ namespace NizamEQanoon.Unity
             all[all.Length - 2] = new CameraPreset("Full Court - Centre", new Vector3(0, 3.5f, -9.2f), new Vector3(0, 1.95f, 3.5f)); // establishing view: bench, counsel and witness fill the frame
             all[all.Length - 1] = new CameraPreset("Full Court - Side", new Vector3(6.15f, 3.25f, -8.4f), new Vector3(0, 2.5f, 3.2f));
             return all;
+        }
+
+        private Vector3 PresetLookAt()
+        {
+            var authored = presets[presetIndex].lookAt;
+            if (presetIndex != 0) return authored; // Preserve authored establishing and alternate views.
+            Vector3 head;
+            if (portraitHead != null) head = portraitHead.position;
+            else
+            {
+                Bounds? bounds = null;
+                foreach (var renderer in portraitRenderers ?? System.Array.Empty<Renderer>())
+                {
+                    if (renderer == null || !renderer.enabled || !renderer.gameObject.activeInHierarchy) continue;
+                    if (bounds == null) bounds = renderer.bounds;
+                    else { var combined = bounds.Value; combined.Encapsulate(renderer.bounds); bounds = combined; }
+                }
+                if (bounds == null) return authored;
+                var body = bounds.Value;
+                head = new Vector3(body.center.x, body.max.y - body.size.y * .08f, body.center.z);
+            }
+            // Place the face above centre, leaving the bottom of the shot for dialogue and input.
+            var distance = Vector3.Distance(Camera.main.transform.position, head);
+            return head - Vector3.up * (distance * Mathf.Tan(Camera.main.fieldOfView * Mathf.Deg2Rad * .5f) * .24f);
         }
 
         private static CameraPreset[] PresetsFor(CourtroomCameraTarget target)
@@ -153,7 +186,7 @@ namespace NizamEQanoon.Unity
             if (hardLocked) return;
             Focus(target);
             if (Camera.main == null) return;
-            if (hasPreset) { Camera.main.transform.position = presets[presetIndex].position; Camera.main.transform.LookAt(presets[presetIndex].lookAt); return; }
+            if (hasPreset) { Camera.main.transform.position = presets[presetIndex].position; Camera.main.transform.LookAt(PresetLookAt()); return; }
             if (desiredCamera != null) Camera.main.transform.position = desiredCamera.position;
             if (focus != null) Camera.main.transform.rotation = Quaternion.LookRotation(focus.position - Camera.main.transform.position);
         }

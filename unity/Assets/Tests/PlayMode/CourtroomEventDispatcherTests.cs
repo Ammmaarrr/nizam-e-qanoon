@@ -12,6 +12,268 @@ namespace NizamEQanoon.Unity.Tests
 {
     public class CourtroomEventDispatcherTests
     {
+        [UnityTest]
+        public IEnumerator HudButtonsAndTutorialFollowTargetBoundsAtBothScales()
+        {
+            var root = new GameObject("Tutorial placement regression");
+            var ui = root.AddComponent<CourtroomPresentation>();
+            ui.Initialize(new CourtroomSimulation(new NoopBackend()));
+            var audio = root.AddComponent<CourtroomAudioManager>(); audio.Initialize(); ui.ConfigureAudio(audio);
+            var canvas = GameObject.Find("Courtroom UI").GetComponent<CanvasScaler>();
+            ui.ShowTrialActions(new[] { new TrialChoice("Inspect fixture", new TrialAction { type = "EXAMINE_EVIDENCE" }) });
+            ui.ShowTutorialCallout("Click the highlighted control. The instruction must stay beside it.", () => { });
+            foreach (var resolution in new[] { new Vector2(1280, 720), new Vector2(1024, 576) })
+            {
+                canvas.referenceResolution = resolution;
+                yield return null; yield return null;
+                foreach (var name in new[] { "Settings", "Camera", "Case File", "Exit Case", "Court Actions", "Hearing Transcript", "Voice", "Submit" })
+                    AssertOnScreen((RectTransform)canvas.transform.Find(name));
+                foreach (var path in new[] { "Court Actions", "Settings", "Camera", "Court Actions Menu/Inspect fixture" })
+                {
+                    canvas.transform.Find("Court Actions Menu").gameObject.SetActive(path.Contains("Menu/"));
+                    ui.HighlightUi(path);
+                    yield return null; yield return null;
+                    var target = (RectTransform)canvas.transform.Find(path);
+                    var frame = (RectTransform)target.Find("Tutorial Highlight");
+                    Assert.IsNotNull(frame);
+                    Assert.AreEqual(new Vector2(-6, -6), frame.offsetMin);
+                    Assert.AreEqual(new Vector2(6, 6), frame.offsetMax);
+                    AssertOnScreen(frame);
+                    var card = (RectTransform)canvas.transform.Find("Tutorial Callout");
+                    AssertOnScreen(card);
+                    var targetCorners = new Vector3[4]; target.GetWorldCorners(targetCorners);
+                    var cardCorners = new Vector3[4]; card.GetWorldCorners(cardCorners);
+                    Assert.IsFalse(Rect.MinMaxRect(targetCorners[0].x, targetCorners[0].y, targetCorners[2].x, targetCorners[2].y)
+                        .Overlaps(Rect.MinMaxRect(cardCorners[0].x, cardCorners[0].y, cardCorners[2].x, cardCorners[2].y)), "Instructions must not cover " + path);
+                }
+                canvas.transform.Find("Court Actions Menu").gameObject.SetActive(false);
+                yield return null; yield return null;
+                Assert.IsNotNull(canvas.transform.Find("Court Actions/Tutorial Highlight"), "A hidden submenu must highlight its launcher.");
+            }
+            ui.ClearHighlight(); ui.HideTutorialCallout();
+            yield return null;
+            Assert.IsNull(canvas.transform.Find("Court Actions/Tutorial Highlight"));
+            Object.Destroy(root); yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ExhibitPickerFitsEveryFileAndClipsLongCaptions()
+        {
+            var root = new GameObject("Exhibit overflow regression");
+            var paths = new System.Collections.Generic.List<string>();
+            try
+            {
+                Directory.CreateDirectory(CourtroomPresentation.CaseUploadsDirectory);
+                var prefix = "ui-test-" + System.Guid.NewGuid().ToString("N");
+                for (var index = 0; index < 24; index++)
+                {
+                    var path = Path.Combine(CourtroomPresentation.CaseUploadsDirectory, prefix + index + ".txt");
+                    paths.Add(path); File.WriteAllText(path, "UI regression fixture");
+                }
+                var ui = root.AddComponent<CourtroomPresentation>(); ui.Initialize(new CourtroomSimulation(new NoopBackend()));
+                ui.ShowExhibitUploadPanel((file, caption) => { });
+                yield return null; yield return null;
+                var panel = GameObject.Find("Courtroom UI/Exhibit Upload Panel").transform;
+                var scroll = panel.GetComponentInChildren<ScrollRect>();
+                Assert.GreaterOrEqual(scroll.content.rect.height, scroll.content.childCount * 32 + 8);
+                scroll.verticalNormalizedPosition = 0;
+                yield return null;
+                AssertOnScreen((RectTransform)scroll.content.GetChild(scroll.content.childCount - 1));
+                var caption = panel.Find("Caption").GetComponent<TMP_InputField>();
+                caption.text = new string('x', 1000);
+                Assert.AreEqual(1000, caption.text.Length);
+                Assert.IsNotNull(caption.textViewport.GetComponent<RectMask2D>());
+                ui.ShowExhibitUploadPanel((file, text) => { });
+                yield return null;
+                Assert.AreEqual(0, scroll.content.anchoredPosition.y, .1f);
+                Assert.AreEqual(string.Empty, caption.text);
+            }
+            finally
+            {
+                foreach (var path in paths) File.Delete(path);
+                Object.Destroy(root);
+            }
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator LongDecisionsAndCitationsRemainScrollableWithoutCoveringClose()
+        {
+            var root = new GameObject("Long modal content regression");
+            var ui = root.AddComponent<CourtroomPresentation>();
+            var longText = string.Join(" ", new string[400]).Replace(" ", "A complete explanation. ") + "FINAL LINE";
+            ui.Initialize(new CourtroomSimulation(new NoopBackend { AuthorityText = longText }));
+            ui.Present(new CourtroomEvent(CourtroomEventType.Verdict, CourtroomCharacterIds.Judge, longText, CourtroomCameraTarget.Judge));
+            yield return null; yield return null;
+            var outcome = GameObject.Find("Courtroom UI/Case Outcome").transform;
+            var scroll = outcome.GetComponentInChildren<ScrollRect>();
+            Assert.Greater(scroll.content.rect.height, scroll.viewport.rect.height);
+            StringAssert.EndsWith("FINAL LINE", scroll.content.GetComponent<TMP_Text>().text);
+            AssertOnScreen((RectTransform)outcome.Find("Close"));
+            outcome.Find("Close").GetComponent<Button>().onClick.Invoke();
+            GameObject.Find("Courtroom UI/Case File").GetComponent<Button>().onClick.Invoke();
+            GameObject.Find("Courtroom UI/Case File Panel/Explain \"302(b) PPC\"").GetComponent<Button>().onClick.Invoke();
+            yield return null; yield return null;
+            var citation = GameObject.Find("Courtroom UI/Citation Popup").transform;
+            scroll = citation.GetComponentInChildren<ScrollRect>();
+            Assert.Greater(scroll.content.rect.height, scroll.viewport.rect.height);
+            StringAssert.EndsWith("FINAL LINE", scroll.content.GetComponent<TMP_Text>().text);
+            citation.Find("Close").GetComponent<Button>().onClick.Invoke();
+            yield return null;
+            Assert.IsTrue(EventSystem.current.currentSelectedGameObject.transform.IsChildOf(GameObject.Find("Courtroom UI/Case File Panel").transform));
+            Object.Destroy(root); yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator LongActionListsPageWithinTheScreenAndRebuildWithoutStaleChoices()
+        {
+            var root = new GameObject("Action pagination regression");
+            var ui = root.AddComponent<CourtroomPresentation>(); ui.Initialize(new CourtroomSimulation(new NoopBackend()));
+            var choices = new System.Collections.Generic.List<TrialChoice> { null };
+            for (var index = 0; index < 60; index++) choices.Add(new TrialChoice("Exhibit " + index, new TrialAction { type = "EXAMINE_EVIDENCE", evidence_id = index.ToString() }));
+            ui.ShowTrialActions(choices);
+            GameObject.Find("Courtroom UI/Court Actions").GetComponent<Button>().onClick.Invoke();
+            yield return null; yield return null;
+            var panel = GameObject.Find("Courtroom UI/Court Actions Menu").transform;
+            var seen = new System.Collections.Generic.HashSet<string>();
+            var next = panel.Find("Next").GetComponent<Button>();
+            var canvasScaler = GameObject.Find("Courtroom UI").GetComponent<CanvasScaler>();
+            for (var page = 0; page < 60; page++)
+            {
+                AssertOnScreen((RectTransform)panel);
+                foreach (var button in panel.GetComponentsInChildren<Button>())
+                {
+                    AssertOnScreen((RectTransform)button.transform);
+                    if (button.name.StartsWith("Exhibit ")) seen.Add(button.name);
+                }
+                if (!next.interactable) break;
+                next.onClick.Invoke(); yield return null;
+                if (page == 0) { canvasScaler.referenceResolution = new Vector2(1024, 576); yield return null; yield return null; }
+            }
+            Assert.AreEqual(60, seen.Count, "Every action must remain reachable.");
+            ui.ShowTrialActions(new[] { new TrialChoice("Replacement", new TrialAction { type = "ASK_QUESTION" }) });
+            yield return null;
+            Assert.IsNull(panel.Find("Exhibit 0"));
+            Assert.IsNotNull(panel.Find("Replacement"));
+            Assert.IsFalse(panel.Find("Next").gameObject.activeSelf);
+            ui.ShowTrialActions(System.Array.Empty<TrialChoice>());
+            Assert.IsFalse(panel.gameObject.activeSelf);
+            Object.Destroy(root); yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator CaseDiaryOwnsFocusAndClosesBeforeReturningHome()
+        {
+            var root = new GameObject("Diary navigation regression");
+            var ui = root.AddComponent<CourtroomPresentation>();
+            // No case is loaded: opening the empty diary performs no network request.
+            ui.Initialize(new CourtroomSimulation(new BackendClient(), useCaseDiary: true));
+            ui.ConfigureCaseDiary(); ui.ConfigureCaseDiary();
+            ui.ShowCaseDiary();
+            yield return null; yield return null;
+            var panel = GameObject.Find("Courtroom UI/Case Diary Panel").transform;
+            Assert.IsTrue(EventSystem.current.currentSelectedGameObject.transform.IsChildOf(panel));
+            var count = 0;
+            foreach (Transform child in GameObject.Find("Courtroom UI").transform) if (child.name == "Case Diary") count++;
+            Assert.AreEqual(1, count, "Configuring twice must not duplicate controls or subscriptions.");
+            Assert.IsTrue(GameObject.Find("Courtroom UI/Panel Click Blocker").activeSelf);
+            panel.Find("Close").GetComponent<Button>().onClick.Invoke();
+            yield return null;
+            Assert.IsFalse(panel.gameObject.activeSelf);
+            ui.ShowCaseDiary();
+            GameObject.Find("Courtroom UI/Exit Case").GetComponent<Button>().onClick.Invoke();
+            yield return null;
+            Assert.IsFalse(panel.gameObject.activeSelf);
+            Assert.IsNotNull(GameObject.Find("Courtroom UI/Case File Home"));
+            Object.Destroy(root); yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator DialogueFitsShortTextAndCapsLongTextWithoutLosingItsStart()
+        {
+            var root = new GameObject("Adaptive dialogue test");
+            var ui = root.AddComponent<CourtroomPresentation>();
+            ui.Initialize(new CourtroomSimulation(new NoopBackend()));
+            ui.Present(new CourtroomEvent(CourtroomEventType.JudgeSpeak, CourtroomCharacterIds.Judge, "Short statement.", CourtroomCameraTarget.Judge));
+            yield return null; yield return null;
+            var scroll = GameObject.Find("Courtroom UI/Dialogue Viewport").GetComponent<ScrollRect>();
+            var shortHeight = scroll.viewport.rect.height;
+            Assert.Less(shortHeight, 70);
+            ui.Present(new CourtroomEvent(CourtroomEventType.JudgeSpeak, CourtroomCharacterIds.Judge, new string('x', 5000), CourtroomCameraTarget.Judge));
+            yield return null; yield return null;
+            Assert.Greater(scroll.viewport.rect.height, shortHeight);
+            Assert.LessOrEqual(scroll.viewport.rect.height, 104.5f);
+            Assert.That(scroll.verticalNormalizedPosition, Is.EqualTo(1).Within(.01f));
+            Assert.Greater(scroll.content.rect.height, scroll.viewport.rect.height);
+            var wideContentHeight = scroll.content.rect.height;
+            scroll.verticalNormalizedPosition = .5f;
+            scroll.viewport.offsetMax = new Vector2(-700, scroll.viewport.offsetMax.y);
+            yield return null; yield return null;
+            Assert.Greater(scroll.content.rect.height, wideContentHeight, "Narrowing a capped dialogue must expand its scrollable content.");
+            Assert.That(scroll.verticalNormalizedPosition, Is.EqualTo(.5f).Within(.03f), "Reflow should retain the reader's relative place.");
+            Assert.GreaterOrEqual(scroll.content.rect.height + .5f, scroll.content.GetComponent<TMP_Text>().preferredHeight);
+            ui.ConfigureTrial(_ => { }); ui.SetTrialStage("examination"); ui.SetTrialPrompt("Ask a question.");
+            var input = GameObject.Find("Courtroom UI/Student Input").GetComponent<TMP_InputField>();
+            input.text = string.Join("\n", new string[100]).Replace("\n", "Long typed response.\n");
+            yield return null;
+            Assert.IsNotNull(input.textViewport.GetComponent<RectMask2D>(), "Long drafts must be clipped to their input area.");
+            Assert.Greater(input.text.Length, 1000, "Clipping must not truncate the actual draft.");
+            Object.Destroy(root); yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator EnlargedInterfaceKeepsMenusAndReadingPanelsOnScreen()
+        {
+            var scaleKey = "NizamEQanoon.InterfaceScale";
+            var previousScale = PlayerPrefs.GetFloat(scaleKey, 0); var hadScale = PlayerPrefs.HasKey(scaleKey);
+            var root = new GameObject("Interface layout regression");
+            var ui = root.AddComponent<CourtroomPresentation>();
+            try
+            {
+                ui.Initialize(new CourtroomSimulation(new NoopBackend()));
+                var audio = root.AddComponent<CourtroomAudioManager>(); audio.Initialize(); ui.ConfigureAudio(audio);
+                root.AddComponent<CourtroomUrduLabels>();
+                GameObject.Find("Courtroom UI/Settings").GetComponent<Button>().onClick.Invoke();
+                var settings = GameObject.Find("Courtroom UI/Settings Panel").transform;
+                settings.Find("Interface scale").GetComponent<Slider>().value = 1;
+                yield return null; yield return null;
+                AssertOnScreen((RectTransform)settings);
+                settings.Find("Close").GetComponent<Button>().onClick.Invoke();
+                ui.ConfigureCaseNavigation(() => { });
+                yield return new WaitForSecondsRealtime(.3f);
+                var home = GameObject.Find("Courtroom UI/Case File Home");
+                foreach (var button in home.GetComponentsInChildren<Button>()) AssertOnScreen((RectTransform)button.transform);
+                GameObject.Find("Courtroom UI/Case File Home/Open Case File").GetComponent<Button>().onClick.Invoke();
+                yield return new WaitForSecondsRealtime(.3f);
+                var panel = GameObject.Find("Courtroom UI/Case File Panel").transform;
+                AssertOnScreen((RectTransform)panel);
+                foreach (var section in new[] { "Summary", "Evidence", "Witnesses", "Feedback", "Hearing Transcript" })
+                {
+                    var tab = panel.Find(section).GetComponent<Button>(); tab.onClick.Invoke();
+                    yield return null;
+                    AssertOnScreen((RectTransform)tab.transform);
+                    var scroll = panel.GetComponentInChildren<ScrollRect>();
+                    Assert.Greater(scroll.viewport.rect.height, 200);
+                    Assert.Greater(scroll.viewport.rect.width, 500);
+                }
+            }
+            finally
+            {
+                if (hadScale) PlayerPrefs.SetFloat(scaleKey, previousScale); else PlayerPrefs.DeleteKey(scaleKey);
+                PlayerPrefs.Save(); Object.Destroy(root);
+            }
+        }
+
+        private static void AssertOnScreen(RectTransform rect)
+        {
+            var corners = new Vector3[4]; rect.GetWorldCorners(corners);
+            foreach (var corner in corners)
+            {
+                Assert.That(corner.x, Is.InRange(-1f, Screen.width + 1f), rect.name + " horizontal bounds");
+                Assert.That(corner.y, Is.InRange(-1f, Screen.height + 1f), rect.name + " vertical bounds");
+            }
+        }
+
         [UnitySetUp]
         public IEnumerator ClearPreviousTestObjects()
         {
@@ -943,13 +1205,14 @@ namespace NizamEQanoon.Unity.Tests
 
         private sealed class NoopBackend : ICourtroomBackend
         {
+            public string AuthorityText;
             public string CaseId => "test";
             public string UserSide => "appellant";
             public IEnumerator LoadCase(System.Action<CaseSummary> success, System.Action<string> failure) { yield break; }
             public IEnumerator Respond(RespondRequest body, System.Action<AgentReply> success, System.Action<string> failure) { yield break; }
             public IEnumerator GetPracticeHistory(System.Action<PracticeHistory> success, System.Action<string> failure) { success(new PracticeHistory { summary = "No practice yet." }); yield break; }
             public IEnumerator GetScorecard(RespondRequest body, System.Action<Scorecard> success, System.Action<string> failure) { success(new Scorecard { items = System.Array.Empty<ScoreItem>() }); yield break; }
-            public IEnumerator GetAuthority(string authorityId, System.Action<AuthorityInfo> success, System.Action<string> failure) { yield break; }
+            public IEnumerator GetAuthority(string authorityId, System.Action<AuthorityInfo> success, System.Action<string> failure) { if (AuthorityText != null) success(new AuthorityInfo { title = "Test authority", proposition = AuthorityText }); yield break; }
         }
     }
 }

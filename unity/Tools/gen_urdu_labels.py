@@ -8,6 +8,8 @@ import arabic_reshaper
 from bidi.algorithm import get_display
 
 PAIRS = {
+    "HEARING ADJOURNED": "سماعت ملتوی ہو گئی",
+    "PREVIOUS": "پچھلا", "NEXT": "اگلا",
     "BEGIN HEARING": "سماعت شروع کریں", "OPEN CASE FILE": "مقدمے کی فائل کھولیں", "TUTORIAL": "رہنمائی",
     "SETTINGS": "ترتیبات", "Settings": "ترتیبات", "EXIT": "باہر نکلیں", "Court Actions": "عدالتی کارروائی",
     "COURT ACTIONS": "عدالتی کارروائی", "Case File": "مقدمے کی فائل", "Exit Case": "مقدمہ بند کریں",
@@ -16,6 +18,11 @@ PAIRS = {
     "THE COURT IS CONVENING": "عدالت کا اجلاس شروع ہو رہا ہے", "HEARING COMPLETE": "سماعت مکمل ہو گئی",
     "YOUR TURN": "آپ کی باری", "COURT SPEAKING": "عدالت بول رہی ہے", "CONNECTION REQUIRED": "رابطہ درکار ہے",
     "Close": "بند کریں", "PRESENT YOUR OWN EXHIBIT": "اپنا ثبوت پیش کریں",
+    "CLOSE": "بند کریں", "SUMMARY": "خلاصہ", "EVIDENCE": "شواہد", "WITNESSES": "گواہ",
+    "FEEDBACK": "رائے", "PRACTICE HISTORY": "مشق کی تاریخ", "CONTINUE CASE": "مقدمہ جاری رکھیں",
+    "PRACTISE AGAIN": "دوبارہ مشق کریں", "Submit question": "سوال جمع کرائیں", "Submit closing": "اختتامی دلائل جمع کرائیں",
+    "ASK QUESTION": "سوال پوچھیں", "RAISE OBJECTION": "اعتراض کریں", "CONCLUDE EXAMINATION": "سوالات مکمل کریں",
+    "Retry": "دوبارہ کوشش کریں", "Stop & transcribe": "روکیں اور متن بنائیں",
     # Opening of court (captions in CourtroomOpeningSequence).
     "LAHORE HIGH COURT, LAHORE": "لاہور ہائی کورٹ، لاہور",
     "CRIMINAL APPEAL No. 247/2026  ·  AHMED KHAN v. THE STATE": "فوجداری اپیل نمبر 247/2026 — احمد خان بنام سرکار",
@@ -24,10 +31,15 @@ PAIRS = {
     "THE HON'BLE JUDGE TAKES THE BENCH": "معزز جج صاحب تشریف لا رہے ہیں",
     "Counsel remain standing until the court is seated.": "عدالت کے تشریف رکھنے تک وکلاء کھڑے رہتے ہیں",
     "SKIP INTRO": "تعارف چھوڑیں",
+    # Case diary (appellate hearing kept across sessions).
+    "Case Diary": "مقدمے کی ڈائری", "CASE DIARY": "مقدمے کی ڈائری",
+    "ADJOURN HEARING": "سماعت ملتوی کریں", "RESUME HEARING": "سماعت دوبارہ شروع کریں",
+    "DELIVER VERDICT": "فیصلہ سنائیں", "NEW CASE": "نیا مقدمہ",
+    "SWITCH TO APPEAL HEARING": "اپیل کی سماعت پر جائیں", "SWITCH TO TRIAL PRACTICE": "ٹرائل کی مشق پر جائیں",
 }
 
 # Single-line banners: the Urdu goes on the same line after a separator instead of underneath.
-INLINE = {"YOUR TURN", "COURT SPEAKING", "HEARING COMPLETE", "THE COURT IS CONVENING"}
+INLINE = {"YOUR TURN", "COURT SPEAKING", "HEARING COMPLETE", "HEARING ADJOURNED", "THE COURT IS CONVENING"}
 
 TEMPLATE = '''using System.Collections.Generic;
 using TMPro;

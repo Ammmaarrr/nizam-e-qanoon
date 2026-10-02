@@ -9,6 +9,123 @@ namespace NizamEQanoon.Unity.Tests
 {
     public class CourtroomPresentationRegressionTests
     {
+        [TestCase(CourtroomCameraTarget.Judge)]
+        [TestCase(CourtroomCameraTarget.Defence)]
+        [TestCase(CourtroomCameraTarget.Prosecution)]
+        [TestCase(CourtroomCameraTarget.Witness)]
+        [TestCase(CourtroomCameraTarget.Accused)]
+        public void PortraitFramingTracksMovedActorsAndKeepsFacesAboveDialogue(CourtroomCameraTarget target)
+        {
+            var existingCamera = Camera.main;
+            if (existingCamera != null) existingCamera.tag = "Untagged";
+            var root = new GameObject("Portrait camera test", typeof(Camera)); root.tag = "MainCamera";
+            var actor = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            var controller = root.AddComponent<CourtroomCameraController>();
+            try
+            {
+                controller.Initialize(actor.transform, actor.transform, actor.transform, actor.transform);
+                foreach (var zoom in new[] { 0f, 1f })
+                foreach (var height in new[] { .7f, 1.4f })
+                {
+                    actor.transform.position = new Vector3(-2.55f, height, .6f);
+                    controller.SetZoom(zoom); controller.SnapFocus(target);
+                    var bounds = actor.GetComponent<Renderer>().bounds;
+                    var head = new Vector3(bounds.center.x, bounds.max.y - bounds.size.y * .08f, bounds.center.z);
+                    var projected = root.GetComponent<Camera>().WorldToViewportPoint(head);
+                    Assert.That(projected.x, Is.InRange(.4f, .6f));
+                    Assert.That(projected.y, Is.InRange(.53f, .8f), "A moved or seated actor must stay above the dialogue.");
+                    Assert.Greater(projected.z, 0);
+                }
+                Object.DestroyImmediate(actor); actor = null;
+                Assert.DoesNotThrow(() => controller.SnapFocus(target));
+            }
+            finally { if (actor != null) Object.DestroyImmediate(actor); Object.DestroyImmediate(root); if (existingCamera != null) existingCamera.tag = "MainCamera"; }
+        }
+
+        [Test]
+        public void LongLatestStatementStartsAtTopAndEarlierTurnsRemainInTranscript()
+        {
+            var root = new GameObject("Readable dialogue regression");
+            var ui = root.AddComponent<CourtroomPresentation>();
+            try
+            {
+                ui.Initialize(new CourtroomSimulation(null));
+                ui.Present(new CourtroomEvent(CourtroomEventType.JudgeSpeak, CourtroomCharacterIds.Judge, "Earlier statement.", CourtroomCameraTarget.Judge));
+                var statement = "First complete line.\n" + new string('x', 1600);
+                ui.Present(new CourtroomEvent(CourtroomEventType.JudgeSpeak, CourtroomCharacterIds.Judge, statement, CourtroomCameraTarget.Judge));
+                var scroll = GameObject.Find("Courtroom UI/Dialogue Viewport").GetComponent<ScrollRect>();
+                Assert.AreEqual(statement, scroll.content.GetComponent<TMP_Text>().text);
+                Assert.AreEqual(1, scroll.verticalNormalizedPosition, .01f);
+                Assert.GreaterOrEqual(scroll.viewport.rect.height, 100);
+                GameObject.Find("Courtroom UI/Hearing Transcript").GetComponent<Button>().onClick.Invoke();
+                var transcript = GameObject.Find("Courtroom UI/Case File Panel/Record Viewport/Record").GetComponent<TMP_Text>().text;
+                StringAssert.Contains("Earlier statement.", transcript);
+                StringAssert.Contains(statement, transcript);
+            }
+            finally { DestroyPresentation(root); }
+        }
+
+        [Test]
+        public void CaseSectionsAndConciseFeedbackRetainTheFullRecord()
+        {
+            var root = new GameObject("Case sections regression");
+            var ui = root.AddComponent<CourtroomPresentation>();
+            try
+            {
+                ui.Initialize(new CourtroomSimulation(null));
+                ui.ShowObjectives(new[] { new TrialObjective { text = "Review an item of evidence", complete = true }, new TrialObjective { text = "Deliver a closing submission" } }, null, 4, "under_examination", "Detailed feedback retained.");
+                ui.SetTrialStatus("Procedure points 4: Detailed feedback retained.");
+                Assert.AreEqual("Procedure points 4 · Feedback saved in Case File.", GameObject.Find("Courtroom UI/Status").GetComponent<TMP_Text>().text);
+                StringAssert.DoesNotContain("<s>", GameObject.Find("Courtroom UI/Case Record").GetComponent<TMP_Text>().text);
+                GameObject.Find("Courtroom UI/Case File").GetComponent<Button>().onClick.Invoke();
+                var panel = GameObject.Find("Courtroom UI/Case File Panel").transform;
+                StringAssert.Contains("CASE SUMMARY", panel.Find("Record Viewport/Record").GetComponent<TMP_Text>().text);
+                foreach (var section in new[] { "Evidence", "Witnesses", "Summary" })
+                {
+                    panel.Find(section).GetComponent<Button>().onClick.Invoke();
+                    var text = panel.Find("Record Viewport/Record").GetComponent<TMP_Text>().text;
+                    StringAssert.Contains(section == "Evidence" ? "KEY DISPUTES" : section == "Witnesses" ? "CURRENT WITNESS" : "YOUR TASK", text);
+                }
+                panel.Find("Feedback").GetComponent<Button>().onClick.Invoke();
+                Assert.IsFalse(panel.Find("Record Viewport").gameObject.activeSelf);
+                StringAssert.Contains("Detailed feedback retained.", panel.Find("Performance Viewport/Performance").GetComponent<TMP_Text>().text);
+                ui.ConfigureTrial(_ => { }); ui.SetTrialStage("examination"); ui.SetTrialPrompt("Ask a question.");
+                Assert.AreEqual("Submit question", GameObject.Find("Courtroom UI/Submit").GetComponentInChildren<TMP_Text>().text);
+                ui.SetTrialStage("closing"); ui.SetTrialPrompt("Deliver closing.");
+                Assert.AreEqual("Submit closing", GameObject.Find("Courtroom UI/Submit").GetComponentInChildren<TMP_Text>().text);
+            }
+            finally { DestroyPresentation(root); }
+        }
+
+        [Test]
+        public void InterfaceScalingAndBackgroundSettingsApplyAndClose()
+        {
+            var scaleKey = "NizamEQanoon.InterfaceScale"; var backgroundKey = "NizamEQanoon.ReadingBackground";
+            var oldScale = PlayerPrefs.GetFloat(scaleKey, 0); var oldBackground = PlayerPrefs.GetFloat(backgroundKey, .6f);
+            var hadScale = PlayerPrefs.HasKey(scaleKey); var hadBackground = PlayerPrefs.HasKey(backgroundKey);
+            var root = new GameObject("Interface settings regression");
+            var ui = root.AddComponent<CourtroomPresentation>();
+            try
+            {
+                ui.Initialize(new CourtroomSimulation(null));
+                var audio = root.AddComponent<CourtroomAudioManager>(); audio.Initialize(); ui.ConfigureAudio(audio);
+                GameObject.Find("Courtroom UI/Settings").GetComponent<Button>().onClick.Invoke();
+                var panel = GameObject.Find("Courtroom UI/Settings Panel").transform;
+                var slider = panel.Find("Interface scale").GetComponent<Slider>(); slider.value = 0; slider.value = 1;
+                Assert.AreEqual(new Vector2(1024, 576), GameObject.Find("Courtroom UI").GetComponent<CanvasScaler>().referenceResolution);
+                panel.Find("Reading background").GetComponent<Slider>().value = 1;
+                Assert.AreEqual(1, GameObject.Find("Courtroom UI/Court Dialogue Panel").GetComponent<Image>().color.a);
+                panel.Find("Close").GetComponent<Button>().onClick.Invoke();
+                Assert.IsFalse(panel.gameObject.activeSelf);
+            }
+            finally
+            {
+                if (hadScale) PlayerPrefs.SetFloat(scaleKey, oldScale); else PlayerPrefs.DeleteKey(scaleKey);
+                if (hadBackground) PlayerPrefs.SetFloat(backgroundKey, oldBackground); else PlayerPrefs.DeleteKey(backgroundKey);
+                PlayerPrefs.Save(); DestroyPresentation(root);
+            }
+        }
+
         [Test]
         public void PakistanFlagUsesHoistStripeAndUpperRightStar()
         {
