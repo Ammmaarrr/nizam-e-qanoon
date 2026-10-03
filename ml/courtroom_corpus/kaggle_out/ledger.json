@@ -1,0 +1,32 @@
+{
+ "Z-NPHqbYIWE": {
+  "attempts": 1,
+  "event": "done",
+  "video": "Z-NPHqbYIWE",
+  "audio_min": 2.2,
+  "took_min": 0.3,
+  "segments": 35,
+  "languages": [
+   "en",
+   "ur"
+  ],
+  "speaker_turns": 29,
+  "diarize_error": null,
+  "t": 111.8
+ },
+ "GGnXdQjPabQ": {
+  "attempts": 1,
+  "event": "done",
+  "video": "GGnXdQjPabQ",
+  "audio_min": 16.0,
+  "took_min": 2.5,
+  "segments": 253,
+  "languages": [
+   "en",
+   "ur"
+  ],
+  "speaker_turns": 132,
+  "diarize_error": null,
+  "t": 262.3
+ }
+}

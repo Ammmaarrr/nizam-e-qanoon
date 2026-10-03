@@ -1,0 +1,150 @@
+{
+  "video_id": "Z-NPHqbYIWE",
+  "turns": [
+    {
+      "start": 4.35096875,
+      "end": 7.87784375,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 8.265968750000003,
+      "end": 13.14284375,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 15.285968750000002,
+      "end": 16.28159375,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 16.28159375,
+      "end": 16.83846875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 17.10846875,
+      "end": 25.02284375,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 25.02284375,
+      "end": 25.27596875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 25.27596875,
+      "end": 25.44471875,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 25.44471875,
+      "end": 25.90034375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 25.90034375,
+      "end": 25.91721875,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 25.91721875,
+      "end": 25.95096875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 26.254718750000002,
+      "end": 26.28846875,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 26.28846875,
+      "end": 33.392843750000004,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 33.86534375,
+      "end": 43.97346875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 43.97346875,
+      "end": 55.094093750000006,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 55.46534375,
+      "end": 75.34409375,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 63.109718750000006,
+      "end": 63.143468750000004,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 63.16034375,
+      "end": 63.27846875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 65.79284375,
+      "end": 66.26534375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 75.98534375,
+      "end": 85.01346875,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 85.48596875000001,
+      "end": 85.87409375,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 87.07221875,
+      "end": 88.01721875000001,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 89.60346875,
+      "end": 90.49784375,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 91.47659375,
+      "end": 97.83846875,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 93.70409375000001,
+      "end": 93.94034375000001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 98.42909375,
+      "end": 105.93846875000001,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 106.59659375000001,
+      "end": 111.69284375000001,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 111.70971875000001,
+      "end": 115.37159375,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 115.81034375,
+      "end": 122.39159375000001,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 126.08721875,
+      "end": 130.96409375000002,
+      "speaker_label": "SPEAKER_00"
+    }
+  ]
+}

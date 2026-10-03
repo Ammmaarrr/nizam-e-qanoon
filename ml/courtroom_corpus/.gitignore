@@ -11,3 +11,5 @@ pip_verbose.log
 pipeline_inspect*.txt
 pytorch_speed.txt
 model_sig.txt
+kaggle_out/kernel_build/
+kaggle_out/download/
