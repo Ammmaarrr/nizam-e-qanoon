@@ -1,0 +1,111 @@
+{
+ "model": "facebook/mms-tts-urd-script_arabic",
+ "load_seconds": 34.7,
+ "uroman_required": false,
+ "sampling_rate": 16000,
+ "lines": [
+  {
+   "name": "court_rise",
+   "text": "عدالت! سب کھڑے ہو جائیں۔",
+   "audio_seconds": 1.84,
+   "synthesis_seconds": 2.63,
+   "real_time_factor": 1.43,
+   "characters_not_in_model": [
+    "!",
+    "۔"
+   ],
+   "whisper_heard": "عدالت سب کھڑی ہو جائیں",
+   "char_difference": 0.06
+  },
+  {
+   "name": "opening",
+   "text": "تشریف رکھیے۔ فوجداری اپیل نمبر دو سو سینتالیس، سال دو ہزار چھبیس، احمد خان بنام سرکار۔",
+   "audio_seconds": 9.34,
+   "synthesis_seconds": 6.43,
+   "real_time_factor": 0.69,
+   "characters_not_in_model": [
+    "،",
+    "۔"
+   ],
+   "whisper_heard": "تشریف ہے کہ فوز داری اپیل نمر ڈو سو سن تالی سال ڈو حضار چھبیس اہنق خان بنام سکا",
+   "char_difference": 0.22
+  },
+  {
+   "name": "invite_counsel",
+   "text": "وکیلِ صفائی، آپ اپنے دلائل شروع کر سکتے ہیں۔",
+   "audio_seconds": 3.5,
+   "synthesis_seconds": 4.35,
+   "real_time_factor": 1.24,
+   "characters_not_in_model": [
+    "،",
+    "ِ",
+    "۔"
+   ],
+   "whisper_heard": "وہ کل سفائی آپ اپنے دلائل شروع کر سکتے ہیں",
+   "char_difference": 0.06
+  },
+  {
+   "name": "argument",
+   "text": "استغاثہ یہ ثابت کرنے میں ناکام رہا ہے کہ ملزم وقوعہ کے وقت موقع پر موجود تھا۔",
+   "audio_seconds": 6.74,
+   "synthesis_seconds": 11.94,
+   "real_time_factor": 1.77,
+   "characters_not_in_model": [
+    "۔"
+   ],
+   "whisper_heard": "اس طرح سے یہ ثابت کرنے میں نہ کام رہا ہے کہ ملزم و اکوہ کے وقت موقع پر موجود تھا",
+   "char_difference": 0.13
+  },
+  {
+   "name": "witness",
+   "text": "گواہ نے پولیس کو دیے گئے ابتدائی بیان میں ملزم کا چہرہ نہیں پہچانا تھا۔",
+   "audio_seconds": 5.54,
+   "synthesis_seconds": 7.24,
+   "real_time_factor": 1.31,
+   "characters_not_in_model": [
+    "۔"
+   ],
+   "whisper_heard": "دوان نے پولیس کو دیگے اتدائی بیار میں ملزم کا چہہاں نہیں پہنچانا تھا",
+   "char_difference": 0.12
+  },
+  {
+   "name": "legal_reference",
+   "text": "مائی لارڈ، دفعہ تین سو دو تعزیراتِ پاکستان کے تحت دی گئی سزا برقرار نہیں رہ سکتی۔",
+   "audio_seconds": 8.18,
+   "synthesis_seconds": 7.11,
+   "real_time_factor": 0.87,
+   "characters_not_in_model": [
+    "،",
+    "ِ",
+    "۔"
+   ],
+   "whisper_heard": "مائی لارڈ دفعہ تین سو دو تا زیرات آکستان کے تحدیگے صذابہ قرار نہیں رہ سکتی۔",
+   "char_difference": 0.12
+  },
+  {
+   "name": "numerals",
+   "text": "اپیل نمبر 247/2026 کی سماعت ملتوی کی جاتی ہے۔",
+   "audio_seconds": 4.56,
+   "synthesis_seconds": 4.08,
+   "real_time_factor": 0.9,
+   "characters_not_in_model": [
+    "/",
+    "۔"
+   ],
+   "whisper_heard": "اپیل نمبر چون شوڑ اس کی سمات ملتوری کی جاتی ہے",
+   "char_difference": 0.24
+  },
+  {
+   "name": "judgment",
+   "text": "اپیل منظور کی جاتی ہے۔ سزا کالعدم قرار دی جاتی ہے اور اپیل کنندہ کو بری کیا جاتا ہے۔",
+   "audio_seconds": 7.6,
+   "synthesis_seconds": 6.57,
+   "real_time_factor": 0.86,
+   "characters_not_in_model": [
+    "۔"
+   ],
+   "whisper_heard": "اپیل مضور کی جاتی ہے سجا کا لادم قرار دی جاتی ہے اور اپیل کنندہ کو بری کیا جاتا ہے",
+   "char_difference": 0.06
+  }
+ ]
+}
