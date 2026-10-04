@@ -1,0 +1,72 @@
+{
+ "model_id": "eleven_multilingual_v2",
+ "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+ "voice_name": "Roger - Laid-Back, Casual, Resonant",
+ "lines": [
+  {
+   "name": "court_rise",
+   "text": "عدالت! سب کھڑے ہو جائیں۔",
+   "synthesis_seconds": 1.88,
+   "bytes": 31391,
+   "whisper_heard": "عدالت سب کھڑے ہو جائیں",
+   "char_difference": 0.0
+  },
+  {
+   "name": "opening",
+   "text": "تشریف رکھیے۔ فوجداری اپیل نمبر دو سو سینتالیس، سال دو ہزار چھبیس، احمد خان بنام سرکار۔",
+   "synthesis_seconds": 1.96,
+   "bytes": 119162,
+   "whisper_heard": "تشریف رکھی، فوجداری اپیل نمبر دوسو سینٹلیس سال دو ہزار چبیس احمد خان بنام سرکار",
+   "char_difference": 0.04
+  },
+  {
+   "name": "invite_counsel",
+   "text": "وکیلِ صفائی، آپ اپنے دلائل شروع کر سکتے ہیں۔",
+   "synthesis_seconds": 1.32,
+   "bytes": 47691,
+   "whisper_heard": "وقیل سفائی آپ اپنے دلائل شروع کر سکتے ہیں",
+   "char_difference": 0.06
+  },
+  {
+   "name": "argument",
+   "text": "استغاثہ یہ ثابت کرنے میں ناکام رہا ہے کہ ملزم وقوعہ کے وقت موقع پر موجود تھا۔",
+   "synthesis_seconds": 1.53,
+   "bytes": 82799,
+   "whisper_heard": "اس طغاہ تھا یہ ثابت کرنے میں ناکام رہا ہے کہ ملزم وقوہ کے وقت موقع پر موجود تھا۔",
+   "char_difference": 0.06
+  },
+  {
+   "name": "witness",
+   "text": "گواہ نے پولیس کو دیے گئے ابتدائی بیان میں ملزم کا چہرہ نہیں پہچانا تھا۔",
+   "synthesis_seconds": 1.41,
+   "bytes": 70261,
+   "whisper_heard": "گواہ نے پولیس کو دیے گئے ابتدائی بیان میں ملزم کا چہرہ نہیں پہنچانا تھا",
+   "char_difference": 0.01
+  },
+  {
+   "name": "legal_reference",
+   "text": "مائی لارڈ، دفعہ تین سو دو تعزیراتِ پاکستان کے تحت دی گئی سزا برقرار نہیں رہ سکتی۔",
+   "synthesis_seconds": 1.61,
+   "bytes": 92413,
+   "whisper_heard": "مائیلارڈ دفاہ 302 تازیراتی پاکستان کے تحت دیگئی سذاب رقرار نہیں رہ سکتی۔",
+   "char_difference": 0.14
+  },
+  {
+   "name": "numerals",
+   "text": "اپیل نمبر دو سو سینتالیس بیسلہ دو ہزار چھبیس کی سماعت ملتوی کی جاتی ہے۔",
+   "synthesis_seconds": 1.46,
+   "bytes": 80710,
+   "whisper_heard": "اپل نمبر دوسو سن تالیس بیسلا دو ہزار چھبیس کی سمات ملتوی کی جاتی ہے۔",
+   "char_difference": 0.05
+  },
+  {
+   "name": "judgment",
+   "text": "اپیل منظور کی جاتی ہے۔ سزا کالعدم قرار دی جاتی ہے اور اپیل کنندہ کو بری کیا جاتا ہے۔",
+   "synthesis_seconds": 1.67,
+   "bytes": 98264,
+   "whisper_heard": "اپیل منظور کی جاتی ہے سزاکالا دم قرار دی جاتی ہے اور اپل کنندہ کو بری کیا جاتا ہے",
+   "char_difference": 0.02
+  }
+ ],
+ "total_characters": 538
+}
