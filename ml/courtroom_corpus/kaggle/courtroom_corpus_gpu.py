@@ -61,6 +61,10 @@ log(event="models_loaded", whisper=WHISPER_MODEL)
 
 
 def download(video_id: str) -> Path:
+    # YouTube blocks Kaggle's servers ("confirm you're not a bot"), so run_batches.py downloads on the laptop and uploads
+    # 16 kHz mono Opus copies as the private dataset nq-courtroom-audio; YouTube is only the fallback.
+    uploaded = next(Path("/kaggle/input").rglob(f"{video_id}.opus"), None)
+    if uploaded: return uploaded
     url = f"https://www.youtube.com/watch?v={video_id}"
     base = ["yt-dlp", "-q", "--no-warnings", "-f", "bestaudio/best", "-o", str(AUDIO / f"{video_id}.%(ext)s"), url]
     result = subprocess.run(base, capture_output=True, text=True)
@@ -99,10 +103,12 @@ def transcribe_windows(model: WhisperModel, audio: np.ndarray, windows: list[tup
     for start, end in windows:
         clip = audio[int(start * SAMPLE_RATE):int(end * SAMPLE_RATE)]
         language = window_language(model, clip)
-        found, _ = model.transcribe(audio, language=language, vad_filter=True, clip_timestamps=[start, end])
+        # Only the window goes to Whisper. Passing the whole hearing with clip_timestamps made it prepare the full
+        # recording for every 20 s window: RAM swung 8-21 GB on a 3-hour hearing and a batch was killed for memory.
+        found, _ = model.transcribe(clip, language=language, vad_filter=True)
         for segment in found:
             text = segment.text.strip()
-            if text: out.append({"start": segment.start, "end": segment.end, "text": text, "language": language})
+            if text: out.append({"start": round(start + segment.start, 3), "end": round(start + segment.end, 3), "text": text, "language": language})
 
 
 def transcribe(audio: np.ndarray, video_id: str) -> dict:
@@ -125,13 +131,27 @@ def diarize(audio: np.ndarray, video_id: str, result: dict) -> None:
                        for turn, _, speaker in annotation.itertracks(yield_label=True)]
 
 
+def watch_resources() -> None:
+    """RAM and GPU memory every 30 s, so a session killed for memory leaves evidence in status.jsonl."""
+    while True:
+        try:
+            with open("/proc/meminfo") as handle: info = dict(line.split(":", 1) for line in handle)
+            used = (int(info["MemTotal"].split()[0]) - int(info["MemAvailable"].split()[0])) / 1048576
+            gpu = [round(torch.cuda.memory_reserved(i) / 1073741824, 1) for i in range(gpus)]
+            log(event="resources", ram_gb=round(used, 1), ram_total_gb=round(int(info["MemTotal"].split()[0]) / 1048576, 1), gpu_reserved_gb=gpu)
+        except Exception as exc:
+            log(event="resources", error=str(exc)[:100])
+        time.sleep(30)
+
+
+threading.Thread(target=watch_resources, daemon=True).start()
 for video_id in BATCH:
     if time.time() - STARTED > TIME_BUDGET: log(event="stopped_for_time", remaining=BATCH[BATCH.index(video_id):]); break
     if (WORK / "transcripts" / f"{video_id}.json").exists(): continue
     began = time.time()
     try:
-        path = download(video_id)
-        audio = decode(path)
+        path = download(video_id); log(event="stage", video=video_id, stage="audio", source=str(path)[:80])
+        audio = decode(path); log(event="stage", video=video_id, stage="decoded", seconds=round(len(audio) / SAMPLE_RATE))
         minutes = round(len(audio) / SAMPLE_RATE / 60, 1)
         diarized: dict = {}; errors: list = []
 
@@ -139,8 +159,8 @@ for video_id in BATCH:
             try: diarize(audio, video_id, diarized)
             except Exception as exc: errors.append(f"{type(exc).__name__}: {exc}")
         worker = threading.Thread(target=run_diarization); worker.start()  # GPU 1, alongside transcription on GPU 0
-        transcript = transcribe(audio, video_id)
-        worker.join()
+        transcript = transcribe(audio, video_id); log(event="stage", video=video_id, stage="transcribed")
+        worker.join(); log(event="stage", video=video_id, stage="diarized")
         (WORK / "transcripts" / f"{video_id}.json").write_text(json.dumps(transcript, ensure_ascii=False, indent=2), encoding="utf-8")
         if "turns" in diarized:
             (WORK / "diarization" / f"{video_id}.json").write_text(json.dumps({"video_id": video_id, "turns": diarized["turns"]}, indent=2), encoding="utf-8")

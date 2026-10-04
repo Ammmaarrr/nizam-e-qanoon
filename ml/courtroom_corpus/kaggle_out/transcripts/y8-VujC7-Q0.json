@@ -1,0 +1,5656 @@
+{
+  "video_id": "y8-VujC7-Q0",
+  "detected_languages": [
+    "en",
+    "ur"
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 29.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 20.0,
+      "end": 49.980000000000004,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 40.0,
+      "end": 69.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 60.0,
+      "end": 89.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 80.0,
+      "end": 109.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 100.0,
+      "end": 129.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 120.0,
+      "end": 149.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 140.0,
+      "end": 169.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 160.0,
+      "end": 189.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 180.0,
+      "end": 209.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 200.0,
+      "end": 229.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 220.0,
+      "end": 249.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 240.0,
+      "end": 269.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 260.0,
+      "end": 289.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 280.0,
+      "end": 309.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 300.0,
+      "end": 329.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 320.0,
+      "end": 349.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 340.0,
+      "end": 369.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 360.0,
+      "end": 389.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 380.0,
+      "end": 409.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 400.0,
+      "end": 429.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 420.0,
+      "end": 449.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 440.0,
+      "end": 469.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 460.0,
+      "end": 489.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 480.0,
+      "end": 509.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 500.0,
+      "end": 529.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 520.0,
+      "end": 549.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 540.0,
+      "end": 569.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 560.0,
+      "end": 589.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 580.0,
+      "end": 609.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 600.0,
+      "end": 629.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 620.0,
+      "end": 649.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 640.0,
+      "end": 669.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 660.0,
+      "end": 689.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 680.0,
+      "end": 709.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 700.0,
+      "end": 729.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 720.0,
+      "end": 749.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 740.0,
+      "end": 769.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 760.0,
+      "end": 789.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 780.0,
+      "end": 809.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 800.0,
+      "end": 811.58,
+      "text": "about 2024 etc my lord i am at serial number one and i have very brief submissions not more than",
+      "language": "en"
+    },
+    {
+      "start": 811.58,
+      "end": 819.26,
+      "text": "15 minutes if i am could be submitted after my friend so i'll be",
+      "language": "en"
+    },
+    {
+      "start": 820.0,
+      "end": 822.34,
+      "text": "آفٹر تو آنے دیں اس کے بعد بات",
+      "language": "ur"
+    },
+    {
+      "start": 822.34,
+      "end": 824.28,
+      "text": "آج کمپیٹ کریں تو اس کے پر ان بارے میں",
+      "language": "ur"
+    },
+    {
+      "start": 824.28,
+      "end": 825.24,
+      "text": "آئیے",
+      "language": "ur"
+    },
+    {
+      "start": 825.24,
+      "end": 839.52,
+      "text": "جی جی",
+      "language": "ur"
+    },
+    {
+      "start": 840.0,
+      "end": 860.0,
+      "text": "سپریم کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 860.0,
+      "end": 868.0,
+      "text": "still possesses and exercises the power of under article 184 185 1846",
+      "language": "en"
+    },
+    {
+      "start": 869.36,
+      "end": 877.6,
+      "text": "to support my contention and submission i i draw your lordship attention to article 184",
+      "language": "en"
+    },
+    {
+      "start": 877.6,
+      "end": 890.0,
+      "text": "clause",
+      "language": "en"
+    },
+    {
+      "start": 880.0,
+      "end": 889.28,
+      "text": "three proviso article one eight four class three proviso my i'm not reading",
+      "language": "en"
+    },
+    {
+      "start": 889.28,
+      "end": 894.56,
+      "text": "class one two three because we all know so proviso is a new",
+      "language": "en"
+    },
+    {
+      "start": 897.6,
+      "end": 908.0,
+      "text": "introduction to this article",
+      "language": "en"
+    },
+    {
+      "start": 900.0,
+      "end": 905.0,
+      "text": "So I want to read that, provided that the Supreme Court",
+      "language": "en"
+    },
+    {
+      "start": 905.62,
+      "end": 910.56,
+      "text": "shall not make an order or give direction",
+      "language": "en"
+    },
+    {
+      "start": 910.56,
+      "end": 914.88,
+      "text": "or make a declaration on its own",
+      "language": "en"
+    },
+    {
+      "start": 914.88,
+      "end": 919.88,
+      "text": "or in the nature of Suomoto exercise of jurisdiction.",
+      "language": "en"
+    },
+    {
+      "start": 920.8,
+      "end": 931.52,
+      "text": "beyond the contents of any application file under this class so my large by this proviso",
+      "language": "en"
+    },
+    {
+      "start": 933.6,
+      "end": 939.52,
+      "text": "a clog is being put or power of the",
+      "language": "en"
+    },
+    {
+      "start": 940.0,
+      "end": 944.84,
+      "text": "in court under R184 class three,",
+      "language": "en"
+    },
+    {
+      "start": 944.84,
+      "end": 948.82,
+      "text": "which is commonly known as a slow motor power,",
+      "language": "en"
+    },
+    {
+      "start": 948.82,
+      "end": 953.62,
+      "text": "is being reduced,",
+      "language": "en"
+    },
+    {
+      "start": 953.62,
+      "end": 958.62,
+      "text": "that it can only pass an order of nature of slow motor",
+      "language": "en"
+    },
+    {
+      "start": 959.84,
+      "end": 960.68,
+      "text": "or",
+      "language": "en"
+    },
+    {
+      "start": 960.0,
+      "end": 966.26,
+      "text": "can make a declaration on its own regarding a matter which is a pending",
+      "language": "en"
+    },
+    {
+      "start": 966.26,
+      "end": 974.34,
+      "text": "and application contains that content beyond that the Supreme Court said it",
+      "language": "en"
+    },
+    {
+      "start": 974.34,
+      "end": 980.52,
+      "text": "doesn't say the the bench",
+      "language": "en"
+    },
+    {
+      "start": 980.0,
+      "end": 982.38,
+      "text": "آپ کے بات مان لی جائے",
+      "language": "ur"
+    },
+    {
+      "start": 982.38,
+      "end": 984.1,
+      "text": "آپ کہتے ہیں سپریم کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 984.1,
+      "end": 985.84,
+      "text": "الیدہ ہے اور بینچ الیدہ ہے",
+      "language": "ur"
+    },
+    {
+      "start": 985.84,
+      "end": 987.8,
+      "text": "تو اس سے تو یہ ظاہر ہو رہا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 987.8,
+      "end": 990.02,
+      "text": "کہ سو موٹو پاور بینچ کے برقرار ہے",
+      "language": "ur"
+    },
+    {
+      "start": 990.02,
+      "end": 991.36,
+      "text": "ہائی کورٹ سے لے لی گئے",
+      "language": "ur"
+    },
+    {
+      "start": 991.36,
+      "end": 992.44,
+      "text": "سپریم کورٹ سے لے لی گئے",
+      "language": "ur"
+    },
+    {
+      "start": 992.44,
+      "end": 995.1,
+      "text": "اگر یہ ہوتا تو یہ آرٹیکل",
+      "language": "ur"
+    },
+    {
+      "start": 995.1,
+      "end": 996.42,
+      "text": "وان نائنٹی نائن",
+      "language": "ur"
+    },
+    {
+      "start": 996.42,
+      "end": 998.54,
+      "text": "آرٹیکل وان نائنٹی وان",
+      "language": "ur"
+    },
+    {
+      "start": 998.54,
+      "end": 999.96,
+      "text": "اے میں ہونا چاہیے تھا",
+      "language": "ur"
+    },
+    {
+      "start": 1000.0,
+      "end": 1008.06,
+      "text": "کیونکہ پاورز تو بظاہر پرائیم افشاہی میں جا رہی ہیں میں",
+      "language": "ur"
+    },
+    {
+      "start": 1008.06,
+      "end": 1012.16,
+      "text": "ریفریس کرتا ہوں اگر آپ کی بات مان لی جائے کہ سپریم کورٹ اور",
+      "language": "ur"
+    },
+    {
+      "start": 1012.16,
+      "end": 1016.68,
+      "text": "بینچ الہدہ الہدہ ہیں تو اس پروائزوں میں جو سو موٹو کے پاور",
+      "language": "ur"
+    },
+    {
+      "start": 1016.68,
+      "end": 1019.02,
+      "text": "لیے گئے ہیں وہ سپریم کورٹ کے لیے گئے ہیں بینچ کے نہیں لیے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 1019.02,
+      "end": 1019.54,
+      "text": "جی نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 1020.0,
+      "end": 1040.0,
+      "text": "بینچ کے پاس پاورز ہیں میں وہ بھی نہیں مان رہا میں آپ کو ایک اگزامپل دے رہا ہوں کہ سپریم پورٹ دیسپائٹ وان نائنٹی وان اے پاور آف سپریم پورٹس آر نٹ بارڈ ان وان ایٹ فور اینڈ وان ایٹ فائیو پاوجود اس کے کہ وان نائنٹی وان اے",
+      "language": "ur"
+    },
+    {
+      "start": 1040.0,
+      "end": 1045.88,
+      "text": "کمپلیٹ بار نہیں ہے کچھ پاورز دی گئی ہیں بینچ کو نئے بینچ",
+      "language": "ur"
+    },
+    {
+      "start": 1045.88,
+      "end": 1050.48,
+      "text": "کو مگر سپریم کورٹ ہیز ناٹ بینڈی نیوڈیڈ آوٹس پاورز میں یہ",
+      "language": "ur"
+    },
+    {
+      "start": 1050.48,
+      "end": 1054.18,
+      "text": "کر رہا ہے ورنہ یہ پروائزو یہاں ہونے نہیں چاہیے تھا سو موٹ",
+      "language": "ur"
+    },
+    {
+      "start": 1054.18,
+      "end": 1058.46,
+      "text": "پاور اگر سپریم کورٹ کے پاس اگر ہے تو سپریم کورٹ ہے تو پاور",
+      "language": "ur"
+    },
+    {
+      "start": 1058.46,
+      "end": 1058.72,
+      "text": "ہے",
+      "language": "ur"
+    },
+    {
+      "start": 1060.0,
+      "end": 1064.72,
+      "text": "کانسل ایک question ہے کہ constitution میں amendment ہو چکی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 1064.72,
+      "end": 1070.42,
+      "text": "one ninety one a آ چکا ہے اور اس کے نیچے constitutional",
+      "language": "ur"
+    },
+    {
+      "start": 1070.42,
+      "end": 1074.06,
+      "text": "benches بن گئے ہیں جو constitutional matters وہ deal کرتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 1074.06,
+      "end": 1079.02,
+      "text": "and now you are saying that there should be a full bench تو کیا",
+      "language": "ur"
+    },
+    {
+      "start": 1079.02,
+      "end": 1079.82,
+      "text": "اس کے لئے ہمیں",
+      "language": "ur"
+    },
+    {
+      "start": 1080.0,
+      "end": 1085.76,
+      "text": "amendment ایران میں جانا پڑے گا and for that matter 26th amendment کو",
+      "language": "ur"
+    },
+    {
+      "start": 1085.76,
+      "end": 1090.14,
+      "text": "ہمیں suspend کرنا پڑے گا پہلے دیکھیں supreme court کبھی بھی",
+      "language": "ur"
+    },
+    {
+      "start": 1090.14,
+      "end": 1095.56,
+      "text": "denude نہیں ہوئی of its inherent power اگر کوئی issue آ بھی جائے آپ",
+      "language": "ur"
+    },
+    {
+      "start": 1095.56,
+      "end": 1099.74,
+      "text": "لوگ میرے سے بہتر جانتے ہیں اگر آپ decide کریں کہ full bench",
+      "language": "ur"
+    },
+    {
+      "start": 1099.74,
+      "end": 1102.04,
+      "text": "قرآن",
+      "language": "ur"
+    },
+    {
+      "start": 1100.0,
+      "end": 1107.1,
+      "text": "ریفر کرنا ہے تو چیف جسٹس کے تھوڑو کمیٹی کے پاس جا سکتا ہے کمیٹی کے پاس",
+      "language": "ur"
+    },
+    {
+      "start": 1107.1,
+      "end": 1111.62,
+      "text": "ریفر کیا جا سکتا ہے اس کو کس طرح بائی پاس کریں گے ون نائن ون اے کو",
+      "language": "ur"
+    },
+    {
+      "start": 1111.62,
+      "end": 1119.12,
+      "text": "ون نائن اے ہیسٹو بی ریڈ ویڈ دا ہول کانسٹوشن میری گزارش یہ کہ بہت",
+      "language": "ur"
+    },
+    {
+      "start": 1119.12,
+      "end": 1119.88,
+      "text": "سی ججمنٹس میں",
+      "language": "ur"
+    },
+    {
+      "start": 1120.0,
+      "end": 1124.42,
+      "text": "آپ نے فرمایا ہے کہ کوئی بھی پرویجن آدھا کانسٹیوشن سٹینڈ",
+      "language": "ur"
+    },
+    {
+      "start": 1124.42,
+      "end": 1129.86,
+      "text": "الون نہیں ہوتی بائی فرکیٹ کر دیا گیا ہے کہ کانسٹیوشن میٹر",
+      "language": "ur"
+    },
+    {
+      "start": 1129.86,
+      "end": 1133.9,
+      "text": "شیل بی ہورڈ باوجود اس کے میں ابھی آپ کو بتاؤں گا آگے جا کے",
+      "language": "ur"
+    },
+    {
+      "start": 1133.9,
+      "end": 1140.0,
+      "text": "باوجود اس کے یو آر سٹیل اے بینچ آف دا سپرنگ کورٹ یو آر نٹ سیپر",
+      "language": "ur"
+    },
+    {
+      "start": 1140.0,
+      "end": 1144.72,
+      "text": "from the supreme court ابھی میں آپ کو 187 کے حوالے سے بھی بہت سے",
+      "language": "ur"
+    },
+    {
+      "start": 1144.72,
+      "end": 1150.1,
+      "text": "problems ہو جائیں گی اگر ہم treat کریں کہ یہ 184 3 کو تو پڑھ رہے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 1150.1,
+      "end": 1156.9,
+      "text": "what would be the harmonious interpretation if you will read 184 3 with",
+      "language": "ur"
+    },
+    {
+      "start": 1156.9,
+      "end": 1159.38,
+      "text": "article 191 a sub article 3",
+      "language": "ur"
+    },
+    {
+      "start": 1160.0,
+      "end": 1165.46,
+      "text": "اچھا میں کہہ رہا ہوں کہ سپریم کورٹ کے قاعدے یا بینچ یا سو موٹو کو",
+      "language": "ur"
+    },
+    {
+      "start": 1165.46,
+      "end": 1173.18,
+      "text": "آرٹیکل 184 کے ساتھ پر اجازت کے راستے بھی ملتے ہیں اچھا کہ اگر آپ یہ سب آرٹیکل 3 سے کہتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 1173.18,
+      "end": 1180.0,
+      "text": "آرٹیکل 191 کے سب آرٹیکل 3 میں کیا ہے کہ کوئی بینچ",
+      "language": "ur"
+    },
+    {
+      "start": 1180.0,
+      "end": 1183.98,
+      "text": "of the supreme court other than a constitutional bench shall exercise",
+      "language": "ur"
+    },
+    {
+      "start": 1183.98,
+      "end": 1188.48,
+      "text": "following jurisdiction vested in the supreme court vested in the supreme",
+      "language": "ur"
+    },
+    {
+      "start": 1188.48,
+      "end": 1192.6,
+      "text": "court وہ جو three کو آپ پڑھ رہے ہیں نا supreme court اس کو لاتے",
+      "language": "ur"
+    },
+    {
+      "start": 1192.6,
+      "end": 1196.82,
+      "text": "یہاں پہ انہوں نے restrict کیا vested in the supreme court ایک بات",
+      "language": "ur"
+    },
+    {
+      "start": 1196.82,
+      "end": 1199.9,
+      "text": "پھر آپ پڑھیں گے اس کا sub article sub clause b",
+      "language": "ur"
+    },
+    {
+      "start": 1200.0,
+      "end": 1206.32,
+      "text": "appellate jurisdiction of the supreme court under clause 3 of article 185",
+      "language": "en"
+    },
+    {
+      "start": 1206.32,
+      "end": 1212.32,
+      "text": "where a judgment or order of the high court involves constitutionality of any law or a",
+      "language": "en"
+    },
+    {
+      "start": 1212.32,
+      "end": 1216.14,
+      "text": "substantial question of a law as to the interpretation of the constitution",
+      "language": "en"
+    },
+    {
+      "start": 1216.14,
+      "end": 1219.78,
+      "text": "and original jurisdiction of the supreme court under article",
+      "language": "en"
+    },
+    {
+      "start": 1220.0,
+      "end": 1226.0,
+      "text": "بھی یہاں transfer ہو گیا constitutional bench کو جو آپ بات کر رہے تھے",
+      "language": "ur"
+    },
+    {
+      "start": 1226.0,
+      "end": 1231.16,
+      "text": "the framework of constitution were fully cognizant with this word supreme court",
+      "language": "ur"
+    },
+    {
+      "start": 1231.16,
+      "end": 1236.16,
+      "text": "that is why they have mentioned in sub article three no bench of the supreme",
+      "language": "ur"
+    },
+    {
+      "start": 1236.16,
+      "end": 1239.92,
+      "text": "court other than a constitutional bench shall exercise",
+      "language": "ur"
+    },
+    {
+      "start": 1240.0,
+      "end": 1245.18,
+      "text": "following jurisdiction vested in the supreme. آپ نے جیسے شروع کیا آپ",
+      "language": "ur"
+    },
+    {
+      "start": 1245.18,
+      "end": 1249.88,
+      "text": "نے مانا کہ one eight four three کی jurisdiction تو ہے وہ. اب آپ",
+      "language": "ur"
+    },
+    {
+      "start": 1249.88,
+      "end": 1253.44,
+      "text": "کہہ رہے ہیں کہ ساری یہاں transfer ہو جائے گی. کس نے کہا آپ کو",
+      "language": "ur"
+    },
+    {
+      "start": 1253.44,
+      "end": 1258.42,
+      "text": "کہ وہ ہے. One eight. تو آپ فرما رہے ہیں کہ وہ آج بھی independent",
+      "language": "ur"
+    },
+    {
+      "start": 1258.42,
+      "end": 1258.94,
+      "text": "ہے.",
+      "language": "ur"
+    },
+    {
+      "start": 1260.0,
+      "end": 1264.06,
+      "text": "پریجیڈسٹو دی آرٹیکل ون نائنٹی ون اے دی کانسٹیٹویشنل بینچ",
+      "language": "ur"
+    },
+    {
+      "start": 1264.06,
+      "end": 1267.12,
+      "text": "این ایگزسٹنس آف دی کانسٹیٹویشنل بینچ ایز این ایڈر تینگ",
+      "language": "ur"
+    },
+    {
+      "start": 1267.12,
+      "end": 1270.58,
+      "text": "اینڈ اس ون ایٹی فور تیریز اسٹیل دیئر بیکوز دی پروائیزو",
+      "language": "ur"
+    },
+    {
+      "start": 1270.58,
+      "end": 1277.96,
+      "text": "ایسی لیے میں ایسا ارزکا رہا ہوں کہ اگر اریجنل جورسیکشن ساری",
+      "language": "ur"
+    },
+    {
+      "start": 1277.96,
+      "end": 1280.04,
+      "text": "ٹرانسفر کرنی تھی بیفور دا بیٹھ",
+      "language": "ur"
+    },
+    {
+      "start": 1280.0,
+      "end": 1282.68,
+      "text": "تو وہ پروائیزو یہاں کیوں نہیں پروائیڈ کیا",
+      "language": "ur"
+    },
+    {
+      "start": 1282.68,
+      "end": 1284.56,
+      "text": "درافٹس بین کے لیے کیا پرابلم تھی",
+      "language": "ur"
+    },
+    {
+      "start": 1284.56,
+      "end": 1286.66,
+      "text": "تو یہ تو پھر ایک انٹینشن",
+      "language": "ur"
+    },
+    {
+      "start": 1286.66,
+      "end": 1288.38,
+      "text": "آف دی فریمر آف دی کانسٹیٹیوشن ہے",
+      "language": "ur"
+    },
+    {
+      "start": 1288.38,
+      "end": 1290.68,
+      "text": "انٹینشن",
+      "language": "ur"
+    },
+    {
+      "start": 1290.68,
+      "end": 1291.9,
+      "text": "ظاہر ہو رہی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 1291.9,
+      "end": 1292.8,
+      "text": "بائی دا",
+      "language": "ur"
+    },
+    {
+      "start": 1292.8,
+      "end": 1293.94,
+      "text": "دی وی",
+      "language": "ur"
+    },
+    {
+      "start": 1293.94,
+      "end": 1295.58,
+      "text": "دیس ایکسپریشن",
+      "language": "ur"
+    },
+    {
+      "start": 1295.58,
+      "end": 1296.62,
+      "text": "اینڈ دیس پروائیزو",
+      "language": "ur"
+    },
+    {
+      "start": 1296.62,
+      "end": 1298.74,
+      "text": "اینڈ ویڈیٹ",
+      "language": "ur"
+    },
+    {
+      "start": 1298.74,
+      "end": 1299.6,
+      "text": "اینڈ پروائیڈ",
+      "language": "ur"
+    },
+    {
+      "start": 1300.0,
+      "end": 1304.1,
+      "text": "آرٹیکل 1843",
+      "language": "ur"
+    },
+    {
+      "start": 1304.1,
+      "end": 1312.9,
+      "text": "کلاس 3 کے تحت",
+      "language": "ur"
+    },
+    {
+      "start": 1312.9,
+      "end": 1314.62,
+      "text": "سپریم کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 1314.62,
+      "end": 1317.94,
+      "text": "پاور",
+      "language": "ur"
+    },
+    {
+      "start": 1317.94,
+      "end": 1320.0,
+      "text": "پاس آرڈر",
+      "language": "ur"
+    },
+    {
+      "start": 1320.0,
+      "end": 1325.34,
+      "text": "in nature of Suomoto the proviso says provided that the Supreme Court shall",
+      "language": "en"
+    },
+    {
+      "start": 1325.34,
+      "end": 1334.82,
+      "text": "not make an order or give direction or make a declaration on its own are in the",
+      "language": "en"
+    },
+    {
+      "start": 1334.82,
+      "end": 1341.94,
+      "text": "nature of Suomoto exercise of jurisdiction beyond the",
+      "language": "en"
+    },
+    {
+      "start": 1340.0,
+      "end": 1351.28,
+      "text": "contents of any application filed under this class so by this proviso exclusively explicitly",
+      "language": "en"
+    },
+    {
+      "start": 1351.92,
+      "end": 1360.0,
+      "text": "power of so moto is being curtailed or reduced when they provided this proviso in article 18",
+      "language": "en"
+    },
+    {
+      "start": 1360.0,
+      "end": 1377.42,
+      "text": "At the same time, at the same juncture, they have already crafted Article 191A in the Constitution, and the entire jurisdiction of 184, including 184.3, has been transferred to the Constitutional Bench.",
+      "language": "en"
+    },
+    {
+      "start": 1377.42,
+      "end": 1378.26,
+      "text": "Sir, please.",
+      "language": "en"
+    },
+    {
+      "start": 1380.0,
+      "end": 1385.94,
+      "text": "یہ پروائزو جو ہے ٹونٹی سکس امینڈمنٹ نے پروائیڈ کی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 1385.94,
+      "end": 1392.48,
+      "text": "ٹھیک ہے اس لیے یہ یہاں نہیں ہونی چاہیے تھی یہ ون نائنٹی ون کلاس",
+      "language": "ur"
+    },
+    {
+      "start": 1392.48,
+      "end": 1393.58,
+      "text": "تھری کے ساتھ ہونی چاہیے",
+      "language": "ur"
+    },
+    {
+      "start": 1393.58,
+      "end": 1398.06,
+      "text": "وہ نے جب آگے لکھ دیا ویسٹڈ اندی سپریم کورٹ ویسٹڈ اندی سپریم",
+      "language": "ur"
+    },
+    {
+      "start": 1398.06,
+      "end": 1399.32,
+      "text": "کورٹ یہی میں",
+      "language": "ur"
+    },
+    {
+      "start": 1400.0,
+      "end": 1406.48,
+      "text": "article 191a when they provided this wording vested in the supreme court means whatever",
+      "language": "en"
+    },
+    {
+      "start": 1406.48,
+      "end": 1411.64,
+      "text": "vested in the supreme court under article 184 3 that has been transferred transformed",
+      "language": "en"
+    },
+    {
+      "start": 1411.64,
+      "end": 1420.1,
+      "text": "to article 191a of the constitution for a second it's an intellect",
+      "language": "en"
+    },
+    {
+      "start": 1420.0,
+      "end": 1429.22,
+      "text": "dialogue we are having یہاں reason کیا تھی وہاں کیا بار تھا وہاں کیا",
+      "language": "ur"
+    },
+    {
+      "start": 1429.22,
+      "end": 1435.62,
+      "text": "رکاوٹ تھی 191 class 3 پہ کیا رکاوٹ تھی یہ تو پھر اب ان سے پوچھے جائے گا",
+      "language": "ur"
+    },
+    {
+      "start": 1435.62,
+      "end": 1439.3,
+      "text": "بھائی یہ تو بات کی بات ہے بات یہ ہے کہ اس وقت جو literal interpretation",
+      "language": "ur"
+    },
+    {
+      "start": 1439.3,
+      "end": 1439.96,
+      "text": "اس کی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 1440.0,
+      "end": 1445.26,
+      "text": "میرے حساب سے جو tentatively what I am hearing you آپ اس کو base بنا رہے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 1445.26,
+      "end": 1448.82,
+      "text": "proviso کو کہ یہ ازدر ہے اس لیے سپریم کورٹ کا jurisdiction",
+      "language": "ur"
+    },
+    {
+      "start": 1448.82,
+      "end": 1453.1,
+      "text": "untouched ہے میں تو آپ کو اس کی بات کر رہا ہوں کہ once there are two",
+      "language": "ur"
+    },
+    {
+      "start": 1453.1,
+      "end": 1458.94,
+      "text": "provisions 184.3 and 184.4 that need to be harmonized",
+      "language": "ur"
+    },
+    {
+      "start": 1460.0,
+      "end": 1467.74,
+      "text": "interpretation and the intention of the Constitution framers I have made my",
+      "language": "en"
+    },
+    {
+      "start": 1467.74,
+      "end": 1474.5,
+      "text": "submission I move forward it's up to you to take it or not but I have whatever I",
+      "language": "en"
+    },
+    {
+      "start": 1474.5,
+      "end": 1477.76,
+      "text": "feel I say",
+      "language": "en"
+    },
+    {
+      "start": 1480.0,
+      "end": 1489.64,
+      "text": "I refer to PLD 1997 Supreme Court.",
+      "language": "en"
+    },
+    {
+      "start": 1500.0,
+      "end": 1507.88,
+      "text": "Relevant at 728, it starts from 700.",
+      "language": "en"
+    },
+    {
+      "start": 1520.0,
+      "end": 1529.84,
+      "text": "جی پی ایف یو جنرل انشورنس پر ریس فیٹریشن",
+      "language": "ur"
+    },
+    {
+      "start": 1529.84,
+      "end": 1532.6,
+      "text": "پریمیر انشورنس کمپری",
+      "language": "ur"
+    },
+    {
+      "start": 1532.6,
+      "end": 1533.74,
+      "text": "آپ ریلیمنٹ پیچھ کون سا پاڈر ہے",
+      "language": "ur"
+    },
+    {
+      "start": 1533.74,
+      "end": 1535.84,
+      "text": "جی میں ریلیمنٹ پہ آتا ہوں جو مقصر کرتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 1535.84,
+      "end": 1536.26,
+      "text": "کہ لیے",
+      "language": "ur"
+    },
+    {
+      "start": 1536.26,
+      "end": 1539.22,
+      "text": "سیون ٹو ایٹ پہ آ جائیں سا",
+      "language": "ur"
+    },
+    {
+      "start": 1539.22,
+      "end": 1539.72,
+      "text": "جی جی",
+      "language": "ur"
+    },
+    {
+      "start": 1540.0,
+      "end": 1544.4,
+      "text": "اس میں جو پیرا ایٹین ہے سٹریٹ وے اس پہ آ جائے",
+      "language": "ur"
+    },
+    {
+      "start": 1544.4,
+      "end": 1551.44,
+      "text": "یہ سر بریفسٹ کومنٹ میں پڑھ رہا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 1551.44,
+      "end": 1554.2,
+      "text": "observation finding جس کو بھی آپ کہیں",
+      "language": "ur"
+    },
+    {
+      "start": 1554.2,
+      "end": 1559.9,
+      "text": "on my point of use of notwithstanding or its purpose",
+      "language": "ur"
+    },
+    {
+      "start": 1560.0,
+      "end": 1569.28,
+      "text": "and meaning now i read para 18 my lords if you have got the book arguments had been addressed by",
+      "language": "en"
+    },
+    {
+      "start": 1569.28,
+      "end": 1578.08,
+      "text": "london council for the appellants as well as by sheikh heather representing the department",
+      "language": "en"
+    },
+    {
+      "start": 1578.08,
+      "end": 1588.08,
+      "text": "on the non-obstinate class",
+      "language": "en"
+    },
+    {
+      "start": 1580.0,
+      "end": 1589.3,
+      "text": "in section 10 7 of the Act as well as section 26 a of the ordinance this",
+      "language": "en"
+    },
+    {
+      "start": 1589.3,
+      "end": 1601.56,
+      "text": "judgment was passed by my Lord Nasser Aslam Zahid deceased in non",
+      "language": "en"
+    },
+    {
+      "start": 1600.0,
+      "end": 1607.38,
+      "text": "class is usually used in a provision to indicate that the provision should",
+      "language": "en"
+    },
+    {
+      "start": 1607.38,
+      "end": 1615.78,
+      "text": "prevail despite anything to the contrary in the provision mentioned in such",
+      "language": "en"
+    },
+    {
+      "start": 1615.78,
+      "end": 1621.38,
+      "text": "non-obstinate class in case there is any",
+      "language": "en"
+    },
+    {
+      "start": 1620.0,
+      "end": 1629.18,
+      "text": "consistency between the non-abstent clause and another provision one of the objects of such a",
+      "language": "en"
+    },
+    {
+      "start": 1629.18,
+      "end": 1638.0,
+      "text": "clause is to indicate that it is the non-abstent clause which would prevail over the other classes",
+      "language": "en"
+    },
+    {
+      "start": 1638.0,
+      "end": 1640.0,
+      "text": "oh my",
+      "language": "en"
+    },
+    {
+      "start": 1640.0,
+      "end": 1658.78,
+      "text": "non-withstanding was used in 175 a 3191 class 6 but not in 191 intention is very clear that the bar",
+      "language": "en"
+    },
+    {
+      "start": 1660.0,
+      "end": 1671.36,
+      "text": "complete and article 191 is still has to be read with article 176 and other relevant 176 which",
+      "language": "en"
+    },
+    {
+      "start": 1671.36,
+      "end": 1679.04,
+      "text": "relates to this part of the constitution and particularly part 1 chapter 1 of part 7 of the",
+      "language": "en"
+    },
+    {
+      "start": 1679.04,
+      "end": 1691.76,
+      "text": "constitution",
+      "language": "en"
+    },
+    {
+      "start": 1680.0,
+      "end": 1682.5,
+      "text": "تو آپ پہلے اس میں پڑھ رہے تھے نا",
+      "language": "ur"
+    },
+    {
+      "start": 1682.5,
+      "end": 1684.64,
+      "text": "175 کہاں پہ آپ پہلے پڑھ رہے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 1684.64,
+      "end": 1686.0,
+      "text": "175A میں کس میں",
+      "language": "ur"
+    },
+    {
+      "start": 1686.0,
+      "end": 1686.84,
+      "text": "175",
+      "language": "ur"
+    },
+    {
+      "start": 1686.84,
+      "end": 1694.9,
+      "text": "175A شرد دیکھیں",
+      "language": "ur"
+    },
+    {
+      "start": 1694.9,
+      "end": 1699.06,
+      "text": "175A",
+      "language": "ur"
+    },
+    {
+      "start": 1699.06,
+      "end": 1700.0,
+      "text": "کلاس",
+      "language": "ur"
+    },
+    {
+      "start": 1700.0,
+      "end": 1707.84,
+      "text": "ڈیو ریڈز ہار ٹو اپوائنٹ جججز آف ڈا سپریم کورٹ ڈرو ڈا کمیشن",
+      "language": "ur"
+    },
+    {
+      "start": 1707.84,
+      "end": 1714.96,
+      "text": "کلاس تری کہتی ہے کہ نوٹ ویڈ سٹیننگ کنٹینڈ ان کلاس وان آر کلاس",
+      "language": "ur"
+    },
+    {
+      "start": 1714.96,
+      "end": 1719.96,
+      "text": "ٹو دا چیف جسٹرس آف پاکستان شل بی نومنڈیٹڈ بائی دا سپیشل پارلیمنٹر کمیٹی",
+      "language": "ur"
+    },
+    {
+      "start": 1720.0,
+      "end": 1728.66,
+      "text": "So it's because the Judicial Commission has been barred for the appointment of the Chief Justice and notwithstanding has been used.",
+      "language": "en"
+    },
+    {
+      "start": 1729.28,
+      "end": 1734.82,
+      "text": "And this notwithstanding expression has not been used in Class 3 of 191A.",
+      "language": "en"
+    },
+    {
+      "start": 1734.96,
+      "end": 1736.54,
+      "text": "Otherwise, it was very simple.",
+      "language": "en"
+    },
+    {
+      "start": 1737.76,
+      "end": 1740.0,
+      "text": "Now, my Lord, on this point...",
+      "language": "en"
+    },
+    {
+      "start": 1740.0,
+      "end": 1751.2,
+      "text": "there are two recent judgments Supreme Court Bar Association PLD 2004 Supreme",
+      "language": "en"
+    },
+    {
+      "start": 1751.2,
+      "end": 1761.44,
+      "text": "Court one relevant is at page 22 the other",
+      "language": "en"
+    },
+    {
+      "start": 1760.0,
+      "end": 1766.44,
+      "text": "بوکیز اسلامباد ہائی کورٹ بار اسسوسیشن پی ایل ڈی ٹو",
+      "language": "ur"
+    },
+    {
+      "start": 1766.44,
+      "end": 1775.16,
+      "text": "زیرو ٹو تھری سپریم کورٹ سیون ٹو نائن ایٹ سیون ڈبل",
+      "language": "ur"
+    },
+    {
+      "start": 1775.16,
+      "end": 1779.98,
+      "text": "فائیو نامائی لڈ بوتیز ججمنٹس لاسٹ کا پیچ",
+      "language": "ur"
+    },
+    {
+      "start": 1780.0,
+      "end": 1784.08,
+      "text": "یہ ہے سر پیج ہے سیون ٹو نائن سے سٹارٹ ہوتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 1784.08,
+      "end": 1786.54,
+      "text": "ریلیونٹ ہے سیون ڈبل فائیو",
+      "language": "ur"
+    },
+    {
+      "start": 1786.54,
+      "end": 1789.78,
+      "text": "سیون ڈبل فائیو ریلیونٹ ہے",
+      "language": "ur"
+    },
+    {
+      "start": 1789.78,
+      "end": 1791.46,
+      "text": "میں دوبارہ پڑھ دوں",
+      "language": "ur"
+    },
+    {
+      "start": 1791.46,
+      "end": 1793.32,
+      "text": "نہیں ٹھیک ہوگی سیون ٹو نائن",
+      "language": "ur"
+    },
+    {
+      "start": 1793.32,
+      "end": 1794.06,
+      "text": "دو بائی لائن",
+      "language": "ur"
+    },
+    {
+      "start": 1794.06,
+      "end": 1795.86,
+      "text": "ان دیس ٹو ججمنٹس",
+      "language": "ur"
+    },
+    {
+      "start": 1795.86,
+      "end": 1797.72,
+      "text": "ایس بی نو",
+      "language": "ur"
+    },
+    {
+      "start": 1797.72,
+      "end": 1799.9,
+      "text": "میں نے پیج لکھوا دی میں پڑھوں گا نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 1800.0,
+      "end": 1811.88,
+      "text": "save the time as we know sir in article 48 one of the Constitution the Prime",
+      "language": "en"
+    },
+    {
+      "start": 1811.88,
+      "end": 1821.76,
+      "text": "Minister has been given power to advise the president and president is born",
+      "language": "en"
+    },
+    {
+      "start": 1820.0,
+      "end": 1827.28,
+      "text": "ایٹ آن ڈا ایڈوائیس آف ڈا پرائیم نیسٹر پٹ کلاس ٹو آف آرٹیکل فور ایٹ سیز",
+      "language": "ur"
+    },
+    {
+      "start": 1827.28,
+      "end": 1835.24,
+      "text": "ڈیز نٹ ویڈ سٹیننگ اینی تھنگ کنٹینڈ این کلاس ون آف دیس آرٹیکل پریزیڈنٹ شیل ایکٹ",
+      "language": "ur"
+    },
+    {
+      "start": 1835.24,
+      "end": 1839.7,
+      "text": "این ہیز ڈسکریشن جو اوہ معاملے اسی طرح سارہ ففٹی ایٹ میں",
+      "language": "ur"
+    },
+    {
+      "start": 1840.0,
+      "end": 1841.18,
+      "text": "پاور دی گئی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 1841.18,
+      "end": 1844.12,
+      "text": "دیزولوشن آف ایس ایم نیشنل اسمبلی",
+      "language": "ur"
+    },
+    {
+      "start": 1844.12,
+      "end": 1845.28,
+      "text": "کی ٹو دا پرائم نیسٹر",
+      "language": "ur"
+    },
+    {
+      "start": 1845.28,
+      "end": 1847.16,
+      "text": "کے ایف دا پرائم نیسٹر",
+      "language": "ur"
+    },
+    {
+      "start": 1847.16,
+      "end": 1848.38,
+      "text": "ایڈ وائزز",
+      "language": "ur"
+    },
+    {
+      "start": 1848.38,
+      "end": 1851.66,
+      "text": "پریزیڈنٹ پریزیڈنٹ شیل",
+      "language": "ur"
+    },
+    {
+      "start": 1851.66,
+      "end": 1853.4,
+      "text": "ڈیزول دا نیشنل اسمبلی",
+      "language": "ur"
+    },
+    {
+      "start": 1853.4,
+      "end": 1855.08,
+      "text": "اینڈ ایف ہی ڈیزول",
+      "language": "ur"
+    },
+    {
+      "start": 1855.08,
+      "end": 1858.0,
+      "text": "آفٹر ایکسپائری آف فورٹی ایٹ آرز",
+      "language": "ur"
+    },
+    {
+      "start": 1858.0,
+      "end": 1859.82,
+      "text": "آرٹومیٹکلی نیشنل اسمبلی",
+      "language": "ur"
+    },
+    {
+      "start": 1860.0,
+      "end": 1867.52,
+      "text": "dissolved class to me is not withstanding anything contained in class 1 of article 58",
+      "language": "en"
+    },
+    {
+      "start": 1867.52,
+      "end": 1874.16,
+      "text": "president may dissolve the assembly in his discretion when resolution of vote or no",
+      "language": "en"
+    },
+    {
+      "start": 1874.16,
+      "end": 1879.12,
+      "text": "confidence have been passed against the prime minister and in his opinion there is no other",
+      "language": "en"
+    },
+    {
+      "start": 1879.1200000000001,
+      "end": 1883.8400000000001,
+      "text": "muslim member",
+      "language": "en"
+    },
+    {
+      "start": 1880.0,
+      "end": 1889.36,
+      "text": "کمانڈ سو ہی کن ڈیزول ایلیسیس میں جس منسلی کروں سا کہ ویر ایور بار آر ایکسکلیوزن",
+      "language": "ur"
+    },
+    {
+      "start": 1889.36,
+      "end": 1900.0,
+      "text": "ایزا منٹ نوٹ ویڈیسٹیننگ ڈیس ایس بین یوز آئی ایو گیون ایٹ چارٹ ویر ایور تیس ورڈ نوٹ",
+      "language": "ur"
+    },
+    {
+      "start": 1900.0,
+      "end": 1907.68,
+      "text": "with studying has been used probably in 32 articles of the Constitution this",
+      "language": "en"
+    },
+    {
+      "start": 1907.68,
+      "end": 1915.72,
+      "text": "expression has been used then my learn a one young intellectual has written an",
+      "language": "en"
+    },
+    {
+      "start": 1915.72,
+      "end": 1921.66,
+      "text": "article on this word on this expression not",
+      "language": "en"
+    },
+    {
+      "start": 1920.0,
+      "end": 1926.62,
+      "text": "Understanding using material from our jurisdiction Indian jurisdiction American jurisdiction",
+      "language": "en"
+    },
+    {
+      "start": 1927.32,
+      "end": 1930.4,
+      "text": "Just to explain. What does it convey?",
+      "language": "en"
+    },
+    {
+      "start": 1931.62,
+      "end": 1933.62,
+      "text": "Now I know I proceed",
+      "language": "en"
+    },
+    {
+      "start": 1936.18,
+      "end": 1939.84,
+      "text": "Now I learned I submit that as I said earlier",
+      "language": "en"
+    },
+    {
+      "start": 1940.0,
+      "end": 1949.92,
+      "text": "are that article 176 and 119a they have to be read together to explain why i am saying so",
+      "language": "en"
+    },
+    {
+      "start": 1949.92,
+      "end": 1959.68,
+      "text": "i am referring a judgment pld 1988 supreme court 6",
+      "language": "en"
+    },
+    {
+      "start": 1960.0,
+      "end": 1980.0,
+      "text": "four five relevant page six six three",
+      "language": "en"
+    },
+    {
+      "start": 1980.0,
+      "end": 1999.0,
+      "text": "When this Federal Shariat Court and",
+      "language": "en"
+    },
+    {
+      "start": 2000.0,
+      "end": 2008.04,
+      "text": "فیڈل شریعت اپل اینڈ بینچ آہ کانسٹیوٹڈ تھری اے اور ٹو زیرو",
+      "language": "ur"
+    },
+    {
+      "start": 2008.04,
+      "end": 2012.04,
+      "text": "تھری اے اور آپ کہاں سے پڑھ رہے ہیں ذرا بتا دیجئے میں میں پڑھوں",
+      "language": "ur"
+    },
+    {
+      "start": 2012.04,
+      "end": 2015.72,
+      "text": "گا سر ڈبل سکس تھری سے پڑھوں گا ابھی میں بیکرنڈ بتا رہا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 2015.72,
+      "end": 2019.98,
+      "text": "جی جی یہ فیڈل شریعت کورٹ یہ جب اے ٹی میں یہ سارا سسٹم",
+      "language": "ur"
+    },
+    {
+      "start": 2020.0,
+      "end": 2025.08,
+      "text": "آیا تو ظاہر ہے کہ اس پہ بھی بہت کیس لا آیا بہت بحث ہوئی بہت سی",
+      "language": "ur"
+    },
+    {
+      "start": 2025.08,
+      "end": 2030.2,
+      "text": "چیزیں چیلنج ہوئی تو بہت سی چیزیں ریزولف کی گئی بائی دس کوٹ",
+      "language": "ur"
+    },
+    {
+      "start": 2030.2,
+      "end": 2036.94,
+      "text": "نوہ سر ہیر وز پوائنٹ ریگارڈنگ دا شریعت اپلنٹ بینچ سکس سکس",
+      "language": "ur"
+    },
+    {
+      "start": 2036.94,
+      "end": 2039.6,
+      "text": "تری آ یہ",
+      "language": "ur"
+    },
+    {
+      "start": 2040.0,
+      "end": 2041.16,
+      "text": "پیرا سر شروع ہوتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2041.16,
+      "end": 2043.88,
+      "text": "ٹونٹی ایج سکس سکس ٹو سے",
+      "language": "ur"
+    },
+    {
+      "start": 2043.88,
+      "end": 2045.76,
+      "text": "وہاں سے پڑھ لیتے ہیں سر",
+      "language": "ur"
+    },
+    {
+      "start": 2045.76,
+      "end": 2048.04,
+      "text": "لمبا پیرا دیئے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 2048.04,
+      "end": 2050.28,
+      "text": "دو آنلی ریمیننگ",
+      "language": "ur"
+    },
+    {
+      "start": 2050.28,
+      "end": 2051.52,
+      "text": "کنٹنشن ریز",
+      "language": "ur"
+    },
+    {
+      "start": 2051.52,
+      "end": 2054.22,
+      "text": "بائی دا لینڈن ڈیپٹیٹ آرنی جنرل",
+      "language": "ur"
+    },
+    {
+      "start": 2054.22,
+      "end": 2055.78,
+      "text": "ٹو دا ایفیکٹ",
+      "language": "ur"
+    },
+    {
+      "start": 2055.78,
+      "end": 2058.34,
+      "text": "دیٹ وین اے لیجسلیچر",
+      "language": "ur"
+    },
+    {
+      "start": 2058.34,
+      "end": 2060.0,
+      "text": "این ایٹس ویشنو میکس",
+      "language": "ur"
+    },
+    {
+      "start": 2060.0,
+      "end": 2068.48,
+      "text": "a certain exception with regard to right of opportunity of hearing as in the provisions",
+      "language": "en"
+    },
+    {
+      "start": 2068.48,
+      "end": 2078.96,
+      "text": "in dispute the court has no power under article 203d oblique 203f to examine such wisdom are for",
+      "language": "en"
+    },
+    {
+      "start": 2080.0,
+      "end": 2088.5,
+      "text": "حصہ لگ رہا ہے اس لیگنیٹر کو مفتوحیت ہے کہ اگر",
+      "language": "ur"
+    },
+    {
+      "start": 2088.5,
+      "end": 2094.0,
+      "text": "اپنے پرپوزی کے لئے اختلاف اور اس لیے نظرانی پھر رہتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2094.0,
+      "end": 2100.0,
+      "text": "اسلام کی تقریبیت کے لئے جیسی طور پر بھی ہوتا ہے جو اسلام کی تقریبیت میں ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2100.0,
+      "end": 2107.76,
+      "text": "sunnah as already interpreted in the aforesaid case the courts will be competent to take the",
+      "language": "en"
+    },
+    {
+      "start": 2107.76,
+      "end": 2116.96,
+      "text": "necessary decision and declare it under article 203 d20 f of the constitution it may be mentioned",
+      "language": "en"
+    },
+    {
+      "start": 2116.96,
+      "end": 2121.04,
+      "text": "here that as held in the case",
+      "language": "en"
+    },
+    {
+      "start": 2120.0,
+      "end": 2128.96,
+      "text": "of BZK Kaush versus Federal Government of Pakistan and others PLD 1982 SC 409 and Abdul",
+      "language": "en"
+    },
+    {
+      "start": 2128.96,
+      "end": 2138.0,
+      "text": "Hamid versus the State PLD 1983 SC 130 when the Shari'at Appellant Bench of the Supreme",
+      "language": "en"
+    },
+    {
+      "start": 2138.0,
+      "end": 2139.44,
+      "text": "Court determines",
+      "language": "en"
+    },
+    {
+      "start": 2140.0,
+      "end": 2150.56,
+      "text": "matter brought before it under article 203 f read with article 203 d of the constitution",
+      "language": "en"
+    },
+    {
+      "start": 2151.36,
+      "end": 2160.0,
+      "text": "except for the relevant limitations contained in chapter 3 a of the constitution it continues",
+      "language": "en"
+    },
+    {
+      "start": 2160.0,
+      "end": 2167.44,
+      "text": "to be the same Supreme Court as visualized under the part 2 chapter 1 of",
+      "language": "en"
+    },
+    {
+      "start": 2167.44,
+      "end": 2175.9,
+      "text": "the Constitution or 7 in that context it has the power under article 1 8 7 1 to",
+      "language": "en"
+    },
+    {
+      "start": 2175.9,
+      "end": 2181.88,
+      "text": "issue such directions orders and decrees as maybe",
+      "language": "en"
+    },
+    {
+      "start": 2180.0,
+      "end": 2187.12,
+      "text": "necessary for doing complete justice in any case or matter pending before it apart from",
+      "language": "en"
+    },
+    {
+      "start": 2187.12,
+      "end": 2192.48,
+      "text": "other conditions the expression complete justice in the context of jurisdiction of",
+      "language": "en"
+    },
+    {
+      "start": 2192.48,
+      "end": 2199.76,
+      "text": "the court under article 303 f red with truth d would have to be in accord with the principle",
+      "language": "en"
+    },
+    {
+      "start": 2200.0,
+      "end": 2207.86,
+      "text": "contain or derived from the Islamic provision no sir they hold that they're",
+      "language": "en"
+    },
+    {
+      "start": 2207.86,
+      "end": 2214.58,
+      "text": "despite the exclusive powers guessing to federal shari'at court it is still part",
+      "language": "en"
+    },
+    {
+      "start": 2214.58,
+      "end": 2221.88,
+      "text": "of the Supreme Court and in and being the part of the Supreme",
+      "language": "en"
+    },
+    {
+      "start": 2220.0,
+      "end": 2226.6,
+      "text": "it can exercise power and power under article 187 also to do the complete",
+      "language": "en"
+    },
+    {
+      "start": 2226.6,
+      "end": 2233.96,
+      "text": "justice no sir in article 191 and in any other module let me complete in and any",
+      "language": "en"
+    },
+    {
+      "start": 2233.96,
+      "end": 2241.08,
+      "text": "other article article 187 is not mentioned",
+      "language": "en"
+    },
+    {
+      "start": 2240.0,
+      "end": 2252.54,
+      "text": "Whereas Article 187 is a helping hand, it covers the gaps to do the complete justice when this court has taken the cognizance.",
+      "language": "en"
+    },
+    {
+      "start": 2252.54,
+      "end": 2259.54,
+      "text": "So, sir, if for a moment we think that this bench is not a part of...",
+      "language": "en"
+    },
+    {
+      "start": 2260.0,
+      "end": 2268.0,
+      "text": "supreme court then article 187 provision of article 187 will not be available and that will",
+      "language": "en"
+    },
+    {
+      "start": 2268.0,
+      "end": 2275.68,
+      "text": "be a great loss then it is available article 187 the powers of the anti-article 187 have",
+      "language": "en"
+    },
+    {
+      "start": 2275.68,
+      "end": 2280.0,
+      "text": "not been given up these power can also exercise by the constitutional bench",
+      "language": "en"
+    },
+    {
+      "start": 2280.0,
+      "end": 2286.48,
+      "text": "because these are the powers so if we will hear any case or we have hearing any case and we think",
+      "language": "en"
+    },
+    {
+      "start": 2286.48,
+      "end": 2292.18,
+      "text": "that there is a possibility and there is some need of complete Justice we can also exercise power",
+      "language": "en"
+    },
+    {
+      "start": 2292.18,
+      "end": 2300.16,
+      "text": "under article 187 mentions power of the Supreme Court not of any bench Constitution",
+      "language": "en"
+    },
+    {
+      "start": 2300.0,
+      "end": 2303.1,
+      "text": "بینچ بھی تو سپریم کورٹ میں بنی ہے نا کرنے لگا تھا نا جسے آپ نے",
+      "language": "ur"
+    },
+    {
+      "start": 2303.1,
+      "end": 2308.02,
+      "text": "کہا کہ میں ریپلائی کرتا ہوں دیکھئے یہ پاورز آف دی بینچ کا",
+      "language": "ur"
+    },
+    {
+      "start": 2308.02,
+      "end": 2314.22,
+      "text": "کوئسٹن نہیں ہے یہاں یہاں جو آپ اپلائی کر رہے ہیں کہ وہاں شریعت",
+      "language": "ur"
+    },
+    {
+      "start": 2314.22,
+      "end": 2320.02,
+      "text": "اپلیٹ بینچ بنا اور وان ایٹی سیون کی روشنی میں اس کو کمپلیٹ پاورز",
+      "language": "ur"
+    },
+    {
+      "start": 2320.0,
+      "end": 2324.82,
+      "text": "ہیں آف تی سبری کورٹ ٹھیک ہے اب اپلائے کریں موجودہ صورتحال پہ",
+      "language": "ur"
+    },
+    {
+      "start": 2324.82,
+      "end": 2334.8,
+      "text": "ہماری جوریسڈکشن ہے لیکن سن لیجئے سن لیجئے اب آپ کہتے ہیں کہ ججز",
+      "language": "ur"
+    },
+    {
+      "start": 2334.8,
+      "end": 2340.0,
+      "text": "جو کونسٹیوشل بینچوں میں نہیں بھی انکلوڈیڈ ہیں اس بینچ",
+      "language": "ur"
+    },
+    {
+      "start": 2340.0,
+      "end": 2346.72,
+      "text": "by this bench which is a constitutional bench yeah question I am give how we can",
+      "language": "en"
+    },
+    {
+      "start": 2346.72,
+      "end": 2351.34,
+      "text": "confer jurisdiction on the judges who are not part of this constitutional",
+      "language": "en"
+    },
+    {
+      "start": 2351.34,
+      "end": 2361.8,
+      "text": "bench sir because basically if you you are as six upset wearing two hairs",
+      "language": "en"
+    },
+    {
+      "start": 2360.0,
+      "end": 2365.04,
+      "text": "will say you are holding two position you are holding first position under",
+      "language": "en"
+    },
+    {
+      "start": 2365.04,
+      "end": 2370.74,
+      "text": "article 176 you are a Supreme Court and your second position you are which you",
+      "language": "en"
+    },
+    {
+      "start": 2370.74,
+      "end": 2377.4,
+      "text": "are holding is article 191 a your position in 191 does not exclude your",
+      "language": "en"
+    },
+    {
+      "start": 2377.4,
+      "end": 2380.94,
+      "text": "position in 176",
+      "language": "en"
+    },
+    {
+      "start": 2380.0,
+      "end": 2386.24,
+      "text": "ریمین ایک اے اوپننگ ورڈز ہی آپ پڑھ لیجیے تو یہ کون کہہ رہا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2386.24,
+      "end": 2389.62,
+      "text": "کہ سپریم کورٹ سے ہٹ کے کوئی چیز بن گئی ہے اس میں تو پہلی ورڈ یہ",
+      "language": "ur"
+    },
+    {
+      "start": 2389.62,
+      "end": 2393.56,
+      "text": "لکھاوا ہے there shall be constitutional benches of the supreme",
+      "language": "ur"
+    },
+    {
+      "start": 2393.56,
+      "end": 2397.58,
+      "text": "court اسی لیے سر اس کا مطلب یہ ہے کہ سپریم کورٹ کی",
+      "language": "ur"
+    },
+    {
+      "start": 2397.58,
+      "end": 2400.0,
+      "text": "constitutional bench ہے اس کا مطلب یہ بھی",
+      "language": "ur"
+    },
+    {
+      "start": 2400.0,
+      "end": 2407.98,
+      "text": "ہے کہ اس کا مطلب یہ بھی ہے کہ سپریم کورٹ is not barred or the other",
+      "language": "ur"
+    },
+    {
+      "start": 2407.98,
+      "end": 2412.62,
+      "text": "benches of the supreme court are not completely barred to use their power",
+      "language": "ur"
+    },
+    {
+      "start": 2412.62,
+      "end": 2415.78,
+      "text": "under article 184 اسی لیے میں نے کہا تھا",
+      "language": "ur"
+    },
+    {
+      "start": 2420.0,
+      "end": 2427.8,
+      "text": "branches of one tree two branches of one tree ٹھیک ہے distribution of work کو انہوں نے",
+      "language": "ur"
+    },
+    {
+      "start": 2427.8,
+      "end": 2432.32,
+      "text": "کر دیا ہے constitutional bench کو ایک jurisdiction دے دیا regular bench کو ایک",
+      "language": "ur"
+    },
+    {
+      "start": 2432.32,
+      "end": 2436.62,
+      "text": "jurisdiction دے دیا nobody saying کہ it is not supreme court it is above the supreme",
+      "language": "ur"
+    },
+    {
+      "start": 2436.62,
+      "end": 2439.54,
+      "text": "court or it is below the supreme court this is the supreme court",
+      "language": "ur"
+    },
+    {
+      "start": 2440.0,
+      "end": 2444.1,
+      "text": "constitutional bench of the supreme court under article one ninety one",
+      "language": "ur"
+    },
+    {
+      "start": 2444.1,
+      "end": 2448.92,
+      "text": "a اسی لیے میں کہہ رہا ہوں کہ جو supreme court کی powers ہیں under",
+      "language": "ur"
+    },
+    {
+      "start": 2448.92,
+      "end": 2454.64,
+      "text": "article one eight four وہ completely bar نہیں ہیں اسی لیے میں نے آپ",
+      "language": "ur"
+    },
+    {
+      "start": 2454.64,
+      "end": 2458.98,
+      "text": "کو proviso بھی mention کیا وہ proviso بھی draft man ادھر رکھ سکتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2458.98,
+      "end": 2459.88,
+      "text": "ہمیں بار بار",
+      "language": "ur"
+    },
+    {
+      "start": 2460.0,
+      "end": 2465.36,
+      "text": "کہتا ہوں یہاں کسی نے کہا آپ کہتے ہیں کیوں نہیں کہتے تو میں نے کہا",
+      "language": "ur"
+    },
+    {
+      "start": 2465.36,
+      "end": 2472.88,
+      "text": "بچاری کو پتا ہی نہیں ہے آپ دیکھیں جو جو آپ کی بات میں سمجھاؤں آپ یہ",
+      "language": "ur"
+    },
+    {
+      "start": 2472.88,
+      "end": 2477.34,
+      "text": "بتانے کی کوشش کریں شاید اب ایف ایم لانگ کریکٹ نہیں کہ پہلے سپریم",
+      "language": "ur"
+    },
+    {
+      "start": 2477.34,
+      "end": 2479.86,
+      "text": "کورٹ ہوتی تھی سپریم کورٹ کے مختلف",
+      "language": "ur"
+    },
+    {
+      "start": 2480.0,
+      "end": 2485.14,
+      "text": "بینچز ہوتے تھے سب کو اختیار تھا ونیٹیو فور تری کا یا سپریم",
+      "language": "ur"
+    },
+    {
+      "start": 2485.14,
+      "end": 2488.4,
+      "text": "کورٹ کلیکٹیلی بیٹھ کے یا بینچز کے ذریعے اب آپ کہتے ہیں کہ",
+      "language": "ur"
+    },
+    {
+      "start": 2488.4,
+      "end": 2492.6,
+      "text": "ڈسٹیبیوٹ ایسے ہوا کہ یا تو سپریم کورٹ ساری بیٹھے گی تو وہ",
+      "language": "ur"
+    },
+    {
+      "start": 2492.6,
+      "end": 2496.44,
+      "text": "سپریم کورٹ ہوگی ان کے پاور سٹل انٹیکٹ ہے اور بینچز کے پاور",
+      "language": "ur"
+    },
+    {
+      "start": 2496.44,
+      "end": 2499.86,
+      "text": "محدود کے دیر ہر بینچ نہیں سن سکے گا مخصوص بینچز اگر بینچ",
+      "language": "ur"
+    },
+    {
+      "start": 2499.86,
+      "end": 2499.98,
+      "text": "میں",
+      "language": "ur"
+    },
+    {
+      "start": 2500.0,
+      "end": 2503.42,
+      "text": "سنا جائے گا تو مخصوص بینچز سنیں گے اور اگر کلیکٹیوز نہیں سنا",
+      "language": "ur"
+    },
+    {
+      "start": 2503.42,
+      "end": 2507.22,
+      "text": "جائے گا تو ساری سپریم کورٹ کو سٹل آپ کہتے ہیں پاور موجود ہے لیکن",
+      "language": "ur"
+    },
+    {
+      "start": 2507.22,
+      "end": 2511.66,
+      "text": "شرط یہ ہے کہ سب کے سب بیٹھیں اور میں یہ کہہ رہا ہوں کہ یہاں جو",
+      "language": "ur"
+    },
+    {
+      "start": 2511.66,
+      "end": 2517.98,
+      "text": "ایکسکلیوسیو پاور ہے تو دس آنر بینچ وہ لسٹ دی ہوئی ہے کلاس فائیو",
+      "language": "ur"
+    },
+    {
+      "start": 2517.98,
+      "end": 2519.86,
+      "text": "میں تھری شوڈ بی ریڈ ویڈ",
+      "language": "ur"
+    },
+    {
+      "start": 2520.0,
+      "end": 2522.0,
+      "text": "کلاس فائیو آف آرٹیکل وان نائنٹی وان",
+      "language": "ur"
+    },
+    {
+      "start": 2522.0,
+      "end": 2530.8,
+      "text": "یہ جنرل کیسز میں یہ کیا گیا ہے کہ یہ کیسز اس قسم کے بینچ سنے",
+      "language": "ur"
+    },
+    {
+      "start": 2530.8,
+      "end": 2535.62,
+      "text": "مگر اس کا یہ مطلب نہیں ہے کہ کمپلیٹ بار ہے آن دا سپرنگ کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 2535.62,
+      "end": 2539.94,
+      "text": "سر فار اگزامپل میں تھوڑی سی تھوڑی سی سٹیڈی کی تھی",
+      "language": "ur"
+    },
+    {
+      "start": 2540.0,
+      "end": 2557.1,
+      "text": "سر کانسٹیوشنل بینچ صرف انڈیا میں ہے باقی کانسٹیوشنل کورٹس ہیں اور انڈیا میں کانسٹیوشنل بینچ جو ہے لائک ای آدر بینچز ہیں اور وہ چیف جسٹس ان کو وہاں ہیں اسی لیے کوئی ایشو نہیں ہوتا ہے اور میں آپ سے ایک اور ارش کروں",
+      "language": "ur"
+    },
+    {
+      "start": 2560.0,
+      "end": 2563.52,
+      "text": "تجویز کو مانے نہیں پہلے آپ بات سن لیجیے نا آپ نے انڈیا کا ذکر",
+      "language": "ur"
+    },
+    {
+      "start": 2563.52,
+      "end": 2566.26,
+      "text": "کیا تو آگے بھی تو بات سن لیجیے نا وہاں کونسٹیٹوشنل بینچ ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2566.26,
+      "end": 2569.36,
+      "text": "جی ہے مگر وہاں پہ بھی جو کونسٹیٹوشنل بینچ کا کیس ہے وہ",
+      "language": "ur"
+    },
+    {
+      "start": 2569.36,
+      "end": 2572.82,
+      "text": "ریگولر میں نہیں جاتا جی ٹھیک ہے تو پھر یہاں بھی یہی ہوا ہے نا",
+      "language": "ur"
+    },
+    {
+      "start": 2572.82,
+      "end": 2578.86,
+      "text": "اس لیے وہ کمپلیٹ بار نہیں ہے چیف جسٹس کی اس میں ڈسکریشن ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2578.86,
+      "end": 2580.0,
+      "text": "کہ وہ بینچ وہ بن",
+      "language": "ur"
+    },
+    {
+      "start": 2580.0,
+      "end": 2584.28,
+      "text": "بناتے ہیں ٹھیک ہے میں کہتا ہوں کہ اگر کرنا ہی ہے تو وہ سسٹم",
+      "language": "ur"
+    },
+    {
+      "start": 2584.28,
+      "end": 2587.94,
+      "text": "یہاں کر لیں میں نے میں آپ کو ایک اور تجویز دیتا ہوں سر اگر آپ",
+      "language": "ur"
+    },
+    {
+      "start": 2587.94,
+      "end": 2592.5,
+      "text": "کے پاس ٹائم ہو تو یہ یہ جو بینڈ چیف جسٹس اس لیے بناتے ہیں کہ",
+      "language": "ur"
+    },
+    {
+      "start": 2592.5,
+      "end": 2595.96,
+      "text": "ہیز ڈی ماسٹر آف روستر ٹھیک ہے ان کے ججمنٹس میں ہے کہ چیف",
+      "language": "ur"
+    },
+    {
+      "start": 2595.96,
+      "end": 2598.9,
+      "text": "جسٹس ہیز ڈی پریمیسی ہیز ڈی ماسٹر آف روستر",
+      "language": "ur"
+    },
+    {
+      "start": 2600.0,
+      "end": 2604.22,
+      "text": "لاؤ بن گیا کمیٹیاں بن گئیں دو اب وہ جو کام چیف جسٹس صاحب کرتے تھے",
+      "language": "ur"
+    },
+    {
+      "start": 2604.22,
+      "end": 2608.62,
+      "text": "as a master of roaster now it is being performed by the committee for the",
+      "language": "ur"
+    },
+    {
+      "start": 2608.62,
+      "end": 2612.22,
+      "text": "regular benches and for the constitutional benches. بلکہ ٹھیک ہے میں سر جب",
+      "language": "ur"
+    },
+    {
+      "start": 2612.22,
+      "end": 2616.78,
+      "text": "main case پہ آنگا تو دو سو چوبیس کے میں نے case لاؤ میں نے اپنے",
+      "language": "ur"
+    },
+    {
+      "start": 2616.78,
+      "end": 2620.02,
+      "text": "book میں بھی لگایا ہے جو additional documents والے کہ اس سال",
+      "language": "ur"
+    },
+    {
+      "start": 2620.0,
+      "end": 2626.14,
+      "text": "کے جتنے کانسٹیوشنل بینچز بنے پانچ سے نو تک ججز اور کیا کیا",
+      "language": "ur"
+    },
+    {
+      "start": 2626.14,
+      "end": 2630.18,
+      "text": "کیس انہوں نے فیصلے کی اور میں آپ کو ایک اور انٹریسٹنگ بات",
+      "language": "ur"
+    },
+    {
+      "start": 2630.18,
+      "end": 2637.08,
+      "text": "سا میں نے سر یہ کئی انگل سے پڑا ہے یہ امپیونڈ جو امینڈمنٹ",
+      "language": "ur"
+    },
+    {
+      "start": 2637.08,
+      "end": 2639.98,
+      "text": "ہے اس کی کئی امینڈمنٹ",
+      "language": "ur"
+    },
+    {
+      "start": 2640.0,
+      "end": 2647.12,
+      "text": "سے آپ کانسٹیوشن بینچ کو نکال کے کانسٹیوشن کوٹ سمجھ لیں اور",
+      "language": "ur"
+    },
+    {
+      "start": 2647.12,
+      "end": 2651.8,
+      "text": "اگر آپ کانسٹیوشن کوٹ کے طور پر بڑھیں تو کئی چیزیں جو میں",
+      "language": "ur"
+    },
+    {
+      "start": 2651.8,
+      "end": 2655.32,
+      "text": "یہاں ارز کر رہا ہوں وہ ویسے یہ ریلیویٹ ہو جاتے ہیں تو یہ",
+      "language": "ur"
+    },
+    {
+      "start": 2655.32,
+      "end": 2659.3,
+      "text": "باندھ تو رہی تھی کوٹ ویسے آپ مشورہ اچھا دے رہے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 2660.0,
+      "end": 2664.56,
+      "text": "دے رہے ہیں مرکز کے کوٹ کے ہاں جی کیونکہ وہ بن تو رہی تھی",
+      "language": "ur"
+    },
+    {
+      "start": 2664.56,
+      "end": 2669.3,
+      "text": "کوٹ بن گیا بینچ اس لیے دیکھیں آپ اگر اس کو دیکھیں",
+      "language": "ur"
+    },
+    {
+      "start": 2669.3,
+      "end": 2674.42,
+      "text": "دیکھیں بات چل رہی ہے ظاہر ہے بیعث اتنا ایسے سے ہو رہی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2674.42,
+      "end": 2679.32,
+      "text": "ون ایٹی فور میں سپرنگ کوٹ کے پاور سٹیل انٹیکٹ آپ قول آپ کے",
+      "language": "ur"
+    },
+    {
+      "start": 2679.32,
+      "end": 2679.94,
+      "text": "کہنے آپ پڑھ لیں",
+      "language": "ur"
+    },
+    {
+      "start": 2680.0,
+      "end": 2684.84,
+      "text": "ایٹی فور سے پڑھ لیں اور ون نائنٹی ون میں بینچز کو بھی وہی اختیار",
+      "language": "ur"
+    },
+    {
+      "start": 2684.84,
+      "end": 2689.02,
+      "text": "دی ہیں جو سپریم کورٹ کے ون ایٹی فور میں ہیں تو دو کیوں ہے ورنہ",
+      "language": "ur"
+    },
+    {
+      "start": 2689.02,
+      "end": 2691.9,
+      "text": "تو یہ چیز ہے کہ ون ایٹی فور میں ہی ایمینڈمنٹ کر دی جاتی یہاں سے",
+      "language": "ur"
+    },
+    {
+      "start": 2691.9,
+      "end": 2694.84,
+      "text": "سپریم کورٹ کا نام نکالی جواب دے سکتے ہیں یہاں پہ بینچ کا نام",
+      "language": "ur"
+    },
+    {
+      "start": 2694.84,
+      "end": 2699.42,
+      "text": "آ رہی ہے پڑھے سر ون ایٹی فور پڑھیں کوٹ کی جگہ کیونکہ بینچ",
+      "language": "ur"
+    },
+    {
+      "start": 2699.42,
+      "end": 2700.0,
+      "text": "ٹال دیئے گی",
+      "language": "ur"
+    },
+    {
+      "start": 2700.0,
+      "end": 2718.5,
+      "text": "The Constitution today says, we are under its control, whatever the court is, we look at it from that perspective, you are right, but obviously the paper news and other things, these are the facts.",
+      "language": "en"
+    },
+    {
+      "start": 2720.0,
+      "end": 2727.12,
+      "text": "is in the book i move forward now sir i refer to",
+      "language": "en"
+    },
+    {
+      "start": 2730.48,
+      "end": 2732.0,
+      "text": "pld 2005",
+      "language": "en"
+    },
+    {
+      "start": 2735.12,
+      "end": 2735.92,
+      "text": "supreme court",
+      "language": "en"
+    },
+    {
+      "start": 2738.88,
+      "end": 2740.0,
+      "text": "873",
+      "language": "en"
+    },
+    {
+      "start": 2740.0,
+      "end": 2751.58,
+      "text": "relevant is 941",
+      "language": "en"
+    },
+    {
+      "start": 2760.0,
+      "end": 2765.54,
+      "text": "تو بیفور آئی ریڈ دس پیرا",
+      "language": "ur"
+    },
+    {
+      "start": 2765.54,
+      "end": 2770.54,
+      "text": "ون نائنٹی ون اور ون ایٹ سکس",
+      "language": "ur"
+    },
+    {
+      "start": 2770.54,
+      "end": 2773.54,
+      "text": "میں پڑھنا چاہوں گا",
+      "language": "ur"
+    },
+    {
+      "start": 2773.54,
+      "end": 2775.14,
+      "text": "کون سا پیچ پڑھنا ہے آپ",
+      "language": "ur"
+    },
+    {
+      "start": 2775.14,
+      "end": 2778.24,
+      "text": "یہ سر میں نائن فور ون سے پڑھوں گا",
+      "language": "ur"
+    },
+    {
+      "start": 2778.24,
+      "end": 2779.76,
+      "text": "اس سے پہلے میں",
+      "language": "ur"
+    },
+    {
+      "start": 2780.0,
+      "end": 2782.0,
+      "text": "one eight six",
+      "language": "en"
+    },
+    {
+      "start": 2782.94,
+      "end": 2785.92,
+      "text": "Pana Chatham article one eight six",
+      "language": "en"
+    },
+    {
+      "start": 2790.02,
+      "end": 2793.88,
+      "text": "Article one eight six of the Constitution says",
+      "language": "en"
+    },
+    {
+      "start": 2795.18,
+      "end": 2797.18,
+      "text": "If at any time",
+      "language": "en"
+    },
+    {
+      "start": 2798.3,
+      "end": 2800.3,
+      "text": "186 article one",
+      "language": "en"
+    },
+    {
+      "start": 2800.0,
+      "end": 2810.62,
+      "text": "six constitution article 186 if at any time the president considers that it is",
+      "language": "en"
+    },
+    {
+      "start": 2810.62,
+      "end": 2820.94,
+      "text": "desirable to obtain the opinion of the Supreme Court on any question of law",
+      "language": "en"
+    },
+    {
+      "start": 2820.0,
+      "end": 2828.92,
+      "text": "کچھ ہی کنسیڈر آف پبلک امپورٹنس ہی می ریفر دا کوئسٹین ٹو دا سپریم کورٹ فار کنسٹریشن",
+      "language": "ur"
+    },
+    {
+      "start": 2828.92,
+      "end": 2834.04,
+      "text": "اب سر وان نائنٹی ون اے سی پہ آ جائیں",
+      "language": "ur"
+    },
+    {
+      "start": 2834.04,
+      "end": 2838.62,
+      "text": "کلاس تری سی سیز",
+      "language": "ur"
+    },
+    {
+      "start": 2840.0,
+      "end": 2858.5,
+      "text": "The Constitution Bench shall exercise West Advisory Direction of the Supreme Court under Article 186.",
+      "language": "en"
+    },
+    {
+      "start": 2860.0,
+      "end": 2862.84,
+      "text": "ٹھیک ہے وہ ایڈبائزری بھی دے دیا ہے انہوں نے کانسٹیٹیوشنل بینچ کو",
+      "language": "ur"
+    },
+    {
+      "start": 2862.84,
+      "end": 2869.3,
+      "text": "اس کو وہاں پہ اب پریزیڈنٹ جو ہے سر وہ ریفر کرے گا",
+      "language": "ur"
+    },
+    {
+      "start": 2869.3,
+      "end": 2875.86,
+      "text": "ٹو دا سپریم کورٹ ناٹ ٹو دا بینچ ٹھیک ہے ٹھیک ہے ٹھیک ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2875.86,
+      "end": 2879.98,
+      "text": "تو جیسے میں نے کہا نا کہ ہر ایڈلی",
+      "language": "ur"
+    },
+    {
+      "start": 2880.0,
+      "end": 2885.58,
+      "text": "اور for reasons ہوا تو کئی جگہ پہ convention اب میں اس confusion کو",
+      "language": "ur"
+    },
+    {
+      "start": 2885.58,
+      "end": 2889.92,
+      "text": "کے حوالے سے میں آپ کو پیج نائن فور وان پہ",
+      "language": "ur"
+    },
+    {
+      "start": 2889.92,
+      "end": 2894.4,
+      "text": "وہ تو اگر چیف جسٹس کو reference بھیجیں گے تو چیف جسٹس نے",
+      "language": "ur"
+    },
+    {
+      "start": 2894.4,
+      "end": 2897.8,
+      "text": "دیکھنا ہے jurisdiction اگر اس کا 191a میں constitutional bench کو ہی",
+      "language": "ur"
+    },
+    {
+      "start": 2897.8,
+      "end": 2899.8,
+      "text": "بیس کیا گیا ہے تو اس نے وہاں بھی دینا ہے ختم کو",
+      "language": "ur"
+    },
+    {
+      "start": 2900.0,
+      "end": 2901.42,
+      "text": "تو کچھ اس میں ایسی بات نہیں لگ رہی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2901.42,
+      "end": 2902.5,
+      "text": "تو ایسی بات ہے سر",
+      "language": "ur"
+    },
+    {
+      "start": 2902.5,
+      "end": 2903.08,
+      "text": "کیسے",
+      "language": "ur"
+    },
+    {
+      "start": 2903.08,
+      "end": 2904.3,
+      "text": "چیف جسٹس",
+      "language": "ur"
+    },
+    {
+      "start": 2904.3,
+      "end": 2906.38,
+      "text": "میرا پانی داری",
+      "language": "ur"
+    },
+    {
+      "start": 2906.38,
+      "end": 2907.28,
+      "text": "چیف جسٹس",
+      "language": "ur"
+    },
+    {
+      "start": 2907.28,
+      "end": 2911.42,
+      "text": "چیف جسٹس of the supreme court relevant ہو گیا",
+      "language": "ur"
+    },
+    {
+      "start": 2911.42,
+      "end": 2914.18,
+      "text": "اس لیے ہو گیا کہ آج بھی جو دو کمیٹیز بنی ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 2914.18,
+      "end": 2916.62,
+      "text": "ایک سیکشن ٹو اے ایک سیکشن ٹو اے ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2916.62,
+      "end": 2918.16,
+      "text": "پریکٹس اینڈ پروسیجر ایکٹ کی",
+      "language": "ur"
+    },
+    {
+      "start": 2918.16,
+      "end": 2918.68,
+      "text": "جی جی",
+      "language": "ur"
+    },
+    {
+      "start": 2918.68,
+      "end": 2920.0,
+      "text": "اس میں اگر کوئی کیس",
+      "language": "ur"
+    },
+    {
+      "start": 2920.0,
+      "end": 2926.96,
+      "text": "کمیٹی میں جائے اور وہ کمیٹی ہیٹ کرتے ہیں چیف جسٹیس سیکشن ٹو اے کے اندر ایف چیز جسٹیس",
+      "language": "ur"
+    },
+    {
+      "start": 2926.96,
+      "end": 2932.38,
+      "text": "اور کمیٹی ممبرز یہ کہتے ہیں کہ یہ ایک مسئلہ ہے جو کانسٹیٹیویشنل بینچ سے سوچنا چاہتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2932.38,
+      "end": 2938.3,
+      "text": "وہ اس مسئلے کو دوسرے کمیٹی کے سیکشن ٹو اے کے اندر سیکشن ٹو اے کے اندر سوچنا چاہتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 2938.3,
+      "end": 2968.28,
+      "text": "جو کانسٹیٹیویشن ٹو اے کے اندر سیکشن ٹو اے کے اندر سوچنا چاہتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2940.0,
+      "end": 2946.48,
+      "text": "act okay then this committee will decide okay this matter should be faced before a bench and",
+      "language": "en"
+    },
+    {
+      "start": 2946.48,
+      "end": 2953.28,
+      "text": "the bench will be constituted under section 2a of the practice and procedure act accepted",
+      "language": "en"
+    },
+    {
+      "start": 2953.28,
+      "end": 2960.0,
+      "text": "so this is",
+      "language": "en"
+    },
+    {
+      "start": 2960.0,
+      "end": 2967.04,
+      "text": "نہیں ہے اگر ریفر کیا جائے فاردہ فل کوٹ پروسیجر ہے ہمارے سب سے",
+      "language": "ur"
+    },
+    {
+      "start": 2967.04,
+      "end": 2970.9,
+      "text": "پوچھا جا رہا تھا ہمیں ویف آرورڈ بتایا جائے یہی ویف آرورڈ جو آپ",
+      "language": "ur"
+    },
+    {
+      "start": 2970.9,
+      "end": 2975.8,
+      "text": "نے فرمایا نہیں نہیں آپ نے تو کل اپنے اوپننگ آرگیومنٹ میں یہ",
+      "language": "ur"
+    },
+    {
+      "start": 2975.8,
+      "end": 2980.0,
+      "text": "فرما دیا تھا کہ یہ چوبیس کے چوبیس جیجوں کو سننا چاہیے تو یہ",
+      "language": "ur"
+    },
+    {
+      "start": 2980.0,
+      "end": 2982.44,
+      "text": "یہ تو آپ کا argument we have noted that you have asked",
+      "language": "ur"
+    },
+    {
+      "start": 2982.44,
+      "end": 2983.46,
+      "text": "میں ابھی بھی یہی کہتا ہوں جی",
+      "language": "ur"
+    },
+    {
+      "start": 2983.46,
+      "end": 2986.3,
+      "text": "full court comprising 24 judges",
+      "language": "ur"
+    },
+    {
+      "start": 2986.3,
+      "end": 2989.5,
+      "text": "اور اکرم شیخ صاحب نے بھی جو conclude کیا تھا",
+      "language": "ur"
+    },
+    {
+      "start": 2989.5,
+      "end": 2991.96,
+      "text": "تو انہوں نے فرمایا کہ جی اس جھگڑے میں پڑھنے سے اچھا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2991.96,
+      "end": 2993.6,
+      "text": "کہ آپ پورے 24 judges کو سن لیں",
+      "language": "ur"
+    },
+    {
+      "start": 2993.6,
+      "end": 2996.44,
+      "text": "یہ ان کا اپنا ایک closing statement تھا",
+      "language": "ur"
+    },
+    {
+      "start": 2996.44,
+      "end": 2997.48,
+      "text": "آپ بھی یہی کہہ رہے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 2997.48,
+      "end": 2999.94,
+      "text": "میں بھی یہی میں نے بھی یہی کہا تھا ابھی بھی کہہ رہا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 3000.0,
+      "end": 3007.36,
+      "text": "um now it is for the bench to decide whether under the domain and the jurisdiction of article 191a",
+      "language": "en"
+    },
+    {
+      "start": 3008.0,
+      "end": 3016.0,
+      "text": "this constitutional bench has jurisdiction or not to constitute a bench for 24 judges",
+      "language": "en"
+    },
+    {
+      "start": 3016.0,
+      "end": 3019.84,
+      "text": "and includes those judges also who are not part of the constitutional",
+      "language": "en"
+    },
+    {
+      "start": 3020.0,
+      "end": 3023.92,
+      "text": "بینچ مجھے ہے جیسے اس کا گوڑی ہونا ہے یا ہم کیا نہیں کرنا چاہئے جو",
+      "language": "ur"
+    },
+    {
+      "start": 3023.92,
+      "end": 3027.04,
+      "text": "پاکستانی حکومت کی جیوریشنی پر بے پیدا ہونے کا جیوریشنی پر بے پیدا ہونے کیا",
+      "language": "ur"
+    },
+    {
+      "start": 3027.04,
+      "end": 3031.24,
+      "text": "ہے وہ کیا ہوگا اس کا ایفیکٹ ہے یہ ہمارے پاس ایک ہوئی مقام ہے جو",
+      "language": "ur"
+    },
+    {
+      "start": 3031.24,
+      "end": 3034.0,
+      "text": "جیجوں کے پاس جیوریشنی پر جیوریشنی نہیں ہے جیجوں کے پاس بے پیدا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3034.0,
+      "end": 3040.04,
+      "text": "وہ اس کے باقی بیٹھنے والے سے نہیں ہوگی بے پیدا ہونے کے لئے یہ ایک برائی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3040.0,
+      "end": 3059.76,
+      "text": "آپ نے پہلے خود بھی آپ نے پہلے بھی فرمایا کہ ہم کہتے ہیں کہ ہم سپرنگ کورٹ ہیں تو اس لیے میں کہتا ہوں سر آپ بینچ ہیں سپرنگ کورٹ کا اس لیے آپ ایک سیکنڈ کے لیے ہٹا دیں کانسٹیٹوشن",
+      "language": "ur"
+    },
+    {
+      "start": 3060.0,
+      "end": 3066.9,
+      "text": "صرف بینچ رہنے دیں تو جس طرح ایک بینچ اس معاملے کو ریفر کر سکتا",
+      "language": "ur"
+    },
+    {
+      "start": 3066.9,
+      "end": 3071.68,
+      "text": "ہے through the chief justice or directly the committee you know better",
+      "language": "ur"
+    },
+    {
+      "start": 3071.68,
+      "end": 3075.78,
+      "text": "and you have the inherent power. But constitution does not say so.",
+      "language": "ur"
+    },
+    {
+      "start": 3075.78,
+      "end": 3079.94,
+      "text": "کوئی اس میں کوئی مشکل نہیں ہے. جہاں one eighty-six or one ninety-one",
+      "language": "ur"
+    },
+    {
+      "start": 3080.0,
+      "end": 3087.54,
+      "text": "کا آپ نے پڑھا ہے وہ اس لیے جو آپ سے question ہے کہیں پر یہ نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3087.54,
+      "end": 3092.18,
+      "text": "ہے کہ the chief justice cannot be a member of the constitutional bench if",
+      "language": "ur"
+    },
+    {
+      "start": 3092.18,
+      "end": 3097.42,
+      "text": "appointed by the commission سر بات تو constitutional bench کی رہنگی نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3097.42,
+      "end": 3099.44,
+      "text": "ہم تو بات سپریم کورٹ کی کر رہے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3100.0,
+      "end": 3104.88,
+      "text": "ہے نا ہر سپریم کورٹ کی جب بات ہوگی تو آپ صحبان بھی اس کا حصہ",
+      "language": "ur"
+    },
+    {
+      "start": 3104.88,
+      "end": 3109.6,
+      "text": "ہوں گے وہ اس ٹائم پہ یہ ریلیمنٹ نہیں ہوگا آپ یہ کہہ رہے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3109.6,
+      "end": 3113.92,
+      "text": "کہ ہم جوریسڈکشن کانفر کریں اپونڈی جیجز جوریسڈکشن انڈر دی",
+      "language": "ur"
+    },
+    {
+      "start": 3113.92,
+      "end": 3118.68,
+      "text": "کانسٹیوشن سر آپ کی جوریسڈکشن ہے اس لیے ہوتی رہے کہ آپ",
+      "language": "ur"
+    },
+    {
+      "start": 3120.0,
+      "end": 3124.22,
+      "text": "ان ججز پر کانفر کر سکتے ہیں جن کے پاس انڈر دی کانسٹوشن لو جوریسڈکشن",
+      "language": "ur"
+    },
+    {
+      "start": 3124.22,
+      "end": 3129.86,
+      "text": "جو کہ انڈر دی لائر جوڈیشن کمیشن نومینیٹ کرتا ہے اگر آپ ہمیں نومینیٹ کرنا چاہتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3129.86,
+      "end": 3134.9,
+      "text": "اگر ہم 24 ججز پل کورٹ کریں گے تو ہم ججز پر نومینیٹ کرنا چاہتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3134.9,
+      "end": 3137.22,
+      "text": "کیونکہ وہ کانسٹوشن بینچ کے بارے میں نہیں ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3137.22,
+      "end": 3140.0,
+      "text": "یہ جوریسڈکشن پاکستان کی جوڈیشن کمیشن ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3140.0,
+      "end": 3145.2,
+      "text": "for nominating the word nominate has been used under the constitution",
+      "language": "ur"
+    },
+    {
+      "start": 3145.2,
+      "end": 3153.5,
+      "text": "آپ یہ اس پہ اس لیے کہہ رہے ہیں کہ آپ article 191 سے نہیں نکل رہے",
+      "language": "ur"
+    },
+    {
+      "start": 3153.5,
+      "end": 3160.0,
+      "text": "میں یہ کہہ رہا ہوں کہ 191 طریقہ یہ ہے 191 میں خود",
+      "language": "ur"
+    },
+    {
+      "start": 3160.0,
+      "end": 3168.12,
+      "text": "کہا ہوا ہے کہ آپ سپریم کورٹ کا بینچ ہیں آپ سپریم کورٹ کے جج ہیں آپ",
+      "language": "ur"
+    },
+    {
+      "start": 3168.12,
+      "end": 3173.42,
+      "text": "سپریم کورٹ کا بینچ ہیں لائک اینی ادھر بینچ یو کین ریفر دس میٹر",
+      "language": "ur"
+    },
+    {
+      "start": 3173.42,
+      "end": 3179.38,
+      "text": "تو بی ہرڈ بائی دا فل سپریم کورٹ اس کو ریفر کریں یہ آپ میرے سے",
+      "language": "ur"
+    },
+    {
+      "start": 3179.38,
+      "end": 3179.86,
+      "text": "بہتر جانتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3180.0,
+      "end": 3182.44,
+      "text": "آپ تو آپ آرگیمنٹ کر رہی ہو آپ کی سینئر کاؤنسن",
+      "language": "ur"
+    },
+    {
+      "start": 3182.44,
+      "end": 3183.06,
+      "text": "آپ چیف جسٹس",
+      "language": "ur"
+    },
+    {
+      "start": 3183.06,
+      "end": 3184.64,
+      "text": "آپ بتائیں نا",
+      "language": "ur"
+    },
+    {
+      "start": 3184.64,
+      "end": 3186.0,
+      "text": "آپ نے ابھی کہا",
+      "language": "ur"
+    },
+    {
+      "start": 3186.0,
+      "end": 3188.82,
+      "text": "میں آپ کو جواب دیتا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 3188.82,
+      "end": 3190.66,
+      "text": "آپ نے ابھی فرمایا کہ",
+      "language": "ur"
+    },
+    {
+      "start": 3190.66,
+      "end": 3193.14,
+      "text": "186 کے تحت پریزیڈنٹ",
+      "language": "ur"
+    },
+    {
+      "start": 3193.14,
+      "end": 3195.02,
+      "text": "اگر سپریم کورٹ کو",
+      "language": "ur"
+    },
+    {
+      "start": 3195.02,
+      "end": 3197.48,
+      "text": "ریفرس بھیجے گا تو سپریم کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 3197.48,
+      "end": 3198.68,
+      "text": "جو ہے وہ",
+      "language": "ur"
+    },
+    {
+      "start": 3198.68,
+      "end": 3199.7,
+      "text": "اپلس",
+      "language": "ur"
+    },
+    {
+      "start": 3200.0,
+      "end": 3202.06,
+      "text": "اس بینچ کو بھیج دے گا",
+      "language": "ur"
+    },
+    {
+      "start": 3202.06,
+      "end": 3207.76,
+      "text": "اسی طرح یہ کام جو میں کہہ رہا ہوں وہ بھی تو چیف جسٹر کے تھوڑو ہو سکتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3207.76,
+      "end": 3210.1,
+      "text": "صرف پریزیڈنٹ جو کہہ وہی تو نہیں ہو سکتا",
+      "language": "ur"
+    },
+    {
+      "start": 3210.1,
+      "end": 3213.38,
+      "text": "اسی وجہ سے میں کہہ رہا ہوں سارے شکریہ",
+      "language": "ur"
+    },
+    {
+      "start": 3213.38,
+      "end": 3217.92,
+      "text": "لیکن اسی طرح ہم نے یہ مسئلہ پاکستان کی چیف جسٹر کے تھوڑو ہو سکتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3217.92,
+      "end": 3220.0,
+      "text": "جو کانسٹر کے بارے میں نہیں ہو سکتا",
+      "language": "ur"
+    },
+    {
+      "start": 3220.0,
+      "end": 3224.7,
+      "text": "Constitutional bench nor he is in committee of the Constitutional bench constituted",
+      "language": "en"
+    },
+    {
+      "start": 3225.86,
+      "end": 3228.78,
+      "text": "Justice of the Supreme Court to which you are part",
+      "language": "en"
+    },
+    {
+      "start": 3229.12,
+      "end": 3234.66,
+      "text": "What you will do he was one of the simple one of the members of the Judicial Commission of Pakistan can you nominate persons?",
+      "language": "en"
+    },
+    {
+      "start": 3234.76,
+      "end": 3239.78,
+      "text": "He is one of the members of the Judicial Commission where the decisions are taken by voting sir",
+      "language": "en"
+    },
+    {
+      "start": 3240.0,
+      "end": 3244.7,
+      "text": "پھر آپ بتائیے نا اس کا حل بتائیے نا حل میں آپ کو بتا رہا ہوں آپ",
+      "language": "ur"
+    },
+    {
+      "start": 3244.7,
+      "end": 3251.24,
+      "text": "جوڈیشن کمیشن سے یا ون نائنٹی ون سے نکل کے اپنے آپ کو بینچ",
+      "language": "ur"
+    },
+    {
+      "start": 3251.24,
+      "end": 3255.56,
+      "text": "آف دا سپریم کورٹ سمجھیں سپریم کورٹ سمجھیں جب آپ سپریم کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 3255.56,
+      "end": 3259.86,
+      "text": "سمجھیں گے تو یہ مسئلہ حل ہو سکتا ہے جیسے میں نے کہا",
+      "language": "ur"
+    },
+    {
+      "start": 3260.0,
+      "end": 3265.02,
+      "text": "بھی آپ نے فرمایا کہ پریزیڈنٹ آف پاکستان اگر بھیجے وان ایٹی سس",
+      "language": "ur"
+    },
+    {
+      "start": 3265.02,
+      "end": 3270.5,
+      "text": "کے تحت ریفرنس تو کس کو بھیجے گا شریعت یہ اس بینچ کو تو نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3270.5,
+      "end": 3274.3,
+      "text": "بھیج سکتا آپ نے فرمایا چیف جیسس کو بھیجے گا اور چیف جیسس ہمیں",
+      "language": "ur"
+    },
+    {
+      "start": 3274.3,
+      "end": 3276.96,
+      "text": "بھیج دے گا چیف کو بھیجتا ہے ریفرنس ریفرنس کہاں فائل ہوتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3276.96,
+      "end": 3277.54,
+      "text": "ترین جنرل صاحب",
+      "language": "ur"
+    },
+    {
+      "start": 3280.0,
+      "end": 3284.6,
+      "text": "ٹیپ کو جا کے پہ نمبر پڑتا ہوگا نا اس پہ ٹیپ ٹھیک ہے اسی لیے میں",
+      "language": "ur"
+    },
+    {
+      "start": 3284.6,
+      "end": 3288.46,
+      "text": "کہہ رہا ہوں کہ یہی کام آپ بھی کر سکتے جو پریزنٹ کر سکتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3288.46,
+      "end": 3293.9,
+      "text": "جو آپ کی آرگومنٹ ہے آپ کی بھی پوائنٹ ون پہ ہم آگئے کہ اگنور",
+      "language": "ur"
+    },
+    {
+      "start": 3293.9,
+      "end": 3296.34,
+      "text": "ٹوئنٹی سیس امنمنٹ تین پوسیڈ ویڈ دی میٹر",
+      "language": "ur"
+    },
+    {
+      "start": 3300.0,
+      "end": 3303.56,
+      "text": "پوائنٹ کو بعد میں ڈیل کروں گا میں سر اس پہ وان ایٹی سکس کا جو",
+      "language": "ur"
+    },
+    {
+      "start": 3303.56,
+      "end": 3307.08,
+      "text": "پوائنٹ ہے اس پہ ذرا میری بات سن لیجی گا",
+      "language": "ur"
+    },
+    {
+      "start": 3307.08,
+      "end": 3311.84,
+      "text": "پیج نائن فور",
+      "language": "ur"
+    },
+    {
+      "start": 3311.84,
+      "end": 3316.66,
+      "text": "آپ یہ کیوں نہیں کہتے ہیں شہبر صاحب کیا کونسٹیٹوشن میں دو",
+      "language": "ur"
+    },
+    {
+      "start": 3316.66,
+      "end": 3319.58,
+      "text": "اتھارٹیز کے پاس پاور ہے وان ایٹی فور میں",
+      "language": "ur"
+    },
+    {
+      "start": 3320.0,
+      "end": 3323.36,
+      "text": "سپرنگ کورٹ کے پاس ہے ایک ایڈیشنل پاور دی گئی ون نائنٹی ون میں",
+      "language": "ur"
+    },
+    {
+      "start": 3323.36,
+      "end": 3330.2,
+      "text": "بینچز کو تو سر میں نے میں ابھی عرض کروں گا آگے جا کے جمعیر صاحب",
+      "language": "ur"
+    },
+    {
+      "start": 3330.2,
+      "end": 3333.6,
+      "text": "کی پیٹیشن میں آل ریڈیو کہتے جی کمیٹی فیصلہ کر چکی ہے کہ فل",
+      "language": "ur"
+    },
+    {
+      "start": 3333.6,
+      "end": 3338.62,
+      "text": "کورٹ سنیں یہ میں کہتا ہوں فل کورٹ سنیں گے میں بھی یہی کہتا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 3338.62,
+      "end": 3339.68,
+      "text": "کہ فل کورٹ سنیں گے",
+      "language": "ur"
+    },
+    {
+      "start": 3340.0,
+      "end": 3356.1,
+      "text": "اب سر میں نے میں آگے جا کے ایک اور کیسہ پیش کروں گا کہ اگر میں پہلے یہ پڑھوں سر وردہ پھر وہ پیج ہے سر نائن فور ون کیونکہ ابھی ہم ریفرس کی بات کر رہے تھے اس لیے میں بھولنا چاہوں نائن فور ون سر",
+      "language": "ur"
+    },
+    {
+      "start": 3356.1,
+      "end": 3359.58,
+      "text": "جی کون سر پیرہ سیونٹی فائیو",
+      "language": "ur"
+    },
+    {
+      "start": 3360.0,
+      "end": 3380.0,
+      "text": "Yes, sir. PLD 2005, Supreme Court, 873, at 941, para 75, sir. 75 and 76. It is true that opinion by the court...",
+      "language": "en"
+    },
+    {
+      "start": 3380.0,
+      "end": 3389.78,
+      "text": "the reference by the president is not a decision between the parties but the court undertakes an",
+      "language": "en"
+    },
+    {
+      "start": 3389.78,
+      "end": 3399.86,
+      "text": "extensive judicial exercise during which the arguments advanced by the advocates appearing",
+      "language": "en"
+    },
+    {
+      "start": 3400.0,
+      "end": 3409.76,
+      "text": "on behalf of the parties summoned by the court are evaluated and appreciated and then",
+      "language": "en"
+    },
+    {
+      "start": 3410.48,
+      "end": 3419.6,
+      "text": "an opinion is found therefore it has a binding effect as held in above quoted judgments",
+      "language": "en"
+    },
+    {
+      "start": 3420.0,
+      "end": 3425.82,
+      "text": "well as by the eminent jurors on the Constitution from the language of",
+      "language": "en"
+    },
+    {
+      "start": 3425.82,
+      "end": 3433.92,
+      "text": "article 1 8 9 and 1 9 0 of the Constitution it is concluded that",
+      "language": "en"
+    },
+    {
+      "start": 3433.92,
+      "end": 3441.96,
+      "text": "opinion expressed by the Supreme Court in a reference under our",
+      "language": "en"
+    },
+    {
+      "start": 3440.0,
+      "end": 3452.3,
+      "text": "186 is required to be esteemed utmost by all the organs of the state therefore it would not be",
+      "language": "en"
+    },
+    {
+      "start": 3452.3,
+      "end": 3459.98,
+      "text": "fair to say that the opinion expressed by the Supreme Court on presidential reference under",
+      "language": "en"
+    },
+    {
+      "start": 3460.0,
+      "end": 3469.44,
+      "text": "article 186 of the constitution has no binding effect no sir this binding effect is of this",
+      "language": "en"
+    },
+    {
+      "start": 3469.44,
+      "end": 3476.0,
+      "text": "honorable court so sir it's is",
+      "language": "en"
+    },
+    {
+      "start": 3480.0,
+      "end": 3488.1,
+      "text": "سپریم کورٹ لینگ ویڈیو ڈس ریزیڈنشل ریفرنس ٹو سیڈ ایٹ ہیٹ",
+      "language": "ur"
+    },
+    {
+      "start": 3488.1,
+      "end": 3494.7,
+      "text": "ہیس بائنڈنگ ایفیکٹ کم وٹ میں یہ یہ یہ اوپینئن یہ انڈین جو ریفرنسز",
+      "language": "ur"
+    },
+    {
+      "start": 3494.7,
+      "end": 3498.3,
+      "text": "ہیں ان میں یہ بات ضرور ان میں بھی یہ بات لکھی گئی ہے کہ اس کو وہ",
+      "language": "ur"
+    },
+    {
+      "start": 3498.3,
+      "end": 3500.1,
+      "text": "کہتے ہیں کہ اس ریکوائر ٹو بی گیمن سمیت",
+      "language": "ur"
+    },
+    {
+      "start": 3500.0,
+      "end": 3503.62,
+      "text": "اسکیم کہ سپریم کورڈ ایک اوپینئن دے رہا ہے تو آپ اس کو کچھ جو",
+      "language": "ur"
+    },
+    {
+      "start": 3503.62,
+      "end": 3510.54,
+      "text": "ہے اس کی یہ یہ اوپینئن کہتے ہیں یہ بات مناسب نہیں ہے کہ اس کو آپ",
+      "language": "ur"
+    },
+    {
+      "start": 3510.54,
+      "end": 3513.3,
+      "text": "کہیں کہ بھئی یہ بائنڈنگ نہیں ہے لیکن یہ وہ نہ وہ لکھتے کہ",
+      "language": "ur"
+    },
+    {
+      "start": 3513.3,
+      "end": 3517.28,
+      "text": "ون ایٹی نائن میں بائنڈنگ ہے وہ ون ایٹی نائن کا بہت انہوں نے اس",
+      "language": "ur"
+    },
+    {
+      "start": 3517.28,
+      "end": 3519.78,
+      "text": "پہ جو ویٹ دیا ہے اور یہ ویو چینج نہیں ہوا",
+      "language": "ur"
+    },
+    {
+      "start": 3520.0,
+      "end": 3524.94,
+      "text": "آپ کی کورٹ کا بعد کی کسی اور یہ ریفرنس میں بھی اس کا ڈسکیشن",
+      "language": "ur"
+    },
+    {
+      "start": 3524.94,
+      "end": 3529.62,
+      "text": "ہے یہ بھی جو لیڈ زلزکار علی بٹو ریفرنس تھا اس کے اندر بھی اس کا",
+      "language": "ur"
+    },
+    {
+      "start": 3529.62,
+      "end": 3532.58,
+      "text": "ریفرنس کا بھی ذکر ہے میرے اپنے نوٹ میں بھی ہے اوروں کے بھی نوٹ",
+      "language": "ur"
+    },
+    {
+      "start": 3532.58,
+      "end": 3538.86,
+      "text": "میں بھی ہے جی جی سیکھ فرمائے اب میں سر ریفر کروں گا سر",
+      "language": "ur"
+    },
+    {
+      "start": 3540.0,
+      "end": 3559.74,
+      "text": "P.L.D. 1963, Supreme Court, 486, relevant page.",
+      "language": "en"
+    },
+    {
+      "start": 3560.0,
+      "end": 3574.6,
+      "text": "5-1-1 and 5-1-2 in this judgment.",
+      "language": "en"
+    },
+    {
+      "start": 3580.0,
+      "end": 3598.06,
+      "text": "and you follow when late president a Yuba Khan promulgated and gave our",
+      "language": "en"
+    },
+    {
+      "start": 3598.06,
+      "end": 3601.88,
+      "text": "constitution of a 19",
+      "language": "en"
+    },
+    {
+      "start": 3600.0,
+      "end": 3620.0,
+      "text": "So, it was a presidential system. President was exercising very, several legislative powers, which he was conferred under then Article 24 of 1962.",
+      "language": "en"
+    },
+    {
+      "start": 3620.0,
+      "end": 3628.7,
+      "text": "to question now sir by using those powers the president made amendment in",
+      "language": "en"
+    },
+    {
+      "start": 3628.7,
+      "end": 3637.1,
+      "text": "several provision several articles of 1962 constitution and one which was",
+      "language": "en"
+    },
+    {
+      "start": 3637.1,
+      "end": 3641.28,
+      "text": "became more controversial was",
+      "language": "en"
+    },
+    {
+      "start": 3640.0,
+      "end": 3647.02,
+      "text": "under the presidential system sir a member of the National Assembly cannot",
+      "language": "en"
+    },
+    {
+      "start": 3647.02,
+      "end": 3655.76,
+      "text": "be a minister of president's cabinet and if such member becomes so he loses his",
+      "language": "en"
+    },
+    {
+      "start": 3655.76,
+      "end": 3661.28,
+      "text": "seat in the National Assembly but one of the amendments which",
+      "language": "en"
+    },
+    {
+      "start": 3660.0,
+      "end": 3666.12,
+      "text": "آہ created born you and cry was that amendment was made whereby",
+      "language": "ur"
+    },
+    {
+      "start": 3666.12,
+      "end": 3671.08,
+      "text": "minister could keep their seat in the national assembly as well as",
+      "language": "ur"
+    },
+    {
+      "start": 3671.08,
+      "end": 3676.02,
+      "text": "their seat in the cabinet so sir میں تھوڑا سا مقصر سا پڑھوں گا تو خاص",
+      "language": "ur"
+    },
+    {
+      "start": 3676.02,
+      "end": 3679.64,
+      "text": "طور پر جیسے یہاں بات ہوئی تھی",
+      "language": "ur"
+    },
+    {
+      "start": 3680.0,
+      "end": 3685.66,
+      "text": "The job amendment was at the time it becomes part of the Constitution no doubt",
+      "language": "en"
+    },
+    {
+      "start": 3686.04,
+      "end": 3690.24,
+      "text": "But sir when it is a challenge when cognizance taken by the",
+      "language": "en"
+    },
+    {
+      "start": 3691.94,
+      "end": 3696.0,
+      "text": "Then when it it cognizance is taken",
+      "language": "en"
+    },
+    {
+      "start": 3697.46,
+      "end": 3699.46,
+      "text": "then sir those",
+      "language": "en"
+    },
+    {
+      "start": 3700.0,
+      "end": 3707.12,
+      "text": "imputed amendments are there a validity becomes subject subject to the",
+      "language": "en"
+    },
+    {
+      "start": 3707.12,
+      "end": 3711.68,
+      "text": "outcome of the decision of this honorable court",
+      "language": "en"
+    },
+    {
+      "start": 3711.68,
+      "end": 3717.92,
+      "text": "and that is what happened here i would read sir the last para of",
+      "language": "en"
+    },
+    {
+      "start": 3717.92,
+      "end": 3722.0,
+      "text": "from the page 511",
+      "language": "en"
+    },
+    {
+      "start": 3720.0,
+      "end": 3731.4,
+      "text": "if the conclusion be that the adaptation made were not within the power since",
+      "language": "en"
+    },
+    {
+      "start": 3731.4,
+      "end": 3740.04,
+      "text": "their effect and purpose was to alter the very nature of the Constitution the reason",
+      "language": "en"
+    },
+    {
+      "start": 3740.0,
+      "end": 3749.76,
+      "text": "given for the change would seem to lose importance the expression necessity and",
+      "language": "en"
+    },
+    {
+      "start": 3749.76,
+      "end": 3761.18,
+      "text": "expedient appears in the preamble as it does in class 3 of article 224",
+      "language": "en"
+    },
+    {
+      "start": 3760.0,
+      "end": 3772.7,
+      "text": "But in the later class, the necessity and expediency must be for the purpose of removing a difficulty, one of the expressed kinds.",
+      "language": "en"
+    },
+    {
+      "start": 3772.7,
+      "end": 3779.92,
+      "text": "Here the expediency and necessity were for producing an effect.",
+      "language": "en"
+    },
+    {
+      "start": 3780.0,
+      "end": 3784.54,
+      "text": "contrary to that clearly stated in the Constitution",
+      "language": "en"
+    },
+    {
+      "start": 3784.54,
+      "end": 3788.96,
+      "text": "and not for the purpose of bringing the Constitution",
+      "language": "en"
+    },
+    {
+      "start": 3788.96,
+      "end": 3794.02,
+      "text": "as it was granted to the country into operation.",
+      "language": "en"
+    },
+    {
+      "start": 3794.02,
+      "end": 3799.48,
+      "text": "The preamble states that the members of the Assembly had expressed",
+      "language": "en"
+    },
+    {
+      "start": 3799.48,
+      "end": 3816.72,
+      "text": "the obligation to the country,",
+      "language": "en"
+    },
+    {
+      "start": 3800.0,
+      "end": 3809.12,
+      "text": "unwillingness to become ministers if they were to cease to be members presumably as members",
+      "language": "en"
+    },
+    {
+      "start": 3809.12,
+      "end": 3819.76,
+      "text": "the gentlemen in question had taken oath to preserve protect and defend the constitution",
+      "language": "en"
+    },
+    {
+      "start": 3816.72,
+      "end": 3822.42,
+      "text": "to the state, to the people, to the people,",
+      "language": "en"
+    },
+    {
+      "start": 3820.0,
+      "end": 3839.9,
+      "text": "And their insistence that the constitution should be altered before they became ministers would seem not to have taken sufficiently into account the solemnity of that oath. The impression is clear.",
+      "language": "en"
+    },
+    {
+      "start": 3822.42,
+      "end": 3825.86,
+      "text": "to the people, to the people.",
+      "language": "en"
+    },
+    {
+      "start": 3825.86,
+      "end": 3828.0,
+      "text": "The preamble states that the members of the Assembly",
+      "language": "en"
+    },
+    {
+      "start": 3828.0,
+      "end": 3829.36,
+      "text": "had expressed the obligation to the country",
+      "language": "en"
+    },
+    {
+      "start": 3829.36,
+      "end": 3829.4,
+      "text": "to bring the Constitution as it was granted to the country",
+      "language": "en"
+    },
+    {
+      "start": 3829.4,
+      "end": 3829.46,
+      "text": "as it was granted to the country.",
+      "language": "en"
+    },
+    {
+      "start": 3840.0,
+      "end": 3860.0,
+      "text": "that and unavoidable that ground of expediency was based on a desire to exceed to the wishes of certain persons, probably a fairly small number of persons, but the constitution was",
+      "language": "en"
+    },
+    {
+      "start": 3860.0,
+      "end": 3866.28,
+      "text": "not intended to be varied according to the wishes of any person or persons",
+      "language": "en"
+    },
+    {
+      "start": 3866.28,
+      "end": 3872.76,
+      "text": "anything in the nature of the respecting of person unless provided by the",
+      "language": "en"
+    },
+    {
+      "start": 3872.76,
+      "end": 3879.08,
+      "text": "Constitution itself would be a violation of the Constitution and if the",
+      "language": "en"
+    },
+    {
+      "start": 3879.08,
+      "end": 3881.8,
+      "text": "Constitution",
+      "language": "en"
+    },
+    {
+      "start": 3880.0,
+      "end": 3890.08,
+      "text": "were itself altered for some such reason and that in substantial and not merely a machinery aspect",
+      "language": "en"
+    },
+    {
+      "start": 3890.88,
+      "end": 3898.72,
+      "text": "there would clearly be the duty of the spirit courts to resist in defense of the constitution",
+      "language": "en"
+    },
+    {
+      "start": 3900.0,
+      "end": 3920.0,
+      "text": "The aspect of the franchise and of the form of the government are fundamental features of a constitution, and to alter them in limine in order to placate or secure the support of few persons would be necessary.",
+      "language": "en"
+    },
+    {
+      "start": 3920.0,
+      "end": 3929.12,
+      "text": "appear to be equivalent not to bringing the given constitution into force but to bringing into effect",
+      "language": "en"
+    },
+    {
+      "start": 3930.4,
+      "end": 3939.28,
+      "text": "and altered or a different constitution so sir in in this case in that case",
+      "language": "en"
+    },
+    {
+      "start": 3940.0,
+      "end": 3951.9,
+      "text": "ڈیسنس کی انہوں نے ویڈیو ڈی ایمینڈمنٹ انڈر آرٹیکل",
+      "language": "ur"
+    },
+    {
+      "start": 3951.9,
+      "end": 3960.0,
+      "text": "ڈھاکا ڈھاکا ڈھاکا ڈھاکا ڈھاکا ڈھاکا",
+      "language": "ur"
+    },
+    {
+      "start": 3960.0,
+      "end": 3965.62,
+      "text": "تو یہاں پہ سر ہم تو دیکھیں ہمارے سامنے ابھی تو ہیرنگ آف تی کونسٹیوشنل",
+      "language": "ur"
+    },
+    {
+      "start": 3965.62,
+      "end": 3974.06,
+      "text": "امین پر پہنچے ہی نہیں گیا ہم یہ 191 191 اے جو ہے یہ یہ امنٹمنٹ ہی تو",
+      "language": "ur"
+    },
+    {
+      "start": 3974.06,
+      "end": 3980.16,
+      "text": "ہے اور میں یہ کہہ رہا ہوں کہ ہمارے سامنے ہی ہی ہی ہے دپکر کوئسٹین دیفور اس",
+      "language": "ur"
+    },
+    {
+      "start": 3980.0,
+      "end": 3982.94,
+      "text": "It is a survival of a being.",
+      "language": "en"
+    },
+    {
+      "start": 3983.14,
+      "end": 3992.9,
+      "text": "I think what the senior member wants to communicate to you is when the time will come when you will start your argument on the worries of the constitutional amendment.",
+      "language": "en"
+    },
+    {
+      "start": 3993.52,
+      "end": 3994.88,
+      "text": "Obviously, this court will hear.",
+      "language": "en"
+    },
+    {
+      "start": 3994.98,
+      "end": 4000.0,
+      "text": "We are not saying that we are bound that since we have been constituted under Article 191.",
+      "language": "en"
+    },
+    {
+      "start": 4000.0,
+      "end": 4005.36,
+      "text": "as a constitutional bench we cannot hear the case of virus we can but provided you start your",
+      "language": "en"
+    },
+    {
+      "start": 4005.36,
+      "end": 4011.04,
+      "text": "argument when you will start your argument on 26th amendment we will 100ly hear you your case",
+      "language": "en"
+    },
+    {
+      "start": 4020.0,
+      "end": 4027.14,
+      "text": "اوپر کہ whether we like it not twenty-sixth amendment has been",
+      "language": "ur"
+    },
+    {
+      "start": 4027.14,
+      "end": 4032.1,
+      "text": "passed now it is a part of the constitution we cannot do anything",
+      "language": "ur"
+    },
+    {
+      "start": 4032.1,
+      "end": 4032.6,
+      "text": "so",
+      "language": "ur"
+    },
+    {
+      "start": 4032.6,
+      "end": 4038.52,
+      "text": "ہم نے کہا whether right or wrong",
+      "language": "ur"
+    },
+    {
+      "start": 4040.0,
+      "end": 4048.82,
+      "text": "there was some misunderstanding maybe maybe but there is nothing like that because we in the very",
+      "language": "en"
+    },
+    {
+      "start": 4048.82,
+      "end": 4053.14,
+      "text": "initial day we asked all the learned Council they start your arguments on the amendment but they say",
+      "language": "en"
+    },
+    {
+      "start": 4053.14,
+      "end": 4058.9,
+      "text": "that there are certain applications for constituting the full court and the live stream that is why",
+      "language": "en"
+    },
+    {
+      "start": 4060.0,
+      "end": 4065.04,
+      "text": "i stand corrected",
+      "language": "en"
+    },
+    {
+      "start": 4070.88,
+      "end": 4085.04,
+      "text": "sir one point was raised by your lord justice mother",
+      "language": "en"
+    },
+    {
+      "start": 4080.0,
+      "end": 4085.06,
+      "text": "It was with reference to Article 5 of the Constitution.",
+      "language": "en"
+    },
+    {
+      "start": 4085.38,
+      "end": 4085.62,
+      "text": "Yes.",
+      "language": "en"
+    },
+    {
+      "start": 4087.84,
+      "end": 4091.6,
+      "text": "Let's read Article 5 of the Constitution.",
+      "language": "en"
+    },
+    {
+      "start": 4100.0,
+      "end": 4120.0,
+      "text": "I read, with your permission, Article 5, Loyalty.",
+      "language": "en"
+    },
+    {
+      "start": 4120.0,
+      "end": 4125.0,
+      "text": "Loyalty to state and obedience to constitution and law.",
+      "language": "en"
+    },
+    {
+      "start": 4126.36,
+      "end": 4131.36,
+      "text": "Loyalty to the state is the basic duty of every citizen.",
+      "language": "en"
+    },
+    {
+      "start": 4133.6,
+      "end": 4135.32,
+      "text": "Class two.",
+      "language": "en"
+    },
+    {
+      "start": 4135.32,
+      "end": 4140.22,
+      "text": "Obedience to the constitution and law is the inviolable.",
+      "language": "en"
+    },
+    {
+      "start": 4140.0,
+      "end": 4148.56,
+      "text": "ایک ہر شخص کی ضرورت ہے جس کے ساتھ یہ نہیں ہے کوئنسیڈنٹ ہے اس کا",
+      "language": "ur"
+    },
+    {
+      "start": 4148.56,
+      "end": 4155.46,
+      "text": "تصمیم آرٹیکل 5 اسی طرح تصمیم کرنے کے لئے تصمیم کرنے کے لئے یہ ہے کہ اپنے ساتھ پہلے",
+      "language": "ur"
+    },
+    {
+      "start": 4155.46,
+      "end": 4185.44,
+      "text": "اسی طرح",
+      "language": "ur"
+    },
+    {
+      "start": 4160.0,
+      "end": 4179.9,
+      "text": "Duty, basic duty. Then comes obedience to the constitution and law. Sir, there can be a situation where can be a conflict between the loyalty.",
+      "language": "en"
+    },
+    {
+      "start": 4180.0,
+      "end": 4189.84,
+      "text": "to the state and obedience to the constitution or law now this point was dealt by",
+      "language": "en"
+    },
+    {
+      "start": 4191.2,
+      "end": 4199.84,
+      "text": "this court full bench of this court in sindh high court versus federation of pakistan",
+      "language": "en"
+    },
+    {
+      "start": 4200.0,
+      "end": 4220.0,
+      "text": "pld 2009 supreme court 879 first i refer to page",
+      "language": "en"
+    },
+    {
+      "start": 4220.0,
+      "end": 4240.0,
+      "text": "موسیقی",
+      "language": "ur"
+    },
+    {
+      "start": 4240.0,
+      "end": 4243.8,
+      "text": "کوشش کریں کنکلوٹ کریں بس میں ختم کر رہا ہوں آخری جمعہ یہ باقی میں",
+      "language": "ur"
+    },
+    {
+      "start": 4243.8,
+      "end": 4245.36,
+      "text": "نہیں چکے رہے پیج کون سا",
+      "language": "ur"
+    },
+    {
+      "start": 4245.36,
+      "end": 4257.32,
+      "text": "سر پیج ون زیرو سکس سیون",
+      "language": "ur"
+    },
+    {
+      "start": 4260.0,
+      "end": 4279.86,
+      "text": "so super says her 17-17 line where it starts we would not like to go into the",
+      "language": "en"
+    },
+    {
+      "start": 4280.0,
+      "end": 4286.6,
+      "text": "circumstances in which those amendments were passed but we would certainly",
+      "language": "en"
+    },
+    {
+      "start": 4286.6,
+      "end": 4295.06,
+      "text": "observe that the amendments made by an authority not mentioned in the",
+      "language": "en"
+    },
+    {
+      "start": 4295.06,
+      "end": 4301.92,
+      "text": "Constitution and otherwise then in accord",
+      "language": "en"
+    },
+    {
+      "start": 4300.0,
+      "end": 4309.22,
+      "text": "with the procedure prescribed in the constitution could hardly be given any sanctity",
+      "language": "en"
+    },
+    {
+      "start": 4309.22,
+      "end": 4319.98,
+      "text": "vis-a-vis the amendments made by the parliament in accordance with the procedure laid down in article",
+      "language": "en"
+    },
+    {
+      "start": 4320.0,
+      "end": 4323.04,
+      "text": "230 and 239",
+      "language": "ur"
+    },
+    {
+      "start": 4323.04,
+      "end": 4324.44,
+      "text": "my lords",
+      "language": "ur"
+    },
+    {
+      "start": 4324.44,
+      "end": 4326.56,
+      "text": "this amendment was",
+      "language": "ur"
+    },
+    {
+      "start": 4326.56,
+      "end": 4328.54,
+      "text": "enacted on 21st",
+      "language": "ur"
+    },
+    {
+      "start": 4328.54,
+      "end": 4330.16,
+      "text": "October 2004",
+      "language": "ur"
+    },
+    {
+      "start": 4330.16,
+      "end": 4332.78,
+      "text": "at that",
+      "language": "ur"
+    },
+    {
+      "start": 4332.78,
+      "end": 4334.54,
+      "text": "time Senate",
+      "language": "ur"
+    },
+    {
+      "start": 4334.54,
+      "end": 4336.0,
+      "text": "was not complete",
+      "language": "ur"
+    },
+    {
+      "start": 4336.0,
+      "end": 4338.46,
+      "text": "Senate was completed on",
+      "language": "ur"
+    },
+    {
+      "start": 4338.46,
+      "end": 4339.36,
+      "text": "10th July",
+      "language": "ur"
+    },
+    {
+      "start": 4340.0,
+      "end": 4341.76,
+      "text": "یہ آپ کے بڑے اچھے آرگومنٹ ہو سکتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4341.76,
+      "end": 4344.82,
+      "text": "آپ کے بڑے اچھے آرگومنٹ یہ ہو سکتے ہیں جب ہم مین کیس سنیں گے",
+      "language": "ur"
+    },
+    {
+      "start": 4344.82,
+      "end": 4346.56,
+      "text": "آپ پلیز اس طرف نہ جائے نا",
+      "language": "ur"
+    },
+    {
+      "start": 4346.56,
+      "end": 4348.14,
+      "text": "آپ بعد میں آپ کا موقع ملے جائے",
+      "language": "ur"
+    },
+    {
+      "start": 4348.14,
+      "end": 4349.74,
+      "text": "میں صرف صرف یہ کہہ رہا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 4349.74,
+      "end": 4355.88,
+      "text": "کہ یہ امنیمنٹ یا اس امنیمنٹ کے ذریعے جو اس وقت اللہ آپ کے سامنے ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4355.88,
+      "end": 4357.78,
+      "text": "کہ اس وقت امنیمنٹ موجود ہے آپ نے خود کہا کہ",
+      "language": "ur"
+    },
+    {
+      "start": 4357.78,
+      "end": 4359.02,
+      "text": "اس کو وہ سینکٹی",
+      "language": "ur"
+    },
+    {
+      "start": 4359.02,
+      "end": 4360.02,
+      "text": "ایک منٹ کریں",
+      "language": "ur"
+    },
+    {
+      "start": 4360.0,
+      "end": 4379.18,
+      "text": "آپ نے یہ تسلیم کیا کہ ایمینڈمنٹ ناو پارٹ آف دی کانسٹیوشن اس کے اندر رہتے ہوئے آپ کا مین جو آپ نے شروع کیا سٹارٹ لی آپ یہ کہتے ہیں کہ بینچ اور کوٹ الہدہ ہے تو اب آپ اس پر فوکس کریں کہ آپ یہ کہنا چاہ رہے ہیں کہ اس بینچ کے بجائے فل کوٹ سنے",
+      "language": "ur"
+    },
+    {
+      "start": 4380.0,
+      "end": 4382.28,
+      "text": "جی میں یہی پہ ختم کرتا ہوں سر",
+      "language": "ur"
+    },
+    {
+      "start": 4382.28,
+      "end": 4383.52,
+      "text": "تینکیو ویری مچ فور",
+      "language": "ur"
+    },
+    {
+      "start": 4383.52,
+      "end": 4385.0,
+      "text": "پیشنٹ ہیرنگ",
+      "language": "ur"
+    },
+    {
+      "start": 4385.0,
+      "end": 4385.68,
+      "text": "تینکیو",
+      "language": "ur"
+    },
+    {
+      "start": 4385.68,
+      "end": 4398.42,
+      "text": "نیکس ویک ویسی شاید",
+      "language": "ur"
+    },
+    {
+      "start": 4400.0,
+      "end": 4403.54,
+      "text": "ہاں یہ دیکھ لیں ابھی یہ آپ آپ پس پہ تحقیق ہے یہاں وہ انہوں نے",
+      "language": "ur"
+    },
+    {
+      "start": 4403.54,
+      "end": 4409.94,
+      "text": "میرا خان صاحب وہ آپ کے ساتھی انہوں نے کہا تھا پندہ منٹ ان کا میرا جو",
+      "language": "ur"
+    },
+    {
+      "start": 4409.94,
+      "end": 4414.9,
+      "text": "سی ایم اے ہے وہ سب سے پہلے ہے میرے لوڈ اب وہ کچھ ایکسیجنسی میں",
+      "language": "ur"
+    },
+    {
+      "start": 4414.9,
+      "end": 4417.94,
+      "text": "کہتے ہیں کہ مجھے تھوڑا پہلے کرنا ہے ڈاکٹر کے جانا ہے ڈاکٹر کے پاس",
+      "language": "ur"
+    },
+    {
+      "start": 4417.94,
+      "end": 4418.22,
+      "text": "جانا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4420.0,
+      "end": 4422.98,
+      "text": "چلیں وہ ریزوی صاحب نے بھی کہا تھا پندرہ منٹ بارہ",
+      "language": "ur"
+    },
+    {
+      "start": 4422.98,
+      "end": 4424.82,
+      "text": "چلیں آپ کل کر لیجے گا نا",
+      "language": "ur"
+    },
+    {
+      "start": 4424.82,
+      "end": 4425.12,
+      "text": "چلیں",
+      "language": "ur"
+    },
+    {
+      "start": 4425.12,
+      "end": 4427.36,
+      "text": "I'm grateful my lords",
+      "language": "ur"
+    },
+    {
+      "start": 4427.36,
+      "end": 4430.78,
+      "text": "دس پندرہ منٹ ان کو دے دیں کل آپ کر لیجے گا صبح",
+      "language": "ur"
+    },
+    {
+      "start": 4430.78,
+      "end": 4431.22,
+      "text": "morning",
+      "language": "ur"
+    },
+    {
+      "start": 4431.22,
+      "end": 4432.5,
+      "text": "sorry afternoon",
+      "language": "ur"
+    },
+    {
+      "start": 4432.5,
+      "end": 4434.5,
+      "text": "this is cb number forty five",
+      "language": "ur"
+    },
+    {
+      "start": 4434.5,
+      "end": 4437.58,
+      "text": "complete کر کے نا پھر شاید صاحب کو اور آپ کو",
+      "language": "ur"
+    },
+    {
+      "start": 4437.58,
+      "end": 4439.06,
+      "text": "جی cb number",
+      "language": "ur"
+    },
+    {
+      "start": 4439.06,
+      "end": 4440.0,
+      "text": "forty five",
+      "language": "ur"
+    },
+    {
+      "start": 4440.0,
+      "end": 4443.38,
+      "text": "and CMA number 10378",
+      "language": "ur"
+    },
+    {
+      "start": 4443.38,
+      "end": 4447.36,
+      "text": "محمد آنس ورسس فیڈریشن",
+      "language": "ur"
+    },
+    {
+      "start": 4447.36,
+      "end": 4450.1,
+      "text": "بیرسٹر ڈاکٹر نان خان",
+      "language": "ur"
+    },
+    {
+      "start": 4450.1,
+      "end": 4453.5,
+      "text": "CMA کا کیا نمبر",
+      "language": "ur"
+    },
+    {
+      "start": 4453.5,
+      "end": 4455.56,
+      "text": "10378",
+      "language": "ur"
+    },
+    {
+      "start": 4455.56,
+      "end": 4459.66,
+      "text": "of 2025",
+      "language": "ur"
+    },
+    {
+      "start": 4480.0,
+      "end": 4509.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 4500.0,
+      "end": 4529.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 4520.0,
+      "end": 4528.78,
+      "text": "آپ کیا سب کچھ",
+      "language": "ur"
+    },
+    {
+      "start": 4528.78,
+      "end": 4530.82,
+      "text": "ریپیٹ کریں گے جو",
+      "language": "ur"
+    },
+    {
+      "start": 4530.82,
+      "end": 4531.7,
+      "text": "نہیں نہیں نہیں نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4531.7,
+      "end": 4533.18,
+      "text": "ریپیٹیشن کے قیمت میں نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4533.18,
+      "end": 4534.88,
+      "text": "میں جنرلک سبمیشن ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 4540.0,
+      "end": 4551.98,
+      "text": "ڈی ویڈی آؤ جیٹ کیل OBJECTIONS TO THE HEARING OF THESE PETITIONS BY THIS HONORABLE CHIEF",
+      "language": "ur"
+    },
+    {
+      "start": 4551.98,
+      "end": 4559.62,
+      "text": "ELBANCHE ANY OF THE RESPECTIBLE MEMBERS",
+      "language": "ur"
+    },
+    {
+      "start": 4560.0,
+      "end": 4574.36,
+      "text": "And I concede that there are no apparent benefit, rather a dual function is being performed by the honorable members with the same emoluments and with the same privileges.",
+      "language": "en"
+    },
+    {
+      "start": 4574.36,
+      "end": 4579.36,
+      "text": "But the objection is...",
+      "language": "en"
+    },
+    {
+      "start": 4580.0,
+      "end": 4591.1,
+      "text": "ڈائریکٹ ایٹ اگینسٹ آ کونسٹیوشنل فورم آ کونسٹیٹوینٹ باڈی آ ڈسٹنٹ لیگل انٹیٹی آ جوریسٹک پرسن",
+      "language": "ur"
+    },
+    {
+      "start": 4591.1,
+      "end": 4599.94,
+      "text": "وچ ہیز بین اسٹیبلشٹ بائی ورچو اپنی بیٹائے وارڈ ریفرنس آف دی میٹر ٹو دی فن کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 4600.0,
+      "end": 4616.86,
+      "text": "فل کوٹ سے آپ کے کیا مراد ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4620.0,
+      "end": 4625.3,
+      "text": "ایک اور چیز بھی بتا دیجئے گا اسی سوال میں کہ آپ نے اپنی پریئر کلاؤز میں لکھا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4625.3,
+      "end": 4628.06,
+      "text": "ریفرڈ ٹو دی فلکوٹ اپنی مین بائی ریفرنس",
+      "language": "ur"
+    },
+    {
+      "start": 4628.06,
+      "end": 4632.9,
+      "text": "ایک بینچ کونسٹیٹیوٹیٹ",
+      "language": "ur"
+    },
+    {
+      "start": 4632.9,
+      "end": 4638.86,
+      "text": "بینچ کونسٹیٹیوٹ",
+      "language": "ur"
+    },
+    {
+      "start": 4640.0,
+      "end": 4660.02,
+      "text": "And while taking the dictionary meaning of the term constitute, it means to be part of a whole, to form, to appoint, to make up, to compose, in which there is the element of description.",
+      "language": "en"
+    },
+    {
+      "start": 4660.0,
+      "end": 4670.32,
+      "text": "in which there is the element of pick and choose while the full court is never constituted it",
+      "language": "en"
+    },
+    {
+      "start": 4670.32,
+      "end": 4679.98,
+      "text": "exists by virtue of article 176 of the Constitution and by the judicial conventions the color principle",
+      "language": "en"
+    },
+    {
+      "start": 4680.0,
+      "end": 4687.8,
+      "text": "of collective wisdom so the bench is the part of the whole it is the subset of",
+      "language": "en"
+    },
+    {
+      "start": 4687.8,
+      "end": 4701.6,
+      "text": "the whole and article 203 f3 clarifies it no ships it is further clarified",
+      "language": "en"
+    },
+    {
+      "start": 4700.0,
+      "end": 4712.2,
+      "text": "ہے کہ اور یہ شریک ہے کہ آپ کی تفریق میں آپ کا رجات کے لئے جلئے پương and",
+      "language": "ur"
+    },
+    {
+      "start": 4712.2,
+      "end": 4716.14,
+      "text": "الفیقستانی کیا ہے جس کی اوپر اجازتی ہو رہی ہے جو ہماری دقیقے",
+      "language": "ur"
+    },
+    {
+      "start": 4716.14,
+      "end": 4720.6,
+      "text": "دل",
+      "language": "ur"
+    },
+    {
+      "start": 4720.0,
+      "end": 4724.34,
+      "text": "پر کدھر کہہ رہے ہیں یہ تو بتا دیں پہلے سر بٹ سبسٹینشلی اور سبسٹینٹیولی",
+      "language": "ur"
+    },
+    {
+      "start": 4724.34,
+      "end": 4731.42,
+      "text": "دہ کوڈ ڈیفرز فرام دی ٹرم بینچ ناؤ آمد میرے لارڈز دیٹ آرٹیکل",
+      "language": "ur"
+    },
+    {
+      "start": 4731.42,
+      "end": 4739.18,
+      "text": "ون ایٹی فور ایس جنرل این آرٹیکل ون نائنٹی ون اے اس پیسیفک بٹ",
+      "language": "ur"
+    },
+    {
+      "start": 4740.0,
+      "end": 4751.62,
+      "text": "Article 191A bars hearing of satellite cases by another bench, not by the court, not by the full court.",
+      "language": "en"
+    },
+    {
+      "start": 4752.02,
+      "end": 4754.94,
+      "text": "You can actually think that there is no bar upon the full court.",
+      "language": "en"
+    },
+    {
+      "start": 4755.16,
+      "end": 4755.9,
+      "text": "There is no bar upon.",
+      "language": "en"
+    },
+    {
+      "start": 4755.9,
+      "end": 4757.62,
+      "text": "There is bar upon another bench.",
+      "language": "en"
+    },
+    {
+      "start": 4757.86,
+      "end": 4759.76,
+      "text": "There is bar upon the other bench, yes.",
+      "language": "en"
+    },
+    {
+      "start": 4760.0,
+      "end": 4763.6,
+      "text": "بیلیسٹر صاحب لیکن آپ کا جو آپ بولتے ہیں کہ refer to full court",
+      "language": "ur"
+    },
+    {
+      "start": 4763.6,
+      "end": 4769.48,
+      "text": "اس کا مطلب ہے we have the power to constitute constitute full court",
+      "language": "ur"
+    },
+    {
+      "start": 4769.48,
+      "end": 4773.0,
+      "text": "and refer the matter to that by passing the honourable chief justice",
+      "language": "ur"
+    },
+    {
+      "start": 4773.0,
+      "end": 4776.96,
+      "text": "your honour as I submitted a full court is not to be constituted",
+      "language": "ur"
+    },
+    {
+      "start": 4776.96,
+      "end": 4779.28,
+      "text": "it exists as a permanent body",
+      "language": "ur"
+    },
+    {
+      "start": 4780.0,
+      "end": 4783.68,
+      "text": "بی کن وینج نہیں اس کا مطلب ایسے ہوا یہاں سے ایسے پریزوم",
+      "language": "ur"
+    },
+    {
+      "start": 4783.68,
+      "end": 4786.96,
+      "text": "کیا جا سکتا ہے کہ ہم ہی کانسٹیٹیوٹ پھر کریں گے اور ہم",
+      "language": "ur"
+    },
+    {
+      "start": 4786.96,
+      "end": 4790.44,
+      "text": "بھیجیں گے اس میٹر کو بائی پاسنگ دی آنڈر ڈیول چیف جسٹس",
+      "language": "ur"
+    },
+    {
+      "start": 4790.44,
+      "end": 4793.96,
+      "text": "کہ آپ ہمیں کہتے ہیں کہ آپ ادھر ریفر کر دو دیر ایس ڈیر",
+      "language": "ur"
+    },
+    {
+      "start": 4793.96,
+      "end": 4798.08,
+      "text": "ایسٹو بی آ جیوڈیشن آرڈر فور ریفرنگ دیز میٹر",
+      "language": "ur"
+    },
+    {
+      "start": 4798.08,
+      "end": 4800.0,
+      "text": "آپ سے پوچھ رہے ہیں نا کہ باٹیز دیب",
+      "language": "ur"
+    },
+    {
+      "start": 4800.0,
+      "end": 4805.2,
+      "text": "پروسیجرل آپ کا آرگیمنٹ کیا ہے کہ by means of reference you mean to say that",
+      "language": "ur"
+    },
+    {
+      "start": 4805.2,
+      "end": 4809.88,
+      "text": "some order should be passed by us or we can simply refer this matter to some",
+      "language": "ur"
+    },
+    {
+      "start": 4809.88,
+      "end": 4819.0,
+      "text": "authority. Yes my lord. We have to see. Yes my lord. We have to see that",
+      "language": "ur"
+    },
+    {
+      "start": 4820.0,
+      "end": 4827.56,
+      "text": "چینجز آئے ہیں ایک پریکٹیس اینڈ پروسیجر ایکٹ اور ایک دیس ایمپونٹ کانسٹیوشنل امینڈمنٹ ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4827.56,
+      "end": 4836.14,
+      "text": "پہلے سے چیف جسٹس کنسٹیوٹ بینچز نہیں کر سکتا ہے میرے حیرت",
+      "language": "ur"
+    },
+    {
+      "start": 4836.14,
+      "end": 4839.68,
+      "text": "اور میں چپٹر",
+      "language": "ur"
+    },
+    {
+      "start": 4840.0,
+      "end": 4848.1,
+      "text": "سپیسیفک پروویجن",
+      "language": "ur"
+    },
+    {
+      "start": 4848.1,
+      "end": 4848.98,
+      "text": "اس کا مطلب ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4848.98,
+      "end": 4854.08,
+      "text": "یہ کونسٹیٹیوٹ",
+      "language": "ur"
+    },
+    {
+      "start": 4854.08,
+      "end": 4855.36,
+      "text": "سو مانی فلکورٹس بنے",
+      "language": "ur"
+    },
+    {
+      "start": 4855.36,
+      "end": 4856.06,
+      "text": "کہ پریکٹیسن",
+      "language": "ur"
+    },
+    {
+      "start": 4856.06,
+      "end": 4858.0,
+      "text": "پول کوٹی تھا",
+      "language": "ur"
+    },
+    {
+      "start": 4858.0,
+      "end": 4859.92,
+      "text": "آپ نے تو پہلے والے بھی پاور ختم",
+      "language": "ur"
+    },
+    {
+      "start": 4860.0,
+      "end": 4872.1,
+      "text": "کہہ رہے ہیں کنونچن ختم ہو گیا نہیں میری میری سبمیشن یہ ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4872.1,
+      "end": 4878.06,
+      "text": "کہ کنونچن ایگزیسٹس کنونچن کین بی انڈن اونڈی بائی فل کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 4880.0,
+      "end": 4891.38,
+      "text": "Let me read, my Lord, chapter 11 of the Supreme Court Rules, 1980.",
+      "language": "en"
+    },
+    {
+      "start": 4891.38,
+      "end": 4900.0,
+      "text": "It states, save as otherwise provided by law or by the rules, every cause, appeal,",
+      "language": "en"
+    },
+    {
+      "start": 4900.0,
+      "end": 4907.68,
+      "text": "matter shall be heard and disposed of by a bench consisting of not less than",
+      "language": "en"
+    },
+    {
+      "start": 4907.68,
+      "end": 4912.36,
+      "text": "three judges to be nominated by the Chief Justice so under the previous",
+      "language": "en"
+    },
+    {
+      "start": 4912.36,
+      "end": 4919.08,
+      "text": "dispensation the Chief Justice could constitute a bench which is a part of",
+      "language": "en"
+    },
+    {
+      "start": 4919.08,
+      "end": 4921.64,
+      "text": "the court",
+      "language": "en"
+    },
+    {
+      "start": 4920.0,
+      "end": 4929.18,
+      "text": "کونسا پریویس کنونشن تھا یہ پریویس کنونشن ایس ایس ایس پر رول رول آف",
+      "language": "ur"
+    },
+    {
+      "start": 4929.18,
+      "end": 4937.72,
+      "text": "دی سپریم کورٹ ایز فورس آف لاؤ رول میں پہلے بھی پھر لاؤ نہیں ہوتا",
+      "language": "ur"
+    },
+    {
+      "start": 4937.72,
+      "end": 4940.0,
+      "text": "بٹ سنس ہی بھئی ہیز دی ہیڈ آف",
+      "language": "ur"
+    },
+    {
+      "start": 4940.0,
+      "end": 4944.92,
+      "text": "institution he was a master of roster وہ full court بنتے رہے ہیں ماضی میں",
+      "language": "ur"
+    },
+    {
+      "start": 4944.92,
+      "end": 4947.92,
+      "text": "اس پہ تو کوئی دوسری رائے نہیں ہے نا full court بنانے کے لیے",
+      "language": "ur"
+    },
+    {
+      "start": 4947.92,
+      "end": 4950.14,
+      "text": "چیف جسٹس کو آپ کہہ رہے ہیں کہ نہیں اس کے بعد پاور نہیں تھا",
+      "language": "ur"
+    },
+    {
+      "start": 4950.14,
+      "end": 4953.48,
+      "text": "تو کس کے بعد پاور تھا پھر ہاں میری submission یہ ہے کہ اس",
+      "language": "ur"
+    },
+    {
+      "start": 4953.48,
+      "end": 4957.58,
+      "text": "dispensation میں کوئی change نہیں آیا full court کے حوالے سے کوئی",
+      "language": "ur"
+    },
+    {
+      "start": 4957.58,
+      "end": 4959.98,
+      "text": "change نہیں آیا chronologically I'm going my lord",
+      "language": "ur"
+    },
+    {
+      "start": 4960.0,
+      "end": 4962.66,
+      "text": "آپ یہ کہنا چاہ رہے ہیں کہ",
+      "language": "ur"
+    },
+    {
+      "start": 4962.66,
+      "end": 4964.36,
+      "text": "فل کورٹ کے معاملے میں",
+      "language": "ur"
+    },
+    {
+      "start": 4964.36,
+      "end": 4966.02,
+      "text": "فل کورٹ کا وجود already ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4966.02,
+      "end": 4968.44,
+      "text": "صرف وہاں پہ matter refer کیا جاتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4968.44,
+      "end": 4970.48,
+      "text": "جبکہ benches کے معاملے میں پہلے",
+      "language": "ur"
+    },
+    {
+      "start": 4970.48,
+      "end": 4972.48,
+      "text": "bench بنایا جاتا ہے بعد میں case refer کیا جاتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4972.48,
+      "end": 4973.98,
+      "text": "یہ آپ کہنا چاہ رہے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4973.98,
+      "end": 4976.72,
+      "text": "initially the honourable chief justice",
+      "language": "ur"
+    },
+    {
+      "start": 4976.72,
+      "end": 4978.32,
+      "text": "used to constitute benches",
+      "language": "ur"
+    },
+    {
+      "start": 4978.32,
+      "end": 4979.54,
+      "text": "فل کورٹ کے دکٹر صاحب",
+      "language": "ur"
+    },
+    {
+      "start": 4980.0,
+      "end": 4982.1,
+      "text": "کیا ہوتی ہے کتنے جیجز ہوتے ہیں اس میں",
+      "language": "ur"
+    },
+    {
+      "start": 4982.1,
+      "end": 4987.6,
+      "text": "جو بعد میں آئیں",
+      "language": "ur"
+    },
+    {
+      "start": 4987.6,
+      "end": 4996.38,
+      "text": "یہاں بھی یہ وارہ راستہ بھی اتنا کم نہیں ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4996.38,
+      "end": 4998.24,
+      "text": "کہ ایک دفعہ کوئی ڈیسین ہو جائے",
+      "language": "ur"
+    },
+    {
+      "start": 4998.24,
+      "end": 4999.0,
+      "text": "تو پھر اس کی",
+      "language": "ur"
+    },
+    {
+      "start": 5000.0,
+      "end": 5002.94,
+      "text": "مریکیوز",
+      "language": "ur"
+    },
+    {
+      "start": 5002.94,
+      "end": 5009.28,
+      "text": "میرے لڈ",
+      "language": "ur"
+    },
+    {
+      "start": 5009.28,
+      "end": 5014.0,
+      "text": "ایسی طرح",
+      "language": "ur"
+    },
+    {
+      "start": 5014.0,
+      "end": 5043.98,
+      "text": "ایسی طرح",
+      "language": "ur"
+    },
+    {
+      "start": 5020.0,
+      "end": 5026.98,
+      "text": "coming to the practice and procedure act my lord again it states that every",
+      "language": "en"
+    },
+    {
+      "start": 5026.98,
+      "end": 5033.2,
+      "text": "section 2 1 every cause appeal or matter before the Supreme Court shall be heard",
+      "language": "en"
+    },
+    {
+      "start": 5033.2,
+      "end": 5041.68,
+      "text": "and disposed of by a bench constituted by the committee so initially",
+      "language": "en"
+    },
+    {
+      "start": 5040.0,
+      "end": 5045.72,
+      "text": "ڈاکٹر صاحب سوری اگر ہم اس بینچ میں کسی بھی اپنے دوسرے ساتھی کو لاکر ابھی بیٹھا دیں",
+      "language": "ur"
+    },
+    {
+      "start": 5045.72,
+      "end": 5049.22,
+      "text": "اور ہم ان کو بولیں آپ ہمارے ساتھ بیٹھیں",
+      "language": "ur"
+    },
+    {
+      "start": 5049.22,
+      "end": 5053.76,
+      "text": "آپ اس پر اوگجیکشن نہیں کرو گے کہ یہ ہیز ناٹ پارٹ آف تی کانسٹیٹوشن بینچ",
+      "language": "ur"
+    },
+    {
+      "start": 5053.76,
+      "end": 5058.32,
+      "text": "کیا آپ نے اسے بینچ میں بیٹھنے کے لئے محسوس کرتے ہیں؟",
+      "language": "ur"
+    },
+    {
+      "start": 5058.32,
+      "end": 5059.94,
+      "text": "میری سبمیشن ہے کہ",
+      "language": "ur"
+    },
+    {
+      "start": 5060.0,
+      "end": 5066.38,
+      "text": "ایز آف ناؤ ٹو فورمز کین ہیر لیپیٹیشنز آف دی کائنٹ او کانسٹیٹیوشن",
+      "language": "ur"
+    },
+    {
+      "start": 5066.38,
+      "end": 5072.64,
+      "text": "بینچ این او فول کوٹ ہم سپریم کوٹ ہیں ہم دونوں بینچ میں بھی کام",
+      "language": "ur"
+    },
+    {
+      "start": 5072.64,
+      "end": 5077.08,
+      "text": "کرتے ہیں اور ہم دوسرے کیسز بھی کرتے ہیں جبکہ ہمارے اور دوست",
+      "language": "ur"
+    },
+    {
+      "start": 5077.08,
+      "end": 5080.02,
+      "text": "جو ہیں وہ صرف دوسرے کیسز کرتے ہیں لیکن کانسٹیٹیوشن",
+      "language": "ur"
+    },
+    {
+      "start": 5080.0,
+      "end": 5085.6,
+      "text": "جب آتے ہیں وہ خود انکار کر دیتے اور کیس بینچ کو بھیج دیتے ہیں تو ہم",
+      "language": "ur"
+    },
+    {
+      "start": 5085.6,
+      "end": 5091.1,
+      "text": "کس طرح ون نائن ون کو بائی پاس کرتے ہوئے ان کو سب کو ملا کر جب تک وہ",
+      "language": "ur"
+    },
+    {
+      "start": 5091.1,
+      "end": 5109.98,
+      "text": "ایگزیسٹ کرتا ہے ڈو ہی ہیوی ہیوی ہیوی ہیوی ہیوی ہیوی ہیوی ہیوی ہیوی ہیوی ہیوی",
+      "language": "ur"
+    },
+    {
+      "start": 5100.0,
+      "end": 5106.84,
+      "text": "فلکوٹ ان اونلی بارز ادھر بینچز اٹ اونلی بارز بینچ اے بینچ بی",
+      "language": "ur"
+    },
+    {
+      "start": 5106.84,
+      "end": 5112.36,
+      "text": "بینچ سی آپ کی یہاں تک تو ہوگی آپ کہتے ہیں یہ کونسٹیوشل بینچ",
+      "language": "ur"
+    },
+    {
+      "start": 5112.36,
+      "end": 5119.92,
+      "text": "کین ہیر اور دوسری آپ کی ہے کہ فلکوٹ کین آرسو ہیر بٹ",
+      "language": "ur"
+    },
+    {
+      "start": 5120.0,
+      "end": 5130.0,
+      "text": "ایک دوسرے سبمیشن ایک دوسرے سبمیشن",
+      "language": "ur"
+    },
+    {
+      "start": 5130.0,
+      "end": 5140.0,
+      "text": "ایک دوسرے سبمیشن",
+      "language": "ur"
+    },
+    {
+      "start": 5140.0,
+      "end": 5147.6,
+      "text": "bench other than the constitution bench shall hear this article 191a you persist that this is a",
+      "language": "en"
+    },
+    {
+      "start": 5147.6,
+      "end": 5151.76,
+      "text": "concurrent jurisdiction court full court has not been ousted",
+      "language": "en"
+    },
+    {
+      "start": 5152.72,
+      "end": 5159.52,
+      "text": "full court has not been our state my lord so a full court and a constitution bench both can hear",
+      "language": "en"
+    },
+    {
+      "start": 5159.52,
+      "end": 5172.0,
+      "text": "now",
+      "language": "en"
+    },
+    {
+      "start": 5160.0,
+      "end": 5166.72,
+      "text": "سیکنڈ سمیشن وڈ بی ڈیٹ وائی دے فل کوٹ این وائی نوٹ دے کانسیٹیوشن بینچ",
+      "language": "ur"
+    },
+    {
+      "start": 5166.72,
+      "end": 5172.9,
+      "text": "شوڈ ہیئر دیس کیسز دیس ایڈ مائی سپاہ کی ہے کہ یہ آپ تو دونوں پھر کمپیریزن",
+      "language": "ur"
+    },
+    {
+      "start": 5172.9,
+      "end": 5179.96,
+      "text": "میں اس میں کہہ رہے ہیں وی ہیب ایپسولوٹلی نو اوڈجیکشن اور نو ریزروویشن ایف",
+      "language": "ur"
+    },
+    {
+      "start": 5180.0,
+      "end": 5187.22,
+      "text": "ہماری اب چلیں باقی آپ کے سارے ساتھ چھوٹے آپ نے ہٹ کے ایک نئی",
+      "language": "ur"
+    },
+    {
+      "start": 5187.22,
+      "end": 5191.3,
+      "text": "بات کی کہ this bench has the jurisdiction to hear these petitions",
+      "language": "ur"
+    },
+    {
+      "start": 5191.3,
+      "end": 5195.82,
+      "text": "اب آپ کہتے ہیں concurrent وہی صرف راستہ پوچھنے کے لیے پیش لے",
+      "language": "ur"
+    },
+    {
+      "start": 5195.82,
+      "end": 5197.98,
+      "text": "yes yes my lord yes I'm coming to that",
+      "language": "ur"
+    },
+    {
+      "start": 5197.98,
+      "end": 5199.9,
+      "text": "ابھی آج کا time completed کتنا time",
+      "language": "ur"
+    },
+    {
+      "start": 5200.0,
+      "end": 5220.0,
+      "text": "موسیقی",
+      "language": "ur"
+    },
+    {
+      "start": 5220.0,
+      "end": 5240.0,
+      "text": "ہمیشہ",
+      "language": "ur"
+    },
+    {
+      "start": 5240.0,
+      "end": 5246.08,
+      "text": "and the full court can also hear now why the full court and not the constitutional bench",
+      "language": "en"
+    },
+    {
+      "start": 5247.12,
+      "end": 5253.92,
+      "text": "first of all the fact that there is a precedence a precedent",
+      "language": "en"
+    },
+    {
+      "start": 5255.76,
+      "end": 5259.84,
+      "text": "that will lean in the favor of the full court there is a continuous",
+      "language": "en"
+    },
+    {
+      "start": 5260.0,
+      "end": 5265.02,
+      "text": "پریسیڈنٹ دیر ایزا کانٹینیوز کنونشن دی پرنسپل آف کلیکٹیو",
+      "language": "ur"
+    },
+    {
+      "start": 5265.02,
+      "end": 5271.0,
+      "text": "ویزڈم دیکھ سکتا ہے اس امن میں نیروکا نہیں ہے آپ ہمیں کوئی",
+      "language": "ur"
+    },
+    {
+      "start": 5271.0,
+      "end": 5277.72,
+      "text": "سیف راستہ بتا سکتے ہیں کہ کانسٹیٹیوشنل امنمنٹ کو بائی پاس",
+      "language": "ur"
+    },
+    {
+      "start": 5277.72,
+      "end": 5280.02,
+      "text": "کر بھی لے اور انڈیگل بھی نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5280.0,
+      "end": 5288.16,
+      "text": "this 191a is a barring class this is a barring class there is another barring class far stronger",
+      "language": "en"
+    },
+    {
+      "start": 5288.16,
+      "end": 5299.0,
+      "text": "than this one that is 239.5 this barring class does not bar the jurisdiction of a full court",
+      "language": "en"
+    },
+    {
+      "start": 5299.0,
+      "end": 5300.02,
+      "text": "this is",
+      "language": "en"
+    },
+    {
+      "start": 5300.0,
+      "end": 5307.14,
+      "text": "this is clear as it is now now the second submission my Lord as I submitted",
+      "language": "en"
+    },
+    {
+      "start": 5307.14,
+      "end": 5311.34,
+      "text": "that when we object to the hearing of these cases by the Honorable Bench we",
+      "language": "en"
+    },
+    {
+      "start": 5311.34,
+      "end": 5317.04,
+      "text": "refer to a juristic person as a legal entity now this Honorable Bench will be",
+      "language": "en"
+    },
+    {
+      "start": 5317.04,
+      "end": 5321.86,
+      "text": "determined the validity of the law",
+      "language": "en"
+    },
+    {
+      "start": 5320.0,
+      "end": 5331.76,
+      "text": "جس کے ساتھ اسٹیبلیشٹ ہوئی ہے۔ اب انتخاب کے مقابلے کو کام کریں گے کیونکہ",
+      "language": "ur"
+    },
+    {
+      "start": 5331.76,
+      "end": 5338.64,
+      "text": "آپ کہہ رہے تھے کہ کوئی مقابلہ نہیں ہے۔ ایک مقابلہ کیجئے۔",
+      "language": "ur"
+    },
+    {
+      "start": 5340.0,
+      "end": 5348.94,
+      "text": "of any member why not of any personal member of any member not as a",
+      "language": "ur"
+    },
+    {
+      "start": 5348.94,
+      "end": 5353.42,
+      "text": "constituent body میں constituent body کی بات کرتا ہوں incumbent کی بات",
+      "language": "ur"
+    },
+    {
+      "start": 5353.42,
+      "end": 5358.56,
+      "text": "نہیں کریں کہ آپ یہ کہیں کہ چونکہ یہ body creation of that",
+      "language": "ur"
+    },
+    {
+      "start": 5358.56,
+      "end": 5359.74,
+      "text": "therefore",
+      "language": "ur"
+    },
+    {
+      "start": 5360.0,
+      "end": 5366.74,
+      "text": "یہ صحیح نہیں ہے ایسا کہ میں نہیں کہہ رہا ہوں یہاں میں نہیں کہہ رہا ہوں یہ اس میں کیا آگاہی بات کی جاتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5366.74,
+      "end": 5374.02,
+      "text": "کیا انٹرسٹ کیا ہے اس میں نہیں انٹرسٹ آف ڈیس آنریبل آف میمبرز امید ہے کہ میں",
+      "language": "ur"
+    },
+    {
+      "start": 5374.02,
+      "end": 5379.96,
+      "text": "اپنے پر کامیونکیٹ نہیں ہوسکتا ہے اب دوسری بارہ جب کہ بات کررہے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5380.0,
+      "end": 5387.68,
+      "text": "the administration of justice we have a principle called the equality of arms that both parties",
+      "language": "en"
+    },
+    {
+      "start": 5387.68,
+      "end": 5394.02,
+      "text": "are treated equally now we trust your lordships that we will be treated equally but when it",
+      "language": "en"
+    },
+    {
+      "start": 5394.02,
+      "end": 5399.98,
+      "text": "comes to the constitution of the bench my opponent has a predominant",
+      "language": "en"
+    },
+    {
+      "start": 5400.0,
+      "end": 5404.84,
+      "text": "رول ان دی کونسٹیوشن آف دی پینچز ویل آئی ڈو نوٹ ہیف اینی رول",
+      "language": "ur"
+    },
+    {
+      "start": 5404.84,
+      "end": 5409.36,
+      "text": "پری ڈامننٹ رول کس کا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5409.36,
+      "end": 5410.72,
+      "text": "پیٹائیے نمبرز کتنے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5410.72,
+      "end": 5412.16,
+      "text": "پیٹائیے",
+      "language": "ur"
+    },
+    {
+      "start": 5412.16,
+      "end": 5416.1,
+      "text": "پیٹائیے",
+      "language": "ur"
+    },
+    {
+      "start": 5416.1,
+      "end": 5420.0,
+      "text": "پیٹائیے",
+      "language": "ur"
+    },
+    {
+      "start": 5420.0,
+      "end": 5421.0,
+      "text": "لیکن یہ بدیانتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5421.0,
+      "end": 5423.28,
+      "text": "اب میں بہترین طرح کہوں گا",
+      "language": "ur"
+    },
+    {
+      "start": 5423.28,
+      "end": 5425.66,
+      "text": "ہر بندہ آکر کہہ رہا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5425.66,
+      "end": 5427.96,
+      "text": "کتنے ممبرز ہیں اور کون کون ممبرز ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5427.96,
+      "end": 5429.14,
+      "text": "دونیسل کمیشن کے",
+      "language": "ur"
+    },
+    {
+      "start": 5429.14,
+      "end": 5431.96,
+      "text": "یہ کسی بار یہ برائی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5431.96,
+      "end": 5433.0,
+      "text": "میرے لارڈ",
+      "language": "ur"
+    },
+    {
+      "start": 5433.0,
+      "end": 5434.7,
+      "text": "کیوں آپ نے آپ کا برائی کیا",
+      "language": "ur"
+    },
+    {
+      "start": 5434.7,
+      "end": 5436.14,
+      "text": "یہ برائی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5436.14,
+      "end": 5437.52,
+      "text": "یہ برائی نہیں ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5437.52,
+      "end": 5439.86,
+      "text": "انٹرلوکیوٹری",
+      "language": "ur"
+    },
+    {
+      "start": 5440.0,
+      "end": 5443.74,
+      "text": "اور میں امید کرتا ہوں کہ وہ فلکورٹ کے لئے بات کریں گے",
+      "language": "ur"
+    },
+    {
+      "start": 5443.74,
+      "end": 5447.68,
+      "text": "کیونکہ پارلیمنٹ نے کلیٹوویزم کیا",
+      "language": "ur"
+    },
+    {
+      "start": 5447.68,
+      "end": 5449.1,
+      "text": "ممبرز کتنے ہیں کون کون ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5449.1,
+      "end": 5450.12,
+      "text": "ممبرز بتائیے",
+      "language": "ur"
+    },
+    {
+      "start": 5450.12,
+      "end": 5451.98,
+      "text": "ترین مہلو ترین",
+      "language": "ur"
+    },
+    {
+      "start": 5451.98,
+      "end": 5453.42,
+      "text": "لاؤ منسٹر",
+      "language": "ur"
+    },
+    {
+      "start": 5453.42,
+      "end": 5454.56,
+      "text": "ترین مہلو",
+      "language": "ur"
+    },
+    {
+      "start": 5454.56,
+      "end": 5456.0,
+      "text": "اہلے آپ سٹارٹ کیجئے",
+      "language": "ur"
+    },
+    {
+      "start": 5456.0,
+      "end": 5458.92,
+      "text": "جو جوڈیشن کمیشن ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5460.0,
+      "end": 5461.1,
+      "text": "175 میں پڑھ لیا",
+      "language": "ur"
+    },
+    {
+      "start": 5461.1,
+      "end": 5463.94,
+      "text": "ایک میری سبمیشن ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5463.94,
+      "end": 5466.3,
+      "text": "کہ ہم فل کوٹ کے سامنے کیوں جا رہے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5466.3,
+      "end": 5468.12,
+      "text": "because the substantial arguments",
+      "language": "ur"
+    },
+    {
+      "start": 5468.12,
+      "end": 5469.7,
+      "text": "will be difficult for us",
+      "language": "ur"
+    },
+    {
+      "start": 5469.7,
+      "end": 5471.22,
+      "text": "it will be very difficult for us",
+      "language": "ur"
+    },
+    {
+      "start": 5471.22,
+      "end": 5475.86,
+      "text": "I made it",
+      "language": "ur"
+    },
+    {
+      "start": 5475.86,
+      "end": 5477.42,
+      "text": "abundantly clear",
+      "language": "ur"
+    },
+    {
+      "start": 5477.42,
+      "end": 5480.0,
+      "text": "I made it abundantly",
+      "language": "ur"
+    },
+    {
+      "start": 5480.0,
+      "end": 5499.64,
+      "text": "ہماری تحمل کے ساتھ اور جتنی تحمل کے ساتھ بیٹے سن رہے ہیں کہ ہر",
+      "language": "ur"
+    },
+    {
+      "start": 5500.0,
+      "end": 5504.52,
+      "text": "اپنا معافی ضمیر لیکن اگر آ کے جو پوائنٹ پھر ہوتا ہے اسے پھر",
+      "language": "ur"
+    },
+    {
+      "start": 5504.52,
+      "end": 5509.62,
+      "text": "سکرپ کر جاتے ہیں. My Lord. My Lord. In in constitution of the",
+      "language": "ur"
+    },
+    {
+      "start": 5509.62,
+      "end": 5512.74,
+      "text": "benches. We have no no role. But آپ کے بات ہم سمجھ گئے آپ یہ کہنا",
+      "language": "ur"
+    },
+    {
+      "start": 5512.74,
+      "end": 5516.76,
+      "text": "چاہتے ہیں کہ دونوں کے پاس concurrent jurisdiction ہے. دونوں کے پاس",
+      "language": "ur"
+    },
+    {
+      "start": 5516.76,
+      "end": 5519.86,
+      "text": "concurrent. بہتر یہ ہے کہ اتنی بڑی amendment",
+      "language": "ur"
+    },
+    {
+      "start": 5520.0,
+      "end": 5525.96,
+      "text": "سیکنڈ ایڈی سکو بہتر آپ یہ سمجھتے ہیں کہ پرائیو پوریٹری ڈیمانڈ کرتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5525.96,
+      "end": 5530.7,
+      "text": "کہ اس کو yes and we will be requesting that all of you sit there. Thank you very",
+      "language": "ur"
+    },
+    {
+      "start": 5530.7,
+      "end": 5537.36,
+      "text": "much. And finally my lord, finally, finally. It is their case that these this",
+      "language": "ur"
+    },
+    {
+      "start": 5537.36,
+      "end": 5539.68,
+      "text": "amendment is the collective wisdom of the parliament.",
+      "language": "ur"
+    },
+    {
+      "start": 5560.0,
+      "end": 5573.94,
+      "text": "میری cp 47 ہے which is i think coming close by i will take about one hour i anticipate",
+      "language": "ur"
+    },
+    {
+      "start": 5580.0,
+      "end": 5587.68,
+      "text": "شاید ہمارے میمبر آجیے نا میری درخواست میرے چھوٹے بھائی سے بھی",
+      "language": "ur"
+    },
+    {
+      "start": 5587.68,
+      "end": 5592.72,
+      "text": "یہ وہ در بیٹھ کے کر لیں کچھ چیزیں کلیر ہو جائیں جو بہت سارے",
+      "language": "ur"
+    },
+    {
+      "start": 5592.72,
+      "end": 5597.4,
+      "text": "question ہے اور میرا یہ بھی request ہوگی کہ اس کو جتنی جلدی",
+      "language": "ur"
+    },
+    {
+      "start": 5597.4,
+      "end": 5601.52,
+      "text": "expedite کریں کیونکہ باہر",
+      "language": "ur"
+    },
+    {
+      "start": 5600.0,
+      "end": 5610.9,
+      "text": "ہم تو کسی نے لوئیر نے دس منٹ میں کمپلیٹ کرنا ہے جتنا کمپوزٹ",
+      "language": "ur"
+    },
+    {
+      "start": 5610.9,
+      "end": 5615.22,
+      "text": "ہوکے بھی ویل اپریشیٹ ڈاٹ لیکن ہمیں اگر تین دن وہ کوئی کرتے",
+      "language": "ur"
+    },
+    {
+      "start": 5615.22,
+      "end": 5618.3,
+      "text": "چاہتے ہیں آپ نے خود دیکھا ہے میرے اپن ٹو ہیر",
+      "language": "ur"
+    },
+    {
+      "start": 5620.0,
+      "end": 5622.34,
+      "text": "کچھ لگے گا آدھر وائز میں بھی ایک گھنٹے میں کمپلیٹ کریں",
+      "language": "ur"
+    },
+    {
+      "start": 5622.34,
+      "end": 5636.7,
+      "text": "سیریل نمبر میلورڈ آئیم فورٹی سیون",
+      "language": "ur"
+    },
+    {
+      "start": 5636.7,
+      "end": 5638.38,
+      "text": "which means that I am next",
+      "language": "ur"
+    },
+    {
+      "start": 5638.38,
+      "end": 5639.86,
+      "text": "and I request that I am heard",
+      "language": "ur"
+    },
+    {
+      "start": 5640.0,
+      "end": 5644.48,
+      "text": "نیکسٹ. ٹھیک ہے. چلیں شاید پرسوہ آپ.",
+      "language": "ur"
+    },
+    {
+      "start": 5650.0,
+      "end": 5655.0,
+      "text": "سنیے سپریم کورٹ روز دیسے دی لیگل پیٹیشن ہے بار کاؤنسل ایل ایکٹ",
+      "language": "ur"
+    },
+    {
+      "start": 5655.0,
+      "end": 5659.04,
+      "text": "رائٹ آف آرڈینس شوٹ بی گیوین ٹو دی سینئر. ہم نے حامد خان صاحب سے",
+      "language": "ur"
+    },
+    {
+      "start": 5659.04,
+      "end": 5661.2,
+      "text": "کہا تھا.",
+      "language": "ur"
+    },
+    {
+      "start": 5660.0,
+      "end": 5664.66,
+      "text": "گئے رائے گا سب ہمیشہ یاد کراتے ہیں مگر وہ ہوتا نہیں ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5664.66,
+      "end": 5673.96,
+      "text": "کراچی میں بھی بہت سارے دوست ہیں تو وہ پھر ایزی ہوتا",
+      "language": "ur"
+    },
+    {
+      "start": 5673.96,
+      "end": 5676.76,
+      "text": "ہے ہر کسی کو پتا ہے کہ لوڈمنٹ نمبر ہے اور کس نے",
+      "language": "ur"
+    },
+    {
+      "start": 5676.76,
+      "end": 5680.62,
+      "text": "کرنا کیا جاتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5680.0,
+      "end": 5683.98,
+      "text": "ہمیں کوئی ایشو نہیں ہے سینئورٹی پہ جانے کے لیے لیکن آپ",
+      "language": "ur"
+    },
+    {
+      "start": 5683.98,
+      "end": 5688.32,
+      "text": "آپس کے اگر ایک دوسرے کو کوئی دیکھیں آپس میں کوئی ہے تو آپ",
+      "language": "ur"
+    },
+    {
+      "start": 5688.32,
+      "end": 5691.7,
+      "text": "موقع دیں کوئی فرق نہیں پڑتا ہم نے تو سب کو سننا ہے خاجہ صاحب",
+      "language": "ur"
+    },
+    {
+      "start": 5691.7,
+      "end": 5692.74,
+      "text": "صبح تو خاجہ صاحب کو سننا ہے",
+      "language": "ur"
+    }
+  ],
+  "model": "faster-whisper-large-v3 (Kaggle GPU, languages limited to en/ur/ar)"
+}

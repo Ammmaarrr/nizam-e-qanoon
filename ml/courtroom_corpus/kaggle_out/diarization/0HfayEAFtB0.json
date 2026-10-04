@@ -1,0 +1,40 @@
+{
+  "video_id": "0HfayEAFtB0",
+  "turns": [
+    {
+      "start": 914.74034375,
+      "end": 967.20471875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 969.04409375,
+      "end": 1053.73971875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1054.3978437500002,
+      "end": 1098.05346875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1099.45409375,
+      "end": 1138.84034375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1139.38034375,
+      "end": 1145.3203437500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1151.5134687500001,
+      "end": 1172.43846875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1175.54346875,
+      "end": 1176.1509687500002,
+      "speaker_label": "SPEAKER_00"
+    }
+  ]
+}

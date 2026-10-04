@@ -1,0 +1,200 @@
+{
+  "video_id": "xVHE-F62J3M",
+  "turns": [
+    {
+      "start": 704.4778437500001,
+      "end": 717.99471875,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 721.6228437500001,
+      "end": 725.2509687500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 726.5334687500001,
+      "end": 729.30096875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 730.5834687500001,
+      "end": 731.68034375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 733.5872187500001,
+      "end": 738.0928437500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 739.4597187500001,
+      "end": 744.1340937500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 745.02846875,
+      "end": 759.7097187500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 761.0090937500001,
+      "end": 773.1084687500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 774.0534687500001,
+      "end": 781.59659375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 782.2378437500001,
+      "end": 784.4990937500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 785.0559687500001,
+      "end": 795.26534375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 796.0247187500001,
+      "end": 802.6228437500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 803.93909375,
+      "end": 818.97471875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 820.08846875,
+      "end": 832.20471875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 833.06534375,
+      "end": 840.62534375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 841.4184687500001,
+      "end": 852.3703437500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 853.87221875,
+      "end": 861.49971875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 861.5165937500001,
+      "end": 867.50721875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 868.5365937500001,
+      "end": 880.90596875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 882.3234687500001,
+      "end": 886.9978437500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 887.6728437500001,
+      "end": 901.4597187500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 901.98284375,
+      "end": 946.66784375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 947.41034375,
+      "end": 949.2834687500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 949.92471875,
+      "end": 982.0547187500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 983.0672187500002,
+      "end": 999.43596875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1000.8703437500001,
+      "end": 1020.0065937500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1020.49596875,
+      "end": 1038.3497187500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1039.1597187500001,
+      "end": 1120.27784375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1120.5815937500001,
+      "end": 1128.42846875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1129.3228437500002,
+      "end": 1140.2915937500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1141.89471875,
+      "end": 1142.9578437500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1143.00846875,
+      "end": 1143.05909375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1143.05909375,
+      "end": 1143.0928437500002,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 1143.0928437500002,
+      "end": 1143.58221875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1143.58221875,
+      "end": 1143.6328437500001,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 1144.2065937500001,
+      "end": 1144.8309687500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1150.88909375,
+      "end": 1155.1753437500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1155.7490937500002,
+      "end": 1157.7572187500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1156.7109687500001,
+      "end": 1157.77409375,
+      "speaker_label": "SPEAKER_01"
+    }
+  ]
+}

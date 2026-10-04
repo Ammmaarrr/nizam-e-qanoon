@@ -1,0 +1,380 @@
+{
+  "video_id": "ojsxEUy4p3s",
+  "turns": [
+    {
+      "start": 1019.82096875,
+      "end": 1019.83784375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1019.83784375,
+      "end": 1023.29721875,
+      "speaker_label": "SPEAKER_02"
+    },
+    {
+      "start": 1020.0234687500001,
+      "end": 1020.25971875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1023.29721875,
+      "end": 1027.00971875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1033.87784375,
+      "end": 1039.5984687500002,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1041.9609687500001,
+      "end": 1070.2603437500002,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1070.44596875,
+      "end": 1083.70971875,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1083.70971875,
+      "end": 1083.9290937500002,
+      "speaker_label": "SPEAKER_02"
+    },
+    {
+      "start": 1083.9290937500002,
+      "end": 1083.96284375,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1083.96284375,
+      "end": 1084.0472187500002,
+      "speaker_label": "SPEAKER_02"
+    },
+    {
+      "start": 1084.0472187500002,
+      "end": 1085.4140937500001,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1085.4140937500001,
+      "end": 1086.52784375,
+      "speaker_label": "SPEAKER_02"
+    },
+    {
+      "start": 1086.52784375,
+      "end": 1086.5447187500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1086.5447187500001,
+      "end": 1086.5953437500002,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1087.37159375,
+      "end": 1089.1097187500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1100.83784375,
+      "end": 1101.98534375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1103.1665937500002,
+      "end": 1116.1265937500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1116.9703437500002,
+      "end": 1129.7278437500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1130.7234687500002,
+      "end": 1202.35784375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1203.52221875,
+      "end": 1234.6397187500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1235.14596875,
+      "end": 1240.61346875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1241.20409375,
+      "end": 1261.1334687500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1261.2009687500001,
+      "end": 1291.96409375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1292.7065937500001,
+      "end": 1351.0772187500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1351.7015937500003,
+      "end": 1405.3640937500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1405.9040937500001,
+      "end": 1442.59034375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1443.6197187500002,
+      "end": 1459.29659375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1460.0390937500001,
+      "end": 1485.2840937500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1485.73971875,
+      "end": 1501.9903437500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1502.20971875,
+      "end": 1513.3472187500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1514.2415937500002,
+      "end": 1547.62034375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1547.7384687500003,
+      "end": 1550.8097187500002,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1553.39159375,
+      "end": 1554.10034375,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1554.7415937500002,
+      "end": 1561.0359687500002,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1561.6097187500002,
+      "end": 1562.2847187500001,
+      "speaker_label": "SPEAKER_02"
+    },
+    {
+      "start": 1564.76534375,
+      "end": 1567.9715937500002,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1567.9715937500002,
+      "end": 1568.56221875,
+      "speaker_label": "SPEAKER_02"
+    },
+    {
+      "start": 1568.56221875,
+      "end": 1568.6803437500002,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1570.11471875,
+      "end": 1570.26659375,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 1573.3209687500002,
+      "end": 1599.9665937500001,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 1600.91159375,
+      "end": 1652.6503437500003,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 1653.37596875,
+      "end": 1773.4922187500001,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 1774.30221875,
+      "end": 1798.78784375,
+      "speaker_label": "SPEAKER_01"
+    },
+    {
+      "start": 1800.5597187500002,
+      "end": 1802.02784375,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1803.0572187500002,
+      "end": 1804.0359687500002,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1804.0359687500002,
+      "end": 1804.8965937500002,
+      "speaker_label": "SPEAKER_02"
+    },
+    {
+      "start": 1805.3015937500002,
+      "end": 1806.0103437500002,
+      "speaker_label": "SPEAKER_02"
+    },
+    {
+      "start": 1808.1534687500002,
+      "end": 1819.1390937500003,
+      "speaker_label": "SPEAKER_02"
+    },
+    {
+      "start": 1820.0503437500001,
+      "end": 1821.0290937500001,
+      "speaker_label": "SPEAKER_02"
+    },
+    {
+      "start": 1821.0290937500001,
+      "end": 1837.4822187500001,
+      "speaker_label": "SPEAKER_03"
+    },
+    {
+      "start": 1827.74534375,
+      "end": 1828.2009687500001,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1839.42284375,
+      "end": 1840.0978437500003,
+      "speaker_label": "SPEAKER_03"
+    },
+    {
+      "start": 1840.0978437500003,
+      "end": 1840.1822187500002,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1840.1822187500002,
+      "end": 1841.0597187500002,
+      "speaker_label": "SPEAKER_02"
+    },
+    {
+      "start": 1840.26659375,
+      "end": 1840.3003437500001,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1840.3003437500001,
+      "end": 1840.3172187500002,
+      "speaker_label": "SPEAKER_03"
+    },
+    {
+      "start": 1840.3172187500002,
+      "end": 1840.40159375,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1841.0597187500002,
+      "end": 1849.0247187500001,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1851.8259687500001,
+      "end": 1920.4565937500001,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1896.8653437500002,
+      "end": 1896.9665937500001,
+      "speaker_label": "SPEAKER_02"
+    },
+    {
+      "start": 1897.0340937500002,
+      "end": 1897.21971875,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 1921.9922187500001,
+      "end": 1939.6603437500003,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1940.3690937500003,
+      "end": 1945.5328437500002,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 1946.15721875,
+      "end": 2019.7828437500002,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 2020.5422187500003,
+      "end": 2062.62846875,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 2063.3709687500004,
+      "end": 2071.3359687500006,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 2072.2809687500003,
+      "end": 2156.82471875,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 2158.49534375,
+      "end": 2181.6140937500004,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 2182.2722187500003,
+      "end": 2200.1934687500006,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 2200.68284375,
+      "end": 2228.29034375,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 2228.9822187500004,
+      "end": 2251.5947187500005,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 2254.76721875,
+      "end": 2261.7197187500005,
+      "speaker_label": "SPEAKER_04"
+    },
+    {
+      "start": 2260.90971875,
+      "end": 2260.9772187500002,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 2261.02784375,
+      "end": 2262.10784375,
+      "speaker_label": "SPEAKER_00"
+    },
+    {
+      "start": 2262.10784375,
+      "end": 2262.1247187500003,
+      "speaker_label": "SPEAKER_04"
+    }
+  ]
+}

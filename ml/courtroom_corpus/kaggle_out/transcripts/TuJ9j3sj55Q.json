@@ -1,0 +1,7511 @@
+{
+  "video_id": "TuJ9j3sj55Q",
+  "detected_languages": [
+    "ar",
+    "en",
+    "ur"
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 29.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 20.0,
+      "end": 49.980000000000004,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 40.0,
+      "end": 69.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 60.0,
+      "end": 89.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 80.0,
+      "end": 109.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 100.0,
+      "end": 129.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 120.0,
+      "end": 149.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 140.0,
+      "end": 169.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 160.0,
+      "end": 189.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 180.0,
+      "end": 209.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 200.0,
+      "end": 229.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 220.0,
+      "end": 249.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 240.0,
+      "end": 269.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 260.0,
+      "end": 289.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 280.0,
+      "end": 309.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 300.0,
+      "end": 329.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 320.0,
+      "end": 349.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 340.0,
+      "end": 369.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 360.0,
+      "end": 389.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 380.0,
+      "end": 409.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 400.0,
+      "end": 429.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 420.0,
+      "end": 449.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 440.0,
+      "end": 469.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 460.0,
+      "end": 489.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 480.0,
+      "end": 509.98,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 500.0,
+      "end": 519.8,
+      "text": "I seek your permission to commence the proceedings.",
+      "language": "en"
+    },
+    {
+      "start": 520.0,
+      "end": 540.0,
+      "text": "the opening ceremony of the new judiciary. Now I request Kari Iftikhar Ali Mohsin to recite few verses from the Holy Quran.",
+      "language": "en"
+    },
+    {
+      "start": 540.0,
+      "end": 550.44,
+      "text": "A'udhu Billahi Minash Shaitanir Rajeem",
+      "language": "en"
+    },
+    {
+      "start": 550.44,
+      "end": 559.98,
+      "text": "Bismillahir Rahmanir Raheem",
+      "language": "en"
+    },
+    {
+      "start": 560.0,
+      "end": 589.98,
+      "text": "Surah Al-Fatihah",
+      "language": "en"
+    },
+    {
+      "start": 580.0,
+      "end": 599.98,
+      "text": "كنوا قوامين لله شهداء",
+      "language": "ar"
+    },
+    {
+      "start": 600.0,
+      "end": 605.82,
+      "text": "بالقسط",
+      "language": "ar"
+    },
+    {
+      "start": 605.82,
+      "end": 620.0,
+      "text": "ولا يجري من لكم شنان قوم عظيم",
+      "language": "ar"
+    },
+    {
+      "start": 620.0,
+      "end": 627.68,
+      "text": "ألا تعدلوا",
+      "language": "ar"
+    },
+    {
+      "start": 627.68,
+      "end": 640.0,
+      "text": "اعدلوا هما أقرب للتقوى والتقوى",
+      "language": "ar"
+    },
+    {
+      "start": 640.0,
+      "end": 660.0,
+      "text": "إن الله خبير بما تعمل",
+      "language": "ar"
+    },
+    {
+      "start": 660.0,
+      "end": 675.8,
+      "text": "صدق اللہ العظیم",
+      "language": "ur"
+    },
+    {
+      "start": 675.8,
+      "end": 678.94,
+      "text": "اللہ کے نام سے شروع",
+      "language": "ur"
+    },
+    {
+      "start": 680.0,
+      "end": 682.92,
+      "text": "جو بڑا مہربان نہائیت رحم فرمانے والا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 682.92,
+      "end": 685.76,
+      "text": "ارشاد باری طالع ہے",
+      "language": "ur"
+    },
+    {
+      "start": 685.76,
+      "end": 688.06,
+      "text": "اے ایمان والو",
+      "language": "ur"
+    },
+    {
+      "start": 688.06,
+      "end": 691.92,
+      "text": "تم اللہ کی خاطر حق پر قائم ہو جاؤ",
+      "language": "ur"
+    },
+    {
+      "start": 691.92,
+      "end": 697.12,
+      "text": "راستی اور انصاف کے ساتھ گواہی دینے والے بن جاؤ",
+      "language": "ur"
+    },
+    {
+      "start": 697.12,
+      "end": 699.94,
+      "text": "کسی قوم کی دشمنی",
+      "language": "ur"
+    },
+    {
+      "start": 700.0,
+      "end": 702.62,
+      "text": "تمہیں عدل سے نہ پھیر دیں",
+      "language": "ur"
+    },
+    {
+      "start": 702.62,
+      "end": 704.68,
+      "text": "عدل کیا کرو",
+      "language": "ur"
+    },
+    {
+      "start": 704.68,
+      "end": 707.86,
+      "text": "جو پریزگاری کے زیادہ قریب ہے",
+      "language": "ur"
+    },
+    {
+      "start": 707.86,
+      "end": 711.1,
+      "text": "اور اللہ تعالیٰ سے ڈرتے رہو",
+      "language": "ur"
+    },
+    {
+      "start": 711.1,
+      "end": 712.8,
+      "text": "یقین مانو",
+      "language": "ur"
+    },
+    {
+      "start": 712.8,
+      "end": 714.58,
+      "text": "کہ اللہ تعالیٰ",
+      "language": "ur"
+    },
+    {
+      "start": 714.58,
+      "end": 716.78,
+      "text": "تمہارے آمال سے باقبر ہے",
+      "language": "ur"
+    },
+    {
+      "start": 716.78,
+      "end": 718.26,
+      "text": "وآخر دعوانا",
+      "language": "ur"
+    },
+    {
+      "start": 718.26,
+      "end": 719.92,
+      "text": "الحمدللہ رب العالمين",
+      "language": "ur"
+    },
+    {
+      "start": 720.0,
+      "end": 721.4,
+      "text": "جزاکاللہ",
+      "language": "ur"
+    },
+    {
+      "start": 721.4,
+      "end": 726.0,
+      "text": "جزاکاللہ",
+      "language": "ur"
+    },
+    {
+      "start": 726.0,
+      "end": 727.6,
+      "text": "میں اب",
+      "language": "ur"
+    },
+    {
+      "start": 727.6,
+      "end": 730.42,
+      "text": "منصور اسمان آوان",
+      "language": "ur"
+    },
+    {
+      "start": 730.42,
+      "end": 731.78,
+      "text": "پاکستان کی ایٹرنی جنرل",
+      "language": "ur"
+    },
+    {
+      "start": 731.78,
+      "end": 732.4,
+      "text": "پاکستان کی ایٹرنی جنرل",
+      "language": "ur"
+    },
+    {
+      "start": 732.4,
+      "end": 733.02,
+      "text": "پاکستان کی ایٹرنی جنرل",
+      "language": "ur"
+    },
+    {
+      "start": 740.0,
+      "end": 748.0,
+      "text": "Honourable Chief Justice, Mr. Justice Qazi Faiz Issa, Honourable Judges of the Supreme",
+      "language": "en"
+    },
+    {
+      "start": 748.0,
+      "end": 754.7,
+      "text": "Court, Mr. Farooq H. Naik, Vice Chairman, Pakistan Bar Council, Mr. Shahzad Shaukat,",
+      "language": "en"
+    },
+    {
+      "start": 755.06,
+      "end": 759.98,
+      "text": "President, Supreme Court Bar Association, worthy members of the Bar, ladies and gentlemen.",
+      "language": "en"
+    },
+    {
+      "start": 760.0,
+      "end": 770.0,
+      "text": "The commencement of each judicial year is not only an opportunity to reaffirm our commitment and resolve to play a positive role in the justice system,",
+      "language": "en"
+    },
+    {
+      "start": 770.0,
+      "end": 774.0,
+      "text": "but also a chance to reflect on and learn from our history.",
+      "language": "en"
+    },
+    {
+      "start": 774.0,
+      "end": 780.0,
+      "text": "In the past 77 years, our justice system has expanded vastly,",
+      "language": "en"
+    },
+    {
+      "start": 780.0,
+      "end": 785.0,
+      "text": "into a network of courts and tribunals across the length and breadth of this country,",
+      "language": "en"
+    },
+    {
+      "start": 785.0,
+      "end": 789.0,
+      "text": "comprising a variety of general and specialized courts,",
+      "language": "en"
+    },
+    {
+      "start": 789.0,
+      "end": 794.0,
+      "text": "having original and appellate jurisdictions working under the supervision of the high courts.",
+      "language": "en"
+    },
+    {
+      "start": 794.0,
+      "end": 800.0,
+      "text": "Dispensing justice with thinly spread resources is no small challenge.",
+      "language": "en"
+    },
+    {
+      "start": 800.0,
+      "end": 807.68,
+      "text": "قرآن میں ایک بہت زیادہ ریتو انسٹیٹیوشن of new cases is no different i must re-emphasize",
+      "language": "ur"
+    },
+    {
+      "start": 807.68,
+      "end": 814.24,
+      "text": "what i said on this occasion a year ago at the core of this complex machine that is our justice",
+      "language": "ur"
+    },
+    {
+      "start": 814.24,
+      "end": 819.92,
+      "text": "judicial system is the ordinary litigant who knocks the doors of justice hoping for a fair",
+      "language": "ur"
+    },
+    {
+      "start": 820.0,
+      "end": 823.7,
+      "text": "just and equitable resolution of disputes in accordance with law.",
+      "language": "ur"
+    },
+    {
+      "start": 824.74,
+      "end": 831.3,
+      "text": "Each time a litigant loses that hope is an indictment on each of us as actors in the justice system.",
+      "language": "ur"
+    },
+    {
+      "start": 831.9,
+      "end": 837.58,
+      "text": "I can confidently say that nothing dampens the litigant's hope in our justice system",
+      "language": "ur"
+    },
+    {
+      "start": 837.58,
+      "end": 840.14,
+      "text": "than the delay in conclusive resolution of the case.",
+      "language": "ur"
+    },
+    {
+      "start": 840.0,
+      "end": 845.66,
+      "text": "litigation. This is especially true in criminal matters where lives and liberties are most at",
+      "language": "en"
+    },
+    {
+      "start": 845.66,
+      "end": 852.16,
+      "text": "stake. Victims and persons accused of criminal offences wait for years, sometimes decades,",
+      "language": "en"
+    },
+    {
+      "start": 852.36,
+      "end": 858.72,
+      "text": "for their day in court. Tragic is the only word that comes to mind when an innocent accused is",
+      "language": "en"
+    },
+    {
+      "start": 858.72,
+      "end": 859.9200000000001,
+      "text": "released after vesting.",
+      "language": "en"
+    },
+    {
+      "start": 860.0,
+      "end": 861.16,
+      "text": "ڈیکیڈز بہنڈ باز",
+      "language": "ur"
+    },
+    {
+      "start": 861.16,
+      "end": 864.16,
+      "text": "یہ کچھ نہیں بہتر بہتر",
+      "language": "ur"
+    },
+    {
+      "start": 864.16,
+      "end": 865.36,
+      "text": "کہ ایک ریسنٹ ججمنٹ",
+      "language": "ur"
+    },
+    {
+      "start": 865.36,
+      "end": 868.36,
+      "text": "جسے جمال خان مندخیل",
+      "language": "ur"
+    },
+    {
+      "start": 868.36,
+      "end": 869.28,
+      "text": "جمال خان مندخیل تیٹلڈ",
+      "language": "ur"
+    },
+    {
+      "start": 869.28,
+      "end": 870.76,
+      "text": "غلام شبیر ورسد اسٹیٹ",
+      "language": "ur"
+    },
+    {
+      "start": 870.76,
+      "end": 872.68,
+      "text": "اس کے پیٹیشنر",
+      "language": "ur"
+    },
+    {
+      "start": 872.68,
+      "end": 875.14,
+      "text": "34 سال پہلے بیٹھا",
+      "language": "ur"
+    },
+    {
+      "start": 875.14,
+      "end": 876.36,
+      "text": "اس کے پیٹیشنر",
+      "language": "ur"
+    },
+    {
+      "start": 876.36,
+      "end": 877.36,
+      "text": "اس کے پیٹیشنر",
+      "language": "ur"
+    },
+    {
+      "start": 877.36,
+      "end": 878.02,
+      "text": "اس کے پیٹیشنر",
+      "language": "ur"
+    },
+    {
+      "start": 878.02,
+      "end": 880.0,
+      "text": "اس کے پیٹیشنر",
+      "language": "ur"
+    },
+    {
+      "start": 880.0,
+      "end": 885.0,
+      "text": "اس کے بعد انیس سال علامات ن menor TWO پروڑنے آیا تھا۔",
+      "language": "ur"
+    },
+    {
+      "start": 885.0,
+      "end": 890.0,
+      "text": "اسی دونارا جانا یہاں سے notre پروڑنا نکل کی Recht ugly pe soccer کا س finans of a 6 أپیل پیل香港.",
+      "language": "ur"
+    },
+    {
+      "start": 890.0,
+      "end": 894.0,
+      "text": "سکھایا ہے کہ انہوں نے پاچھنے کو نکلنے کے بعد جسوں نمبر نئے идеا۔",
+      "language": "ur"
+    },
+    {
+      "start": 894.0,
+      "end": 901.14,
+      "text": "لہی طور پر پاچھنے نے ہمارے لندگا برقمی demiسم سسٹم میں ایسی 34 ہی دو ساہی وترد قرائمی عمل کرنے والا کہ연 wr",
+      "language": "ur"
+    },
+    {
+      "start": 900.0,
+      "end": 905.1,
+      "text": "the human experience of a death row inmate waiting execution of sentence is",
+      "language": "en"
+    },
+    {
+      "start": 905.1,
+      "end": 911.22,
+      "text": "described in the above-mentioned judgment as follows it is a fact that till date",
+      "language": "en"
+    },
+    {
+      "start": 911.22,
+      "end": 915.78,
+      "text": "the petitioner has served out a sentence of more than 34 years without earning",
+      "language": "en"
+    },
+    {
+      "start": 915.78,
+      "end": 922.02,
+      "text": "remissions out of which he remained incarcerated in death cell",
+      "language": "en"
+    },
+    {
+      "start": 920.0,
+      "end": 925.96,
+      "text": "for about 24 years. If remissions are counted, his detention may come to almost 40 years.",
+      "language": "en"
+    },
+    {
+      "start": 926.76,
+      "end": 931.54,
+      "text": "The living conditions in death cell are miserable and altogether different from the living conditions",
+      "language": "en"
+    },
+    {
+      "start": 931.54,
+      "end": 937.5,
+      "text": "of other prisoners, including lifers. In death cell, the convict is under a strict supervision,",
+      "language": "en"
+    },
+    {
+      "start": 937.74,
+      "end": 939.26,
+      "text": "surveillance, and is isolated.",
+      "language": "en"
+    },
+    {
+      "start": 940.0,
+      "end": 946.0,
+      "text": "ایک فتح کے پیشنر کے باقی ساکھوں کے باقی تکمیمیات کے محصول کے فتح ایک سیٹھر کا مقصد تیاری کیا ہے۔",
+      "language": "ur"
+    },
+    {
+      "start": 946.0,
+      "end": 954.0,
+      "text": "جس میں سبارے فتح کے پیسے کے ساتھ جمع کامیاب کرنا ہے جو ان کے اپنے پیشنروں کے پر تکمیمیات کرتی ہے۔",
+      "language": "ur"
+    },
+    {
+      "start": 954.0,
+      "end": 960.0,
+      "text": "وہ جوہر میں دو سال فتح کے پر اٹھا رہا ہے، لیکن ہماری دوست کے لیے صرف مقصد تکمیمیات کیا ہے۔",
+      "language": "ur"
+    },
+    {
+      "start": 960.0,
+      "end": 980.0,
+      "text": "موسیقی",
+      "language": "ur"
+    },
+    {
+      "start": 980.0,
+      "end": 985.08,
+      "text": "جو ایسی حدیث میں بہترین احساسات اور انگیزی کرتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 985.08,
+      "end": 988.52,
+      "text": "یہ نہیں صرف پریزنر جو سفر کرتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 988.52,
+      "end": 989.48,
+      "text": "یہ ایسی فیملی بھی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 989.48,
+      "end": 992.32,
+      "text": "جو منٹل ٹورچر کے طور پر پینلٹی کرتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 992.32,
+      "end": 995.24,
+      "text": "جبکہ انہوں نے انکارسیری کرنے کے لئے",
+      "language": "ur"
+    },
+    {
+      "start": 995.24,
+      "end": 998.8,
+      "text": "بہترین حدیثوں میں ہم نے دیکھا کہ",
+      "language": "ur"
+    },
+    {
+      "start": 998.8,
+      "end": 1000.0,
+      "text": "بعد کنفرمیشن",
+      "language": "ur"
+    },
+    {
+      "start": 1000.0,
+      "end": 1020.0,
+      "text": "مجرم مجرم مجرم مجرم مجرم",
+      "language": "ur"
+    },
+    {
+      "start": 1020.0,
+      "end": 1040.0,
+      "text": "مجھے",
+      "language": "ur"
+    },
+    {
+      "start": 1040.0,
+      "end": 1046.4,
+      "text": "be treated inhumanly by keeping them in death cell for long, unlimited period of time.",
+      "language": "en"
+    },
+    {
+      "start": 1046.4,
+      "end": 1052.42,
+      "text": "All prisoners living in death cell are not only deprived of their constitutional rights,",
+      "language": "en"
+    },
+    {
+      "start": 1052.42,
+      "end": 1055.54,
+      "text": "but they also live under mental stress.",
+      "language": "en"
+    },
+    {
+      "start": 1055.54,
+      "end": 1060.0,
+      "text": "Once the judgment attains finality, it must be implemented and executed at the earliest.",
+      "language": "en"
+    },
+    {
+      "start": 1060.0,
+      "end": 1068.0,
+      "text": "The observations made by Mr. Justice Mandokhel clearly point to a problem that is systemic, pervasive, and unconscionable.",
+      "language": "en"
+    },
+    {
+      "start": 1069.0,
+      "end": 1075.0,
+      "text": "If the wheels of justice turn so slow that they grind away an entire lifetime, we must introspect.",
+      "language": "en"
+    },
+    {
+      "start": 1076.0,
+      "end": 1080.0,
+      "text": "In addition to the consequences produced by delays in our criminal justice system,",
+      "language": "en"
+    },
+    {
+      "start": 1080.0,
+      "end": 1085.48,
+      "text": "سسٹم ہمیں بھی اپنے سوال جسٹس سسٹم میں دلائیوں کو اطلاع کرنا چاہئے۔ سوال لٹیگیشن",
+      "language": "ur"
+    },
+    {
+      "start": 1085.48,
+      "end": 1091.44,
+      "text": "سوال کمیرشل اور یا سوشل ڈسپیوٹس، کبھی بھی انمیٹیز",
+      "language": "ur"
+    },
+    {
+      "start": 1091.44,
+      "end": 1097.42,
+      "text": "جو انمیسیسری طور پر دلائیوں کی وجہ سے دلائی ہیں۔ یہ سوشل اور",
+      "language": "ur"
+    },
+    {
+      "start": 1097.42,
+      "end": 1098.4,
+      "text": "ایکانومک کوہیشن کی ضرورت کرتا ہے۔",
+      "language": "ur"
+    },
+    {
+      "start": 1120.0,
+      "end": 1124.32,
+      "text": "پینڈنسی لیکن اس نمبر کو عطا کرنے کے لئے۔ یہ بیان ہے کہ اسی طرح بہت سیدھا کہاں",
+      "language": "ur"
+    },
+    {
+      "start": 1124.32,
+      "end": 1129.02,
+      "text": "نہیں یہی ہے۔ بلکہ یہاں اپنے آپ کو افرادی سورج کے قابل پر آسمانی",
+      "language": "ur"
+    },
+    {
+      "start": 1129.02,
+      "end": 1132.62,
+      "text": "کرنے کے لئے افرادی سورج کی اثری سیدھا کر سکتے ہیں۔",
+      "language": "ur"
+    },
+    {
+      "start": 1132.62,
+      "end": 1136.74,
+      "text": "اس قانون میں پینڈنسی جو اکیسی طور پر پلانا، یہاں دکھونا چاہتی ہے کہ",
+      "language": "ur"
+    },
+    {
+      "start": 1136.74,
+      "end": 1141.94,
+      "text": "مقامات پرمانے دینے کے لئے محسوس ہوئے ہیں۔",
+      "language": "ur"
+    },
+    {
+      "start": 1140.0,
+      "end": 1147.0,
+      "text": "It is perhaps time to go back to the drawing board, identify bottlenecks and target them specifically.",
+      "language": "en"
+    },
+    {
+      "start": 1147.0,
+      "end": 1151.0,
+      "text": "This will, of course, require a combined effort from the bar and the bench.",
+      "language": "en"
+    },
+    {
+      "start": 1151.0,
+      "end": 1160.0,
+      "text": "We must also look at the tools available to us with the developments in information and communication systems and technologies.",
+      "language": "en"
+    },
+    {
+      "start": 1160.0,
+      "end": 1162.4,
+      "text": "ہم نے ابھی تکنولوجی کی افرادی کا استعمال کیا ہوا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 1162.4,
+      "end": 1166.24,
+      "text": "کامسل کو دوران میں ریٹو لنک سے مقابلہ کرنے کے لئے کامسل کے ساتھ محصول کرنے کے لئے",
+      "language": "ur"
+    },
+    {
+      "start": 1166.24,
+      "end": 1171.76,
+      "text": "مقابلے ہیں۔ لیکن تکنولوجی ہمیں دوسرے موقعوں میں بھی سا سکتا ہے۔ ہم",
+      "language": "ur"
+    },
+    {
+      "start": 1171.76,
+      "end": 1175.44,
+      "text": "تکنولوجی کو استعمال کے لئے استعمال کرسکتے ہیں اور حصہ نماز سیسٹمز کو افرادی",
+      "language": "ur"
+    },
+    {
+      "start": 1175.44,
+      "end": 1181.9,
+      "text": "تواٹومیٹ ایڈمنسٹریٹیف ٹاسکس اسسس شیڈیولنگ اور آرہا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 1180.0,
+      "end": 1184.06,
+      "text": "ریل ٹائم اپ ڈیٹس ٹو لٹیکنٹس ادیشنلی کوٹس اراؤنڈ",
+      "language": "ur"
+    },
+    {
+      "start": 1184.06,
+      "end": 1187.5,
+      "text": "گلوب آر موڈنگ ٹو ورڈز الیکٹرونک فائلنگ ٹکنالوجی",
+      "language": "ur"
+    },
+    {
+      "start": 1187.5,
+      "end": 1191.38,
+      "text": "کین آل سو بی یوزڈ ٹو ڈیجٹائز کیس ریکارڈز میکنگ",
+      "language": "ur"
+    },
+    {
+      "start": 1191.38,
+      "end": 1193.72,
+      "text": "ڈیم مور اکسیسیبل ٹو کاؤنسل اینڈ لٹیکنٹس",
+      "language": "ur"
+    },
+    {
+      "start": 1193.72,
+      "end": 1195.76,
+      "text": "ویڈاؤٹ ریکوائرنگ فیزیکل پریزنس",
+      "language": "ur"
+    },
+    {
+      "start": 1195.76,
+      "end": 1198.64,
+      "text": "ڈیز آ جس سم آف دے ویز انوچ",
+      "language": "ur"
+    },
+    {
+      "start": 1198.64,
+      "end": 1200.0,
+      "text": "وی کن بگن ٹو یوز ٹکنالوجی",
+      "language": "ur"
+    },
+    {
+      "start": 1200.0,
+      "end": 1204.0,
+      "text": "to make justice at the apex level more accessible and efficient.",
+      "language": "en"
+    },
+    {
+      "start": 1204.0,
+      "end": 1209.0,
+      "text": "We must not resist the benefits that technology can bring to our judicial system.",
+      "language": "en"
+    },
+    {
+      "start": 1209.0,
+      "end": 1213.0,
+      "text": "With the commencement of this judicial year,",
+      "language": "en"
+    },
+    {
+      "start": 1213.0,
+      "end": 1217.0,
+      "text": "it is my earnest hope that with reinvigorated resolve,",
+      "language": "en"
+    },
+    {
+      "start": 1217.0,
+      "end": 1220.0,
+      "text": "we will all work collectively towards a more efficient justice system.",
+      "language": "en"
+    },
+    {
+      "start": 1220.0,
+      "end": 1230.2,
+      "text": "and accessible Supreme Court for the litigants thank you thank you I now",
+      "language": "en"
+    },
+    {
+      "start": 1230.2,
+      "end": 1236.18,
+      "text": "request mr. Farooq Hamid Naik vice chairman Pakistan Bar Council for his",
+      "language": "en"
+    },
+    {
+      "start": 1236.18,
+      "end": 1238.56,
+      "text": "address",
+      "language": "en"
+    },
+    {
+      "start": 1238.56,
+      "end": 1241.92,
+      "text": "this will are",
+      "language": "en"
+    },
+    {
+      "start": 1240.0,
+      "end": 1260.0,
+      "text": "Honorable Chief Justice of Pakistan, Mr. Justice Qazi Faiz Issa, esteemed judges of Supreme Court, Mr. Mansoor Usman Awan, Leonard Attorney General for Pakistan, Mr. Shehzad Shaukat, President of the Supreme Court Bar Association, respected...",
+      "language": "en"
+    },
+    {
+      "start": 1260.0,
+      "end": 1266.4,
+      "text": "members of bar councils my fellow colleagues from legal fraternity respected members of press",
+      "language": "en"
+    },
+    {
+      "start": 1266.4,
+      "end": 1274.0,
+      "text": "assalamu alaikum it is both a profound honor and a significant responsibility to stand before this",
+      "language": "en"
+    },
+    {
+      "start": 1274.0,
+      "end": 1280.0,
+      "text": "august gathering as elected vice chairman of pakistan bar council today marks the big",
+      "language": "en"
+    },
+    {
+      "start": 1280.0,
+      "end": 1285.1,
+      "text": "of a new judicial year a time for reflection on achievement and challenges",
+      "language": "en"
+    },
+    {
+      "start": 1285.1,
+      "end": 1291.28,
+      "text": "of the past year and a moment to set our sights on the road ahead Pakistan Bar",
+      "language": "en"
+    },
+    {
+      "start": 1291.28,
+      "end": 1295.54,
+      "text": "Council has always been committed to upholding rule of law defending rights",
+      "language": "en"
+    },
+    {
+      "start": 1295.54,
+      "end": 1301.56,
+      "text": "of people and ensuring that justice is served without fear or favor",
+      "language": "en"
+    },
+    {
+      "start": 1300.0,
+      "end": 1320.14,
+      "text": "As we embark on this new journey, I am reminded of the weight of the responsibilities that lie upon our shoulders as custodians of legal system. Opening of judicial year is always a time for pause, reflection and recommitment to doing better. This opening is full of hope, promise and expectation.",
+      "language": "en"
+    },
+    {
+      "start": 1320.0,
+      "end": 1325.56,
+      "text": "of litigants for justice. It is also one in which obligation of court to",
+      "language": "en"
+    },
+    {
+      "start": 1325.56,
+      "end": 1330.74,
+      "text": "effectively discharge its mandate is put to test. Therefore, we look forward to the",
+      "language": "en"
+    },
+    {
+      "start": 1330.74,
+      "end": 1335.36,
+      "text": "year ahead. We find ourselves in the midst of a paradigm shift with demands",
+      "language": "en"
+    },
+    {
+      "start": 1335.36,
+      "end": 1341.06,
+      "text": "for justice, thus capacity of courts to adequately address them.",
+      "language": "en"
+    },
+    {
+      "start": 1340.0,
+      "end": 1347.8,
+      "text": "Last year was an extremely intense year for Supreme Court, both as regards judicial proceedings as well as increasing institution of cases.",
+      "language": "en"
+    },
+    {
+      "start": 1348.46,
+      "end": 1353.98,
+      "text": "Both required increasing number of judges of Supreme Court to overcome problems of pendency of cases.",
+      "language": "en"
+    },
+    {
+      "start": 1354.62,
+      "end": 1358.78,
+      "text": "However, last year has been one of both triumph and tribulation for judiciary.",
+      "language": "en"
+    },
+    {
+      "start": 1358.78,
+      "end": 1388.76,
+      "text": "We have seen a...",
+      "language": "en"
+    },
+    {
+      "start": 1360.0,
+      "end": 1365.76,
+      "text": "courts render decisions on cases of immense national importance upholding constitution",
+      "language": "en"
+    },
+    {
+      "start": 1365.76,
+      "end": 1372.4,
+      "text": "and reinforcing principles of justice and equity our judiciary has continued to be beacon of hope",
+      "language": "en"
+    },
+    {
+      "start": 1372.4,
+      "end": 1376.32,
+      "text": "for the oppressed and marginalized ensuring that their voices are heard",
+      "language": "en"
+    },
+    {
+      "start": 1376.32,
+      "end": 1380.0,
+      "text": "and their rights are protected however you also feel",
+      "language": "en"
+    },
+    {
+      "start": 1380.0,
+      "end": 1386.04,
+      "text": "significant challenges, judiciary has been at center of intense scrutiny, with its decisions",
+      "language": "en"
+    },
+    {
+      "start": 1386.04,
+      "end": 1392.0,
+      "text": "being debated not just within the halls of justice, but across the nation. Exercise of",
+      "language": "en"
+    },
+    {
+      "start": 1392.0,
+      "end": 1398.12,
+      "text": "Article 184.3 of Constitution has particularly drawn attention, raising questions about its",
+      "language": "en"
+    },
+    {
+      "start": 1398.1200000000001,
+      "end": 1400.0000000000002,
+      "text": "scopes and implications of Suom.",
+      "language": "en"
+    },
+    {
+      "start": 1400.0,
+      "end": 1404.98,
+      "text": "actions on judicious role as an impartial arbiter past year has also",
+      "language": "en"
+    },
+    {
+      "start": 1404.98,
+      "end": 1409.3,
+      "text": "seen an increase in invocation of contempt of court laws especially in",
+      "language": "en"
+    },
+    {
+      "start": 1409.3,
+      "end": 1413.68,
+      "text": "politically sensitive cases which has further fueled discussions on balance",
+      "language": "en"
+    },
+    {
+      "start": 1413.68,
+      "end": 1418.12,
+      "text": "between judicial authority and freedom of expression as you reflect on these",
+      "language": "en"
+    },
+    {
+      "start": 1418.12,
+      "end": 1421.56,
+      "text": "issues it is crucial to acknowledge",
+      "language": "en"
+    },
+    {
+      "start": 1420.0,
+      "end": 1426.28,
+      "text": "Tireless effort of judges and legal professionals who have worked diligently to maintain integrity of judiciary.",
+      "language": "en"
+    },
+    {
+      "start": 1426.8,
+      "end": 1433.88,
+      "text": "Their commitment to upholding justice, even in the face of adversity, deserves our deepest respect and admiration.",
+      "language": "en"
+    },
+    {
+      "start": 1434.78,
+      "end": 1440.0,
+      "text": "As we enter new judicial year, it is essential to confront ongoing challenges.",
+      "language": "en"
+    },
+    {
+      "start": 1440.0,
+      "end": 1445.2,
+      "text": "within our judiciary. Foremost among these is the issue of judicial appointments. Strength of our",
+      "language": "en"
+    },
+    {
+      "start": 1445.2,
+      "end": 1451.46,
+      "text": "legal system depends on quality of our judges, yet concerns persist about transparency and merit-based",
+      "language": "en"
+    },
+    {
+      "start": 1451.46,
+      "end": 1457.46,
+      "text": "nature of these appointments. We must work towards a process that ensures elevation of most qualified",
+      "language": "en"
+    },
+    {
+      "start": 1457.46,
+      "end": 1460.04,
+      "text": "and impartial individuals free from...",
+      "language": "en"
+    },
+    {
+      "start": 1460.0,
+      "end": 1466.0,
+      "text": "It is imperative that mode of appointment of judges need to be changed with consensus of all stakeholders.",
+      "language": "en"
+    },
+    {
+      "start": 1466.0,
+      "end": 1475.0,
+      "text": "A more rigorous marriage-based selection process is essential, ensuring candidates are chosen for the legal expertise, integrity and commitment to justice.",
+      "language": "en"
+    },
+    {
+      "start": 1475.0,
+      "end": 1480.0,
+      "text": "This will help build a judiciary that commands public confidence.",
+      "language": "en"
+    },
+    {
+      "start": 1480.0,
+      "end": 1494.98,
+      "text": "Article 175A provides for appointment of judges of high court and federal chariot court by a commission headed by Chief Justice of Pakistan as its chairman, which shall nominate to Parliamentary Committee one person for each vacancy as the case may be.",
+      "language": "en"
+    },
+    {
+      "start": 1495.5,
+      "end": 1500.0,
+      "text": "Parliamentary Committee on receipt of nomination from commission may or may not confirm nomination.",
+      "language": "en"
+    },
+    {
+      "start": 1500.0,
+      "end": 1506.24,
+      "text": "within 14 days failing which nomination shall be deemed to have been confirmed with utmost respect",
+      "language": "en"
+    },
+    {
+      "start": 1506.24,
+      "end": 1511.2,
+      "text": "i am of the view the digital commission instructor censo is not supreme court of pakistan",
+      "language": "en"
+    },
+    {
+      "start": 1511.2,
+      "end": 1516.0,
+      "text": "as it does not render judicial decisions and any decision of parliamentary committee",
+      "language": "en"
+    },
+    {
+      "start": 1516.0,
+      "end": 1520.0,
+      "text": "disregarding decision of commission cannot be termed as interfering with",
+      "language": "en"
+    },
+    {
+      "start": 1520.0,
+      "end": 1525.12,
+      "text": "independence of judiciary there was a harmonious relationship between judicial commission and",
+      "language": "en"
+    },
+    {
+      "start": 1525.12,
+      "end": 1529.12,
+      "text": "parliamentary committee for nomination and confirmation of appointment of judges of",
+      "language": "en"
+    },
+    {
+      "start": 1529.12,
+      "end": 1534.16,
+      "text": "superior courts however judgment pronounced by supreme court in munis but his case",
+      "language": "en"
+    },
+    {
+      "start": 1534.16,
+      "end": 1539.92,
+      "text": "reported spld 2011 supreme court 407 has stifled powers of parliamentary committee",
+      "language": "en"
+    },
+    {
+      "start": 1540.0,
+      "end": 1547.0,
+      "text": "Being a member of Senate of Pakistan, I have remained Chairman of the Parliamentary Committee in past and at present, I am one of its member.",
+      "language": "en"
+    },
+    {
+      "start": 1547.0,
+      "end": 1558.0,
+      "text": "Members of Parliamentary Committee are of the opinion that his judgement is an encroachment on the powers and is volitive of principle of separation of powers as enshrined in the Constitution of Pakistan.",
+      "language": "en"
+    },
+    {
+      "start": 1558.0,
+      "end": 1560.0,
+      "text": "It is imperative to have a relationship.",
+      "language": "en"
+    },
+    {
+      "start": 1560.0,
+      "end": 1566.9,
+      "text": "Based on law and constitution between judiciary and parliament, therefore, said judgments need to be revisited by Supreme Court.",
+      "language": "en"
+    },
+    {
+      "start": 1567.52,
+      "end": 1573.22,
+      "text": "Article 209 of Constitution regarding conduct of a judge needs to be made more effective and transparent.",
+      "language": "en"
+    },
+    {
+      "start": 1573.78,
+      "end": 1579.22,
+      "text": "Effective rules be framed for deciding a complaint against conduct of a judge within a certain period.",
+      "language": "en"
+    },
+    {
+      "start": 1580.0,
+      "end": 1586.72,
+      "text": "We believe in independence of judiciary, which essentially means non-interference in the decision to be rendered by judges,",
+      "language": "en"
+    },
+    {
+      "start": 1586.88,
+      "end": 1593.78,
+      "text": "for however, efficient court administration and case management of all cases will not impede upon independence of judiciary.",
+      "language": "en"
+    },
+    {
+      "start": 1593.78,
+      "end": 1600.02,
+      "text": "There must be monitoring scheme or monitoring committee to monitor working of judges of high court as well as subordinates.",
+      "language": "en"
+    },
+    {
+      "start": 1600.0,
+      "end": 1604.0,
+      "text": "Such committee may be comprised of retired judges of Supreme Court and High Court.",
+      "language": "en"
+    },
+    {
+      "start": 1604.0,
+      "end": 1609.0,
+      "text": "In this regard, it is also important number of working hours of judges be increased.",
+      "language": "en"
+    },
+    {
+      "start": 1609.0,
+      "end": 1614.0,
+      "text": "I believe this will improve disposal of cases and redress grievances of litigants.",
+      "language": "en"
+    },
+    {
+      "start": 1614.0,
+      "end": 1620.0,
+      "text": "I would request Chief Justice of Pakistan to take initiative in reforming law and justice.",
+      "language": "en"
+    },
+    {
+      "start": 1620.0,
+      "end": 1624.76,
+      "text": "Justice Commission of Pakistan. This will help in development and improvement of legal system",
+      "language": "en"
+    },
+    {
+      "start": 1624.76,
+      "end": 1629.94,
+      "text": "in Pakistan and reforming laws and statutes which have become obsolete and cumbersome",
+      "language": "en"
+    },
+    {
+      "start": 1629.94,
+      "end": 1634.66,
+      "text": "and need changes with changing needs of society by removing anomalies in law",
+      "language": "en"
+    },
+    {
+      "start": 1634.66,
+      "end": 1639.98,
+      "text": "and adopting simple and effective procedures for administration of law to ensure substantial",
+      "language": "en"
+    },
+    {
+      "start": 1640.0,
+      "end": 1644.56,
+      "text": "inexpensive and speedy justice. In this regard, it is imperative for Commission",
+      "language": "en"
+    },
+    {
+      "start": 1644.56,
+      "end": 1648.88,
+      "text": "to take measures for coordination of judiciary and executive. Application of",
+      "language": "en"
+    },
+    {
+      "start": 1648.88,
+      "end": 1653.38,
+      "text": "Article 184 of Constitution, particularly in slow motor cases, also",
+      "language": "en"
+    },
+    {
+      "start": 1653.38,
+      "end": 1657.46,
+      "text": "warrants careful consideration. While this power is vital for addressing",
+      "language": "en"
+    },
+    {
+      "start": 1657.46,
+      "end": 1661.8,
+      "text": "public issues, its use",
+      "language": "en"
+    },
+    {
+      "start": 1660.0,
+      "end": 1664.0,
+      "text": "must be marked by restraint, keeping in view Article 4 of the Constitution.",
+      "language": "en"
+    },
+    {
+      "start": 1664.0,
+      "end": 1670.0,
+      "text": "Judiciary must balance its authority, protect rule of law, without undermining principles it upholds.",
+      "language": "en"
+    },
+    {
+      "start": 1670.0,
+      "end": 1676.0,
+      "text": "Regarding exercise of super-motor powers, under Article 184.3, clearer guidelines are necessary.",
+      "language": "en"
+    },
+    {
+      "start": 1676.0,
+      "end": 1680.0,
+      "text": "These should be developed through a consultative process with all stakeholders.",
+      "language": "en"
+    },
+    {
+      "start": 1680.0,
+      "end": 1687.0,
+      "text": "including judiciary and legal community, a well-defined framework will ensure this power is used judiciously,",
+      "language": "en"
+    },
+    {
+      "start": 1687.0,
+      "end": 1691.0,
+      "text": "maintaining a balance between enforcing the law and protecting individual rights.",
+      "language": "en"
+    },
+    {
+      "start": 1691.0,
+      "end": 1696.0,
+      "text": "Increased use of contempt of court laws, especially in politically charged cases,",
+      "language": "en"
+    },
+    {
+      "start": 1696.0,
+      "end": 1700.0,
+      "text": "has raised important questions, while safeguarding dignity of judiciary.",
+      "language": "en"
+    },
+    {
+      "start": 1700.0,
+      "end": 1706.08,
+      "text": "is crucial, so is respecting right to freedom of expression. We must ensure that enforcement",
+      "language": "en"
+    },
+    {
+      "start": 1706.08,
+      "end": 1711.44,
+      "text": "of these laws enhances public confidence in our courts without suppressing legitimate criticism.",
+      "language": "en"
+    },
+    {
+      "start": 1712.08,
+      "end": 1717.84,
+      "text": "We need to reform views of content of court of laws to align them with free speech and",
+      "language": "en"
+    },
+    {
+      "start": 1717.8400000000001,
+      "end": 1720.0000000000002,
+      "text": "democratic principle while it is",
+      "language": "en"
+    },
+    {
+      "start": 1720.0,
+      "end": 1725.68,
+      "text": "crucial to protect judicial dignity these should not be this should not suppress legitimate",
+      "language": "en"
+    },
+    {
+      "start": 1725.68,
+      "end": 1731.28,
+      "text": "criticism a constructive dialogue within legal community can refine these laws ensuring fair",
+      "language": "en"
+    },
+    {
+      "start": 1731.28,
+      "end": 1737.04,
+      "text": "application that strengthens public trust supreme court rules 1980 needs to be amended",
+      "language": "en"
+    },
+    {
+      "start": 1737.04,
+      "end": 1739.76,
+      "text": "to provide for time limit for disposal of a case after",
+      "language": "en"
+    },
+    {
+      "start": 1740.0,
+      "end": 1744.96,
+      "text": "institution for this purpose once leave has been granted all parties should be required to file",
+      "language": "en"
+    },
+    {
+      "start": 1744.96,
+      "end": 1750.08,
+      "text": "skeleton arguments explaining their factual and legal position and thereafter not more than 30",
+      "language": "en"
+    },
+    {
+      "start": 1750.08,
+      "end": 1755.6,
+      "text": "minutes may be given to each party to reduce their oral arguments necessary time frame be fixed",
+      "language": "en"
+    },
+    {
+      "start": 1755.6000000000001,
+      "end": 1759.92,
+      "text": "in rules for early disposal of petitions as well as appeals urgent matters",
+      "language": "en"
+    },
+    {
+      "start": 1760.0,
+      "end": 1764.4,
+      "text": "may be fixed within 14 days without any discrimination this could would go a long",
+      "language": "en"
+    },
+    {
+      "start": 1764.4,
+      "end": 1770.16,
+      "text": "way in redressing grievances of litigants that these challenges require a collective resolve",
+      "language": "en"
+    },
+    {
+      "start": 1770.16,
+      "end": 1775.3,
+      "text": "to reform and strengthen our judiciary by addressing these issues directly we can",
+      "language": "en"
+    },
+    {
+      "start": 1775.3,
+      "end": 1779.78,
+      "text": "uphold principles of justice and reinforce the trust that people of pakistan",
+      "language": "en"
+    },
+    {
+      "start": 1780.0,
+      "end": 1786.48,
+      "text": "on us by embracing these reforms we can ensure our judiciary upholds highest standards of justice",
+      "language": "en"
+    },
+    {
+      "start": 1786.48,
+      "end": 1790.16,
+      "text": "and meets the evolving needs of society let us commit to these goals",
+      "language": "en"
+    },
+    {
+      "start": 1790.16,
+      "end": 1794.72,
+      "text": "keeping judiciary a pillar of strength and integrity in pakistan strengthening judicial",
+      "language": "en"
+    },
+    {
+      "start": 1794.72,
+      "end": 1799.68,
+      "text": "institution plays a key role in restoration and consolidation of peace by facilitating",
+      "language": "en"
+    },
+    {
+      "start": 1800.0,
+      "end": 1805.22,
+      "text": "of law and order and fostering peaceful resolution of disputes which serves to",
+      "language": "en"
+    },
+    {
+      "start": 1805.22,
+      "end": 1809.44,
+      "text": "strengthen democracy in country. In Pakistan where uncertainty prevailed",
+      "language": "en"
+    },
+    {
+      "start": 1809.44,
+      "end": 1814.22,
+      "text": "with each passing day, justice must remain a guiding light and for the rule",
+      "language": "en"
+    },
+    {
+      "start": 1814.22,
+      "end": 1819.12,
+      "text": "of law to thrive we need fearless judges. We need judges who will impart justice",
+      "language": "en"
+    },
+    {
+      "start": 1819.12,
+      "end": 1822.04,
+      "text": "independently to the people of Pakistan.",
+      "language": "en"
+    },
+    {
+      "start": 1820.0,
+      "end": 1824.24,
+      "text": "of prejudice and public opinion, but only in accordance with law and constitution.",
+      "language": "en"
+    },
+    {
+      "start": 1824.7,
+      "end": 1828.84,
+      "text": "We need judges who are not afraid to do the right things within the ambit and purview",
+      "language": "en"
+    },
+    {
+      "start": 1828.84,
+      "end": 1833.22,
+      "text": "of law and constitution, even if it is unpopular, controversial, and difficult.",
+      "language": "en"
+    },
+    {
+      "start": 1833.7,
+      "end": 1836.08,
+      "text": "This is the hallmark of independent judiciary.",
+      "language": "en"
+    },
+    {
+      "start": 1836.08,
+      "end": 1840.0,
+      "text": "Three main institutions of Pakistan owe to its citizens.",
+      "language": "en"
+    },
+    {
+      "start": 1840.0,
+      "end": 1842.5,
+      "text": "to work and play their role within the domain",
+      "language": "en"
+    },
+    {
+      "start": 1842.5,
+      "end": 1844.68,
+      "text": "as set out the constitution of Pakistan",
+      "language": "en"
+    },
+    {
+      "start": 1844.68,
+      "end": 1846.44,
+      "text": "without stepping on each other",
+      "language": "en"
+    },
+    {
+      "start": 1846.44,
+      "end": 1849.62,
+      "text": "and interfering in the functions of the other.",
+      "language": "en"
+    },
+    {
+      "start": 1849.84,
+      "end": 1853.22,
+      "text": "Common man must not suffer at the hands of justice system,",
+      "language": "en"
+    },
+    {
+      "start": 1853.92,
+      "end": 1856.84,
+      "text": "very institution from which it seeks justice.",
+      "language": "en"
+    },
+    {
+      "start": 1857.26,
+      "end": 1859.98,
+      "text": "Let parliament make laws, judiciary interpret laws.",
+      "language": "en"
+    },
+    {
+      "start": 1860.0,
+      "end": 1862.08,
+      "text": "and executive implement laws.",
+      "language": "en"
+    },
+    {
+      "start": 1862.46,
+      "end": 1865.0,
+      "text": "This yardstick should be maintained for democracy to flourish",
+      "language": "en"
+    },
+    {
+      "start": 1865.0,
+      "end": 1867.04,
+      "text": "and judicial system to be maintained,",
+      "language": "en"
+    },
+    {
+      "start": 1867.4,
+      "end": 1870.72,
+      "text": "for democracy to flourish and judicial system to be respected",
+      "language": "en"
+    },
+    {
+      "start": 1870.72,
+      "end": 1873.42,
+      "text": "so that citizens should be able to sleep in peace",
+      "language": "en"
+    },
+    {
+      "start": 1873.42,
+      "end": 1876.46,
+      "text": "that country is functioning in accordance with law and constitution.",
+      "language": "en"
+    },
+    {
+      "start": 1877.16,
+      "end": 1880.02,
+      "text": "As independence of judiciary deals with the idea...",
+      "language": "en"
+    },
+    {
+      "start": 1880.0,
+      "end": 1884.88,
+      "text": "of ensuring that whatever is being decided regarding a case would definitely be in accordance",
+      "language": "en"
+    },
+    {
+      "start": 1884.88,
+      "end": 1889.28,
+      "text": "with the rule of law, irrespective of any external or internal factor.",
+      "language": "en"
+    },
+    {
+      "start": 1889.28,
+      "end": 1894.96,
+      "text": "In the end, let us reaffirm our commitment to the principles of justice, fairness and",
+      "language": "en"
+    },
+    {
+      "start": 1894.96,
+      "end": 1895.96,
+      "text": "rule of law.",
+      "language": "en"
+    },
+    {
+      "start": 1895.96,
+      "end": 1900.0,
+      "text": "Challenges we face are significant, but they are not insurmountable.",
+      "language": "en"
+    },
+    {
+      "start": 1900.0,
+      "end": 1909.06,
+      "text": "With dedication, integrity, and a collective effort, we can strengthen our judiciary and ensure its continuity to serve the people of Pakistan with honor and distinction.",
+      "language": "en"
+    },
+    {
+      "start": 1909.68,
+      "end": 1917.72,
+      "text": "On the advent of this new judicial year, I extend my best wishes to all members of the judiciary, legal fraternity, and our esteemed colleagues.",
+      "language": "en"
+    },
+    {
+      "start": 1917.72,
+      "end": 1919.96,
+      "text": "May we work together in harmony.",
+      "language": "en"
+    },
+    {
+      "start": 1920.0,
+      "end": 1926.08,
+      "text": "resolve to uphold ideals that form cornerstone of a justice system. Let this year be one of progress,",
+      "language": "en"
+    },
+    {
+      "start": 1926.08,
+      "end": 1929.36,
+      "text": "reform, and unwavering commitment to justice for all. Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 1933.04,
+      "end": 1939.84,
+      "text": "Thank you. I now request Mr. Shahzad Chaukat, President",
+      "language": "en"
+    },
+    {
+      "start": 1940.0,
+      "end": 1944.4,
+      "text": "Supreme Court Bar Association for a speech.",
+      "language": "en"
+    },
+    {
+      "start": 1954.48,
+      "end": 1958.0,
+      "text": "I'll wait till these speeches are delivered to",
+      "language": "en"
+    },
+    {
+      "start": 1958.0,
+      "end": 1960.8,
+      "text": "their Lordships.",
+      "language": "en"
+    },
+    {
+      "start": 1960.0,
+      "end": 1969.66,
+      "text": "Honorable Chief Justice of Pakistan, Mr. Justice Faiz Issa, Honorable Judges of the Supreme",
+      "language": "en"
+    },
+    {
+      "start": 1969.66,
+      "end": 1976.78,
+      "text": "Court of Pakistan, Mr. Mansoor Usman Awan, the Attorney General for Pakistan, Mr. Farooq",
+      "language": "en"
+    },
+    {
+      "start": 1976.78,
+      "end": 1980.0,
+      "text": "H. Naik, the Vice Chairman of the Pakistan Bar Council.",
+      "language": "en"
+    },
+    {
+      "start": 1980.0,
+      "end": 1989.52,
+      "text": "respected respected members of the bar ladies and gentlemen assalamu alaikum my lord i'm not very",
+      "language": "en"
+    },
+    {
+      "start": 1989.52,
+      "end": 1994.08,
+      "text": "in good in reading but what i'll do is i'll read the first para and then i'll come to the",
+      "language": "en"
+    },
+    {
+      "start": 1994.08,
+      "end": 1999.52,
+      "text": "subject pattern which is which is more appropriate being the last in line to make the speech",
+      "language": "en"
+    },
+    {
+      "start": 2000.0,
+      "end": 2005.52,
+      "text": "well things have already been said i'll not repeat them it is indeed a privilege to stand here as we",
+      "language": "en"
+    },
+    {
+      "start": 2005.52,
+      "end": 2010.0,
+      "text": "are sharing the new judicial year i am honored to address this honorable court and the esteemed",
+      "language": "en"
+    },
+    {
+      "start": 2010.0,
+      "end": 2015.76,
+      "text": "gathering as the president of the supreme court bar association of pakistan traditionally with",
+      "language": "en"
+    },
+    {
+      "start": 2015.76,
+      "end": 2020.0,
+      "text": "the advent of new judicial year this august court provides us with an opportunity to",
+      "language": "en"
+    },
+    {
+      "start": 2020.0,
+      "end": 2025.6,
+      "text": "reflect on achievements and shortcomings and to suggest the way forward the supreme court",
+      "language": "en"
+    },
+    {
+      "start": 2025.6,
+      "end": 2030.8,
+      "text": "bar association being a part of the justice system along with all key players understands",
+      "language": "en"
+    },
+    {
+      "start": 2030.8,
+      "end": 2037.04,
+      "text": "the immense burden shared by all of us honorable judges lawyers and the court staff who bear the",
+      "language": "en"
+    },
+    {
+      "start": 2037.04,
+      "end": 2040.0,
+      "text": "ultimate responsibility to pave the way for delivery of",
+      "language": "en"
+    },
+    {
+      "start": 2040.0,
+      "end": 2046.32,
+      "text": "prompt justice to litigants i therefore express my appreciation for the openness and transparency",
+      "language": "en"
+    },
+    {
+      "start": 2046.32,
+      "end": 2050.16,
+      "text": "which the honorable chief justice of pakistan has brought to the working of the supreme court",
+      "language": "en"
+    },
+    {
+      "start": 2050.8,
+      "end": 2054.56,
+      "text": "this past year under the auspices of this esteemed court",
+      "language": "en"
+    },
+    {
+      "start": 2054.56,
+      "end": 2059.92,
+      "text": "we have witnessed significant strides towards enhancing transparency and accountability",
+      "language": "en"
+    },
+    {
+      "start": 2060.0,
+      "end": 2080.38,
+      "text": "The introduction of full court meetings and the consistent practice of consultation are notable steps that have bolstered our judiciary's operational efficacy through a more democratic and inclusive decision-making process, ensuring that diverse viewpoints are considered and the judiciary remains responsive to the needs of the people.",
+      "language": "en"
+    },
+    {
+      "start": 2080.0,
+      "end": 2085.84,
+      "text": "the people itself most importantly we have now a full strength of the supreme court judges",
+      "language": "en"
+    },
+    {
+      "start": 2085.84,
+      "end": 2089.76,
+      "text": "for which we are thankful to the honorable chief justice and members of the judicial commission",
+      "language": "en"
+    },
+    {
+      "start": 2091.12,
+      "end": 2095.36,
+      "text": "moreover this court has shown commendable restraint and deference",
+      "language": "en"
+    },
+    {
+      "start": 2095.36,
+      "end": 2099.92,
+      "text": "to the legislative process respecting the supremacy of parliament by",
+      "language": "en"
+    },
+    {
+      "start": 2100.0,
+      "end": 2105.12,
+      "text": "focusing on the enforcement of laws rather than overreaching into legislative prerogatives.",
+      "language": "en"
+    },
+    {
+      "start": 2105.84,
+      "end": 2109.68,
+      "text": "This careful adherence to the golden principle of separation of powers",
+      "language": "en"
+    },
+    {
+      "start": 2109.68,
+      "end": 2114.64,
+      "text": "is fundamental to our constitutional framework and strengthens our judiciary's role",
+      "language": "en"
+    },
+    {
+      "start": 2114.64,
+      "end": 2120.0,
+      "text": "as an interpreter rather than maker of law. Reinforcing the pillars of our democracy",
+      "language": "en"
+    },
+    {
+      "start": 2120.0,
+      "end": 2124.2,
+      "text": "and ensuring its robustness against the challenges of judicial overreach.",
+      "language": "en"
+    },
+    {
+      "start": 2125.1,
+      "end": 2130.34,
+      "text": "Despite these achievements, we must acknowledge the areas where urgent reforms are necessary.",
+      "language": "en"
+    },
+    {
+      "start": 2131.12,
+      "end": 2134.4,
+      "text": "As the representative of the legal practitioners of the Supreme Court,",
+      "language": "en"
+    },
+    {
+      "start": 2134.88,
+      "end": 2139.76,
+      "text": "it is incumbent upon the Bar to highlight and advocate for solutions to these challenges.",
+      "language": "en"
+    },
+    {
+      "start": 2140.0,
+      "end": 2144.0,
+      "text": "ensuring that our justice system is just efficient and accessible.",
+      "language": "en"
+    },
+    {
+      "start": 2144.0,
+      "end": 2150.0,
+      "text": "And, my Lords, the first and the foremost, of course, is the issue of pendency",
+      "language": "en"
+    },
+    {
+      "start": 2150.0,
+      "end": 2153.0,
+      "text": "and the delays in fixation of the cases.",
+      "language": "en"
+    },
+    {
+      "start": 2153.0,
+      "end": 2156.0,
+      "text": "Despite the practice and procedure laws, my Lord,",
+      "language": "en"
+    },
+    {
+      "start": 2156.0,
+      "end": 2160.0,
+      "text": "we find that a lot of cases in which urgent hearing applications are found",
+      "language": "en"
+    },
+    {
+      "start": 2160.0,
+      "end": 2166.88,
+      "text": "filed are not fixed. So may I suggest that the supreme court rules provide for chamber hearings",
+      "language": "en"
+    },
+    {
+      "start": 2166.88,
+      "end": 2174.72,
+      "text": "of stay matters and I think it is about time that the practice postulated by the rules may be",
+      "language": "en"
+    },
+    {
+      "start": 2174.72,
+      "end": 2179.6,
+      "text": "reintroduced in the system. The concept of chamber hearing needs to be revived with agency.",
+      "language": "en"
+    },
+    {
+      "start": 2180.0,
+      "end": 2188.0,
+      "text": "There are numerous matters of critical importance that remain pending due to non-fixation, leading to significant distress for the litigants involved.",
+      "language": "en"
+    },
+    {
+      "start": 2189.0,
+      "end": 2196.0,
+      "text": "For example, last year alone, the delay in hearing urgent cases increased by over 30%, underscoring the need for this revival.",
+      "language": "en"
+    },
+    {
+      "start": 2197.0,
+      "end": 2200.0,
+      "text": "Prompt hearing of these cases respects the rights of the public.",
+      "language": "en"
+    },
+    {
+      "start": 2200.0,
+      "end": 2206.08,
+      "text": "litigants to a timely resolution of their legal issues. Number two is the preparation of the",
+      "language": "en"
+    },
+    {
+      "start": 2206.08,
+      "end": 2212.08,
+      "text": "cause list. The current practice of preparing cause list has room for improvement. We propose",
+      "language": "en"
+    },
+    {
+      "start": 2212.08,
+      "end": 2217.12,
+      "text": "that cause list be prepared on a monthly or at least fortnightly basis. This measure will",
+      "language": "en"
+    },
+    {
+      "start": 2217.12,
+      "end": 2232.0,
+      "text": "provide lawyers with necessary time to arrange their schedules.",
+      "language": "en"
+    },
+    {
+      "start": 2220.0,
+      "end": 2225.0,
+      "text": "more effectively, ensuring that their commitments in various cycles are not compromised.",
+      "language": "en"
+    },
+    {
+      "start": 2225.0,
+      "end": 2229.0,
+      "text": "This change is projected to reduce scheduling conflict by up to 25%,",
+      "language": "en"
+    },
+    {
+      "start": 2229.0,
+      "end": 2233.0,
+      "text": "enhancing the overall efficiency of our legal system.",
+      "language": "en"
+    },
+    {
+      "start": 2233.0,
+      "end": 2235.0,
+      "text": "Acceleration of digitization.",
+      "language": "en"
+    },
+    {
+      "start": 2235.0,
+      "end": 2240.0,
+      "text": "The digitization of the filing process and the acquisition of certified copies",
+      "language": "en"
+    },
+    {
+      "start": 2240.0,
+      "end": 2246.24,
+      "text": "online must be expedited. And I must take advantage of Justice Yaya Afridi's presence here,",
+      "language": "en"
+    },
+    {
+      "start": 2246.24,
+      "end": 2252.24,
+      "text": "who in Peshawar, I believe the whole system is now digitized. And I really believe that",
+      "language": "en"
+    },
+    {
+      "start": 2252.24,
+      "end": 2260.0,
+      "text": "the Supreme Court can follow that model to expedite and enhance its capacity.",
+      "language": "en"
+    },
+    {
+      "start": 2260.0,
+      "end": 2263.44,
+      "text": "to issue certified copies in a more prompt manner.",
+      "language": "en"
+    },
+    {
+      "start": 2263.44,
+      "end": 2268.78,
+      "text": "The adoption of digital tools will streamline administrative processes, reduce paperwork",
+      "language": "en"
+    },
+    {
+      "start": 2268.78,
+      "end": 2272.1,
+      "text": "and make our judicial system more accessible to the public.",
+      "language": "en"
+    },
+    {
+      "start": 2272.1,
+      "end": 2277.0,
+      "text": "This step towards modernization is crucial in keeping pace with the global technological",
+      "language": "en"
+    },
+    {
+      "start": 2277.0,
+      "end": 2280.0,
+      "text": "advancements in making our judicial systems more accessible to the public.",
+      "language": "en"
+    },
+    {
+      "start": 2280.0,
+      "end": 2285.92,
+      "text": "more transparent and accountable then my lord we come to the video link facilities the to further",
+      "language": "en"
+    },
+    {
+      "start": 2285.92,
+      "end": 2291.76,
+      "text": "enhance access to justice the extension of video link facilities to all principal seats and benches",
+      "language": "en"
+    },
+    {
+      "start": 2291.76,
+      "end": 2296.4,
+      "text": "of the high courts is imperative this technology enable lawyers to represent their clients in the",
+      "language": "en"
+    },
+    {
+      "start": 2296.4,
+      "end": 2299.92,
+      "text": "supreme court without the need to be physically present which",
+      "language": "en"
+    },
+    {
+      "start": 2300.0,
+      "end": 2305.52,
+      "text": "is particularly beneficial for those practicing in different regions this not only saves time",
+      "language": "en"
+    },
+    {
+      "start": 2305.52,
+      "end": 2310.88,
+      "text": "and resources but also ensures that legal representation is not hindered by geographical",
+      "language": "en"
+    },
+    {
+      "start": 2310.88,
+      "end": 2315.92,
+      "text": "constraints then is the matter of judicial appointments the delay in appointment of",
+      "language": "en"
+    },
+    {
+      "start": 2315.92,
+      "end": 2320.0,
+      "text": "judges especially in the high courts like the lahore high court where more than 25",
+      "language": "en"
+    },
+    {
+      "start": 2320.0,
+      "end": 2325.58,
+      "text": "vacancies exist is a matter of grave concern. It is essential that these vacancies be filled",
+      "language": "en"
+    },
+    {
+      "start": 2325.58,
+      "end": 2330.44,
+      "text": "expeditiously to prevent a backlog of cases and to ensure that the judiciary can function",
+      "language": "en"
+    },
+    {
+      "start": 2330.44,
+      "end": 2336.18,
+      "text": "efficiently. The process of appointing judges must be transparent, merit-based and free from",
+      "language": "en"
+    },
+    {
+      "start": 2336.18,
+      "end": 2340.2,
+      "text": "political influence to maintain the integrity and independence of the judiciary.",
+      "language": "en"
+    },
+    {
+      "start": 2340.0,
+      "end": 2345.36,
+      "text": "the judiciary well at the judicial commission rules i believe 13th is the date fixed already",
+      "language": "en"
+    },
+    {
+      "start": 2345.36,
+      "end": 2349.44,
+      "text": "for the judicial commission to ponder over the rules so i'll skip that",
+      "language": "en"
+    },
+    {
+      "start": 2349.44,
+      "end": 2355.6,
+      "text": "then my lord is the most important thing for us as members of the bar association and that is that",
+      "language": "en"
+    },
+    {
+      "start": 2356.16,
+      "end": 2360.0,
+      "text": "the institutional unity of this court must be safe",
+      "language": "en"
+    },
+    {
+      "start": 2360.0,
+      "end": 2368.58,
+      "text": "guarded and it must be reflective in the court proceedings and we again say with",
+      "language": "en"
+    },
+    {
+      "start": 2368.58,
+      "end": 2373.5,
+      "text": "utmost respect our command at our commands that the difference of opinion",
+      "language": "en"
+    },
+    {
+      "start": 2373.5,
+      "end": 2381.96,
+      "text": "is a very healthy thing but it must not encroach over the institutional unity",
+      "language": "en"
+    },
+    {
+      "start": 2380.0,
+      "end": 2383.28,
+      "text": "and its representation to the public at large.",
+      "language": "en"
+    },
+    {
+      "start": 2383.86,
+      "end": 2388.28,
+      "text": "And once the court appears to be divided on issues,",
+      "language": "en"
+    },
+    {
+      "start": 2388.92,
+      "end": 2391.7,
+      "text": "the bar associations also get divided",
+      "language": "en"
+    },
+    {
+      "start": 2391.7,
+      "end": 2394.64,
+      "text": "and the unity of the bar association is also compromised.",
+      "language": "en"
+    },
+    {
+      "start": 2395.38,
+      "end": 2397.38,
+      "text": "We have seen this in the recent past",
+      "language": "en"
+    },
+    {
+      "start": 2397.38,
+      "end": 2399.64,
+      "text": "and we would request this honourable court.",
+      "language": "en"
+    },
+    {
+      "start": 2400.0,
+      "end": 2408.72,
+      "text": "to again assemble and have meetings on this issue so that the court proceedings do not reflect",
+      "language": "en"
+    },
+    {
+      "start": 2409.44,
+      "end": 2415.2,
+      "text": "that there is no institutional unity. And it is hurting to us as the Bar Association",
+      "language": "en"
+    },
+    {
+      "start": 2415.76,
+      "end": 2419.84,
+      "text": "and we would request the honourable judges present here to",
+      "language": "en"
+    },
+    {
+      "start": 2420.0,
+      "end": 2423.52,
+      "text": "please advert to this very important aspect of the matter.",
+      "language": "en"
+    },
+    {
+      "start": 2424.4,
+      "end": 2426.68,
+      "text": "Then, my Lord, is curtailing media influence.",
+      "language": "en"
+    },
+    {
+      "start": 2427.06,
+      "end": 2430.66,
+      "text": "Again, this comes with the live streaming thing,",
+      "language": "en"
+    },
+    {
+      "start": 2431.16,
+      "end": 2433.28,
+      "text": "and we would request this Honourable Court",
+      "language": "en"
+    },
+    {
+      "start": 2433.28,
+      "end": 2437.2,
+      "text": "and all the Honourable Judges to be careful in making remarks",
+      "language": "en"
+    },
+    {
+      "start": 2437.2,
+      "end": 2439.74,
+      "text": "and expressing their anger.",
+      "language": "en"
+    },
+    {
+      "start": 2440.0,
+      "end": 2445.96,
+      "text": "the Bar Association members who appear before this court. That will help us all",
+      "language": "en"
+    },
+    {
+      "start": 2445.96,
+      "end": 2452.5,
+      "text": "create a more congenial and a working environment. Then, my Lord, lastly, this is",
+      "language": "en"
+    },
+    {
+      "start": 2452.5,
+      "end": 2456.92,
+      "text": "figures that have come across have to be brought to my Lord's notice,",
+      "language": "en"
+    },
+    {
+      "start": 2456.92,
+      "end": 2460.72,
+      "text": "particularly my Lord the Chief Justice.",
+      "language": "en"
+    },
+    {
+      "start": 2460.0,
+      "end": 2475.92,
+      "text": "In Islamabad, the Honourable Court performed and the pendency was brought to negative against 15,902 cases filed. 15,997 were decided. So the pendency was cutted.",
+      "language": "en"
+    },
+    {
+      "start": 2476.4,
+      "end": 2479.04,
+      "text": "Karachi also is more or less 100%.",
+      "language": "en"
+    },
+    {
+      "start": 2480.0,
+      "end": 2487.76,
+      "text": "cases filed, but 856 decided. The problem lies probably in Lahore, Peshawar and Quetta. Lahore,",
+      "language": "en"
+    },
+    {
+      "start": 2488.32,
+      "end": 2499.84,
+      "text": "3,761 cases filed last year and only 752 decided. Peshawar is more problematic, 1125 cases filed,",
+      "language": "en"
+    },
+    {
+      "start": 2500.0,
+      "end": 2502.0,
+      "text": "with 80 decided.",
+      "language": "en"
+    },
+    {
+      "start": 2502.0,
+      "end": 2506.0,
+      "text": "Quota 529 to 177.",
+      "language": "en"
+    },
+    {
+      "start": 2506.0,
+      "end": 2508.0,
+      "text": "This is probably the cause which is",
+      "language": "en"
+    },
+    {
+      "start": 2508.0,
+      "end": 2510.0,
+      "text": "creating, which has enhanced",
+      "language": "en"
+    },
+    {
+      "start": 2510.0,
+      "end": 2512.0,
+      "text": "dependency by 5000 during the last",
+      "language": "en"
+    },
+    {
+      "start": 2512.0,
+      "end": 2514.0,
+      "text": "year. So one way of",
+      "language": "en"
+    },
+    {
+      "start": 2514.0,
+      "end": 2516.0,
+      "text": "doing it is that we provide a",
+      "language": "en"
+    },
+    {
+      "start": 2516.0,
+      "end": 2518.0,
+      "text": "very adequate",
+      "language": "en"
+    },
+    {
+      "start": 2518.0,
+      "end": 2520.0,
+      "text": "high definition quality video link.",
+      "language": "en"
+    },
+    {
+      "start": 2520.0,
+      "end": 2531.0,
+      "text": "اور لاہور کے حصے کی حقیقتیں پشاور اور پوئٹا کے حقیقتیں پشاور کے حقیقتوں میں منصورت سٹھیں اور لاہور کے حقیقتیں پیدا کرنے کے لئے میں accounting برنامین کے لئے ہامنے کے لئے بندگی کریں۔",
+      "language": "ur"
+    },
+    {
+      "start": 2531.0,
+      "end": 2540.0,
+      "text": "بلکہ ہم ان چھوٹی تاکر جو اب جا سکتے ہیں، ایک طرز بس قبالت کریں اور بینچیں ان کے سواسی یہاں سنواتے ہیں۔",
+      "language": "ur"
+    },
+    {
+      "start": 2540.0,
+      "end": 2543.84,
+      "text": "or by enhancing our video link capabilities,",
+      "language": "en"
+    },
+    {
+      "start": 2544.54,
+      "end": 2550.12,
+      "text": "we will not be able to advert to and curtail our dependency of the cases before this court,",
+      "language": "en"
+    },
+    {
+      "start": 2550.62,
+      "end": 2551.68,
+      "text": "which is of course hurting.",
+      "language": "en"
+    },
+    {
+      "start": 2551.86,
+      "end": 2553.96,
+      "text": "The Apex Court is the last hope for people.",
+      "language": "en"
+    },
+    {
+      "start": 2554.76,
+      "end": 2559.24,
+      "text": "And we would request this Honourable Court to please attend to this very important aspect of it.",
+      "language": "en"
+    },
+    {
+      "start": 2560.0,
+      "end": 2566.56,
+      "text": "i am so grateful once again sir we as supreme court bar association reaffirm our commitment",
+      "language": "en"
+    },
+    {
+      "start": 2566.56,
+      "end": 2572.16,
+      "text": "to judiciary that it is not only respected for its independence and integrity but is",
+      "language": "en"
+    },
+    {
+      "start": 2572.16,
+      "end": 2577.6,
+      "text": "also renowned for its responsiveness and adaptability to the needs of the people it serves",
+      "language": "en"
+    },
+    {
+      "start": 2577.6,
+      "end": 2579.92,
+      "text": "together with a shared vision and concerted effort",
+      "language": "en"
+    },
+    {
+      "start": 2580.0,
+      "end": 2585.88,
+      "text": "We can overcome the challenges before us and ensure that our judiciary remains a beacon",
+      "language": "en"
+    },
+    {
+      "start": 2585.88,
+      "end": 2588.34,
+      "text": "of justice and a pillar of our democracy.",
+      "language": "en"
+    },
+    {
+      "start": 2588.34,
+      "end": 2591.34,
+      "text": "I am grateful, sir.",
+      "language": "en"
+    },
+    {
+      "start": 2591.34,
+      "end": 2594.62,
+      "text": "Thank you.",
+      "language": "en"
+    },
+    {
+      "start": 2594.62,
+      "end": 2598.56,
+      "text": "I now request the Honourable Chief Justice of Pakistan for his address.",
+      "language": "en"
+    },
+    {
+      "start": 2600.0,
+      "end": 2603.32,
+      "text": "بسم اللہ الرحمن الرحیم",
+      "language": "ur"
+    },
+    {
+      "start": 2603.32,
+      "end": 2608.92,
+      "text": "معزز ہمشیران اور برادران ججز",
+      "language": "ur"
+    },
+    {
+      "start": 2608.92,
+      "end": 2614.34,
+      "text": "اٹیرنی جنرل منصور عثمان عوان صاحب",
+      "language": "ur"
+    },
+    {
+      "start": 2614.34,
+      "end": 2618.72,
+      "text": "وائز چہمن پاکستان بار کانسل فاروق نائک صاحب",
+      "language": "ur"
+    },
+    {
+      "start": 2620.0,
+      "end": 2623.84,
+      "text": "صدر سپریم کورٹ بار اسوسییشن شہزاد شوکت صاحب",
+      "language": "ur"
+    },
+    {
+      "start": 2623.84,
+      "end": 2632.04,
+      "text": "لو آفیسر صوبوں کے اور وفاق کے معزز خواتین و حضرات",
+      "language": "ur"
+    },
+    {
+      "start": 2632.04,
+      "end": 2633.46,
+      "text": "السلام علیکم",
+      "language": "ur"
+    },
+    {
+      "start": 2633.46,
+      "end": 2639.28,
+      "text": "آپ سب کو نئے عدالتی سال کے آغاز کی مبارک",
+      "language": "ur"
+    },
+    {
+      "start": 2640.0,
+      "end": 2646.3,
+      "text": "نو دن بعد مجھے بھی بحیثیت چیف جسٹس پورا سال ہو جائے گا",
+      "language": "ur"
+    },
+    {
+      "start": 2646.3,
+      "end": 2651.36,
+      "text": "ایسے موقعوں پر نظر ڈالی جاتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2651.36,
+      "end": 2657.18,
+      "text": "کہ اس ادارے کی کاروائی کیسی رہی",
+      "language": "ur"
+    },
+    {
+      "start": 2657.18,
+      "end": 2660.02,
+      "text": "اور ہم مشکور ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 2660.0,
+      "end": 2671.32,
+      "text": "ہوتے ہیں کہ وفاق کے نمائندگی اٹرنی جنرل صاحب نے جیسے کی اور پاکستان",
+      "language": "ur"
+    },
+    {
+      "start": 2671.32,
+      "end": 2679.5,
+      "text": "بار کانسل کے ادارے اور پھر سپریم کورٹ بار اسوسیشن نے وکیلوں کی نمائندگی",
+      "language": "ur"
+    },
+    {
+      "start": 2679.5,
+      "end": 2679.72,
+      "text": "کی",
+      "language": "ur"
+    },
+    {
+      "start": 2680.0,
+      "end": 2689.64,
+      "text": "اور بتایا کہ کیا چیزوں میں بہتری آئی ہے اور کن چیزوں میں ابھی مزید کام کرنا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2689.64,
+      "end": 2699.98,
+      "text": "سب سے پہلے بلکہ سب سے پہلے کام جو میرا تھا 18 سکتمبر",
+      "language": "ur"
+    },
+    {
+      "start": 2700.0,
+      "end": 2701.28,
+      "text": "دوہزار تئیس کو",
+      "language": "ur"
+    },
+    {
+      "start": 2701.28,
+      "end": 2703.56,
+      "text": "اچیف جسٹس",
+      "language": "ur"
+    },
+    {
+      "start": 2703.56,
+      "end": 2704.96,
+      "text": "بحیثیت اچیف جسٹس",
+      "language": "ur"
+    },
+    {
+      "start": 2704.96,
+      "end": 2708.04,
+      "text": "مجھے ذمہ داری دی گئی تھی",
+      "language": "ur"
+    },
+    {
+      "start": 2708.04,
+      "end": 2709.94,
+      "text": "اور وہ جو پہلا کام میں نے کیا",
+      "language": "ur"
+    },
+    {
+      "start": 2709.94,
+      "end": 2711.6,
+      "text": "وہ فل کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 2711.6,
+      "end": 2712.62,
+      "text": "بلوایا",
+      "language": "ur"
+    },
+    {
+      "start": 2712.62,
+      "end": 2715.28,
+      "text": "انسٹیوشنل",
+      "language": "ur"
+    },
+    {
+      "start": 2715.28,
+      "end": 2717.86,
+      "text": "کوہیشن کی بات کی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2717.86,
+      "end": 2719.22,
+      "text": "صدر صاحب نے",
+      "language": "ur"
+    },
+    {
+      "start": 2720.0,
+      "end": 2727.54,
+      "text": "تو فل کورٹ اس تاریخ سے کوئی تقریباً چار سال تک ملا ہی نہیں تھا",
+      "language": "ur"
+    },
+    {
+      "start": 2727.54,
+      "end": 2730.66,
+      "text": "یعنی کہ ہم سب جج سائبان ملا ہی نہیں تھے چار سال سے",
+      "language": "ur"
+    },
+    {
+      "start": 2730.66,
+      "end": 2732.54,
+      "text": "بحیثیت ادارہ",
+      "language": "ur"
+    },
+    {
+      "start": 2732.54,
+      "end": 2735.32,
+      "text": "تو یہ میں نے سب سے پہلا کام کیا",
+      "language": "ur"
+    },
+    {
+      "start": 2735.32,
+      "end": 2738.74,
+      "text": "جو دوسرے اور",
+      "language": "ur"
+    },
+    {
+      "start": 2740.0,
+      "end": 2751.46,
+      "text": "اس میٹنگ میں یہ فیصلہ ہوا کہ جو عوامی امور کے اہم مقدمے ہیں ان کو ہم خود نشر کریں",
+      "language": "ur"
+    },
+    {
+      "start": 2751.46,
+      "end": 2756.12,
+      "text": "اب یہاں تک میڈیا کی انفلونس کی بات آتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2756.12,
+      "end": 2759.96,
+      "text": "اکثر ہم دیکھتے ہیں کہ",
+      "language": "ur"
+    },
+    {
+      "start": 2760.0,
+      "end": 2762.88,
+      "text": "عوام تک رسائی نہیں ہوتی",
+      "language": "ur"
+    },
+    {
+      "start": 2762.88,
+      "end": 2764.28,
+      "text": "اور عوام",
+      "language": "ur"
+    },
+    {
+      "start": 2764.28,
+      "end": 2767.02,
+      "text": "بس وہ چیز دیکھتی اور سمجھتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2767.02,
+      "end": 2768.46,
+      "text": "جو کہ",
+      "language": "ur"
+    },
+    {
+      "start": 2768.46,
+      "end": 2771.16,
+      "text": "کسی ٹیلیویجن چینل نے دکھا دی",
+      "language": "ur"
+    },
+    {
+      "start": 2771.16,
+      "end": 2772.5,
+      "text": "یا پھر",
+      "language": "ur"
+    },
+    {
+      "start": 2772.5,
+      "end": 2774.96,
+      "text": "کسی یوٹیوبر نے",
+      "language": "ur"
+    },
+    {
+      "start": 2774.96,
+      "end": 2776.92,
+      "text": "سنا دی",
+      "language": "ur"
+    },
+    {
+      "start": 2776.92,
+      "end": 2778.98,
+      "text": "تو ہم نے کہا",
+      "language": "ur"
+    },
+    {
+      "start": 2780.0,
+      "end": 2783.76,
+      "text": "کہ عوام ہماری کر کردگی خود دیکھیں",
+      "language": "ur"
+    },
+    {
+      "start": 2783.76,
+      "end": 2786.1,
+      "text": "اور پھر خود تعیون کریں",
+      "language": "ur"
+    },
+    {
+      "start": 2786.1,
+      "end": 2788.9,
+      "text": "کہ اس میں شفافیت ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2788.9,
+      "end": 2791.08,
+      "text": "نہیں ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2791.08,
+      "end": 2793.9,
+      "text": "اس میں سنائی کیسی ہوتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2793.9,
+      "end": 2795.78,
+      "text": "ہر مقدمہ نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 2795.78,
+      "end": 2799.74,
+      "text": "وہ اہم مقدمے جو عوامی امور کے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 2800.0,
+      "end": 2819.98,
+      "text": "تو ہم نے خود اس کا آغاز کیا اور سب سے پہلا مقدمہ جو تھا وہ فل کورٹ کا تھا اور یہ فل کورٹ تشکیل دی گئی دوہزار پندرہ کے بعد دوہزار پندرہ سے دوہزار",
+      "language": "ur"
+    },
+    {
+      "start": 2820.0,
+      "end": 2830.74,
+      "text": "اٹھارہ سکتمبر دوہزار تئیس تک فل کورٹ یعنی کہ تمام ججز ایک ساتھ بیٹھے ہی نہیں تھے",
+      "language": "ur"
+    },
+    {
+      "start": 2830.74,
+      "end": 2839.28,
+      "text": "اور یہ مقدمہ اہم بھی تھا اس لیے کیونکہ ایک قانون بنا تھا جس کا انوان تھا سپریم کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 2840.0,
+      "end": 2847.26,
+      "text": "پروسیجر ایکٹ دو ہزار تئیس ہمیں بتایا گیا ہے ہمارے پارلمانی",
+      "language": "ur"
+    },
+    {
+      "start": 2847.26,
+      "end": 2853.6,
+      "text": "وکیل نے جو پاکستان بار کانسل کی نمائندگی کر رہے ہیں کہ احترام",
+      "language": "ur"
+    },
+    {
+      "start": 2853.6,
+      "end": 2859.86,
+      "text": "کرنا چاہیے ایک دوسرے داروں کا احترام ہم نے کیا اور",
+      "language": "ur"
+    },
+    {
+      "start": 2860.0,
+      "end": 2867.72,
+      "text": "اتنا احترام کیا کہ فل کورٹ تشکیل دی گئی کہ یہ جو مکننہ کا بنایا گیا قانون ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2867.72,
+      "end": 2875.0,
+      "text": "کیا یہ آئینی ہے یا نہیں یہ قانون بل کی صورت میں تھا جب سٹے ہوا تھا",
+      "language": "ur"
+    },
+    {
+      "start": 2875.54,
+      "end": 2878.92,
+      "text": "پھر ہم نے بہتر سمجھا کہ پورا کورٹ اس کا فیصلہ کرے",
+      "language": "ur"
+    },
+    {
+      "start": 2880.0,
+      "end": 2894.44,
+      "text": "اور دس پانچ کی اکثریت نے اسے سراحہ سوائے اس کی ایک شک کے ایک سو چوالیس کے تین کے تحت جو پرانے کیسز ہیں ان کی اپیل نہ دی جائے",
+      "language": "ur"
+    },
+    {
+      "start": 2894.44,
+      "end": 2899.94,
+      "text": "تو یہ آپ کے سامنے تھا",
+      "language": "ur"
+    },
+    {
+      "start": 2900.0,
+      "end": 2919.4,
+      "text": "پوری قوم نے دیکھا تقریبا پانچ دن میرے خیال میں کیس چلا تھا پاکستان ٹیلی ویژن کوپریشن نے معاونت کی انہیں نے نشر کیا ان کا جو ایکپمنٹ تھا وہ بہت بہتر تھا تو اس کے بعد ہم خود اپنے ہی نشر کرتے ہیں یوٹیوب کے ذریعے",
+      "language": "ur"
+    },
+    {
+      "start": 2920.0,
+      "end": 2925.08,
+      "text": "کہ عوام خود بہتر سمجھ سکیں اور دیکھ سکیں",
+      "language": "ur"
+    },
+    {
+      "start": 2925.08,
+      "end": 2933.24,
+      "text": "اور اس فیصلے نے جو اہم بات کی",
+      "language": "ur"
+    },
+    {
+      "start": 2933.24,
+      "end": 2937.8,
+      "text": "وہ کہنے نا یہ سمجھی کہ سارے اختیارات",
+      "language": "ur"
+    },
+    {
+      "start": 2937.8,
+      "end": 2939.5,
+      "text": "چیف جیسٹس",
+      "language": "ur"
+    },
+    {
+      "start": 2940.0,
+      "end": 2942.4,
+      "text": "کے پاس نہ ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 2942.4,
+      "end": 2945.18,
+      "text": "بلکہ تین ججز کے پاس ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 2945.18,
+      "end": 2946.32,
+      "text": "جو",
+      "language": "ur"
+    },
+    {
+      "start": 2946.32,
+      "end": 2948.38,
+      "text": "بینچوں کی تشکیل دے سکیں",
+      "language": "ur"
+    },
+    {
+      "start": 2948.38,
+      "end": 2950.06,
+      "text": "تو میں",
+      "language": "ur"
+    },
+    {
+      "start": 2950.06,
+      "end": 2953.02,
+      "text": "ان ججز میں تھا",
+      "language": "ur"
+    },
+    {
+      "start": 2953.02,
+      "end": 2955.24,
+      "text": "جن میں نے سراحا یہ کانون",
+      "language": "ur"
+    },
+    {
+      "start": 2955.24,
+      "end": 2956.9,
+      "text": "اور کہا یہ ٹھیک ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2956.9,
+      "end": 2958.0,
+      "text": "بہتر چیز ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2958.0,
+      "end": 2959.52,
+      "text": "کہ یہ اختیار",
+      "language": "ur"
+    },
+    {
+      "start": 2960.0,
+      "end": 2961.02,
+      "text": "تین کے پاس ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 2961.02,
+      "end": 2962.82,
+      "text": "نسبہ دن ایک کے",
+      "language": "ur"
+    },
+    {
+      "start": 2962.82,
+      "end": 2964.98,
+      "text": "اس سے پہلے",
+      "language": "ur"
+    },
+    {
+      "start": 2964.98,
+      "end": 2967.6,
+      "text": "میں تفسرہ نہیں کرنا چاہتا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 2967.6,
+      "end": 2968.9,
+      "text": "جو لوگ چلے گئے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 2968.9,
+      "end": 2971.88,
+      "text": "مگر کارکردگی پہ تو تفسرہ کیا جا سکتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2971.88,
+      "end": 2974.0,
+      "text": "یقیناً",
+      "language": "ur"
+    },
+    {
+      "start": 2974.72,
+      "end": 2975.24,
+      "text": "بہتری",
+      "language": "ur"
+    },
+    {
+      "start": 2975.24,
+      "end": 2976.98,
+      "text": "ہر ادارے میں",
+      "language": "ur"
+    },
+    {
+      "start": 2976.98,
+      "end": 2979.18,
+      "text": "مزید ہو سکتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2980.0,
+      "end": 2990.34,
+      "text": "مگر دیکھنا چاہیے کہ پہلے سے بہتر ہے پہلے سے بتر ہے کیونکہ ایک دم اگر آپ نے ساٹھ ہزار کیسز کو آپ فیصلہ کر لیں ہم نہیں کر سکتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 2990.34,
+      "end": 2998.06,
+      "text": "تو ہمیں دیکھنا چاہیے ہر طریقے سے ہمیں دیکھنا ہے کہ شفافیت آئی ہے شفافیت کم ہوئی ہے شفافیت ختم ہوئی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 2998.06,
+      "end": 3000.0,
+      "text": "پہلے کہا جاتا تھا کہ مقدمی",
+      "language": "ur"
+    },
+    {
+      "start": 3000.0,
+      "end": 3003.9,
+      "text": "میں لگنے سے پہلے ہمیں پتا ہے کہ فیصلہ کیا ہوتا ہے اب تو مجھے",
+      "language": "ur"
+    },
+    {
+      "start": 3003.9,
+      "end": 3008.92,
+      "text": "خود پتا نہیں ہوتا ہے کہ میرے ساتھ دائیں و بائیں طرف جو لوگ جد",
+      "language": "ur"
+    },
+    {
+      "start": 3008.92,
+      "end": 3014.84,
+      "text": "صاحبان بیٹھیں وہ کیا فیصلہ کریں گے تو بنچز کی تشکیل بھی آپ",
+      "language": "ur"
+    },
+    {
+      "start": 3014.84,
+      "end": 3019.6,
+      "text": "خود ہی عزمال لیں آپ سب پریکٹسنگ وکیل ہیں کہ آپ کو اگر پتا",
+      "language": "ur"
+    },
+    {
+      "start": 3019.6,
+      "end": 3020.06,
+      "text": "چل جاتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3020.0,
+      "end": 3026.86,
+      "text": "ہے کہ کیا کہ اس لگنے سے پہلے اس کا فیصلہ کیا ہوگا تو اس میں بھی",
+      "language": "ur"
+    },
+    {
+      "start": 3026.86,
+      "end": 3031.86,
+      "text": "اگر آپ سمجھتے ہیں آپ کو پتا ہے تو شفافیت نہیں ہے اگر آپ اس",
+      "language": "ur"
+    },
+    {
+      "start": 3031.86,
+      "end": 3037.86,
+      "text": "نتیجے پہ پہنچتے ہیں کہ ہمیں پتا نہیں ہے تو شاید پھر یہ اس",
+      "language": "ur"
+    },
+    {
+      "start": 3037.86,
+      "end": 3039.42,
+      "text": "بات کو تسلیم کرنا پڑے گا",
+      "language": "ur"
+    },
+    {
+      "start": 3040.0,
+      "end": 3054.46,
+      "text": "تصفیف آفیت آئی ہے دوسری بات توزلسٹ میرے آنے سے پہلے ہر جمعیرات",
+      "language": "ur"
+    },
+    {
+      "start": 3054.46,
+      "end": 3059.98,
+      "text": "کو ایک تو بنچ تشکیلوں کی ہوتی تھی یعنی کہ کون سے ججز بیٹھ",
+      "language": "ur"
+    },
+    {
+      "start": 3060.0,
+      "end": 3067.04,
+      "text": "مقدمے سنیں گے اور دوسرا جو مسئلہ ہوتا ہے وہ کیسز کا کہ یہ",
+      "language": "ur"
+    },
+    {
+      "start": 3067.04,
+      "end": 3075.42,
+      "text": "کیس لگے یا نہ لگے اور کس کے پاس لگے تو اس سے پہلے جمعرات کے",
+      "language": "ur"
+    },
+    {
+      "start": 3075.42,
+      "end": 3079.16,
+      "text": "روز ہمیشہ چیف جسٹس کی منظوری کے لیے",
+      "language": "ur"
+    },
+    {
+      "start": 3080.0,
+      "end": 3088.98,
+      "text": "ہفتے کی بھیجی جاتی تھی چیف جسٹس صاحب اس کی منظوری دیں چیف جسٹس",
+      "language": "ur"
+    },
+    {
+      "start": 3088.98,
+      "end": 3095.5,
+      "text": "صاحب اس کو تبدیل کریں چیف جسٹس صاحب اس میں کیس نکلوائیں یا اس میں",
+      "language": "ur"
+    },
+    {
+      "start": 3095.5,
+      "end": 3099.46,
+      "text": "بڑھائیں یہ وہ کرتے تھے اس کی گنجائش",
+      "language": "ur"
+    },
+    {
+      "start": 3100.0,
+      "end": 3106.76,
+      "text": "میرے نظر میں سپریم کارٹ کے روز انیس سو اسی کے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3106.76,
+      "end": 3107.62,
+      "text": "بلکل نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3107.62,
+      "end": 3111.42,
+      "text": "تو یہ چیز ختم کر دی گئی",
+      "language": "ur"
+    },
+    {
+      "start": 3111.42,
+      "end": 3113.98,
+      "text": "وہ دن ہے اور آج کا دن ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3113.98,
+      "end": 3120.06,
+      "text": "میں نے کاؤز لسٹ منظوری کی کاؤز لسٹ میرے پاس نہیں آتا",
+      "language": "ur"
+    },
+    {
+      "start": 3120.0,
+      "end": 3124.48,
+      "text": "تھی اس کی میں نے شکل بھی نہیں دیکھی ہمارے سامنے بیٹھی ہوئی ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3124.48,
+      "end": 3128.34,
+      "text": "ریجسٹار صاحبہ وہ تصدیق کریں گی اس بات کی کہ انہوں نے مجھے",
+      "language": "ur"
+    },
+    {
+      "start": 3128.34,
+      "end": 3132.74,
+      "text": "کاؤزرس آج تک نہیں بھیجی یہ کیسز لگانا نہ لگانا یہ ابھی ان کا",
+      "language": "ur"
+    },
+    {
+      "start": 3132.74,
+      "end": 3138.04,
+      "text": "کام دائر اختیار میں آتا ہے کہ کون سے کیس لگیں گے اور کس جگہ",
+      "language": "ur"
+    },
+    {
+      "start": 3138.04,
+      "end": 3140.06,
+      "text": "جائیں گے تو یہ کاؤزرس",
+      "language": "ur"
+    },
+    {
+      "start": 3140.0,
+      "end": 3147.58,
+      "text": "لسٹ کا یقیناً آپ سب میں نے بھی وقالت کی آپ نے بھی کیے ایک تو",
+      "language": "ur"
+    },
+    {
+      "start": 3147.58,
+      "end": 3151.16,
+      "text": "ہوتا ہے میں بدنیتی کا انصر نکال دیتا ہوں اس میں کوئی بدنیتی نہ",
+      "language": "ur"
+    },
+    {
+      "start": 3151.16,
+      "end": 3156.96,
+      "text": "ہو مگر ہر جچ کا کچھ نہ کچھ رجان ہوتا ہے تو آپ ایک حد تک",
+      "language": "ur"
+    },
+    {
+      "start": 3156.96,
+      "end": 3160.0,
+      "text": "تائین کر سکتے ہیں کہ فلان کیس اگر اس کے پاس لگے",
+      "language": "ur"
+    },
+    {
+      "start": 3160.0,
+      "end": 3164.26,
+      "text": "گئے گا تو شاید لینڈ لارڈ کے فیور میں ہو اور شاید ٹیننٹ کے فیور",
+      "language": "ur"
+    },
+    {
+      "start": 3164.26,
+      "end": 3170.38,
+      "text": "میں ہو کچھ لوگ ذرا پروسیکیوشن کی بات زیادہ مانتے ہیں جس",
+      "language": "ur"
+    },
+    {
+      "start": 3170.38,
+      "end": 3175.04,
+      "text": "سائی بان کچھ لوگ ذرا شک کی نظر سے دیکھتے ہیں تو یہ چیزیں ہر",
+      "language": "ur"
+    },
+    {
+      "start": 3175.04,
+      "end": 3179.62,
+      "text": "سسٹم میں دنیا کے ہر سسٹم میں تھوڑی بہت ایک جو آپ کے",
+      "language": "ur"
+    },
+    {
+      "start": 3180.0,
+      "end": 3189.96,
+      "text": "دس بیس بلکہ نہیں چالیس تیس چالیس سال کا جو ترجربہ ہوتا ہے آپ کو جو سے سیکھتے ہیں اور آپ کا رجان کہیں نہ کہیں جاتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3189.96,
+      "end": 3200.0,
+      "text": "تو اس میں اگر آپ ایک سوچ سمجھ کر کے کیسز لگائیں تو میرے خیال میں یہ شفا",
+      "language": "ur"
+    },
+    {
+      "start": 3200.0,
+      "end": 3206.18,
+      "text": "کافیت نہیں ہے اب آپ ایک رینڈم لی کیسز لگیں اور وہ قسمت کی بات",
+      "language": "ur"
+    },
+    {
+      "start": 3206.18,
+      "end": 3210.84,
+      "text": "ہے کس کے پاس اس کی سنائی ہو کوشش تو یہ ہونا چاہیے کہ ہر جج وہی",
+      "language": "ur"
+    },
+    {
+      "start": 3210.84,
+      "end": 3217.08,
+      "text": "فیصلہ کرے جو دوسرا مگر ہم ایسا آپ کو بھی پتا ہے جو لوگ",
+      "language": "ur"
+    },
+    {
+      "start": 3217.08,
+      "end": 3219.88,
+      "text": "فریکٹسنگ وکیل ہیں کہ ایسا نہیں ہوتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3220.0,
+      "end": 3227.4,
+      "text": "ہر وکیل کو بھی اکثر چاہتے ہیں کہ میرا کیس فلان بینج کے پاس لگے",
+      "language": "ur"
+    },
+    {
+      "start": 3227.4,
+      "end": 3228.48,
+      "text": "یہ بھی ختم ہو گیا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3228.48,
+      "end": 3231.44,
+      "text": "تو وجہ ہوگی نا کہ کیوں چاہتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3231.44,
+      "end": 3233.72,
+      "text": "اس لیے نہیں کہ ان کے کوئی تعلقات جج کے ساتھ ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3233.72,
+      "end": 3237.52,
+      "text": "مگر وہ ان کو پتا ہے کہ ان کا رجحان کچھ اس طرف ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3237.52,
+      "end": 3238.74,
+      "text": "تو شاید یہ میرے لیے",
+      "language": "ur"
+    },
+    {
+      "start": 3240.0,
+      "end": 3241.88,
+      "text": "اس کے لئے بہتر نہیں ہوگا",
+      "language": "ur"
+    },
+    {
+      "start": 3241.88,
+      "end": 3244.42,
+      "text": "تو یہ ہم نے ختم کر دیا",
+      "language": "ur"
+    },
+    {
+      "start": 3244.42,
+      "end": 3246.48,
+      "text": "سسٹم دوسری چیز",
+      "language": "ur"
+    },
+    {
+      "start": 3246.48,
+      "end": 3248.54,
+      "text": "جو ختم ہو چکی تھی جو پہلے ہوتی تھی",
+      "language": "ur"
+    },
+    {
+      "start": 3248.54,
+      "end": 3250.32,
+      "text": "وہ کوز ماہانہ",
+      "language": "ur"
+    },
+    {
+      "start": 3250.32,
+      "end": 3252.62,
+      "text": "کوز لسٹ ایک دم سے",
+      "language": "ur"
+    },
+    {
+      "start": 3252.62,
+      "end": 3254.2,
+      "text": "کیس لگ جاتا تھا میرے ساتھ خود",
+      "language": "ur"
+    },
+    {
+      "start": 3254.2,
+      "end": 3256.42,
+      "text": "جب میں پریکٹس کرتا تھا",
+      "language": "ur"
+    },
+    {
+      "start": 3256.42,
+      "end": 3258.32,
+      "text": "لو مجھے فون آتا تھا",
+      "language": "ur"
+    },
+    {
+      "start": 3258.32,
+      "end": 3259.96,
+      "text": "ایوار کا جی کلاپ کا کیس لگا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3260.0,
+      "end": 3263.78,
+      "text": "تو مجھے تو پورا وقت نکل جاتا تھا کہ وہ ایک میں فلائٹ پکڑوں",
+      "language": "ur"
+    },
+    {
+      "start": 3263.78,
+      "end": 3268.12,
+      "text": "اب تو خیر یہ سہولیت ہے کہ ہم وکیل جا سکتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3268.12,
+      "end": 3270.34,
+      "text": "ریجسٹری میں اور وہاں سے سنوائی ہو سکتی",
+      "language": "ur"
+    },
+    {
+      "start": 3270.34,
+      "end": 3274.1,
+      "text": "مگر اوزہ تو بڑی مشکل سے کبھی کبھی پہنچنا ہوتا تھا اسلامباد",
+      "language": "ur"
+    },
+    {
+      "start": 3274.1,
+      "end": 3277.28,
+      "text": "تو اب مہانہ cause list شروع ہو گئی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3277.28,
+      "end": 3280.0,
+      "text": "کہ سب کو پتا ہو وکیلوں",
+      "language": "ur"
+    },
+    {
+      "start": 3280.0,
+      "end": 3285.76,
+      "text": "کو اور جو لوگ اپنے مقدمے خود کر رہے ہیں کہ میرا مقدمہ اب کب لگے",
+      "language": "ur"
+    },
+    {
+      "start": 3285.76,
+      "end": 3289.54,
+      "text": "گا تو میں تیاری اس کی کر لوں کیونکہ کئی سال پہلے انہوں نے فائل کیا",
+      "language": "ur"
+    },
+    {
+      "start": 3289.54,
+      "end": 3293.84,
+      "text": "ہوتا ایک دم سے آ جائے تو ذرا تیاری بہتر تیاری کرنے کا موقع تیاری",
+      "language": "ur"
+    },
+    {
+      "start": 3293.84,
+      "end": 3298.7,
+      "text": "کرنے کا موقع ملتا ہے ایک مشورہ صدر صاحب نے مزید دیا اور یہ بھی",
+      "language": "ur"
+    },
+    {
+      "start": 3298.7,
+      "end": 3299.86,
+      "text": "صدر صاحب نے میں خیال میں",
+      "language": "ur"
+    },
+    {
+      "start": 3300.0,
+      "end": 3302.08,
+      "text": "ہم نے شروع میں میٹنگ کی تھی",
+      "language": "ur"
+    },
+    {
+      "start": 3302.08,
+      "end": 3303.42,
+      "text": "وکیلوں سے اور انہوں نے یہ",
+      "language": "ur"
+    },
+    {
+      "start": 3303.42,
+      "end": 3305.9,
+      "text": "ان کی ڈیمانڈ تھی",
+      "language": "ur"
+    },
+    {
+      "start": 3305.9,
+      "end": 3308.16,
+      "text": "کہ یہ مہانہ کاؤز لسٹ شائع ہو",
+      "language": "ur"
+    },
+    {
+      "start": 3308.16,
+      "end": 3310.72,
+      "text": "آج انہیں تقریر میں بات کی",
+      "language": "ur"
+    },
+    {
+      "start": 3310.72,
+      "end": 3311.18,
+      "text": "کہ",
+      "language": "ur"
+    },
+    {
+      "start": 3311.18,
+      "end": 3313.58,
+      "text": "فورٹ نائٹ لی",
+      "language": "ur"
+    },
+    {
+      "start": 3313.58,
+      "end": 3315.98,
+      "text": "یعنی کہ ہر دو ہفتے کی کاؤز لسٹ بھی شائع ہو",
+      "language": "ur"
+    },
+    {
+      "start": 3315.98,
+      "end": 3316.6,
+      "text": "تو میں",
+      "language": "ur"
+    },
+    {
+      "start": 3316.6,
+      "end": 3319.9,
+      "text": "احکامات دوں گا",
+      "language": "ur"
+    },
+    {
+      "start": 3320.0,
+      "end": 3322.18,
+      "text": "ریجسٹار صاحبہ کو اور انشاءاللہ",
+      "language": "ur"
+    },
+    {
+      "start": 3322.18,
+      "end": 3323.86,
+      "text": "اب ہر دو ہفتے کی بھی",
+      "language": "ur"
+    },
+    {
+      "start": 3323.86,
+      "end": 3326.86,
+      "text": "مزید مہینے کی بھی ہوگی",
+      "language": "ur"
+    },
+    {
+      "start": 3326.86,
+      "end": 3328.5,
+      "text": "اور پھر دو ہفتے والی بھی انشاءاللہ",
+      "language": "ur"
+    },
+    {
+      "start": 3328.5,
+      "end": 3329.7,
+      "text": "شاید ہم کریں گے",
+      "language": "ur"
+    },
+    {
+      "start": 3329.7,
+      "end": 3331.0,
+      "text": "اور کوشش کیجئے",
+      "language": "ur"
+    },
+    {
+      "start": 3331.0,
+      "end": 3333.72,
+      "text": "ریجسٹار صاحبہ جتنے جلد سے جلد ہو سکے",
+      "language": "ur"
+    },
+    {
+      "start": 3333.72,
+      "end": 3335.44,
+      "text": "یہ بھی آپ کر دیجئے",
+      "language": "ur"
+    },
+    {
+      "start": 3335.44,
+      "end": 3337.86,
+      "text": "کہ اس میں بھی وکیلوں کی سہولیت ہوتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3340.0,
+      "end": 3346.58,
+      "text": "اچھا اب باقی اختیارات کون سے کیسز کب لگتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3346.58,
+      "end": 3350.62,
+      "text": "یقینا ہر شخص چاہتا ہے کہ میرا کیس فورا لگ جائے",
+      "language": "ur"
+    },
+    {
+      "start": 3350.62,
+      "end": 3352.28,
+      "text": "مگر ایسا ہو نہیں سکتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3352.28,
+      "end": 3355.22,
+      "text": "اب قطاریں ہوتی ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3355.22,
+      "end": 3359.3,
+      "text": "اگر کوئی شخص قطار میں کھڑا ہے تو اس کو کوئی تکلیف نہیں ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3360.0,
+      "end": 3362.54,
+      "text": "دو سال بعد آئے نمبر یا تین سال بعد آئے",
+      "language": "ur"
+    },
+    {
+      "start": 3362.54,
+      "end": 3364.62,
+      "text": "کوئی شخص کو تکلیف ہوتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3364.62,
+      "end": 3365.62,
+      "text": "کہ میں تو قطار میں",
+      "language": "ur"
+    },
+    {
+      "start": 3365.62,
+      "end": 3367.92,
+      "text": "کھڑا ہوں کافی عرصے سے",
+      "language": "ur"
+    },
+    {
+      "start": 3367.92,
+      "end": 3369.98,
+      "text": "مگر ایک دم سے ایک شخص آیا",
+      "language": "ur"
+    },
+    {
+      "start": 3369.98,
+      "end": 3370.88,
+      "text": "اور سامنے آگئے",
+      "language": "ur"
+    },
+    {
+      "start": 3370.88,
+      "end": 3373.94,
+      "text": "تو آپ لوگ بھی یقیناً بجلی کا بل دینے گئے ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 3373.94,
+      "end": 3375.68,
+      "text": "یا کسی اور جگہ",
+      "language": "ur"
+    },
+    {
+      "start": 3375.68,
+      "end": 3377.36,
+      "text": "سنما کے ٹکٹ کٹوانے گئے ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 3377.36,
+      "end": 3379.56,
+      "text": "جب قطار میں لگے ہوئے تو آپ کو کوئی اتراز نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3379.56,
+      "end": 3380.0,
+      "text": "بہت لمبی",
+      "language": "ur"
+    },
+    {
+      "start": 3380.0,
+      "end": 3384.34,
+      "text": "بھی قطار ہو مگر آپ کو از وقت اعتراض ہوتا ہے کہ قطار میں ایک",
+      "language": "ur"
+    },
+    {
+      "start": 3384.34,
+      "end": 3388.44,
+      "text": "دم سے سامنے کیوں کوئی آ گیا تو یہ بھی اب ختم کر دیا گیا کچھ",
+      "language": "ur"
+    },
+    {
+      "start": 3388.44,
+      "end": 3395.32,
+      "text": "مخصوص قسم کے کیسز یا کہ قانون میں ان کا اندراج ہے کہ یہ کیسز",
+      "language": "ur"
+    },
+    {
+      "start": 3395.32,
+      "end": 3399.5,
+      "text": "جلد سنے جائیں یہ مقدمے جلد سنے جائیں اس میں ہمارا کام نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3399.5,
+      "end": 3399.64,
+      "text": "ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3400.0,
+      "end": 3405.24,
+      "text": "نے یہ فیصلہ کیا ہے کہ یہ اہمیت کے کیسے ہیں اور کچھ ہم نے خود",
+      "language": "ur"
+    },
+    {
+      "start": 3405.24,
+      "end": 3412.48,
+      "text": "کہے ہیں جیسے کہ بیل کے معاملات جیسے کہ مختصر قید کے معاملات",
+      "language": "ur"
+    },
+    {
+      "start": 3412.48,
+      "end": 3418.36,
+      "text": "یہ جلدی لگیں جیسے کہ سرپرستی بچوں کی ان کے معاملات تو ایسے",
+      "language": "ur"
+    },
+    {
+      "start": 3418.36,
+      "end": 3419.4,
+      "text": "معاملات بھی ہم نے",
+      "language": "ur"
+    },
+    {
+      "start": 3420.0,
+      "end": 3421.76,
+      "text": "احکامات جاری کی ہوئے کہ یہ",
+      "language": "ur"
+    },
+    {
+      "start": 3421.76,
+      "end": 3424.1,
+      "text": "جلدی لگیں اور ان کی",
+      "language": "ur"
+    },
+    {
+      "start": 3424.1,
+      "end": 3425.9,
+      "text": "قطار الگ قطاریں ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3425.9,
+      "end": 3427.88,
+      "text": "مگر اس قطار میں بھی",
+      "language": "ur"
+    },
+    {
+      "start": 3427.88,
+      "end": 3430.36,
+      "text": "نمبر وائز چلے بات چلے",
+      "language": "ur"
+    },
+    {
+      "start": 3430.36,
+      "end": 3432.36,
+      "text": "اور بنیادی",
+      "language": "ur"
+    },
+    {
+      "start": 3432.36,
+      "end": 3434.56,
+      "text": "ہر جو ان قطاروں میں",
+      "language": "ur"
+    },
+    {
+      "start": 3434.56,
+      "end": 3436.32,
+      "text": "جو الگ قطاروں میں نہیں آسکتے",
+      "language": "ur"
+    },
+    {
+      "start": 3436.32,
+      "end": 3438.26,
+      "text": "اس میں ایک اور ایک ہی اصول ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3438.26,
+      "end": 3439.76,
+      "text": "فرسٹ ان فرسٹ آؤٹ",
+      "language": "ur"
+    },
+    {
+      "start": 3440.0,
+      "end": 3447.1,
+      "text": "پہلے آپ نے مقدمہ ادائر کیا تو اس کا فیصلہ پہلے ہونا چاہیے جو بعد کے مقدمے کا ہو",
+      "language": "ur"
+    },
+    {
+      "start": 3447.1,
+      "end": 3455.84,
+      "text": "تو اس کے علاوہ اب ہمیں سپریم کورٹ فیکٹرز اینڈ پروسیجر ایکٹ میں جو کچھ اور بھی تقاضیں وہ بھی ہم پورے کرتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3455.84,
+      "end": 3459.5,
+      "text": "اور کمیٹی تشکیل دی جاتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3460.0,
+      "end": 3462.7,
+      "text": "اب مجھے کبھی کبھی ہسی آتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3462.7,
+      "end": 3465.6,
+      "text": "کہ جو پرانے صحافی بھی ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3465.6,
+      "end": 3469.54,
+      "text": "جب ان کو کچھ بات پسند نہیں آئے",
+      "language": "ur"
+    },
+    {
+      "start": 3469.54,
+      "end": 3471.94,
+      "text": "تو کہتے ہیں جی چیف جسٹس نے مقدمہ نہیں لگایا",
+      "language": "ur"
+    },
+    {
+      "start": 3471.94,
+      "end": 3473.74,
+      "text": "چیف جسٹس مقدمہ نہیں لگا سکتی",
+      "language": "ur"
+    },
+    {
+      "start": 3473.74,
+      "end": 3474.88,
+      "text": "اب کمیٹی لگاتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3474.88,
+      "end": 3477.34,
+      "text": "اور اگر اور شفافیت کے لیے",
+      "language": "ur"
+    },
+    {
+      "start": 3477.34,
+      "end": 3478.86,
+      "text": "ہم نے کمیٹی جو فیصلے کرتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3478.86,
+      "end": 3480.06,
+      "text": "وہ بھی اب سپریم کورٹی",
+      "language": "ur"
+    },
+    {
+      "start": 3480.0,
+      "end": 3484.7,
+      "text": "پہ ویب سائٹ پہ آپ ان کو پڑھ سکتے ہیں کہ کیوں کیسے اور کب یہ",
+      "language": "ur"
+    },
+    {
+      "start": 3484.7,
+      "end": 3488.68,
+      "text": "فیصلہ ہوا ہر ایک کیس کا نہیں جو اس کی کمیٹی کی میٹنگز ہیں وہ",
+      "language": "ur"
+    },
+    {
+      "start": 3488.68,
+      "end": 3492.36,
+      "text": "آپ کے سامنے ہیں آپ ان کو خود پڑھ سکتے ہیں آپ ان پہ خود تفسرہ",
+      "language": "ur"
+    },
+    {
+      "start": 3492.36,
+      "end": 3498.48,
+      "text": "کر سکتے ہیں مگر تفسرے کیجئے حقیقت کی بنیاد پہ مفروضوں پہ نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3498.48,
+      "end": 3499.72,
+      "text": "آپ کی بھی",
+      "language": "ur"
+    },
+    {
+      "start": 3500.0,
+      "end": 3509.44,
+      "text": "داری ہے کہ سچ بتائیے سچ بولیے اب یہ میں بحیثیت جج نہیں کہہ",
+      "language": "ur"
+    },
+    {
+      "start": 3509.44,
+      "end": 3516.86,
+      "text": "رہا ہوں آپ اگر غور کریں اور سوچیں کیا آپ کی والدہ صاحبہ",
+      "language": "ur"
+    },
+    {
+      "start": 3516.86,
+      "end": 3519.9,
+      "text": "اور آپ کے والد صاحب آپ کو اس کے برقس کچھ کہیں گے",
+      "language": "ur"
+    },
+    {
+      "start": 3520.0,
+      "end": 3521.68,
+      "text": "تو پھر کر دیجئے",
+      "language": "ur"
+    },
+    {
+      "start": 3521.68,
+      "end": 3525.96,
+      "text": "تو یہ بھی شفایفیت کی طرف ایک قدم ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3525.96,
+      "end": 3530.2,
+      "text": "کہ کیسے مقدمیں چل رہے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3530.2,
+      "end": 3532.82,
+      "text": "اور کیسے مقدمیں چلنا چاہیئے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3532.82,
+      "end": 3535.68,
+      "text": "ابتدا میں میں نے",
+      "language": "ur"
+    },
+    {
+      "start": 3535.68,
+      "end": 3538.58,
+      "text": "جو ایک تو فل کورڈ میٹنگ کی",
+      "language": "ur"
+    },
+    {
+      "start": 3538.58,
+      "end": 3539.98,
+      "text": "پھر یہ سپریم کورڈ پریکرسنگ",
+      "language": "ur"
+    },
+    {
+      "start": 3540.0,
+      "end": 3546.56,
+      "text": "پروسیجر فل کورٹ میٹنگ کے بعد فل کورٹ تشکیل دیا گیا اگلا میرا جو",
+      "language": "ur"
+    },
+    {
+      "start": 3546.56,
+      "end": 3552.44,
+      "text": "اقدام تھا وہ جتنے ڈیپیوٹیشنسٹ یہاں عرصے دراز سے بیٹھے تھے سپریم",
+      "language": "ur"
+    },
+    {
+      "start": 3552.44,
+      "end": 3559.96,
+      "text": "کورٹ میں مختلف اداروں اور مختلف کورٹوں سے جو یہاں آئے ہوئے تھے",
+      "language": "ur"
+    },
+    {
+      "start": 3560.0,
+      "end": 3561.68,
+      "text": "ان کو رخصت کیا",
+      "language": "ur"
+    },
+    {
+      "start": 3561.68,
+      "end": 3564.68,
+      "text": "ڈیپیوٹیشنسٹ کا قانون یہ کہتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3564.68,
+      "end": 3567.1,
+      "text": "کہ ڈیپیوٹیشنسٹ تین سال کے لئے آ سکتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3567.1,
+      "end": 3569.58,
+      "text": "اور اس میں مزید ایک سال",
+      "language": "ur"
+    },
+    {
+      "start": 3569.58,
+      "end": 3573.42,
+      "text": "اور پھر ایک سال کی اضافہ کیا جا سکتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3573.42,
+      "end": 3576.02,
+      "text": "مگر اس کے علاوہ نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3576.02,
+      "end": 3579.16,
+      "text": "غیر قانونی عمل ہے کہ ڈیپیوٹیشنسٹ بیٹھے ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 3580.0,
+      "end": 3581.98,
+      "text": "میرے خیال میں یہ ایک پہلا",
+      "language": "ur"
+    },
+    {
+      "start": 3581.98,
+      "end": 3583.76,
+      "text": "ایڈمنسٹریٹیو میجر تھا",
+      "language": "ur"
+    },
+    {
+      "start": 3583.76,
+      "end": 3586.14,
+      "text": "جو میں نے کیا",
+      "language": "ur"
+    },
+    {
+      "start": 3586.14,
+      "end": 3587.54,
+      "text": "کہ جب پیوٹیشنز جتنے",
+      "language": "ur"
+    },
+    {
+      "start": 3587.54,
+      "end": 3590.1,
+      "text": "ان کے مدتیں پوری ہو گئیں وہ جائیں",
+      "language": "ur"
+    },
+    {
+      "start": 3590.1,
+      "end": 3591.76,
+      "text": "کیونکہ",
+      "language": "ur"
+    },
+    {
+      "start": 3591.76,
+      "end": 3593.42,
+      "text": "یہ بھی ایک",
+      "language": "ur"
+    },
+    {
+      "start": 3593.42,
+      "end": 3596.08,
+      "text": "اچھا ہیلتی",
+      "language": "ur"
+    },
+    {
+      "start": 3596.08,
+      "end": 3597.96,
+      "text": "انسٹیوشن نہیں ہوتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3597.96,
+      "end": 3599.62,
+      "text": "کہ جب اب ہمیں",
+      "language": "ur"
+    },
+    {
+      "start": 3600.0,
+      "end": 3607.0,
+      "text": "بھی نہیں پتہ مقدمہ یہاں ہیں جو مقدمہ اگر ریجسٹار اور یا کوئی",
+      "language": "ur"
+    },
+    {
+      "start": 3607.0,
+      "end": 3610.76,
+      "text": "لوگ باہر چاہے ہوئے ہیں اور جو ڈیپیوٹیشن بیٹھے ہوئے ہیں عرصے دراز",
+      "language": "ur"
+    },
+    {
+      "start": 3610.76,
+      "end": 3616.72,
+      "text": "سے تو وہ خود بھی کافی خوشیار ہو جاتے ہیں کون سے مقدمے لگیں اور",
+      "language": "ur"
+    },
+    {
+      "start": 3616.72,
+      "end": 3620.06,
+      "text": "کون سے مقدمے نہ لگیں تو یہ ڈیپیوٹیشن ہم نے",
+      "language": "ur"
+    },
+    {
+      "start": 3620.0,
+      "end": 3626.36,
+      "text": "نے واپس کیے اور یہ کیونکہ قانون اس بات کی اجازت ہی نہیں دیتا",
+      "language": "ur"
+    },
+    {
+      "start": 3626.36,
+      "end": 3632.48,
+      "text": "ہے کہ ایک مدت سے زیادہ ڈیپیوٹیشنسٹ ہوں اچھا ان ڈیپیوٹیشنسٹ",
+      "language": "ur"
+    },
+    {
+      "start": 3632.48,
+      "end": 3638.82,
+      "text": "کے بیٹھے ہونے سے ایک منفی جو نتیجہ نکلتا تھا وہ جو یہاں سپریم",
+      "language": "ur"
+    },
+    {
+      "start": 3638.82,
+      "end": 3640.0,
+      "text": "کورٹ کے اپنے ملازم",
+      "language": "ur"
+    },
+    {
+      "start": 3640.0,
+      "end": 3648.48,
+      "text": "ہیں ان کی ترقی رک جاتی تھی کیونکہ اگر کوئی آسسٹنڈ ریجسٹار",
+      "language": "ur"
+    },
+    {
+      "start": 3648.48,
+      "end": 3653.72,
+      "text": "باہر سے آیا ہوا ہے تو اور اس کی مدد پوری ہو گئی تو وہ ایک",
+      "language": "ur"
+    },
+    {
+      "start": 3653.72,
+      "end": 3658.84,
+      "text": "اور شخص جو کہ اب اس اہل ہے کہ وہ آسسٹنڈ ریجسٹار بن سکے وہ",
+      "language": "ur"
+    },
+    {
+      "start": 3658.84,
+      "end": 3659.96,
+      "text": "اس پہ پرموٹ نہیں ہوں گا",
+      "language": "ur"
+    },
+    {
+      "start": 3660.0,
+      "end": 3662.7,
+      "text": "جب وہ پروموٹ نہیں ہوگا اس کا اگلا پروموٹ نہیں ہوگا",
+      "language": "ur"
+    },
+    {
+      "start": 3662.7,
+      "end": 3664.4,
+      "text": "اس کا اگلا پروموٹ نہیں ہوگا",
+      "language": "ur"
+    },
+    {
+      "start": 3664.4,
+      "end": 3669.04,
+      "text": "اور یہ ایک زنجیر کی طرح آپ سمجھیں ایک چلتی رہتی بات ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3669.04,
+      "end": 3676.52,
+      "text": "تو یہ بھی جب گئے ڈیپیوٹیشنس ان کے بعد سپریم کورٹ کے ملازمین کی ترقیان شروع ہوئیں",
+      "language": "ur"
+    },
+    {
+      "start": 3676.52,
+      "end": 3679.42,
+      "text": "تو ایک سو چھالیس ملازمین",
+      "language": "ur"
+    },
+    {
+      "start": 3680.0,
+      "end": 3699.22,
+      "text": "کو ترقی ملی جو ہوئی یہ دیکھ کر کے کہ وہ پہلی بات ہر اس کے لیے ہوتا ہے کہ آپ جو دنہ اس کا پیریڈ ہے وہ پورا اس نے کیا ہے اور پھر وہ کمٹی فیصلہ کرتی ہے کہ",
+      "language": "ur"
+    },
+    {
+      "start": 3700.0,
+      "end": 3702.64,
+      "text": "آخری منظوری میں دیتا ہوں مگر میں اس عمل میں شامل نہیں تھا",
+      "language": "ur"
+    },
+    {
+      "start": 3702.64,
+      "end": 3707.32,
+      "text": "کمیٹی کے ذریعے ہوا اور ایک سو چھالیس اور مزید کچھ بہت",
+      "language": "ur"
+    },
+    {
+      "start": 3707.32,
+      "end": 3711.4,
+      "text": "ساری اسامیاں تھیں جو بھری نہیں گئیں تھی عرصہ دراز سے تو یہ",
+      "language": "ur"
+    },
+    {
+      "start": 3711.4,
+      "end": 3716.8,
+      "text": "ساری اسامیاں اشتہار دے کے شفافیت کی بیسس پہ اس میں اندراج",
+      "language": "ur"
+    },
+    {
+      "start": 3716.8,
+      "end": 3719.72,
+      "text": "کیا جاتا ہے کہ کیا اس شخص",
+      "language": "ur"
+    },
+    {
+      "start": 3720.0,
+      "end": 3722.74,
+      "text": "کی قابلیت ہو کیا ڈگری ہو",
+      "language": "ur"
+    },
+    {
+      "start": 3722.74,
+      "end": 3725.28,
+      "text": "تو اٹھتر اپائنٹمنٹس ہوئے",
+      "language": "ur"
+    },
+    {
+      "start": 3725.28,
+      "end": 3728.9,
+      "text": "اور کیونکہ بہت ساری اسامیہ خالی پڑھیں تھیں عرصے سے",
+      "language": "ur"
+    },
+    {
+      "start": 3728.9,
+      "end": 3730.98,
+      "text": "اور ہر ممکش کی جاز",
+      "language": "ur"
+    },
+    {
+      "start": 3730.98,
+      "end": 3736.08,
+      "text": "ایک اور بات جس پہ توجہ نہیں دی جاتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3736.08,
+      "end": 3738.56,
+      "text": "وہ ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3740.0,
+      "end": 3742.28,
+      "text": "یہ آپ اور ہم",
+      "language": "ur"
+    },
+    {
+      "start": 3742.28,
+      "end": 3744.1,
+      "text": "ہم",
+      "language": "ur"
+    },
+    {
+      "start": 3744.1,
+      "end": 3746.02,
+      "text": "عوام کے لئے",
+      "language": "ur"
+    },
+    {
+      "start": 3746.02,
+      "end": 3746.56,
+      "text": "ہیں در",
+      "language": "ur"
+    },
+    {
+      "start": 3746.56,
+      "end": 3749.6,
+      "text": "عوام ہم سے کیا چاہتی کہ ہمارے مقدمے",
+      "language": "ur"
+    },
+    {
+      "start": 3749.6,
+      "end": 3751.56,
+      "text": "جلد سے جلد",
+      "language": "ur"
+    },
+    {
+      "start": 3751.56,
+      "end": 3753.46,
+      "text": "تائین ہوں اور ہمارے",
+      "language": "ur"
+    },
+    {
+      "start": 3753.46,
+      "end": 3755.76,
+      "text": "پیسوں کی فضول",
+      "language": "ur"
+    },
+    {
+      "start": 3755.76,
+      "end": 3756.64,
+      "text": "خرچی نہ ہو",
+      "language": "ur"
+    },
+    {
+      "start": 3756.64,
+      "end": 3758.36,
+      "text": "تو یہ بھی",
+      "language": "ur"
+    },
+    {
+      "start": 3760.0,
+      "end": 3762.64,
+      "text": "فضول خرچی بھی روکی گئی",
+      "language": "ur"
+    },
+    {
+      "start": 3762.64,
+      "end": 3764.34,
+      "text": "اب",
+      "language": "ur"
+    },
+    {
+      "start": 3764.34,
+      "end": 3767.12,
+      "text": "کچھ شرمندگی ہوتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3767.12,
+      "end": 3767.9,
+      "text": "کہتے ہوئے",
+      "language": "ur"
+    },
+    {
+      "start": 3767.9,
+      "end": 3769.7,
+      "text": "مگر بتانا بھی چاہیے",
+      "language": "ur"
+    },
+    {
+      "start": 3769.7,
+      "end": 3772.06,
+      "text": "کہ اب چیف جیسٹس کے لیے تین ہزار",
+      "language": "ur"
+    },
+    {
+      "start": 3772.06,
+      "end": 3774.28,
+      "text": "سی سی کی مرسیڈیز بینز کی",
+      "language": "ur"
+    },
+    {
+      "start": 3774.28,
+      "end": 3776.04,
+      "text": "میرے حساب سے کوئی ضرورت نہیں تھی",
+      "language": "ur"
+    },
+    {
+      "start": 3776.04,
+      "end": 3777.68,
+      "text": "اس کو لوٹا دیا گیا",
+      "language": "ur"
+    },
+    {
+      "start": 3777.68,
+      "end": 3779.96,
+      "text": "بلیڈ پروف",
+      "language": "ur"
+    },
+    {
+      "start": 3780.0,
+      "end": 3781.94,
+      "text": "لینڈ کروزر جو لاہور میں ریسٹ آوس میں",
+      "language": "ur"
+    },
+    {
+      "start": 3781.94,
+      "end": 3783.48,
+      "text": "کھڑی تھی اس کی بھی کوئی ضرورت نہیں تھی",
+      "language": "ur"
+    },
+    {
+      "start": 3783.48,
+      "end": 3785.08,
+      "text": "اس کو بھی لوٹا دیا گیا",
+      "language": "ur"
+    },
+    {
+      "start": 3785.08,
+      "end": 3788.24,
+      "text": "اور ریکویسٹ کی گورنمنٹ",
+      "language": "ur"
+    },
+    {
+      "start": 3788.24,
+      "end": 3789.36,
+      "text": "کو حکم نہیں دیا",
+      "language": "ur"
+    },
+    {
+      "start": 3789.36,
+      "end": 3791.36,
+      "text": "کہ مناسب ہوگا اگر یہ",
+      "language": "ur"
+    },
+    {
+      "start": 3791.36,
+      "end": 3793.84,
+      "text": "بیچ کر کے عوام میں جو",
+      "language": "ur"
+    },
+    {
+      "start": 3793.84,
+      "end": 3796.16,
+      "text": "بسیں ان کے لیے خریدیں تو بہتر ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3796.16,
+      "end": 3797.78,
+      "text": "کہ ان کا",
+      "language": "ur"
+    },
+    {
+      "start": 3797.78,
+      "end": 3798.48,
+      "text": "بلا ہو",
+      "language": "ur"
+    },
+    {
+      "start": 3800.0,
+      "end": 3804.6,
+      "text": "تو ہم پیوٹا اور سیوک چلانے میں ہمیں کوئی تکلیف نہیں ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3804.6,
+      "end": 3806.54,
+      "text": "مرسیڈیز کی کوئی ضرورت نہیں ہے چیف جسٹس کو",
+      "language": "ur"
+    },
+    {
+      "start": 3806.54,
+      "end": 3809.64,
+      "text": "چیف جسٹس کو کہا جاتا ہے فرسٹ امنس ایکل",
+      "language": "ur"
+    },
+    {
+      "start": 3809.64,
+      "end": 3814.5,
+      "text": "اس کا یہ مطلب نہیں ہے کہ وہ مرسیڈیز تیرہ ہزار سی سی کا حقدار بن جائے",
+      "language": "ur"
+    },
+    {
+      "start": 3814.5,
+      "end": 3819.8,
+      "text": "تو یہ بھی کڑوڑوں کی اس کی قیمت ہوتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3820.0,
+      "end": 3825.2,
+      "text": "تو اگر یہ چھوٹی چھوٹی باتیں ہیں مگر یہی ہم کر سکتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3825.2,
+      "end": 3829.3,
+      "text": "تو کیونکہ یہ عوام کے پیسے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3829.3,
+      "end": 3833.66,
+      "text": "ہم عوام کی امانت ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3833.66,
+      "end": 3838.38,
+      "text": "اور اس میں ہم نے دیکھنا ہے کہ ہم عوام کے پیسے بجا سکتے ہیں نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3840.0,
+      "end": 3846.72,
+      "text": "جنرل صاحب نے ذکر کیا مختلف عدالتوں کا مختلف عدالتوں میں ایک تو آپ",
+      "language": "ur"
+    },
+    {
+      "start": 3846.72,
+      "end": 3851.0,
+      "text": "کو پتا ہے جیسے کہ سیول کورٹ ہیں میجسٹریٹ کے کورٹ ہیں آہ",
+      "language": "ur"
+    },
+    {
+      "start": 3851.0,
+      "end": 3855.78,
+      "text": "ڈسٹرک جیجز ہیں اور سیشن جیجز ہیں اور پھر ہائی کورٹ ہیں مگر ایک",
+      "language": "ur"
+    },
+    {
+      "start": 3855.78,
+      "end": 3859.7,
+      "text": "اور عدالتیں بھی ہوتی ہیں بہت بڑا جال بچھا ہوا ہے عدالتوں کا",
+      "language": "ur"
+    },
+    {
+      "start": 3860.0,
+      "end": 3862.82,
+      "text": "وہ ہیں وفاق کی عدالتیں",
+      "language": "ur"
+    },
+    {
+      "start": 3862.82,
+      "end": 3865.1,
+      "text": "custom appellate tribunal",
+      "language": "ur"
+    },
+    {
+      "start": 3865.1,
+      "end": 3867.06,
+      "text": "NAB courts",
+      "language": "ur"
+    },
+    {
+      "start": 3867.06,
+      "end": 3869.0,
+      "text": "accountability courts",
+      "language": "ur"
+    },
+    {
+      "start": 3869.0,
+      "end": 3871.18,
+      "text": "income tax appellate tribunal",
+      "language": "ur"
+    },
+    {
+      "start": 3871.18,
+      "end": 3872.94,
+      "text": "sales tax appellate tribunal",
+      "language": "ur"
+    },
+    {
+      "start": 3872.94,
+      "end": 3875.44,
+      "text": "صرف کراچی شہر میں",
+      "language": "ur"
+    },
+    {
+      "start": 3875.44,
+      "end": 3876.88,
+      "text": "صرف کراچی شہر میں",
+      "language": "ur"
+    },
+    {
+      "start": 3876.88,
+      "end": 3880.0,
+      "text": "چھتیس ایسی وفاق کی عدالتیں",
+      "language": "ur"
+    },
+    {
+      "start": 3880.0,
+      "end": 3887.1,
+      "text": "عدالتیں ہیں ایسی چھتی زفاقی عدالتیں پورے شہر میں بکری ہوئی ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3887.1,
+      "end": 3894.66,
+      "text": "نہ کوئی ان کا صحیح قسم کی عمارت ہے نہ ان کا ریکارڈ محفوظ ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3894.66,
+      "end": 3899.86,
+      "text": "کہیں وہ ایک دو جگہ تو شاید سرکاری بلڈنگز میں ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 3900.0,
+      "end": 3905.6,
+      "text": "اگر اکثر اور بیشتر وہ پرائیوٹ بلڈنگز میں",
+      "language": "ur"
+    },
+    {
+      "start": 3905.6,
+      "end": 3909.02,
+      "text": "یعنی کہ عوام کو مزید پیسہ دینا پڑھ رہا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3909.02,
+      "end": 3912.76,
+      "text": "کہ وہ کرائے دیں جو مالک ہے اس جگہ کا",
+      "language": "ur"
+    },
+    {
+      "start": 3912.76,
+      "end": 3915.94,
+      "text": "پھر بجلی کا بیل پھر چوکیدار رکھا جائے",
+      "language": "ur"
+    },
+    {
+      "start": 3915.94,
+      "end": 3917.86,
+      "text": "ہر عدالت کے لیے الگ الگ",
+      "language": "ur"
+    },
+    {
+      "start": 3917.86,
+      "end": 3920.0,
+      "text": "تو ایک بہت بڑا پرائیوٹ",
+      "language": "ur"
+    },
+    {
+      "start": 3920.0,
+      "end": 3940.0,
+      "text": "بن رہا تھا کراچی میں جو کراچی سے وابستگی رکھتے ہیں اور فاروق نائک صاحب شاید ان میں سے ایک ہیں کہ جو ہائی کورٹ کے سامنے جو وہ الیکشن کمیشن ہوتا تھا ایک بہت بڑی جگہ ہے بلکل کراچی کے دل میں آپ سمجھیں یہ تقریبا",
+      "language": "ur"
+    },
+    {
+      "start": 3940.0,
+      "end": 3945.52,
+      "text": "ان سات ایکرڈ کی تھی یہ سپریم کورٹ کو دی گئی کہ یہاں سپریم کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 3945.52,
+      "end": 3950.8,
+      "text": "کی ریجسٹری بنائی جائے میں میں نے سوچا کہ سپریم کورٹ کی ریجسٹری",
+      "language": "ur"
+    },
+    {
+      "start": 3950.8,
+      "end": 3955.0,
+      "text": "کی کیا ضرورت ہے کراچی میں اگر بنچ جاتی بھی ہیں تو سال میں دو تین",
+      "language": "ur"
+    },
+    {
+      "start": 3955.0,
+      "end": 3959.7,
+      "text": "چار دفعہ جاتی ہیں اور اب تو بیتھن میں جانے کی کم سے کم ضرورت پڑ رہی",
+      "language": "ur"
+    },
+    {
+      "start": 3959.7,
+      "end": 3959.98,
+      "text": "ہے کیونکہ",
+      "language": "ur"
+    },
+    {
+      "start": 3960.0,
+      "end": 3961.5,
+      "text": "ویڈیو لنک فسیلٹی بھی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3961.5,
+      "end": 3964.1,
+      "text": "اور اس کو بہتر بھی کیا جا رہا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 3964.1,
+      "end": 3966.68,
+      "text": "تو یہ پروجیکٹ تھا",
+      "language": "ur"
+    },
+    {
+      "start": 3966.68,
+      "end": 3968.6,
+      "text": "چھے عرب کا",
+      "language": "ur"
+    },
+    {
+      "start": 3968.6,
+      "end": 3970.36,
+      "text": "یہ پروجیکٹ",
+      "language": "ur"
+    },
+    {
+      "start": 3970.36,
+      "end": 3972.44,
+      "text": "بلڈنگ کمیٹی جس کے",
+      "language": "ur"
+    },
+    {
+      "start": 3972.44,
+      "end": 3974.58,
+      "text": "جس کا میں ممبر ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 3974.58,
+      "end": 3976.76,
+      "text": "اور جسٹیس جمال خان مندغیل صاحب ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 3976.76,
+      "end": 3977.98,
+      "text": "فیصلہ ہوا",
+      "language": "ur"
+    },
+    {
+      "start": 3977.98,
+      "end": 3979.28,
+      "text": "کہ یہ",
+      "language": "ur"
+    },
+    {
+      "start": 3980.0,
+      "end": 4000.0,
+      "text": "سرکار کو واپس لوٹا دی جائے اور ایک شرط پہ یہ نہیں کہ وہ کچھ اور اس کا کریں بلکہ جو چھتیس عدالتیں ہیں سرکاری عدالتیں جن کا میں نے ذکر کیا ہے وہ سب ایک جگہ منجمد ہو جائیں تو اس کا فائدہ عوام کو بھی ہوگا عوام کے پیسے",
+      "language": "ur"
+    },
+    {
+      "start": 4000.0,
+      "end": 4003.38,
+      "text": "بچتے ہیں اس کا فائدہ وکیلوں کو بھی ہوگا کیونکہ اگر ان کا",
+      "language": "ur"
+    },
+    {
+      "start": 4003.38,
+      "end": 4006.5,
+      "text": "کیس کہیں بینکنگ کارٹ میں لگا ہوا ہے ون میں پھر بینکنگ کارٹ",
+      "language": "ur"
+    },
+    {
+      "start": 4006.5,
+      "end": 4009.58,
+      "text": "فور میں جانا ہے وہ کہیں اور ہے پھر سیلز ٹیکس اپلیٹ",
+      "language": "ur"
+    },
+    {
+      "start": 4009.58,
+      "end": 4013.12,
+      "text": "رابیونل جانا ہے وہ کہیں اور ہے اور اس کو ڈھونڈنے اور اس کو",
+      "language": "ur"
+    },
+    {
+      "start": 4013.12,
+      "end": 4017.62,
+      "text": "پارکنگ اور بہت بہت حاشہ اور مسائل کا جو ان کو سامنے کرنا",
+      "language": "ur"
+    },
+    {
+      "start": 4017.62,
+      "end": 4020.06,
+      "text": "کرنا ہوتا ہے اس سے وہ بچ سکتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4020.0,
+      "end": 4039.68,
+      "text": "تو اب یہ پروجیکٹ ہم نے واپس کر دیا سرکار کو اور کہا ہے آپ اس کا استعمال چھتیز فیڈرل کورٹس جو آپ کے ہیں اور ٹرائبینلز ان کو ایک جگہ بنائیں تو یہ زمین بھی بہت ہے اور اس کا فائدہ یہ ہوا تھا کہ یہ پروجیکٹ آغاز تو ہو گیا تھا مگر",
+      "language": "ur"
+    },
+    {
+      "start": 4040.0,
+      "end": 4044.56,
+      "text": "ابھی زمین وہ جو بیسمنٹ ہی بنا تھا تو اوپر نہیں نکلا تھا زمین سے",
+      "language": "ur"
+    },
+    {
+      "start": 4044.56,
+      "end": 4050.92,
+      "text": "تو اب اس کو یقیناً چینج تھوڑے پلان کرنا ہوں گے مگر اب یہ ذمہ داری وفاق کی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4050.92,
+      "end": 4055.22,
+      "text": "اور میں چاہوں گا وفاق کو یاد دلاتا رہتا ہوں کہ اس پر جلد سے جلد کام کریں",
+      "language": "ur"
+    },
+    {
+      "start": 4055.22,
+      "end": 4059.4,
+      "text": "اور ہم جہاں کراچی میں تھے وہیں ہم رہیں گے ایک وہ پروٹیکٹڈ بیلڈنگ ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4060.0,
+      "end": 4062.04,
+      "text": "بچی بھی رہے گی کیونکہ",
+      "language": "ur"
+    },
+    {
+      "start": 4062.04,
+      "end": 4063.98,
+      "text": "ایک بہت اہم امارت ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4063.98,
+      "end": 4066.36,
+      "text": "اور وہ ہی",
+      "language": "ur"
+    },
+    {
+      "start": 4066.36,
+      "end": 4068.28,
+      "text": "اسی میں گزارا ہم کر لیں گے",
+      "language": "ur"
+    },
+    {
+      "start": 4068.28,
+      "end": 4070.82,
+      "text": "اور ہمیں چھ ارب اور سات اکڑ کی",
+      "language": "ur"
+    },
+    {
+      "start": 4070.82,
+      "end": 4072.82,
+      "text": "زمین کی ضرورت نہیں ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4072.82,
+      "end": 4074.96,
+      "text": "اس کے علاوہ جو",
+      "language": "ur"
+    },
+    {
+      "start": 4074.96,
+      "end": 4077.26,
+      "text": "بچت کی باتیں میں کر لوں",
+      "language": "ur"
+    },
+    {
+      "start": 4077.26,
+      "end": 4078.38,
+      "text": "کہ",
+      "language": "ur"
+    },
+    {
+      "start": 4080.0,
+      "end": 4084.22,
+      "text": "کچھ ملازمین ہمارے خوش بھی ہوتے ہیں کچھ ملازمین نراز بھی ہوتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4084.22,
+      "end": 4094.56,
+      "text": "مجھ سے پہلے والے ساحل سپریم کٹ کے ملازمین کو تین مزید گروس سیلریز دی گئیں",
+      "language": "ur"
+    },
+    {
+      "start": 4094.56,
+      "end": 4100.0,
+      "text": "سپریم کورٹ کے ملازمین کی تنخواہیں سب سے زیادہ ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4100.0,
+      "end": 4107.38,
+      "text": "ہیں سرکاری تنخواں سے تو یہ بہت بڑا ایک اماؤنٹ تھا تو تین گروہ",
+      "language": "ur"
+    },
+    {
+      "start": 4107.38,
+      "end": 4114.16,
+      "text": "سیلری کو میں نے کیونکہ یہ ایک سال کے اختتام پر ایک بیسک سیلری",
+      "language": "ur"
+    },
+    {
+      "start": 4114.16,
+      "end": 4119.42,
+      "text": "کر دی اب اس سے جو پیسے بچے اس سے ہم نے ایک سو اکتیس کمپیوٹرز",
+      "language": "ur"
+    },
+    {
+      "start": 4119.42,
+      "end": 4119.82,
+      "text": "خریدے",
+      "language": "ur"
+    },
+    {
+      "start": 4120.0,
+      "end": 4122.54,
+      "text": "ڈسپیچ رائیڈرز کے لیے موٹر سائیکلز خریدیں",
+      "language": "ur"
+    },
+    {
+      "start": 4122.54,
+      "end": 4123.68,
+      "text": "کوسٹرز خریدیں",
+      "language": "ur"
+    },
+    {
+      "start": 4123.68,
+      "end": 4126.08,
+      "text": "بسز خریدیں اور دو الیکٹرک",
+      "language": "ur"
+    },
+    {
+      "start": 4126.08,
+      "end": 4127.52,
+      "text": "ویہیکلز جو",
+      "language": "ur"
+    },
+    {
+      "start": 4127.52,
+      "end": 4129.72,
+      "text": "ایک ہم نے شروع کیا",
+      "language": "ur"
+    },
+    {
+      "start": 4129.72,
+      "end": 4130.76,
+      "text": "آغاز کیونکہ اب",
+      "language": "ur"
+    },
+    {
+      "start": 4130.76,
+      "end": 4133.44,
+      "text": "رجحان ہے کہ کم سے کم",
+      "language": "ur"
+    },
+    {
+      "start": 4133.44,
+      "end": 4135.06,
+      "text": "پیٹرول کو جلائیں",
+      "language": "ur"
+    },
+    {
+      "start": 4135.06,
+      "end": 4137.72,
+      "text": "بجلی پہ چلیں گی اور یہ پروٹوکال",
+      "language": "ur"
+    },
+    {
+      "start": 4137.72,
+      "end": 4139.98,
+      "text": "کسی جج کے پاس نہیں پروٹوکال ڈیوٹیز",
+      "language": "ur"
+    },
+    {
+      "start": 4140.0,
+      "end": 4145.92,
+      "text": "میں ہم نے ان کو رکھ دی تو ہم نے ایک بیسک سیلری دی اور پھر دوبارہ جو",
+      "language": "ur"
+    },
+    {
+      "start": 4145.92,
+      "end": 4152.24,
+      "text": "بیسک سیلری دی وہ اس دفعہ بیسک سیلری نہیں دی پچیس زار روپے ہر ایک",
+      "language": "ur"
+    },
+    {
+      "start": 4152.24,
+      "end": 4156.32,
+      "text": "کو اس میں نہ صرف سپریم کورٹ کے ملازمین مگر بہت سے ملازمین ہمارے",
+      "language": "ur"
+    },
+    {
+      "start": 4156.32,
+      "end": 4159.92,
+      "text": "نہیں ہوتے مگر ہمارے لیے کام کرتے ہیں جیسے کہ پولیس",
+      "language": "ur"
+    },
+    {
+      "start": 4160.0,
+      "end": 4166.04,
+      "text": "آپ دیکھ رہے ہیں بہار اندر جیسے کہ پی ڈبلو ڈی کے ملازمین جیسے",
+      "language": "ur"
+    },
+    {
+      "start": 4166.04,
+      "end": 4170.62,
+      "text": "کہ میڈیکل سٹاف تو وہ سب کو ہم نے کہا کہ وہ بھی تو کیونکہ ہمارا",
+      "language": "ur"
+    },
+    {
+      "start": 4170.62,
+      "end": 4174.52,
+      "text": "کام کرتے ہیں تو ان کو بھی وہ ایک بونس ملتا ہے تو وہ پچی سزار کا",
+      "language": "ur"
+    },
+    {
+      "start": 4174.52,
+      "end": 4178.84,
+      "text": "سب کو دیا گیا اور وہ ایک بیسک سائیلری کے تقریباً برابری پڑا جو",
+      "language": "ur"
+    },
+    {
+      "start": 4178.84,
+      "end": 4179.96,
+      "text": "صرف سپریم کورٹ والوں کو",
+      "language": "ur"
+    },
+    {
+      "start": 4180.0,
+      "end": 4192.24,
+      "text": "ملتا ہے مزید کیا ہوا پارلیمان جو ہمارے سامنے ہے اس نے آئین پاکستان",
+      "language": "ur"
+    },
+    {
+      "start": 4192.24,
+      "end": 4200.0,
+      "text": "میں ایک بہت اضافی اور مفید اضافہ کیا وہ انیس الف ایک شک ڈالی انیس",
+      "language": "ur"
+    },
+    {
+      "start": 4200.0,
+      "end": 4208.12,
+      "text": "ایک عشق ڈالی اور اس میں کہا کہ اب سے جتنے یہ ایک رائٹ ٹو انفرمیشن",
+      "language": "ur"
+    },
+    {
+      "start": 4208.12,
+      "end": 4215.0,
+      "text": "ایک بنیادی حق ہے شہری کا اب آپ کو پتہ نہیں ہم لوگ کتنے کیسز",
+      "language": "ur"
+    },
+    {
+      "start": 4215.0,
+      "end": 4219.52,
+      "text": "کرنے کیا کرنے ہیں تو ایک تو شک و شباہت بھی شروع ہوتے ہیں اور",
+      "language": "ur"
+    },
+    {
+      "start": 4220.0,
+      "end": 4222.64,
+      "text": "جتنا ہم کھولیں گے اپنے آپ کو",
+      "language": "ur"
+    },
+    {
+      "start": 4222.64,
+      "end": 4226.2,
+      "text": "اتنا آپ ہم پر جائز تنقید بھی کر سکتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4226.2,
+      "end": 4227.58,
+      "text": "آپ کو کچھ پتہ ہی نہیں ہو",
+      "language": "ur"
+    },
+    {
+      "start": 4227.58,
+      "end": 4228.94,
+      "text": "آپ تنقید کس بات کی کریں گے",
+      "language": "ur"
+    },
+    {
+      "start": 4228.94,
+      "end": 4231.18,
+      "text": "تو یہ جو انہوں نے ہمیں بتایا",
+      "language": "ur"
+    },
+    {
+      "start": 4231.18,
+      "end": 4234.1,
+      "text": "انیس اے کا جو مقدمہ آیا",
+      "language": "ur"
+    },
+    {
+      "start": 4234.1,
+      "end": 4235.42,
+      "text": "ایک صاحب تھے",
+      "language": "ur"
+    },
+    {
+      "start": 4235.42,
+      "end": 4238.7,
+      "text": "ان کا نام تھا مختار احمد علی صاحب",
+      "language": "ur"
+    },
+    {
+      "start": 4238.7,
+      "end": 4239.5,
+      "text": "انہوں نے",
+      "language": "ur"
+    },
+    {
+      "start": 4240.0,
+      "end": 4242.08,
+      "text": "خط لکھا ریجسٹرار سپریم کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 4242.08,
+      "end": 4243.78,
+      "text": "کو کہ مجھے یہ چیز بتائی جائے",
+      "language": "ur"
+    },
+    {
+      "start": 4243.78,
+      "end": 4246.28,
+      "text": "کتنے ملازمین ہیں کتنے پوز فارن",
+      "language": "ur"
+    },
+    {
+      "start": 4246.28,
+      "end": 4247.08,
+      "text": "ہیں وغیرہ وغیرہ",
+      "language": "ur"
+    },
+    {
+      "start": 4247.08,
+      "end": 4249.9,
+      "text": "تو اسلامباد",
+      "language": "ur"
+    },
+    {
+      "start": 4249.9,
+      "end": 4252.02,
+      "text": "ہائی کورٹ میں ریجسٹرار سپریم کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 4252.02,
+      "end": 4252.56,
+      "text": "نے",
+      "language": "ur"
+    },
+    {
+      "start": 4252.56,
+      "end": 4255.86,
+      "text": "اپیل دائر کی اور اسلامباد ہائی کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 4255.86,
+      "end": 4257.16,
+      "text": "نے فیصلہ کیا کہ",
+      "language": "ur"
+    },
+    {
+      "start": 4257.16,
+      "end": 4259.9,
+      "text": "استثناء حاصل",
+      "language": "ur"
+    },
+    {
+      "start": 4259.9,
+      "end": 4259.98,
+      "text": "ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4260.0,
+      "end": 4264.8,
+      "text": "سپریم کورٹ کو اور سپریم کورٹ کو یہ بتانے کی کوئی ضرورت نہیں ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4264.8,
+      "end": 4269.42,
+      "text": "کہ جو انیس ایک شک کے زمرے میں نہیں آتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4269.42,
+      "end": 4272.94,
+      "text": "یہ کیس ہمارے پاس آیا ہم نے کہا کہ نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4272.94,
+      "end": 4277.46,
+      "text": "اسلامباد ہائی کورٹ کا یہ فیصلہ درست نہیں ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4277.46,
+      "end": 4279.62,
+      "text": "یہ بنیادی حقوق کی بات ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4280.0,
+      "end": 4282.74,
+      "text": "اور بنیادی حقوق کے راستے میں کچھ نہیں آ سکتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4282.74,
+      "end": 4287.06,
+      "text": "تو ہمیں جو اسلامباد ہائی کورٹ نے استثناء دی تھی",
+      "language": "ur"
+    },
+    {
+      "start": 4287.06,
+      "end": 4288.74,
+      "text": "ہم نے اس کو ہٹایا",
+      "language": "ur"
+    },
+    {
+      "start": 4288.74,
+      "end": 4292.74,
+      "text": "اور جن صاحب نے طلب کی تھے",
+      "language": "ur"
+    },
+    {
+      "start": 4292.74,
+      "end": 4295.26,
+      "text": "ہم سے انفرمیشن مانگی تھی",
+      "language": "ur"
+    },
+    {
+      "start": 4295.26,
+      "end": 4296.78,
+      "text": "ان کو وہ ہم نے مہیا کی",
+      "language": "ur"
+    },
+    {
+      "start": 4296.78,
+      "end": 4298.9,
+      "text": "اور ریجسٹرار کو یہ بھی حکم دیا",
+      "language": "ur"
+    },
+    {
+      "start": 4298.9,
+      "end": 4299.76,
+      "text": "کہ جو ان صاحب",
+      "language": "ur"
+    },
+    {
+      "start": 4300.0,
+      "end": 4305.52,
+      "text": "نے جو خرچہ کیا تھا کیس لانے کا کیونکہ ناجائز ان کے بنیادی حقوق",
+      "language": "ur"
+    },
+    {
+      "start": 4305.52,
+      "end": 4312.16,
+      "text": "میں کو روکا گیا تھا وہ بھی واپس ان کو دیے جائیں تو ہم دنیا بر کی",
+      "language": "ur"
+    },
+    {
+      "start": 4312.16,
+      "end": 4317.46,
+      "text": "مسائلوں کی بات کرتے ہیں اب جو تنقید کرنے والے ہیں یا تعریف",
+      "language": "ur"
+    },
+    {
+      "start": 4317.46,
+      "end": 4320.0,
+      "text": "کرنے والے کمیوں ہوتے ہیں وہ یہ بتا دیں کہ",
+      "language": "ur"
+    },
+    {
+      "start": 4320.0,
+      "end": 4321.9,
+      "text": "کوئی دنیا میں ایسا فیصلہ ہوا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4321.9,
+      "end": 4325.16,
+      "text": "میں ایک دو ملکوں کی بات نہیں کر رہا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 4325.16,
+      "end": 4326.28,
+      "text": "میں دنیا کی بات کر رہا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 4326.28,
+      "end": 4328.38,
+      "text": "کہ اس نویت کا فیصلہ اگر ہوا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4328.38,
+      "end": 4330.26,
+      "text": "تو بتائیے",
+      "language": "ur"
+    },
+    {
+      "start": 4330.26,
+      "end": 4331.76,
+      "text": "بڑی اچھی بات ہوگی",
+      "language": "ur"
+    },
+    {
+      "start": 4331.76,
+      "end": 4333.82,
+      "text": "اور اگر نہیں ہے تو پھر آپ",
+      "language": "ur"
+    },
+    {
+      "start": 4333.82,
+      "end": 4336.42,
+      "text": "آپ اپنا سر بلند کریں",
+      "language": "ur"
+    },
+    {
+      "start": 4336.42,
+      "end": 4337.7,
+      "text": "اور کہیں کہ دیکھیں",
+      "language": "ur"
+    },
+    {
+      "start": 4337.7,
+      "end": 4339.66,
+      "text": "آپ کی سپریم کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 4340.0,
+      "end": 4345.0,
+      "text": "نہیں آپ کی سپریم کورٹ نے ایک بنیادی حقوق یہ لوگوں کا بنیادی",
+      "language": "ur"
+    },
+    {
+      "start": 4345.0,
+      "end": 4349.64,
+      "text": "حقوق ہیں ہم اب سمجھتے ہیں کہ لوگوں کے بنیادی حقوق اہم نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4349.64,
+      "end": 4353.74,
+      "text": "ہیں بس کچھ اہم لوگوں کے بنیادی حقوق اہم ہیں مگر لوگوں کے",
+      "language": "ur"
+    },
+    {
+      "start": 4353.74,
+      "end": 4358.44,
+      "text": "بنیادی حقوق سب کے برابر ہیں سب کی اہمیت ہے تو وہ یہ ہم نے",
+      "language": "ur"
+    },
+    {
+      "start": 4358.44,
+      "end": 4360.0,
+      "text": "کر دکھایا اور اپنے اوپر",
+      "language": "ur"
+    },
+    {
+      "start": 4360.0,
+      "end": 4363.0,
+      "text": "کوئی بھی ہم سے خط لکھ سکتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4363.0,
+      "end": 4364.64,
+      "text": "انلیس کوئی ایسی بات پوچھ رہے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4364.64,
+      "end": 4366.04,
+      "text": "جو بے مقصد سی بات ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4366.04,
+      "end": 4368.96,
+      "text": "آپ ہم سے سوال پوچھیں",
+      "language": "ur"
+    },
+    {
+      "start": 4368.96,
+      "end": 4370.64,
+      "text": "ہم آپ کو اس کا جواب دیں گے",
+      "language": "ur"
+    },
+    {
+      "start": 4370.64,
+      "end": 4372.4,
+      "text": "اور تحریری طور پر",
+      "language": "ur"
+    },
+    {
+      "start": 4372.4,
+      "end": 4373.56,
+      "text": "اوفیشل طریقے سے",
+      "language": "ur"
+    },
+    {
+      "start": 4373.56,
+      "end": 4376.44,
+      "text": "ہمارے ذرائع نے بتایا",
+      "language": "ur"
+    },
+    {
+      "start": 4376.44,
+      "end": 4377.94,
+      "text": "کہ کوئی ضرورت نہیں ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4377.94,
+      "end": 4379.46,
+      "text": "اب شفافیت ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4380.0,
+      "end": 4399.64,
+      "text": "خط لکھئے اور کہئے یہ خط لکھا تو یہ جواب آیا تھا مفروضوں پہ نہ چلیے کہ جی یہ بتایا اور وہ بتایا اور جو اکثر غلط ہوتا ہے اور جو وہ بتانے والے ہوتے ہیں ان کا کبھی کبھی میں یہ نہیں کہوں گا ہمیشہ ہو سکتا ہے وہ غلط فہمی میں ہوں یا کسی اور وجہ سے وہ یہ بات انہوں نے کی ہو",
+      "language": "ur"
+    },
+    {
+      "start": 4400.0,
+      "end": 4404.1,
+      "text": "اگلی بات جو میں آپ کو کرنا چاہتا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 4404.1,
+      "end": 4407.76,
+      "text": "وہ جو اب کچھ ہم چلتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4407.76,
+      "end": 4412.24,
+      "text": "جو اہم فیصلے ہم نے کیے",
+      "language": "ur"
+    },
+    {
+      "start": 4412.24,
+      "end": 4417.32,
+      "text": "اور اس میں ایک اہم فیصلہ جو تھا",
+      "language": "ur"
+    },
+    {
+      "start": 4417.32,
+      "end": 4419.04,
+      "text": "وہ الیکشنز کا تھا",
+      "language": "ur"
+    },
+    {
+      "start": 4420.0,
+      "end": 4426.44,
+      "text": "آپ سب کو پتہ ہے کہ نگران حکومت تھی اور الیکشن نہیں ہو رہے تھے",
+      "language": "ur"
+    },
+    {
+      "start": 4426.44,
+      "end": 4431.0,
+      "text": "الیکشن پیٹیشن ہمارے پاس سپریم کورٹ کے سامنے آئی",
+      "language": "ur"
+    },
+    {
+      "start": 4431.0,
+      "end": 4437.64,
+      "text": "تین دن اس کی سنوائی ہوئی اور بارہ دن کے اندر اس کا فیصلہ ہو گیا",
+      "language": "ur"
+    },
+    {
+      "start": 4440.0,
+      "end": 4443.72,
+      "text": "ہم نے تجاوز نہیں کیا اپنے اختیارات کا",
+      "language": "ur"
+    },
+    {
+      "start": 4443.72,
+      "end": 4448.62,
+      "text": "ہم نے کہا جو دو ادارے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4448.62,
+      "end": 4450.5,
+      "text": "صدر پاکستان کا",
+      "language": "ur"
+    },
+    {
+      "start": 4450.5,
+      "end": 4453.86,
+      "text": "اور اداروں کی بات ہوتی ہے اور بھی ادارے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4453.86,
+      "end": 4457.7,
+      "text": "اور election commission of پاکستان کا",
+      "language": "ur"
+    },
+    {
+      "start": 4457.7,
+      "end": 4459.74,
+      "text": "دونوں فرما رہے تھے کہ یہ",
+      "language": "ur"
+    },
+    {
+      "start": 4460.0,
+      "end": 4479.34,
+      "text": "اختیار الیکشن تاریخ دینے کا اختیار میرا ہے صدر صاحب فرما رہے تھے اور الیکشن کمیشن آف آگیہ حسان کہہ رہا تھا کہ نہیں یہ ہمارا اختیار ہے مگر کسی نے الیکشن کی تاریخ نہیں دی دونوں میں سے یہ تو دونوں کہہ رہے تھے کہ ہمارا اختیار ہے تو پھر دے دیں آپ اپنی تاریخ",
+      "language": "ur"
+    },
+    {
+      "start": 4480.0,
+      "end": 4499.92,
+      "text": "ہم نے دونوں کو کہا کہ الیکشن کمیشن کو کہا کہ صدر پاکستان کیونکہ ان کا عہدہ بڑھا ہے آپ جائیں اور تاریخ لے کر آئیے واپس خالی آدھ نہ آئیے انہوں نے فیصلہ کیا جو فروری کی دوہزار چوبیس کی",
+      "language": "ur"
+    },
+    {
+      "start": 4500.0,
+      "end": 4502.14,
+      "text": "تاریخہ ہم نے اس کا",
+      "language": "ur"
+    },
+    {
+      "start": 4502.14,
+      "end": 4504.0,
+      "text": "آرڈر میں لکھا",
+      "language": "ur"
+    },
+    {
+      "start": 4504.0,
+      "end": 4505.94,
+      "text": "اور یہ کہہ دیا",
+      "language": "ur"
+    },
+    {
+      "start": 4505.94,
+      "end": 4507.4,
+      "text": "کہ اب اس پہ",
+      "language": "ur"
+    },
+    {
+      "start": 4507.4,
+      "end": 4510.0,
+      "text": "رد و مدل اس پہ کوئی چیز",
+      "language": "ur"
+    },
+    {
+      "start": 4510.0,
+      "end": 4511.5,
+      "text": "کوئی رکاوٹ نہیں آئے گی",
+      "language": "ur"
+    },
+    {
+      "start": 4511.5,
+      "end": 4513.58,
+      "text": "مگر رکاوٹ کرنے والے",
+      "language": "ur"
+    },
+    {
+      "start": 4513.58,
+      "end": 4515.76,
+      "text": "ہر چیز میں رکاوٹ ڈھونڈ لیتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4515.76,
+      "end": 4517.94,
+      "text": "لاہور آئے قوٹ کا فیصلہ آ گیا",
+      "language": "ur"
+    },
+    {
+      "start": 4517.94,
+      "end": 4520.0,
+      "text": "اور انہیں تمام پاکستان",
+      "language": "ur"
+    },
+    {
+      "start": 4520.0,
+      "end": 4528.34,
+      "text": "پاکستان کے جو ریٹرننگ آفسر سارے آفسر کو روک دیا نہ صرف پنجاب کی حدود تک",
+      "language": "ur"
+    },
+    {
+      "start": 4528.34,
+      "end": 4533.96,
+      "text": "لاہور آئی کورٹ کا حدود صوبے تک ہوتا ہے صوبے کے باہر نہیں ہوتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4533.96,
+      "end": 4539.98,
+      "text": "مگر پورے پاکستان پہ اور کہا کہ یہ ریٹرننگ آفسر ہوئی نہیں سکتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4540.0,
+      "end": 4543.5,
+      "text": "اور یہ عدلیہ سے دیے جائیں",
+      "language": "ur"
+    },
+    {
+      "start": 4543.5,
+      "end": 4546.22,
+      "text": "الیکشن کمیشن لکھ چکی تھی",
+      "language": "ur"
+    },
+    {
+      "start": 4546.22,
+      "end": 4549.86,
+      "text": "چیف جسٹس صاحبان کو ہائی کورٹس کے",
+      "language": "ur"
+    },
+    {
+      "start": 4549.86,
+      "end": 4553.08,
+      "text": "کہ جی آپ ہمیں ریٹرننگ آفسر دینا پسند فرمائیں گے",
+      "language": "ur"
+    },
+    {
+      "start": 4553.08,
+      "end": 4555.9,
+      "text": "کیونکہ قانون کہتا ہے کہ یہ ایک آپشن ہوتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4555.9,
+      "end": 4558.12,
+      "text": "تو انہوں نے کہا نہیں ہم آپ کو نہیں دے سکتے",
+      "language": "ur"
+    },
+    {
+      "start": 4558.12,
+      "end": 4559.1,
+      "text": "کیونکہ ہمارے",
+      "language": "ur"
+    },
+    {
+      "start": 4560.0,
+      "end": 4563.84,
+      "text": "پاس بہت زیادہ کیسز ہیں اور ہم ان کو سپیر نہیں کر سکتے",
+      "language": "ur"
+    },
+    {
+      "start": 4563.84,
+      "end": 4568.68,
+      "text": "تو قانون یہ کہتا ہے تو پھر وہ الیکشن کمیشن ہم نے دیکھے",
+      "language": "ur"
+    },
+    {
+      "start": 4568.68,
+      "end": 4570.84,
+      "text": "کہ انہیں مخصوص قسم کے لوگ تو نہیں لگائے",
+      "language": "ur"
+    },
+    {
+      "start": 4570.84,
+      "end": 4573.18,
+      "text": "تو انہیں کہا جہاں ڈی سی تھا اس کو ریٹرننگ آفسر بنا دیا",
+      "language": "ur"
+    },
+    {
+      "start": 4573.18,
+      "end": 4576.06,
+      "text": "جو وہاں کے لوگ تھے وہ خاص نہیں لائے گئے",
+      "language": "ur"
+    },
+    {
+      "start": 4576.06,
+      "end": 4580.0,
+      "text": "تو اس کو سراحہ اس فیصلے کو ہٹائے",
+      "language": "ur"
+    },
+    {
+      "start": 4580.0,
+      "end": 4584.42,
+      "text": "راستے سے اگر وہ فیصلہ رہتا تو فروری کے الیکشن نہیں ہو",
+      "language": "ur"
+    },
+    {
+      "start": 4584.42,
+      "end": 4593.16,
+      "text": "پاتے تو جمہوریت کے ساتھ منسلک ہے الیکشنز الیکشنز ملک میں",
+      "language": "ur"
+    },
+    {
+      "start": 4593.16,
+      "end": 4597.54,
+      "text": "الیکشنز پارٹی میں الیکشنز سپریم کورٹ بار اسوسییشن میں",
+      "language": "ur"
+    },
+    {
+      "start": 4597.54,
+      "end": 4599.96,
+      "text": "الیکشنز جہاں ہونا چاہیے وہاں",
+      "language": "ur"
+    },
+    {
+      "start": 4600.0,
+      "end": 4607.46,
+      "text": "تو اگلی بات جو اہم بات ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4607.46,
+      "end": 4612.6,
+      "text": "کہ ہمارے دوست نے فرمایا کہ",
+      "language": "ur"
+    },
+    {
+      "start": 4612.6,
+      "end": 4615.76,
+      "text": "transparency اور accountability",
+      "language": "ur"
+    },
+    {
+      "start": 4615.76,
+      "end": 4619.64,
+      "text": "میں پہلے میں خیال میں فاروق نائک صاحب",
+      "language": "ur"
+    },
+    {
+      "start": 4620.0,
+      "end": 4621.9,
+      "text": "کچھ دو تین باتیں کین تھیں",
+      "language": "ur"
+    },
+    {
+      "start": 4621.9,
+      "end": 4624.14,
+      "text": "ایک تو انہوں نے منیر بھٹی کیس",
+      "language": "ur"
+    },
+    {
+      "start": 4624.14,
+      "end": 4626.06,
+      "text": "کے فیصلے کی بات کی",
+      "language": "ur"
+    },
+    {
+      "start": 4626.06,
+      "end": 4628.82,
+      "text": "مگر فارغ نائک صاحب",
+      "language": "ur"
+    },
+    {
+      "start": 4628.82,
+      "end": 4630.18,
+      "text": "نے یہ نہیں بتایا کہ میں",
+      "language": "ur"
+    },
+    {
+      "start": 4630.18,
+      "end": 4632.3,
+      "text": "مائنورٹی میں تھا اور",
+      "language": "ur"
+    },
+    {
+      "start": 4632.3,
+      "end": 4634.34,
+      "text": "میں شاید",
+      "language": "ur"
+    },
+    {
+      "start": 4634.34,
+      "end": 4636.28,
+      "text": "وہ جو آراء",
+      "language": "ur"
+    },
+    {
+      "start": 4636.28,
+      "end": 4638.28,
+      "text": "دی گئی تھی اس سے اتفاق",
+      "language": "ur"
+    },
+    {
+      "start": 4638.28,
+      "end": 4639.48,
+      "text": "نہیں کرتا تھا",
+      "language": "ur"
+    },
+    {
+      "start": 4640.0,
+      "end": 4647.0,
+      "text": "بٹی کیس کے آہ فارغ نائک صاحب نے مزید یہ فرمایا کہ ایک سو چوراسی",
+      "language": "ur"
+    },
+    {
+      "start": 4647.52,
+      "end": 4653.42,
+      "text": "تین کا جو استعمال کیا جا رہا ہے جس جو از خود سپریم کورٹ نوٹس لیتی",
+      "language": "ur"
+    },
+    {
+      "start": 4653.42,
+      "end": 4660.0,
+      "text": "ہے تو یہ کسی پیمانے کے تحت ہونا چاہیے میں اس سے سو فیصد اس",
+      "language": "ur"
+    },
+    {
+      "start": 4660.0,
+      "end": 4678.98,
+      "text": "اسی پہ ان سے اگری کرتا ہوں اس لیے نہیں کہ وہ کہہ رہے ہیں اس لیے کیونکہ آئین کہتا ہے آئین دو باتیں کہتا ہے کہ پبلک امپورٹنس اہم ہو پبلک کے لیے اور دوسرا یہ ہو کہ وہ اس کا تعلق ہو بنیادی حقوق کو انفورس کرنے کا",
+      "language": "ur"
+    },
+    {
+      "start": 4680.0,
+      "end": 4683.2,
+      "text": "شخص اپنا کیس لیا ہے دوسرا شخص لیا ہے اسے نہیں ہوتا ہے تو اس میں",
+      "language": "ur"
+    },
+    {
+      "start": 4683.2,
+      "end": 4687.22,
+      "text": "یہ دو چیزیں جہاں تک پوری نہ کی جائیں تو ایک سو چوراسی کا اطلاق",
+      "language": "ur"
+    },
+    {
+      "start": 4687.22,
+      "end": 4692.74,
+      "text": "نہیں ہوتا ہے تو یہ میں اکثر فیصلوں میں یہ کہہ چکا ہوں اور مگر",
+      "language": "ur"
+    },
+    {
+      "start": 4692.74,
+      "end": 4699.14,
+      "text": "ہماری باتیں ہوئی ہیں پھر انہوں نے ایک اور بات کی ذکر کیا",
+      "language": "ur"
+    },
+    {
+      "start": 4699.14,
+      "end": 4700.0,
+      "text": "کنٹیمٹ",
+      "language": "ur"
+    },
+    {
+      "start": 4700.0,
+      "end": 4706.5,
+      "text": "کا پتہ نہیں مجھے میری کتنی اچھی اچھی باتیں میرے متعلق کی گئی",
+      "language": "ur"
+    },
+    {
+      "start": 4706.5,
+      "end": 4713.08,
+      "text": "ہیں کہ میں نے تو آج تک اپنی ذات کا کوئی کنٹیمٹ نہیں لیا ایک اتحاج",
+      "language": "ur"
+    },
+    {
+      "start": 4713.08,
+      "end": 4718.0,
+      "text": "ہوا تھا کہ تو وہ اس پہ مجھے کنٹیمٹ پورٹ لینا پڑا اور میرے خیال",
+      "language": "ur"
+    },
+    {
+      "start": 4718.0,
+      "end": 4719.92,
+      "text": "میں جن نے کیا تھا",
+      "language": "ur"
+    },
+    {
+      "start": 4720.0,
+      "end": 4721.96,
+      "text": "ان کا بڑا پن کہ ان نے معذرت کی",
+      "language": "ur"
+    },
+    {
+      "start": 4721.96,
+      "end": 4723.24,
+      "text": "اور معافی مانگی",
+      "language": "ur"
+    },
+    {
+      "start": 4723.24,
+      "end": 4726.2,
+      "text": "تو یہ صرف ایک ہی دفعہ",
+      "language": "ur"
+    },
+    {
+      "start": 4726.2,
+      "end": 4727.88,
+      "text": "ہوا ہے مگر اس کا یہ",
+      "language": "ur"
+    },
+    {
+      "start": 4727.88,
+      "end": 4729.62,
+      "text": "مطلب نہیں ہے کہ",
+      "language": "ur"
+    },
+    {
+      "start": 4729.62,
+      "end": 4731.94,
+      "text": "معاشرے میں آپ",
+      "language": "ur"
+    },
+    {
+      "start": 4731.94,
+      "end": 4733.2,
+      "text": "گالی گلوچ شروع کر دیں",
+      "language": "ur"
+    },
+    {
+      "start": 4733.2,
+      "end": 4735.86,
+      "text": "اور نہ یہ سمجھئے کہ اگر آپ",
+      "language": "ur"
+    },
+    {
+      "start": 4735.86,
+      "end": 4736.68,
+      "text": "ہم نے",
+      "language": "ur"
+    },
+    {
+      "start": 4736.68,
+      "end": 4739.64,
+      "text": "نظر انداز کرتے گئے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4740.0,
+      "end": 4741.56,
+      "text": "بس چلتا ہی جائے گا",
+      "language": "ur"
+    },
+    {
+      "start": 4741.56,
+      "end": 4743.62,
+      "text": "یہ کسی معاشرے میں ایسے ہو نہیں سکتا",
+      "language": "ur"
+    },
+    {
+      "start": 4743.62,
+      "end": 4745.72,
+      "text": "آپ کو دلائل دینا ہے دیجئے",
+      "language": "ur"
+    },
+    {
+      "start": 4745.72,
+      "end": 4747.18,
+      "text": "آپ کو فیصلہ نہیں پسند آئے",
+      "language": "ur"
+    },
+    {
+      "start": 4747.18,
+      "end": 4749.6,
+      "text": "اس پر بے پناہ تنقید کیجئے",
+      "language": "ur"
+    },
+    {
+      "start": 4749.6,
+      "end": 4750.78,
+      "text": "دلائل دے کر کے",
+      "language": "ur"
+    },
+    {
+      "start": 4750.78,
+      "end": 4753.64,
+      "text": "گالی گلوچ دے کر کے",
+      "language": "ur"
+    },
+    {
+      "start": 4753.64,
+      "end": 4756.56,
+      "text": "آپ اچھے نہیں لگیں گے",
+      "language": "ur"
+    },
+    {
+      "start": 4756.56,
+      "end": 4758.22,
+      "text": "ہم چھوڑ دیجئے",
+      "language": "ur"
+    },
+    {
+      "start": 4758.22,
+      "end": 4759.3,
+      "text": "بچمن میں تو ہمیں",
+      "language": "ur"
+    },
+    {
+      "start": 4760.0,
+      "end": 4779.9,
+      "text": "جب ہم شکایت کرتے تھے گالی تو نہیں دیتے تھے کچھ برا بھی کہتے تھے کہ ایک دوسرے کو تو بھاگتے ہوئے جاتے تھے والدہ کے پاس تو کہتے تھے جو کہتا ہے وہ ہی ہوتا ہے تو اس پہ ذاتی طور پر میں نے عمل کیا ہے اپنی والدہ کے اس سبق وے باقی چیزیں مگر جب ایک انسٹیوشن کی بات آ جاتی ہے تو اس کو نظارہ",
+      "language": "ur"
+    },
+    {
+      "start": 4780.0,
+      "end": 4800.0,
+      "text": "انداز بھی نہیں کرنا چاہیے اور فری سپیچ میں ہمیں پورا یقین ہے جو انہوں نے کہی ہے کبھی ہم نے اس پر قبغنگ نہیں لگائی ہے مجھے تو بلکہ اس کی جب لگانے کرنے کی کوشش بھی کی جاری ہے اس کو بھی روکا گیا ہے اور نائک صاحب کی یہ بات بھی دیکھا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4800.0,
+      "end": 4807.42,
+      "text": "درست ہے کہ پارلیمان قانون بناتی ہے اور ہمارا کام قانون کی تشریح",
+      "language": "ur"
+    },
+    {
+      "start": 4807.42,
+      "end": 4812.1,
+      "text": "کریں جہاں ضرورت ہے جہاں واضح ہے تو وہ واضح ہے اور اگر وہ قانون",
+      "language": "ur"
+    },
+    {
+      "start": 4812.1,
+      "end": 4816.38,
+      "text": "ہم سمجھیں کہ وہ بنیادی حقوق کے برق سے ہے کوئی آئین کی شک کے",
+      "language": "ur"
+    },
+    {
+      "start": 4816.38,
+      "end": 4819.98,
+      "text": "برق سے تو اس کو پھر ہم ہمارا ہمارا یہ فرض ہے کہ اس",
+      "language": "ur"
+    },
+    {
+      "start": 4820.0,
+      "end": 4825.98,
+      "text": "کو ہم سٹریک ڈاؤن بھی کریں تو آگے بڑھتے ہیں اپنے اکاؤنٹیبلیٹی",
+      "language": "ur"
+    },
+    {
+      "start": 4825.98,
+      "end": 4832.02,
+      "text": "اور ٹرانسپیرنسی کی بات کی گئی ہے شہزاد صفقت صاحب نے یعنی",
+      "language": "ur"
+    },
+    {
+      "start": 4832.02,
+      "end": 4840.02,
+      "text": "کہ شفافیت اور احتساب کی آپ دوسروں سے مانگی شفافیت",
+      "language": "ur"
+    },
+    {
+      "start": 4840.0,
+      "end": 4845.44,
+      "text": "کافیت اور دوسروں کا کریں احتضاب اور اپنا اور خود کا نہ کریں",
+      "language": "ur"
+    },
+    {
+      "start": 4845.44,
+      "end": 4851.8,
+      "text": "تو بات میں کچھ وزن نہیں ہوتی اور آپ کے فیصلوں کی قدر بھی نہیں کی جاتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4851.8,
+      "end": 4859.96,
+      "text": "ہمارے اپنے جج سابت سپریم کورٹ کے الزام لگائے گئے بہت سارے لوگوں نے",
+      "language": "ur"
+    },
+    {
+      "start": 4860.0,
+      "end": 4865.44,
+      "text": "ہم نے سپریم جیوڈیشل کانسل نے یہ بھی کام کیا",
+      "language": "ur"
+    },
+    {
+      "start": 4865.44,
+      "end": 4871.08,
+      "text": "جو ایک ہماری اس لیے کیونکہ آئین یہ ہمیں حکم دیتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4871.08,
+      "end": 4874.04,
+      "text": "کہ سپریم جیوڈیشل کانسل کا اور ان کو برطرف کیا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4874.04,
+      "end": 4878.2,
+      "text": "اور یہ آپ نے کھلی عدالت میں دیکھا کیونکہ انہوں نے خود کہا",
+      "language": "ur"
+    },
+    {
+      "start": 4878.2,
+      "end": 4879.48,
+      "text": "کہ میرا کیس کھلی عدالت",
+      "language": "ur"
+    },
+    {
+      "start": 4880.0,
+      "end": 4899.6,
+      "text": "میں چلے ہم نے کھلی عدالت میں چلایا اور یہ پاکستان کی تاریخ میں پہلی دفعہ ہوا ہے کہ سپریم کورٹ کے جج کو بد طرف کر دیا گیا ہو بد انتظامی یعنی مسکونڈکٹ کی وجہ سے غلطیوں کی بات ہوئی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4900.0,
+      "end": 4906.48,
+      "text": "میں تو ہمیشہ دعا گو رہتا ہوں کہ اللہ تعالیٰ مجھ سے غلطی نہ ہونے دیں",
+      "language": "ur"
+    },
+    {
+      "start": 4906.48,
+      "end": 4912.2,
+      "text": "مگر پھر بھی غلطیاں ہوتی ہیں اور اس عدالت نے بھی غلطیاں کی ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 4912.2,
+      "end": 4920.06,
+      "text": "اور جب تک ہم اس کا اعتراف نہیں کریں تو درست سمت کی طرف ہم گامزن نہیں ہو سکتے",
+      "language": "ur"
+    },
+    {
+      "start": 4920.0,
+      "end": 4938.3,
+      "text": "ایک بہت مشہور کیس زلفقار علی بھٹو کا ان کو سزائے موت ملی لاہور آئے کورٹ سے اس کو برقرار رکھا سپریم کورٹ میں نئے اپیل میں ان کی ریویو پیٹیشن ڈسمس ہوئی",
+      "language": "ur"
+    },
+    {
+      "start": 4940.0,
+      "end": 4948.16,
+      "text": "پھر صدر پاکستان نے اس وقت کے جو آج پھر صدر پاکستان ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4948.16,
+      "end": 4952.22,
+      "text": "انہوں نے ایک ریفرنس بیزی 186 کے تحت",
+      "language": "ur"
+    },
+    {
+      "start": 4952.22,
+      "end": 4958.8,
+      "text": "یقیناً سپریم کورٹ کا فیصلہ ریویو کے بعد",
+      "language": "ur"
+    },
+    {
+      "start": 4960.0,
+      "end": 4972.5,
+      "text": "اختتام پر پہنچتا ہے اس کو بدل نہیں جا سکتا ہے مگر انہوں نے کس بات کا تقاضی کیا کہ یہ صحیح فیصلہ فیوچر کے لیے اس کو درستگی کی ضرورت ہے",
+      "language": "ur"
+    },
+    {
+      "start": 4972.5,
+      "end": 4979.86,
+      "text": "تو ہم نے پھر اس کو سنا یہ کیس 186 کے تحت کیسز میں نے پہلے بھی بات کی",
+      "language": "ur"
+    },
+    {
+      "start": 4980.0,
+      "end": 4999.64,
+      "text": "کچھ ایک دم لگا دیے جاتے ہیں کچھ کی سنوائی نہیں ہوئی تو یہ کافی سنا تھا شروع میں چلا تھا پھر یہ کچھ دس سال تک یہ کیس نہیں چلا پھر یہ پریزیڈنشل ریفرنس چلائے گیا اور اس کو ہم نے فیصلہ ہوا کہ جو کیس چلا گیا",
+      "language": "ur"
+    },
+    {
+      "start": 5000.0,
+      "end": 5004.32,
+      "text": "گیا تھا وہ غیر جانبدار اور منصفانہ طریقے طرز پہ یعنی کہ",
+      "language": "ur"
+    },
+    {
+      "start": 5004.32,
+      "end": 5010.44,
+      "text": "فیٹ رائل اینڈ ڈیو پروسس کے تقاضے جن کا اندراج بنیادی حقوق میں",
+      "language": "ur"
+    },
+    {
+      "start": 5010.44,
+      "end": 5019.22,
+      "text": "اس کے منافی تھا یہ ہم نے اپنین دے دی یعنی کہ کسی کو ہمارے پاس",
+      "language": "ur"
+    },
+    {
+      "start": 5020.0,
+      "end": 5022.26,
+      "text": "طاقت تو ہے نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5022.26,
+      "end": 5023.7,
+      "text": "کہ جو سزا ان کو",
+      "language": "ur"
+    },
+    {
+      "start": 5023.7,
+      "end": 5025.92,
+      "text": "مل چکی مگر کم از کم",
+      "language": "ur"
+    },
+    {
+      "start": 5025.92,
+      "end": 5028.2,
+      "text": "اس بات کا اطراف",
+      "language": "ur"
+    },
+    {
+      "start": 5028.2,
+      "end": 5030.12,
+      "text": "اس عدالت میں",
+      "language": "ur"
+    },
+    {
+      "start": 5030.12,
+      "end": 5032.24,
+      "text": "اور اس قوم",
+      "language": "ur"
+    },
+    {
+      "start": 5032.24,
+      "end": 5033.2,
+      "text": "نے کیا",
+      "language": "ur"
+    },
+    {
+      "start": 5033.2,
+      "end": 5036.16,
+      "text": "اور اسی طرح",
+      "language": "ur"
+    },
+    {
+      "start": 5036.16,
+      "end": 5038.34,
+      "text": "ایک جج کو غلط طریقے سے",
+      "language": "ur"
+    },
+    {
+      "start": 5038.34,
+      "end": 5040.0,
+      "text": "اسلامباد جج کو برتا",
+      "language": "ur"
+    },
+    {
+      "start": 5040.0,
+      "end": 5045.4,
+      "text": "کیا گیا تھا ان کو بھی واپس تو ہم بحال نہیں کر سکے کیونکہ وہ جو",
+      "language": "ur"
+    },
+    {
+      "start": 5045.4,
+      "end": 5050.74,
+      "text": "آئین میں دی گئی ان کی مدت ہے وہ پوری ہو چکی تھی مگر ہم نے یہ",
+      "language": "ur"
+    },
+    {
+      "start": 5050.74,
+      "end": 5054.58,
+      "text": "فیصلہ کیا کہ یہ ان کو غلط طریقے سے نکالا گیا اور ان کو",
+      "language": "ur"
+    },
+    {
+      "start": 5054.58,
+      "end": 5059.46,
+      "text": "ریمووڈ ججنی ریٹائر جج تصور کیا جائے گا تو یعنی کہ ان کو جو",
+      "language": "ur"
+    },
+    {
+      "start": 5060.0,
+      "end": 5061.72,
+      "text": "کی لوازمات میں",
+      "language": "ur"
+    },
+    {
+      "start": 5061.72,
+      "end": 5063.0,
+      "text": "ملے جائیں گے",
+      "language": "ur"
+    },
+    {
+      "start": 5063.0,
+      "end": 5065.42,
+      "text": "دوسرے بھی مقدمے",
+      "language": "ur"
+    },
+    {
+      "start": 5065.42,
+      "end": 5068.02,
+      "text": "کیے جو اہم نویت کے تھے",
+      "language": "ur"
+    },
+    {
+      "start": 5068.02,
+      "end": 5068.72,
+      "text": "اور",
+      "language": "ur"
+    },
+    {
+      "start": 5068.72,
+      "end": 5071.54,
+      "text": "ایک شک آئین میں ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5071.54,
+      "end": 5073.52,
+      "text": "مگر وہ سمجھی جاتی",
+      "language": "ur"
+    },
+    {
+      "start": 5073.52,
+      "end": 5075.56,
+      "text": "کہ بس جی وہ ایک ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5075.56,
+      "end": 5077.12,
+      "text": "مگر اس پر عمل نہیں ہوتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5077.12,
+      "end": 5078.38,
+      "text": "ہم نے عمل کر کے دکھایا",
+      "language": "ur"
+    },
+    {
+      "start": 5078.38,
+      "end": 5079.98,
+      "text": "وہ آرٹیکل سیگ",
+      "language": "ur"
+    },
+    {
+      "start": 5080.0,
+      "end": 5081.64,
+      "text": "چھے کی شک ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5081.64,
+      "end": 5083.78,
+      "text": "جس کو ہائی ٹریزن",
+      "language": "ur"
+    },
+    {
+      "start": 5083.78,
+      "end": 5085.26,
+      "text": "یا عالی غداری",
+      "language": "ur"
+    },
+    {
+      "start": 5085.26,
+      "end": 5087.6,
+      "text": "شاید پتہ نہیں اور کوئی بہتر لفظ ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5087.6,
+      "end": 5088.26,
+      "text": "مجھے نہیں پتہ",
+      "language": "ur"
+    },
+    {
+      "start": 5088.26,
+      "end": 5092.26,
+      "text": "کہ عالی غداری کا مقدمہ چلا تھا",
+      "language": "ur"
+    },
+    {
+      "start": 5092.26,
+      "end": 5093.94,
+      "text": "ایک آئین شکن پر",
+      "language": "ur"
+    },
+    {
+      "start": 5093.94,
+      "end": 5095.28,
+      "text": "جنرل پرویز مشرف پر",
+      "language": "ur"
+    },
+    {
+      "start": 5095.28,
+      "end": 5097.44,
+      "text": "وہ ٹرائبنل بنا",
+      "language": "ur"
+    },
+    {
+      "start": 5097.44,
+      "end": 5099.9,
+      "text": "لاہور ہائی کورٹ نے کہا",
+      "language": "ur"
+    },
+    {
+      "start": 5100.0,
+      "end": 5103.82,
+      "text": "کہ یہ سزا ٹرائبینل دے نہیں سکتا تھا",
+      "language": "ur"
+    },
+    {
+      "start": 5103.82,
+      "end": 5107.24,
+      "text": "جبکہ لاہور آئی کورٹ کے پاس احساس اختیار نہیں تھا",
+      "language": "ur"
+    },
+    {
+      "start": 5107.24,
+      "end": 5112.66,
+      "text": "کیونکہ اس کا فیصلہ اس کی اپیل سپریم کورٹ میں کی جاتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5112.66,
+      "end": 5115.78,
+      "text": "تو وہ فیصلے کو قلعدم قرار دیا",
+      "language": "ur"
+    },
+    {
+      "start": 5115.78,
+      "end": 5119.58,
+      "text": "اور آئین شکن کو ٹھہرایا قصوروار",
+      "language": "ur"
+    },
+    {
+      "start": 5120.0,
+      "end": 5129.36,
+      "text": "کراچی میں نسلہ ٹاور کے متاثرین کو معافضہ دلوایا جب کراچی بینج گئی تھی",
+      "language": "ur"
+    },
+    {
+      "start": 5129.36,
+      "end": 5135.82,
+      "text": "اسی کیس میں یہ بھی فیصلہ کیا کہ جتنے تجاوزات ہیں ان کو ہٹائے جائے",
+      "language": "ur"
+    },
+    {
+      "start": 5135.82,
+      "end": 5137.52,
+      "text": "کیونکہ آپ دیکھیں گے کہ",
+      "language": "ur"
+    },
+    {
+      "start": 5140.0,
+      "end": 5160.0,
+      "text": "دوسروں پہ انگلی نہیں ڈھوگاؤں گا سب سے پہلے اپنے ادارے پہ اٹھاؤں گا کہ جی یہ سپریم کورٹ کے سامنے سڑک پہ رکھے گئے تھے بیریز کے وہ سیکیورٹی ہے تو ہم نے وہاں سے سارے ہٹا دیے اگر آپ دیکھیں ہم سارے راستے کھلے ہوئے ہیں بیریز اپنے حدود میں ہیں اپنے حدود کے بعد",
+      "language": "ur"
+    },
+    {
+      "start": 5160.0,
+      "end": 5165.42,
+      "text": "نہیں ہے اور چہل قدمی پہ لوگوں کی کوئی رکاوٹ نہیں ہے تو یہ کر کے",
+      "language": "ur"
+    },
+    {
+      "start": 5165.42,
+      "end": 5172.16,
+      "text": "دکھائے اور پھر دوسروں کو بھی حکم دیا کہ وہ اس کے تابے ہیں اور وہ",
+      "language": "ur"
+    },
+    {
+      "start": 5172.16,
+      "end": 5178.52,
+      "text": "فوراں ہٹائیں نہیں تو جو اس ادارے کا سربراہ ہوگا کراچی میں چاہے",
+      "language": "ur"
+    },
+    {
+      "start": 5178.52,
+      "end": 5179.9,
+      "text": "رینجر ہو چاہے کوئی اور",
+      "language": "ur"
+    },
+    {
+      "start": 5180.0,
+      "end": 5184.32,
+      "text": "ادارہ ہو پرائیویٹ ادارہ ہو وہ ذمہ دار ہوگا وہ وہ اپنے جیب سے",
+      "language": "ur"
+    },
+    {
+      "start": 5184.32,
+      "end": 5191.56,
+      "text": "پیسے دے گا تو آہ پتہ نہیں آہ یہ لوگوں کے مسائل ان سے حل ہوتے",
+      "language": "ur"
+    },
+    {
+      "start": 5191.56,
+      "end": 5199.78,
+      "text": "ہیں لوگوں کے مسائل کا ایک اور کیس اہم کیس آیا آہ جو مرغلہ پہاڑی",
+      "language": "ur"
+    },
+    {
+      "start": 5200.0,
+      "end": 5208.9,
+      "text": "پاک کا کیس تھا یہ جو کیسز ہیں یہ بہت اہمیت کے ہیں اس لیے کہ اب جو",
+      "language": "ur"
+    },
+    {
+      "start": 5208.9,
+      "end": 5214.38,
+      "text": "سمجھا جا رہا ہے کہ ہم یقینا ہر کیس اہمیت کا ہوتا ہے مگر کچھ",
+      "language": "ur"
+    },
+    {
+      "start": 5214.38,
+      "end": 5219.78,
+      "text": "کیس ہوتے ہیں جن کا ایفیکٹ بہت وسیع ہوتا ہے تو وہ بھی ہم پورا کریں",
+      "language": "ur"
+    },
+    {
+      "start": 5220.0,
+      "end": 5229.56,
+      "text": "کیونکہ نہ صرف یہ نسل بات آئندہ والی نسلیں پلیوشن اب یہ چھوٹی",
+      "language": "ur"
+    },
+    {
+      "start": 5229.56,
+      "end": 5238.58,
+      "text": "سی بات ہے مگر اب بتانے دیجئے چیف جسٹس کے گھر میں موروں مور رکھے",
+      "language": "ur"
+    },
+    {
+      "start": 5238.58,
+      "end": 5239.9,
+      "text": "گئے ہوئے تھے جو پتہ نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5240.0,
+      "end": 5245.72,
+      "text": "چار پانچ مور تھے پنجروں میں چیف جسٹس اور موروں کا کیا تعلق ان کو",
+      "language": "ur"
+    },
+    {
+      "start": 5245.72,
+      "end": 5249.46,
+      "text": "فوراں ان کی رہائی کروائی پہلے وہ ریہابلیٹیشن سینٹر گئے پھر",
+      "language": "ur"
+    },
+    {
+      "start": 5249.46,
+      "end": 5255.98,
+      "text": "کلرکہار میں گئے تو میرے خیال میں کہا جاتا ہے نا کہ جنگل میں مور",
+      "language": "ur"
+    },
+    {
+      "start": 5255.98,
+      "end": 5260.02,
+      "text": "ناجا کس نے دیکھا جنگلی میں موروں کو ناشنے دیں تو بہتر ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5260.0,
+      "end": 5265.7,
+      "text": "میرے خیال میں دوسرے اداروں کی طرف بھی ہم نے توجہ دی وفاقی جیوڈیشل اکیڈمی",
+      "language": "ur"
+    },
+    {
+      "start": 5265.7,
+      "end": 5270.26,
+      "text": "فیڈرل جیوڈیشل اکیڈمی کو محصر بنایا اس کی پہلی میٹنگ جس کا میں چیئرمن",
+      "language": "ur"
+    },
+    {
+      "start": 5270.26,
+      "end": 5275.14,
+      "text": "ہوں وہ کی تمام چیف جیسٹسز اس کے ممبران ہیں لومنسٹر اس کے وائس چیئرمن",
+      "language": "ur"
+    },
+    {
+      "start": 5275.14,
+      "end": 5279.68,
+      "text": "ہیں سب نے اس میں شرکت کی اس کو فاعل ادارہ بنایا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5280.0,
+      "end": 5284.8,
+      "text": "اور اب وہ ایک فعل ادارے کے طور پر چل رہا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5284.8,
+      "end": 5290.6,
+      "text": "دوسری جو چیز ہم نے کی کہ ایک کہتے ہیں نا کیس مینجمنٹ پلان",
+      "language": "ur"
+    },
+    {
+      "start": 5290.6,
+      "end": 5294.72,
+      "text": "ہم نے ایک کمیٹی بنائی کیس مینجمنٹ پلان کی",
+      "language": "ur"
+    },
+    {
+      "start": 5294.72,
+      "end": 5300.0,
+      "text": "اور اس میں سینئر پیونی جائز",
+      "language": "ur"
+    },
+    {
+      "start": 5300.0,
+      "end": 5303.2,
+      "text": "جسٹس منصور علی شاہ اور جسٹس مونی بختر صاحب کو",
+      "language": "ur"
+    },
+    {
+      "start": 5303.2,
+      "end": 5304.8,
+      "text": "ممبر بنایا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5304.8,
+      "end": 5306.84,
+      "text": "اور مگر یہ کمیٹی",
+      "language": "ur"
+    },
+    {
+      "start": 5306.84,
+      "end": 5310.04,
+      "text": "یہ میں پڑھی دیتا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 5310.04,
+      "end": 5312.86,
+      "text": "منصور علی شاہ صاحب نے یہ اپنی ریپورٹ دی",
+      "language": "ur"
+    },
+    {
+      "start": 5312.86,
+      "end": 5314.86,
+      "text": "یہ میں پڑھ دیتا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 5314.86,
+      "end": 5315.72,
+      "text": "اسے ایک حصہ",
+      "language": "ur"
+    },
+    {
+      "start": 5315.72,
+      "end": 5318.08,
+      "text": "in view of the significant backlog of cases",
+      "language": "ur"
+    },
+    {
+      "start": 5318.08,
+      "end": 5320.02,
+      "text": "and no effective case management policy",
+      "language": "ur"
+    },
+    {
+      "start": 5320.0,
+      "end": 5325.16,
+      "text": "in place at the court, a committee was constituted comprising of Justice Syed Mansoor Alisha",
+      "language": "en"
+    },
+    {
+      "start": 5325.16,
+      "end": 5330.34,
+      "text": "and Justice Muni Bakhtar and tasked by the full court with the responsibility to suggest",
+      "language": "en"
+    },
+    {
+      "start": 5330.34,
+      "end": 5336.16,
+      "text": "a smart case management plan to address the backlog as well as to provide a sustainable",
+      "language": "en"
+    },
+    {
+      "start": 5336.16,
+      "end": 5337.58,
+      "text": "strategy for the future.",
+      "language": "en"
+    },
+    {
+      "start": 5337.58,
+      "end": 5339.92,
+      "text": "The committee worked on the",
+      "language": "en"
+    },
+    {
+      "start": 5340.0,
+      "end": 5344.16,
+      "text": "case management plan but consensus could not be arrived at between the members",
+      "language": "ur"
+    },
+    {
+      "start": 5344.16,
+      "end": 5347.72,
+      "text": "of the committee therefore it was decided the members will submit their",
+      "language": "ur"
+    },
+    {
+      "start": 5347.72,
+      "end": 5353.48,
+      "text": "independent case management plans شاہ صاحب نے دے دیا ملنی و اختر صاحب",
+      "language": "ur"
+    },
+    {
+      "start": 5353.48,
+      "end": 5358.06,
+      "text": "کا ابھی ملا نہیں ہے مگر اس کے باوجود جو میں نے آپ کو اقدام",
+      "language": "ur"
+    },
+    {
+      "start": 5358.06,
+      "end": 5359.94,
+      "text": "بنائے ہیں بہت سارے اقدام ہم نے لے",
+      "language": "ur"
+    },
+    {
+      "start": 5360.0,
+      "end": 5368.52,
+      "text": "لیا ہے جو کہ بہتری لائے سسٹم میں اس کے علاوہ آپ جو ایک آہ انگریزی",
+      "language": "ur"
+    },
+    {
+      "start": 5368.52,
+      "end": 5373.24,
+      "text": "میں مائل سٹون کہتے ہیں کہ سپریم کورٹ آہ آہ قانون کہتا ہے کہ سولہ",
+      "language": "ur"
+    },
+    {
+      "start": 5373.24,
+      "end": 5379.22,
+      "text": "ججز اور ایک چیز جسٹس پہ مشتمل ہے یعنی کہ سترہ ججز یہ سپریم",
+      "language": "ur"
+    },
+    {
+      "start": 5379.22,
+      "end": 5379.62,
+      "text": "کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 5380.0,
+      "end": 5383.14,
+      "text": "کئی سالوں سے پورا نہیں تھا",
+      "language": "ur"
+    },
+    {
+      "start": 5383.14,
+      "end": 5387.42,
+      "text": "تو اس میں ہم نے ججز پورے کیے",
+      "language": "ur"
+    },
+    {
+      "start": 5387.42,
+      "end": 5388.9,
+      "text": "یعنی کہ سولہ ججز ہوئے",
+      "language": "ur"
+    },
+    {
+      "start": 5388.9,
+      "end": 5391.56,
+      "text": "اپوائنٹ جیوڈیشل کمیشن کے ذریعے سے",
+      "language": "ur"
+    },
+    {
+      "start": 5391.56,
+      "end": 5394.6,
+      "text": "یہ جیوڈیشل کمیشن کو اس کا عزاز جاتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5394.6,
+      "end": 5395.1,
+      "text": "مجھے نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5395.1,
+      "end": 5400.0,
+      "text": "جب یہ ججز پورے ہو گئے",
+      "language": "ur"
+    },
+    {
+      "start": 5400.0,
+      "end": 5405.78,
+      "text": "تو بلکہ پہلے ہم نے فیصلہ کیا تھا کہ اتنے کیونکہ کیسز ہیں اب ان کو کم بھی تو کسی نے کرنا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5405.78,
+      "end": 5412.84,
+      "text": "ہم آخر کار کیسز اسی وقت ہوں گے جب جیجز کورٹ میں بیٹھ کے ان کے فیصلے کریں",
+      "language": "ur"
+    },
+    {
+      "start": 5412.84,
+      "end": 5420.06,
+      "text": "آپ کوئی بھی دنیا کا بھی پلان بنا لیں مگر ایک ہی طریقہ کار ہے سننا ہے اور فیصلے کرنا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5420.0,
+      "end": 5424.98,
+      "text": "ہے چاہے کتنی دیر ہو جائے آہ کورٹ میں بیٹھنے کے جب تک یہ نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5424.98,
+      "end": 5429.74,
+      "text": "کیا جائے گا صرف پلانز سے کیسز کم نہیں ہوں گے ججز کو بھی کام کرنا",
+      "language": "ur"
+    },
+    {
+      "start": 5429.74,
+      "end": 5434.54,
+      "text": "ہے تو یہ میں اپنے آپ پہ بھی انگلی اٹھا رہا ہوں کہ کوشش کی جائے",
+      "language": "ur"
+    },
+    {
+      "start": 5434.54,
+      "end": 5439.62,
+      "text": "کہ تمام کاؤز لسٹ ختم کی جائے وہ کیسز کو کم سے بہت ہی",
+      "language": "ur"
+    },
+    {
+      "start": 5440.0,
+      "end": 5458.16,
+      "text": "کوئی وجہ ہو خاص وجہ ہو تو اس میں تاریخ دی جائے مگر عام جیسے تاریخ دی جاتی ہے سپریم کورٹ میں ہم نے یہ رواج شروع کیا ہے کہ تاریخ نے ملنے کا رواج ختم کر دیا ہے اور اب کوئی کبھی کبھی بیماری وغیرہ وفوتگی ہو جاتی ہے کرنا پڑتا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5458.16,
+      "end": 5459.72,
+      "text": "اس کے علاوہ",
+      "language": "ur"
+    },
+    {
+      "start": 5460.0,
+      "end": 5462.1,
+      "text": "کہ اس جس دن لگیں اس دن چلیں",
+      "language": "ur"
+    },
+    {
+      "start": 5462.1,
+      "end": 5464.24,
+      "text": "اور ہم بھی",
+      "language": "ur"
+    },
+    {
+      "start": 5464.24,
+      "end": 5466.06,
+      "text": "میں جج سہبان کو بھی درخواست کروں گا",
+      "language": "ur"
+    },
+    {
+      "start": 5466.06,
+      "end": 5467.0,
+      "text": "کہ وہ چلائیں",
+      "language": "ur"
+    },
+    {
+      "start": 5467.0,
+      "end": 5469.9,
+      "text": "تو اس کے علاوہ ہم نے",
+      "language": "ur"
+    },
+    {
+      "start": 5469.9,
+      "end": 5471.72,
+      "text": "ایڈ آگ ججز لئے",
+      "language": "ur"
+    },
+    {
+      "start": 5471.72,
+      "end": 5474.06,
+      "text": "ایڈ آگ ججز میں ہمارے",
+      "language": "ur"
+    },
+    {
+      "start": 5474.06,
+      "end": 5477.74,
+      "text": "انگریزی میں کہتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5477.74,
+      "end": 5478.64,
+      "text": "tried and trusted",
+      "language": "ur"
+    },
+    {
+      "start": 5480.0,
+      "end": 5498.34,
+      "text": "جیسے سردار طارق صاحب تھے ان سے گزارش کی انہوں نے اگری کیا جیسٹیس محضر عالم میاں خیل صاحب سے گزارش کی آج وہ ہمارے ساتھ نہیں ہیں کیونکہ بھانجے انتقال ہوا ہے اور اس لیے نہیں ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5500.0,
+      "end": 5504.76,
+      "text": "جیجز کو ہم نے لیا کہ بھئی یہ جو کیسز ہیں ان کی تعداد کم کی جائے",
+      "language": "ur"
+    },
+    {
+      "start": 5504.76,
+      "end": 5512.6,
+      "text": "آپ کو خوشی ہوگی یہ جان کر کے کہ ایڈ آگ جیجز نے چھٹیوں میں کام کیا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5512.6,
+      "end": 5518.64,
+      "text": "اور دو سو کتنے نمبر تھا میں آپ کو بھی بتاتا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 5520.0,
+      "end": 5524.02,
+      "text": "دو سو پینتالیس کیسز نمٹائے",
+      "language": "ur"
+    },
+    {
+      "start": 5524.02,
+      "end": 5527.22,
+      "text": "جو اگر آپ ورپنگ ڈیز",
+      "language": "ur"
+    },
+    {
+      "start": 5527.22,
+      "end": 5528.88,
+      "text": "یعنی پیر سے جمعے تک دیں",
+      "language": "ur"
+    },
+    {
+      "start": 5528.88,
+      "end": 5530.76,
+      "text": "تو دس کیسز روزانہ کے",
+      "language": "ur"
+    },
+    {
+      "start": 5530.76,
+      "end": 5533.26,
+      "text": "ہم پہ بھی تنقید ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5533.26,
+      "end": 5534.36,
+      "text": "اور جائز تنقید ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5534.36,
+      "end": 5538.52,
+      "text": "کہ جو کیسز جو نمٹائے گئے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5538.52,
+      "end": 5539.96,
+      "text": "ابھی سال پورا نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5540.0,
+      "end": 5545.6,
+      "text": "ہوا ہے وہ پندرہ آزار چھے سو ساٹھ کیسز ہیں اگر پندرہ آزار",
+      "language": "ur"
+    },
+    {
+      "start": 5545.6,
+      "end": 5551.06,
+      "text": "چھے سو ساٹھ کیسز ایک بہت بڑا نمبر ہے مگر اگر انسٹیٹوشن پھر",
+      "language": "ur"
+    },
+    {
+      "start": 5551.06,
+      "end": 5556.38,
+      "text": "بھی زیادہ ہو تو پھر بھی یہ آپ اس کو ایک اچھی بات نہیں سمجھیں",
+      "language": "ur"
+    },
+    {
+      "start": 5556.38,
+      "end": 5558.4,
+      "text": "تو یہ تقریباً بڑھتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5560.0,
+      "end": 5565.58,
+      "text": "چوالیس کیسز دن کے اور اس چوالیس کیسز دن کے اور یہ جو میں نے",
+      "language": "ur"
+    },
+    {
+      "start": 5565.58,
+      "end": 5572.44,
+      "text": "ضرب دیا ہے میں نے چھٹیاں اس میں نکالی نہیں ہیں ہفتہ اتوار اس میں",
+      "language": "ur"
+    },
+    {
+      "start": 5572.44,
+      "end": 5576.58,
+      "text": "سے نکالا نہیں ہے سرکاریاں چھٹیاں اس میں سے نکالا نکالی نہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5576.58,
+      "end": 5579.88,
+      "text": "ہے یہ ہم نے صرف تھری ففٹی سکس ڈیز پہ",
+      "language": "ur"
+    },
+    {
+      "start": 5580.0,
+      "end": 5583.74,
+      "text": "کو ڈیوائیڈ کیا ہے اور اگر یہ ساری چیزیں نکال کے جائیں تو یہ چوالیس",
+      "language": "ur"
+    },
+    {
+      "start": 5583.74,
+      "end": 5590.7,
+      "text": "کا نمبر بڑے گا کافی تو کوشش ہے زیادہ سے زیادہ کیسز نمٹائیں اور",
+      "language": "ur"
+    },
+    {
+      "start": 5590.7,
+      "end": 5597.74,
+      "text": "آپ ہم پہ تنقید کرتے جائیں کہ اگر ہم نہ کریں یہ اپنا کام کیونکہ",
+      "language": "ur"
+    },
+    {
+      "start": 5597.74,
+      "end": 5599.98,
+      "text": "یہ ہمارا فرض ہے اس کام کو",
+      "language": "ur"
+    },
+    {
+      "start": 5600.0,
+      "end": 5605.48,
+      "text": "نمٹانا ایڈ آگ ججز کے علاوہ ہم نے جو دو ایڈ آگ ججز جو کام",
+      "language": "ur"
+    },
+    {
+      "start": 5605.48,
+      "end": 5610.56,
+      "text": "کر رہے ہیں اتنے کم عرصے میں انہوں نے اتنا کیسز نمٹائے ایک",
+      "language": "ur"
+    },
+    {
+      "start": 5610.56,
+      "end": 5615.4,
+      "text": "اور ادارہ بھی آئین میں کئی ادارہ ہیں ایک اور ادارہ ہے اس کا",
+      "language": "ur"
+    },
+    {
+      "start": 5615.4,
+      "end": 5620.0,
+      "text": "نام ہے شریعت اپیلٹ بینچ یہ سپریم کونٹ",
+      "language": "ur"
+    },
+    {
+      "start": 5620.0,
+      "end": 5639.8,
+      "text": "سپریم کورٹ سے ذرا سے ہٹ کر کے ہے سپریم کورٹ کے تین ججز اور دو عالم ججز اس میں ہونا لازمی ہوتے ہیں ہمارے پاس ایک عالم جج رہ گئے تھے ڈاکٹر محمد خالد اسود صاحب تو ایک عالم جج کی کمی تھی تو ڈاکٹر",
+      "language": "ur"
+    },
+    {
+      "start": 5640.0,
+      "end": 5651.2,
+      "text": "مولا ایاز صاحب نے قبول کی یہ ذمہ داری اور اب اس ادارے کو بھی ہم نے چار سال بعد فعل کر دکھایا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5651.2,
+      "end": 5660.0,
+      "text": "اور یہ دو ہمارے جو عالم ججز ہیں یہ عام عالم ججز نہیں ہیں یہ سپریم اسلامی کاؤنسل کے چیز",
+      "language": "ur"
+    },
+    {
+      "start": 5660.0,
+      "end": 5667.16,
+      "text": "رہ چکے ہیں تو یہ ہمیں ہمارے لیے ایک بہت فخر کی بات ہے کہ ایسے دانشور",
+      "language": "ur"
+    },
+    {
+      "start": 5667.16,
+      "end": 5674.54,
+      "text": "انہوں نے یہ قبول کیا کہ آکے عوام کی مزید خدمت کریں اور انہوں نے",
+      "language": "ur"
+    },
+    {
+      "start": 5674.54,
+      "end": 5680.0,
+      "text": "بھی چھٹیوں میں کام کیا اور جو کریمنل کیسز تھے فیڈریل شریعت",
+      "language": "ur"
+    },
+    {
+      "start": 5680.0,
+      "end": 5682.06,
+      "text": "کورٹ کے پاس کیونکہ کچھ حدود",
+      "language": "ur"
+    },
+    {
+      "start": 5682.06,
+      "end": 5683.68,
+      "text": "کیسز ہیں جو فیڈرل شریعت کورٹ سے",
+      "language": "ur"
+    },
+    {
+      "start": 5683.68,
+      "end": 5685.76,
+      "text": "اپیلیں آتی ہیں شریعت اپیلیٹ",
+      "language": "ur"
+    },
+    {
+      "start": 5685.76,
+      "end": 5687.36,
+      "text": "بینچ کے پاس وہ",
+      "language": "ur"
+    },
+    {
+      "start": 5687.36,
+      "end": 5688.56,
+      "text": "ہم نے",
+      "language": "ur"
+    },
+    {
+      "start": 5688.56,
+      "end": 5691.94,
+      "text": "چالیس فیصد نمٹا لی",
+      "language": "ur"
+    },
+    {
+      "start": 5691.94,
+      "end": 5693.86,
+      "text": "اب وہ بہت تھوڑی سی رہ گئی ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5693.86,
+      "end": 5695.78,
+      "text": "اور ایک آپ نے",
+      "language": "ur"
+    },
+    {
+      "start": 5695.78,
+      "end": 5697.92,
+      "text": "کئی سٹوریز بھی کی جاتی ہیں مگر",
+      "language": "ur"
+    },
+    {
+      "start": 5697.92,
+      "end": 5700.0,
+      "text": "چھے سال سے",
+      "language": "ur"
+    },
+    {
+      "start": 5700.0,
+      "end": 5703.62,
+      "text": "ایک اپیل پینڈنگ تھی جو چار سال تو ہم سن نہیں سکے کیونکہ",
+      "language": "ur"
+    },
+    {
+      "start": 5703.62,
+      "end": 5708.46,
+      "text": "کوٹی نہیں تشکیل پوری دی گئی تھی تو اس کو مکمل کیا اور اس کے",
+      "language": "ur"
+    },
+    {
+      "start": 5708.46,
+      "end": 5716.32,
+      "text": "بعد ہم نے وہ شخص کو رہا کیا تو وہ برس گزر گئے اس کو",
+      "language": "ur"
+    },
+    {
+      "start": 5716.32,
+      "end": 5720.0,
+      "text": "بے گناہ ثابت ہوا مگر جب تک اپیل آئے",
+      "language": "ur"
+    },
+    {
+      "start": 5720.0,
+      "end": 5725.16,
+      "text": "ہی نہیں ہو جب تک اپیل سنوائی نہیں کی جائے تو ہمارے تو ذمہ داری",
+      "language": "ur"
+    },
+    {
+      "start": 5725.16,
+      "end": 5730.02,
+      "text": "وہ ہمارے ذمہ داری اس وقت کی پڑتی ہے جب سے اپیل داخل ہو کیوں",
+      "language": "ur"
+    },
+    {
+      "start": 5730.02,
+      "end": 5735.1,
+      "text": "غلط کیس بناتا یہ ذمہ داری اس وقت کے پروسیکیوٹر کی یہ ذمہ داری",
+      "language": "ur"
+    },
+    {
+      "start": 5735.1,
+      "end": 5739.72,
+      "text": "اس وقت کے تھانے کی یہ ذمہ داری کمپلیننٹ کی جھوٹا کیس بنانے کی",
+      "language": "ur"
+    },
+    {
+      "start": 5740.0,
+      "end": 5742.92,
+      "text": "تو ہماری بھی ذمہ داری ہے یہ میں انکاری نہیں کر رہا ہوں",
+      "language": "ur"
+    },
+    {
+      "start": 5742.92,
+      "end": 5748.04,
+      "text": "اور اگر ہم یہ ادارہ فعال ہوتا تو یقیناً یہ کیس پہلے چل چکا ہوتا",
+      "language": "ur"
+    },
+    {
+      "start": 5748.04,
+      "end": 5757.72,
+      "text": "ایک اور جیس جو کی روزانہ ججز پہ جھوٹے اور سچے میں کہوں چلیں",
+      "language": "ur"
+    },
+    {
+      "start": 5757.72,
+      "end": 5760.0,
+      "text": "الزامات لگا دیے جاتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5760.0,
+      "end": 5764.42,
+      "text": "ہیں اور جد پہلے کچھ کہہ نہیں سکتے تو ہم نے جو سپریم جیوڈیشل",
+      "language": "ur"
+    },
+    {
+      "start": 5764.42,
+      "end": 5769.6,
+      "text": "کاؤنسل کے جو کوڈ آف کونڈکٹ ہے آرٹیکل فائیو اس میں ایک ترمیم کی",
+      "language": "ur"
+    },
+    {
+      "start": 5769.6,
+      "end": 5776.66,
+      "text": "اور کہا کہ اگر کسی جج کے خلاف الزام لگائے جائے ذاتی نویت کا تو",
+      "language": "ur"
+    },
+    {
+      "start": 5776.66,
+      "end": 5779.62,
+      "text": "اس کو اجازت دے دی کہ اس کا جواب دے سکے",
+      "language": "ur"
+    },
+    {
+      "start": 5780.0,
+      "end": 5789.82,
+      "text": "پہلے تو بس سن سکتے تھے الزامات کی بھرمار ہو جائے اگر جج کوئی جواب نہیں دے سکتے تو اب ان کو جواب دینے کا موقع دے دیا گیا ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5789.82,
+      "end": 5799.88,
+      "text": "کوڈ آف کونڈک میں آرٹیکل فائیو میں ترمیم کر کے دوسری بات جو کوشش کرنے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5800.0,
+      "end": 5807.78,
+      "text": "کہ جیسے کوئی کام صرف جج نہیں کر سکتے ہیں آپ سب کی مدد کی ضرورت ہوتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5807.78,
+      "end": 5814.8,
+      "text": "اس وکیلوں کے نمائندے جو الیکٹڈ نمائندے ہیں ان سے ہماری میٹنگ ہوئی",
+      "language": "ur"
+    },
+    {
+      "start": 5814.8,
+      "end": 5819.76,
+      "text": "سینئر پیونی جج کے ساتھ انہوں نے بہت سارے مشورے دیئے",
+      "language": "ur"
+    },
+    {
+      "start": 5820.0,
+      "end": 5823.94,
+      "text": "بہت ساروں پر ہم نے عمل کر لیا جو آپ کو میں نے کچھ بتائے بھی ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5823.94,
+      "end": 5828.6,
+      "text": "ایک اور ادارہ بھی سپریم کورڈ میں ہے سپریم کورڈ پریس اسسوسیشن",
+      "language": "ur"
+    },
+    {
+      "start": 5828.6,
+      "end": 5834.34,
+      "text": "اس کے ساتھ بھی ملاقات ہوئی کہ بھئی آپ تنقید بے شک کریں",
+      "language": "ur"
+    },
+    {
+      "start": 5834.34,
+      "end": 5836.82,
+      "text": "مگر جھوٹی خبر نہ چلائے",
+      "language": "ur"
+    },
+    {
+      "start": 5836.82,
+      "end": 5839.74,
+      "text": "تو یہ وہ بھی اس میں اگری کرتے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5840.0,
+      "end": 5845.68,
+      "text": "مگر ہم تو مان لیتے ہیں جب غلطی کرتے ہیں کچھ نہیں مانتے ہیں کبھی بھی",
+      "language": "ur"
+    },
+    {
+      "start": 5845.68,
+      "end": 5854.56,
+      "text": "تو ایک اور چھوٹی چھوٹی باتیں ہیں مگر یہ چھوٹی چھوٹی باتیں ہی کبھی دیرپا ثابت ہوتی ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5854.56,
+      "end": 5859.9,
+      "text": "اور چھوٹی چھوٹی باتیں ہی انصاف",
+      "language": "ur"
+    },
+    {
+      "start": 5860.0,
+      "end": 5862.18,
+      "text": "کو بہتر مہیا کرنے کا",
+      "language": "ur"
+    },
+    {
+      "start": 5862.18,
+      "end": 5864.24,
+      "text": "طریقہ فراہم کرتی ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5864.24,
+      "end": 5865.24,
+      "text": "وہ",
+      "language": "ur"
+    },
+    {
+      "start": 5865.24,
+      "end": 5868.38,
+      "text": "چھٹیاں ایک تھا کہ بھئی سپریم کورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 5868.38,
+      "end": 5870.34,
+      "text": "کی بہت لمبی چھٹی ہوتی ہے",
+      "language": "ur"
+    },
+    {
+      "start": 5870.34,
+      "end": 5872.48,
+      "text": "تو ہم نے یہ موسم گرما",
+      "language": "ur"
+    },
+    {
+      "start": 5872.48,
+      "end": 5874.42,
+      "text": "کی چھٹی میں ایک ماہ",
+      "language": "ur"
+    },
+    {
+      "start": 5874.42,
+      "end": 5875.92,
+      "text": "کم کر دیا میں نے یہ",
+      "language": "ur"
+    },
+    {
+      "start": 5875.92,
+      "end": 5878.34,
+      "text": "اختیار میرے پاس تھا تو میں نے کم کر دیا",
+      "language": "ur"
+    },
+    {
+      "start": 5878.34,
+      "end": 5879.78,
+      "text": "اور",
+      "language": "ur"
+    },
+    {
+      "start": 5880.0,
+      "end": 5898.98,
+      "text": "چھٹیوں میں بھی کیس چلے چلائے گئے ایک بات میں اور چھٹیوں میں میں آپ کو بتا دوں کہ کوئی دن ایسا نہیں تھا کہ سپریم کورٹ کی کوئی نہ کوئی بنچ اسلام آباد میں اور دوسرے شہروں میں بھی مگر اسلام آباد میں بالخصوص اس نے کام نہیں کیا ہو",
+      "language": "ur"
+    },
+    {
+      "start": 5900.0,
+      "end": 5906.06,
+      "text": "بھی کیس چلے اور آہ چھٹیوں میں آہ پندرہ جولائی سے لے",
+      "language": "ur"
+    },
+    {
+      "start": 5906.06,
+      "end": 5911.6,
+      "text": "کے چھ سکمبر تک انیس سو چالیس کیسز یہ چھٹیوں میں ان کا فیصلہ",
+      "language": "ur"
+    },
+    {
+      "start": 5911.6,
+      "end": 5919.3,
+      "text": "ہوا تو آہ اسی طریقے سے اب چھٹیاں بھی ہم نے کم کر دی اور آہ",
+      "language": "ur"
+    },
+    {
+      "start": 5920.0,
+      "end": 5939.68,
+      "text": "اور یہ چھوٹی چھوٹی باتیں ہم کر رہے ہیں اب یقیناً میں یہ نہیں کہنا چاہتا ہوں کہ ہم نے بہت اچھے کام کی بہت سارے کام ابھی بھی باقی ہیں اور انشاءاللہ آئندہ سال آپ سب کے تعاون سے اور بالخصوص جو",
+      "language": "ur"
+    },
+    {
+      "start": 5940.0,
+      "end": 5944.8,
+      "text": "ایکٹر نمائندگان ہیں پاکستان بار کاؤنسل اور سبرین کورٹ بار اسوسییشن",
+      "language": "ur"
+    },
+    {
+      "start": 5944.8,
+      "end": 5949.74,
+      "text": "کہ جہاں سے بھی اچھی آراء ملے اس پہ عمل کریں جہاں تک ہو سکے",
+      "language": "ur"
+    },
+    {
+      "start": 5949.74,
+      "end": 5954.0,
+      "text": "اور نظام انصاف کو بہتر بنائیں",
+      "language": "ur"
+    },
+    {
+      "start": 5954.0,
+      "end": 5958.38,
+      "text": "تو ایک اور شفافیت کی بات ہم میں بتا تھا چلوں",
+      "language": "ur"
+    },
+    {
+      "start": 5960.0,
+      "end": 5967.86,
+      "text": "بھی شاید ہی کچھ سپریم کورٹ دنیا میں ایسی ہیں جو کہ کھوٹلی ریپورٹ",
+      "language": "ur"
+    },
+    {
+      "start": 5967.86,
+      "end": 5972.2,
+      "text": "شائع کرتی ہیں ہم نے اور ہر چیز ہمارے سپریم کورٹ کی ویب سائٹ پہ",
+      "language": "ur"
+    },
+    {
+      "start": 5972.2,
+      "end": 5979.52,
+      "text": "ہیں کھوٹلی سہ ماہی ریپورٹ ہم نے شائع شروع کر دی ہیں اس میں ہم",
+      "language": "ur"
+    },
+    {
+      "start": 5979.52,
+      "end": 5980.08,
+      "text": "اپنی کاری",
+      "language": "ur"
+    },
+    {
+      "start": 5980.0,
+      "end": 5984.46,
+      "text": "کارکردگی بتاتے ہیں ہم اس میں بتاتے ہیں کہ کتنے کیسز پینڈنگ ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 5984.46,
+      "end": 5988.66,
+      "text": "کتنے کیسز نمٹائے گئے ہیں اہم کیسز کیا فیصلہ ہوئے ہیں آپ کو",
+      "language": "ur"
+    },
+    {
+      "start": 5988.66,
+      "end": 5993.82,
+      "text": "موقع ملے آپ ضرور دیکھئے تیسری سہمائی ریپورٹ انشاءاللہ کچھ",
+      "language": "ur"
+    },
+    {
+      "start": 5993.82,
+      "end": 5998.8,
+      "text": "دنوں میں ہو جائے گی دو ہو چکی ہیں شاید اور یہ مستقل ریکارڈ ہے",
+      "language": "ur"
+    },
+    {
+      "start": 6000.0,
+      "end": 6004.6,
+      "text": "تو اب میرے خیال میں گیارہ بھی بچ گئے",
+      "language": "ur"
+    },
+    {
+      "start": 6004.6,
+      "end": 6009.98,
+      "text": "اور آپ سب کا بہت بہت شکریہ کہ آپ نے ہمیں عزت دی اور آپ آئے",
+      "language": "ur"
+    },
+    {
+      "start": 6009.98,
+      "end": 6020.02,
+      "text": "اور بالخصوص اٹرنی جنرل صاحب فاروق نائک صاحب شہداد شوقت صاحب جو اپنے اپنے اداروں کی رہنمائی کر رہے ہیں",
+      "language": "ur"
+    },
+    {
+      "start": 6020.0,
+      "end": 6026.34,
+      "text": "ہیں اور انہوں نے جو آہ سجیشنز دیئے ہیں ان پہ عمل کرنے کی ہم",
+      "language": "ur"
+    },
+    {
+      "start": 6026.34,
+      "end": 6032.16,
+      "text": "کوشش کریں گے اور آپ ہمارے لیے دعا کیجئے شکریہ بہت بہت",
+      "language": "ur"
+    },
+    {
+      "start": 6032.16,
+      "end": 6034.16,
+      "text": "شکریہ",
+      "language": "ur"
+    },
+    {
+      "start": 6040.0,
+      "end": 6045.74,
+      "text": "guests are requested to proceed for refreshments in the ceremonial hall. Thank you, sir.",
+      "language": "en"
+    }
+  ],
+  "model": "faster-whisper-large-v3 (Kaggle GPU, languages limited to en/ur/ar)"
+}
