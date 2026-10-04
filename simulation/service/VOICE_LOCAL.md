@@ -17,3 +17,20 @@ The first `/voice/stt` request downloads the `base` faster-whisper model to the 
 Check availability with `http://127.0.0.1:8100/voice/ready`. `POST /voice/stt` accepts `audio/wav` and returns `{ "text": "..." }`; `POST /voice/tts` accepts the Unity speech request and returns `audio/wav`.
 
 This is English-first. Pakistani English, Urdu, and Roman Urdu must be measured using [../../unity/VOICE_TEST_SET.md](../../unity/VOICE_TEST_SET.md) before making quality claims. The CPU configuration is intentional for this laptop; see the `ponytail:` comment in `app/voice.py` before changing it.
+
+## Urdu TTS (ElevenLabs)
+
+Piper has no Urdu voice at all. `ml/urdu_tts_eval/FINDINGS.md` (2026-10) compared the free local MMS-TTS model
+against ElevenLabs on the same eight courtroom lines: MMS was intelligible but, on a listen, noticeably
+non-native-accented; ElevenLabs (`eleven_multilingual_v2`) scored better on an objective Whisper round-trip
+check (0.05 vs 0.13 mean character difference) and sounded clearly better to the user. `/voice/tts` now routes
+any request with `language` starting `ur` to ElevenLabs instead of Piper; everything else is unchanged.
+
+- Configure `NQ_ELEVENLABS_API_KEY` (see `.env.example`) to turn it on. Without a key, a request for an Urdu
+  voice gets a 503, same as a missing Piper voice model — English is never affected.
+- `app/urdu_numbers.py` spells out every digit run as Urdu words before the text is sent (`247/2026` ->
+  `دو سو سینتالیس، دو ہزار چھبیس`): both engines read raw digits as nonsense or dropped them silently.
+- The reply (MP3) is converted to WAV with `ffmpeg` before it reaches Unity, since `HttpTextToSpeechService`
+  always requests `AudioType.WAV` — `ffmpeg` on `PATH` is required for Urdu speech, same as the corpus pipeline.
+- Each call is logged with its character count (`voice.speak.elevenlabs_usage`) so usage against the account's
+  plan is visible in the monitor's run log.

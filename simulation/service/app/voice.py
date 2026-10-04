@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import io
 import os
+import subprocess
 import tempfile
 import threading
 import wave
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import httpx
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response
@@ -15,6 +17,7 @@ from pydantic import BaseModel, Field
 
 from .config import Settings
 from .monitoring import ExecutionMonitor
+from .urdu_numbers import spell_out_numbers
 
 
 class TtsRequest(BaseModel):
@@ -42,6 +45,7 @@ class LocalVoiceService:
             "stt_model_loaded": self._whisper is not None,
             "tts_default_voice_present": self.default_voice_path.is_file(),
             "voice_dir": str(self.settings.voice_dir),
+            "urdu_tts_configured": bool(self.settings.elevenlabs_api_key),
         }
 
     def transcribe(self, audio: bytes) -> str:
@@ -75,6 +79,45 @@ class LocalVoiceService:
             for chunk in chunks:
                 wav.writeframes(chunk.audio_int16_bytes)
         return output.getvalue()
+
+    async def synthesize_elevenlabs(self, request: TtsRequest) -> tuple[bytes, int]:
+        """ElevenLabs TTS for Urdu. Returns (wav bytes, characters sent) so the caller can log usage against the
+        account's quota. Raises FileNotFoundError if no key is configured (mirrors the missing-Piper-voice case)."""
+        if not self.settings.elevenlabs_api_key:
+            raise FileNotFoundError("NQ_ELEVENLABS_API_KEY is not configured")
+        text = spell_out_numbers(request.text)
+        async with httpx.AsyncClient(timeout=self.settings.elevenlabs_timeout_seconds) as client:
+            response = await client.post(
+                f"https://api.elevenlabs.io/v1/text-to-speech/{self.settings.elevenlabs_voice_id}",
+                headers={"xi-api-key": self.settings.elevenlabs_api_key},
+                json={
+                    "text": text,
+                    "model_id": self.settings.elevenlabs_model_id,
+                    "voice_settings": {"stability": 0.5, "similarity_boost": 0.75},
+                },
+            )
+        if response.status_code != 200:
+            raise RuntimeError(f"ElevenLabs request failed ({response.status_code}): {response.text[:300]}")
+        return await run_in_threadpool(self._mp3_to_wav, response.content), len(text)
+
+    @staticmethod
+    def _mp3_to_wav(mp3_bytes: bytes) -> bytes:
+        """Unity's TTS client always requests AudioType.WAV, so every engine's output is converted to WAV here."""
+        with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as mp3_file:
+            mp3_file.write(mp3_bytes)
+            mp3_path = Path(mp3_file.name)
+        wav_path = mp3_path.with_suffix(".wav")
+        try:
+            result = subprocess.run(
+                ["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(mp3_path), "-ar", "22050", "-ac", "1", str(wav_path)],
+                capture_output=True, timeout=30,
+            )
+            if result.returncode != 0:
+                raise RuntimeError(f"ffmpeg could not convert the ElevenLabs reply to WAV: {result.stderr.decode(errors='replace')[-300:]}")
+            return wav_path.read_bytes()
+        finally:
+            mp3_path.unlink(missing_ok=True)
+            wav_path.unlink(missing_ok=True)
 
     def _get_whisper(self):
         with self._lock:
@@ -148,17 +191,25 @@ def create_voice_router(service: LocalVoiceService, monitor: ExecutionMonitor) -
         if not service.settings.voice_enabled:
             monitor.record("voice.speak.rejected", reason="voice_disabled")
             raise HTTPException(503, "Local voice is disabled")
-        monitor.record("voice.speak.started", character_id=request.characterId, voice=request.voice, language=request.language, text_length=len(request.text))
-        monitor.record("voice.speak.synthesis.started", voice=request.voice, default_voice_present=service.default_voice_path.is_file())
+        # Piper (the bundled English voice) has no Urdu voice at all; Urdu goes to ElevenLabs instead (config.py),
+        # or stays text-only, as before, when no key is configured.
+        is_urdu = request.language.strip().lower().startswith("ur")
+        engine = "elevenlabs" if is_urdu else "piper"
+        monitor.record("voice.speak.started", character_id=request.characterId, voice=request.voice, language=request.language, text_length=len(request.text), engine=engine)
+        monitor.record("voice.speak.synthesis.started", voice=request.voice, engine=engine, default_voice_present=service.default_voice_path.is_file())
         try:
-            audio = await run_in_threadpool(service.synthesize, request)
+            if is_urdu:
+                audio, characters_sent = await service.synthesize_elevenlabs(request)
+                monitor.record("voice.speak.elevenlabs_usage", characters_sent=characters_sent, model_id=service.settings.elevenlabs_model_id)
+            else:
+                audio = await run_in_threadpool(service.synthesize, request)
         except FileNotFoundError as exc:
-            monitor.record("voice.speak.failed", reason="voice_model_missing", error=str(exc))
-            raise HTTPException(503, "Text-to-speech voice model is unavailable") from exc
+            monitor.record("voice.speak.failed", reason="elevenlabs_not_configured" if is_urdu else "voice_model_missing", error=str(exc))
+            raise HTTPException(503, "Urdu text-to-speech is not configured" if is_urdu else "Text-to-speech voice model is unavailable") from exc
         except Exception as exc:
             monitor.record("voice.speak.failed", reason="synthesis_unavailable", error=f"{type(exc).__name__}: {exc}")
             raise HTTPException(503, "Text-to-speech is unavailable") from exc
-        monitor.record("voice.speak.completed", audio_bytes=len(audio), voice=request.voice)
+        monitor.record("voice.speak.completed", audio_bytes=len(audio), voice=request.voice, engine=engine)
         return Response(content=audio, media_type="audio/wav")
 
     return router

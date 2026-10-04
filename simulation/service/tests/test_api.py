@@ -83,6 +83,52 @@ def test_voice_tts_returns_wav_for_every_configured_voice(monkeypatch, voice):
     assert received == [voice]
 
 
+def test_voice_tts_routes_urdu_to_elevenlabs_with_numbers_spelled_out(monkeypatch):
+    received = []
+
+    async def synthesize_elevenlabs(self, request):
+        received.append((request.language, request.text))
+        return b"RIFFurdu-contract", 42
+
+    monkeypatch.setattr(LocalVoiceService, "synthesize_elevenlabs", synthesize_elevenlabs)
+    with TestClient(create_app(settings=Settings(llm_mode="scripted", voice_enabled=True, elevenlabs_api_key="test-key"))) as client:
+        response = client.post("/voice/tts", json={
+            "characterId": "judge_01", "voice": "ur", "language": "ur-PK", "text": "اپیل نمبر 247/2026",
+        })
+    assert response.status_code == 200
+    assert response.content == b"RIFFurdu-contract"
+    assert received == [("ur-PK", "اپیل نمبر 247/2026")]  # spelling-out happens inside synthesize_elevenlabs itself
+
+
+def test_voice_tts_english_path_is_unaffected_by_urdu_routing(monkeypatch):
+    def synthesize(self, request):
+        return b"RIFFenglish-contract"
+
+    monkeypatch.setattr(LocalVoiceService, "synthesize", synthesize)
+    with TestClient(create_app(settings=Settings(llm_mode="scripted", voice_enabled=True))) as client:
+        response = client.post("/voice/tts", json={
+            "characterId": "judge_01", "voice": "en_US-lessac-medium", "language": "en-PK", "text": "Counsel, proceed.",
+        })
+    assert response.status_code == 200
+    assert response.content == b"RIFFenglish-contract"
+
+
+def test_voice_tts_returns_503_for_urdu_without_an_elevenlabs_key():
+    with TestClient(create_app(settings=Settings(llm_mode="scripted", voice_enabled=True))) as client:  # no elevenlabs_api_key
+        response = client.post("/voice/tts", json={
+            "characterId": "judge_01", "voice": "ur", "language": "ur-PK", "text": "تشریف رکھیے۔",
+        })
+    assert response.status_code == 503
+    assert "Urdu" in response.json()["detail"]
+
+
+def test_voice_ready_reports_whether_urdu_tts_is_configured():
+    with TestClient(create_app(settings=Settings(llm_mode="scripted", voice_enabled=True))) as client:
+        assert client.get("/voice/ready").json()["urdu_tts_configured"] is False
+    with TestClient(create_app(settings=Settings(llm_mode="scripted", voice_enabled=True, elevenlabs_api_key="test-key"))) as client:
+        assert client.get("/voice/ready").json()["urdu_tts_configured"] is True
+
+
 def test_live_failure_is_visible_and_never_scripted():
     with TestClient(create_app(llm_client=BrokenClient())) as client:
         response = client.post("/session/respond", json=REQUEST)

@@ -36,6 +36,13 @@ class Settings:
     voice_stt_language: str = os.getenv("NQ_VOICE_STT_LANGUAGE", "en")
     voice_max_audio_bytes: int = int(os.getenv("NQ_VOICE_MAX_AUDIO_BYTES", str(10 * 1024 * 1024)))
     voice_dir: Path = SIMULATION_ROOT / "service" / "voice_models"
+    # Urdu TTS: Piper (the English voice) has no Urdu voice at all, and the free local MMS-TTS model read Urdu with a
+    # noticeably non-native accent (ml/urdu_tts_eval/FINDINGS.md); ElevenLabs is the fallback for language="ur*".
+    # Optional: Urdu stays text-only (as before) if no key is configured.
+    elevenlabs_api_key: str = os.getenv("NQ_ELEVENLABS_API_KEY", "")
+    elevenlabs_voice_id: str = os.getenv("NQ_ELEVENLABS_VOICE_ID", "CwhRBWXzGAHq8TQ4Fs17")  # "Roger"; evaluated 2026-10-04
+    elevenlabs_model_id: str = os.getenv("NQ_ELEVENLABS_MODEL_ID", "eleven_multilingual_v2")
+    elevenlabs_timeout_seconds: float = float(os.getenv("NQ_ELEVENLABS_TIMEOUT", "30"))
     trial_runtime_dir: Path = SIMULATION_ROOT / "service" / "runtime"
     monitor_enabled: bool = os.getenv("NQ_MONITOR_ENABLED", "true").lower() == "true"
     monitor_include_voice_text: bool = os.getenv("NQ_MONITOR_INCLUDE_VOICE_TEXT", "false").lower() == "true"
