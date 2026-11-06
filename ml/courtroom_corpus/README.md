@@ -193,3 +193,22 @@ partly the adapter learning the Whisper transcription noise, some replies are ve
 contradict themselves ("It's not a court of law, but it has the jurisdiction of a court of law"). Not ready to replace the prompt-only
 judge: next evaluate it inside the simulation (sycophancy/rigidity probes), try a lower learning rate or more data, and only then
 merge to GGUF for Ollama. The frozen v0/v1 study stays on the untouched `qwen3:4b`.
+
+### Serving the tuned model in Ollama (done 2026-11-06)
+
+Ollama 0.11.8 cannot import a Qwen3 safetensors adapter ("unsupported architecture"), so `ml/training/lora_to_gguf.py` writes the GGUF
+LoRA directly (own code, uses the `gguf` pip package; llama.cpp's converter was not used). Then:
+
+```
+python ml/training/lora_to_gguf.py ml/models/courtroom_style/adapter ml/models/courtroom_style/courtroom_style_lora.gguf
+cd ml/models/courtroom_style && copy ..\..	raining\Modelfile.courtroom_style Modelfile && ollama create nq-courtroom-style -f Modelfile
+```
+
+The Modelfile's `TEMPLATE` must match training (ChatML with an empty `<think></think>` block before the reply). With Ollama's default Qwen3
+template both the base and the tuned model start with "Okay, let me approach this carefully..." and the adapter barely shows. With the
+matching template the tuned model answers in hearing style: short, spoken, code-mixed; Urdu-script replies are still noisy.
+
+**Not wired into the simulation, on purpose.** `simulation/` can be pointed at it with `NQ_OLLAMA_MODEL=nq-courtroom-style` for experiments,
+but (1) the adapter was trained on "Hearing so far:" prompts, not the judge_v0/v1 prompts, and (2) the probe harness and
+`FREEZE_MANIFEST.json` are frozen to the `qwen3:4b` digest, so evaluating the style model there needs its own protocol decision. The
+frozen v0/v1 study must keep using the untouched `qwen3:4b`.
