@@ -1,0 +1,39 @@
+# PROJECT_STATE — read this first in any new chat
+
+Snapshot built 2026-11-06 from: git history, all 31 Codex chats for this repo, the Claude memory notes, VS Code Copilot chats and the vault. Update the **Left off / Next** sections at the end of each working session; append to `CHANGELOG.md` for releases. Full raw chat archive: `D:\chat-archive\` (outside the repo; contains secrets, never commit it).
+
+## Scope
+User owns **Aim 10 only**: the virtual courtroom (`simulation/` service on :8100, `unity/` 3D client, courtroom-side ML in `ml/courtroom_corpus`, `ml/urdu_*`). Corpus, RAG backend, mobile app and statute-QA LoRA belong to teammates. Compute: this laptop + free cloud (Kaggle/Colab). See `CLAUDE.md` and the memory notes in `C:\Users\PC\.claude\projects\d--fyp\memory\`.
+
+## Version
+Latest release in `CHANGELOG.md`: **0.9.0** (commit `86600b5`, 2026-10-05, branch `Ammar`). No git tags exist yet. Substantial work is **uncommitted** (see below).
+
+## Where you left off
+- **Last Claude work (2–5 Oct 2026):** user-built practice cases (builder, upload drafting, Unity Choose Case); real-client-case guard (never to a cloud model); full @SCPProceedings hearing corpus transcribed + diarized on Kaggle (73/73 hearings, 175 h); Urdu TTS comparison; **ElevenLabs wired as the Urdu voice for `/voice/tts`**, Piper for English; 173 tests passing at that commit.
+- **Last Codex work (to 28 Sep 2026):** Unity courtroom visual/UI/perf passes: Blender courtroom, civic-look, window parallax, LODs, camera presets + zoom, grand room (22 × 28 × 10.2 m), flag, spectators/clerk, Retry + saved transcripts, appellate scorecard, case-file UI, button tutorial. Last reported tests: backend 64, Unity EditMode 36, PlayMode 45 (45/45 on 28 Sep).
+- **Not done / unresolved:**
+  - Stable **30 FPS at 1080p never reached** (Editor roughly 12–24 FPS; ~25 optimisation experiments rejected, log in `BlenderProject/QA/quality-improvement-progress-20260907.md`). HDR/tonemapping is the dominant post-processing cost (accepted). Standalone-build profiling never authorised/verified.
+  - **No lip-sync** (characters have no shape keys or jaw bones).
+  - Unity **audio unconfirmed** on the user's machine (needs a physical Volume Mixer check).
+  - Research gates still pending (`simulation/VERIFICATION.md`): legal-packet reviewer sign-off, blinded held-out v0/v1 rating (kappa), ~5-person formative evaluation.
+  - Codex decided to **align Unity with the appellate flow** instead of trial mode; no code was changed for that yet.
+  - Uncommitted: much of `unity/`, `BlenderProject/`, `tools/` (pipeline monitor, unity-visual-qa bridge), `obsidian-vault/` restructure, plus teammates' edits in `backend/` and `mobile/` that show as modified on this branch.
+
+## Next plan (assembled from recorded open items — no single plan document existed)
+1. **Secure and commit:** rotate the Google AI Studio key that appears in a Codex chat; review `git status`, commit the Unity/tools/vault work in logical commits; tag `v0.1.0`–`v0.9.0` per `CHANGELOG.md`.
+2. **Unity performance:** authored LODs / merged desk mesh / material atlas in Blender, then a permitted standalone-build profile; target stable 30 FPS.
+3. **Unity ↔ appellate flow:** make appeal mode the default hearing and wire the case diary scorecard into it.
+4. **Voice:** confirm Unity audio playback; decide whether Urdu lines go through ElevenLabs only (needs `NQ_ELEVENLABS_API_KEY`, 503 otherwise); native-speaker review of Urdu labels.
+5. **Courtroom corpus → ML:** use the diarized hearings for assessment/style fine-tuning on Kaggle/Colab (never to pick verdict outcomes; rules decide per `courtroom-adjudication-design`).
+6. **Research gates:** get the legal reviewer sign-off, then run the held-out v0/v1 evaluation and the user study.
+
+## Where the history lives
+| What | Where |
+|---|---|
+| Releases | `CHANGELOG.md`, git log |
+| Codex chats (raw) | `C:\Users\PC\.codex\sessions\2026\…`, index in `state_5.sqlite` |
+| Codex digests | `D:\chat-archive\codex-digests\` |
+| Copilot chats (Aug–Sep) | `D:\chat-archive\readable\` |
+| Claude memory/plans | `D:\chat-archive\claude-memory-plans\` |
+| Other projects' Claude chats (genai-assignment, hand-cricket, msf, waevsync) | `D:\chat-archive\claude-projects\` — none concern this project |
+| Lost for good | Claude Code sessions before ~7 Oct 2026 for this repo (auto-deleted after 30 days). Retention is now set to 36500 days in `~/.claude/settings.json`. Forensic recovery tried 2026-11-06 and failed: raw free-space carve of C: (13.28 GB, 0 chat lines; NVMe SSD with TRIM zeroes freed blocks) and the only restore point/shadow copy (05:39 on 6 Nov) postdates the deletion. Tools kept in `D:\chat-archive\recover\`. |
