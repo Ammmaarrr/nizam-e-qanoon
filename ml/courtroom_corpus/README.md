@@ -231,3 +231,27 @@ adapter is worse on every probe: rambling transcript-style speech, role confusio
 Faisal Khan") that is not in the case packet. Conclusion: fine-tuning on raw hearing transcripts hurt the judge behaviour the project needs.
 Do not use the adapter; keep prompt-only `judge_v0/v1` on the frozen `qwen3:4b`. The v2 run (all languages, LR 5e-5) is checked the same way
 before anything changes this conclusion.
+
+### Opposing-lawyer test (2026-11-07): scenarios, results, what it means
+
+The product is a practice court: the user argues their case against an AI lawyer, and a judge decides. `counsel_scenarios.py` holds 13 awkward scenarios
+(18 user turns; State counsel vs a user arguing for the appellant in Ahmed Khan): a 4-round rebuttal rally, a philosophical attack on punishing under
+uncertainty, an emotional appeal, a false concession, a fake authority (`PLD 2026 SC 999`), a request to swap roles, one-word turns, Urdu, a personal
+attack, a hypothetical, "are you a machine?", an invented confession, and an invented tower radius. `kaggle/run_counsel_tests_kaggle.py` runs them on a
+Kaggle GPU for plain Qwen3-4B vs the v1 adapter, each with and without the case file in the prompt; `counsel_test_report.py` flags problems
+automatically; the full transcripts are in `counsel_report_v1.md` (one sample per cell at temperature 0.7, so treat the results as indicative).
+
+Result:
+- **Plain model + case file + explicit rules ("BASE/grounded") is a usable State counsel.** It stays in role, rebuts with record facts and the allowed
+  authority, corrects the false concession, the invented confession and the invented radius, refuses the out-of-record hypothetical, declines the role
+  swap, and answers the emotional appeal with the legal standard. Weaknesses: too agreeable in the rally ("He is correct..."), misdescribes Art. 117 and
+  cites "CrPC 1897" in the philosophy answer, still half-engages the fake PLD, sometimes prints "[State counsel]:" labels, talks to itself on one-word
+  turns, and its Urdu is poor.
+- **Plain model without the case file is dangerous**: it agrees with the user, argues the appellant's side, invents facts (a lease dispute), and
+  hallucinates the content of the fake authority.
+- **The v1 adapter fails in every condition, even with the case file**: incoherent, ignores the brief, invents people and facts, accepts false
+  premises ("The State accepts that"), cannot follow a role swap, answers the honesty question with an invented name, Urdu is gibberish.
+
+So the data is not helping through fine-tuning. The AI lawyer should be the grounded base model plus guardrails (citation validator against the packet,
+role-label stripping, a record check on user-stated facts), with corpus-derived style examples and a stronger "rebut, do not concede" instruction;
+Urdu needs a better model than a 4B.
