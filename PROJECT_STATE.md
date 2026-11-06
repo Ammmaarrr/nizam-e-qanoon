@@ -6,7 +6,7 @@ Snapshot built 2026-11-06 from: git history, all 31 Codex chats for this repo, t
 User owns **Aim 10 only**: the virtual courtroom (`simulation/` service on :8100, `unity/` 3D client, courtroom-side ML in `ml/courtroom_corpus`, `ml/urdu_*`). Corpus, RAG backend, mobile app and statute-QA LoRA belong to teammates. Compute: this laptop + free cloud (Kaggle/Colab). See `CLAUDE.md` and the memory notes in `C:\Users\PC\.claude\projects\d--fyp\memory\`.
 
 ## Version
-Latest release in `CHANGELOG.md`: **0.9.0** (commit `86600b5`, 2026-10-05, branch `Ammar`). No git tags exist yet. Substantial work is **uncommitted** (see below).
+Latest release in `CHANGELOG.md`: **0.9.0** (commit `86600b5`, 2026-10-05, branch `Ammar`). Local tags v0.1.0, v0.4.0-v0.9.0 exist (not pushed). Substantial work is **uncommitted** (see below).
 
 ## Where you left off
 - **Last Claude work (2–5 Oct 2026):** user-built practice cases (builder, upload drafting, Unity Choose Case); real-client-case guard (never to a cloud model); full @SCPProceedings hearing corpus transcribed + diarized on Kaggle (73/73 hearings, 175 h); Urdu TTS comparison; **ElevenLabs wired as the Urdu voice for `/voice/tts`**, Piper for English; 173 tests passing at that commit.
@@ -24,7 +24,7 @@ Latest release in `CHANGELOG.md`: **0.9.0** (commit `86600b5`, 2026-10-05, branc
 2. **Unity performance:** authored LODs / merged desk mesh / material atlas in Blender, then a permitted standalone-build profile; target stable 30 FPS.
 3. **Unity ↔ appellate flow:** make appeal mode the default hearing and wire the case diary scorecard into it.
 4. **Voice:** confirm Unity audio playback; decide whether Urdu lines go through ElevenLabs only (needs `NQ_ELEVENLABS_API_KEY`, 503 otherwise); native-speaker review of Urdu labels.
-5. **Courtroom corpus → ML:** use the diarized hearings for assessment/style fine-tuning on Kaggle/Colab (never to pick verdict outcomes; rules decide per `courtroom-adjudication-design`).
+5. **Courtroom corpus -> ML (in progress, 2026-11-06):** speaker roles auto-labelled (`ml/courtroom_corpus/08_auto_roles.py`), corpus rebuilt (7,474 turns) and 3,983 chat examples (strict roles: two blind AI reviews agree at confidence >=2, heuristic does not contradict, then a legal-conventions review by Claude on 40 speakers: 35/35; no human lawyer) written to `ml/data/courtroom/`; trainer `ml/training/train_courtroom_lora.py` dry-run verified. **Next:** spot-check `roles_report.md`, run training + `--compare` on a Kaggle T4 (`--langs en,mixed`), then merge to GGUF for Ollama. Style only; rules decide verdicts. Urdu-script turns are noisy (see README).
 6. **Research gates:** get the legal reviewer sign-off, then run the held-out v0/v1 evaluation and the user study.
 
 ## Where the history lives

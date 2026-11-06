@@ -117,3 +117,66 @@ one video at a time on a free Kaggle GPU, instead of the laptop CPU. Tooling in 
   95,606 speaker turns, about 8x real time on 2 x T4.
 - Known limits: English legal terms spoken inside Urdu are written in Urdu script; speaker roles still need
   the per-hearing roster in `04_clean_format.py` (never inferred).
+
+## Role labelling and fine-tuning (2026-11-06)
+
+The diarizer only gives `SPEAKER_NN`. Instead of hand-writing 73 rosters:
+
+```
+08_auto_roles.py    kaggle_out/ -> roster_auto.yaml + roles_report.md   (judge / counsel / registrar_officer / unknown)
+04_clean_format.py  roster_auto.yaml (+ hand roster.yaml, which wins) -> corpus/<id>.jsonl
+09_build_sft.py     corpus/ -> ../data/courtroom/{train,eval}.jsonl     (context turns -> next bench/counsel turn)
+```
+
+Use `.venv\Scripts\python.exe` here (PyYAML is installed in it). `04` takes several minutes on the full playlist.
+
+How roles are guessed (`08_auto_roles.py`): per hearing, per speaker, wording cues in English and Urdu (counsel: "my lord",
+"I submit", لارڈ, عرض; bench: "learned counsel", "which provision", وکیل صاحب, آپ بتائیں), question rate, and how long the
+speaker talks uninterrupted (counsel argue in long runs, the bench interjects). Whisper hallucination loops (same sentence
+repeated over silence) are ignored. Speakers with under 45 s of speech stay `unknown` and are dropped.
+Result on the 73 hearings: 257 judge, 115 counsel speakers, 401 unknown.
+
+**Review pass (2026-11-06).** The guesses were checked by reading every speaker with 200 s or more of speech (336 speakers, 95% of
+all speech; 7 sampled segments each). Against that read-through the auto labels were right for 160 of the 181 speakers they labelled
+(88%) but left 78 decidable speakers unlabelled. Every judge/counsel label from the read-through was then re-labelled **blind** by
+an independent annotator agent (fresh excerpts, labels hidden). On the 219 speakers both decided they agree on 188 (85.8%, Cohen's
+kappa 0.71). `roles_reviewed.json` keeps a label only where both passes agree, the second reader's confidence was at least 2 of 3, and the
+heuristic does not name the opposite role (strict rule): 104 judge, 67 counsel after the legal-review pass. The other 165 reviewed speakers are `unknown`
+(first-pass labels are in `speakers_first_pass`, the looser agree-only set in `speakers_consensus_unstrict`). 4 ceremonial
+hearings are excluded. `04_clean_format.py` uses this file and drops every unreviewed speaker. Result: 5,570 labelled turns in 63
+hearings -> 3,983 chat examples (2,942 train / 1,041 eval, split by hearing). Both annotators are AI readers, not legal experts.
+
+**Known limits, read before trusting the model:**
+- Labels come from a read-through review, not ground truth. A presiding judge reading a provision aloud can look like counsel.
+  Have someone with legal training spot-check a sample, and override a hearing in `roster.yaml` (hand entries win).
+- Diarization sometimes merges two people into one `SPEAKER_NN`; those speakers are `unknown` and dropped.
+- Whisper writes much English legal speech in Urdu script ("ایور سے پڑھیں ..."), so the `ur` class is the noisiest. Train with
+  `--langs en,mixed` for a cleaner but smaller set (about 2,100 examples).
+- Segments carry no word timestamps, so a segment is attributed to the one speaker that overlaps it most.
+- The recordings are public livestreams, but the README's first section still applies: get the Court's permission before
+  publishing the model or the corpus.
+
+### Fine-tuning
+
+`ml/training/train_courtroom_lora.py` (QLoRA, Qwen3-4B base to match the local `qwen3:4b` the simulation serves; loss only on the
+reply). The laptop GPU (Quadro M1200, 4 GB) is too small; use a free Kaggle/Colab T4:
+
+```
+python ml/training/train_courtroom_lora.py --dry-run             # data + token check (CPU), verified 2026-11-06
+python ml/training/train_courtroom_lora.py --langs en,mixed      # train  -> ml/models/courtroom_style/adapter
+python ml/training/train_courtroom_lora.py --langs en,mixed --compare   # held-out loss + sample replies, base vs adapter
+```
+
+Upload `ml/data/courtroom/` as a private Kaggle dataset (same pattern as `kaggle/run_batches.py`) and run the script in a GPU
+notebook after `pip install -q "transformers>=4.51" peft bitsandbytes accelerate datasets`. **Training and `--compare` have not
+been run yet** (no GPU here, only `--dry-run`). Serving the result through Ollama means merging the adapter into the base and
+converting to GGUF with llama.cpp on the same notebook, then pointing `NQ_OLLAMA_MODEL` at it; the frozen v0/v1 study keeps the
+untouched `qwen3:4b` digest.
+
+### Legal review of the role labels
+
+No lawyer was available, so on 2026-11-06 the user asked Claude to act as the legal reviewer. Claude labelled the 40-speaker sheet (labels hidden) using Pakistani court conventions: 35/35 decided speakers matched, 5 were changed to unknown (`expert_validation` in `roles_reviewed.json`, answers in `expert_answers_claude.json`). This is AI judgement, not a licensed professional, and the same model family as the earlier annotators. If a lawyer becomes available the same sheet works: `10_expert_review.py make`
+writes `expert_review_sheet.md` (40 speakers, excerpts only, labels hidden, with video ids and timestamps so the reviewer can
+listen). The reviewer returns `answers.json`; `10_expert_review.py score answers.json [--apply]` reports agreement/kappa against
+the AI labels and, with `--apply`, overwrites those speakers with the expert's answers and records the score in
+`roles_reviewed.json`. Then rerun `04_clean_format.py` and `09_build_sft.py`.

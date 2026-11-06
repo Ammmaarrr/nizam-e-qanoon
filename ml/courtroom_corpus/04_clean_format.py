@@ -25,10 +25,16 @@ import re
 import yaml
 
 HERE = pathlib.Path(__file__).parent
-TRANSCRIPTS_DIR = HERE / "transcripts"
-DIARIZATION_DIR = HERE / "diarization"
+import os
+
+# The full 73-hearing playlist lives in kaggle_out/; the early local pilot is in transcripts/.
+_SOURCE = HERE / "kaggle_out" if (HERE / "kaggle_out" / "transcripts").exists() and not os.environ.get("NQ_PILOT") else HERE
+TRANSCRIPTS_DIR = _SOURCE / "transcripts"
+DIARIZATION_DIR = _SOURCE / "diarization"
 OUT_DIR = HERE / "corpus"
 ROSTER_PATH = HERE / "roster.yaml"
+AUTO_ROSTER_PATH = HERE / "roster_auto.yaml"  # written by 08_auto_roles.py
+REVIEWED_PATH = HERE / "roles_reviewed.json"  # read-through review labels (see its provenance field)
 
 MIN_CHARS = 25
 FILLER_ONLY = re.compile(
@@ -38,10 +44,36 @@ FILLER_ONLY = re.compile(
 DUPLICATE_SIMILARITY_THRESHOLD = 0.92
 
 
+def reviewed_roster() -> dict:
+    """roles_reviewed.json: speakers read through and labelled by hand-review. Only reviewed speakers appear, so every
+    unreviewed speaker (small speakers, unknown) is dropped rather than guessed; ceremonial videos are removed."""
+    if not REVIEWED_PATH.exists():
+        return {}
+    review = json.loads(REVIEWED_PATH.read_text(encoding="utf-8"))
+    roster: dict = {}
+    for key, role in review["speakers"].items():
+        video_id, speaker = key.split("/")
+        if video_id in review.get("excluded_videos", []):
+            continue
+        roster.setdefault(video_id, {"case_context": "Supreme Court of Pakistan live proceedings (SCPProceedings)",
+                                     "speakers": {}})["speakers"][speaker] = role
+    return roster
+
+
 def load_roster() -> dict:
-    if not ROSTER_PATH.exists():
-        raise SystemExit(f"Missing {ROSTER_PATH}. Copy roster.example.yaml and fill it in first.")
-    return yaml.safe_load(ROSTER_PATH.read_text(encoding="utf-8"))
+    """Layers: roles_reviewed.json if present, else the auto roster (08_auto_roles.py); hand-written roster.yaml
+    on top. A higher layer replaces a hearing's whole entry."""
+    roster: dict = {}
+    reviewed = reviewed_roster()
+    if reviewed:
+        roster.update(reviewed)  # authoritative: auto guesses are ignored once a review exists
+    elif AUTO_ROSTER_PATH.exists():
+        roster.update(yaml.safe_load(AUTO_ROSTER_PATH.read_text(encoding="utf-8")) or {})
+    if ROSTER_PATH.exists():
+        roster.update(yaml.safe_load(ROSTER_PATH.read_text(encoding="utf-8")) or {})
+    if not roster:
+        raise SystemExit(f"Missing {ROSTER_PATH} and {AUTO_ROSTER_PATH}. Run 08_auto_roles.py or fill in a roster.")
+    return roster
 
 
 def assign_speaker(segment: dict, turns: list[dict]) -> str | None:
@@ -153,6 +185,8 @@ def clean_video(video_id: str, roster_entry: dict) -> list[dict]:
 def main() -> None:
     roster = load_roster()
     OUT_DIR.mkdir(exist_ok=True)
+    for stale in OUT_DIR.glob("*.jsonl"):  # generated output; drop hearings no longer in the roster
+        stale.unlink()
     total_turns = 0
     for video_id, roster_entry in roster.items():
         rows = clean_video(video_id, roster_entry)

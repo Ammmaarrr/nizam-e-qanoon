@@ -2,9 +2,11 @@
 
 Versioning: `MAJOR.MINOR.PATCH` — MAJOR = a new Aim/subsystem becomes usable end to end, MINOR = a feature slice, PATCH = fixes and measurement. Versions below map to git commits; work found only in Codex chats (no commit yet) is under **Unreleased**. Sources: `git log` (21 commits, 2026-08-16 → 2026-10-05) and a full read of the 31 Codex chats for `D:\fyp` (Aug–Sep 2026). Dates for Codex-only work are inferred from artifact names; the transcripts carry no timestamps.
 
-To cut a release: update this file, commit, then `git tag -a vX.Y.Z -m "..." <commit>`. No tags exist yet.
+To cut a release: update this file, commit, then `git tag -a vX.Y.Z -m "..." <commit>`. Tags v0.1.0, v0.4.0-v0.9.0 exist locally (not pushed).
 
-## Unreleased (Codex work not yet in a commit — verify against `git status` before tagging)
+## Unreleased
+
+- 2026-11-06: courtroom style fine-tuning pipeline: `08_auto_roles.py` (speaker role labelling), `04_clean_format.py` reads `kaggle_out/` + auto roster, `09_build_sft.py` (3,983 chat examples; strict roles from two independent blind AI reviews, `roles_reviewed.json`), `ml/training/train_courtroom_lora.py` (QLoRA, Qwen3-4B; dry-run only, not yet trained). (Codex work not yet in a commit — verify against `git status` before tagging)
 - **Unity QA bridge:** `unity-visual-qa` skill + file-queue MCP bridge (Unity, Blender, Meshy); `tools/pipeline_monitor.py` with hash-chained runtime logs; QA incident memory in the Obsidian vault (raw → wiki → output).
 - **Courtroom visuals:** Blender-authored Lahore High Court room, civic-look materials/lighting, window parallax, per-asset LOD groups, shared desk mesh, texture-repetition fixes, camera presets + zoom slider, "grand room" 22 × 28 × 10.2 m, flag rebuilt, spectators/clerk, case-file UI, button tutorial.
 - **Fixes:** side-wall bug (preview tool hijacked gameplay camera → `CourtroomVisualCapture.cs` now uses a temporary camera), input-lock race, desk obstacles, judge facing, initial-connection Retry, saved transcripts, appellate scorecard in Unity.
