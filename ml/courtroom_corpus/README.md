@@ -180,3 +180,16 @@ writes `expert_review_sheet.md` (40 speakers, excerpts only, labels hidden, with
 listen). The reviewer returns `answers.json`; `10_expert_review.py score answers.json [--apply]` reports agreement/kappa against
 the AI labels and, with `--apply`, overwrites those speakers with the expert's answers and records the score in
 `roles_reviewed.json`. Then rerun `04_clean_format.py` and `09_build_sft.py`.
+
+### First fine-tune result (2026-11-06, Kaggle T4, Qwen3-4B QLoRA, `--langs en,mixed`, 1,987 train examples, 2 epochs, ~3.3 h)
+
+Run with `kaggle/run_finetune.py` (uploads the data as the private dataset `nq-courtroom-sft`, trains, runs `--compare`, downloads to
+`ml/models/courtroom_style/`, git-ignored). Held-out loss on unseen hearings: base 4.04 (perplexity 56.6) -> adapter 2.51 (12.3); full
+report with sample replies in `finetune_compare_report.md`, metrics in `finetune_train_metrics.json`.
+
+How to read it: the adapter writes like the hearings (short, interrupting, colloquial, the bench pressing a point) where the base
+model writes polished "My Lord, I respectfully submit..." boilerplate and, in Urdu, falls into repetition loops. But the lower loss is
+partly the adapter learning the Whisper transcription noise, some replies are very short, copy the context, repeat themselves or
+contradict themselves ("It's not a court of law, but it has the jurisdiction of a court of law"). Not ready to replace the prompt-only
+judge: next evaluate it inside the simulation (sycophancy/rigidity probes), try a lower learning rate or more data, and only then
+merge to GGUF for Ollama. The frozen v0/v1 study stays on the untouched `qwen3:4b`.

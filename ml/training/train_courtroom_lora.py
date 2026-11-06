@@ -98,7 +98,7 @@ def load_model(args, adapter: str | None = None):
     quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
                                bnb_4bit_compute_dtype=torch.float16)  # T4 has no bf16
     model = AutoModelForCausalLM.from_pretrained(args.base_model, quantization_config=quant, device_map="auto",
-                                                 torch_dtype=torch.float16)
+                                                 dtype=torch.float16)
     if adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, adapter)
@@ -131,8 +131,7 @@ def train(args, tokenizer):
             fp16=True, optim="paged_adamw_8bit", logging_steps=20, eval_strategy="steps",
             eval_steps=max(50, steps // 6), save_strategy="steps", save_steps=max(50, steps // 6),
             save_total_limit=2, load_best_model_at_end=True, metric_for_best_model="eval_loss",
-            report_to="none", remove_unused_columns=False, gradient_checkpointing=True,
-            group_by_length=True),
+            report_to="none", remove_unused_columns=False, gradient_checkpointing=True),
         train_dataset=train_ds, eval_dataset=eval_ds, data_collator=Collator(tokenizer.pad_token_id))
     trainer.train()
     adapter_dir = args.out / "adapter"

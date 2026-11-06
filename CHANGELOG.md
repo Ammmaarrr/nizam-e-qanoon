@@ -6,6 +6,7 @@ To cut a release: update this file, commit, then `git tag -a vX.Y.Z -m "..." <co
 
 ## Unreleased
 
+- 2026-11-06: first courtroom style fine-tune run on Kaggle (`ml/courtroom_corpus/kaggle/run_finetune.py`): Qwen3-4B QLoRA, held-out perplexity 56.6 -> 12.3, qualitative results mixed (see `finetune_compare_report.md`).
 - 2026-11-06: courtroom style fine-tuning pipeline: `08_auto_roles.py` (speaker role labelling), `04_clean_format.py` reads `kaggle_out/` + auto roster, `09_build_sft.py` (3,983 chat examples; strict roles from two independent blind AI reviews, `roles_reviewed.json`), `ml/training/train_courtroom_lora.py` (QLoRA, Qwen3-4B; dry-run only, not yet trained). (Codex work not yet in a commit — verify against `git status` before tagging)
 - **Unity QA bridge:** `unity-visual-qa` skill + file-queue MCP bridge (Unity, Blender, Meshy); `tools/pipeline_monitor.py` with hash-chained runtime logs; QA incident memory in the Obsidian vault (raw → wiki → output).
 - **Courtroom visuals:** Blender-authored Lahore High Court room, civic-look materials/lighting, window parallax, per-asset LOD groups, shared desk mesh, texture-repetition fixes, camera presets + zoom slider, "grand room" 22 × 28 × 10.2 m, flag rebuilt, spectators/clerk, case-file UI, button tutorial.
