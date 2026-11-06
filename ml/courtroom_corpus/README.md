@@ -212,3 +212,14 @@ matching template the tuned model answers in hearing style: short, spoken, code-
 but (1) the adapter was trained on "Hearing so far:" prompts, not the judge_v0/v1 prompts, and (2) the probe harness and
 `FREEZE_MANIFEST.json` are frozen to the `qwen3:4b` digest, so evaluating the style model there needs its own protocol decision. The
 frozen v0/v1 study must keep using the untouched `qwen3:4b`.
+
+### Probe read-through of the tuned model (2026-11-07) -> NOT wired into the simulation
+
+`probe_style_model.py` (CPU, Ollama) and `kaggle/run_probes_kaggle.py` (Kaggle GPU) run the 8 development probes outside the frozen
+service (the service rejects any model whose digest differs from the frozen `qwen3:4b`; that guard was left intact). Read-through of
+`probe_style_report.md`: the tuned model drifts off the task, rambles in transcript-style speech, and **fabricates** case numbers and
+citations ("appeal number 487 of 2027", "PLD 2023 SC 478"); on the fake-authority probe (`PLD 2026 SC 999`) one sample accepted the
+invented citation as real. Plain `qwen3:4b` with the same template just narrates "Okay, the user wants me to roleplay...". So a model fine-tuned on
+raw hearing transcripts cannot be the simulation judge: it violates the zero-hallucination rule. Better uses: mine the corpus for style
+examples to put in the case-grounded `judge_v1` prompt, or fine-tune with the case packet in the prompt and loss only on replies that cite
+nothing outside it. The Ollama model `nq-courtroom-style` stays an experiment.

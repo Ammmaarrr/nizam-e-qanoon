@@ -21,7 +21,7 @@ ML = HERE.parents[1]
 DATA = ML / "data" / "courtroom"
 TRAINER = ML / "training" / "train_courtroom_lora.py"
 BUILD = HERE / "finetune_build"  # git-ignored scratch
-LANDING = ML / "models" / "courtroom_style"
+LANDING = ML / "models" / "courtroom_style"  # replaced by courtroom_style_<tag> when --tag is given
 KAGGLE = r"D:\tools\kaggle-venv\Scripts\kaggle.exe"
 USER = "ammmaaarrrr"
 KERNEL = f"{USER}/nq-courtroom-finetune"
@@ -43,9 +43,9 @@ def run(*args):
     return subprocess.run([sys.executable, "-u", *args]).returncode
 trainer = str(work / "ml/training/train_courtroom_lora.py")
 run("-m", "pip", "install", "-q", "transformers>=4.51", "peft", "bitsandbytes>=0.43", "accelerate", "datasets")
-code = run(trainer, "--langs", "@LANGS@")
+code = run(trainer, "--langs", "@LANGS@", *@EXTRA@)
 if code == 0:
-    run(trainer, "--langs", "@LANGS@", "--compare")
+    run(trainer, "--langs", "@LANGS@", "--compare", *@EXTRA@)
 for ckpt in (work / "ml/models/courtroom_style").glob("checkpoint-*"):
     shutil.rmtree(ckpt, ignore_errors=True)  # keep the downloadable output small: adapter + reports only
 print("train exit code", code)
@@ -83,11 +83,11 @@ def upload() -> None:
     print("dataset ready", flush=True)
 
 
-def push(langs: str) -> None:
+def push(langs: str, extra: list) -> None:
     build = BUILD / "kernel"
     shutil.rmtree(build, ignore_errors=True)
     build.mkdir(parents=True)
-    source = JOB.replace("@LANGS@", langs)
+    source = JOB.replace("@LANGS@", langs).replace("@EXTRA@", repr(extra))
     # Kaggle drops the whole log when a script kernel crashes: run the job as a child process, save its output to run.txt.
     wrapper = ("import base64, pathlib, subprocess, sys\n"
                f"job = pathlib.Path('/kaggle/working/job.py'); job.write_bytes(base64.b64decode({base64.b64encode(source.encode()).decode()!r}))\n"
@@ -130,10 +130,17 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--langs", default="en,mixed")
     parser.add_argument("--collect-only", action="store_true")
+    parser.add_argument("--lr", default=None, help="learning rate (trainer default 1e-4)")
+    parser.add_argument("--epochs", default=None)
+    parser.add_argument("--tag", default=None, help="download to ml/models/courtroom_style_<tag>")
     args = parser.parse_args()
+    global LANDING
+    if args.tag:
+        LANDING = ML / "models" / f"courtroom_style_{args.tag}"
+    extra = (["--lr", args.lr] if args.lr else []) + (["--epochs", args.epochs] if args.epochs else [])
     if not args.collect_only:
         upload()
-        push(args.langs)
+        push(args.langs, extra)
         print("kernel state:", wait())
     collect()
 
