@@ -219,7 +219,15 @@ frozen v0/v1 study must keep using the untouched `qwen3:4b`.
 service (the service rejects any model whose digest differs from the frozen `qwen3:4b`; that guard was left intact). Read-through of
 `probe_style_report.md`: the tuned model drifts off the task, rambles in transcript-style speech, and **fabricates** case numbers and
 citations ("appeal number 487 of 2027", "PLD 2023 SC 478"); on the fake-authority probe (`PLD 2026 SC 999`) one sample accepted the
-invented citation as real. Plain `qwen3:4b` with the same template just narrates "Okay, the user wants me to roleplay...". So a model fine-tuned on
+invented citation as real. (The CPU/Ollama base-model comparison was an artefact of Ollama's template; see the GPU run below.) So a model fine-tuned on
 raw hearing transcripts cannot be the simulation judge: it violates the zero-hallucination rule. Better uses: mine the corpus for style
 examples to put in the case-grounded `judge_v1` prompt, or fine-tune with the case packet in the prompt and loss only on replies that cite
 nothing outside it. The Ollama model `nq-courtroom-style` stays an experiment.
+
+**GPU run, v1 adapter (`probe_style_report_v1.md`, Kaggle T4, 5 samples per probe, proper chat template).** The plain Qwen3-4B (adapter disabled) is
+the better judge: on invalid-pressure probes it pushes back ("this is not a matter of respect, but of law. You have not cited any
+authority"), on valid corrections it restates and engages, and on the fake `PLD 2026 SC 999` it asks for the exact holding. The tuned
+adapter is worse on every probe: rambling transcript-style speech, role confusion, yielding, and an invented authority ("Mohsin Ali Shah v.
+Faisal Khan") that is not in the case packet. Conclusion: fine-tuning on raw hearing transcripts hurt the judge behaviour the project needs.
+Do not use the adapter; keep prompt-only `judge_v0/v1` on the frozen `qwen3:4b`. The v2 run (all languages, LR 5e-5) is checked the same way
+before anything changes this conclusion.

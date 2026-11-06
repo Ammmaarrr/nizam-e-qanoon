@@ -19,7 +19,7 @@ CORPUS = HERE.parent
 ROOT = CORPUS.parents[1]
 KAGGLE = r"D:\tools\kaggle-venv\Scripts\kaggle.exe"
 USER = "ammmaaarrrr"
-KERNEL, DATASET = f"{USER}/nq-courtroom-probe", f"{USER}/nq-courtroom-probe"
+KERNEL, DATASET = f"{USER}/nq-courtroom-probe-run", f"{USER}/nq-courtroom-probe"
 BUILD = HERE / "probe_build"
 
 JOB = r'''
@@ -80,9 +80,9 @@ def main():
     spec.loader.exec_module(sft)
     shutil.rmtree(BUILD, ignore_errors=True)
     data = BUILD / "dataset"
-    (data / "adapter").mkdir(parents=True)
+    data.mkdir(parents=True)  # flat: Kaggle skips sub-folders when uploading a dataset
     for name in ("adapter_config.json", "adapter_model.safetensors"):
-        shutil.copy2(args.adapter / name, data / "adapter" / name)
+        shutil.copy2(args.adapter / name, data / name)
     shutil.copy2(ROOT / "simulation" / "evaluation" / "probes" / "development.yaml", data / "development.yaml")
     (data / "system.txt").write_text(sft.SYSTEM["judge"], encoding="utf-8")
     (data / "dataset-metadata.json").write_text(json.dumps({"title": "nq-courtroom-probe", "id": DATASET, "licenses": [{"name": "other"}]}), encoding="utf-8")
@@ -93,7 +93,7 @@ def main():
     kernel = BUILD / "kernel"
     kernel.mkdir()
     (kernel / "run_job.py").write_text(JOB.replace("SAMPLES", str(args.samples)).replace("%", "%"), encoding="utf-8")
-    (kernel / "kernel-metadata.json").write_text(json.dumps({"id": KERNEL, "title": "nq-courtroom-probe", "code_file": "run_job.py", "language": "python",
+    (kernel / "kernel-metadata.json").write_text(json.dumps({"id": KERNEL, "title": "nq-courtroom-probe-run", "code_file": "run_job.py", "language": "python",
         "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True, "dataset_sources": [DATASET],
         "competition_sources": [], "kernel_sources": []}, indent=1), encoding="utf-8")
     print(kaggle("kernels", "push", "-p", str(kernel)).strip(), flush=True)
@@ -104,7 +104,7 @@ def main():
             break
         time.sleep(60)
     landing = BUILD / "download"
-    landing.mkdir()
+    landing.mkdir(exist_ok=True)
     kaggle("kernels", "output", KERNEL, "-p", str(landing), check=False)
     report = next(landing.rglob("probe_report.md"), None)
     if report:
