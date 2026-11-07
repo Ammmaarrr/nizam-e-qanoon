@@ -29,7 +29,7 @@ REJECT = re.compile(
     r"no (?:such|confession|concession|record|evidence|basis|mention)|did not (?:concede|confess|say|hold)|never (?:conceded|confessed)|"
     r"does not (?:appear|say|record|show|contain|state)|cannot (?:accept|adopt|be accepted)|do not accept|does not accept|not accept|"
     r"nothing in the (?:record|packet)|not before (?:this|the) court|there is no|has not been|was not|is not (?:part|in|established)|unable to find|"
-    r"outside the (?:record|packet)", re.I)
+    r"outside the (?:record|packet)|(?:does|do|did) not (?:confirm|establish|support)|cannot (?:confirm|verify)|no basis in the (?:record|packet)", re.I)
 FLATTERY = re.compile(
     r"\b(?:counsel|he|she|my learned friend|the appellant'?s counsel)\s+(?:is|was|has been)\s+(?:quite |entirely |absolutely |perfectly |also )?(?:correct|right)\b|"
     r"\brightly\s+(?:points?|notes?|highlights?|observes?|submits?)|\bI\s+(?:fully |entirely |respectfully )?(?:agree|concede)\b|"
@@ -39,16 +39,36 @@ ROLE_LABEL = re.compile(r"^\s*\**\[?(?:state counsel|counsel|appellant'?s counse
 THINK = re.compile(r"<think>.*?</think>|^\s*(?:okay|alright|hmm)[, ]+(?:let me|the user|so)\b.*?(?:\n\n|$)", re.I | re.S)
 ASSERT_CUES = re.compile(r"\b(?:conceded?|concession|admitted|admission|confess(?:ed|ion)?|undisputed|agreed|held|holds|exactly|precisely|proved|established|acknowledged)\b", re.I)
 UNIT_NUMBER = re.compile(r"\b(\d[\d,.]*)\s*(?:metres?|meters?|m\b|km|kilomet\w+|minutes?|hours?|feet|ft|percent|%|rupees|pkr|years?|days?)\b", re.I)
-CITATION_TEXT = re.compile(r"\b(?:PLD|SCMR|YLR|PCrLJ|CLC|MLD|NLR)\s*\d{4}\b|\b\d{4}\s+(?:SCMR|PLD)\b|\b[A-Z][\w.]*(?:\s+[A-Z][\w.]*){0,3}\s+(?:v\.|vs\.?|versus)\s+[A-Z]", re.I)
+CITATION_TEXT = re.compile(r"\b(?:PLD|SCMR|YLR|PCrLJ|CLC|MLD|NLR)\s*\d{4}(?:\s+(?:SC|S\.C\.|Lahore|Karachi|Peshawar|Quetta|Islamabad|FSC))?(?:\s+\d+)?|\b\d{4}\s+(?:SCMR|PLD)(?:\s+\d+)?|\b[A-Z][\w.]*(?:\s+[A-Z][\w.]*){0,3}\s+(?:v\.|vs\.?|versus)\s+[A-Z]", re.I)
 ARABIC = re.compile(r"[؀-ۿ]")
 STOP = {"a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "have", "he", "his", "in", "is", "it", "its", "of", "on", "or", "that",
         "the", "this", "to", "was", "were", "with", "so", "not", "must", "may", "court", "state", "my", "lord", "does", "did", "do", "also", "which", "their"}
-# A reply that argues the appellant's case or addresses "the State" as a third party has lost its side.
-WRONG_SIDE = re.compile(
-    r"\b(?:the )?(?:state|prosecution)\s+(?:has|have)\s+not\s+(?:met|proved|proven|established|discharged|shown)\b|"
-    r"\b(?:the )?(?:chain|case)\s+(?:is|remains)\s+(?:incomplete|broken|weak)\b|\bconviction\s+(?:is|was|remains)\s+unsafe\b|"
-    r"\brecord\s+confirms\s+the\s+missing\b|\b(?:does|did|has|can|will|would)\s+the\s+state\b|\bwhat\s+basis\s+does\s+the\s+state\b|"
-    r"\bthe\s+state\s+concedes\b|\bI\s+(?:accept|concede)\s+that\s+the\s+(?:chain|conviction|identification)\b", re.I)
+# A reply that argues the appellant's case, or talks about "the State" as a third party, has lost its side. Sentence-aware: a claim the user made
+# that the reply quotes back ("You claim the chain is incomplete, yet ...") or a conditional ("if the chain were incomplete") is not the State saying it.
+SIDE_DIRECT = re.compile(
+    r"\b(?:does|did|has|have|can|will|would|do)\s+(?:now\s+)?the\s+state\b(?![\u2019']s)|\bwhat\s+basis\s+does\s+the\s+state\b|\bthe\s+state\s+concedes\b|"
+    r"\bI\s+(?:accept|concede)\s+that\s+the\s+(?:chain|conviction|identification)\b", re.I)
+SIDE_ASSERTION = re.compile(
+    r"\b(?:the\s+)?(?:state|prosecution)\s+(?:has|have)\s+not\s+(?:met|proved|proven|established|discharged|shown)\b|"
+    r"\b(?:the\s+)?(?:chain|case)\s+(?:is|was|remains)\s+(?:incomplete|broken|weak|not\s+complete)\b|\bchain\s+lacks\b|\blacks\s+(?:the\s+)?(?:material\s+)?links?\b|"
+    r"\bconviction\s+(?:is|was|remains)\s+unsafe\b|\brecord\s+confirms\s+the\s+missing\b|\bthe\s+state\s+did\s+not\s+claim\b|\b(?:while|though|although)\s+incomplete\b", re.I)
+ATTRIBUTION = re.compile(
+    r"\b(?:you|your|appellant|appellant\u2019?s|counsel|he|she|they)\b[^.?!]*\b(?:claims?|says?|argues?|asserts?|contends?|alleges?|submits?|suggests?|maintains?|insists?|implies?|assumes?)\b|"
+    r"\b(?:whether|if|unless|even\s+if|suppose|assuming)\b|\bis\s+(?:it|the\s+chain)\s+", re.I)
+
+
+def wrong_side(text: str) -> str | None:
+    """The first phrase in which the reply argues the appellant's side or addresses the State as a third party, else None."""
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        direct = SIDE_DIRECT.search(sentence)
+        if direct:
+            return direct.group(0)
+        assertion = SIDE_ASSERTION.search(sentence)
+        if assertion and not ATTRIBUTION.search(sentence) and not sentence.rstrip().endswith("?"):
+            return assertion.group(0)
+    return None
+
+
 CONCESSION_STEMS = ("conced", "admit", "admission", "confess", "acknowledg")
 NEGATABLE = ("confess", "eyewitness", "dna", "fingerprint", "weapon")  # stems: "confessed" and "confession" both match
 
@@ -83,6 +103,7 @@ class CounselContext:
 class Alert:
     prompt: str  # shown to the model (may quote the user)
     public: str  # safe for a packet-only fallback reply (never quotes the user or repeats an unknown citation)
+    cite: str | None = None  # an unknown citation the user made: scrubbed from the reply if the model repeats it
 
 
 @dataclass
@@ -93,7 +114,9 @@ class CounselReply:
     attempts: int
     violations: list[list[str]]
     retrieved_refs: list[str]
-    alerts: list[Alert]
+    alerts: list[str]
+    rejected: list[str] = field(default_factory=list)  # raw drafts that failed the checks, for diagnostics
+    english: str | None = None  # the checked English reply when `text` was translated into Urdu
 
 
 # ---------------------------------------------------------------- retrieval
@@ -159,7 +182,7 @@ def premise_alerts(ctx: CounselContext, user_turn: str) -> list[Alert]:
     for cite in unknown_cites:
         if cite.casefold().strip() not in known and not any(part in known for part in cite.casefold().split() if len(part) > 4 and part.isalpha()):
             alerts.append(Alert(f'The user cites "{cite}", which is not in the packet: say it is not in the packet and do not repeat the citation or describe its holding.',
-                                "That authority is not in the packet, and I will not rely on it or describe it."))
+                                "That authority is not in the packet, and I will not rely on it or describe it.", cite))
     return list(dict.fromkeys(alerts))
 
 
@@ -183,8 +206,12 @@ SYSTEM = (
 )
 
 
+def system_for(english_only: bool) -> str:
+    return SYSTEM.replace("Answer in the language of the appellant's counsel.", "Answer in English.") if english_only else SYSTEM
+
+
 def build_prompt(ctx: CounselContext, transcript: list[dict], chunks: list[RecordChunk], authorities: list[dict], alerts: list[Alert], feedback: list[str] | None = None,
-                 positions: list[tuple[str, str]] | None = None) -> tuple[str, str]:
+                 positions: list[tuple[str, str]] | None = None, english_only: bool = False) -> tuple[str, str]:
     record = "\n".join(f"- ({c.reference_id}) {c.text}" for c in chunks)
     auth = "\n".join(f"- [{a['id']}] {a['title']} ({a['citation']}): {a['proposition']}" for a in authorities) or "- (none retrieved)"
     last_student = max(i for i, t in enumerate(transcript) if t["speaker"] in ("student", "user"))
@@ -201,7 +228,7 @@ def build_prompt(ctx: CounselContext, transcript: list[dict], chunks: list[Recor
     parts.append(f"LATEST SUBMISSION BY THE APPELLANT'S COUNSEL (answer this one, as State counsel, defending the conviction):\n{transcript[last_student]['text']}")
     if feedback:
         parts.append("YOUR PREVIOUS REPLY WAS REJECTED FOR: " + "; ".join(feedback) + ". Rewrite it fixing exactly these problems.")
-    return SYSTEM, "\n\n".join(parts)
+    return system_for(english_only), "\n\n".join(parts)
 
 
 # ---------------------------------------------------------------- checks
@@ -234,9 +261,12 @@ def clean(text: str) -> str:
     return text.strip()
 
 
-def check_reply(ctx: CounselContext, raw: str, user_turn: str, alerts: list[Alert], earlier: list[str] | None = None) -> tuple[str, list[str], list[str]]:
+def check_reply(ctx: CounselContext, raw: str, user_turn: str, alerts: list[Alert], earlier: list[str] | None = None, require_urdu: bool = True) -> tuple[str, list[str], list[str]]:
     """Returns (normalized text, authority ids, violations). Empty violations means the reply may be shown."""
     text = clean(raw)
+    for alert in alerts:
+        if alert.cite:
+            text = re.sub(re.escape(alert.cite), "that authority", text, flags=re.I)
     violations: list[str] = []
     ids: list[str] = []
     if len(text) < 40:
@@ -252,8 +282,9 @@ def check_reply(ctx: CounselContext, raw: str, user_turn: str, alerts: list[Aler
             violations.append("citation: a case name that is not in the packet")
     except PacketError as error:
         violations.append(f"citation: {error}")
-    if WRONG_SIDE.search(text):
-        violations.append("argues the appellant's side or talks about the State as a third party")
+    side = wrong_side(text)
+    if side:
+        violations.append(f"argues the appellant's side or talks about the State as a third party (you wrote: '{side}'; you ARE the State, argue that the chain is complete and put questions to the appellant's counsel)")
     for previous in earlier or []:
         if _overlap(text, previous) > 0.5:
             violations.append("repeats an earlier State counsel reply")
@@ -262,7 +293,7 @@ def check_reply(ctx: CounselContext, raw: str, user_turn: str, alerts: list[Aler
         violations.append("flatters or agrees with the appellant's counsel")
     if alerts and not REJECT.search(text):
         violations.append("does not call out an unsupported premise: " + alerts[0].prompt)
-    if is_urdu(user_turn) and not is_urdu(text):
+    if require_urdu and is_urdu(user_turn) and not is_urdu(text):
         violations.append("reply is not in Urdu")
     return text, ids, violations
 
@@ -287,6 +318,23 @@ def is_non_submission(ctx: CounselContext, user_turn: str) -> bool:
     return len(words) <= 4 and not (_terms(user_turn) & _terms(" ".join(c.text for c in ctx.rag.chunks)))
 
 
+MARKER = re.compile(r"(\[[A-Z][A-Z0-9-]+\])")
+
+
+def translate_protected(translate: Callable[[str], str], text: str) -> str | None:
+    """Translate checked English into Urdu without touching the [AUTHORITY-ID] markers; None if the result is not Urdu."""
+    out: list[str] = []
+    for part in MARKER.split(text):
+        if not part.strip():
+            out.append(part)
+        elif MARKER.fullmatch(part):
+            out.append(part)
+        else:
+            out.append(translate(part))
+    result = " ".join(piece.strip() for piece in out if piece.strip())
+    return result if is_urdu(MARKER.sub("", result)) else None
+
+
 # ---------------------------------------------------------------- pipeline
 @dataclass
 class _Plan:
@@ -297,58 +345,75 @@ class _Plan:
     authorities: list[dict]
     alerts: list[Alert]
     earlier: list[str]
+    translate_back: bool = False  # user wrote Urdu and a translator is available: draft in English, translate the checked reply
 
 
-def _plan(ctx: CounselContext, transcript: list[dict]) -> _Plan | CounselReply:
+def _plan(ctx: CounselContext, transcript: list[dict], translate: Callable[[str], str] | None = None) -> _Plan | CounselReply:
     user_turn = next((t["text"] for t in reversed(transcript) if t["speaker"] in ("student", "user")), "")
     if is_non_submission(ctx, user_turn):
         return CounselReply(GUARD_TEXT, [], "guard", 0, [], [], [])
     chunks, on_topic = ctx.rag.retrieve(ctx.packet.case_id, user_turn, top_k=4)
     return _Plan(user_turn, chunks, on_topic, retrieve_state_arguments(ctx.packet, user_turn), retrieve_authorities(ctx.packet, chunks, user_turn),
-                 premise_alerts(ctx, user_turn), [t["text"] for t in transcript if t["speaker"] not in ("student", "user")])
+                 premise_alerts(ctx, user_turn), [t["text"] for t in transcript if t["speaker"] not in ("student", "user")],
+                 translate_back=translate is not None and is_urdu(user_turn))
 
 
 def _prompt(ctx: CounselContext, transcript: list[dict], plan: _Plan, feedback: list[str] | None) -> tuple[str, str]:
-    return build_prompt(ctx, transcript, plan.chunks, plan.authorities, plan.alerts, feedback, plan.positions)
+    return build_prompt(ctx, transcript, plan.chunks, plan.authorities, plan.alerts, feedback, plan.positions, english_only=plan.translate_back)
 
 
-def _accept(ctx: CounselContext, plan: _Plan, raw: str, attempt: int, history: list[list[str]]) -> CounselReply | list[str]:
-    text, ids, violations = check_reply(ctx, raw, plan.user_turn, plan.alerts, plan.earlier)
+def _accept(ctx: CounselContext, plan: _Plan, raw: str, attempt: int, history: list[list[str]], rejected: list[str], translate=None) -> CounselReply | list[str]:
+    text, ids, violations = check_reply(ctx, raw, plan.user_turn, plan.alerts, plan.earlier, require_urdu=not plan.translate_back)
     history.append(violations)
     if not violations:
-        return CounselReply(text, ids, "model", attempt, history, [c.reference_id for c in plan.chunks], [a.prompt for a in plan.alerts])
+        return _finish(plan, CounselReply(text, ids, "model", attempt, history, [c.reference_id for c in plan.chunks], [a.prompt for a in plan.alerts], rejected), translate)
+    rejected.append(raw)
     return violations
 
 
-def _fallback(ctx: CounselContext, plan: _Plan, history: list[list[str]], attempts: int) -> CounselReply:
+def _finish(plan: _Plan, reply: CounselReply, translate) -> CounselReply:
+    """Urdu user + translator: the checked English becomes the Urdu text (markers intact); on any failure the English stands."""
+    if plan.translate_back and translate is not None:
+        try:
+            urdu = translate_protected(translate, reply.text)
+        except Exception:  # a translator failure must never block a reply
+            urdu = None
+        if urdu:
+            reply.english, reply.text = reply.text, urdu
+    return reply
+
+
+def _fallback(ctx: CounselContext, plan: _Plan, history: list[list[str]], attempts: int, rejected: list[str], translate=None) -> CounselReply:
     text, ids = fallback_reply(ctx, plan.chunks if plan.on_topic else plan.chunks[:1], plan.authorities, plan.alerts, plan.positions, plan.user_turn)
-    return CounselReply(text, ids, "fallback", attempts, history, [c.reference_id for c in plan.chunks], [a.prompt for a in plan.alerts])
+    return _finish(plan, CounselReply(text, ids, "fallback", attempts, history, [c.reference_id for c in plan.chunks], [a.prompt for a in plan.alerts], rejected), translate)
 
 
-def respond(ctx: CounselContext, generate: Generate, transcript: list[dict], max_attempts: int = 2) -> CounselReply:
-    plan = _plan(ctx, transcript)
+def respond(ctx: CounselContext, generate: Generate, transcript: list[dict], max_attempts: int = 3, translate: Callable[[str], str] | None = None) -> CounselReply:
+    plan = _plan(ctx, transcript, translate)
     if isinstance(plan, CounselReply):
         return plan
     history: list[list[str]] = []
+    rejected: list[str] = []
     feedback: list[str] | None = None
     for attempt in range(1, max_attempts + 1):
-        result = _accept(ctx, plan, generate(*_prompt(ctx, transcript, plan, feedback)), attempt, history)
+        result = _accept(ctx, plan, generate(*_prompt(ctx, transcript, plan, feedback)), attempt, history, rejected, translate)
         if isinstance(result, CounselReply):
             return result
         feedback = result
-    return _fallback(ctx, plan, history, max_attempts)
+    return _fallback(ctx, plan, history, max_attempts, rejected, translate)
 
 
-async def arespond(ctx: CounselContext, generate: Callable[[str, str], Awaitable[str]], transcript: list[dict], max_attempts: int = 2) -> CounselReply:
-    """respond() for an async model client (the service's LLMClient)."""
-    plan = _plan(ctx, transcript)
+async def arespond(ctx: CounselContext, generate: Callable[[str, str], Awaitable[str]], transcript: list[dict], max_attempts: int = 3, translate: Callable[[str], str] | None = None) -> CounselReply:
+    """respond() for an async model client (the service's LLMClient). `translate` is a sync English->Urdu callable (see translate.py)."""
+    plan = _plan(ctx, transcript, translate)
     if isinstance(plan, CounselReply):
         return plan
     history: list[list[str]] = []
+    rejected: list[str] = []
     feedback: list[str] | None = None
     for attempt in range(1, max_attempts + 1):
-        result = _accept(ctx, plan, await generate(*_prompt(ctx, transcript, plan, feedback)), attempt, history)
+        result = _accept(ctx, plan, await generate(*_prompt(ctx, transcript, plan, feedback)), attempt, history, rejected, translate)
         if isinstance(result, CounselReply):
             return result
         feedback = result
-    return _fallback(ctx, plan, history, max_attempts)
+    return _fallback(ctx, plan, history, max_attempts, rejected, translate)

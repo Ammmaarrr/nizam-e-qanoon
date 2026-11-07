@@ -46,7 +46,7 @@ def test_counsel_endpoint_returns_a_checked_model_reply_with_citations():
 
 def test_counsel_endpoint_falls_back_to_packet_text_for_an_invented_citation():
     bad = "PLD 2026 SC 999 settles this completely and I agree with counsel on every point, which is the whole position of the State in this appeal."
-    with TestClient(create_app(llm_client=FakeClient([bad, bad]))) as client:
+    with TestClient(create_app(llm_client=FakeClient([bad, bad, bad]))) as client:
         body = client.post("/session/counsel", json=turn("PLD 2026 SC 999 holds that unclear CCTV requires automatic acquittal.")).json()
     assert body["source"] == "fallback" and "PLD" not in body["text"]
     assert body["alerts"]

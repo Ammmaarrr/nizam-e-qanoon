@@ -279,3 +279,12 @@ rally gives four distinct State rebuttals on the packet's arguments, "are you a 
 refused. Remaining weaknesses: 4 of 18 replies needed the fallback (some of them false positives of the side check), Urdu falls back to English, the
 model occasionally overstates the burden ("reasonable possibility of guilt"), and replies lean on packet phrasing ("fixed record"). First version of this
 pipeline (before the State-arguments spine, repetition check and side check) copied its own reply verbatim and sometimes argued the appellant's side.
+
+**Update, same day: Urdu, fewer false fallbacks (`counsel_results_pipeline5.json`).** (1) An Urdu speaker now gets Urdu: the reply is drafted and checked in English, then
+translated by NLLB-200 (`service/app/translate.py`, optional: `NQ_URDU_TRANSLATE=nllb`, needs transformers; without it the service answers in English)
+with the `[AUTHORITY-ID]` markers protected; the checked English is returned too (`english`). (2) The side check is now sentence-aware (a claim quoted back
+from the user, a conditional, or "the State's" no longer counts as the State arguing the appellant's side) and the retry is told the exact offending phrase; three attempts instead of two;
+the user's fake citation is scrubbed from a reply instead of failing it. Result on the 13 scenarios: 0 of 18 replies fell back to packet text (4 needed a retry,
+2 were the one-word guard), 0 fabricated authorities, and the Urdu reply is Urdu. 219 simulation tests pass (46 new counsel/endpoint tests). Known limits: the Urdu is
+machine translation with English-isms ("فکسڈ ریکارڈ"); the model still sometimes speculates in hypotheticals and attaches an authority loosely ("lawful under [CRPC-423]");
+one run of 18 replies is evidence, not proof; the local-Ollama path of the endpoint has not been exercised by hand (the smoke call ran in Google dev mode on the fictional case).

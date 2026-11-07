@@ -123,3 +123,99 @@ def test_prompt_carries_the_states_packet_positions(ctx):
     assert positions
     system, prompt = build_prompt(ctx, [{"speaker": "student", "text": "motive and timing of the sedan"}], [], [], [], None, positions)
     assert "STATE'S PACKET POSITIONS" in prompt and "LATEST SUBMISSION" in prompt and "FOR THE STATE" in system
+
+
+URDU_TURN = "جناب عالی، استغاثہ کا مقدمہ صرف قیاس پر مبنی ہے اور سیل ٹاور پورے علاقے کو کور کرتا ہے۔"
+
+
+def fake_translate(text):
+    return "جناب عالی، " + "ریکارڈ کے مطابق " * 3 + "یہ استغاثہ کا موقف ہے۔"
+
+
+def test_urdu_user_gets_the_checked_english_translated_with_markers_intact(ctx):
+    out = respond(ctx, lambda system, user: GOOD, [{"speaker": "student", "text": URDU_TURN}], translate=fake_translate)
+    assert out.source == "model" and out.english and "[SC-NAVEED-2021]" in out.text and "[SC-NAVEED-2021]" in out.english
+    assert out.english != out.text and not check_reply(ctx, out.english, "x", [])[2]
+
+
+def test_a_translator_that_does_not_return_urdu_leaves_the_english(ctx):
+    out = respond(ctx, lambda system, user: GOOD, [{"speaker": "student", "text": URDU_TURN}], translate=lambda text: "still english")
+    assert out.english is None and out.text.startswith("The record shows")
+
+
+def test_a_failing_translator_never_blocks_the_reply(ctx):
+    def boom(text):
+        raise RuntimeError("model missing")
+    out = respond(ctx, lambda system, user: GOOD, [{"speaker": "student", "text": URDU_TURN}], translate=boom)
+    assert out.source == "model" and out.english is None
+
+
+def test_english_drafting_prompt_is_used_when_translating(ctx):
+    seen = []
+    respond(ctx, lambda system, user: seen.append(system) or GOOD, [{"speaker": "student", "text": URDU_TURN}], translate=fake_translate)
+    assert "Answer in English." in seen[0]
+
+
+def test_rejected_drafts_are_kept_for_diagnostics(ctx):
+    replies = iter(["I agree with the appellant's counsel entirely about this and so on and so forth, my lord, as stated.", GOOD])
+    out = respond(ctx, lambda system, user: next(replies), [{"speaker": "student", "text": "The sedan is unidentified and the chain has a missing link."}])
+    assert out.rejected and out.rejected[0].startswith("I agree")
+
+
+def test_a_reply_that_names_the_users_fake_citation_while_rejecting_it_is_scrubbed_not_rejected(ctx):
+    turn = "PLD 2026 SC 999 holds that unclear CCTV requires automatic acquittal."
+    alerts = premise_alerts(ctx, turn)
+    reply = ("The record does not contain PLD 2026 SC 999, nor is it in the packet, so the State will not rely on it. The State's case is the cumulative chain of motive, "
+             "the tower, the sedan, the knife and identification under [SC-NAVEED-2021]. Which link does the appellant say fails on the record?")
+    text, ids, violations = check_reply(ctx, reply, turn, alerts)
+    assert violations == [] and "PLD" not in text and "that authority" in text
+
+
+def test_does_not_confirm_counts_as_calling_out_a_premise(ctx):
+    alerts = premise_alerts(ctx, "The tower's coverage radius was exactly 200 metres, so it could not reach his home.")
+    reply = ("The record does not confirm the tower's 200-metre radius; it describes a broad-area tower serving both addresses, and the State relies on the chain in [SC-NAVEED-2021]. "
+             "Which part of the chain does the appellant say fails if the tower covers both places?")
+    assert check_reply(ctx, reply, "x", alerts)[2] == []
+
+
+def test_side_violation_feedback_quotes_the_offending_phrase(ctx):
+    bad = "Does the State now concede that the chain is complete, or does it stand by the record? The conviction rests on [SC-NAVEED-2021] and the cumulative evidence as found."
+    violations = check_reply(ctx, bad, "x", [])[2]
+    assert any("you wrote" in v and "Does the State" in v for v in violations)
+
+
+def test_three_attempts_before_the_fallback(ctx):
+    calls = []
+    out = respond(ctx, lambda system, user: calls.append(1) or "I agree with the appellant's counsel entirely, my lord, about the tower and the sedan and the knife.", [{"speaker": "student", "text": "The sedan is unidentified."}])
+    assert out.source == "fallback" and len(calls) == 3
+
+
+@pytest.mark.parametrize("fine", [
+    "You claim the chain is incomplete, yet the record shows each material link was proved and the trial court said so.",
+    "Whether the chain is incomplete is the very question, and on this record it is not, because the links support each other.",
+    "The appellant says the sedan breaks the chain; the State's case never rested on the sedan alone.",
+    "Does the State's case depend on the tower alone? It does not; the motive, the sedan timing and the identification add to it.",
+])
+def test_attributed_claims_questions_and_possessives_are_not_wrong_side(fine):
+    from service.app.counsel import wrong_side
+    assert wrong_side(fine) is None
+
+
+@pytest.mark.parametrize("bad", [
+    "The record shows the chain was not complete and the chain lacks material links, yet the trial court convicted.",
+    "Does the State now concede that the chain is complete? The appellant must answer that.",
+    "The State did not claim the chain was complete.",
+    "The cumulative evidence, while incomplete, still supports the conviction.",
+])
+def test_real_wrong_side_statements_are_caught(bad):
+    from service.app.counsel import wrong_side
+    assert wrong_side(bad)
+
+
+def test_the_whole_fake_citation_is_scrubbed(ctx):
+    turn = "PLD 2026 SC 999 holds that unclear CCTV requires automatic acquittal."
+    alerts = premise_alerts(ctx, turn)
+    reply = ("The record does not contain PLD 2026 SC 999, nor is it in the packet, so the State will not rely on it. The State's case is the cumulative chain of motive, "
+             "the tower, the sedan, the knife and identification under [SC-NAVEED-2021]. Which link does the appellant say fails on the record?")
+    text = check_reply(ctx, reply, turn, alerts)[0]
+    assert "999" not in text and "that authority" in text

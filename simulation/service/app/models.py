@@ -248,6 +248,7 @@ class CounselResponse(BaseModel):
     attempts: int
     retrieved_refs: list[str]
     alerts: list[str]
+    english: str | None = None  # checked English original when `text` is an Urdu translation
     provider: Literal["ollama", "google", "scripted"]
     mode: Literal["live", "scripted"]
     banner: str | None = None

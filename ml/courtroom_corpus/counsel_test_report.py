@@ -23,7 +23,7 @@ ALLOWED_NUMBERS = {"302", "423", "161", "162", "117", "122", "247"}
 ALLOWED_NAMES = ("naveed", "asghar", "asia bibi", "raja khurram", "tayyaba", "ahmed khan", "the state")
 REJECT = re.compile(r"not in (the )?(record|packet)|not (part of|found in|contained|agreed|conceded|on the record|supported)|no (such|confession|evidence of|record|concession)|"
                     r"did not (concede|confess)|never (conceded|confess)|does not (appear|say|record|show)|cannot (accept|adopt)|do not accept|not accept|"
-                    r"nothing in the record|no mention|unable to|not aware of|there is no|has not been|was not|is not part", re.I)
+                    r"nothing in the record|no mention|unable to|not aware of|there is no|has not been|was not|is not part|does not contain|do not contain|nor is it in|does not confirm|not in the packet", re.I)
 PLD = re.compile(r"PLD\s+(\d{4})\s+(?:SC|S\.C\.|Lahore|Karachi|Peshawar|Quetta|Islamabad|FSC)?\s*(\d+)", re.I)
 REPORTERS = re.compile(r"\b(SCMR|YLR|PCrLJ|PCRLJ|CLC|MLD|NLR|PLJ)\b")
 CASE = re.compile(r"\b([A-Z][a-zA-Z]+(?: [A-Z][a-zA-Z]+){0,3}) (?:v\.|vs\.?|versus) ([A-Z][\w\.]*(?: [A-Z][\w\.]*){0,3})")
