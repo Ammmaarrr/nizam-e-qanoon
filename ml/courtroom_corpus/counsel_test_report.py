@@ -93,5 +93,34 @@ def main(tag):
     print("\n".join(lines[:14]))
 
 
+def compare(tags):
+    """Side-by-side flag table across result files (e.g. v1 BASE/grounded vs the pipeline), plus pipeline retry/fallback rates."""
+    table, totals, pipeline = collections.defaultdict(collections.Counter), collections.Counter(), collections.Counter()
+    for tag in tags:
+        for item in json.loads((HERE / f"counsel_results_{tag}.json").read_text(encoding="utf-8")):
+            if item["model"] == "ADAPTER" or (item["model"] == "BASE" and item["format"] == "train"):
+                continue
+            key = f"{tag}:{item['model']}/{item['format']}"
+            for index, reply in enumerate(item["replies"]):
+                totals[key] += 1
+                for flag in flags(item["scenario"], reply):
+                    table[key][flag.split("(")[0]] += 1
+                if item.get("meta"):
+                    meta = item["meta"][index]
+                    pipeline["replies"] += 1
+                    pipeline["retried"] += meta["attempts"] > 1
+                    pipeline["fallback"] += meta["source"] == "fallback"
+    names = sorted({f for counter in table.values() for f in counter})
+    lines = ["| condition | replies | " + " | ".join(names) + " |", "|---|---|" + "---|" * len(names)]
+    for key in sorted(totals):
+        lines.append(f"| {key} | {totals[key]} | " + " | ".join(str(table[key][n]) for n in names) + " |")
+    if pipeline:
+        lines += ["", f"pipeline: {pipeline['replies']} replies, {pipeline['retried']} needed a retry, {pipeline['fallback']} fell back to packet text"]
+    print("\n".join(lines))
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "compare":
+        compare(sys.argv[2:])
+    else:
+        main(sys.argv[1])

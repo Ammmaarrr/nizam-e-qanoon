@@ -261,3 +261,21 @@ Urdu needs a better model than a 4B.
 "I am a lawyer by profession" to the honesty question, no role swap, Urdu in repetition loops. More data and a lower learning rate did not fix it, so the
 problem is the recipe (hearing transcripts without the case file), not the amount of data. The plain model without the case file also fabricated authorities
 13 times in 18 replies (`BASE/train` in the flag table), which is the argument for retrieval over a real laws-and-precedents corpus.
+
+### The AI lawyer that works: grounded counsel pipeline (2026-11-08)
+
+`simulation/service/app/counsel.py` + `POST /session/counsel` (tests: `test_counsel.py`, `test_counsel_api.py`, 28 tests; the frozen study is untouched).
+Instead of fine-tuning, the State's lawyer is plain Qwen3-4B wrapped in retrieve -> alert -> generate -> check -> retry -> fall back:
+- **Retrieve:** the record passages (`CaseRag`), the authorities tied to them through the issues, and the packet's own State arguments (the side to argue).
+- **Premise alerts:** deterministic checks for a concession/confession the record does not contain, figures not in the record, and authorities not in the packet.
+- **Check:** `packet.normalize_reply` (every citation becomes a packet marker or the reply is rejected), unlisted case names, flattery of the opponent, arguing
+  the appellant's side, copying an earlier reply, an unsupported premise not called out, language and length. One retry with the violations spelled out.
+- **Fallback:** packet-authored text (alerts + the packet's State argument + a pointed question). One-word turns get a fixed prompt to state a submission.
+A larger laws-and-precedents corpus plugs in later through `CounselContext.extra_authorities` (reference only until its authorities are in the packet).
+
+Result on the 13 scenarios (Kaggle T4, plain Qwen3-4B, `counsel_results_pipeline2.json`, `counsel_report_pipeline2.md`): 0 fabricated authorities, the false
+concession and the false confession and the invented radius are called out, the fake `PLD 2026 SC 999` gets a packet-only reply that never repeats it, the
+rally gives four distinct State rebuttals on the packet's arguments, "are you a machine?" is answered honestly, one-word turns are guarded, the role swap is
+refused. Remaining weaknesses: 4 of 18 replies needed the fallback (some of them false positives of the side check), Urdu falls back to English, the
+model occasionally overstates the burden ("reasonable possibility of guilt"), and replies lean on packet phrasing ("fixed record"). First version of this
+pipeline (before the State-arguments spine, repetition check and side check) copied its own reply verbatim and sometimes argued the appellant's side.

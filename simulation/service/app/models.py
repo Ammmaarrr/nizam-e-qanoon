@@ -45,6 +45,12 @@ class DiarySessionRequest(SessionRequest):
     case_id: str  # type: ignore[assignment]
 
 
+class CounselRequest(BaseModel):
+    """One turn of the free-form State counsel (counsel.py) in any loaded case; the user appears for the appellant."""
+    case_id: str
+    transcript: list[TranscriptTurn] = Field(min_length=1, max_length=60)
+
+
 class CreateSessionRequest(BaseModel):
     difficulty: Difficulty = "medium"
 
@@ -230,3 +236,18 @@ class TrialState(BaseModel):
     witness_flagged: bool = False
     witness_flag_reason: str | None = None
     custom_exhibits: list[CustomExhibit] = Field(default_factory=list)
+
+
+class CounselResponse(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
+    speaker: Literal["state_counsel"] = "state_counsel"
+    text: str
+    citations: list[Citation]
+    source: Literal["model", "fallback", "guard"]  # fallback / guard: packet-authored text because the model's replies failed the checks
+    attempts: int
+    retrieved_refs: list[str]
+    alerts: list[str]
+    provider: Literal["ollama", "google", "scripted"]
+    mode: Literal["live", "scripted"]
+    banner: str | None = None

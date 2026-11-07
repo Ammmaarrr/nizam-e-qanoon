@@ -16,9 +16,11 @@ from fastapi.responses import HTMLResponse
 
 from .config import Settings
 from .llm import GoogleClient, LLMClient, LLMUnavailable, LocalOnlyGuard, OllamaClient, ScriptedClient
-from .models import AgentReply, AgentReplyData, Authority, Readiness, Scorecard, ScorecardData, SessionRequest, StateReplyData
+from .models import AgentReply, AgentReplyData, Authority, CounselRequest, CounselResponse, Readiness, Scorecard, ScorecardData, SessionRequest, StateReplyData
 from .monitoring import ExecutionMonitor
 from .packet import CasePacket, PacketError
+from .case_rag import CaseRag
+from .counsel import CounselContext, arespond
 from .cases import CaseBuildError, CaseEngine, CaseForm, CaseLibrary, CaseNotFound, load_catalogue
 from .diary import DiaryStore, create_diary_router
 from .drafting import DraftRequest, UnreadableFile, draft_case
@@ -276,6 +278,30 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
     @application.post("/session/respond", response_model=AgentReply)
     async def respond(body: SessionRequest) -> AgentReply:
         return await generate_reply(body)
+
+    @application.post("/session/counsel", response_model=CounselResponse)
+    async def counsel_turn(body: CounselRequest) -> CounselResponse:
+        """Free-form State counsel: retrieve, generate, check, retry, fall back to packet text (counsel.py). Not part of the frozen study."""
+        try: engine = library.engine(body.case_id)
+        except CaseNotFound: raise HTTPException(404, "Case not found")
+        active: LLMClient = engine.client or application.state.llm_client
+        ctx = CounselContext(engine.packet, CaseRag(engine.packet))
+
+        async def generate(system: str, prompt: str) -> str:
+            result = await active.generate(system + ' Return JSON: {"speaker": "state_counsel", "text": "<your reply>"}.',
+                                           {"task": prompt, "generation": {"temperature": 0.7, "top_p": 0.9, "num_predict": 400, "seed": 7}}, AgentReplyData)
+            return result.data.text
+
+        monitor.record("counsel.turn.received", case_id=body.case_id, transcript_turns=len(body.transcript))
+        try:
+            reply = await arespond(ctx, generate, [turn.model_dump() for turn in body.transcript])
+        except LLMUnavailable as exc:
+            monitor.record("counsel.turn.failed", error=str(exc))
+            raise HTTPException(503, str(exc)) from exc
+        monitor.record("counsel.turn.completed", source=reply.source, attempts=reply.attempts, authority_ids=reply.authority_ids, alerts=len(reply.alerts))
+        return CounselResponse(text=reply.text, citations=engine.packet.citations(reply.authority_ids), source=reply.source, attempts=reply.attempts,
+                               retrieved_refs=reply.retrieved_refs, alerts=reply.alerts, provider=active.provider, mode=active.mode,
+                               banner=SCRIPTED_BANNER if active.mode == "scripted" else None)
 
     diaries = DiaryStore(settings.trial_runtime_dir / "diaries", generate_reply, monitor, library.engine)
     application.include_router(create_diary_router(diaries))
