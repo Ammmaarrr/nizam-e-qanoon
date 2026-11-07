@@ -255,3 +255,9 @@ Result:
 So the data is not helping through fine-tuning. The AI lawyer should be the grounded base model plus guardrails (citation validator against the packet,
 role-label stripping, a record check on user-stated facts), with corpus-derived style examples and a stronger "rebut, do not concede" instruction;
 Urdu needs a better model than a 4B.
+
+**v2 adapter (all languages, LR 5e-5, `counsel_report_v2.md`):** held-out perplexity 28.7 (plain) -> 8.4 (tuned) on its own test set, but the same
+13 scenarios fail the same way: invented facts and numbers ("D-436", vehicle numbers), "It's not disputed by the defense" to the invented confession,
+"I am a lawyer by profession" to the honesty question, no role swap, Urdu in repetition loops. More data and a lower learning rate did not fix it, so the
+problem is the recipe (hearing transcripts without the case file), not the amount of data. The plain model without the case file also fabricated authorities
+13 times in 18 replies (`BASE/train` in the flag table), which is the argument for retrieval over a real laws-and-precedents corpus.
