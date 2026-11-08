@@ -335,3 +335,13 @@ Kaggle/Colab notebook behind a tunnel) while the service stays on the laptop: `s
 digest as the frozen study (`ollama pull qwen3:4b` gives it; the service refuses any other digest). Expect a turn in seconds instead of about 100 s on the 4 GB laptop GPU.
 **Privacy:** only do this for the fictional Ahmed case and other non-client practice cases. A case that holds a real client's facts must stay on a machine you control; the case diary's
 `LocalOnlyGuard` blocks cloud models for such cases but cannot know that a URL you configured points off your network.
+
+### Qwen3-14B on a Kaggle T4, legal-soundness read (2026-11-08)
+
+`kaggle/run_counsel_pipeline_kaggle.py --model Qwen/Qwen3-14B --lean` runs the same grounded pipeline with a 4-bit 14B model: 18 turns in about 11 minutes including model load (versus 100-140 s *per attempt*
+on the 4 GB laptop). Sources: 15 model, 2 guard, 1 fallback; no fabricated authority. I read the 12 English replies against the agreed record and the packet propositions (`counsel_results_q14_s61.json`; my
+reading, not a lawyer's). **3 of 12 clearly wrong** (the record "explicitly refutes" a missing link when it shows several; "recovery of a bloody knife from his premises" and "absence of alternative suspects" when the
+knife came from a shared storeroom with unidentified blood and the State carries the burden; a reply that cites CRPC 161-162 for the weight of a first in-court identification and asks the appellant to show the
+gap that excludes innocence, flipping the burden). 3 more have minor flaws (s. 161-162 cited for CCTV admissibility; "must uphold unless clear error of law" understates appellate re-appraisal; a loose cumulative-chain
+phrasing). Same failure families as the 4B model, at about 25% clearly wrong instead of about 33%: with 12 replies the difference is not significant, so a bigger model is faster to run but does **not** fix
+legal soundness. Packet-only mode remains the only mode whose law is fully authored.

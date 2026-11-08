@@ -52,9 +52,10 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 cfg = json.loads(find("pipeline_config.json").read_text(encoding="utf-8"))
 packet = CasePacket.load(case_dir)
 ctx = CounselContext(packet, CaseRag(packet), lean=bool(cfg.get("lean")))
-tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-4B")
+MODEL = cfg.get("model", "Qwen/Qwen3-4B")
+tok = AutoTokenizer.from_pretrained(MODEL)
 quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.float16)
-model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-4B", quantization_config=quant, device_map={"": 0}, dtype=torch.float16)
+model = AutoModelForCausalLM.from_pretrained(MODEL, quantization_config=quant, device_map={"": 0}, dtype=torch.float16)
 translator = nllb_translator()
 torch.manual_seed(cfg.get("seed", 7))
 def generate(system, user):
@@ -94,6 +95,7 @@ def main():
     parser.add_argument("--tag", required=True)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--lean", action="store_true")
+    parser.add_argument("--model", default="Qwen/Qwen3-4B")
     args = parser.parse_args()
     spec = importlib.util.spec_from_file_location("counsel_scenarios", CORPUS / "counsel_scenarios.py")
     scen = importlib.util.module_from_spec(spec)
@@ -105,7 +107,7 @@ def main():
         shutil.copy2(SIM / "service" / "app" / name, data / name)
     for name in PACKET_FILES:
         shutil.copy2(SIM / "legal" / "cases" / "ahmed_appeal" / name, data / name)
-    (data / "pipeline_config.json").write_text(json.dumps({"scenarios": scen.SCENARIOS, "seed": args.seed, "lean": args.lean}, ensure_ascii=False), encoding="utf-8")
+    (data / "pipeline_config.json").write_text(json.dumps({"scenarios": scen.SCENARIOS, "seed": args.seed, "lean": args.lean, "model": args.model}, ensure_ascii=False), encoding="utf-8")
     (data / "dataset-metadata.json").write_text(json.dumps({"title": "nq-courtroom-pipeline", "id": DATASET, "licenses": [{"name": "other"}]}), encoding="utf-8")
     exists = subprocess.run([KAGGLE, "datasets", "status", DATASET], capture_output=True, text=True).returncode == 0
     kaggle(*(["datasets", "version", "-p", str(data), "-m", args.tag] if exists else ["datasets", "create", "-p", str(data)]))
