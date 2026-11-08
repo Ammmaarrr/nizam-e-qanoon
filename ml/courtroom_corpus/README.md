@@ -327,3 +327,11 @@ unsafe", "a perfect, unbroken chain, which the State does not require", "challen
 (3) What shipped instead: `notice` on every counsel response ("NOT verified by a lawyer ... can be wrong"), and `NQ_COUNSEL_FREEFORM=0`, a packet-only mode (`source: "packet"`) that never calls the model and
 answers only with packet-authored State arguments (fully grounded, less fluent). 242 simulation tests pass. Bottom line: free-form legal argument from a 4B model is a practice-opponent feature, not a source of correct
 law; use the packet-only mode where correctness matters, and have a lawyer review before anyone relies on it.
+
+### Faster counsel turns with a remote GPU (no code change)
+
+The service reads `NQ_OLLAMA_URL` (default `http://127.0.0.1:11434`), so the model can run on any machine with a GPU of at least 8 GB (a desktop on your network, a rented GPU box, or a
+Kaggle/Colab notebook behind a tunnel) while the service stays on the laptop: `set NQ_OLLAMA_URL=http://<gpu-host>:11434` and `set NQ_LLM_MODE=ollama`. The host must serve `qwen3:4b` with the same
+digest as the frozen study (`ollama pull qwen3:4b` gives it; the service refuses any other digest). Expect a turn in seconds instead of about 100 s on the 4 GB laptop GPU.
+**Privacy:** only do this for the fictional Ahmed case and other non-client practice cases. A case that holds a real client's facts must stay on a machine you control; the case diary's
+`LocalOnlyGuard` blocks cloud models for such cases but cannot know that a URL you configured points off your network.
