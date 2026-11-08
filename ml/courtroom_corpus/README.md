@@ -309,3 +309,11 @@ More retries make it worse, so the model needs a GPU with at least 8 GB for live
 On the Kaggle GPU (seeds 41, 42, 36 replies each vs the full prompt on seeds 31, 32): same 2 of 36 fallbacks, 0 detectable muddles, and half the retries (7 vs 14); the one flag was a false alarm of the report's keyword list.
 On this laptop's 4 GB GPU a lean attempt takes about 100 s instead of 123-143 s (a retry doubles it: 205 s for a two-attempt turn), so fewer retries matter as much as the shorter prompt.
 Still too slow for live use on this hardware; a GPU with at least 8 GB would bring a turn to seconds.
+
+**Legal review of 20 replies (2026-11-08, by Claude on the user's instruction to rely on its own understanding of Pakistani law; not a lawyer's review).** The 20 sampled model replies
+(seeds 31, 32, 41, 42) were checked against the agreed record and the packet authorities. None had been flagged by the regex checks. Result: 5 clean, 8 acceptable with flaws, **7 substantively wrong (35%)**:
+one concedes the chain is incomplete; one says Asia Bibi holds that reasonable doubt is "met by the cumulative evidence" (it holds the opposite); one says the prosecution "need not prove every
+detail" and "establish a credible inference" (Naveed Asghar requires a complete, well-knit chain); one says "missing links do not invalidate the chain" (Naveed: a missing link makes the conviction unsafe);
+one calls the other links "secondary" and says "every material link ... is misplaced"; one says the CCTV "was not unclear" and calls the appellant's counsel "the user"; one says Naveed Asghar holds that a chain
+"need not be perfect". So "0 muddles" after the earlier checks meant the checks were blind to these, not that the arguments were sound. Free-form legal argument from a 4B model is not reliable enough to
+present as correct law without a verifier or a human reviewer; the safe use today is as a practice opponent whose output a reviewer or the student is told not to trust on points of law.
