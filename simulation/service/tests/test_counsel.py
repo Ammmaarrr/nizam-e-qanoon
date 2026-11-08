@@ -250,3 +250,18 @@ def test_the_missing_link_remains_is_the_appellants_line():
     from service.app.counsel import wrong_side
     assert wrong_side("The missing link remains the unidentified sedan and the unattributed CDR location.")
     assert wrong_side("You say a missing link remains; the record shows each link was established.") is None
+
+
+def test_lean_prompt_is_much_shorter_and_keeps_the_essentials(ctx):
+    from service.app.counsel import _plan, _prompt
+    transcript = [{"speaker": "student", "text": "The CDR covers a broad area and does not place Ahmed inside the office, so the chain has a missing link."},
+                  {"speaker": "state_counsel", "text": "The State submits the chain is complete under [SC-NAVEED-2021]. " * 4},
+                  {"speaker": "student", "text": "Sana Tariq could not see a face in her police statement and identified Ahmed for the first time in court."}]
+    sizes = {}
+    for lean in (False, True):
+        lean_ctx = CounselContext(ctx.packet, ctx.rag, lean=lean)
+        plan = _plan(lean_ctx, transcript)
+        system, prompt = _prompt(lean_ctx, transcript, plan, None)
+        sizes[lean] = len(prompt)
+        assert "LATEST SUBMISSION" in prompt and "STATE'S PACKET POSITIONS" in prompt and "RECORD EXTRACTS" in prompt and "[SC-NAVEED-2021]" in prompt
+    assert sizes[True] < sizes[False] * 0.75

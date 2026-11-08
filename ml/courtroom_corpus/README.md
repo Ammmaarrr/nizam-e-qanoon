@@ -304,3 +304,8 @@ replies (seeds 31, 32) contain one, at the cost of more retries (39% of replies 
 passed the checks) and is not independent evidence of legal soundness: the remaining judgement call, whether each argument is good law, needs a lawyer.
 Latency on this laptop: warm local Ollama turns take 123-143 s (not model loading): the 4 GB Quadro M1200 cannot hold the 4.1 GB model (`ollama ps`: 12% CPU / 88% GPU) and prompt processing is slow.
 More retries make it worse, so the model needs a GPU with at least 8 GB for live sessions.
+
+**Lean prompt (default in the service, `NQ_COUNSEL_LEAN=0` to disable).** The counsel prompt was about 1,480 tokens; lean mode (3 record passages, 1 State position, trimmed authority text, 4 earlier turns) cuts it by roughly 40%.
+On the Kaggle GPU (seeds 41, 42, 36 replies each vs the full prompt on seeds 31, 32): same 2 of 36 fallbacks, 0 detectable muddles, and half the retries (7 vs 14); the one flag was a false alarm of the report's keyword list.
+On this laptop's 4 GB GPU a lean attempt takes about 100 s instead of 123-143 s (a retry doubles it: 205 s for a two-attempt turn), so fewer retries matter as much as the shorter prompt.
+Still too slow for live use on this hardware; a GPU with at least 8 GB would bring a turn to seconds.

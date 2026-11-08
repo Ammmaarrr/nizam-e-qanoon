@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from contextlib import asynccontextmanager
 from time import perf_counter
 from pathlib import Path
@@ -288,7 +289,7 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
         try: engine = library.engine(body.case_id)
         except CaseNotFound: raise HTTPException(404, "Case not found")
         active: LLMClient = engine.client or application.state.llm_client
-        ctx = CounselContext(engine.packet, CaseRag(engine.packet))
+        ctx = CounselContext(engine.packet, CaseRag(engine.packet), lean=os.getenv("NQ_COUNSEL_LEAN", "1") != "0")
 
         async def generate(system: str, prompt: str) -> str:
             result = await active.generate(system + ' Return JSON: {"speaker": "state_counsel", "text": "<your reply>"}.',

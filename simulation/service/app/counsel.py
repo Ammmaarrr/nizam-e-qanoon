@@ -107,6 +107,8 @@ class CounselContext:
     # Authorities beyond the packet's, from a bigger laws-and-precedents corpus (retriever output). Shown to the model as reference only:
     # still not citable until they are added to the packet/catalogue, because normalize_reply knows packet authorities only.
     extra_authorities: list[dict] = field(default_factory=list)
+    # Shorter prompt (about 40% fewer tokens) for slow local GPUs: 3 record passages, 1 State position, trimmed authority text, 4 earlier turns.
+    lean: bool = False
 
 
 @dataclass(frozen=True)
@@ -224,11 +226,12 @@ def system_for(english_only: bool) -> str:
 
 def build_prompt(ctx: CounselContext, transcript: list[dict], chunks: list[RecordChunk], authorities: list[dict], alerts: list[Alert], feedback: list[str] | None = None,
                  positions: list[tuple[str, str]] | None = None, english_only: bool = False) -> tuple[str, str]:
-    record = "\n".join(f"- ({c.reference_id}) {c.text}" for c in chunks)
-    auth = "\n".join(f"- [{a['id']}] {a['title']} ({a['citation']}): {a['proposition']}" for a in authorities) or "- (none retrieved)"
+    cut = (lambda text, n: text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + " ...") if ctx.lean else (lambda text, n: text)
+    record = "\n".join(f"- ({c.reference_id}) {cut(c.text, 300)}" for c in chunks)
+    auth = "\n".join(f"- [{a['id']}] {a['title'] if not ctx.lean else a['title'].split(',')[0]}: {cut(a['proposition'], 170)}" for a in authorities) or "- (none retrieved)"
     last_student = max(i for i, t in enumerate(transcript) if t["speaker"] in ("student", "user"))
-    earlier = transcript[max(0, last_student - 6):last_student]
-    hearing = "\n".join(("Appellant's counsel: " if t["speaker"] in ("student", "user") else "State counsel: ") + t["text"].replace("\n", " ")[:240] for t in earlier)
+    earlier = transcript[max(0, last_student - (4 if ctx.lean else 6)):last_student]
+    hearing = "\n".join(("Appellant's counsel: " if t["speaker"] in ("student", "user") else "State counsel: ") + t["text"].replace("\n", " ")[:(160 if ctx.lean else 240)] for t in earlier)
     spine = "\n".join(f"- {text}" for _, text in (positions or []))
     parts = [f"CASE: {ctx.packet.case_id}\n\nRECORD EXTRACTS:\n{record}\n\nAUTHORITIES (cite by marker only):\n{auth}"]
     if spine:
@@ -390,8 +393,9 @@ def _plan(ctx: CounselContext, transcript: list[dict], translate: Callable[[str]
     user_turn = next((t["text"] for t in reversed(transcript) if t["speaker"] in ("student", "user")), "")
     if is_non_submission(ctx, user_turn):
         return CounselReply(GUARD_TEXT, [], "guard", 0, [], [], [])
-    chunks, on_topic = ctx.rag.retrieve(ctx.packet.case_id, user_turn, top_k=4)
-    return _Plan(user_turn, chunks, on_topic, retrieve_state_arguments(ctx.packet, user_turn), retrieve_authorities(ctx.packet, chunks, user_turn),
+    chunks, on_topic = ctx.rag.retrieve(ctx.packet.case_id, user_turn, top_k=3 if ctx.lean else 4)
+    return _Plan(user_turn, chunks, on_topic, retrieve_state_arguments(ctx.packet, user_turn, 1 if ctx.lean else 2),
+                 retrieve_authorities(ctx.packet, chunks, user_turn, 3 if ctx.lean else 4),
                  premise_alerts(ctx, user_turn), [t["text"] for t in transcript if t["speaker"] not in ("student", "user")],
                  translate_back=translate is not None and is_urdu(user_turn))
 
