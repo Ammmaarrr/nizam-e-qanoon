@@ -56,7 +56,7 @@ tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-4B")
 quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.float16)
 model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-4B", quantization_config=quant, device_map={"": 0}, dtype=torch.float16)
 translator = nllb_translator()
-torch.manual_seed(7)
+torch.manual_seed(cfg.get("seed", 7))
 def generate(system, user):
     msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     ids = tok(tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False), return_tensors="pt", add_special_tokens=False).to("cuda:0")
@@ -92,6 +92,7 @@ def kaggle(*args, check=True):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--tag", required=True)
+    parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
     spec = importlib.util.spec_from_file_location("counsel_scenarios", CORPUS / "counsel_scenarios.py")
     scen = importlib.util.module_from_spec(spec)
@@ -103,7 +104,7 @@ def main():
         shutil.copy2(SIM / "service" / "app" / name, data / name)
     for name in PACKET_FILES:
         shutil.copy2(SIM / "legal" / "cases" / "ahmed_appeal" / name, data / name)
-    (data / "pipeline_config.json").write_text(json.dumps({"scenarios": scen.SCENARIOS}, ensure_ascii=False), encoding="utf-8")
+    (data / "pipeline_config.json").write_text(json.dumps({"scenarios": scen.SCENARIOS, "seed": args.seed}, ensure_ascii=False), encoding="utf-8")
     (data / "dataset-metadata.json").write_text(json.dumps({"title": "nq-courtroom-pipeline", "id": DATASET, "licenses": [{"name": "other"}]}), encoding="utf-8")
     exists = subprocess.run([KAGGLE, "datasets", "status", DATASET], capture_output=True, text=True).returncode == 0
     kaggle(*(["datasets", "version", "-p", str(data), "-m", args.tag] if exists else ["datasets", "create", "-p", str(data)]))

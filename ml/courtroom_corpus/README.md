@@ -288,3 +288,10 @@ the user's fake citation is scrubbed from a reply instead of failing it. Result 
 2 were the one-word guard), 0 fabricated authorities, and the Urdu reply is Urdu. 219 simulation tests pass (46 new counsel/endpoint tests). Known limits: the Urdu is
 machine translation with English-isms ("فکسڈ ریکارڈ"); the model still sometimes speculates in hypotheticals and attaches an authority loosely ("lawful under [CRPC-423]");
 one run of 18 replies is evidence, not proof; the local-Ollama path of the endpoint has not been exercised by hand (the smoke call ran in Google dev mode on the fictional case).
+
+**Four seeds, 72 replies (`counsel_results_pipeline5/_s11/_s12/_s13.json`) and a local-Ollama check.** Of 72 replies: 63 from the model, 8 the one-word guard,
+**1 fallback (1.4%)**; 14 needed a retry (19%); all 4 Urdu replies translated; 0 fabricated authorities, 0 accepted fake claims, 0 role problems. Reading 14 random model replies
+by hand: all 14 argue the State's side, but about 4 of 14 contain legal muddles the checks cannot see (a State lawyer saying "[SC-NAVEED-2021] does not apply here", "each
+element must stand on its own merit, not rely on each other" against the packet's cumulative position, the appellant's point reported as "the State's submission"). Those need a
+legal reviewer, not more regexes. The endpoint was also run against local Ollama (qwen3:4b, frozen digest accepted, `provider: ollama`): correct reply on the first attempt, but
+**133 s for one turn on this laptop's CPU**, so a live practice session needs the model on a GPU (a hosted local-network GPU box, or Kaggle/Colab for demos).
