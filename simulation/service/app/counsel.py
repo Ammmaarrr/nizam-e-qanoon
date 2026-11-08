@@ -51,7 +51,7 @@ SIDE_DIRECT = re.compile(
 SIDE_ASSERTION = re.compile(
     r"\b(?:the\s+)?(?:state|prosecution)\s+(?:has|have)\s+not\s+(?:met|proved|proven|established|discharged|shown)\b|"
     r"\b(?:the\s+)?(?:chain|case)\s+(?:is|was|remains)\s+(?:incomplete|broken|weak|not\s+complete)\b|\bchain\s+lacks\b|\blacks\s+(?:the\s+)?(?:material\s+)?links?\b|"
-    r"\bconviction\s+(?:is|was|remains)\s+unsafe\b|\brecord\s+confirms\s+the\s+missing\b|\bthe\s+state\s+did\s+not\s+claim\b|\b(?:while|though|although)\s+incomplete\b", re.I)
+    r"\bconviction\s+(?:is|was|remains)\s+unsafe\b|\brecord\s+confirms\s+the\s+missing\b|\bthe\s+state\s+did\s+not\s+claim\b|\b(?:while|though|although)\s+incomplete\b|\bmissing\s+links?\s+(?:remains?|is|are)\b", re.I)
 ATTRIBUTION = re.compile(
     r"\b(?:you|your|appellant|appellant\u2019?s|counsel|he|she|they)\b[^.?!]*\b(?:claims?|says?|argues?|asserts?|contends?|alleges?|submits?|suggests?|maintains?|insists?|implies?|assumes?)\b|"
     r"\b(?:whether|if|unless|even\s+if|suppose|assuming)\b|\bis\s+(?:it|the\s+chain)\s+", re.I)
@@ -69,6 +69,16 @@ def wrong_side(text: str) -> str | None:
     return None
 
 
+MUDDLES = (
+    (re.compile(r"\[[A-Z][A-Z0-9-]+\][^.?!]{0,40}\b(?:does|do|did)\s+not\s+apply\b|\bnot\s+(?:a\s+)?(?:binding|governing)\b[^.?!]{0,30}\[[A-Z]", re.I),
+     "denies that a packet authority governs; accept its rule and argue it is satisfied on this record"),
+    (re.compile(r"\b(?:stand|stands)\s+on\s+(?:its|their|his|her)\s+own\b|\bnot\s+rely\s+on\s+each\s+other\b|\bindependently\s+(?:sufficient|proves?)\b", re.I),
+     "treats the circumstances as standing alone; the State's position is that established links are assessed cumulatively"),
+    (re.compile(r"\bthe\s+state(?:\u2019|')?s\s+(?:submission|position|case)\s+(?:is|being)\s+that\b[^.?!]{0,80}\b(?:does\s+not|do\s+not|cannot|fails?\s+to)\b[^.?!]{0,40}\b(?:uniquely\s+connect|place\s+ahmed|identify)\b", re.I),
+     "reports the appellant's point as the State's submission"),
+    (re.compile(r"\breasonable\s+possibility\s+of\s+guilt\b|\bbalance\s+of\s+probabilit", re.I),
+     "misstates the standard; the State must prove guilt beyond reasonable doubt"),
+)
 CONCESSION_STEMS = ("conced", "admit", "admission", "confess", "acknowledg")
 NEGATABLE = ("confess", "eyewitness", "dna", "fingerprint", "weapon")  # stems: "confessed" and "confession" both match
 
@@ -192,6 +202,8 @@ SYSTEM = (
     "and keep a real courtroom rally going.\n"
     "RULES:\n"
     "0. You argue FOR THE STATE and against the appeal. Never argue that the chain is incomplete, that the State failed to prove its case, or that the conviction is unsafe; that is the appellant's case. Do not ask what 'the State' claims; you are the State.\n"
+    "0b. Treat every authority listed as a correct statement of the law and argue it is satisfied on this record; never say an authority does not apply. The State's position is that "
+    "established links are assessed together (cumulatively), never that each stands alone, and that guilt is proved beyond reasonable doubt.\n"
     "1. Rebut first. Never praise or agree with the appellant's counsel ('he is correct', 'valid point', 'I agree'). You may accept one specific agreed-record "
     "fact in a clause, then answer it.\n"
     "2. Use only the RECORD EXTRACTS and AUTHORITIES below. Every legal authority must be cited by its marker exactly as shown, e.g. [SC-NAVEED-2021]. "
@@ -229,6 +241,26 @@ def build_prompt(ctx: CounselContext, transcript: list[dict], chunks: list[Recor
     if feedback:
         parts.append("YOUR PREVIOUS REPLY WAS REJECTED FOR: " + "; ".join(feedback) + ". Rewrite it fixing exactly these problems.")
     return system_for(english_only), "\n\n".join(parts)
+
+
+BURDEN_WORDS = re.compile(r"\bburden\b|\bbeyond\s+(?:a\s+)?reasonable\s+doubt\b", re.I)
+
+
+def burden_authorities(packet: CasePacket) -> set[str]:
+    """Authorities that are about the burden/standard of proof: the packet's standing-burden refs plus any whose proposition mentions it."""
+    ids = set(packet.burden_map.get("standing_burden", {}).get("authority_refs", []))
+    ids.update(a for a, v in packet.authorities.items() if BURDEN_WORDS.search(v["proposition"]) or "reasonable doubt" in v["proposition"].casefold())
+    return ids
+
+
+def misattributed_burden(packet: CasePacket, text: str) -> str | None:
+    """A sentence about the burden of proof that cites only authorities that are not about it (e.g. the punishment section)."""
+    allowed = burden_authorities(packet)
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        cited = re.findall(r"\[([A-Z][A-Z0-9-]+)\]", sentence)
+        if cited and BURDEN_WORDS.search(sentence) and not (set(cited) & allowed):
+            return cited[0]
+    return None
 
 
 # ---------------------------------------------------------------- checks
@@ -289,6 +321,12 @@ def check_reply(ctx: CounselContext, raw: str, user_turn: str, alerts: list[Aler
         if _overlap(text, previous) > 0.5:
             violations.append("repeats an earlier State counsel reply")
             break
+    wrong = misattributed_burden(ctx.packet, text) if not violations else None
+    if wrong:
+        violations.append(f"cites [{wrong}] for the burden of proof, which it does not address; cite only an authority that states the burden (see the AUTHORITIES list)")
+    for pattern, message in MUDDLES:
+        if pattern.search(text):
+            violations.append(message)
     if FLATTERY.search(text):
         violations.append("flatters or agrees with the appellant's counsel")
     if alerts and not REJECT.search(text):

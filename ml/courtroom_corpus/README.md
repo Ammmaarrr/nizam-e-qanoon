@@ -295,3 +295,12 @@ by hand: all 14 argue the State's side, but about 4 of 14 contain legal muddles 
 element must stand on its own merit, not rely on each other" against the packet's cumulative position, the appellant's point reported as "the State's submission"). Those need a
 legal reviewer, not more regexes. The endpoint was also run against local Ollama (qwen3:4b, frozen digest accepted, `provider: ollama`): correct reply on the first attempt, but
 **133 s for one turn on this laptop's CPU**, so a live practice session needs the model on a GPU (a hosted local-network GPU box, or Kaggle/Colab for demos).
+
+**Legal-muddle checks and latency (2026-11-08, evening).** Reading sampled replies found things no citation check sees, so they became checks: a State lawyer denying that a packet authority
+applies, treating the circumstances as standing alone (the packet's position is cumulative), reporting the appellant's point as the State's, misstating the standard ("reasonable possibility of
+guilt"), saying "the missing link remains...", and citing an authority that is not about the burden for a burden-of-proof sentence (e.g. [PPC-302]; the burden authorities are derived from the
+packet, so this holds for user-built cases too). 226 simulation tests pass. Applied after the fact to 73 earlier English model replies these checks flag 11 (15%); in the loop, 0 of 28 new
+replies (seeds 31, 32) contain one, at the cost of more retries (39% of replies vs 26%) and 2 of 36 replies (5.6%, was 2.2%) falling back to packet text. That 0 is partly by construction (the replies
+passed the checks) and is not independent evidence of legal soundness: the remaining judgement call, whether each argument is good law, needs a lawyer.
+Latency on this laptop: warm local Ollama turns take 123-143 s (not model loading): the 4 GB Quadro M1200 cannot hold the 4.1 GB model (`ollama ps`: 12% CPU / 88% GPU) and prompt processing is slow.
+More retries make it worse, so the model needs a GPU with at least 8 GB for live sessions.

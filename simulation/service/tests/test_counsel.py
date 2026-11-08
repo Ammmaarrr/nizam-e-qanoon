@@ -219,3 +219,34 @@ def test_the_whole_fake_citation_is_scrubbed(ctx):
              "the tower, the sedan, the knife and identification under [SC-NAVEED-2021]. Which link does the appellant say fails on the record?")
     text = check_reply(ctx, reply, turn, alerts)[0]
     assert "999" not in text and "that authority" in text
+
+
+@pytest.mark.parametrize("muddle", [
+    "The State submits that [SC-NAVEED-2021] does not apply here, because the chain is complete and the trial court found it so on the whole record.",
+    "Each element, like the CDR and the sedan, must stand on its own merit, not rely on each other, and the State says each does so on the record.",
+    "The State has shown only a reasonable possibility of guilt on this record, which suffices for the conviction in the State's submission to this Court.",
+])
+def test_known_legal_muddles_are_rejected(ctx, muddle):
+    assert check_reply(ctx, muddle, "x", [])[2]
+
+
+def test_correct_state_positions_are_not_flagged_as_muddles(ctx):
+    ok = ("[SC-NAVEED-2021] requires a complete chain, and the State says each material link is established and the links support one another cumulatively. "
+          "Which established link does the appellant say fails on the record?")
+    assert check_reply(ctx, ok, "x", [])[2] == []
+
+
+def test_a_burden_sentence_citing_the_punishment_section_is_rejected(ctx):
+    bad = "The State has met its burden under [PPC-302], proving guilt beyond reasonable doubt on the cumulative evidence. Which established link does the appellant say fails?"
+    assert any("burden" in x for x in check_reply(ctx, bad, "x", [])[2])
+
+
+def test_a_burden_sentence_citing_the_burden_authority_is_accepted(ctx):
+    ok = "The State accepts it bears the burden under [QSO-117-122] and says it is met, because the established links support one another. Which established link does the appellant say fails?"
+    assert check_reply(ctx, ok, "x", [])[2] == []
+
+
+def test_the_missing_link_remains_is_the_appellants_line():
+    from service.app.counsel import wrong_side
+    assert wrong_side("The missing link remains the unidentified sedan and the unattributed CDR location.")
+    assert wrong_side("You say a missing link remains; the record shows each link was established.") is None
