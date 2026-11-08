@@ -298,7 +298,7 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
 
         monitor.record("counsel.turn.received", case_id=body.case_id, transcript_turns=len(body.transcript))
         try:
-            reply = await arespond(ctx, generate, [turn.model_dump() for turn in body.transcript], translate=urdu_translator)
+            reply = await arespond(ctx, generate, [turn.model_dump() for turn in body.transcript], translate=urdu_translator, freeform=os.getenv("NQ_COUNSEL_FREEFORM", "1") != "0")
         except LLMUnavailable as exc:
             monitor.record("counsel.turn.failed", error=str(exc))
             raise HTTPException(503, str(exc)) from exc

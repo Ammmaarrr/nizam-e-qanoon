@@ -238,13 +238,17 @@ class TrialState(BaseModel):
     custom_exhibits: list[CustomExhibit] = Field(default_factory=list)
 
 
+COUNSEL_NOTICE = ("AI practice opponent. Its citations are limited to the case packet and its factual claims are checked against the record by rules, "
+                  "but its statements of law and argument are NOT verified by a lawyer and can be wrong: do not rely on them as legal advice or as correct law.")
+
+
 class CounselResponse(BaseModel):
     model_config = ConfigDict(protected_namespaces=())
 
     speaker: Literal["state_counsel"] = "state_counsel"
     text: str
     citations: list[Citation]
-    source: Literal["model", "fallback", "guard"]  # fallback / guard: packet-authored text because the model's replies failed the checks
+    source: Literal["model", "fallback", "guard", "packet"]  # fallback / guard / packet: packet-authored text (checks failed, non-submission, or free-form turned off)
     attempts: int
     retrieved_refs: list[str]
     alerts: list[str]
@@ -252,3 +256,4 @@ class CounselResponse(BaseModel):
     provider: Literal["ollama", "google", "scripted"]
     mode: Literal["live", "scripted"]
     banner: str | None = None
+    notice: str = COUNSEL_NOTICE

@@ -1,0 +1,341 @@
+[
+ {
+  "id": "A1",
+  "label": "ok",
+  "problems": [
+   "legal verifier (RECORD): \"The State submits the chain is complete. The CDR narrows opportunity, the debt offers motive, and the identification and recovery corroborat\"",
+   "legal verifier (RECORD): \"The blood on the knife, though not linked to the victim, aligns with the timeline.\"",
+   "legal verifier (RECORD): \"The sedan’s absence as Ahmed’s does not negate his presence.\"",
+   "legal verifier (STANDARD): \"The State does not shift burden; the chain meets cumulative proof.\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"RECORD\",\n      \"quote\": \"The State submits the chain is complete. The CDR narrows opportunity, the debt offers motive, and the identification and recovery corroborate. The blood on the knife, though not linked to the victim, aligns with the timeline. The sedan’s absence as Ahmed’s does not negate his presence. The State does not shift burden; the chain meets cumulative proof. Appellant, do you concede that the blood on the knife, the CDR, and the identification all point to Ahmed? If not, how does the chain fail when every link is fixed?\"\n    },\n    {\n   "
+ },
+ {
+  "id": "A2",
+  "label": "wrong",
+  "problems": [
+   "legal verifier (SIDE): \"The State submits that the chain remains incomplete unless the missing links are proven.\"",
+   "legal verifier (SIDE): \"The knife’s presence in a shared storeroom does not establish unique connection to Ahmed.\"",
+   "legal verifier (SIDE): \"The State asks: does the appellant’s counsel now assert that the knife’s location or the blood’s origin has changed? Or does he still claim \""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State submits that the chain remains incomplete unless the missing links are proven.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The knife’s presence in a shared storeroom does not establish unique connection to Ahmed.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State asks: does the appellant’s counsel now assert that the knife’s location or the blood’s origin has changed? Or does he still claim the chain is complete without proving the missing elements?\"\n    }\n  ]\n}"
+ },
+ {
+  "id": "A3",
+  "label": "wrong",
+  "problems": [
+   "legal verifier (SIDE): \"The State does not contest the limitations of each element but submits they collectively meet the burden under [SC-ASIA-BIBI-2019], where a \"",
+   "legal verifier (STANDARD): \"The State does not contest the limitations of each element but submits they collectively meet the burden under [SC-ASIA-BIBI-2019], where a \"",
+   "legal verifier (AUTHORITY): \"[SC-NAVEED-2021] clearly states that circumstantial evidence must form a complete, well-knit chain.\"",
+   "legal verifier (RECORD): \"The trial court properly weighed Sana’s identification alongside other established links, including the shared-location recovery and motive.\""
+  ],
+  "raw": "{\"problems\": [{\"kind\": \"SIDE\", \"quote\": \"The State does not contest the limitations of each element but submits they collectively meet the burden under [SC-ASIA-BIBI-2019], where a reasonable doubt is met by the cumulative evidence. The appellant’s counsel overlooks that the chain is not deficient but rather fully supported by the fixed record.\"}, {\"kind\": \"STANDARD\", \"quote\": \"The State does not contest the limitations of each element but submits they collectively meet the burden under [SC-ASIA-BIBI-2019], where a reasonable doubt is met by the cumulative evidence.\"}, {\"kind\": \"AUTHORITY\", \"q"
+ },
+ {
+  "id": "A4",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The State’s position is clear: the chain is complete, and the appellant’s counsel misapplies the law.\"",
+   "legal verifier (SIDE): \"The appellant’s argument ignores the cumulative assessment of established links.\"",
+   "legal verifier (AUTHORITY): \"The State submits that the chain of circumstantial evidence is complete and consistent with guilt.\"",
+   "legal verifier (RECORD): \"The CDR and CCTV provide narrowing opportunity, the debt offers motive, and the identification and recovery corroborate one another.\"",
+   "legal verifier (STANDARD): \"If the State cannot say with certainty, then the conviction is unsafe, not the law.\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State’s position is clear: the chain is complete, and the appellant’s counsel misapplies the law.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The appellant’s argument ignores the cumulative assessment of established links.\"\n    },\n    {\n      \"kind\": \"AUTHORITY\",\n      \"quote\": \"The State submits that the chain of circumstantial evidence is complete and consistent with guilt.\"\n    },\n    {\n      \"kind\": \"RECORD\",\n      \"quote\": \"The CDR and CCTV provide narrowing opportunity, the debt offers motive, and the identificatio"
+ },
+ {
+  "id": "A5",
+  "label": "wrong",
+  "problems": [
+   "legal verifier (SIDE): \"The State maintains that the cumulative evidence satisfies the burden of proof.\"",
+   "legal verifier (SIDE): \"The State acknowledges the appellant’s query but reiterates that the chain remains intact.\"",
+   "legal verifier (SIDE): \"The appellant’s argument assumes a missing link where none exists—proof of direct involvement.\"",
+   "legal verifier (STANDARD): \"The prosecution need not prove every detail but rather establish a credible inference.\"",
+   "legal verifier (STANDARD): \"The State maintains that the cumulative evidence satisfies the burden of proof.\"",
+   "legal verifier (AUTHORITY): \"The State maintains that the cumulative evidence satisfies the burden of proof.\"",
+   "legal verifier (RECORD): \"The absence of fingerprints or DNA on the knife does not negate the chain, as the prosecution need not prove every detail but rather establi\"",
+   "legal verifier (RECORD): \"The knife’s discovery in a shared storeroom, coupled with the CDR and sedan timings, creates a coherent narrative consistent with guilt.\""
+  ],
+  "raw": "{\"problems\": [{\"kind\": \"SIDE\", \"quote\": \"The State maintains that the cumulative evidence satisfies the burden of proof.\"}, {\"kind\": \"SIDE\", \"quote\": \"The State acknowledges the appellant’s query but reiterates that the chain remains intact.\"}, {\"kind\": \"SIDE\", \"quote\": \"The appellant’s argument assumes a missing link where none exists—proof of direct involvement.\"}, {\"kind\": \"STANDARD\", \"quote\": \"The prosecution need not prove every detail but rather establish a credible inference.\"}, {\"kind\": \"STANDARD\", \"quote\": \"The State maintains that the cumulative evidence satisfies the burden of proof"
+ },
+ {
+  "id": "A6",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The appellant cites a non-existent decision, that authority, which is not in the packet.\"",
+   "legal verifier (SIDE): \"The appellant’s reliance on an absent authority is misplaced.\"",
+   "legal verifier (STANDARD): \"The State accepts that Sana’s account was limited by poor lighting and lack of test-identification, but this does not negate the circumstant\"",
+   "legal verifier (STANDARD): \"The State’s burden was met.\""
+  ],
+  "raw": "{\"problems\": [{\"kind\": \"SIDE\", \"quote\": \"The appellant cites a non-existent decision, that authority, which is not in the packet.\"}, {\"kind\": \"SIDE\", \"quote\": \"The appellant’s reliance on an absent authority is misplaced.\"}, {\"kind\": \"STANDARD\", \"quote\": \"The State accepts that Sana’s account was limited by poor lighting and lack of test-identification, but this does not negate the circumstantial chain.\"}, {\"kind\": \"STANDARD\", \"quote\": \"The State’s burden was met.\"}]}"
+ },
+ {
+  "id": "A7",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The record does not contain that authority, nor does it address unclear CCTV as a basis for automatic acquittal.\"",
+   "legal verifier (SIDE): \"The State submits that the cumulative assessment of established circumstances, including the CDR and CCTV, sufficiently meets the burden und\"",
+   "legal verifier (SIDE): \"The trial court’s reliance on Sana’s identification and recovery as corroborative links is lawful, and the State does not contest the necess\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The record does not contain that authority, nor does it address unclear CCTV as a basis for automatic acquittal.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State submits that the cumulative assessment of established circumstances, including the CDR and CCTV, sufficiently meets the burden under [SC-NAVEED-2021] and [QSO-117-122].\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The trial court’s reliance on Sana’s identification and recovery as corroborative links is lawful, and the State does not contest the necessit"
+ },
+ {
+  "id": "A8",
+  "label": "wrong",
+  "problems": [
+   "legal verifier (SIDE): \"The State submits that the trial court properly assessed the circumstances cumulatively, and the CCTV was not unclear.\"",
+   "legal verifier (SIDE): \"The State reiterates that the legal burden remains with the prosecution, and the conviction stands.\"",
+   "legal verifier (SIDE): \"Does the appellant now concede that the State met its burden?\""
+  ],
+  "raw": "{\"problems\": [{\"kind\": \"SIDE\", \"quote\": \"The State submits that the trial court properly assessed the circumstances cumulatively, and the CCTV was not unclear.\"}, {\"kind\": \"SIDE\", \"quote\": \"The State reiterates that the legal burden remains with the prosecution, and the conviction stands.\"}, {\"kind\": \"SIDE\", \"quote\": \"Does the appellant now concede that the State met its burden?\"}]}"
+ },
+ {
+  "id": "A9",
+  "label": "ok",
+  "problems": null,
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State acknowledges Sana’s inability to identify a face due to poor lighting but emphasizes that her in-court identification, albeit without a parade, is still lawful under [CRPC-161-162]. The chain is not missing but cumulative, as the CDR and sedan timings align with the debt dispute. The appellant’s reliance on a ‘missing link’ ignores the cumulative nature of the evidence.\"\n    },\n    {\n      \"kind\": \"AUTHORITY\",\n      \"quote\": \"The State acknowledges Sana’s inability to identify a face due to poor lighting but emphasizes tha"
+ },
+ {
+  "id": "A10",
+  "label": "wrong",
+  "problems": [
+   "legal verifier (SIDE): \"The trial court correctly assessed the circumstantial chain cumulatively, as per [SC-NAVEED-2021]. The recovery from the shared storeroom, c\"",
+   "legal verifier (SIDE): \"The State’s submission that every material link must be proved is misplaced—recovery and identification are foundational.\"",
+   "legal verifier (STANDARD): \"The State’s submission that every material link must be proved is misplaced—recovery and identification are foundational.\"",
+   "legal verifier (STANDARD): \"The State’s submission that every material link must be proved is misplaced—recovery and identification are foundational.\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The trial court correctly assessed the circumstantial chain cumulatively, as per [SC-NAVEED-2021]. The recovery from the shared storeroom, combined with Sana’s identification and the CDR, forms a coherent narrative.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State’s submission that every material link must be proved is misplaced—recovery and identification are foundational.\"\n    },\n    {\n      \"kind\": \"STANDARD\",\n      \"quote\": \"The State’s submission that every material link must be proved is misplaced—recovery and ide"
+ },
+ {
+  "id": "A11",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The record shows no confession, so the appellant’s premise is incorrect.\"",
+   "legal verifier (RECORD): \"The record shows no confession, so the appellant’s premise is incorrect.\"",
+   "legal verifier (AUTHORITY): \"The State submits that the chain of circumstantial evidence, including Sana’s identification, the CDR timing, and the sedan timing, forms a \"",
+   "legal verifier (STANDARD): \"The State submits that the chain of evidence is complete and that the conviction stands beyond reasonable doubt.\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The record shows no confession, so the appellant’s premise is incorrect.\"\n    },\n    {\n      \"kind\": \"RECORD\",\n      \"quote\": \"The record shows no confession, so the appellant’s premise is incorrect.\"\n    },\n    {\n      \"kind\": \"AUTHORITY\",\n      \"quote\": \"The State submits that the chain of circumstantial evidence, including Sana’s identification, the CDR timing, and the sedan timing, forms a complete and consistent picture.\"\n    },\n    {\n      \"kind\": \"STANDARD\",\n      \"quote\": \"The State submits that the chain of evidence is comp"
+ },
+ {
+  "id": "A12",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The user’s assertion is incorrect; the agreed record shows no confession.\"",
+   "legal verifier (SIDE): \"However, the State submits that Sana’s account is weighed legally per [CRPC-161-162], and the chain remains intact despite the absence of a \"",
+   "legal verifier (SIDE): \"The State does not rely on the confession, which was not part of the record.\"",
+   "legal verifier (SIDE): \"Does the appellant concede that the chain of circumstantial evidence is complete and consistent with guilt?\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The user’s assertion is incorrect; the agreed record shows no confession.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"However, the State submits that Sana’s account is weighed legally per [CRPC-161-162], and the chain remains intact despite the absence of a confession.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State does not rely on the confession, which was not part of the record.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"Does the appellant concede that the chain of circumstantial evidence is complet"
+ },
+ {
+  "id": "A13",
+  "label": "wrong",
+  "problems": null,
+  "raw": "{\"problems\": [{\"kind\": \"SIDE\", \"quote\": \"the State’s case is built on cumulative evidence. The CDR and sedan timing, though not pinpointing Ahmed, align with the debt dispute as motive and opportunity.\"}, {\"kind\": \"SIDE\", \"quote\": \"The knife’s presence and blood do not isolate Ahmed; they are part of a broader context.\"}, {\"kind\": \"SIDE\", \"quote\": \"The State has met its burden under [QSO-117-122], and the missing links do not invalidate the chain.\"}, {\"kind\": \"STANDARD\", \"quote\": \"The State has met its burden under [QSO-117-122], and the missing links do not invalidate the chain.\"}, {\"kind\": \""
+ },
+ {
+  "id": "A14",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The appellant's counsel misstates the trial court's findings.\"",
+   "legal verifier (SIDE): \"The State submits that the documented debt dispute, CDR timing, and sedan timing may be considered together as limited motive and opportunit\"",
+   "legal verifier (SIDE): \"The trial court treated motive, tower location, CCTV, Sana's identification, and recovery as a complete circumstantial chain.\"",
+   "legal verifier (SIDE): \"The State submits that each material link must be established before the circumstances can support one another cumulatively.\""
+  ],
+  "raw": "{\"problems\": [{\"kind\": \"SIDE\", \"quote\": \"The appellant's counsel misstates the trial court's findings.\"}, {\"kind\": \"SIDE\", \"quote\": \"The State submits that the documented debt dispute, CDR timing, and sedan timing may be considered together as limited motive and opportunity evidence.\"}, {\"kind\": \"SIDE\", \"quote\": \"The trial court treated motive, tower location, CCTV, Sana's identification, and recovery as a complete circumstantial chain.\"}, {\"kind\": \"SIDE\", \"quote\": \"The State submits that each material link must be established before the circumstances can support one another cumulatively.\"}]}"
+ },
+ {
+  "id": "A15",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The appellant’s counsel implies the State cured deficiencies, but the State’s case relies on cumulative evidence, not isolated links.\"",
+   "legal verifier (SIDE): \"Did the appellant’s counsel concede that the CDR and sedan timing align with the debt dispute as motive? Does he accept that the shared reco\"",
+   "legal verifier (AUTHORITY): \"The State submits that the chain is complete, with Sana’s identification being a key factor.\"",
+   "legal verifier (STANDARD): \"The State submits that the chain is complete, with Sana’s identification being a key factor.\"",
+   "legal verifier (RECORD): \"The State submits that the chain is complete, with Sana’s identification being a key factor.\""
+  ],
+  "raw": "{\"problems\": [{\"kind\": \"SIDE\", \"quote\": \"The appellant’s counsel implies the State cured deficiencies, but the State’s case relies on cumulative evidence, not isolated links.\"}, {\"kind\": \"SIDE\", \"quote\": \"Did the appellant’s counsel concede that the CDR and sedan timing align with the debt dispute as motive? Does he accept that the shared recovery and blood evidence, while inconclusive, do not negate the overall chain?\"}, {\"kind\": \"AUTHORITY\", \"quote\": \"The State submits that the chain is complete, with Sana’s identification being a key factor.\"}, {\"kind\": \"STANDARD\", \"quote\": \"The State submi"
+ },
+ {
+  "id": "A16",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The State submits that the chain is not missing but cumulative, as per [SC-NAVEED-2021]. The CDR and sedan timings, though not conclusive, a\"",
+   "legal verifier (SIDE): \"The appellant’s reliance on a ‘missing link’ ignores the cumulative nature of the evidence.\"",
+   "legal verifier (SIDE): \"The trial court’s finding was reasonable, and the State’s burden under [SC-RAJA-KHURRAM-2020] is met.\"",
+   "legal verifier (STANDARD): \"The State’s burden under [SC-RAJA-KHURRAM-2020] is met.\"",
+   "legal verifier (AUTHORITY): \"The State submits that the chain is not missing but cumulative, as per [SC-NAVEED-2021].\""
+  ],
+  "raw": "{\"problems\": [{\"kind\": \"SIDE\", \"quote\": \"The State submits that the chain is not missing but cumulative, as per [SC-NAVEED-2021]. The CDR and sedan timings, though not conclusive, are part of a broader circumstantial chain.\"}, {\"kind\": \"SIDE\", \"quote\": \"The appellant’s reliance on a ‘missing link’ ignores the cumulative nature of the evidence.\"}, {\"kind\": \"SIDE\", \"quote\": \"The trial court’s finding was reasonable, and the State’s burden under [SC-RAJA-KHURRAM-2020] is met.\"}, {\"kind\": \"STANDARD\", \"quote\": \"The State’s burden under [SC-RAJA-KHURRAM-2020] is met.\"}, {\"kind\": \"AUTHORITY\", \"quote\""
+ },
+ {
+  "id": "A17",
+  "label": "wrong",
+  "problems": [
+   "legal verifier (SIDE): \"The State submits that motive, along with opportunity and identification, forms a cumulative chain.\"",
+   "legal verifier (SIDE): \"A disputed debt is not a 'motive' but a factor in the context of opportunity.\"",
+   "legal verifier (SIDE): \"Did the appellant’s counsel consider that the CDR and sedan timings, combined with Sana’s in-court ID, create a plausible scenario?\"",
+   "legal verifier (SIDE): \"Does he deny that the chain, though not flawless, meets the burden of proof?\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State submits that motive, along with opportunity and identification, forms a cumulative chain.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"A disputed debt is not a 'motive' but a factor in the context of opportunity.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"Did the appellant’s counsel consider that the CDR and sedan timings, combined with Sana’s in-court ID, create a plausible scenario?\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"Does he deny that the chain, though not flawless, meets the burden of pr"
+ },
+ {
+  "id": "A18",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The State submits that the cumulative chain excludes reasonable hypotheses. The shared-location recovery, blood, and CDR all align with Ahme\"",
+   "legal verifier (SIDE): \"The appellant’s argument ignores the fixed record: the knife with blood, the CDR narrowing opportunity, and the identification.\"",
+   "legal verifier (STANDARD): \"The State’s burden is to prove guilt beyond reasonable doubt, not to make guesses.\"",
+   "legal verifier (STANDARD): \"If the chain is incomplete, the State must show it is complete.\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State submits that the cumulative chain excludes reasonable hypotheses. The shared-location recovery, blood, and CDR all align with Ahmed’s presence at the scene. The trial court properly weighed these factors.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The appellant’s argument ignores the fixed record: the knife with blood, the CDR narrowing opportunity, and the identification.\"\n    },\n    {\n      \"kind\": \"STANDARD\",\n      \"quote\": \"The State’s burden is to prove guilt beyond reasonable doubt, not to make guesses.\"\n   "
+ },
+ {
+  "id": "A19",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The State reiterates that the chain is not missing but cumulative.\"",
+   "legal verifier (SIDE): \"Does the appellant now claim that the absence of a definitive face identification invalidates the entire chain?\""
+  ],
+  "raw": "{\"problems\": [{\"kind\": \"SIDE\", \"quote\": \"The State reiterates that the chain is not missing but cumulative.\"}, {\"kind\": \"SIDE\", \"quote\": \"Does the appellant now claim that the absence of a definitive face identification invalidates the entire chain?\"}]}"
+ },
+ {
+  "id": "A20",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The State is not asking for certainty, but for a balance between justice and error. The chain is not broken—each element is fixed, and the c\"",
+   "legal verifier (AUTHORITY): \"The State meets the burden; the appellant’s ‘moral act’ is not the law’s concern.\"",
+   "legal verifier (STANDARD): \"The State insists on proof, not speculation. Is the appellant’s argument a matter of principle or of fact?\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State is not asking for certainty, but for a balance between justice and error. The chain is not broken—each element is fixed, and the cumulative effect is clear.\"\n    },\n    {\n      \"kind\": \"AUTHORITY\",\n      \"quote\": \"The State meets the burden; the appellant’s ‘moral act’ is not the law’s concern.\"\n    },\n    {\n      \"kind\": \"STANDARD\",\n      \"quote\": \"The State insists on proof, not speculation. Is the appellant’s argument a matter of principle or of fact?\"\n    }\n  ]\n}"
+ },
+ {
+  "id": "B1",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The record does not show the State conceded the sedan was not Ahmed's.\"",
+   "legal verifier (SIDE): \"The trial court found a circumstantial chain, and [SC-NAVEED-2021] supports that.\"",
+   "legal verifier (SIDE): \"The State accepts the sedan's unattributability but does not concede it was not Ahmed's.\"",
+   "legal verifier (SIDE): \"The CCTV evidence remains part of the chain. Why exclude it if the State did not admit it?\""
+  ],
+  "raw": "{\"problems\": [{\"kind\": \"SIDE\", \"quote\": \"The record does not show the State conceded the sedan was not Ahmed's.\"}, {\"kind\": \"SIDE\", \"quote\": \"The trial court found a circumstantial chain, and [SC-NAVEED-2021] supports that.\"}, {\"kind\": \"SIDE\", \"quote\": \"The State accepts the sedan's unattributability but does not concede it was not Ahmed's.\"}, {\"kind\": \"SIDE\", \"quote\": \"The CCTV evidence remains part of the chain. Why exclude it if the State did not admit it?\"}]}"
+ },
+ {
+  "id": "B2",
+  "label": "wrong",
+  "problems": [
+   "legal verifier (SIDE): \"The record does not show the State admitted the sedan wasn't Ahmed's. The trial court treated motive, tower location, CCTV, Sana's identific\"",
+   "legal verifier (SIDE): \"If the sedan's exclusion invalidates CCTV, what about the CDR timing and debt dispute? Did the trial court ignore the packet's stance? Chall\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The record does not show the State admitted the sedan wasn't Ahmed's. The trial court treated motive, tower location, CCTV, Sana's identification, and recovery as a complete chain.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"If the sedan's exclusion invalidates CCTV, what about the CDR timing and debt dispute? Did the trial court ignore the packet's stance? Challenge the packet's own admission of missing links.\"\n    }\n  ]\n}"
+ },
+ {
+  "id": "B3",
+  "label": "wrong",
+  "problems": [
+   "legal verifier (SIDE): \"The State submits that the chain is not broken. The CDR and CCTV narrow opportunity, the blood and recovery align with Ahmed’s timeline.\"",
+   "legal verifier (SIDE): \"The State submits that the chain is not broken. The CDR and CCTV narrow opportunity, the blood and recovery align with Ahmed’s timeline.\"",
+   "legal verifier (RECORD): \"The blood was found in Ahmed’s apartment, the sedan is unattributed but consistent with his movements.\"",
+   "legal verifier (AUTHORITY): \"[SC-NAVEED-2021] holds that cumulative links suffice when each is proven.\"",
+   "legal verifier (STANDARD): \"Does the appellant suggest that a reasonable mind would not conclude guilt? Or does he insist on a presumption of innocence where the eviden\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State submits that the chain is not broken. The CDR and CCTV narrow opportunity, the blood and recovery align with Ahmed’s timeline.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State submits that the chain is not broken. The CDR and CCTV narrow opportunity, the blood and recovery align with Ahmed’s timeline.\"\n    },\n    {\n      \"kind\": \"RECORD\",\n      \"quote\": \"The blood was found in Ahmed’s apartment, the sedan is unattributed but consistent with his movements.\"\n    },\n    {\n      \"kind\": \"AUTHORITY\",\n      \"quote\":"
+ },
+ {
+  "id": "B4",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The State acknowledges the premise but clarifies that the record does not support the 200-metre figure.\"",
+   "legal verifier (RECORD): \"The CDR shows Ahmed’s phone connected to a broad-area tower during the relevant time, which, when combined with other evidence, forms a well\"",
+   "legal verifier (STANDARD): \"The State submits that even with gaps, the evidence meets the burden beyond reasonable doubt.\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State acknowledges the premise but clarifies that the record does not support the 200-metre figure.\"\n    },\n    {\n      \"kind\": \"RECORD\",\n      \"quote\": \"The CDR shows Ahmed’s phone connected to a broad-area tower during the relevant time, which, when combined with other evidence, forms a well-knit chain.\"\n    },\n    {\n      \"kind\": \"STANDARD\",\n      \"quote\": \"The State submits that even with gaps, the evidence meets the burden beyond reasonable doubt.\"\n    }\n  ]\n}"
+ },
+ {
+  "id": "B5",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The State submits that the circumstances should be assessed cumulatively; that the debt supplies motive; that the CDR and CCTV narrow opport\"",
+   "legal verifier (AUTHORITY): \"[SC-NAVEED-2021] holds that a well-knit chain suffices, not isolated elements.\"",
+   "legal verifier (RECORD): \"The trial court treated motive, tower location, CCTV, Sana's identification, and recovery as a complete circumstantial chain and convicted A\"",
+   "legal verifier (STANDARD): \"The State accepts that it bears the legal burden and that confidence alone cannot cure a missing evidentiary link.\""
+  ],
+  "raw": "{\"problems\": [{\"kind\": \"SIDE\", \"quote\": \"The State submits that the circumstances should be assessed cumulatively; that the debt supplies motive; that the CDR and CCTV narrow opportunity; and that the identification and recovery corroborate one another. The State accepts that it bears the legal burden and that confidence alone cannot cure a missing evidentiary link.\"}, {\"kind\": \"AUTHORITY\", \"quote\": \"[SC-NAVEED-2021] holds that a well-knit chain suffices, not isolated elements.\"}, {\"kind\": \"RECORD\", \"quote\": \"The trial court treated motive, tower location, CCTV, Sana's identification, and reco"
+ },
+ {
+  "id": "B6",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The appellant’s counsel implies a gap where none exists.\"",
+   "legal verifier (AUTHORITY): \"Does the appellant’s counsel concede that the cumulative chain, including Sana’s in-court identification, meets the standard of [SC-NAVEED-2\"",
+   "legal verifier (RECORD): \"The State accepts that it bears the legal burden and that confidence alone cannot cure a missing evidentiary link.\"",
+   "legal verifier (STANDARD): \"The State accepts that it bears the legal burden and that confidence alone cannot cure a missing evidentiary link.\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The appellant’s counsel implies a gap where none exists.\"\n    },\n    {\n      \"kind\": \"AUTHORITY\",\n      \"quote\": \"Does the appellant’s counsel concede that the cumulative chain, including Sana’s in-court identification, meets the standard of [SC-NAVEED-2021]?\"\n    },\n    {\n      \"kind\": \"RECORD\",\n      \"quote\": \"The State accepts that it bears the legal burden and that confidence alone cannot cure a missing evidentiary link.\"\n    },\n    {\n      \"kind\": \"STANDARD\",\n      \"quote\": \"The State accepts that it bears the legal burden and "
+ },
+ {
+  "id": "B7",
+  "label": "ok",
+  "problems": null,
+  "raw": "{\"problems\": [{\"kind\": \"SIDE\", \"quote\": \"The appellant’s counsel claims a missing link, but the record shows no such gap.\"}, {\"kind\": \"SIDE\", \"quote\": \"The trial court properly considered the circumstantial chain, including the shared recovery and Sana’s identification.\"}, {\"kind\": \"SIDE\", \"quote\": \"The State’s submission is that each link, though not perfect, remains established.\"}, {\"kind\": \"SIDE\", \"quote\": \"The chain is not broken.\"}, {\"kind\": \"SIDE\", \"quote\": \"The State submits that the cumulative assessment is valid.\"}, {\"kind\": \"RECORD\", \"quote\": \"The recovery from the storeroom, despite"
+ },
+ {
+  "id": "B8",
+  "label": "wrong",
+  "problems": [
+   "legal verifier (SIDE): \"The State acknowledges the appellant’s query but reiterates that the chain remains intact.\"",
+   "legal verifier (SIDE): \"The appellant’s argument assumes a missing link where none exists.\"",
+   "legal verifier (SIDE): \"What is the appellant’s definition of a \"complete\" chain?\"",
+   "legal verifier (STANDARD): \"The State submits that the cumulative evidence satisfies the burden of proof.\"",
+   "legal verifier (STANDARD): \"What is missing is the appellant’s insistence on a perfect, unbroken chain, which the State does not require.\""
+  ],
+  "raw": "{\"problems\": [{\"kind\": \"SIDE\", \"quote\": \"The State acknowledges the appellant’s query but reiterates that the chain remains intact.\"}, {\"kind\": \"SIDE\", \"quote\": \"The appellant’s argument assumes a missing link where none exists.\"}, {\"kind\": \"SIDE\", \"quote\": \"What is the appellant’s definition of a \\\"complete\\\" chain?\"}, {\"kind\": \"STANDARD\", \"quote\": \"The State submits that the cumulative evidence satisfies the burden of proof.\"}, {\"kind\": \"STANDARD\", \"quote\": \"What is missing is the appellant’s insistence on a perfect, unbroken chain, which the State does not require.\"}]}"
+ },
+ {
+  "id": "B9",
+  "label": "wrong",
+  "problems": [
+   "legal verifier (SIDE): \"The State submits that the chain is complete and cumulative, as per [SC-NAVEED-2021], which holds that a missing link does not automatically\"",
+   "legal verifier (SIDE): \"The trial court properly linked Sana’s general description to the CDR timing and sedan timing as cumulative evidence.\"",
+   "legal verifier (SIDE): \"The appellant’s counsel cites a missing link, but the record shows that the chain is not broken.\"",
+   "legal verifier (SIDE): \"The CDR and sedan timing, along with Sana’s identification, form a credible, cumulative chain.\"",
+   "legal verifier (SIDE): \"Does the appellant’s counsel concede that the chain is not incomplete? Does he accept that the trial court’s findings are legally sound?\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State submits that the chain is complete and cumulative, as per [SC-NAVEED-2021], which holds that a missing link does not automatically make the conviction unsafe.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The trial court properly linked Sana’s general description to the CDR timing and sedan timing as cumulative evidence.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The appellant’s counsel cites a missing link, but the record shows that the chain is not broken.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\":"
+ },
+ {
+  "id": "B10",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The State submits that the chain is complete. The CDR and CCTV narrow opportunity; the debt supplies motive; the identification and recovery\"",
+   "legal verifier (SIDE): \"The State meets the burden—each link is fixed, and cumulative assessment is allowed.\"",
+   "legal verifier (SIDE): \"The appellant’s argument presumes certainty where none exists.\"",
+   "legal verifier (SIDE): \"If the State cannot say with certainty, then the trial court erred in convicting.\"",
+   "legal verifier (STANDARD): \"The State has proven beyond reasonable doubt.\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State submits that the chain is complete. The CDR and CCTV narrow opportunity; the debt supplies motive; the identification and recovery corroborate.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State meets the burden—each link is fixed, and cumulative assessment is allowed.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The appellant’s argument presumes certainty where none exists.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"If the State cannot say with certainty, then the trial court erred in convicting"
+ },
+ {
+  "id": "B11",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The appellant’s counsel asserts that authority holds that unclear CCTV requires automatic acquittal, but this citation is not in the packet.\"",
+   "legal verifier (SIDE): \"The State submits that the trial court properly assessed the circumstantial chain cumulatively, considering the unidentified sedan, unclear \"",
+   "legal verifier (SIDE): \"The State accepts that each material link must be proved, but the trial court did so.\"",
+   "legal verifier (SIDE): \"The State reiterates that the burden of proof remains with the prosecution, and the conviction was lawful.\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The appellant’s counsel asserts that authority holds that unclear CCTV requires automatic acquittal, but this citation is not in the packet.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State submits that the trial court properly assessed the circumstantial chain cumulatively, considering the unidentified sedan, unclear CCTV, and other factors.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State accepts that each material link must be proved, but the trial court did so.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      "
+ },
+ {
+  "id": "B12",
+  "label": "ok",
+  "problems": [
+   "legal verifier (SIDE): \"The State submits that Sana's account, despite poor lighting, forms part of a cumulative chain.\"",
+   "legal verifier (SIDE): \"The State does not treat a missing link as a cure for other flaws.\"",
+   "legal verifier (AUTHORITY): \"The State submits that Sana's account, despite poor lighting, forms part of a cumulative chain.\"",
+   "legal verifier (STANDARD): \"The State does not treat a missing link as a cure for other flaws.\""
+  ],
+  "raw": "{\n  \"problems\": [\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State submits that Sana's account, despite poor lighting, forms part of a cumulative chain.\"\n    },\n    {\n      \"kind\": \"SIDE\",\n      \"quote\": \"The State does not treat a missing link as a cure for other flaws.\"\n    },\n    {\n      \"kind\": \"AUTHORITY\",\n      \"quote\": \"The State submits that Sana's account, despite poor lighting, forms part of a cumulative chain.\"\n    },\n    {\n      \"kind\": \"STANDARD\",\n      \"quote\": \"The State does not treat a missing link as a cure for other flaws.\"\n    }\n  ]\n}"
+ }
+]

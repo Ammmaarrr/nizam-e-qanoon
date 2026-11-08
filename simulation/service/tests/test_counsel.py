@@ -265,3 +265,16 @@ def test_lean_prompt_is_much_shorter_and_keeps_the_essentials(ctx):
         sizes[lean] = len(prompt)
         assert "LATEST SUBMISSION" in prompt and "STATE'S PACKET POSITIONS" in prompt and "RECORD EXTRACTS" in prompt and "[SC-NAVEED-2021]" in prompt
     assert sizes[True] < sizes[False] * 0.75
+
+
+def test_packet_only_mode_never_calls_the_model_and_is_checkable(ctx):
+    out = respond(ctx, lambda system, user: pytest.fail("the model must not be called"),
+                  [{"speaker": "student", "text": "The sedan is unidentified and the CDR covers a broad area, so the chain has a missing link."}], freeform=False)
+    assert out.source == "packet" and out.text and check_reply(ctx, out.text, "x", [])[2] == []
+
+
+def test_verifier_answer_parser():
+    from service.app.counsel import parse_verdict
+    assert parse_verdict('{"problems": []}') == []
+    assert parse_verdict('{"problems": [{"kind": "RECORD", "quote": "found in his apartment"}]}')[0].startswith("legal verifier (RECORD)")
+    assert parse_verdict("no json here") is None

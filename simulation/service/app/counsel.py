@@ -63,13 +63,27 @@ def wrong_side(text: str) -> str | None:
         direct = SIDE_DIRECT.search(sentence)
         if direct:
             return direct.group(0)
-        assertion = SIDE_ASSERTION.search(sentence)
-        if assertion and not ATTRIBUTION.search(sentence) and not sentence.rstrip().endswith("?"):
-            return assertion.group(0)
+        if sentence.rstrip().endswith("?"):
+            continue
+        # judged clause by clause: "You imply X, yet even then the missing links remain" is the State speaking in its second clause
+        for clause in re.split(r"[;\u2014\u2013]|\b(?:yet|but|however)\b", sentence):
+            assertion = SIDE_ASSERTION.search(clause)
+            if assertion and not ATTRIBUTION.search(clause):
+                return assertion.group(0)
     return None
 
 
 MUDDLES = (
+    (re.compile(r"\bmissing\s+links?\s+(?:do|does|did|would|will|can)\s+not\s+(?:invalidate|negate|defeat|matter|undermine|break)\b", re.I),
+     "says missing links do not matter; the State's position is that every material link is established"),
+    (re.compile(r"\bneed\s+not\s+(?:prove|establish|show)\b[^.?!]{0,50}\b(?:every|each|all)\b|\bcredible\s+inference\b|\bneed\s+not\s+be\s+perfect\b|\b(?:secondary|minor)\s+links?\b|"
+                r"\bevery\s+material\s+link[^.?!]{0,40}\bmisplaced\b|\bnot\s+every\s+(?:link|detail)\b", re.I),
+     "lowers the standard for a circumstantial chain; every material link must be established"),
+    (re.compile(r"\bthe\s+user\b", re.I), "calls the appellant's counsel 'the user'; say 'the appellant's counsel'"),
+    (re.compile(r"\[SC-ASIA-BIBI-2019\][^.?!]{0,100}\b(?:met|cured|satisfied|overcome)\b|\breasonable\s+doubt\s+is\s+(?:met|cured|satisfied|overcome)\b", re.I),
+     "misdescribes the reasonable-doubt authority; it says a single circumstance creating reasonable doubt benefits the accused"),
+    (re.compile(r"\bCCTV\s+(?:was|is)\s+not\s+unclear\b|\b(?:concedes?|admits?|accepts?)\b[^.?!]{0,40}\bsedan(?:'s|\u2019s)?\s+identity\b|\bnon-existent\b|\bdoes\s+not\s+exist\b", re.I),
+     "misstates the record (the sedan is unidentified, the CCTV unclear) or claims an authority does not exist (say only that it is not in the packet)"),
     (re.compile(r"\[[A-Z][A-Z0-9-]+\][^.?!]{0,40}\b(?:does|do|did)\s+not\s+apply\b|\bnot\s+(?:a\s+)?(?:binding|governing)\b[^.?!]{0,30}\[[A-Z]", re.I),
      "denies that a packet authority governs; accept its rule and argue it is satisfied on this record"),
     (re.compile(r"\b(?:stand|stands)\s+on\s+(?:its|their|his|her)\s+own\b|\bnot\s+rely\s+on\s+each\s+other\b|\bindependently\s+(?:sufficient|proves?)\b", re.I),
@@ -376,6 +390,42 @@ def translate_protected(translate: Callable[[str], str], text: str) -> str | Non
     return result if is_urdu(MARKER.sub("", result)) else None
 
 
+
+# ---------------------------------------------------------------- verifier (optional second model pass)
+VERIFIER_SYSTEM = (
+    "You are a strict legal fact-checker for a practice court. You are given the agreed record, the authorities with the exact proposition each stands for, "
+    "and a draft reply by STATE counsel (who defends the conviction). List every problem of these four kinds and nothing else:\n"
+    "1 SIDE: the draft says, as the State's own position, that the chain is incomplete, that links are missing, or that the conviction is unsafe, or it tells the appellant's counsel to challenge the State's own position.\n"
+    "2 AUTHORITY: the draft says an authority holds something that differs from, or contradicts, the proposition listed for it.\n"
+    "3 RECORD: the draft states a fact about the case that is not in the record or contradicts it (where an item was found, what the CCTV shows, what the blood was matched to, who identified whom).\n"
+    "4 STANDARD: the draft says the State need not prove every link, that a perfect or complete chain is not required, or that the burden is lower than proof beyond reasonable doubt.\n"
+    'Answer with JSON only: {"problems": [{"kind": "SIDE|AUTHORITY|RECORD|STANDARD", "quote": "<the words from the draft>"}]}. If the draft has none of these problems answer {"problems": []}.'
+)
+
+
+def verifier_prompt(ctx: CounselContext, reply: str) -> tuple[str, str]:
+    record = "\n".join(f"- ({c.reference_id}) {c.text}" for c in ctx.rag.chunks if c.reference_id.startswith(("record.", "case.")))
+    auth = "\n".join(f"- [{a_id}] {a['title']}: {a['proposition']}" for a_id, a in ctx.packet.authorities.items())
+    return VERIFIER_SYSTEM, f"AGREED RECORD:\n{record}\n\nAUTHORITIES (exact propositions):\n{auth}\n\nDRAFT REPLY BY STATE COUNSEL:\n{reply}\n\nList the problems as JSON."
+
+
+def parse_verdict(raw: str) -> list[str] | None:
+    """The problems a verifier reported, [] if it found none, None if its answer could not be read (then the draft is not blocked on it)."""
+    import json as _json
+    match = re.search(r"\{.*\}", raw, re.S)
+    if not match:
+        return None
+    try:
+        problems = _json.loads(match.group(0)).get("problems", [])
+    except (ValueError, AttributeError):
+        return None
+    out = []
+    for item in problems if isinstance(problems, list) else []:
+        if isinstance(item, dict) and item.get("quote"):
+            out.append(f"legal verifier ({item.get('kind', '?')}): \"{str(item['quote'])[:140]}\"")
+    return out
+
+
 # ---------------------------------------------------------------- pipeline
 @dataclass
 class _Plan:
@@ -430,10 +480,19 @@ def _fallback(ctx: CounselContext, plan: _Plan, history: list[list[str]], attemp
     return _finish(plan, CounselReply(text, ids, "fallback", attempts, history, [c.reference_id for c in plan.chunks], [a.prompt for a in plan.alerts], rejected), translate)
 
 
-def respond(ctx: CounselContext, generate: Generate, transcript: list[dict], max_attempts: int = 3, translate: Callable[[str], str] | None = None) -> CounselReply:
+def _packet_only(ctx: CounselContext, plan: _Plan, translate=None) -> CounselReply:
+    """No model text at all: the alerts, the packet's own State argument closest to the submission, and a pointed question. Fully grounded, less fluent."""
+    reply = _fallback(ctx, plan, [], 0, [], translate)
+    reply.source = "packet"
+    return reply
+
+
+def respond(ctx: CounselContext, generate: Generate, transcript: list[dict], max_attempts: int = 3, translate: Callable[[str], str] | None = None, freeform: bool = True) -> CounselReply:
     plan = _plan(ctx, transcript, translate)
     if isinstance(plan, CounselReply):
         return plan
+    if not freeform:
+        return _packet_only(ctx, plan, translate)
     history: list[list[str]] = []
     rejected: list[str] = []
     feedback: list[str] | None = None
@@ -445,11 +504,13 @@ def respond(ctx: CounselContext, generate: Generate, transcript: list[dict], max
     return _fallback(ctx, plan, history, max_attempts, rejected, translate)
 
 
-async def arespond(ctx: CounselContext, generate: Callable[[str, str], Awaitable[str]], transcript: list[dict], max_attempts: int = 3, translate: Callable[[str], str] | None = None) -> CounselReply:
+async def arespond(ctx: CounselContext, generate: Callable[[str, str], Awaitable[str]], transcript: list[dict], max_attempts: int = 3, translate: Callable[[str], str] | None = None, freeform: bool = True) -> CounselReply:
     """respond() for an async model client (the service's LLMClient). `translate` is a sync English->Urdu callable (see translate.py)."""
     plan = _plan(ctx, transcript, translate)
     if isinstance(plan, CounselReply):
         return plan
+    if not freeform:
+        return _packet_only(ctx, plan, translate)
     history: list[list[str]] = []
     rejected: list[str] = []
     feedback: list[str] | None = None

@@ -317,3 +317,13 @@ detail" and "establish a credible inference" (Naveed Asghar requires a complete,
 one calls the other links "secondary" and says "every material link ... is misplaced"; one says the CCTV "was not unclear" and calls the appellant's counsel "the user"; one says Naveed Asghar holds that a chain
 "need not be perfect". So "0 muddles" after the earlier checks meant the checks were blind to these, not that the arguments were sound. Free-form legal argument from a 4B model is not reliable enough to
 present as correct law without a verifier or a human reviewer; the safe use today is as a practice opponent whose output a reviewer or the student is told not to trust on points of law.
+
+**Legal checks, a verifier experiment, and the safe modes (2026-11-08, late).** (1) Each failure from the 20-reply review became a check (`MUDDLES`, clause-level side check; regression set in
+`test_counsel_legal_review.py`). Applied after the fact they flag 8 of 28 replies from the previous run; in the loop they double the retry rate (14 vs 7 of 36), fallbacks unchanged (2 of 36). A fresh read of
+12 replies after the fix still found **4 of 12 (33%) substantively wrong**, in new ways (the knife "found in Ahmed's apartment", "[SC-NAVEED-2021] holds that a missing link does not automatically make the conviction
+unsafe", "a perfect, unbroken chain, which the State does not require", "challenge the packet's own admission of missing links"). Pattern checks cannot keep up with that.
+(2) A model-based verifier was tried on the 32 hand-labelled replies (`legal_benchmark.json`, `kaggle/run_verifier_benchmark_kaggle.py`, `score_verifier.py`): Qwen3-4B catches 10 of 11 wrong replies but flags
+19 of 21 sound ones (precision 34%, 90% false rejections), so it is **not** wired in (the prompt/parser stay in `counsel.py` as an experiment). A bigger model as verifier is untested.
+(3) What shipped instead: `notice` on every counsel response ("NOT verified by a lawyer ... can be wrong"), and `NQ_COUNSEL_FREEFORM=0`, a packet-only mode (`source: "packet"`) that never calls the model and
+answers only with packet-authored State arguments (fully grounded, less fluent). 242 simulation tests pass. Bottom line: free-form legal argument from a 4B model is a practice-opponent feature, not a source of correct
+law; use the packet-only mode where correctness matters, and have a lawyer review before anyone relies on it.

@@ -67,3 +67,17 @@ def test_counsel_endpoint_reports_an_unavailable_model():
 def test_counsel_endpoint_rejects_an_unknown_case():
     with TestClient(create_app(llm_client=FakeClient([GOOD]))) as client:
         assert client.post("/session/counsel", json={"case_id": "nope", "transcript": [{"speaker": "student", "text": "The CDR covers a broad area."}]}).status_code == 404
+
+
+def test_counsel_response_always_carries_the_unverified_law_notice():
+    with TestClient(create_app(llm_client=FakeClient([GOOD]))) as client:
+        body = client.post("/session/counsel", json=turn("The CDR covers a broad area and the sedan is unidentified, so the chain has a missing link.")).json()
+    assert "NOT verified by a lawyer" in body["notice"]
+
+
+def test_freeform_off_returns_packet_text_without_calling_the_model(monkeypatch):
+    monkeypatch.setenv("NQ_COUNSEL_FREEFORM", "0")
+    fake = FakeClient([])
+    with TestClient(create_app(llm_client=fake)) as client:
+        body = client.post("/session/counsel", json=turn("The CDR covers a broad area and the sedan is unidentified, so the chain has a missing link.")).json()
+    assert body["source"] == "packet" and fake.calls == []
