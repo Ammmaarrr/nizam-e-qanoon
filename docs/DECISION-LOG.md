@@ -5533,6 +5533,35 @@ Area: L1 corpus · Status: standing (closes two of the D-080 "what remains" item
 
 These were found and deliberately left open. Each will become an entry when it is decided.
 
+- **The Limitation Act 1908's First Schedule is mis-segmented in the federal copy (found 27 Nov in D-184; scoped
+  28 Nov).** This supersedes D-184's "renders s. 159": the defect is deeper than a label.
+  - **What is wrong in doc 4237:**
+    - The heading "THE FIRST SCHEDULE" (p14) opens nothing. Its Articles were cut as body sections and its Parts as
+      body Parts.
+    - Its continuation headings ("Twelve Years—contd.", "Sixty Years—") became seven more Parts.
+    - The Second and Third Schedules hang under one of those Parts. Article 4 has no unit.
+    - Section 32 holds the schedule heading, a footnote and the table's first row.
+    - **The third column ("time from which period begins to run") is shifted by one row throughout.** For example,
+      Article 17 (land acquired) ends with Article 18's "The date of the refusal to complete". The PDF reads each
+      row's last cell before the next row's number.
+    - The table header repeated on every page leaks into the Articles.
+  - **What does not fix it:** today's segmenter rebuilds the same tree under the pinned and default profiles.
+    `unreleased-v5` opens the Schedule and its Parts, but keeps the shifted cells, the leaked headers and the
+    duplicated Parts.
+  - **Why it matters:** judgments cite this copy 4,421 times, 2,399 of them into the Schedule. The reader shows a
+    wrong starting point beside the right Article, which is docs/13's first-order harm (a missed limitation period).
+  - **The Punjab copy (doc 4006)** has the Schedule and reads Articles 17–19 correctly. But its Articles sit under
+    the wrong Part (Part III, not IV), some cells are missing (Article 16's period and start), and its Articles are
+    kind `clause`.
+  - **Recommendation:** a repair slice per copy, under the released-document repair route (hold, readings, replay
+    with an approved release change, tree diff, then the full post-replay sequence, chunks, both embedding spaces, link
+    tables, the judgment relink, privacy and the golden rebuild).
+    - The readings: `source_reviewed_grid_rows` (one per Article: printed label, parent Part and cells in column order,
+      as for doc 4058's 553 tariff rows); the Schedule opener (`reviewed_division_unit_opener`); and the repeated
+      header and "contd." lines as apparatus.
+    - Each row is read against the page image. The structured `limitation_article` table stays expert double-entry
+      (docs/03b §4); this repair only makes the law's own text right.
+
 - **Urdu and Roman Urdu precedent questions miss (D-133; D-137 measured the statute gloss here, no gain).**
   Recommendation: embed the judgment chunks in the 8B GPU space (D-099's route, which took statute Urdu r@50 to 1.0)
   and measure on dev.
