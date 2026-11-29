@@ -1,0 +1,149 @@
+"""G1c, the INV-3 record and its replay (docs/05 §1.1, §10; D-194).
+
+    run_id = record(req, outcome, rendered, retrieval=retrieval_of(context))     # Draft | GenerationFailure
+    again  = replay(request_id)                                                   # -> Replayed
+
+A run stores the request, scope and retrieval decision, the whole packet (texts included), the compiled prompt by
+its sha256, the provider's raw reply, every claim as written with its support, and every verdict in order. It is
+sealed by `record_sha256` over all of it (tamper evidence; the rows are append-only, migration 0151).
+
+Anonymous mode keeps nothing (docs/05 §10.1, docs/11): `record()` refuses an anonymous request with PermissionError.
+That refusal is the proof; L6's anonymous container also binds no recorder.
+
+Replay returns the STORED reply, never a new one (docs/05 §1.1). It rebuilds the packet and the prompt from the
+store, proves both digests, and runs the stored reply back through T0, the renderer and T1. A replay that does not
+reproduce the stored claims and verdicts is a defect, reported field by field.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass
+
+from nizam.generation import t1
+from nizam.generation.contracts import (SCHEMA_VERSION, Draft, GenerationFailure, GenerationRequest,
+                                        ProviderCompletion, ProviderRequest)
+from nizam.generation.draft import propose
+from nizam.generation.packet import from_record, to_record
+from nizam.generation.prompt import POLICY_VERSION, compile_prompt
+from nizam.generation.providers.fake import ReplayProvider, request_key
+from nizam.generation.render import RenderedDraft, render
+
+PIPELINE = dict(schema=SCHEMA_VERSION, policy=POLICY_VERSION, t0="nizam.t0/1", render="nizam.render/1",
+                t1="nizam.t1/1")
+
+
+def _sha(obj) -> str:
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False, default=str).encode("utf-8")).hexdigest()
+
+
+def retrieval_of(context) -> dict:
+    """what L3 decided, from a GroundingContext: the gate, the bundle with scores, the mode (INV-3)"""
+    return dict(gate=context.gate, confidence=context.confidence, threshold=context.threshold,
+                degraded=context.degraded, lexical=getattr(context.query, "lexical", None),
+                bundle=[dict(unit_id=i.unit_id, version_id=i.version_id, instrument_id=i.instrument_id, rank=i.rank,
+                             rerank_score=i.rerank_score, fused_score=i.fused_score, via_citation=i.via_citation)
+                        for i in context.items])
+
+
+def build(req: GenerationRequest, outcome: Draft | GenerationFailure, rendered: RenderedDraft | None,
+          retrieval: dict, pipeline: dict | None = None) -> dict:
+    if req.anonymous:
+        raise PermissionError("an anonymous request is never recorded (docs/05 §10.1)")
+    prompt = compile_prompt(req)
+    if outcome.prompt_sha256 != prompt.sha256:
+        raise ValueError("the outcome was not produced from this request's prompt")
+    p = req.packet
+    comp = outcome.completion
+    completion = None if comp is None else dict(text=comp.text, finish=comp.finish, model=comp.model,
+                                                usage=comp.usage, sha256=_sha(comp.text))
+    claims, evidence = [], []
+    if isinstance(outcome, Draft):
+        status = {c.claim_id: c for c in (rendered.claims if rendered else ())}
+        n = 0
+        for b in outcome.blocks:
+            for c in b.claims:
+                n += 1
+                rc = status.get(c.claim_id)
+                claims.append(dict(claim_id=c.claim_id, block_id=b.block_id, block_kind=b.kind, ordinal=n,
+                                   text=c.text, epistemic=c.epistemic, risk_tags=list(c.risk_tags),
+                                   status=rc.status if rc else "rendered", reason=rc.reason if rc else None))
+                for k, s in enumerate(c.support, 1):
+                    it = p.item(s.handle)
+                    evidence.append(dict(claim_id=c.claim_id, ordinal=k, handle=s.handle, role=s.role, kind=it.kind,
+                                         node_id=it.key, version_ids=list(it.version_ids),
+                                         span_start=s.span[0] if s.span else None,
+                                         span_end=s.span[1] if s.span else None))
+    verdicts = [list(v) for v in (rendered.verdicts if rendered else ())]
+    run = dict(request_id=req.request_id, task=req.task, language=req.language, reading_level=req.reading_level,
+               question=p.question, as_of=p.as_of.isoformat(), territory=p.territory,
+               jurisdictions=list(p.jurisdictions), packet_digest=p.digest(), packet=to_record(p),
+               retrieval=retrieval, model=comp.model if comp else None,
+               outcome="draft" if isinstance(outcome, Draft) else "failure",
+               failure_code=None if isinstance(outcome, Draft) else outcome.code,
+               failure_detail=None if isinstance(outcome, Draft) else outcome.detail,
+               pipeline=pipeline or PIPELINE)
+    run["record_sha256"] = _sha(dict(run=run, prompt=prompt.sha256, completion=completion, claims=claims,
+                                     evidence=evidence, verdicts=verdicts))
+    return dict(prompt=dict(sha256=prompt.sha256, policy_version=prompt.policy_version,
+                            schema_version=prompt.schema_version, messages=list(prompt.messages),
+                            json_schema=prompt.json_schema),
+                run=run, completion=completion, claims=claims, evidence=evidence, verdicts=verdicts)
+
+
+def record(req: GenerationRequest, outcome: Draft | GenerationFailure, rendered: RenderedDraft | None,
+           retrieval: dict, connect_fn=None) -> str:
+    from nizam.storage.generation_record import write_run
+    rec = build(req, outcome, rendered, retrieval)
+    return write_run(rec, **({"connect_fn": connect_fn} if connect_fn else {}))
+
+
+@dataclass(frozen=True)
+class Replayed:
+    request_id: str
+    outcome: Draft | GenerationFailure
+    rendered: RenderedDraft | None
+    mismatches: tuple                # (field, stored, replayed), empty when the replay reproduced the record
+
+    @property
+    def exact(self) -> bool:
+        return not self.mismatches
+
+
+def replay(request_id: str, reader=None, connect_fn=None) -> Replayed:
+    """re-run a stored request from its stored reply; `reader` renders (the database by default)"""
+    from nizam.generation.render import DatabaseReader
+    from nizam.storage.generation_record import read_run
+    run = read_run(request_id, **({"connect_fn": connect_fn} if connect_fn else {}))
+    if run is None:
+        raise KeyError(request_id)
+    packet = from_record(run["packet"])
+    mism = []
+    if packet.digest() != run["packet_digest"]:
+        mism.append(("packet_digest", run["packet_digest"], packet.digest()))
+    req = GenerationRequest(request_id=run["request_id"], task=run["task"], packet=packet, language=run["language"],
+                            reading_level=run["reading_level"])
+    prompt = compile_prompt(req)
+    if prompt.sha256 != run["prompt_sha256"]:
+        mism.append(("prompt_sha256", run["prompt_sha256"], prompt.sha256))
+    c = run["completion"]
+    store = {}
+    if c:
+        store[request_key(ProviderRequest(messages=tuple(run["messages"]), json_schema=run["json_schema"],
+                                          schema_version=run["schema_version"]))] = ProviderCompletion(
+            text=c["text"], finish=c["finish"], model=c["model"], usage=c["usage"] or {})
+    outcome = propose(req, ReplayProvider(store))
+    rendered = None
+    if isinstance(outcome, Draft):
+        rendered = t1.apply(render(outcome, packet, reader or DatabaseReader()), packet)
+        got = [(cl.claim_id, cl.status, cl.reason) for cl in rendered.claims]
+        want = [(cl["claim_id"], cl["status"], cl["reason"]) for cl in run["claims"]]
+        if got != want:
+            mism.append(("claims", want, got))
+        gv = [tuple(v) for v in rendered.verdicts]
+        if gv != [tuple(v) for v in run["verdicts"]]:
+            mism.append(("verdicts", run["verdicts"], gv))
+    else:
+        if run["outcome"] != "failure" or outcome.code != run["failure_code"]:
+            mism.append(("outcome", (run["outcome"], run["failure_code"]), ("failure", outcome.code)))
+    return Replayed(request_id=request_id, outcome=outcome, rendered=rendered, mismatches=tuple(mism))

@@ -1793,6 +1793,27 @@ outcome: parsed, held with the gate, needs_ocr, reporter_reprint or duplicate) �
   the release less second copies: lists and search read it. `v_judgment_coverage` is what is held, per court and
   year; undated judgments are its rows with year NULL.
 
+### The generation record (0151–0152, D-194) — INV-3
+
+One run per **non-anonymous** request. An anonymous request writes nothing; `nizam.generation.record` refuses it.
+
+| table | holds |
+|---|---|
+| `prompt_artifact` | the compiled prompt (messages, JSON Schema), by its sha256; shared by runs with the same prompt |
+| `generation_run` | the request, scope, the user's question, the whole packet (texts included), the retrieval decision with scores, the outcome or failure code, the pipeline versions, and `record_sha256` sealing it all |
+| `provider_completion` | the raw reply, verbatim, with its finish reason and model; replay returns it, never regenerates |
+| `answer_claim` | each atomic claim as written, its block, and its status after the renderer and T1 (`rendered` / `rejected` + reason) |
+| `answer_claim_evidence` | each support relation: handle, role, kind, the node or paragraph id, the pinned version ids, the span |
+| `verification_result` | every verdict in order: claim, tier (`render`, `T1`; later T2–T4), pass or reject, reason |
+
+- **Sensitive tier** (docs/11): the question and prompt are the user's words. Row-level security is **forced with no
+  policy**, so only a superuser reads or writes until L6 adds identity and policies.
+- **Append-only:** a trigger refuses every UPDATE, and refuses DELETE unless the transaction sets
+  `nzq.erasure = 'approved'` (the erasure procedure a deletion request runs).
+- **No foreign key into the corpus:** a stored answer must outlive a prune of retired revisions, and judgment
+  paragraphs are partitioned. Node and version ids are kept as values.
+  - Open: the prune workflow (D-024) must keep the versions a stored answer cites.
+
 ## Views — what you should actually query
 
 | view | why |

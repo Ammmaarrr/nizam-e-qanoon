@@ -96,6 +96,36 @@ class EvidencePacket:
                               .encode("utf-8")).hexdigest()
 
 
+def to_record(p: EvidencePacket) -> dict:
+    """the packet as stored with its run (INV-3): everything, texts included, so a replay reads what the model read"""
+    return dict(question=p.question, as_of=p.as_of.isoformat(), territory=p.territory,
+                jurisdictions=list(p.jurisdictions),
+                items=[dict(kind=i.kind, role=i.role, key=i.key, label=i.label, text=i.text, heading=i.heading,
+                            unit_id=i.unit_id, judgment_id=i.judgment_id, version_ids=list(i.version_ids),
+                            node_ids=list(i.node_ids), facts=[list(f) for f in i.facts], notes=list(i.notes),
+                            source=[list(s) for s in i.source]) for i in p.items],
+                # JSON-safe as the digest reads them (default=str), so a stored packet keeps its digest
+                conflicts=_json_safe([dict(c) for c in p.conflicts]), coverage=_json_safe(p.coverage),
+                precedent_coverage=_json_safe(list(p.precedent_coverage)))
+
+
+def _json_safe(x):
+    return json.loads(json.dumps(x, ensure_ascii=False, default=str))
+
+
+def from_record(d: dict) -> EvidencePacket:
+    items = tuple(PacketItem(kind=i["kind"], role=i["role"], key=i["key"], label=i["label"], text=i["text"],
+                             heading=i.get("heading"), unit_id=i.get("unit_id"), judgment_id=i.get("judgment_id"),
+                             version_ids=tuple(i.get("version_ids") or ()), node_ids=tuple(i.get("node_ids") or ()),
+                             facts=tuple(tuple(f) for f in i.get("facts") or ()),
+                             notes=tuple(i.get("notes") or ()), source=tuple(tuple(s) for s in i.get("source") or ()))
+                  for i in d["items"])
+    return EvidencePacket(question=d["question"], as_of=date.fromisoformat(d["as_of"]), territory=d.get("territory"),
+                          jurisdictions=tuple(d.get("jurisdictions") or ()), items=items,
+                          conflicts=tuple(dict(c) for c in d.get("conflicts") or ()), coverage=d.get("coverage") or {},
+                          precedent_coverage=tuple(d.get("precedent_coverage") or ()))
+
+
 def _scalar_facts(d: dict | None) -> tuple:
     """the record facts a model may read: scalar values only, stable order"""
     out = []

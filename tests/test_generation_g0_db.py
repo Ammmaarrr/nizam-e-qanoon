@@ -93,6 +93,29 @@ def test_the_renderer_cites_from_records_and_quotes_the_laws_own_words(law):
     assert quoted and quoted in law_words, (quoted, law_words[:300])
 
 
+def test_a_real_run_is_recorded_and_replays_exactly_against_the_database(law):
+    """G1's exit gate on real data (D-194): a retrieved packet, rendered and T1-checked against the live database,
+    recorded, read back and replayed from its stored reply to the same claims and verdicts"""
+    import uuid
+    from nizam.generation import t1
+    from nizam.generation.record import record, replay, retrieval_of
+    from nizam.generation.render import DatabaseReader, render
+    from test_generation_g1_record import _erase
+    ctx, connect = law
+    p = from_grounding(ctx)
+    rid = f"test-{uuid.uuid4()}"
+    req = GenerationRequest(request_id=rid, task="legal_answer", packet=p)
+    draft = propose(req, ScriptedProvider(json.dumps(_reply(1))))
+    rendered = t1.apply(render(draft, p, DatabaseReader()), p)
+    try:
+        record(req, draft, rendered, retrieval_of(ctx))
+        again = replay(rid)
+        assert again.exact, again.mismatches
+        assert [c.status for c in again.rendered.claims] == [c.status for c in rendered.claims]
+    finally:
+        _erase(connect, rid)
+
+
 def test_an_ungated_precedent_context_is_discovery_never_evidence(law):
     # the positive path is a pure function, proved in test_generation_g0.py with a gated context: the CPU precedent
     # gate passes about a third of answerable dev cases (D-174), so a live pass cannot be relied on here

@@ -1,0 +1,155 @@
+"""T1 (docs/05 §7; D-193): deterministic checks of each rendered claim against the words of the items it cites.
+
+  quantities   every number, duration, amount or fraction a claim states appears in a cited item's text, in digits or
+               in words ("three years" = "3 years"), with the same unit; amendment footnotes are not sources (they print
+               the values a law replaced)
+  modality     a claim of duty (shall, must, is required to) needs a duty in its source; a claim of permission (may,
+               can, is entitled to) needs a permission; a claim of prohibition or any negation needs a negation in its
+               source ("shall" never becomes "may", nor "may" "shall")
+  place        a claim naming a province or territory cites that place's law, or the packet is scoped to that place
+
+A failure rejects the claim with a deterministic reason (`T1_QUANTITY`, `T1_MODALITY`, `T1_NEGATION`, `T1_PLACE`).
+T1 proves only what words can prove: whether the claim is SUPPORTED is T2's (multilingual NLI) and T3's. Quotation
+offsets and identity, version and date are proved by the renderer (D-192) and T0 forbids dates in the text.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import replace
+
+from nizam.generation.packet import EvidencePacket
+from nizam.generation.render import RenderedDraft
+
+_ONES = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                    "fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+_TENS = {w: 10 * (i + 2) for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split())}
+_SCALES = {"hundred": 100, "thousand": 1_000, "lakh": 100_000, "lakhs": 100_000, "lac": 100_000, "lacs": 100_000,
+           "million": 1_000_000, "crore": 10_000_000, "crores": 10_000_000}
+_FRACTIONS = {"half": 0.5, "one-half": 0.5, "one half": 0.5, "one-third": 1 / 3, "one third": 1 / 3,
+              "two-thirds": 2 / 3, "two thirds": 2 / 3, "one-fourth": 0.25, "one fourth": 0.25, "quarter": 0.25,
+              "one-quarter": 0.25, "three-fourths": 0.75, "three fourths": 0.75, "one-fifth": 0.2, "one fifth": 0.2,
+              "one-sixth": 1 / 6, "one sixth": 1 / 6, "one-eighth": 0.125, "one eighth": 0.125}
+_UNITS = [("year", r"years?"), ("month", r"months?"), ("week", r"weeks?"), ("day", r"days?"), ("hour", r"hours?"),
+          ("money", r"rupees?|rs\.?|pkr"), ("percent", r"per\s?cent|percent|%")]
+_UNIT_AFTER = re.compile(r"^\W{0,3}(?:(?:of|thousand|hundred|lakh|lakhs|crore|crores|calendar|clear|working|"
+                         r"either description|rigorous|simple)\s+){0,2}(" + "|".join(p for _, p in _UNITS) + r")(?![a-z])",
+                         re.I)
+_UNIT_BEFORE = re.compile(r"\b(rs\.?|pkr|rupees)\s*$", re.I)
+_NUMWORD = r"(?:" + "|".join(sorted(list(_ONES) + list(_TENS) + list(_SCALES), key=len, reverse=True)) + r")"
+_WORDNUM = re.compile(rf"\b{_NUMWORD}(?:[\s-]+(?:and\s+)?{_NUMWORD})*\b", re.I)
+_DIGITS = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{2,3})+|\d+(?:\.\d+)?)(?![\w])")
+_FRACTION = re.compile(r"\b(" + "|".join(re.escape(f) for f in sorted(_FRACTIONS, key=len, reverse=True)) + r")\b",
+                       re.I)
+
+
+def _words_value(s: str) -> int | None:
+    total, cur = 0, 0
+    seen = False
+    for w in re.split(r"[\s-]+", s.lower()):
+        if w == "and" or not w:
+            continue
+        if w in _ONES:
+            cur += _ONES[w]
+        elif w in _TENS:
+            cur += _TENS[w]
+        elif w in _SCALES:
+            scale = _SCALES[w]
+            if scale == 100:
+                cur = (cur or 1) * 100
+            else:
+                total += (cur or 1) * scale
+                cur = 0
+        else:
+            return None
+        seen = True
+    return total + cur if seen else None
+
+
+def _unit(text: str, start: int, end: int) -> str | None:
+    m = _UNIT_AFTER.match(text[end:end + 40])
+    if m:
+        u = m.group(1).lower()
+        for name, pat in _UNITS:
+            if re.fullmatch(pat, u, re.I):
+                return name
+    if _UNIT_BEFORE.search(text[max(0, start - 8):start]):
+        return "money"
+    return None
+
+
+def quantities(text: str) -> set[tuple]:
+    """{(value, unit or None)} a text states: digits, number words, fractions"""
+    out: set[tuple] = set()
+    taken: list[tuple[int, int]] = []
+    for m in _FRACTION.finditer(text):
+        out.add((round(_FRACTIONS[m.group(1).lower()], 4), "fraction"))
+        taken.append(m.span())
+    for m in _DIGITS.finditer(text):
+        v = float(m.group(1).replace(",", ""))
+        out.add((v, _unit(text, *m.span())))
+    for m in _WORDNUM.finditer(text):
+        if any(a <= m.start() < b for a, b in taken):
+            continue
+        v = _words_value(m.group(0))
+        if v is not None:
+            out.add((float(v), _unit(text, *m.span())))
+    return out
+
+
+def _held(q: tuple, source: set[tuple]) -> bool:
+    v, u = q
+    if u == "fraction":
+        return q in source
+    return any(sv == v and (u is None or su is None or su == u) for sv, su in source if su != "fraction")
+
+
+_OBLIGATION = re.compile(r"\b(?:shall|must|is required to|are required to|has to|have to|is bound to|are bound to|"
+                         r"is obliged to|obligatory|mandatory)\b(?!\s+not\b)", re.I)
+_PERMISSION = re.compile(r"\b(?:may|can|is entitled to|are entitled to|entitled|lawful|is allowed to|are allowed to|"
+                         r"empowered|power to)\b(?!\s+not\b)", re.I)
+_NEGATION = re.compile(r"\b(?:not|no|never|nothing|neither|nor|without|cannot|none|prohibit\w*|forbid\w*|bar(?:s|red)?)"
+                       r"\b|n't\b", re.I)
+# how a statute excludes: a source's "other than legal remuneration" supports a claim's "is not punished if ..."
+_EXCLUSION = re.compile(r"\b(?:other than|except|excepting|unless|save|saving|exempt\w*|notwithstanding|otherwise than)\b",
+                        re.I)
+_PLACES = [("punjab", r"punjab"), ("sindh", r"sindh?"), ("kp", r"khyber[\s-]+pakhtunkhwa|\bkpk?\b|n\.?w\.?f\.?p"),
+           ("balochistan", r"balochistan|baluchistan"), ("ict", r"islamabad(?:\s+capital\s+territory)?|\bict\b"),
+           ("ajk", r"azad\s+(?:jammu\s+(?:and|&)\s+)?kashmir|\bajk\b"), ("gb", r"gilgit[\s-]*baltistan|\bgb\b")]
+
+
+def check(text: str, sources: list[str], jurisdictions: set[str], territory: str | None) -> str | None:
+    """the first T1 reason a claim fails, or None. sources: the cited items' texts; jurisdictions: theirs."""
+    src = "\n".join(sources)
+    held = quantities(src)
+    for q in sorted(quantities(text), key=lambda q: (q[0], q[1] or "")):
+        if q == (1.0, None):         # "no one", "one of them": English, not a quantity
+            continue
+        if not _held(q, held):
+            v = int(q[0]) if q[0] == int(q[0]) else q[0]
+            return f"T1_QUANTITY: {v}{' ' + q[1] if q[1] else ''} is in no cited text"
+    if _OBLIGATION.search(text) and not _OBLIGATION.search(src):
+        return "T1_MODALITY: the claim states a duty its sources do not"
+    if _PERMISSION.search(text) and not _PERMISSION.search(src):
+        return "T1_MODALITY: the claim states a permission its sources do not"
+    if _NEGATION.search(text) and not (_NEGATION.search(src) or _EXCLUSION.search(src)):
+        return "T1_NEGATION: the claim negates what its sources do not"
+    for code, pat in _PLACES:
+        if re.search(pat, text, re.I) and code != territory and code not in jurisdictions:
+            return f"T1_PLACE: the claim names {code}, outside its sources and the packet's scope"
+    return None
+
+
+def apply(rendered: RenderedDraft, packet: EvidencePacket) -> RenderedDraft:
+    """T1 over every rendered claim; a rejected one keeps its first reason. Returns the draft with the verdicts added."""
+    claims, verdicts = [], list(rendered.verdicts)
+    for c in rendered.claims:
+        if c.status != "rendered" or not c.citations:
+            claims.append(c)
+            continue
+        items = [packet.item(h) for h in c.citations]
+        why = check(c.text, [i.text for i in items],
+                    {str(dict(i.facts).get("jurisdiction")) for i in items if dict(i.facts).get("jurisdiction")},
+                    packet.territory)
+        verdicts.append((c.claim_id, "T1", "reject" if why else "pass", why))
+        claims.append(replace(c, status="rejected", reason=why, quotes=()) if why else c)
+    return replace(rendered, claims=tuple(claims), verdicts=tuple(verdicts))

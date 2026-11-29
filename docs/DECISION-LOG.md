@@ -1172,6 +1172,72 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-194 · 2026-11-29 · G1c: the INV-3 generation record, append-only and sealed, with exact replay
+Area: L4 generation, L2 storage, security (docs/05 §1.1, §10, §10.1; docs/11; INV-3) · Status: standing
+- **Decision:** migrations 0151–0152 and `nizam/generation/record.py` + `nizam/storage/generation_record.py`.
+  - **Tables:**
+    - `prompt_artifact`: the full prompt and schema, by sha256.
+    - `generation_run`: request, scope, the user's question, the whole packet with texts, the retrieval decision
+      with scores, the outcome or failure code, the pipeline versions, and `record_sha256` sealing it all.
+    - `provider_completion`: the raw reply.
+    - `answer_claim`: each claim with its status.
+    - `answer_claim_evidence`: handle, role, node, pinned versions, span.
+    - `verification_result`: every verdict in order.
+
+    docs/SCHEMA.md has the table.
+  - **Anonymous:** `build()` raises `PermissionError` for an anonymous request, so nothing is written. L6's anonymous
+    container binds no recorder.
+  - **Security:**
+    - Row-level security is forced with no policy: deny by default until L6's identity.
+    - A trigger refuses every UPDATE, and refuses DELETE unless the transaction sets `nzq.erasure = 'approved'`.
+    - No foreign key into the corpus: a stored answer outlives a prune of retired revisions. 0152 indexes the run's
+      prompt key (the D-183 lesson).
+  - **Replay** (`replay(request_id)`) returns the STORED reply, never a new one (docs/05 §1.1).
+    - It rebuilds the packet and the prompt from the store and proves both digests.
+    - It runs the reply back through T0, the renderer and T1, and compares claims and verdicts field by field.
+    - A replay whose reads differ (a version since retired) reports the mismatch.
+- **Why:** INV-3 (every answer replayable). docs/05 §13 G1's exit gate is "persisted replay 100%".
+- **Tests:**
+  - `tests/test_generation_g1_record.py`: anonymous refused; every claim, relation and verdict held; the seal is
+    deterministic and breaks on any change; a stored packet keeps its digest; record → read → exact replay; a
+    drifted replay reported; UPDATE and DELETE refused; RLS forced.
+  - `tests/test_generation_g0_db.py`: a real retrieved packet rendered against the live database, recorded and
+    replayed exactly.
+  - Tests erase their own rows through the erasure setting, and leave none.
+- **Found:** 0149 and 0150 were applied to the database by hand on 28–29 Nov but not recorded in `schema_migration`.
+  The runner recorded them on 29 Nov; both are idempotent.
+- **Open:**
+  - The prune workflow (D-024) must keep the versions stored answers cite.
+  - `answer_artifact`, `answer_dependency` and invalidation come with verified answers (G2–G4).
+- Where: infra/postgres/migrations/0151_generation_record.sql, 0152_generation_run_prompt_index.sql;
+  nizam/generation/record.py, nizam/generation/packet.py (`to_record`, `from_record`),
+  nizam/storage/generation_record.py; tests/test_generation_g1_record.py; docs/SCHEMA.md.
+
+### D-193 · 2026-11-29 · G1b: T1, a claim's numbers, modality, negation and place against its sources' words
+Area: L4 verification (docs/05 §7 T1) · Status: standing
+- **Decision:** `nizam/generation/t1.py: apply(rendered, packet)` checks each rendered claim against the texts of the
+  items it cites. Amendment footnotes are not sources: they print the values a law replaced. A failure rejects the
+  claim with a deterministic reason.
+  - **`T1_QUANTITY`:** every number, duration, amount or fraction the claim states is in a cited text. Digits and
+    words are both read ("three years" = "3 years", "one lakh rupees", "one-third", "25 per cent"), and the unit must
+    agree. A bare "one" is English ("no one"), not a quantity.
+  - **`T1_MODALITY`:** a duty (shall, must, is required to) needs a duty in the source, and a permission (may, can,
+    is entitled to) needs a permission. "shall" never becomes "may", nor "may" "shall".
+  - **`T1_NEGATION`:** a negated claim needs a negation in its source, or the statute's exclusion wording (other
+    than, except, unless, save, notwithstanding).
+  - **`T1_PLACE`:** a claim naming a province or territory cites that place's law, or the packet is scoped to it.
+  - Every verdict is kept (`RenderedDraft.verdicts`: claim, tier, pass or reject, reason). The renderer's verdicts
+    come first.
+- **Why:** docs/05 §7 T1, "numbers, dates, durations and amounts; negation; shall/may". Dates are already
+  forbidden in claim text (T0), and identity, version and as_of are proved by the renderer (D-192). Whether a claim
+  is supported is T2's (multilingual NLI) and T3's.
+- **Tests:** `tests/test_generation_g1_t1.py`, 23 cases: quantities in digits and words; a wrong figure or unit;
+  shall↔may both ways; negation with and without a source negation; exclusion wording; a province outside scope;
+  apply() rejecting only the failing claim.
+- **Open:** T1's false-rejection rate on real model claims is measured when a model writes them (G2, on the
+  oracle-context set). The rules are deliberately conservative: a wrongly rejected claim is dropped, never shipped.
+- Where: nizam/generation/t1.py, nizam/generation/render.py (`verdicts`); tests/test_generation_g1_t1.py.
+
 ### D-192 · 2026-11-29 · G1a: the database renderer (citations from records, exact quotations, drift is a defect)
 Area: L4 generation (docs/05 §6, §11, §13 G1; INV-1, INV-5) · Status: standing
 - **Decision:** `nizam/generation/render.py: render(draft, packet, reader) -> RenderedDraft`. For every handle a

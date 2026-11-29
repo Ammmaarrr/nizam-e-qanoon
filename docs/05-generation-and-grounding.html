@@ -374,7 +374,13 @@ E3 -&gt; { legalUnitId, sourceVersionId, allowedOffsets, contextDigest }
    <li><b><code>propose()</code></b> (<code>draft.py</code>): one call, no repair.</li>
    <li><b>Providers with no model</b> (<code>providers/fake.py</code>): scripted and replay.</li>
   </ul>
-  <p>The G1 renderer, T1&ndash;T4 and persistence follow.</p>
+  <p><b>As built 29 Nov 2026 (G1, D-192&ndash;D-194).</b></p>
+  <ul>
+   <li><b>The renderer</b> (<code>render.py</code>). Every handle a draft uses is re-read through L2: a provision's pinned versions must still be law at the packet's date and place, and a judgment paragraph must still be released with the same shown text. A drift rejects every claim citing it and is reported as a defect. A quotation is the record's exact slice, never a cut word.</li>
+   <li><b>T1</b> (<code>t1.py</code>) checks quantities in digits and words with their units, shall/may both ways, negation (with the statute's exclusion wording), and place.</li>
+   <li><b>The INV-3 record</b> (<code>record.py</code>; migrations 0151&ndash;0152). It is append-only, sealed by <code>record_sha256</code>, with row-level security forced and no policy. It refuses anonymous requests. <code>replay()</code> returns the stored reply and reproduces the stored claims and verdicts.</li>
+  </ul>
+  <p>G2 (the D-187 model's adapter, T2 with Urdu parity, the whole-answer gate) follows.</p>
   <h3><span class="mk">13.1</span>Definition of done</h3>
   <ul>
    <li>No code path generates after L3 abstention or for exact-citation lookup.</li>

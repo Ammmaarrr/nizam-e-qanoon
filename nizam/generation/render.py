@@ -70,6 +70,7 @@ class RenderedDraft:
     claims: tuple                    # RenderedClaim, draft order
     missing_facts: tuple             # ((fact id, question, (handles...)), ...) with only handles that held
     defects: tuple                   # ((handle, reason), ...): drifts, for the defect alert
+    verdicts: tuple = ()             # ((claim id, tier, pass | reject, reason), ...): every check, in order (INV-3)
 
 
 class RenderReader(Protocol):
@@ -184,5 +185,6 @@ def render(draft: Draft, packet: EvidencePacket, reader: RenderReader) -> Render
                 quotes=tuple(quotes) if reason is None else (), status="rejected" if reason else "rendered",
                 reason=reason))
     facts = tuple((f.fact_id, f.question, tuple(h for h in f.turns_on if h in held)) for f in draft.missing_facts)
+    verdicts = tuple((c.claim_id, "render", "reject" if c.status == "rejected" else "pass", c.reason) for c in claims)
     return RenderedDraft(draft=draft, citations={h: held[h] for h in used if h in held}, claims=tuple(claims),
-                         missing_facts=facts, defects=tuple(defects))
+                         missing_facts=facts, defects=tuple(defects), verdicts=verdicts)
