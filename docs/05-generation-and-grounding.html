@@ -380,7 +380,14 @@ E3 -&gt; { legalUnitId, sourceVersionId, allowedOffsets, contextDigest }
    <li><b>T1</b> (<code>t1.py</code>) checks quantities in digits and words with their units, shall/may both ways, negation (with the statute's exclusion wording), and place.</li>
    <li><b>The INV-3 record</b> (<code>record.py</code>; migrations 0151&ndash;0152). It is append-only, sealed by <code>record_sha256</code>, with row-level security forced and no policy. It refuses anonymous requests. <code>replay()</code> returns the stored reply and reproduces the stored claims and verdicts.</li>
   </ul>
-  <p>G2 (the D-187 model's adapter, T2 with Urdu parity, the whole-answer gate) follows.</p>
+  <p><b>As built 29 Nov 2026 (G2 code, D-195&ndash;D-197).</b></p>
+  <ul>
+   <li><b>The D-187 model's adapter</b> (<code>providers/openai_compat.py</code>). It talks to an OpenAI-compatible server, vLLM or llama-server, using a pinned model id and an inlined JSON Schema, with no retry.</li>
+   <li><b>T2</b> (<code>t2.py</code>) uses a pinned multilingual NLI model, served in fp32 because int8 lost its answers. Its calibration is provisional.</li>
+   <li><b>T4</b> (<code>t4.py</code>) covers the register guard, the whole-answer veto and escalation.</li>
+   <li><b><code>generate()</code></b> runs the full pipeline, recorded and replayable through every tier.</li>
+  </ul>
+  <p>G2's exit gate (oracle-context faithfulness, Urdu parity, zero register violations) waits for the chosen model and the lawyer-labelled set.</p>
   <h3><span class="mk">13.1</span>Definition of done</h3>
   <ul>
    <li>No code path generates after L3 abstention or for exact-citation lookup.</li>

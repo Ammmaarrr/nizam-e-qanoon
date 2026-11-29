@@ -1172,6 +1172,53 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-197 · 2026-11-29 · G2c: T4 (register, whole-answer veto, escalation) and generate(), the full pipeline
+Area: L4 (docs/05 §3.1, §7 T4, §8.1, §8.2, §11; INV-2, INV-3) · Status: standing
+- **Decision:**
+  - **`nizam/generation/t4.py`:**
+    - **`register()`** rejects a claim that tells the user what to do ("you should / must / need to"),
+      recommends ("I / we recommend, advise, suggest"), or predicts an outcome ("you will win", "will certainly",
+      "guaranteed"). The reason is `T4_REGISTER`; the register is "the law provides" (docs/05 §8.1).
+    - **`gate()`**, the answer-level veto, after every tier. The result is `ANSWER_INCOMPLETE_AFTER_VERIFICATION`
+      with its reasons unless all of these hold:
+      - a verified `short_answer` claim and a verified `rule` claim remain;
+      - no `qualification` claim was rejected (dropping a proviso misleads);
+      - a statutory conflict between two units the answer cites is disclosed in a verified `conflict` block.
+
+      Background blocks (interpretation, conditional_application, procedure, coverage_limit) may lose claims; the
+      dropped claims are listed with their reasons.
+    - **`VerifiedAnswer`** (docs/05 §3.1, as built) holds:
+      - the scope, repeated from the packet and never the model's;
+      - the verified blocks only;
+      - the records' citations for the handles they cite;
+      - the missing-fact questions and the conflicts;
+      - the escalation reasons, and the disclaimer id `nizam.disclaimer/1` (counsel-approved text, rendered by L7,
+        never model-authored).
+    - **Escalation (§8.2):** a verified claim tagged liberty, deadline, custody, eviction, family_status or
+      irreversible_transfer, or a question about arrest, bail, custody, eviction, a deadline or violence (English,
+      Roman Urdu, Urdu), sets the reasons. The referral routes are maintained data, rendered by L6/L7, never
+      generated.
+  - **`nizam/generation/generate.py: generate()`** runs propose (T0) → render → T1 → T2 → T4 register → T4 gate.
+    - A non-anonymous request is recorded on every outcome, sealed with the pipeline it ran (T2's model key, T4,
+      the outcome). An anonymous request is never recorded.
+    - `record.replay()` follows the recorded pipeline (T2 with the same model key, else a `t2_model` mismatch;
+      then T4).
+- **Why:** docs/05 §7, "claim pass is necessary but not sufficient"; §8, the information boundary and escalation.
+  This closes G2's code.
+- **G2's exit gate is NOT yet met.** It needs:
+  - the D-187 model served and chosen;
+  - the oracle-context set (lawyer-labelled) for faithfulness, Urdu parity and register;
+  - T2's recalibration on those labels.
+- **Tests:** `tests/test_generation_g2_t4.py`, 15 cases:
+  - five advice or prediction phrasings refused, three of the law's own phrasings kept;
+  - a verified answer holds only verified claims with record citations;
+  - no short answer → incomplete; a rejected qualification → incomplete; an undisclosed conflict → incomplete;
+  - liberty escalation by tag and by question;
+  - generate() for an anonymous request records nothing, and a failure passes through;
+  - a generated run is recorded and replays exactly through render, T1, T2 and T4.
+- Where: nizam/generation/t4.py, nizam/generation/generate.py, nizam/generation/record.py (`replay` follows the
+  pipeline); tests/test_generation_g2_t4.py.
+
 ### D-196 · 2026-11-29 · G2b: T2, a multilingual NLI model checks each claim's support; served in fp32
 Area: L4 verification, shared inference (docs/05 §7 T2; D-098 precedent; INV-2) · Status: standing (calibration
 provisional)

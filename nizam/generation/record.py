@@ -110,8 +110,9 @@ class Replayed:
         return not self.mismatches
 
 
-def replay(request_id: str, reader=None, connect_fn=None) -> Replayed:
-    """re-run a stored request from its stored reply; `reader` renders (the database by default)"""
+def replay(request_id: str, reader=None, connect_fn=None, nli=None, t2_calibration: dict | None = None) -> Replayed:
+    """re-run a stored request from its stored reply, through the tiers its record says it ran; `reader` renders
+    (the database by default), `nli` is T2's model when the run used T2 (the process's by default)"""
     from nizam.generation.render import DatabaseReader
     from nizam.storage.generation_record import read_run
     run = read_run(request_id, **({"connect_fn": connect_fn} if connect_fn else {}))
@@ -136,6 +137,18 @@ def replay(request_id: str, reader=None, connect_fn=None) -> Replayed:
     rendered = None
     if isinstance(outcome, Draft):
         rendered = t1.apply(render(outcome, packet, reader or DatabaseReader()), packet)
+        ran = run.get("pipeline") or {}
+        if ran.get("t2"):
+            from nizam.generation import t2 as _t2
+            if nli is None:
+                from nizam.inference.nli import nli as _nli
+                nli = _nli()
+            if nli.info.key != ran["t2"]:
+                mism.append(("t2_model", ran["t2"], nli.info.key))
+            rendered = _t2.apply(rendered, packet, nli, t2_calibration)
+        if ran.get("t4"):
+            from nizam.generation import t4 as _t4
+            rendered = _t4.register(rendered)
         got = [(cl.claim_id, cl.status, cl.reason) for cl in rendered.claims]
         want = [(cl["claim_id"], cl["status"], cl["reason"]) for cl in run["claims"]]
         if got != want:
