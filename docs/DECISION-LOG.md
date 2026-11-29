@@ -1172,6 +1172,50 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-200 · 2026-11-30 · An Urdu helper beside the writer (Hy-MT3-7B), the writer answers in English, T3 waits
+Area: L4 model selection and bilingual rendering (docs/05 §8.3, §7 T3, §13 G3; D-187, D-196, D-199) · Status: owner
+direction (30 Nov); the model is recommended, and the bake-off and native review decide
+- **Decision (owner, 30 Nov):** an ~8B quantised model supports Qwen3.8-27B in Urdu. Recommended: `tencent/Hy-MT3-7B`
+  (commit 769b1a2c00af), a translation specialist.
+  - **The writer works in English**, its strongest language. Hy-MT3-7B does three things:
+    - turns an Urdu (or Roman Urdu) question into English for the writer, keeping the original;
+    - renders each verified English claim into Urdu, with the legal glossary as fixed terms (the D-105 alias
+      table: طلاق, ضمانت, قتل عمد …);
+    - translates that Urdu back to English.
+  - **mDeBERTa (D-196)** then requires the back-translation and the English claim to entail each other both ways. A
+    claim whose Urdu fails is shown in English, marked "Urdu not available", never in an unchecked Urdu. Enacted
+    text stays verbatim English, and Urdu is labelled explanation (docs/05 §8.3).
+  - **The writer is not its own T2.** A model checking its own claims tends to agree with itself (docs/05 cites
+    Huang et al., ICLR 2024); mDeBERTa stays T2.
+  - **The T3 LLM checker is deferred** to G3, as docs/05 §13 places it. It is added for high-risk claims only, if
+    the bake-off shows errors that T0–T2 miss.
+- **Why Hy-MT3-7B** (verified 30 Nov):
+  - **Hugging Face API:** Apache-2.0, 7.5B, Urdu tagged, released 17 Nov 2026, with official FP8 and GGUF builds.
+    Urdu is one of the 33 core languages it has carried since Hy-MT2, not one of the 69 added in Hy-MT3.
+  - **Its paper** (arXiv 2611.27673, Tencent's own figures; 33-language FLORES-200 averages, no Urdu-only figure),
+    non-thinking:
+
+    | model | EN↔33 languages | low-resource↔EN | Legal domain |
+    |---|---|---|---|
+    | Hy-MT3-7B | 93.64 | 90.35 | 91.69 |
+    | Gemma-4-31B | 93.23 | 85.82 | 87.88 |
+    | Index-Translate-9B (Apache-2.0; Urdu not tagged) | 92.49 | 87.95 | 88.05 |
+    | Gemma-4-E4B (8B) | 88.29 | 68.42 | 84.77 |
+    | Qwen3.8-27B (non-thinking) | 85.44 | 78.78 | 88.18 |
+
+    Qwen3.8-27B in the mode we use translates markedly worse, which is the measured reason for the helper.
+  - **UrduMMLU** (understanding, not translation; ≤ 25B): Gemma-2-9B-IT 55.28, Ministral-3-8B 54.77, Qwen3-8B 50.97.
+    The Urdu-targeted Qalb-1.0-8B and Alif-1.0-8B score 34.8 and 34.7, so they are not candidates.
+  - **The CPU fallback** can use `tencent/Hy-MT3-1.8B` (Apache-2.0, 1.8B, Urdu tagged).
+- **Fit (arithmetic, to measure):** Qwen3.8 ≈ 17 GB at Q4, Hy-MT3-7B ≈ 4.5 GB, the two 8B retrieval models ≈ 10 GB,
+  mDeBERTa ≈ 0.6 GB. About 32 GB plus working memory, so one 48 GB card, with room for a T3 checker later.
+- **Open:**
+  - Urdu quality on legal text: a native Urdu reviewer reads a sample of the bake-off's renderings. It is vendor
+    data so far, and the model is two weeks old.
+  - Roman Urdu input to Hy-MT3: Roman Urdu is not a language code it lists, so it is to be tested.
+  - Whether Gemma-4-31B writing Urdu directly beats the translate path: the bake-off measures both.
+- Where: this entry.
+
 ### D-199 · 2026-11-30 · Qwen3.8-27B is a co-finalist writer; it runs with thinking off; mDeBERTa's GPU role is earned
 Area: L4 model selection (D-198, D-196; docs/05 §4.1, §5) · Status: standing; the bake-off decides · Supersedes
 D-198's order
