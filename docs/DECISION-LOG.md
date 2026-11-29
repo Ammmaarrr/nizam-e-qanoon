@@ -1172,8 +1172,50 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-199 · 2026-11-30 · Qwen3.8-27B is a co-finalist writer; it runs with thinking off; mDeBERTa's GPU role is earned
+Area: L4 model selection (D-198, D-196; docs/05 §4.1, §5) · Status: standing; the bake-off decides · Supersedes
+D-198's order
+- **Decision:** the writer bake-off has two finalists of equal standing:
+  - `google/gemma-4-31B-it`, paired with checker `Qwen/Qwen3-14B`;
+  - `Qwen/Qwen3.8-27B` (commit 37561816e66b), paired with checker `google/gemma-4-12B-it`.
+
+  The checker is always from the other family. Qwen3.8 is served with **thinking off** (non-thinking mode, per
+  request): docs/05 §4.1 asks for claims, never chain-of-thought, and the latency budget cannot carry it.
+- **Why (verified 30 Nov):**
+  - **Its own model card** (Hugging Face, commit 37561816e66b):
+    - Apache-2.0, 27.8B dense, with a vision encoder.
+    - A hybrid of 48 linear-attention and 16 full-attention layers, so the per-token cache grows on 16 layers only,
+      cheap for long packets.
+    - 262,144 tokens native, extendable to 1M with YaRN. Official FP8 weights. vLLM and SGLang.
+    - Thinking is on by default and can be turned off per request.
+    - Against Qwen3.6-27B: IFBench (instruction following) 79.5 vs 69.1, CoWorkBench (long office tasks including
+      law) 70.7 vs 61.0, HLE 30.8 vs 24.0, GPQA 89.2 vs 87.8. It reports no multilingual benchmark and does not
+      mention Urdu.
+  - **Languages:** the Qwen3.5 family's official announcement and card raise coverage to 201 languages and dialects.
+    That Qwen3.8, built on Qwen3.5, keeps it is stated only by a third-party site. No source names Urdu.
+  - **Urdu:** Qwen3.8 is not yet on UrduMMLU. Its predecessor Qwen3.6-27B scores 69.22, Urdu-prompt humanities
+    55.71, against Gemma-4-31B's 76.38 and 63.25.
+  - **Head to head:**
+    - Translation is near-tied (Hy-MT3, arXiv 2611.27673: Gemma 79.81, Qwen3.8 79.52).
+    - A small mechanical multilingual test passed Gemma 14 of 18 and Qwen3.8 13 of 18 (kingy.ai, not
+      native-reviewed).
+  - **Known problems** (HF discussions 97 and 103, Hacker News, Simon Willison via codersera, cruciblemark):
+    - Thinking defaults to the highest effort and uses 5–10× the reasoning tokens of comparable models.
+    - Some complex tasks loop for 20–30 minutes.
+    - Some reports find hallucination inside the reasoning.
+
+    These are thinking-mode problems, which we do not use. Its non-thinking quality is unpublished, so the
+    bake-off measures it.
+  - **Size:** Q4 ≈ 17 GB, reported.
+- **So:** Qwen3.8 is likely the stronger instruction-follower (the format discipline our T0 enforces), and Gemma is
+  the stronger in Urdu (the equity claim). Only our own test, in non-thinking mode, decides between them.
+- **mDeBERTa (D-196):** the CPU fallback's T2 always. On the GPU it stays only if the bake-off shows it catches
+  failures the LLM checker misses (a cheap first filter, milliseconds on a GPU). Otherwise it is dropped from the GPU.
+- Where: this entry; D-198 marked.
+
 ### D-198 · 2026-11-30 · The writer and the checker: recommended candidates (Gemma-4-31B-it writes, Qwen3-14B checks)
-Area: L4 model selection (D-187; docs/05 §5, §7 T2/T3, §12.3) · Status: recommended; the bake-off decides
+Area: L4 model selection (D-187; docs/05 §5, §7 T2/T3, §12.3) · Status: recommended; the bake-off decides ·
+Superseded in part by D-199 (Qwen3.8-27B is a co-finalist, not the fallback)
 - **Decision (owner asked for a recommendation, 30 Nov):** these candidates enter the bake-off, in this order.
   - **Writer:** `google/gemma-4-31B-it`.
   - **Checker** (T2 on the GPU for every claim, and T3 attacking risky ones), from a different family:
