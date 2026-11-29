@@ -1172,6 +1172,38 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-203 · 2026-11-30 · The writer smoke test on Kaggle; thinking off by a fixed setting; the prompt shows only facts that bear on the law
+Area: L4, GPU tooling (D-187, D-199, D-202; docs/05 §5) · Status: standing (results recorded when the kernels report)
+- **Decision:** before fine-tuning, a free Kaggle smoke test answers three questions:
+  - does Qwen3.8-27B serve on 2× T4 with our structured output;
+  - how fast does it answer;
+  - does 4-bit QLoRA train it without breaking (Unsloth says it fits 24 GB with no loss; a practitioner reports
+    4-bit broken on its Gated DeltaNet layers).
+- **Tools:**
+  - `tools/kaggle/gen_smoke_export.py`: invented questions through the real `retrieve()`, giving the real packets and
+    the exact compiled prompts. 9 prompts; the khula question abstained.
+  - `gen_smoke_kernel.py`: builds llama.cpp's llama-server (CUDA sm_75, `GGML_CUDA_NO_VMM` because Kaggle's image
+    has no linkable driver library) and serves `ggml-org/Qwen3.8-27B-GGUF` Q4_K_M (commit c1869413dece) across both
+    T4s. It sends each prompt exactly as the adapter does, thinking off.
+  - `qlora_smoke_kernel.py`: `unsloth/Qwen3.8-27B-unsloth-bnb-4bit` (commit 8aa5f05d26b7), LoRA r=16 on every
+    linear layer. Loss before, 10 steps, loss after; peak memory per GPU; one generation after training.
+  - `gen_smoke_grade.py` grades every reply locally through the real T0 (quotes located), the renderer against the
+    database, T1 and T4.
+  - `kg.sh smokepush`. The dataset `nizam-gensmoke-20261130` is confirmed private.
+- **Adapter:** `OpenAICompatProvider(extra_body=…)`, a fixed per-deployment setting sent with every request.
+  Qwen3.8's thinking is turned off with `{"chat_template_kwargs": {"enable_thinking": false}}`, per its model card.
+  It refuses tools, tool_choice, functions, response_format, model, messages and stream (docs/05 §4.1).
+- **Prompt (found by the export):** the compiled prompts were 52,000–106,000 characters. Per-item record facts
+  (source sha256, url, ids, tracking fields) were 8,000–35,000 of them: noise for the model.
+  - The prompt now shows only `MODEL_FACTS`: kind, year, place, status, currency, dates, and for judgments court,
+    date and authority.
+  - The packet still holds every fact for the record and the renderer.
+  - Prompts are now 45,600–78,200 characters, mostly the evidence itself.
+- **Tests:** `test_generation_p1.py` (the prompt carries no record-only fact; the packet keeps them);
+  `test_generation_g2_provider.py` (thinking off by `extra_body`; no tool can be added). 153 generation tests pass.
+- Where: tools/kaggle/{gen_smoke_export,gen_smoke_kernel,qlora_smoke_kernel,gen_smoke_grade}.py, tools/kaggle/kg.sh;
+  nizam/generation/providers/openai_compat.py, nizam/generation/prompt.py (`MODEL_FACTS`).
+
 ### D-202 · 2026-11-30 · Prevention P1: quote first, then claim; the statute book's drafting rules in the policy
 Area: L4 (docs/05 §3, §4.1, §6, §7; D-201) · Status: standing
 - **Decision:** the writer is made to state only what its law says, before any check runs. There are three

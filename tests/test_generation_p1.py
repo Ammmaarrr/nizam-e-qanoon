@@ -86,6 +86,22 @@ def test_t1_reads_a_quoting_claim_against_its_quote_not_the_whole_item():
     assert "three years" in S161                                              # the item holds it; the quote did not
 
 
+def test_the_prompt_shows_the_model_only_the_facts_that_bear_on_the_law(monkeypatch):
+    # D-203: record facts (file hash, url, ids, tracking fields) stay in the packet for the record, not in the prompt
+    from dataclasses import replace
+    p = _packet()
+    noisy = ("source_sha256", "e2cd2bb9" * 8), ("source_url", "https://pakistancode.gov.pk/x.pdf"), \
+            ("instrument_id", "c65987e1"), ("commencement_coverage", "not_tracked"), ("currency", "current"), \
+            ("year", 1860)
+    item = replace(p.items[0], facts=noisy)
+    q = replace(p, items=(item,) + p.items[1:])
+    user = compile_prompt(_req(q)).messages[1]["content"]
+    assert "currency: current" in user and "year: 1860" in user
+    for leak in ("e2cd2bb9", "pakistancode.gov.pk", "c65987e1", "not_tracked"):
+        assert leak not in user, leak
+    assert item.facts == noisy                                       # the packet still holds every record fact
+
+
 def test_the_policy_states_the_drafting_rules_and_quote_first():
     for rule in ("may extend to", "not less than", "Provided that", "notwithstanding", "includes", "shall be deemed",
                  "as may be prescribed", "previous sanction", "within N days", "Quote first", "not evidence"):

@@ -129,6 +129,18 @@ class PromptArtifact:
     nonce: str
 
 
+# D-203: the facts the model reads. The packet keeps every record fact (the record and the renderer need the source
+# url, its sha256, the ids); the prompt shows only what bears on the law's meaning and force. On 30 Nov the record
+# facts were 8,000-35,000 characters of a 52,000-106,000 character prompt: noise that costs latency and attention.
+MODEL_FACTS = ("kind", "year", "jurisdiction", "status", "currency", "enacted_on", "commenced_on", "text_known_from",
+               "court", "decided_on", "decided_no_later_than", "authority_for_this_forum", "names_withheld",
+               "reads_provisions_in_this_packet")
+
+
+def model_facts(facts: tuple) -> str:
+    return "; ".join(f"{k}: {clean(str(v))}" for k, v in facts if k in MODEL_FACTS)
+
+
 def _nonce(packet: EvidencePacket) -> str:
     return hashlib.sha256(("delimiter:" + packet.digest()).encode()).hexdigest()[:16]
 
@@ -145,7 +157,7 @@ def compile_prompt(req: GenerationRequest) -> PromptArtifact:
     manifest = [f"{h} | {it.kind} | {it.role} | {clean(it.label)}" for h, it in zip(p.handles, p.items)]
     bodies = []
     for h, it in zip(p.handles, p.items):
-        facts = "; ".join(f"{k}: {clean(str(v))}" for k, v in it.facts)
+        facts = model_facts(it.facts)
         head = f"{h} {it.kind} {it.role}: {clean(it.label)}" + (f" -- {clean(it.heading)}" if it.heading else "")
         notes = ("\nPrinted notes:\n" + "\n".join(clean(n) for n in it.notes)) if it.notes else ""
         bodies.append(f"{open_} {h}>>\n{head}\n{('Facts: ' + facts) if facts else ''}\n{clean(it.text)}{notes}\n"

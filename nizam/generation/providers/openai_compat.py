@@ -45,10 +45,20 @@ def inline_refs(schema: dict) -> dict:
 
 
 class OpenAICompatProvider:
+    # request fields that would hand the model a tool or change what it answers to: never accepted as extra settings
+    FORBIDDEN_EXTRA = frozenset({"tools", "tool_choice", "functions", "function_call", "messages", "model",
+                                 "response_format", "stream"})
+
     def __init__(self, base_url: str, model: str, api_key: str | None = None, timeout_s: float = 60.0,
-                 transport: httpx.BaseTransport | None = None):
+                 transport: httpx.BaseTransport | None = None, extra_body: dict | None = None):
+        """extra_body: fixed per deployment, sent with every request. Qwen3.8's thinking is turned off with
+        {"chat_template_kwargs": {"enable_thinking": False}} (its model card; D-199: thinking off)."""
         if not model:
             raise ValueError("the generator's model id is pinned (docs/05 §5): give the exact served id")
+        bad = set(extra_body or {}) & self.FORBIDDEN_EXTRA
+        if bad:
+            raise ValueError(f"extra_body may not set {sorted(bad)}: the model holds no tools (docs/05 §4.1)")
+        self.extra_body = dict(extra_body or {})
         self.base_url = base_url.rstrip("/")
         self.model = model
         headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
@@ -83,6 +93,7 @@ class OpenAICompatProvider:
             "response_format": {"type": "json_schema",
                                 "json_schema": {"name": "draft", "schema": inline_refs(req.json_schema),
                                                 "strict": True}},
+            **self.extra_body,
         }
         try:
             r = self._client.post("/v1/chat/completions", json=body, timeout=req.deadline_s)

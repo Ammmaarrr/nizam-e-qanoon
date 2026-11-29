@@ -213,6 +213,17 @@ gpusvcpush)
  "dataset_sources": ["$USER/nizam-$3"], "kernel_sources": [], "competition_sources": []}
 EOF3
   timeout 900 $KG kernels push -p $K --accelerator ${KG_ACCEL:-NvidiaTeslaT4} ;;
+smokepush)
+  # kg.sh smokepush NAME DATASET FILE : a generator smoke kernel (D-203): tools/kaggle/FILE over private dataset
+  # nizam-DATASET (gen_smoke_kernel.py: llama-server serving; qlora_smoke_kernel.py: 4-bit QLoRA). Output: embedfetch NAME.
+  K=/mnt/e/nizam-data/embed/kernel-$2; mkdir -p $K
+  cp /mnt/e/Nizam_e_Qanoon/tools/kaggle/$4 $K/$4
+  cat > $K/kernel-metadata.json <<EOF3
+{"id": "$USER/nizam-embed-run-$2", "title": "nizam-embed-run-$2", "code_file": "$4",
+ "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
+ "dataset_sources": ["$USER/nizam-$3"], "kernel_sources": [], "competition_sources": []}
+EOF3
+  timeout 900 $KG kernels push -p $K --accelerator ${KG_ACCEL:-NvidiaTeslaT4} ;;
 hydepush)
   # kg.sh hydepush NAME DATASET : HyDE drafts + their 8B document vectors for questions.json of nizam-DATASET
   # (tools/kaggle/hyde_kernel.py, D-175) at KG_REV (the embedding corpus run). Output: embedfetch NAME.

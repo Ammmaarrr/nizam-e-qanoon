@@ -48,6 +48,7 @@ def test_a_good_reply_crosses_into_a_draft_and_the_request_is_messages_and_schem
     assert isinstance(out, Draft) and out.completion.model == MODEL and out.completion.usage["prompt_tokens"] == 9
     (body,) = seen
     assert set(body) == {"model", "messages", "max_tokens", "temperature", "response_format"}     # no tools, ever
+    assert "chat_template_kwargs" not in body                      # extra settings only when a deployment sets them
     rf = body["response_format"]
     assert rf["type"] == "json_schema" and rf["json_schema"]["strict"] is True
     assert "$ref" not in json.dumps(rf["json_schema"]["schema"]) and "$defs" not in rf["json_schema"]["schema"]
@@ -78,6 +79,17 @@ def test_every_failure_is_typed_and_nothing_is_retried(kw, code, detail):
     out = propose(_req(), _provider(**kw))
     assert isinstance(out, GenerationFailure) and out.code == code, out
     assert detail in out.detail
+
+
+def test_thinking_is_turned_off_by_a_fixed_setting_and_no_tool_can_be_added():
+    seen = []
+    p = OpenAICompatProvider("http://gpu-host:8000", MODEL, transport=_server(seen=seen),
+                             extra_body={"chat_template_kwargs": {"enable_thinking": False}})
+    assert isinstance(propose(_req(), p), Draft)
+    assert seen[0]["chat_template_kwargs"] == {"enable_thinking": False}
+    for bad in ({"tools": []}, {"tool_choice": "auto"}, {"response_format": {}}, {"model": "other"}):
+        with pytest.raises(ValueError):
+            OpenAICompatProvider("http://gpu-host:8000", MODEL, extra_body=bad)
 
 
 def test_the_model_id_is_mandatory_and_a_request_for_another_snapshot_is_refused():
