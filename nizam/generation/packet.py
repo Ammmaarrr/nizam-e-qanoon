@@ -37,6 +37,8 @@ class PacketItem:
     version_ids: tuple = ()          # provisions: the versions the text was read from (INV-5)
     facts: tuple = ()                # ((name, value), ...) from records: the law's or the court's facts
     notes: tuple = ()                # printed amendment footnotes, verbatim
+    node_ids: tuple = ()             # provisions: the nodes whose versions those are, same order
+    source: tuple = ()               # ((name, value), ...): the official source url, its sha256, the pages
 
     def __post_init__(self):
         if self.kind not in KINDS:
@@ -84,7 +86,8 @@ class EvidencePacket:
             question=self.question, as_of=self.as_of.isoformat(), territory=self.territory,
             jurisdictions=list(self.jurisdictions),
             items=[dict(kind=i.kind, role=i.role, key=i.key, label=i.label, heading=i.heading, unit_id=i.unit_id,
-                        judgment_id=i.judgment_id, version_ids=list(i.version_ids), facts=[list(f) for f in i.facts],
+                        judgment_id=i.judgment_id, version_ids=list(i.version_ids), node_ids=list(i.node_ids),
+                        source=[list(s) for s in i.source], facts=[list(f) for f in i.facts],
                         notes=list(i.notes), text_sha256=hashlib.sha256(i.text.encode("utf-8")).hexdigest())
                    for i in self.items],
             conflicts=[dict(sorted(c.items())) for c in self.conflicts], coverage=self.coverage,
@@ -114,10 +117,14 @@ def from_grounding(context: GroundingContext, extra_items: tuple = (), precedent
         raise ValueError("the context passed its gate but holds no evidence: nothing to generate from")
     items = []
     for e in context.evidence:
+        pinned = [(n[0], n[1]) for n in e.nodes if len(n) > 1 and n[1]]
+        src = dict(e.source or {})
+        pages = src.pop("pages", None) or (None, None)
         items.append(PacketItem(
             kind="provision", role=e.role, key=e.provision_id, label=e.citation, text=e.text, heading=e.heading,
-            unit_id=e.unit_id, version_ids=tuple(n[1] for n in e.nodes if len(n) > 1 and n[1]),
-            facts=_scalar_facts(e.law), notes=tuple(e.amendments)))
+            unit_id=e.unit_id, version_ids=tuple(v for _, v in pinned), node_ids=tuple(p for p, _ in pinned),
+            facts=_scalar_facts(e.law), notes=tuple(e.amendments),
+            source=_scalar_facts({**src, "page_first": pages[0], "page_last": pages[-1]})))
     for x in extra_items:
         if not isinstance(x, PacketItem) or x.kind != "judgment_paragraph":
             raise TypeError("extra items are judgment paragraphs from a gated precedent context (L5)")

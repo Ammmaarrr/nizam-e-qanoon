@@ -352,6 +352,11 @@ class EvidenceSession:
         _GENERAL_CLAUSES.update({j: v[0] for j, v in best.items()})
         return dict(_GENERAL_CLAUSES)
 
+    def live_versions(self, version_ids) -> set[str]:
+        """the subset of `version_ids` that is law at the session's date and place (INV-5). Versions are immutable,
+        so a version still returned is the same words (L4's renderer: D-192)."""
+        return set(self._operative(version_ids))
+
     def nodes_of(self, provision_ids) -> dict[str, "Node"]:
         """{provision id: its operative node}, the node alone (no subtree)"""
         if not provision_ids:

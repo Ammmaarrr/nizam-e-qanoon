@@ -1172,6 +1172,34 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-192 · 2026-11-29 · G1a: the database renderer (citations from records, exact quotations, drift is a defect)
+Area: L4 generation (docs/05 §6, §11, §13 G1; INV-1, INV-5) · Status: standing
+- **Decision:** `nizam/generation/render.py: render(draft, packet, reader) -> RenderedDraft`. For every handle a
+  draft uses, the record is re-read through L2 and must prove it is the evidence the model read:
+  - **Provision:** every version the packet pinned is still law at the packet's date and place
+    (`EvidenceSession.live_versions`, read through operative_provision). Versions are immutable, so the same version
+    means the same words.
+  - **Judgment paragraph:** still released (`v_release_judgment_paragraph`), and its shown text (withheld names
+    replaced, D-131) equal to the packet's. The official source link is read from `judgment_source`
+    (`JudgmentRead.source_urls`).
+  - A handle that fails is a **drift**. Every claim citing it is rejected (`CITATION_DRIFT`) and the drift is listed
+    in `defects` for the alert (docs/05 §11). Which rejected claims are material is T4's (G2). Nothing is repaired.
+  - A **quotation** is `item.text[start:end]`, the span the model asked for. A span starting or ending inside a word
+    is rejected (`QUOTE_SPLITS_A_WORD`).
+  - A `ResolvedCitation` carries handle, kind, node id, the record's label and heading, unit or judgment, as_of and
+    territory, pinned versions, source url, sha256 and pages, and the law's facts.
+  - `PacketItem` gains `node_ids` (aligned with `version_ids`) and `source`. The digest covers both.
+- **Why:** docs/05 §6, "the database, not the model, names the law", and G1's exit gate, "citation and quote
+  exactness 1.00".
+- **Tests:** `tests/test_generation_g1_render.py`, 9 cases: exact slices, a provision no longer law, a changed or
+  withdrawn paragraph, word-cutting spans, a draft from another packet, one read for all pinned versions.
+
+  The database test renders a real packet. Its quotation, with assembly's line labels removed, is a run of the
+  law's own words, re-read from operative_provision independently of the packet; the versions are the pinned ones.
+- **Next:** G1b (T1: numbers and durations, shall/may, negation), then G1c (INV-3 persistence and replay).
+- Where: nizam/generation/render.py, nizam/generation/packet.py; nizam/storage/evidence_read.py (`live_versions`),
+  nizam/storage/judgment_read.py (`source_urls`); tests/test_generation_g1_render.py, tests/test_generation_g0_db.py.
+
 ### D-191 · 2026-11-29 · A question that is only a citation passes on its resolution, not on how it is written
 Area: L3 gate (docs/04 Stage 0, §8; INV-2; D-097, D-106, D-175) · Status: standing (owner agreed, 29 Nov)
 - **Decision:** `gate.exact_citation()` adds one rule to `gate()`, applied when the calibrated p is below τ. The

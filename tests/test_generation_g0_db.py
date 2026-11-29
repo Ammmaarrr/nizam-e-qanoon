@@ -62,6 +62,37 @@ def test_a_packet_from_a_real_context_names_only_operative_units_and_answers_thr
     assert isinstance(forged, GenerationFailure) and forged.code == "SCHEMA_INVALID"
 
 
+def test_the_renderer_cites_from_records_and_quotes_the_laws_own_words(law):
+    """G1a (D-192): every citation rendered from records; every quotation is the law's own words, proved against the
+    node texts re-read through operative_provision, independently of the packet"""
+    import re
+    from nizam.generation.render import DatabaseReader, render
+    from nizam.storage import evidence_read
+    ctx, connect = law
+    p = from_grounding(ctx)
+    it = p.item("E1")
+    words = list(re.finditer(r"\S+", it.text))
+    a, z = words[0].start(), words[min(5, len(words) - 1)].end()          # the first six words, whole
+    reply = _reply(1)
+    reply["blocks"][0]["claims"][0]["support"][0]["span"] = {"start": a, "end": z}
+    draft = propose(GenerationRequest(request_id="db2", task="legal_answer", packet=p),
+                    ScriptedProvider(json.dumps(reply)))
+    assert isinstance(draft, Draft), draft
+    r = render(draft, p, DatabaseReader())
+    assert not r.defects and r.claims[0].status == "rendered", (r.defects, r.claims)
+    cit = r.citations["E1"]
+    assert cit.label == it.label and cit.version_ids == it.version_ids and cit.as_of == AS_OF
+    (q,) = r.claims[0].quotes
+    with evidence_read.session(F) as s:
+        nodes = s.nodes_of(list(it.node_ids))
+    # a node prints its heading (a defined term, a marginal note) before its words: both are the law's print
+    law_words = " ".join(" ".join(" ".join(x for x in (n.heading, n.text) if x).split()) for n in nodes.values())
+    assert {n.version_id for n in nodes.values()} == set(it.version_ids)          # INV-5: same versions, now
+    # the quotation, with the line labels assembly prints removed, is a run of the law's own words
+    quoted = " ".join(w for w in q.text.split() if not re.fullmatch(r"\(?[0-9A-Za-z]{1,4}\)|[0-9]+[A-Z]?\.", w))
+    assert quoted and quoted in law_words, (quoted, law_words[:300])
+
+
 def test_an_ungated_precedent_context_is_discovery_never_evidence(law):
     # the positive path is a pure function, proved in test_generation_g0.py with a gated context: the CPU precedent
     # gate passes about a third of answerable dev cases (D-174), so a live pass cannot be relied on here

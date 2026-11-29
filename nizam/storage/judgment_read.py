@@ -265,6 +265,19 @@ class JudgmentRead:
     # ---------------------------------------------------------------------------------------------- details
 
     @staticmethod
+    def source_urls(conn, judgment_ids: list) -> dict:
+        """{judgment id: the official page or file it was read from}, for those that record one"""
+        if not judgment_ids:
+            return {}
+        rows = conn.execute("""SELECT j.id::text AS id, s.source_url FROM v_release_judgment j
+                                 JOIN LATERAL (SELECT source_url FROM judgment_source x
+                                                JOIN judgment_document d ON d.sha256 = x.sha256
+                                               WHERE d.id = j.document_id AND x.source_url IS NOT NULL
+                                               ORDER BY x.id LIMIT 1) s ON true
+                                WHERE j.id = ANY(%s::uuid[])""", (list(judgment_ids),)).fetchall()
+        return {r["id"]: r["source_url"] for r in rows}
+
+    @staticmethod
     def paragraph_hits(conn, paragraph_ids: list) -> dict:
         """Everything a precedent hit shows, by paragraph id, rendered from records."""
         rows = conn.execute("""
