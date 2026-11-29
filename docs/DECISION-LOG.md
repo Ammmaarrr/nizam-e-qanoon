@@ -1172,9 +1172,34 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-201 · 2026-11-30 · Four models, checks up to T1, no claim-checking model for now; prevention first
+Area: L4 (docs/05 §7, §8.3, §12; D-196, D-199, D-200) · Status: owner decision (30 Nov) · Supersedes in part D-200
+(mDeBERTa's back-translation check) and D-199 (mDeBERTa on the GPU)
+- **Decision (owner):**
+  - **Approved:** Qwen3-Embedding-8B, Qwen3-Reranker-8B, Qwen/Qwen3.8-27B (writer), tencent/Hy-MT3-7B (Urdu
+    helper).
+  - **The checks run up to T1:** T0, the renderer (citations from records, drift, exact quotes) and T1. T4's code
+    rules also stay: the register guard and the whole-answer veto, which are not a model.
+  - **No claim-checking model for now.** mDeBERTa (T2) is off by default (`NIZAM_T2=off`) and kept, not deleted.
+  - The effort goes into **prevention**: the writer is made to produce only claims its law supports, through
+    researched prompt rules, evidence packaging, grounding techniques and legal drafting conventions, read against
+    the corpus and the codebase.
+  - Once the 7B and the 27B are running and measured, the owner chooses whether a checker is needed, and which one.
+    It is added only if the measurement shows claims T0–T1 miss.
+- **Consequences, recorded so they are not lost:**
+  - docs/05's release bars still stand (claim support ≥ 0.97). With no automatic support check, the bake-off
+    measures support by human labels on the oracle-context set before anything ships.
+  - Urdu: with no back-translation check, an Urdu rendering is shown beside its English claim and labelled a machine
+    translation, until a check exists. Enacted text stays verbatim English (docs/05 §8.3).
+- **Code:** `generate()` runs T2 only when `NIZAM_T2=on` or `t2_check=True`. The record's pipeline says
+  `t2_mode: off (D-201)`, and replay follows it.
+  - `tests/test_generation_g2_t4.py`: the default skips T2 and records that it did.
+- Where: nizam/generation/generate.py; tests/test_generation_g2_t4.py.
+
 ### D-200 · 2026-11-30 · An Urdu helper beside the writer (Hy-MT3-7B), the writer answers in English, T3 waits
 Area: L4 model selection and bilingual rendering (docs/05 §8.3, §7 T3, §13 G3; D-187, D-196, D-199) · Status: owner
-direction (30 Nov); the model is recommended, and the bake-off and native review decide
+direction (30 Nov); the model is recommended, and the bake-off and native review decide · Superseded in part by D-201
+(no back-translation check by mDeBERTa for now)
 - **Decision (owner, 30 Nov):** an ~8B quantised model supports Qwen3.8-27B in Urdu. Recommended: `tencent/Hy-MT3-7B`
   (commit 769b1a2c00af), a translation specialist.
   - **The writer works in English**, its strongest language. Hy-MT3-7B does three things:

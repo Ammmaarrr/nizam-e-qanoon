@@ -116,6 +116,30 @@ def test_generate_runs_every_tier_and_an_anonymous_request_is_not_recorded():
     assert getattr(fail, "code", None) == "SCHEMA_INVALID"
 
 
+def test_t2_is_off_by_default_and_the_record_says_so(monkeypatch):
+    # D-201 (owner, 30 Nov): no claim-checking model for now; the tiers up to T1, and T4's code rules, still run
+    monkeypatch.delenv("NIZAM_T2", raising=False)
+
+    class Boom:
+        info = FakeNLI.info
+
+        def tokens(self, t):
+            raise AssertionError("T2 must not run")
+
+        probabilities = tokens
+    anon = __import__("nizam.generation.contracts", fromlist=["GenerationRequest"]).GenerationRequest(
+        request_id="a", task="legal_answer", packet=_packet(), anonymous=True)
+    out = generate(anon, ScriptedProvider(json.dumps(_d())), retrieval={}, reader=FakeReader(), nli=Boom())
+    assert isinstance(out, t4.VerifiedAnswer)
+    from nizam.generation.record import build
+    draft = propose(_req(), ScriptedProvider(json.dumps(_d())))
+    rendered = t4.register(t1.apply(render(draft, _packet(), FakeReader()), _packet()))
+    assert not any(v[1] == "T2" for v in rendered.verdicts)
+    monkeypatch.setenv("NIZAM_T2", "on")
+    from nizam.generation.generate import t2_enabled
+    assert t2_enabled()
+
+
 def test_a_generated_run_is_recorded_and_replays_through_every_tier():
     try:
         from nizam.storage.db import connect
@@ -131,7 +155,7 @@ def test_a_generated_run_is_recorded_and_replays_through_every_tier():
     req = GenerationRequest(request_id=rid, task="legal_answer", packet=_uuid_packet())
     try:
         out = generate(req, ScriptedProvider(json.dumps(_d())), retrieval={"gate": {"decision": "pass"}},
-                       reader=_reader(), nli=FakeNLI(), t2_calibration=CAL)
+                       reader=_reader(), nli=FakeNLI(), t2_calibration=CAL, t2_check=True)
         assert isinstance(out, t4.VerifiedAnswer), out
         run = read_run(rid)
         assert run["pipeline"]["t2"] == FakeNLI.info.key and run["pipeline"]["answer"] == "verified"
