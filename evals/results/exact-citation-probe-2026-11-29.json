@@ -1,0 +1,1648 @@
+{
+ "total": {
+  "n": 160,
+  "before": 42,
+  "after": 116,
+  "rule": 74,
+  "wrong": 2
+ },
+ "by_law": {
+  "PPC": {
+   "n": 32,
+   "before": 7,
+   "after": 32,
+   "rule": 25,
+   "wrong": 0
+  },
+  "CrPC": {
+   "n": 32,
+   "before": 7,
+   "after": 32,
+   "rule": 25,
+   "wrong": 0
+  },
+  "CPC": {
+   "n": 32,
+   "before": 8,
+   "after": 32,
+   "rule": 24,
+   "wrong": 0
+  },
+  "QSO": {
+   "n": 32,
+   "before": 0,
+   "after": 0,
+   "rule": 0,
+   "wrong": 0
+  },
+  "Constitution": {
+   "n": 32,
+   "before": 20,
+   "after": 20,
+   "rule": 0,
+   "wrong": 2
+  }
+ },
+ "rows": [
+  {
+   "law": "PPC",
+   "label": "419",
+   "q": "s.419 PPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.874595
+  },
+  {
+   "law": "PPC",
+   "label": "419",
+   "q": "section 419 PPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.828588
+  },
+  {
+   "law": "PPC",
+   "label": "419",
+   "q": "419 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.750425
+  },
+  {
+   "law": "PPC",
+   "label": "419",
+   "q": "PPC 419",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.760408
+  },
+  {
+   "law": "PPC",
+   "label": "275",
+   "q": "s.275 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.435956
+  },
+  {
+   "law": "PPC",
+   "label": "275",
+   "q": "section 275 PPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.818675
+  },
+  {
+   "law": "PPC",
+   "label": "275",
+   "q": "275 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.645201
+  },
+  {
+   "law": "PPC",
+   "label": "275",
+   "q": "PPC 275",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.702785
+  },
+  {
+   "law": "PPC",
+   "label": "442",
+   "q": "s.442 PPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.826564
+  },
+  {
+   "law": "PPC",
+   "label": "442",
+   "q": "section 442 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.718393
+  },
+  {
+   "law": "PPC",
+   "label": "442",
+   "q": "442 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.734445
+  },
+  {
+   "law": "PPC",
+   "label": "442",
+   "q": "PPC 442",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.766244
+  },
+  {
+   "law": "PPC",
+   "label": "314",
+   "q": "s.314 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.733266
+  },
+  {
+   "law": "PPC",
+   "label": "314",
+   "q": "section 314 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.722357
+  },
+  {
+   "law": "PPC",
+   "label": "314",
+   "q": "314 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.598726
+  },
+  {
+   "law": "PPC",
+   "label": "314",
+   "q": "PPC 314",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.624391
+  },
+  {
+   "law": "PPC",
+   "label": "181",
+   "q": "s.181 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.728776
+  },
+  {
+   "law": "PPC",
+   "label": "181",
+   "q": "section 181 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.779466
+  },
+  {
+   "law": "PPC",
+   "label": "181",
+   "q": "181 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.717159
+  },
+  {
+   "law": "PPC",
+   "label": "181",
+   "q": "PPC 181",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.746062
+  },
+  {
+   "law": "PPC",
+   "label": "321",
+   "q": "s.321 PPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.823428
+  },
+  {
+   "law": "PPC",
+   "label": "321",
+   "q": "section 321 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.776375
+  },
+  {
+   "law": "PPC",
+   "label": "321",
+   "q": "321 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.719061
+  },
+  {
+   "law": "PPC",
+   "label": "321",
+   "q": "PPC 321",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.746265
+  },
+  {
+   "law": "PPC",
+   "label": "200",
+   "q": "s.200 PPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.840551
+  },
+  {
+   "law": "PPC",
+   "label": "200",
+   "q": "section 200 PPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.893072
+  },
+  {
+   "law": "PPC",
+   "label": "200",
+   "q": "200 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.71198
+  },
+  {
+   "law": "PPC",
+   "label": "200",
+   "q": "PPC 200",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.63847
+  },
+  {
+   "law": "PPC",
+   "label": "60",
+   "q": "s.60 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.774412
+  },
+  {
+   "law": "PPC",
+   "label": "60",
+   "q": "section 60 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.639933
+  },
+  {
+   "law": "PPC",
+   "label": "60",
+   "q": "60 PPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.588588
+  },
+  {
+   "law": "PPC",
+   "label": "60",
+   "q": "PPC 60",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.627513
+  },
+  {
+   "law": "CrPC",
+   "label": "555",
+   "q": "s.555 CrPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.807493
+  },
+  {
+   "law": "CrPC",
+   "label": "555",
+   "q": "section 555 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.657475
+  },
+  {
+   "law": "CrPC",
+   "label": "555",
+   "q": "555 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.575972
+  },
+  {
+   "law": "CrPC",
+   "label": "555",
+   "q": "CrPC 555",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.549671
+  },
+  {
+   "law": "CrPC",
+   "label": "48",
+   "q": "s.48 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.744142
+  },
+  {
+   "law": "CrPC",
+   "label": "48",
+   "q": "section 48 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.692401
+  },
+  {
+   "law": "CrPC",
+   "label": "48",
+   "q": "48 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.682972
+  },
+  {
+   "law": "CrPC",
+   "label": "48",
+   "q": "CrPC 48",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.666796
+  },
+  {
+   "law": "CrPC",
+   "label": "131A",
+   "q": "s.131A CrPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.868862
+  },
+  {
+   "law": "CrPC",
+   "label": "131A",
+   "q": "section 131A CrPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.846057
+  },
+  {
+   "law": "CrPC",
+   "label": "131A",
+   "q": "131A CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.765422
+  },
+  {
+   "law": "CrPC",
+   "label": "131A",
+   "q": "CrPC 131A",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.792182
+  },
+  {
+   "law": "CrPC",
+   "label": "94",
+   "q": "s.94 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.706525
+  },
+  {
+   "law": "CrPC",
+   "label": "94",
+   "q": "section 94 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.618414
+  },
+  {
+   "law": "CrPC",
+   "label": "94",
+   "q": "94 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.590812
+  },
+  {
+   "law": "CrPC",
+   "label": "94",
+   "q": "CrPC 94",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.548881
+  },
+  {
+   "law": "CrPC",
+   "label": "76",
+   "q": "s.76 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.792117
+  },
+  {
+   "law": "CrPC",
+   "label": "76",
+   "q": "section 76 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.696716
+  },
+  {
+   "law": "CrPC",
+   "label": "76",
+   "q": "76 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.678967
+  },
+  {
+   "law": "CrPC",
+   "label": "76",
+   "q": "CrPC 76",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.657211
+  },
+  {
+   "law": "CrPC",
+   "label": "178",
+   "q": "s.178 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.782411
+  },
+  {
+   "law": "CrPC",
+   "label": "178",
+   "q": "section 178 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.805713
+  },
+  {
+   "law": "CrPC",
+   "label": "178",
+   "q": "178 CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.67408
+  },
+  {
+   "law": "CrPC",
+   "label": "178",
+   "q": "CrPC 178",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.654517
+  },
+  {
+   "law": "CrPC",
+   "label": "174A",
+   "q": "s.174A CrPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.883167
+  },
+  {
+   "law": "CrPC",
+   "label": "174A",
+   "q": "section 174A CrPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.821829
+  },
+  {
+   "law": "CrPC",
+   "label": "174A",
+   "q": "174A CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.787259
+  },
+  {
+   "law": "CrPC",
+   "label": "174A",
+   "q": "CrPC 174A",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.828113
+  },
+  {
+   "law": "CrPC",
+   "label": "265M",
+   "q": "s.265M CrPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.886903
+  },
+  {
+   "law": "CrPC",
+   "label": "265M",
+   "q": "section 265M CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.789488
+  },
+  {
+   "law": "CrPC",
+   "label": "265M",
+   "q": "265M CrPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.776186
+  },
+  {
+   "law": "CrPC",
+   "label": "265M",
+   "q": "CrPC 265M",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.78109
+  },
+  {
+   "law": "CPC",
+   "label": "94",
+   "q": "s.94 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.767461
+  },
+  {
+   "law": "CPC",
+   "label": "94",
+   "q": "section 94 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.776669
+  },
+  {
+   "law": "CPC",
+   "label": "94",
+   "q": "94 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.655623
+  },
+  {
+   "law": "CPC",
+   "label": "94",
+   "q": "CPC 94",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.761478
+  },
+  {
+   "law": "CPC",
+   "label": "147",
+   "q": "s.147 CPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.826443
+  },
+  {
+   "law": "CPC",
+   "label": "147",
+   "q": "section 147 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.719051
+  },
+  {
+   "law": "CPC",
+   "label": "147",
+   "q": "147 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.673055
+  },
+  {
+   "law": "CPC",
+   "label": "147",
+   "q": "CPC 147",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.725327
+  },
+  {
+   "law": "CPC",
+   "label": "123",
+   "q": "s.123 CPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.857434
+  },
+  {
+   "law": "CPC",
+   "label": "123",
+   "q": "section 123 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.776498
+  },
+  {
+   "law": "CPC",
+   "label": "123",
+   "q": "123 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.636033
+  },
+  {
+   "law": "CPC",
+   "label": "123",
+   "q": "CPC 123",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.704684
+  },
+  {
+   "law": "CPC",
+   "label": "152",
+   "q": "s.152 CPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.892438
+  },
+  {
+   "law": "CPC",
+   "label": "152",
+   "q": "section 152 CPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.806699
+  },
+  {
+   "law": "CPC",
+   "label": "152",
+   "q": "152 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.759529
+  },
+  {
+   "law": "CPC",
+   "label": "152",
+   "q": "CPC 152",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.764301
+  },
+  {
+   "law": "CPC",
+   "label": "36",
+   "q": "s.36 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.750649
+  },
+  {
+   "law": "CPC",
+   "label": "36",
+   "q": "section 36 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.507292
+  },
+  {
+   "law": "CPC",
+   "label": "36",
+   "q": "36 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.596007
+  },
+  {
+   "law": "CPC",
+   "label": "36",
+   "q": "CPC 36",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.600937
+  },
+  {
+   "law": "CPC",
+   "label": "23",
+   "q": "s.23 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.716065
+  },
+  {
+   "law": "CPC",
+   "label": "23",
+   "q": "section 23 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.655211
+  },
+  {
+   "law": "CPC",
+   "label": "23",
+   "q": "23 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.640216
+  },
+  {
+   "law": "CPC",
+   "label": "23",
+   "q": "CPC 23",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.601707
+  },
+  {
+   "law": "CPC",
+   "label": "135A",
+   "q": "s.135A CPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.919925
+  },
+  {
+   "law": "CPC",
+   "label": "135A",
+   "q": "section 135A CPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.894457
+  },
+  {
+   "law": "CPC",
+   "label": "135A",
+   "q": "135A CPC",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.842304
+  },
+  {
+   "law": "CPC",
+   "label": "135A",
+   "q": "CPC 135A",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.848101
+  },
+  {
+   "law": "CPC",
+   "label": "2",
+   "q": "s.2 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.480911
+  },
+  {
+   "law": "CPC",
+   "label": "2",
+   "q": "section 2 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.760823
+  },
+  {
+   "law": "CPC",
+   "label": "2",
+   "q": "2 CPC",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.379403
+  },
+  {
+   "law": "CPC",
+   "label": "2",
+   "q": "CPC 2",
+   "before": false,
+   "after": true,
+   "rule": "exact_citation",
+   "correct": true,
+   "p": 0.477923
+  },
+  {
+   "law": "QSO",
+   "label": "150",
+   "q": "Art. 150 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.752502
+  },
+  {
+   "law": "QSO",
+   "label": "150",
+   "q": "Article 150 of the QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.659761
+  },
+  {
+   "law": "QSO",
+   "label": "150",
+   "q": "Article 150 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.73937
+  },
+  {
+   "law": "QSO",
+   "label": "150",
+   "q": "QSO Article 150",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.762552
+  },
+  {
+   "law": "QSO",
+   "label": "112",
+   "q": "Art. 112 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.593304
+  },
+  {
+   "law": "QSO",
+   "label": "112",
+   "q": "Article 112 of the QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.677352
+  },
+  {
+   "law": "QSO",
+   "label": "112",
+   "q": "Article 112 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.689334
+  },
+  {
+   "law": "QSO",
+   "label": "112",
+   "q": "QSO Article 112",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.529602
+  },
+  {
+   "law": "QSO",
+   "label": "30",
+   "q": "Art. 30 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.525235
+  },
+  {
+   "law": "QSO",
+   "label": "30",
+   "q": "Article 30 of the QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.380647
+  },
+  {
+   "law": "QSO",
+   "label": "30",
+   "q": "Article 30 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.497899
+  },
+  {
+   "law": "QSO",
+   "label": "30",
+   "q": "QSO Article 30",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.461289
+  },
+  {
+   "law": "QSO",
+   "label": "76",
+   "q": "Art. 76 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.619754
+  },
+  {
+   "law": "QSO",
+   "label": "76",
+   "q": "Article 76 of the QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.667032
+  },
+  {
+   "law": "QSO",
+   "label": "76",
+   "q": "Article 76 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.661393
+  },
+  {
+   "law": "QSO",
+   "label": "76",
+   "q": "QSO Article 76",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.521113
+  },
+  {
+   "law": "QSO",
+   "label": "157",
+   "q": "Art. 157 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.623775
+  },
+  {
+   "law": "QSO",
+   "label": "157",
+   "q": "Article 157 of the QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.707341
+  },
+  {
+   "law": "QSO",
+   "label": "157",
+   "q": "Article 157 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.71232
+  },
+  {
+   "law": "QSO",
+   "label": "157",
+   "q": "QSO Article 157",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.716796
+  },
+  {
+   "law": "QSO",
+   "label": "69",
+   "q": "Art. 69 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.574443
+  },
+  {
+   "law": "QSO",
+   "label": "69",
+   "q": "Article 69 of the QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.634808
+  },
+  {
+   "law": "QSO",
+   "label": "69",
+   "q": "Article 69 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.64238
+  },
+  {
+   "law": "QSO",
+   "label": "69",
+   "q": "QSO Article 69",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.52912
+  },
+  {
+   "law": "QSO",
+   "label": "75",
+   "q": "Art. 75 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.616028
+  },
+  {
+   "law": "QSO",
+   "label": "75",
+   "q": "Article 75 of the QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.658415
+  },
+  {
+   "law": "QSO",
+   "label": "75",
+   "q": "Article 75 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.661522
+  },
+  {
+   "law": "QSO",
+   "label": "75",
+   "q": "QSO Article 75",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.482951
+  },
+  {
+   "law": "QSO",
+   "label": "10",
+   "q": "Art. 10 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.504604
+  },
+  {
+   "law": "QSO",
+   "label": "10",
+   "q": "Article 10 of the QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.55537
+  },
+  {
+   "law": "QSO",
+   "label": "10",
+   "q": "Article 10 QSO",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.567338
+  },
+  {
+   "law": "QSO",
+   "label": "10",
+   "q": "QSO Article 10",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.537377
+  },
+  {
+   "law": "Constitution",
+   "label": "40",
+   "q": "Art. 40 Constitution",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.782809
+  },
+  {
+   "law": "Constitution",
+   "label": "40",
+   "q": "Article 40 of the Constitution",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.755454
+  },
+  {
+   "law": "Constitution",
+   "label": "40",
+   "q": "Article 40 Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.828213
+  },
+  {
+   "law": "Constitution",
+   "label": "40",
+   "q": "Constitution Article 40",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": false,
+   "p": 0.859531
+  },
+  {
+   "law": "Constitution",
+   "label": "264",
+   "q": "Art. 264 Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.865449
+  },
+  {
+   "law": "Constitution",
+   "label": "264",
+   "q": "Article 264 of the Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.839131
+  },
+  {
+   "law": "Constitution",
+   "label": "264",
+   "q": "Article 264 Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.865554
+  },
+  {
+   "law": "Constitution",
+   "label": "264",
+   "q": "Constitution Article 264",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.501821
+  },
+  {
+   "law": "Constitution",
+   "label": "10A",
+   "q": "Art. 10A Constitution",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.755631
+  },
+  {
+   "law": "Constitution",
+   "label": "10A",
+   "q": "Article 10A of the Constitution",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.757165
+  },
+  {
+   "law": "Constitution",
+   "label": "10A",
+   "q": "Article 10A Constitution",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.803954
+  },
+  {
+   "law": "Constitution",
+   "label": "10A",
+   "q": "Constitution Article 10A",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.411728
+  },
+  {
+   "law": "Constitution",
+   "label": "148",
+   "q": "Art. 148 Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.89122
+  },
+  {
+   "law": "Constitution",
+   "label": "148",
+   "q": "Article 148 of the Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.883695
+  },
+  {
+   "law": "Constitution",
+   "label": "148",
+   "q": "Article 148 Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.903358
+  },
+  {
+   "law": "Constitution",
+   "label": "148",
+   "q": "Constitution Article 148",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.425691
+  },
+  {
+   "law": "Constitution",
+   "label": "16",
+   "q": "Art. 16 Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.818748
+  },
+  {
+   "law": "Constitution",
+   "label": "16",
+   "q": "Article 16 of the Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.814698
+  },
+  {
+   "law": "Constitution",
+   "label": "16",
+   "q": "Article 16 Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.872019
+  },
+  {
+   "law": "Constitution",
+   "label": "16",
+   "q": "Constitution Article 16",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.450873
+  },
+  {
+   "law": "Constitution",
+   "label": "9A",
+   "q": "Art. 9A Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.918473
+  },
+  {
+   "law": "Constitution",
+   "label": "9A",
+   "q": "Article 9A of the Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.95609
+  },
+  {
+   "law": "Constitution",
+   "label": "9A",
+   "q": "Article 9A Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.860247
+  },
+  {
+   "law": "Constitution",
+   "label": "9A",
+   "q": "Constitution Article 9A",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": false,
+   "p": 0.968515
+  },
+  {
+   "law": "Constitution",
+   "label": "167",
+   "q": "Art. 167 Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.902418
+  },
+  {
+   "law": "Constitution",
+   "label": "167",
+   "q": "Article 167 of the Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.899759
+  },
+  {
+   "law": "Constitution",
+   "label": "167",
+   "q": "Article 167 Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.858907
+  },
+  {
+   "law": "Constitution",
+   "label": "167",
+   "q": "Constitution Article 167",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.525066
+  },
+  {
+   "law": "Constitution",
+   "label": "133",
+   "q": "Art. 133 Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.81104
+  },
+  {
+   "law": "Constitution",
+   "label": "133",
+   "q": "Article 133 of the Constitution",
+   "before": true,
+   "after": true,
+   "rule": null,
+   "correct": true,
+   "p": 0.812788
+  },
+  {
+   "law": "Constitution",
+   "label": "133",
+   "q": "Article 133 Constitution",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.795598
+  },
+  {
+   "law": "Constitution",
+   "label": "133",
+   "q": "Constitution Article 133",
+   "before": false,
+   "after": false,
+   "rule": null,
+   "correct": null,
+   "p": 0.39419
+  }
+ ]
+}

@@ -89,6 +89,45 @@ def test_a_weak_result_abstains_with_nearest_results_apart():
     assert [n.unit_id for n in out.nearest] == ["u1", "u2", "u3"] and out.suggestions
 
 
+def _cited(q, traced=None, cited_units=("u1",)):
+    """a weak reranked result (it abstains on p) whose bundle holds the citation's resolved units first"""
+    cs = [UnitCandidate(u, f"v{u}", "I1", 0.03, i + 1, {"citation": 1}, True, -3.0) for i, u in enumerate(cited_units)]
+    cs += [cand(i, -3.5, "I2") for i in range(5, 9)]
+    r = result(cs, q=q)
+    r.trace["citations"] = traced if traced is not None else [
+        {"raw": c.raw, "law": c.law, "alternates": [], "unresolved": None} for c in r.spec.citations]
+    return r
+
+
+@pytest.mark.parametrize("q", ["s.302 PPC", "section 302 PPC", "302 PPC", "what does section 302 PPC say?",
+                               "s.302 PPC kya hai"])
+def test_a_question_that_is_only_a_resolved_citation_passes_on_its_resolution(q):
+    # D-191: docs/04 Stage 0 -- a citation is a direct fetch; how it is written must not decide whether it is served
+    out = G.gate(_cited(q), cal=CAL, territory_check=False)
+    assert isinstance(out, G.GroundingContext), (q, getattr(out, "gate", None))
+    assert out.gate["rule"] == "exact_citation" and out.gate["units"] == ["u1"]
+    assert out.gate["p"] < out.gate["tau"]                         # the model's p is kept in the record (INV-3)
+    assert out.confidence == 1.0 and out.items[0].via_citation
+
+
+def test_the_exact_citation_rule_stands_aside_for_anything_else():
+    # another content word: the calibrated gate decides
+    out = G.gate(_cited("section 302 PPC bail"), cal=CAL, territory_check=False)
+    assert isinstance(out, G.Abstention) and "rule" not in out.gate
+    # a citation with a provincial copy beside the federal one: typed ambiguity, never decided by the rule
+    alt = _cited("s.302 PPC", traced=[{"raw": "s.302 PPC", "law": "ppc", "alternates": ["Punjab copy"],
+                                       "unresolved": None}])
+    assert isinstance(G.gate(alt, cal=CAL, territory_check=False), G.Abstention)
+    # no law named, or a citation that did not resolve
+    unres = _cited("s.302 PPC", traced=[{"raw": "s.302 PPC", "law": None, "alternates": [], "unresolved": "no law"}])
+    assert isinstance(G.gate(unres, cal=CAL, territory_check=False), G.Abstention)
+    # one citation, two resolved units in the bundle: not exact
+    two = _cited("s.302 PPC", cited_units=("u1", "u2"))
+    assert isinstance(G.gate(two, cal=CAL, territory_check=False), G.Abstention)
+    # no citation at all
+    assert G.exact_citation(result(strong(), q="punishment for murder")) is None
+
+
 def test_nothing_found_abstains():
     out = G.gate(result([]), cal=CAL, territory_check=False)
     assert isinstance(out, G.Abstention) and out.code == "INSUFFICIENT_EVIDENCE" and out.gate["stage"] == "empty"

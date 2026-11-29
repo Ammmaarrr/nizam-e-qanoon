@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass, field
 from datetime import date
 from functools import lru_cache
@@ -37,7 +38,7 @@ from pathlib import Path
 from nizam.inference.reranker import reranker_key
 from nizam.retrieval import scope
 from nizam.retrieval.lexical import LexicalResult
-from nizam.retrieval.query import QuerySpec, parse
+from nizam.retrieval.query import FRAME, QuerySpec, parse
 from nizam.storage import unit_search
 from nizam.storage.lexical import Filters
 
@@ -208,6 +209,38 @@ def territory_veto(r: LexicalResult, connect_fn=None) -> list[str] | None:
     return provinces if len(provinces) >= 2 else None
 
 
+# --- the exact citation (docs/04 Stage 0; D-191) --------------------------------------------------------------------
+# words a lookup may carry beside its citation without asking anything else ("what does s.302 PPC say")
+LOOKUP_WORDS = frozenset("say says said text read show provide provides provided mean means state states stated "
+                         "section sections sec article articles art clause pakistan".split())
+
+
+def exact_citation(r: LexicalResult) -> dict | None:
+    """The question is a citation and nothing else, and each citation resolved to exactly one unit the bundle holds:
+    {rule, units}. Else None. Such a question is a direct fetch (docs/04 Stage 0: "100% precision, no model
+    involved"; D-097: golden citations resolved 224 of 224, none wrong), so the gate passes it on the resolution, not
+    on a reranker's reading of a question that has no words to read (D-191). A citation with alternates (a provincial
+    copy beside the federal one), an unresolved one, or any other content word goes to the calibrated gate."""
+    from nizam.retrieval import aliases as _aliases
+    spec = r.spec
+    cits = list(spec.citations or [])
+    if not cits or any(getattr(c, "start", -1) < 0 for c in cits):
+        return None
+    rest = spec.text
+    for c in sorted(cits, key=lambda c: -c.start):
+        rest = rest[:c.start] + " " + rest[c.end:]
+    words = [w.lower().strip("'") for w in re.findall(r"[^\W_]+", rest)]
+    if any(w not in FRAME and w not in LOOKUP_WORDS and not _aliases.roman_frame(w) for w in words):
+        return None
+    traced = r.trace.get("citations") or []
+    if len(traced) != len(cits) or any(t.get("unresolved") or t.get("alternates") for t in traced):
+        return None
+    units = sorted({c.unit_id for c in r.candidates[:BUNDLE] if c.via_citation})
+    if len(units) != len(cits):
+        return None
+    return {"rule": "exact_citation", "units": units}
+
+
 # --- the gate ------------------------------------------------------------------------------------------------------
 def gate(r: LexicalResult, cal: dict | None = None, connect_fn=None, territory_check: bool = True):
     """a served (reranked or marked) result -> GroundingContext | Abstention"""
@@ -234,6 +267,11 @@ def gate(r: LexicalResult, cal: dict | None = None, connect_fn=None, territory_c
     if p >= tau:
         return GroundingContext(r.spec, r.filters, _items(r.candidates[:BUNDLE]), round(p, 6), tau,
                                 {**g, "decision": "pass"}, r.trace, r.degraded)
+    exact = exact_citation(r)
+    if exact:
+        # the resolution is the evidence; the model's p is kept in the record (INV-3), not used to decide
+        return GroundingContext(r.spec, r.filters, _items(r.candidates[:BUNDLE]), 1.0, tau,
+                                {**g, **exact, "decision": "pass"}, r.trace, r.degraded)
     return _abstain("INSUFFICIENT_EVIDENCE", {**g, "stage": "threshold"}, r.trace, confidence=round(p, 6),
                     threshold=tau, nearest=nearest)
 

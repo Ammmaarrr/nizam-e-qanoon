@@ -1172,6 +1172,48 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-191 · 2026-11-29 · A question that is only a citation passes on its resolution, not on how it is written
+Area: L3 gate (docs/04 Stage 0, §8; INV-2; D-097, D-106, D-175) · Status: standing (owner agreed, 29 Nov)
+- **Decision:** `gate.exact_citation()` adds one rule to `gate()`, applied when the calibrated p is below τ. The
+  question passes, with the bundle, when all of these hold:
+  - it holds a citation and no content word beyond it (frame words, Roman Urdu frame words and the lookup words
+    "say / text / provide / mean / section / article" are allowed);
+  - every citation resolved, with no alternates and nothing unresolved;
+  - the bundle holds exactly one unit per citation, from the citation path.
+
+  The gate records `rule: exact_citation`, the units, and the model's p (INV-3); confidence is 1.0. Anything else (a
+  further content word, a provincial copy beside the federal one, no law named, two units for one citation) goes
+  to the calibrated gate as before. This is not a lowered threshold: docs/04 Stage 0 makes a citation a direct
+  fetch ("100% precision, no model involved"). The decision is the resolution's.
+- **Why:** on the CPU, "s.302 PPC" abstained (p .645) while "section 302 Pakistan Penal Code" passed (.961). The
+  reranker scores a pair, and a bare citation gives it almost no words, so its score swung with phrasing:
+  "s.161 PPC" passed, "section 161 PPC" did not. How a citation is written must not decide whether it is served.
+- **Measured:** no golden question is a bare citation (dev: 0 cases, `evals/exact_citation_eval.py`). So
+  `evals/exact_citation_probe.py` builds 160 lookups from the corpus: 8 units of each of 5 codes, 4 phrasings each.
+  Results in `evals/results/exact-citation-probe-2026-11-29.json`:
+
+  | | lookups | passed before | passed now | by the rule | wrong |
+  |---|---|---|---|---|---|
+  | PPC | 32 | 7 | 32 | 25 | 0 |
+  | CrPC | 32 | 7 | 32 | 25 | 0 |
+  | CPC | 32 | 8 | 32 | 24 | 0 |
+  | QSO | 32 | 0 | 0 | 0 | 0 |
+  | Constitution | 32 | 20 | 20 | 0 | 2 |
+
+  The rule passed 74 lookups, all correct.
+- **Open (found by the probe, not caused by the rule):**
+  - **QSO and the Constitution are each served from two copies:** 4166 + 8636 (the Ministry of Law archive) and
+    4419 + 4434 (the Punjab Code's compilation). Their citations carry alternates, so the rule stands aside, as
+    designed. This is D-135's open version-modelling item ("two texts of one law, both served as current"); it now
+    also blocks the citation fast path for those two laws.
+  - **Law-first phrasing is not parsed:** "Constitution Article 40" reads as "Article 40, no law named". The
+    calibrated CPU gate then passed it on the Twenty-seventh Amendment Act's s.20: a false pass. The citation
+    grammar (shared with the judgment linker) should read "<law> Article N"; that is its own slice.
+  - "s.302 and s.304 PPC": the first citation does not inherit "PPC", so it is unresolved, and the question goes
+    to the calibrated gate.
+- Where: nizam/retrieval/gate.py (`exact_citation`, `LOOKUP_WORDS`); tests/test_gate.py;
+  evals/exact_citation_eval.py, evals/exact_citation_probe.py.
+
 ### D-190 · 2026-11-29 · G0 built: the sealed packet, the claim-graph contract, the prompt compiler and the T0 boundary
 Area: L4 generation (docs/05 §3, §4.1, §6, §7 T0, §13 G0; ANSWER-COMPOSITION §5, §9; D-187) · Status: standing
 - **Decision:** `nizam/generation/` holds G0. It is the boundary every model reply crosses, or does not. No model
