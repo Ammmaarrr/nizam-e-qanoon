@@ -1136,6 +1136,58 @@ Area: client · Status: Superseded by D-084 (the whole-page cloth; the hem, the 
   design/heritage_art.dart, presentation/discover.dart, presentation/heritage.dart; test/heritage_test.dart
   (golden embroidery.png, a review sheet at 3x).
 
+### D-187 · 2026-11-29 · The answer generator is a self-hosted, fine-tuned 27–32B model in 4-bit, the one language model for every L4 task
+Area: generation, inference, deployment (docs/05 §3, §5, §8; docs/06; ANSWER-COMPOSITION §5, §8; ADR-2) ·
+Status: standing (owner decision) · Supersedes the self-hosting bullet of docs/05 §5 and, for the generator, ADR-2's
+"no generator LoRA for MVP"
+- **Decision (owner, 29 Nov):** L4's language model is self-hosted on the GPU host. It is an open-weight model of
+  27–32B parameters, served in 4-bit and fine-tuned for Pakistani law. It is the core language model of the product.
+  It writes:
+  - grounded answers (`legal_answer`, `provision_explainer`);
+  - judgment summaries (`judgment_summary`);
+  - **procedure walk-through scripts** ("simulation"): new task `procedure_walkthrough`;
+  - **the wording of a document's slots** ("fill docs"): new task `document_fill`, replacing `draft_phrase`.
+- **How it uses RAG and tools (the boundary that keeps INV-1/INV-2):**
+  - The model calls nothing. The L6 orchestrator routes the question, calls `retrieve()`, and calls the L5 services
+    (precedent context, limitation engine, calculators, procedure tables, the document factory's clause selection).
+    It hands the model one sealed packet. This is docs/05 §2.1 and §4.1 unchanged: no tools, no search, no network.
+  - A procedure walk-through is the steps, forum, deadlines and documents of a procedure, each step a verified claim
+    on a procedure source or an L5 result. It never predicts an outcome, finds facts or gives tactics in the user's own
+    matter (docs/05 §8).
+  - A document fill writes only the slots the document factory opens (the facts as the user stated them, a recital).
+    The clauses are chosen by L5 rules. The PDF/LaTeX/HTML rendering is a template run by code, with no model.
+  - Nothing is answered without a passing gate. When `retrieve()` abstains, the model is not called.
+- **Fine-tuning:** QLoRA on the grounded task: packet in, claim graph with evidence handles out, in English and Urdu,
+  with coverage-limit and abstention-shaped cases.
+  - Data is built from the corpus and kept only when it passes our own T0–T2 verifier, with a lawyer-read sample.
+  - Never on Supreme Court text (D-144, ai-train=no); every other court's terms are checked before its text is used.
+  - Never on the golden test split.
+  - Raw-statute pretraining is not the plan: it teaches answering from memory, which L4 forbids, and goes stale with
+    every amendment (INV-5).
+  - A tuned checkpoint ships only if it beats its own base model on the dev split. Test is scored once.
+- **Which model does what (as of this decision):**
+  - Query encoder: bge-m3 int8 (CPU) or Qwen3-Embedding-8B nf4 (GPU) (D-098, D-099, D-169).
+  - Candidates: BM25 (pg_search) and dense, fused.
+  - Reranker: Qwen3-Reranker-8B nf4 (GPU) or distilled mMiniLM (CPU) (D-101, D-181, D-182). **It stays:** the gate
+    is calibrated on its scores, and it keeps the generator's packet to the best ~50 units.
+  - Gate: logistic, calibrated on dev, no LLM (D-175).
+  - Precedent paragraph chooser: the 8B (D-176).
+  - Generator: the D-187 model.
+  - T2 support check: a small multilingual NLI model (to choose, docs/05 T2).
+  - T3 adversarial check: a model of a **different family** from the generator (docs/05 §12.3, independent verifier;
+    to choose).
+- **Why:** sensitive legal questions stay on our own host (docs/11). Urdu behaviour can be trained and measured. Cost is
+  a fixed host rather than per token at scale. Fine-tuning the generator is a measurable thesis contribution (base vs
+  tuned on the oracle-context track).
+- **Sizing (arithmetic, to be measured):** 32B × 4 bits ≈ 16 GB of weights, plus the KV cache for a ~12–15k-token
+  packet (assembly's 50,000-character budget), plus the two 8B models in nf4. Plan a ≈48 GB GPU host. A 24 GB card is
+  tight for the generator alone. Latency (docs/05 §1.1: p50/p95 < 1.5/4 s) must be measured on the serving GPU: the 8B
+  reranker alone took 21–24 s per 50 passages on a T4. No price is asserted; vendor-verifier before purchase.
+- **Open:** the base model (27–32B candidates and a ~14B control, by licence, Urdu quality and oracle-context
+  faithfulness); the serving engine; the NLI and T3 models; the GPU host; the fine-tuning GPU (a 32B QLoRA run with long
+  sequences is likely beyond Kaggle's 2×T4).
+- Where: docs/05-generation-and-grounding.html §5 ("As decided 29 Nov 2026"); this entry.
+
 ### D-186 · 2026-11-29 · D-185's open items closed: Articles 24 and 101, the Punjab copy's Schedule, and a printed kind kept inside its numbering
 Area: corpus, linking (docs/02 §5; docs/03b §4; SEGMENTATION-PROFILES "As built 29 Nov"; D-185) · Status: standing
 - **Decision:** the remaining open items from D-185 are closed in one slice. This decides the Punjab open question
