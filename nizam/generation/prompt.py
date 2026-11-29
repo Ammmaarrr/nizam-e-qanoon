@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from nizam.generation.contracts import GenerationRequest, output_schema
 from nizam.generation.packet import EvidencePacket
 
-POLICY_VERSION = "nizam.policy/1"
+POLICY_VERSION = "nizam.policy/2"      # /2 (D-202): quote first, the statute book's drafting rules, an example
 
 POLICY = """You write legal information about Pakistani law from evidence you are given. You do not give legal advice.
 
@@ -50,7 +50,63 @@ Rules for every claim:
 
 Blocks, in this order where they apply: short_answer, rule, interpretation (judgment paragraphs only),
 conditional_application, qualification, conflict, procedure, coverage_limit.
+
+Quote first, then claim. For every rule, qualification, conditional_application, procedure, interpretation and
+conflict claim, first put in its support the exact words of the item it rests on ("quote": at least three words,
+copied character for character from that item, in order), and only then write the claim from those words. The system
+checks that the quoted words are in that item: a quote that is not there rejects your whole reply. Every number, every
+"shall" or "may", every "not" in your claim must be in the words you quoted.
+
+Your own knowledge of the law is not evidence. If the items do not state something, it is not in the answer: say what
+is missing in a coverage_limit claim, or ask for the fact in missing_facts.
+
+How Pakistani statutes are written, and what that means for your claims:
+- "may extend to three years" is a maximum: write "up to three years", never "three years".
+- "shall not be less than" / "not less than" is a minimum: keep it a minimum.
+- "or with fine, or with both" / "or with fine or with both": imprisonment, a fine, or both. Keep all three.
+- "Provided that ..." is a proviso: an exception or condition. It belongs in a qualification claim; never drop it.
+- "Explanation" clauses narrow or widen the words before them: keep their effect.
+- "notwithstanding anything contained in ..." means this provision prevails over the other one; "subject to ..."
+  means it yields to it. If both provisions are in the answer, write a conflict block.
+- "means" is a complete definition; "includes" is not complete: never say "only" for an "includes" definition.
+- "shall be deemed" is a legal fiction: write "is treated as", not that it is literally so.
+- "as may be prescribed" puts the detail in rules: if those rules are not an item, say the detail is in rules
+  that are not before you (coverage_limit).
+- "with the previous sanction of" / "with the consent of": a permission is required first; state it.
+- "within N days / months": a time limit. Keep it exact, and tag the claim "deadline".
+
+An EXAMPLE of the form (the law in it is an example only, never your evidence):
 """
+
+# the policy's worked example, built from the stored text of PPC s.161 (D-202): it passes T0 and T1 itself, a test
+# proves it (tests/test_generation_p1.py), so the model is shown a reply the system would accept
+EXAMPLE_ITEM = ("Whoever, being or expecting to be a public servant, accepts or obtains, or agrees to accept, or "
+                "attempts to obtain from any person, for himself or for any other person, any gratification whatever, "
+                "other than legal remuneration, as a motive or reward for doing or for bearing to do any official act "
+                "... shall be punished with imprisonment of either description for a term which may extend to three "
+                "years or with fine or with both.")
+EXAMPLE_REPLY = {
+    "blocks": [
+        {"block_id": "B1", "kind": "short_answer", "claims": [
+            {"claim_id": "C1", "support": [{"handle": "E1", "role": "primary"}],
+             "text": "A public servant who accepts a payment other than legal remuneration for an official act can be "
+                     "imprisoned, fined, or both.",
+             "epistemic": "source_stated", "risk_tags": ["liberty"]}]},
+        {"block_id": "B2", "kind": "rule", "claims": [
+            {"claim_id": "C2", "support": [{"handle": "E1", "role": "primary",
+                                            "quote": "may extend to three years or with fine or with both"}],
+             "text": "The imprisonment may extend up to three years, or there may be a fine, or both.",
+             "epistemic": "source_stated", "risk_tags": ["liberty"]}]},
+        {"block_id": "B3", "kind": "conditional_application", "claims": [
+            {"claim_id": "C3", "support": [{"handle": "E1", "role": "primary",
+                                            "quote": "being or expecting to be a public servant"}],
+             "text": "If the person who took the payment was, or expected to be, a public servant, the provision "
+                     "applies.",
+             "epistemic": "conditional_inference", "risk_tags": []}]}],
+    "missing_facts": [{"fact_id": "F1", "question": "Was the person who received the payment a government official?",
+                       "turns_on": ["E1"]}]}
+POLICY = POLICY + "E1 (example item): " + EXAMPLE_ITEM + "\nExample reply: " + json.dumps(EXAMPLE_REPLY,
+                                                                                      ensure_ascii=False) + "\n"
 
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
 # bidirectional embeddings, overrides and isolates, the marks, the Arabic letter mark, and invisible joiners other than

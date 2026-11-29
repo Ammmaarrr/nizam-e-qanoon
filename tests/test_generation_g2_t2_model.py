@@ -35,7 +35,8 @@ def test_the_real_model_passes_support_and_rejects_contradiction_and_the_unrelat
               (2, 0): "The offence can only be tried after the written sanction of the provincial government."}
     for (bi, ci), text in claims.items():
         d["blocks"][bi]["claims"][ci]["text"] = text
-        d["blocks"][bi]["claims"][ci]["support"] = [{"handle": "E1", "role": "primary"}]
+        d["blocks"][bi]["claims"][ci]["support"] = [{"handle": "E1", "role": "primary",
+                                                     "quote": _packet().item("E1").text}]      # D-202: quote first
     d["blocks"][2]["kind"] = "qualification"                      # its claim cites a provision now
     draft = propose(_req(), ScriptedProvider(json.dumps(d)))
     r = t2.apply(t1.apply(render(draft, _packet(), FakeReader()), _packet()), _packet(), nli)

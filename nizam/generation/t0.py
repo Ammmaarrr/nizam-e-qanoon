@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 
-from nizam.generation.contracts import MAX_CLAIMS, MAX_SPAN_CHARS
+from nizam.generation.contracts import MAX_CLAIMS, MAX_SPAN_CHARS, MIN_QUOTE_WORDS, QUOTE_REQUIRED
 from nizam.generation.packet import EvidencePacket
 from nizam.generation.prompt import _BIDI, _CONTROL
 
@@ -102,6 +102,16 @@ def forbidden(text: str, about_a_judgment: bool = False) -> str | None:
     return None
 
 
+def locate(quote: str, text: str) -> tuple[int, int] | None:
+    """where the quoted words stand in the item's text: the same words, in order, any whitespace between them (a line
+    break in the record, a space in the quote); None when the item does not hold them. Case and punctuation count."""
+    words = (quote or "").split()
+    if not words:
+        return None
+    m = re.search(r"\s+".join(re.escape(w) for w in words), text)
+    return (m.start(), m.end()) if m else None
+
+
 def support_errors(draft: dict, packet: EvidencePacket) -> list[str]:
     """What T0 checks beyond the schema: ids unique, every claim supported, spans inside their items, each block
     citing its kind of evidence (rule and qualification: provisions; interpretation: at least one judgment)."""
@@ -120,15 +130,28 @@ def support_errors(draft: dict, packet: EvidencePacket) -> list[str]:
             if not c["support"] and b["kind"] != "coverage_limit":
                 errs.append(f"{c['claim_id']}: no support")
             kinds = []
+            quoted = False
             for s in c["support"]:
                 it = packet.item(s["handle"])
                 kinds.append(it.kind)
+                q = s.get("quote")
+                if q is not None:
+                    if len(q.split()) < MIN_QUOTE_WORDS:
+                        errs.append(f"{c['claim_id']}: a quote of fewer than {MIN_QUOTE_WORDS} words")
+                    elif locate(q, it.text) is None:
+                        errs.append(f"{c['claim_id']}: the quoted words are not in {s['handle']}")   # invented law
+                    else:
+                        quoted = True
+                        if s.get("span") is not None and (s["span"]["start"], s["span"]["end"]) != locate(q, it.text):
+                            errs.append(f"{c['claim_id']}: span and quote disagree for {s['handle']}")
                 sp = s.get("span")
                 if sp is not None:
                     if not (0 <= sp["start"] < sp["end"] <= len(it.text)):
                         errs.append(f"{c['claim_id']}: span {sp['start']}-{sp['end']} outside {s['handle']}")
                     elif sp["end"] - sp["start"] > MAX_SPAN_CHARS:
                         errs.append(f"{c['claim_id']}: span longer than {MAX_SPAN_CHARS}")
+            if b["kind"] in QUOTE_REQUIRED and c["support"] and not quoted:
+                errs.append(f"{c['claim_id']}: a {b['kind']} claim must first quote the words it rests on")
             if b["kind"] in ("rule", "qualification") and "judgment_paragraph" in kinds:
                 errs.append(f"{c['claim_id']}: a {b['kind']} claim cites a judgment (provisions only)")
             if b["kind"] == "interpretation" and "judgment_paragraph" not in kinds:

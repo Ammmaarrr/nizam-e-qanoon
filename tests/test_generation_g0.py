@@ -50,15 +50,31 @@ def _reply(**over):
             {"block_id": "B2", "kind": "conditional_application", "claims": [
                 {"claim_id": "C2", "text": "If a public servant accepted the payment for an official act, the "
                                            "provision allows imprisonment for up to three years, a fine, or both.",
-                 "support": [{"handle": "E1", "role": "primary", "span": {"start": 0, "end": 40}}],
+                 "support": [{"handle": "E1", "role": "primary", "quote": QUOTE_C2}],
                  "epistemic": "conditional_inference", "risk_tags": ["liberty"]}]},
             {"block_id": "B3", "kind": "interpretation", "claims": [
                 {"claim_id": "C3", "text": "A court has held that the offence is complete once the payment is "
                                            "accepted as a reward.",
-                 "support": [{"handle": "E3", "role": "primary"}], "epistemic": "source_stated", "risk_tags": []}]}],
+                 "support": [{"handle": "E3", "role": "primary", "quote": QUOTE_C3}], "epistemic": "source_stated",
+                 "risk_tags": []}]}],
          "missing_facts": [{"fact_id": "F1", "question": "Who received the payment: a government official or a voter?",
                             "turns_on": ["E1", "E2"]}]}
     d.update(over)
+    return d
+
+
+QUOTE_C2 = "for a term which may extend to three years, or with fine, or with both"     # in S161 (D-202)
+QUOTE_C3 = "complete when the gratification is accepted"                              # in PARA
+
+
+def quote_whole_items(d, packet=None):
+    """every support quotes its item's whole text: for tests about something other than quoting (D-202)"""
+    p = packet or _packet()
+    for b in d["blocks"]:
+        for c in b["claims"]:
+            for s in c["support"]:
+                s.pop("span", None)
+                s["quote"] = p.item(s["handle"]).text
     return d
 
 
@@ -72,7 +88,8 @@ def test_a_well_formed_reply_becomes_a_draft_with_its_handles_resolved():
     out = _run(_reply())
     assert isinstance(out, Draft), out
     assert [b.kind for b in out.blocks] == ["short_answer", "conditional_application", "interpretation"]
-    assert out.blocks[1].claims[0].support[0].span == (0, 40)
+    s = out.blocks[1].claims[0].support[0]
+    assert s.quote == QUOTE_C2 and S161[s.span[0]:s.span[1]] == QUOTE_C2           # the quote located in the record
     assert out.missing_facts[0].turns_on == ("E1", "E2")
     assert out.packet_digest == _packet().digest() and len(out.prompt_sha256) == 64
     assert out.completion.text                                      # the raw reply is kept for INV-3

@@ -40,7 +40,7 @@ def _draft(reply=None, packet=None):
 
 def _whole_words():
     d = _reply()
-    d["blocks"][1]["claims"][0]["support"][0]["span"] = {"start": 0, "end": 35}     # "Whoever, ... to be a"
+    d["blocks"][1]["claims"][0]["support"][0]["quote"] = "Whoever, being or expecting to be a"   # located at 0-35
     return d
 
 
@@ -78,13 +78,21 @@ def test_a_judgment_paragraph_that_changed_or_left_the_release_is_a_drift():
                                      ((3, 20), False),           # starts inside "Whoever"
                                      ((0, 7), True)])            # "Whoever"
 def test_a_quote_that_cuts_a_word_is_rejected(span, ok):
+    # a span asked for directly (a short answer needs no quote), cut through a word or not
     d = _reply()
-    d["blocks"][1]["claims"][0]["support"][0]["span"] = {"start": span[0], "end": span[1]}
+    d["blocks"][0]["claims"][0]["support"][0]["span"] = {"start": span[0], "end": span[1]}
     r = render(_draft(d), _packet(), FakeReader())
-    c2 = {c.claim_id: c for c in r.claims}["C2"]
-    assert (c2.status == "rendered") is ok, c2
+    c1 = {c.claim_id: c for c in r.claims}["C1"]
+    assert (c1.status == "rendered") is ok, c1
     if ok:
-        assert c2.quotes[0].text == S161[span[0]:span[1]]
+        assert c1.quotes[0].text == S161[span[0]:span[1]]
+
+
+def test_a_quoted_part_word_is_located_and_still_refused_as_a_cut_word():
+    d = _reply()
+    d["blocks"][1]["claims"][0]["support"][0]["quote"] = "being or expecting to be a publ"     # "publ|ic"
+    r = render(_draft(d), _packet(), FakeReader())
+    assert {c.claim_id: c for c in r.claims}["C2"].reason.startswith("QUOTE_SPLITS_A_WORD")
 
 
 def test_a_draft_from_another_packet_is_refused():

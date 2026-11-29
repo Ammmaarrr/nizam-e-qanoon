@@ -49,11 +49,10 @@ CAL = {"models": {"fake-nli@rev@int8": {"tau_entail": 0.9, "tau_contradiction": 
 
 
 def _rendered(texts):
-    d = _reply()
+    from test_generation_g0 import quote_whole_items
+    d = quote_whole_items(_reply())               # T2 is under test here, not quoting: quote the whole items
     for (bi, ci), text in texts.items():
         d["blocks"][bi]["claims"][ci]["text"] = text
-        for s in d["blocks"][bi]["claims"][ci]["support"]:
-            s.pop("span", None)
     draft = propose(_req(), ScriptedProvider(json.dumps(d)))
     return t1.apply(render(draft, _packet(), FakeReader()), _packet())
 

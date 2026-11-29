@@ -37,10 +37,16 @@ def law(request):
     return out, connect
 
 
-def _reply(n):
+def _first_words(text, n=6):
+    """the item's first n words, as a model would copy them (D-202: quote first)"""
+    return " ".join(text.split()[:n])
+
+
+def _reply(n, quote="these words are not in the item"):
     return {"blocks": [{"block_id": "B1", "kind": "rule", "claims": [
-        {"claim_id": "C1", "text": "The provision sets out the punishment for qatl-i-amd.",
-         "support": [{"handle": f"E{n}", "role": "primary"}], "epistemic": "source_stated", "risk_tags": ["liberty"]}]}]}
+        {"claim_id": "C1", "support": [{"handle": f"E{n}", "role": "primary", "quote": quote}],
+         "text": "The provision sets out the punishment for qatl-i-amd.", "epistemic": "source_stated",
+         "risk_tags": ["liberty"]}]}]}
 
 
 def test_a_packet_from_a_real_context_names_only_operative_units_and_answers_through_its_handles(law):
@@ -56,10 +62,14 @@ def test_a_packet_from_a_real_context_names_only_operative_units_and_answers_thr
                     (versions,))
         assert cur.fetchone()[0] == len(versions)
     req = GenerationRequest(request_id="db1", task="legal_answer", packet=p)
-    ok = propose(req, ScriptedProvider(json.dumps(_reply(1))))
+    ok = propose(req, ScriptedProvider(json.dumps(_reply(1, _first_words(p.item("E1").text)))))
     assert isinstance(ok, Draft) and ok.packet_digest == p.digest()
     forged = propose(req, ScriptedProvider(json.dumps(_reply(len(p.items) + 1))))
     assert isinstance(forged, GenerationFailure) and forged.code == "SCHEMA_INVALID"
+    # D-202: words the law does not hold are an invented quotation, and the whole reply is refused
+    invented = propose(req, ScriptedProvider(json.dumps(_reply(1, "whoever commits qatl shall be hanged"))))
+    assert isinstance(invented, GenerationFailure) and invented.code == "SUPPORT_INVALID"
+    assert "not in E1" in invented.detail
 
 
 def test_the_renderer_cites_from_records_and_quotes_the_laws_own_words(law):
@@ -71,10 +81,7 @@ def test_the_renderer_cites_from_records_and_quotes_the_laws_own_words(law):
     ctx, connect = law
     p = from_grounding(ctx)
     it = p.item("E1")
-    words = list(re.finditer(r"\S+", it.text))
-    a, z = words[0].start(), words[min(5, len(words) - 1)].end()          # the first six words, whole
-    reply = _reply(1)
-    reply["blocks"][0]["claims"][0]["support"][0]["span"] = {"start": a, "end": z}
+    reply = _reply(1, _first_words(it.text))                               # the first six words, quoted
     draft = propose(GenerationRequest(request_id="db2", task="legal_answer", packet=p),
                     ScriptedProvider(json.dumps(reply)))
     assert isinstance(draft, Draft), draft
@@ -105,7 +112,7 @@ def test_a_real_run_is_recorded_and_replays_exactly_against_the_database(law):
     p = from_grounding(ctx)
     rid = f"test-{uuid.uuid4()}"
     req = GenerationRequest(request_id=rid, task="legal_answer", packet=p)
-    draft = propose(req, ScriptedProvider(json.dumps(_reply(1))))
+    draft = propose(req, ScriptedProvider(json.dumps(_reply(1, _first_words(p.item("E1").text)))))
     rendered = t1.apply(render(draft, p, DatabaseReader()), p)
     try:
         record(req, draft, rendered, retrieval_of(ctx))

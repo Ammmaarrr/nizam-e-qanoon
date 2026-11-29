@@ -1172,6 +1172,64 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-202 · 2026-11-30 · Prevention P1: quote first, then claim; the statute book's drafting rules in the policy
+Area: L4 (docs/05 §3, §4.1, §6, §7; D-201) · Status: standing
+- **Decision:** the writer is made to state only what its law says, before any check runs. There are three
+  mechanisms, all in code, at no model cost.
+  - **Quote first** (schema `nizam.draft/2`):
+    - A support may carry `quote`, the exact words of the item the claim rests on.
+    - Rule, qualification, conditional_application, procedure, interpretation and conflict claims must carry one
+      (`QUOTE_REQUIRED`), of at least 3 words.
+    - **T0 locates it in the cited item** (the same words in order, any whitespace between; case and punctuation
+      count). A quote not in the item is an invented law, and the whole reply is refused (`SUPPORT_INVALID`).
+    - The located span becomes the record's own quotation, and the renderer still refuses a cut word.
+    - In the schema, `support` precedes `text`, so under constrained decoding the model commits to its evidence
+      before it words the claim. This is attribute first, then generate (Slobodkin et al., ACL 2024). Post-hoc
+      citation is often unfaithful to what the model used (arXiv 2412.18004, SIGIR 2025).
+  - **T1 reads a quoting claim against its quote,** not the whole item: its "three years", its "shall", its "not"
+    must be in the words it quoted.
+  - **Policy `nizam.policy/2`:**
+    - "Your own knowledge of the law is not evidence": detectors and writers let prior legal knowledge override the
+      text (arXiv 2610.10971).
+    - The drafting rules below, each measured in the released statute book on 30 Nov (count of current provision
+      texts of 1,139,517):
+
+      | pattern | count | rule given |
+      |---|---|---|
+      | "subject to" | 35,890 | it yields: conflict block when both are in the answer |
+      | "as may be prescribed" | 25,681 | the detail is in rules; say so if they are not an item |
+      | "means" / "includes" | 17,292 / 7,331 | never "only" for "includes" |
+      | "shall be deemed" | 15,089 | "is treated as" |
+      | "notwithstanding" | 14,091 | it prevails |
+      | "within N days/months" | 12,577 | exact, tagged deadline |
+      | "not less than" | 9,377 | keep the minimum |
+      | "may extend to" | 8,876 | "up to", a maximum |
+      | "Provided that" | 8,723 | a qualification, never dropped |
+      | previous sanction / consent | 5,561 | state the permission |
+      | "either description" / "or with fine, or with both" | 1,422 / 1,280 | keep all three penalties |
+      | "Explanation" | 824 | keep its effect |
+
+    - A worked example built from the stored text of PPC s.161. It passes T0 and T1 itself (tested), so the model
+      is shown a reply the system accepts.
+- **Why:** D-201 puts prevention first. A model that must copy the law's words before writing cannot cite words the
+  law does not hold, and code proves it. The drafting rules cover the patterns where a correct paraphrase most often
+  goes wrong.
+- **Tests:** `tests/test_generation_p1.py`, 13 cases:
+  - the policy's example passes T0 and T1;
+  - support is generated before text;
+  - quotes are located across line breaks, never across words or case;
+  - an invented or too-short quote refuses the reply;
+  - four block kinds must quote, and a short answer need not;
+  - T1 against the quote rejects "three years" when the quote does not hold it;
+  - the policy states the rules.
+
+  The database test refuses an invented quotation on real law. The G0–G2 fixtures now quote, as a real reply must.
+- **Measured later:** how often the writer's quotes are found and its claims pass, on the bake-off with the served
+  Qwen3.8-27B.
+- Where: nizam/generation/contracts.py (`quote`, `QUOTE_REQUIRED`, `MIN_QUOTE_WORDS`, field order), t0.py
+  (`locate`), draft.py, t1.py, prompt.py (policy /2, `EXAMPLE_ITEM`, `EXAMPLE_REPLY`); tests/test_generation_p1.py and
+  the updated G0–G2 tests.
+
 ### D-201 · 2026-11-30 · Four models, checks up to T1, no claim-checking model for now; prevention first
 Area: L4 (docs/05 §7, §8.3, §12; D-196, D-199, D-200) · Status: owner decision (30 Nov) · Supersedes in part D-200
 (mDeBERTa's back-translation check) and D-199 (mDeBERTa on the GPU)

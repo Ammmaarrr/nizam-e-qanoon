@@ -61,8 +61,9 @@ def propose(req: GenerationRequest, provider: LLMProvider, model_snapshot: str |
     blocks = tuple(
         Block(block_id=b["block_id"], kind=b["kind"], claims=tuple(
             Claim(claim_id=c["claim_id"], text=c["text"], epistemic=c["epistemic"], risk_tags=tuple(c["risk_tags"]),
-                  support=tuple(SupportRef(handle=s["handle"], role=s["role"],
-                                           span=(s["span"]["start"], s["span"]["end"]) if s.get("span") else None)
+                  support=tuple(SupportRef(handle=s["handle"], role=s["role"], quote=s.get("quote"),
+                                           span=(s["span"]["start"], s["span"]["end"]) if s.get("span") else
+                                           t0.locate(s["quote"], p.item(s["handle"]).text) if s.get("quote") else None)
                                 for s in c["support"]))
             for c in b["claims"]))
         for b in d["blocks"])

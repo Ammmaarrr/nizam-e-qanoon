@@ -21,14 +21,11 @@ GOOD = {(0, 0): "whoever accepts any gratification shall be punished"}
 
 
 def _d(texts=GOOD, kinds=None, tags=None):
-    d = _reply()
+    from test_generation_g0 import quote_whole_items
+    d = quote_whole_items(_reply())               # T4 is under test here, not quoting: quote the whole items
     d["blocks"][1]["kind"] = "rule"                                   # B2 becomes the governing rule
     for (bi, ci), text in texts.items():
         d["blocks"][bi]["claims"][ci]["text"] = text
-    for b in d["blocks"]:
-        for c in b["claims"]:
-            for s in c["support"]:
-                s.pop("span", None)
     d["blocks"][1]["claims"][0]["text"] = "whoever accepts any gratification shall be punished with fine"
     for (bi, kind) in (kinds or {}).items():
         d["blocks"][bi]["kind"] = kind
@@ -83,7 +80,8 @@ def test_an_answer_without_its_short_answer_or_rule_is_incomplete():
 def test_a_rejected_qualification_fails_the_whole_answer():
     d = _d({(0, 0): "whoever accepts any gratification shall be punished",
             (2, 0): "the offence needs the consent of the governor"}, kinds={2: "qualification"})
-    d["blocks"][2]["claims"][0]["support"] = [{"handle": "E1", "role": "qualification"}]   # provisions only (T0)
+    d["blocks"][2]["claims"][0]["support"] = [{"handle": "E1", "role": "qualification",
+                                               "quote": "other than legal remuneration"}]   # provisions only (T0)
     out, _ = _verify(d)
     assert isinstance(out, t4.AnswerIncomplete) and any("qualification C3" in r for r in out.reasons)
 

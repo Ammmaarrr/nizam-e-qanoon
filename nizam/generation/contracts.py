@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, create_model
 
 from nizam.generation.packet import EvidencePacket
 
-SCHEMA_VERSION = "nizam.draft/1"
+SCHEMA_VERSION = "nizam.draft/2"      # /2 (D-202): a support may carry the words it quotes; support precedes text
 
 # G0 builds the legal answer only. procedure_walkthrough and document_fill (D-187) are added with their L5 producers;
 # provision_explainer and judgment_summary with their own slices. A task that is not built is refused, not stubbed.
@@ -38,6 +38,10 @@ MAX_CLAIM_CHARS = 400
 MAX_FACTS = 3
 MAX_QUESTION_CHARS = 200
 MAX_SPAN_CHARS = 600
+MIN_QUOTE_WORDS = 3
+# attribute first (D-202; Slobodkin et al., ACL 2024): a claim in these blocks names the exact words of the law it
+# rests on before it is written; T0 proves those words are in the cited item, and T1 reads the claim against them
+QUOTE_REQUIRED = ("rule", "qualification", "conditional_application", "procedure", "interpretation", "conflict")
 
 
 class _Strict(BaseModel):
@@ -55,13 +59,15 @@ def output_model(handles: tuple[str, ...]) -> type[BaseModel]:
     if not handles:
         raise ValueError("a packet with no handles cannot be answered from")
     H = Literal.__getitem__(tuple(handles))           # noqa: N806 -- a type built per request
+    # field order is generation order under constrained decoding: the handle, then the quoted words, then the claim
     support = create_model("Support", __base__=_Strict, handle=(H, ...), role=(SupportRole, ...),
+                           quote=(str | None, Field(default=None, min_length=1, max_length=MAX_SPAN_CHARS)),
                            span=(Span | None, None))
     claim = create_model(
         "Claim", __base__=_Strict,
         claim_id=(str, Field(pattern=r"^C[1-9][0-9]?$")),
-        text=(str, Field(min_length=1, max_length=MAX_CLAIM_CHARS)),
         support=(list[support], Field(max_length=MAX_SUPPORT)),
+        text=(str, Field(min_length=1, max_length=MAX_CLAIM_CHARS)),
         epistemic=(Epistemic, ...),
         risk_tags=(list[RiskTag], Field(default_factory=list, max_length=4)))
     block = create_model(
@@ -160,7 +166,8 @@ class LLMProvider(Protocol):
 class SupportRef:
     handle: str
     role: str
-    span: tuple | None               # (start, end) in the item's text
+    span: tuple | None               # (start, end) in the item's text: asked for, or located from the quote
+    quote: str | None = None         # the words the model copied (D-202); the record's own slice is item.text[span]
 
 
 @dataclass(frozen=True)

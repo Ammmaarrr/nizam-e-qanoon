@@ -82,7 +82,7 @@ def test_apply_rejects_only_the_failing_claim_and_records_every_verdict():
     d = _reply()
     d["blocks"][1]["claims"][0]["text"] = ("If a public servant accepted the payment for an official act, the "
                                            "provision allows imprisonment for up to seven years.")
-    d["blocks"][1]["claims"][0]["support"][0].pop("span")
+    d["blocks"][1]["claims"][0]["support"][0].pop("span", None)        # its quote holds "three years", not seven
     draft = propose(_req(), ScriptedProvider(json.dumps(d)))
     r = t1.apply(render(draft, _packet(), FakeReader()), _packet())
     by = {c.claim_id: c for c in r.claims}

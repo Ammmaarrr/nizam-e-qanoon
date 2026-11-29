@@ -1,0 +1,93 @@
+"""P1, prevention (D-202): quote first, then claim. A rule, qualification, conditional, procedure, interpretation or
+conflict claim first copies the words it rests on; T0 proves they are in the item; T1 reads the claim against them.
+The policy carries the statute book's drafting rules and a worked example that itself passes every check."""
+from __future__ import annotations
+
+import json
+from datetime import date
+
+import pytest
+
+from nizam.generation import t0, t1
+from nizam.generation.contracts import Draft, GenerationFailure, output_schema
+from nizam.generation.draft import propose
+from nizam.generation.packet import EvidencePacket, PacketItem
+from nizam.generation.prompt import EXAMPLE_ITEM, EXAMPLE_REPLY, POLICY, compile_prompt
+from nizam.generation.providers.fake import ScriptedProvider
+from nizam.generation.render import render
+
+from test_generation_g0 import S161, _packet, _reply, _req
+from test_generation_g1_render import FakeReader
+
+
+def _example_packet():
+    item = PacketItem(kind="provision", role="governing", key="ex161", label="Pakistan Penal Code, 1860, s. 161",
+                      text=EXAMPLE_ITEM, unit_id="u", version_ids=("v",), node_ids=("ex161",))
+    return EvidencePacket(question="What is the punishment for bribery?", as_of=date(2026, 11, 30), territory=None,
+                          jurisdictions=("fed",), items=(item,))
+
+
+def test_the_policys_own_example_passes_t0_and_t1():
+    p = _example_packet()
+    out = propose(_req(p), ScriptedProvider(json.dumps(EXAMPLE_REPLY)))
+    assert isinstance(out, Draft), out
+    r = t1.apply(render(out, p, FakeReader()), p)
+    assert all(c.status == "rendered" for c in r.claims), [(c.claim_id, c.reason) for c in r.claims]
+
+
+def test_the_claim_is_generated_after_its_support():
+    props = list(output_schema(("E1",))["$defs"]["Claim"]["properties"])
+    assert props.index("support") < props.index("text")
+    assert "quote" in output_schema(("E1",))["$defs"]["Support"]["properties"]
+
+
+def test_a_quote_is_located_across_line_breaks_and_spacing_but_not_across_words():
+    text = "shall be punished with\nimprisonment of either   description"
+    assert t0.locate("punished with imprisonment of either description", text) == (9, len(text))
+    assert t0.locate("punished with rigorous imprisonment", text) is None
+    assert t0.locate("Punished with", text) is None                          # case counts
+
+
+@pytest.mark.parametrize("quote,why", [
+    ("shall be hanged forthwith", "not in E1"),                               # invented law
+    ("three years", "fewer than 3 words"),
+])
+def test_an_invented_or_too_short_quote_refuses_the_reply(quote, why):
+    d = _reply()
+    d["blocks"][1]["claims"][0]["support"][0]["quote"] = quote
+    out = propose(_req(), ScriptedProvider(json.dumps(d)))
+    assert isinstance(out, GenerationFailure) and out.code == "SUPPORT_INVALID" and why in out.detail
+
+
+@pytest.mark.parametrize("kind", ["rule", "qualification", "conditional_application", "procedure"])
+def test_a_claim_of_these_kinds_must_quote_first(kind):
+    d = _reply()
+    d["blocks"][1]["kind"] = kind
+    d["blocks"][1]["claims"][0]["support"][0].pop("quote")
+    out = propose(_req(), ScriptedProvider(json.dumps(d)))
+    assert isinstance(out, GenerationFailure) and "must first quote" in out.detail
+
+
+def test_a_short_answer_may_cite_without_quoting():
+    d = _reply()
+    assert "quote" not in d["blocks"][0]["claims"][0]["support"][0]
+    assert isinstance(propose(_req(), ScriptedProvider(json.dumps(d))), Draft)
+
+
+def test_t1_reads_a_quoting_claim_against_its_quote_not_the_whole_item():
+    # S161 says "three years" in its punishment clause; quoting only its opening words, the claim's "three years"
+    # is in no quoted text, so it is refused: quote the words that say it
+    d = _reply()
+    d["blocks"][1]["claims"][0]["support"][0]["quote"] = "being or expecting to be a public servant"
+    draft = propose(_req(), ScriptedProvider(json.dumps(d)))
+    r = t1.apply(render(draft, _packet(), FakeReader()), _packet())
+    c2 = {c.claim_id: c for c in r.claims}["C2"]
+    assert c2.status == "rejected" and c2.reason.startswith("T1_QUANTITY"), c2.reason
+    assert "three years" in S161                                              # the item holds it; the quote did not
+
+
+def test_the_policy_states_the_drafting_rules_and_quote_first():
+    for rule in ("may extend to", "not less than", "Provided that", "notwithstanding", "includes", "shall be deemed",
+                 "as may be prescribed", "previous sanction", "within N days", "Quote first", "not evidence"):
+        assert rule in POLICY, rule
+    assert compile_prompt(_req()).policy_version == "nizam.policy/2"
