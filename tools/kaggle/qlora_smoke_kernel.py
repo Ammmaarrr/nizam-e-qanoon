@@ -69,13 +69,29 @@ def _has(md, p):
 
 
 def load():
-    import torch  # noqa: F401
+    import torch
     try:
         from unsloth import FastModel as Loader
     except ImportError:
         from unsloth import FastLanguageModel as Loader
-    model, tok = Loader.from_pretrained(MODEL, revision=REV, max_seq_length=SEQ, load_in_4bit=True,
-                                        device_map="balanced")
+    # run 1 (30 Nov): device_map="balanced" put the whole 22.3 GB on cuda:0 (14.4 GB free). The loader is told the
+    # memory of BOTH cards; if it still cannot split, it streams the layers that do not fit from host RAM
+    n = torch.cuda.device_count()
+    attempts = [dict(device_map="auto", max_memory={i: "13GiB" for i in range(n)} | {"cpu": "24GiB"}),
+                dict(device_map="balanced", offload_layers="auto")]
+    model = tok = None
+    for kw in attempts:
+        try:
+            model, tok = Loader.from_pretrained(MODEL, revision=REV, max_seq_length=SEQ, load_in_4bit=True, **kw)
+            res["load_kwargs"] = {k: str(v) for k, v in kw.items()}
+            break
+        except Exception as e:                                     # noqa: BLE001
+            res.setdefault("load_attempts", []).append(dict(kwargs={k: str(v) for k, v in kw.items()},
+                                                            error=repr(e)[:600]))
+            say("load attempt failed:", repr(e)[:300])
+    if model is None:
+        raise RuntimeError("no load placement worked; see load_attempts")
+    res["placement"] = sorted({str(p.device) for p in model.parameters()})
     res["loader"] = Loader.__name__
     linear = sorted({n.split(".")[-1] for n, m in model.named_modules() if m.__class__.__name__ in (
         "Linear", "Linear4bit") and "visual" not in n and "vision" not in n})

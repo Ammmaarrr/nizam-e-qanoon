@@ -18,7 +18,7 @@ _PROVIDER_CODES = {"PROVIDER_REFUSAL": "PROVIDER_REFUSAL", "TRUNCATED": "TRUNCAT
 
 
 def propose(req: GenerationRequest, provider: LLMProvider, model_snapshot: str | None = None,
-            max_tokens: int = 1200) -> Draft | GenerationFailure:
+            max_tokens: int = 2000) -> Draft | GenerationFailure:
     prompt = compile_prompt(req)
 
     def fail(code, detail, completion=None):

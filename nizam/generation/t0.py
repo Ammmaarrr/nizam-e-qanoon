@@ -78,7 +78,9 @@ _RULES = [
     ("date", re.compile(rf"\b(?:in|since|from|of|on|dated|until|till|before|after|year)\s+(?:1[89]|20)\d\d\b{_AMOUNT_AFTER}",
                         re.I)),
     # a quotation: the renderer prints exact words from a requested span (docs/05 §6)
-    ("quotation", re.compile(r"[\"“”«»„]|(?<![\w])['‘][^'’]*\s[^'’]*['’](?![\w])")),
+    # D-204: a defined term named in quotation marks ('legal remuneration', “public servant”) is how law is written
+    # about; a run of five or more quoted words is a quotation, which only the renderer prints
+    ("quotation", re.compile(r"[\"“”«»„'‘](?:[^\"“”«»„'‘’\s]+\s+){4,}[^\"“”«»„'‘’]*[\"“”«»„'’]")),
     # a judgment's treatment is rendered from records (ANSWER-COMPOSITION §5): words that only describe a judgment
     ("authority_word", re.compile(r"\b(?:persuasive|overrul\w*|good law|bad law|per incuriam)\b", re.I)),
 ]
@@ -102,14 +104,45 @@ def forbidden(text: str, about_a_judgment: bool = False) -> str | None:
     return None
 
 
+# D-204: the printed record carries amendment markers ("sub-section 2[(3)]", "1[...]") and curly quotation marks around
+# defined terms; a model copying the law's words rightly leaves them out. They are ignored on both sides when locating.
+_IGNORABLE = re.compile(r"\d{1,2}\[|[\[\]*“”‘’\"']")
+
+
+def _view(s: str) -> tuple[str, list[int]]:
+    """s without ignorable marks and with whitespace runs collapsed, and the index in s of every kept character"""
+    out, pos = [], []
+    i = 0
+    while i < len(s):
+        m = _IGNORABLE.match(s, i)
+        if m:
+            i = m.end()
+            continue
+        ch = s[i]
+        if ch.isspace():
+            if out and out[-1] != " ":
+                out.append(" ")
+                pos.append(i)
+        else:
+            out.append(ch)
+            pos.append(i)
+        i += 1
+    return "".join(out), pos
+
+
 def locate(quote: str, text: str) -> tuple[int, int] | None:
-    """where the quoted words stand in the item's text: the same words, in order, any whitespace between them (a line
-    break in the record, a space in the quote); None when the item does not hold them. Case and punctuation count."""
-    words = (quote or "").split()
-    if not words:
+    """where the quoted words stand in the item's text: the same words, in order, any whitespace between them;
+    amendment markers and quotation marks ignored on both sides (D-204). None when the item does not hold them.
+    Case and other punctuation count. The span returned is in the record's own text."""
+    q, _ = _view(quote or "")
+    q = q.strip()
+    if not q:
         return None
-    m = re.search(r"\s+".join(re.escape(w) for w in words), text)
-    return (m.start(), m.end()) if m else None
+    t, pos = _view(text)
+    i = t.find(q)
+    if i < 0:
+        return None
+    return pos[i], pos[i + len(q) - 1] + 1
 
 
 def support_errors(draft: dict, packet: EvidencePacket) -> list[str]:

@@ -24,6 +24,10 @@ from nizam.generation.providers.fake import ScriptedProvider  # noqa: E402
 from nizam.generation.render import DatabaseReader, render  # noqa: E402
 
 
+REGRADE = "--regrade" in sys.argv   # today's checks on replies written under an earlier prompt (the replies' T0 is
+                                    # unchanged by a policy edit; the grade says it was a regrade)
+
+
 def main() -> int:
     inputs, results = Path(sys.argv[1]), Path(sys.argv[2])
     prompts = {p["request_id"]: p for p in json.loads((inputs / "prompts.json").read_text(encoding="utf-8"))}
@@ -35,7 +39,7 @@ def main() -> int:
         req = GenerationRequest(request_id=r["request_id"], task="legal_answer", packet=packet)
         row = dict(request_id=r["request_id"], question=p["question"], seconds=r.get("seconds"),
                    usage=r.get("usage"), finish=r.get("finish"))
-        if compile_prompt(req).sha256 != p["prompt_sha256"]:
+        if compile_prompt(req).sha256 != p["prompt_sha256"] and not REGRADE:
             row["outcome"] = "PROMPT_CHANGED_SINCE_EXPORT"
             graded.append(row)
             continue

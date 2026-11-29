@@ -8,8 +8,9 @@
                source ("shall" never becomes "may", nor "may" "shall")
   place        a claim naming a province or territory cites that place's law, or the packet is scoped to that place
 
-A claim that quoted the words it rests on (D-202) is read against those words, not the whole item: its "three
-years" must be in what it quoted. A failure rejects the claim with a deterministic reason (`T1_QUANTITY`, `T1_MODALITY`, `T1_NEGATION`, `T1_PLACE`).
+A claim is read against the whole items it cites (D-204): the smoke test showed that reading it against only its
+quote rejected faithful claims whose "may" or "twenty-five years" sat in the provision's stem. A failure rejects the
+claim with a deterministic reason (`T1_QUANTITY`, `T1_MODALITY`, `T1_NEGATION`, `T1_PLACE`).
 T1 proves only what words can prove: whether the claim is SUPPORTED is T2's (multilingual NLI) and T3's. Quotation
 offsets and identity, version and date are proved by the renderer (D-192) and T0 forbids dates in the text.
 """
@@ -148,9 +149,10 @@ def apply(rendered: RenderedDraft, packet: EvidencePacket) -> RenderedDraft:
             claims.append(c)
             continue
         items = [packet.item(h) for h in c.citations]
-        # D-202: a claim is read against the words it quoted; a cited item it did not quote is read whole
-        quoted = {q.handle for q in c.quotes}
-        sources = [q.text for q in c.quotes] + [packet.item(h).text for h in c.citations if h not in quoted]
+        # D-204 (supersedes D-202's narrower reading): a claim is read against the whole items it cites. A provision
+        # states its force in a stem ("A landlord may seek eviction ... if-") and its condition in a clause; a claim
+        # quoting the clause rightly carries the stem's "may". The quote proves the claim's anchor exists (T0).
+        sources = [packet.item(h).text for h in c.citations]
         why = check(c.text, sources,
                     {str(dict(i.facts).get("jurisdiction")) for i in items if dict(i.facts).get("jurisdiction")},
                     packet.territory)

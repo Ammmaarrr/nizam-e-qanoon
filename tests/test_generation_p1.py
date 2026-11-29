@@ -48,6 +48,16 @@ def test_a_quote_is_located_across_line_breaks_and_spacing_but_not_across_words(
     assert t0.locate("Punished with", text) is None                          # case counts
 
 
+def test_amendment_markers_and_quotation_marks_in_the_record_do_not_hide_a_faithful_quote():
+    # D-204, from the smoke test: the model rightly copied the law's words without the record's markup
+    talaq = "talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy"
+    a, z = t0.locate("until the period mentioned in sub-section (3) or the pregnancy", talaq)
+    assert talaq[a:z] == "until the period mentioned in sub-section 2[(3)] or the pregnancy"   # the record's own slice
+    defn = "(ee) “fasad-fil-arz” includes the past conduct of the offender"
+    assert t0.locate("fasad-fil-arz includes the past conduct", defn) is not None
+    assert t0.locate("fasad-fil-arz excludes the past conduct", defn) is None   # words still count
+
+
 @pytest.mark.parametrize("quote,why", [
     ("shall be hanged forthwith", "not in E1"),                               # invented law
     ("three years", "fewer than 3 words"),
@@ -74,16 +84,18 @@ def test_a_short_answer_may_cite_without_quoting():
     assert isinstance(propose(_req(), ScriptedProvider(json.dumps(d))), Draft)
 
 
-def test_t1_reads_a_quoting_claim_against_its_quote_not_the_whole_item():
-    # S161 says "three years" in its punishment clause; quoting only its opening words, the claim's "three years"
-    # is in no quoted text, so it is refused: quote the words that say it
+def test_t1_reads_a_quoting_claim_against_its_whole_item_since_the_stem_carries_its_force():
+    # D-204 (superseding D-202's narrower reading): "A landlord may seek eviction ... if-" then "(b) the tenant has
+    # failed to pay": a claim quoting clause (b) rightly carries the stem's "may" and the item's "three years"
     d = _reply()
     d["blocks"][1]["claims"][0]["support"][0]["quote"] = "being or expecting to be a public servant"
     draft = propose(_req(), ScriptedProvider(json.dumps(d)))
     r = t1.apply(render(draft, _packet(), FakeReader()), _packet())
-    c2 = {c.claim_id: c for c in r.claims}["C2"]
-    assert c2.status == "rejected" and c2.reason.startswith("T1_QUANTITY"), c2.reason
-    assert "three years" in S161                                              # the item holds it; the quote did not
+    assert {c.claim_id: c for c in r.claims}["C2"].status == "rendered"
+    # a figure the item does not hold is still refused
+    d["blocks"][1]["claims"][0]["text"] = "If a public servant accepted the payment, imprisonment up to seven years."
+    r = t1.apply(render(propose(_req(), ScriptedProvider(json.dumps(d))), _packet(), FakeReader()), _packet())
+    assert {c.claim_id: c for c in r.claims}["C2"].reason.startswith("T1_QUANTITY")
 
 
 def test_the_prompt_shows_the_model_only_the_facts_that_bear_on_the_law(monkeypatch):
@@ -106,4 +118,6 @@ def test_the_policy_states_the_drafting_rules_and_quote_first():
     for rule in ("may extend to", "not less than", "Provided that", "notwithstanding", "includes", "shall be deemed",
                  "as may be prescribed", "previous sanction", "within N days", "Quote first", "not evidence"):
         assert rule in POLICY, rule
-    assert compile_prompt(_req()).policy_version == "nizam.policy/2"
+    assert compile_prompt(_req()).policy_version == "nizam.policy/3"
+    for lesson in ("with its year", "ONLY for items of kind", "At most 8 claims"):        # D-204, the smoke test's
+        assert lesson in POLICY, lesson

@@ -60,8 +60,12 @@ def gpu_mem():
     return r.stdout.strip().splitlines()
 
 
+LLAMA_CPP = "f6d944f6d5d3fd08e21414811d592a68d1f2c558"   # run 2 built this commit and served Qwen3.8 (D-203)
+
+
 def build():
-    r = sh("git clone --depth 1 https://github.com/ggml-org/llama.cpp /kaggle/tmp/llama.cpp")
+    r = sh("git clone https://github.com/ggml-org/llama.cpp /kaggle/tmp/llama.cpp && "
+           f"git -C /kaggle/tmp/llama.cpp checkout -q {LLAMA_CPP}")
     assert r.returncode == 0, r.stderr[-2000:]
     res["llama_cpp_commit"] = sh("git -C /kaggle/tmp/llama.cpp rev-parse HEAD").stdout.strip()
     say(sh("which nvcc; nvcc --version | tail -n 2; ls /usr/local/cuda/lib64/stubs 2>&1 | head").stdout)
@@ -120,7 +124,7 @@ def run_prompts():
         res["served_models"] = [m.get("id") for m in json.load(r).get("data", [])]
     res["replies"] = []
     for p in prompts:
-        body = {"model": ALIAS, "messages": p["messages"], "max_tokens": 1500, "temperature": 0.0,
+        body = {"model": ALIAS, "messages": p["messages"], "max_tokens": 2000, "temperature": 0.0,
                 "response_format": {"type": "json_schema",
                                     "json_schema": {"name": "draft", "schema": p["json_schema"], "strict": True}},
                 "chat_template_kwargs": {"enable_thinking": False}}

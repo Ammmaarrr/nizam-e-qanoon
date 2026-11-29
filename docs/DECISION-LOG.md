@@ -1172,6 +1172,43 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-204 · 2026-11-30 · The smoke test's first answers: three check fixes, three prompt lessons (policy /3)
+Area: L4 (D-202, D-203; docs/05 §7) · Status: standing · Supersedes D-202's "T1 reads a quoting claim against its
+quote"
+- **Measured (run 2, Kaggle 2× T4):**
+  - Qwen3.8-27B Q4_K_M under llama.cpp f6d944f6d5d3, thinking off (`--chat-template-kwargs`), served at about
+    10 GB per card.
+  - 9 real prompts of 11,898–22,737 tokens; replies 398–1,500 tokens, 60–184 s each. The T4 is not serving hardware.
+  - **Graded through the real pipeline: 0 of 9 verified.**
+- **What failed, read claim by claim** (`out-gensmoke2/graded.json`):
+  - **Our checks, too strict (fixed):**
+    1. **T1 against the quote alone** (D-202) rejected faithful claims. A provision states its force in a stem ("A
+       landlord may seek eviction of the tenant if–") and its condition in a clause, and the model quoted the
+       clause. "twenty-five years" sat outside the quoted words; so did Art. 25(2)'s "shall".
+       **Now:** T1 reads the whole cited items; the quote proves the claim's anchor exists (T0).
+    2. **The locator tripped on the record's markup:** "sub-section 2[(3)]" (an amendment marker) and
+       "“fasad-fil-arz”" (curly quotes), which the model rightly left out. **Now:** `locate()` ignores amendment
+       markers and quotation marks on both sides, and returns the record's own span.
+    3. **A short quoted term** ('legal remuneration') was refused as a quotation. **Now:** a quotation is five or
+       more quoted words; a defined term in quotes is how law is written about.
+
+    **Regrade of the same replies with these fixes: 5 of 9 verified, 30 of 30 claims pass.**
+  - **The model's own mistakes (policy /3 teaches them; fine-tuning trains them out):**
+    - a law named with its year ("the Sindh Hindus Marriage Act, 2016");
+    - an `interpretation` block used for a statute's own definition, twice (it is for judgment paragraphs only);
+    - one reply past its 1,500-token limit.
+
+    Policy /3 states all three. The claim limit is 8, one sentence each; `propose()` max_tokens is 2,000.
+- **Corpus finding (open, not a defect of ours):** PPC s.302(b) reads "punished with death for imprisonment for life
+  as ta'zir" in BOTH official copies held: Pakistan Code (doc 4441, page 106) and Punjab Code (doc 4458, page 103).
+  The model wrote "death or imprisonment for life", departing from the printed text. The true reading needs a
+  lawyer or the Gazette; the corpus stays as its sources print it.
+- **QLoRA run 1 failed on placement, not on 4-bit:** Unsloth put the whole 22.3 GB build on cuda:0 (14.4 GB free).
+  Run 2 passes both cards' memory (`device_map="auto"`, `max_memory`), and falls back to `offload_layers="auto"`.
+- Where: nizam/generation/t0.py (`locate`, `_view`, quotation rule), t1.py, prompt.py (policy /3), draft.py;
+  tools/kaggle/{gen_smoke_kernel,qlora_smoke_kernel,gen_smoke_grade}.py; tests/test_generation_p1.py,
+  tests/test_generation_g0.py.
+
 ### D-203 · 2026-11-30 · The writer smoke test on Kaggle; thinking off by a fixed setting; the prompt shows only facts that bear on the law
 Area: L4, GPU tooling (D-187, D-199, D-202; docs/05 §5) · Status: standing (results recorded when the kernels report)
 - **Decision:** before fine-tuning, a free Kaggle smoke test answers three questions:

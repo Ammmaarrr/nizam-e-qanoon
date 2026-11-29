@@ -144,8 +144,8 @@ def test_text_that_is_not_one_json_object_is_refused_without_repair(raw):
     "The amendment took effect on 2017-03-05.",
     "The law changed in 2017.",
     "Read more at https://pakistancode.gov.pk.",
-    "The provision says \"any gratification whatever\".",
-    "The provision says ‘any gratification whatever’ in its text.",
+    "The provision says \"any gratification whatever other than legal remuneration\".",
+    "The provision says ‘any gratification whatever other than remuneration’ in its text.",
     "This is <b>important</b>.",
     "This is **important**.",
     "Order XXXIX of the Code governs injunctions.",
@@ -169,6 +169,8 @@ def test_a_claim_that_writes_a_citation_url_date_quote_or_treatment_is_refused(t
     "The person's statement is not required.",
     "An award under this provision shall be binding on the parties.",            # a statute's own word
     "The offence is complete within 30 days of the demand.",
+    "The term 'legal remuneration' includes what the employer permits.",        # D-204: a defined term, not a quote
+    "A “public servant” includes an employee of a corporation.",
 ])
 def test_ordinary_legal_wording_is_not_mistaken_for_a_citation(text):
     d = _reply()
