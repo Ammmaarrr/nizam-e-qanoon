@@ -1172,6 +1172,50 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-198 · 2026-11-30 · The writer and the checker: recommended candidates (Gemma-4-31B-it writes, Qwen3-14B checks)
+Area: L4 model selection (D-187; docs/05 §5, §7 T2/T3, §12.3) · Status: recommended; the bake-off decides
+- **Decision (owner asked for a recommendation, 30 Nov):** these candidates enter the bake-off, in this order.
+  - **Writer:** `google/gemma-4-31B-it`.
+  - **Checker** (T2 on the GPU for every claim, and T3 attacking risky ones), from a different family:
+    `Qwen/Qwen3-14B`.
+  - **Fallback pair** if Gemma loses our own test: `Qwen/Qwen3.8-27B` writes and `google/gemma-4-12B-it` checks.
+    The families still differ.
+  - mDeBERTa (D-196) stays the CPU fallback's T2, and stays the GPU's T2 unless the checker beats it on the
+    lawyer-labelled set.
+- **Verified 30 Nov** (Hugging Face API: licence, size, context, commit; and the UrduMMLU leaderboard, MBZUAI,
+  mbzuai-nlp.github.io/UrduMMLU, zero-shot accuracy %):
+
+  | model | licence | params | context | commit | UrduMMLU overall / Humanities (Urdu prompt) |
+  |---|---|---|---|---|---|
+  | google/gemma-4-31B-it | Apache-2.0 | 31.3B dense | 262,144 | 842da3794eaa | 76.38 / 63.25, best open model ≤ 35B |
+  | Qwen/Qwen3.8-27B (Aug 2026) | Apache-2.0 | 27.8B | 262,144 | 37561816e66b | not yet listed |
+  | Qwen/Qwen3.6-27B | Apache-2.0 | 27.8B | — | — | 69.22 / 55.71 |
+  | google/gemma-4-12B-it | Apache-2.0 | 12.0B | — | — | not listed |
+  | Qwen/Qwen3-14B | Apache-2.0 | 14.8B | 40,960 | 40c069824f42 | not listed (Qwen3-8B about 50) |
+  | mistralai/Ministral-3-14B-Instruct-2512 | Apache-2.0 | 13.9B | 262,144 | d5c22c88d8d8 | the 8B is 54.77; Urdu is not in its 11 listed languages |
+
+  - Gemma 4 is described as trained on over 140 languages (Google's model card; vLLM's Gemma 4 announcement), but
+    no listing names Urdu. The Urdu evidence is UrduMMLU's measurement.
+  - Olmo-3.1-32B lists English only. Mistral-Small-3.x-24B does not list Urdu.
+- **Why:**
+  - Urdu is the product's equity claim (docs/10 bilingual parity), and Gemma-4-31B leads open models of this size on
+    Urdu humanities, the subjects nearest to legal language.
+  - Apache-2.0 allows a commercial product and fine-tuning.
+  - 262k context holds a 50,000-character packet with room to spare.
+  - The checker must not share the writer's blind spots, so it comes from another family (docs/05 §12.3:
+    independent verifier).
+  - Ministral is not preferred because it does not list Urdu.
+- **Fit (arithmetic, to measure):** at 4-bit, Gemma 31.3B ≈ 16–17 GB, Qwen3-14B ≈ 8 GB, the two 8B retrieval models
+  ≈ 5 GB each, mDeBERTa fp16 ≈ 0.6 GB. About 35 GB plus working memory, so one 48 GB card.
+- **Note on Urdu answers:** docs/05 §8.3 makes Urdu and English two renderings of the same proposition ids. So the
+  checker verifies the proposition against the law, and a bilingual-equivalence check covers the Urdu rendering.
+  The 7–14B checkers' weaker Urdu (≈50–55 on UrduMMLU) matters less there than it would for the writer.
+- **Open (the bake-off, G2's exit):** writers {Gemma-4-31B-it, Qwen3.8-27B, Qwen3.6-27B} and checkers {Qwen3-14B,
+  Gemma-4-12B-it, Ministral-3-14B} on the oracle-context set. Measured: support, Urdu parity, register, latency on
+  the serving GPU. Then QLoRA on the winner, which ships only if it beats its own base (D-187). Each model is pinned
+  to a full commit when served.
+- Where: this entry.
+
 ### D-197 · 2026-11-29 · G2c: T4 (register, whole-answer veto, escalation) and generate(), the full pipeline
 Area: L4 (docs/05 §3.1, §7 T4, §8.1, §8.2, §11; INV-2, INV-3) · Status: standing
 - **Decision:**
