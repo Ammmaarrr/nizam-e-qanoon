@@ -128,7 +128,7 @@ case("S1-C17", "citizen", "F-specific-performance", "deadline", ["en"], "latin",
       "has notice that performance is refused."],
      necessary=[(4237, "fed.act.y1908_o107.sch_FIRST_SCHEDULE.div_FIRST_DIVISION.pt_VI.art_113", 3)],
      # the Punjab text prints the same Article 113 (its unit also runs on into Arts. 114-115: a segmentation defect)
-     equivalent=[(4006, "punjab.act.y1908_IX_o2075.pt_V.sch_FIRST_SCHEDULE.pt_VI.cl_113")])
+     equivalent=[(4006, "punjab.act.y1908_IX_o2075.sch_FIRST_SCHEDULE.div_FIRST_DIVISION.pt_VI.art_113")])
 case("S1-C18", "citizen", "F-rti-kp", "routine", ["en"], "latin",
      "How do I ask a government department in Peshawar for information it holds?",
      "Right to information and the Public Information Officer in KP", "kp", "kp", "answer",

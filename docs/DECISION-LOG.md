@@ -1136,6 +1136,61 @@ Area: client · Status: Superseded by D-084 (the whole-page cloth; the hem, the 
   design/heritage_art.dart, presentation/discover.dart, presentation/heritage.dart; test/heritage_test.dart
   (golden embroidery.png, a review sheet at 3x).
 
+### D-186 · 2026-11-29 · D-185's open items closed: Articles 24 and 101, the Punjab copy's Schedule, and a printed kind kept inside its numbering
+Area: corpus, linking (docs/02 §5; docs/03b §4; SEGMENTATION-PROFILES "As built 29 Nov"; D-185) · Status: standing
+- **Decision:** the remaining open items from D-185 are closed in one slice. This decides the Punjab open question
+  recorded with D-185.
+  - **Federal Articles 24 and 101:** they now print description, period, then starting point. Rule: *own trailing
+    piece*. One later-column piece of a row's own first block is allowed, if it is the last words of that block and
+    the block is not shared with another row. Pages 20 and 30 were re-read (2 readings), and the 2 D-185 readings
+    they replace were retired (`tools/evidence/retire-limitation-federal-p20-p30-2026-11-29.sql`).
+  - **The Punjab copy (doc 4006):** its First Schedule is repaired by D-185's route, read from its own pages.
+    - 37 page readings in `tools/evidence/limitation-schedule-punjab-2026-11-29/`, built line by line, because
+      this copy's blocks are short word-lines.
+    - 186 Articles (federal's 185 plus Punjab's 162A), under three Divisions and fourteen Parts.
+    - 31 leaked page-foot notes set aside.
+    - A false "s.3" opened by an amendment note is read as s.3's text (`source_text_units`).
+    - s.29 regains sub-sections (2)–(4).
+  - **Segmenter rules (every profile, data-gated):**
+    - A reviewed container may name `text`, a heading that is the lead piece of a row's anchor block. It opens the
+      Part, and then the row opens from the same block.
+    - A lettered grid label may print a hyphen ("150-A").
+    - Container text is compared without case.
+    - A grid row's parent lookup ignores Articles.
+    - Contents matching: a schedule Article no longer competes with a body section of the same number. Punjab's
+      contents rows 30–32 "[Repealed]" had been left unmatched (TOC 0.909 → 1.000).
+  - **Linker /12 (`nizam.judgment_links/12`):** a printed "section N" or "Article N" inside the law's own numbering
+    of that kind (N ≤ the highest such label held) never falls to the other kind's unit. It stays unresolved.
+    Beyond that range the courts' loose usage stands, as under /11. `Session.kind_ceiling` reads the range.
+- **Why:** this is the same harm as D-185. A starting point shown out of order, or a Punjab Article shown under the
+  wrong Part with its cells missing, can make a reader miss a limitation period. A "section 30" link that lands on
+  Article 30 shows a reader a different rule from the one the court cited.
+- **Done 29 Nov:**
+  - **Federal:** new instrument 86ffa047 (was 39bde2d8). The tree diff shows 293 units equal; only `art_24` and
+    `art_101` changed. TOC 1.000.
+    - Honest note: the first re-record of pages 20 and 30 was refused as identical to a retired reading, because the
+      recorder's identity check reads retired rows too. For a few minutes the law was released with those two pages
+      segmented by default (170 Articles, instrument 277bf3fe). It was re-read with fresh locators
+      (`relocate.py`), re-held and replayed before anything downstream ran.
+  - **Punjab:** new instrument 3c207d12. 311 provisions: 186 Articles, 3 Divisions, 14 Parts, 33 sections and 35
+    sub-sections. Every Article holds a period. No header, heading or note is left inside an Article. Verifiers
+    pass and TOC is 1.000. Compared with the federal copy, only wording differs (e.g. "Ditto.", and Act citations
+    moved to footnotes).
+  - **Downstream:** `post_replay_sequence`; 15,721 chunks re-cut and embedded in both spaces (bge-m3 on the laptop;
+    the 8B on a private Kaggle T4, dataset `nizam-topup-20261129b`); law links /9; every judgment relinked under
+    /12. Privacy rebuilt (2,204 judgments in the four categories, unchanged); facets, heading census and golden
+    sets rebuilt.
+  - **Links:** statute citations resolved 329,310 → 329,305 of 437,377. Every "section 30/31" citation of the
+    Limitation Act (29) now resolves to the body's section, none to an Article. Judgments reach the Punjab copy
+    1,671 times, 843 of them to its Articles; the federal copy 3,827 times.
+- **Open:** the structured `limitation_article` table stays expert double-entry (docs/03b §4).
+- Where: nizam/corpus/segment.py; nizam/storage/{citations,unit_search}.py; nizam/workers/judgment_links.py;
+  tools/evidence/limitation-schedule-2026-11-28/{build_readings.py,readings.json,relocate.py,
+  readings-2026-11-29-p20-p30.json}; tools/evidence/limitation-schedule-punjab-2026-11-29/;
+  tools/evidence/{retire-limitation-federal-p20-p30,hold-limitation-schedules}-2026-11-29.sql;
+  docs/SEGMENTATION-PROFILES.md ("As built 29 Nov 2026"); tests/test_reviewed_schedule_articles.py,
+  tests/test_citation_unit_word.py.
+
 ### D-185 · 2026-11-29 · The Limitation Act 1908's First Schedule repaired as Articles; the printed word chooses Article or section
 Area: corpus, linking, serving (docs/02 §5; docs/03b §4; SEGMENTATION-PROFILES "As built 28 Nov"; D-024, D-136, D-184) ·
 Status: standing
@@ -5607,12 +5662,6 @@ Area: L1 corpus · Status: standing (closes two of the D-080 "what remains" item
 ## Open questions (not yet decided)
 
 These were found and deliberately left open. Each will become an entry when it is decided.
-
-- **The Limitation Act 1908's First Schedule in the Punjab copy (doc 4006).** The federal copy was decided and
-  repaired by D-185 (29 Nov); the 28 Nov scoping note for both copies is in commit bf3b9ef. The Punjab copy has the Schedule and reads
-  Articles 17–19 correctly. But its Articles sit under the wrong Part (Part III, not IV), some cells are missing
-  (Article 16's period and start), and its Articles are kind `clause`. Recommendation: the same repair slice as
-  D-185 (grid-row readings with pieces, reviewed containers, apparatus), read against its own pages.
 
 - **Urdu and Roman Urdu precedent questions miss (D-133; D-137 measured the statute gloss here, no gain).**
   Recommendation: embed the judgment chunks in the 8B GPU space (D-099's route, which took statute Urdu r@50 to 1.0)

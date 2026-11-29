@@ -261,6 +261,18 @@ class Session:
                          (folded, instrument_ids, list(UNIT_KINDS), instrument_ids))
         return [Unit(*r) for r in self.cur.fetchall()]
 
+    def kind_ceiling(self, instrument_id: str, kind: str) -> int:
+        """the highest leading number printed on the law's active units of `kind` ('section', 'article'), 0 if none;
+        cached per session (D-186: whether 'section 30' is inside the law's own section numbering)"""
+        cache = self.__dict__.setdefault("_kind_ceiling", {})
+        if (instrument_id, kind) not in cache:
+            self.cur.execute("""
+                SELECT coalesce(max(substring(p.label FROM '^[0-9]+')::int), 0) FROM provision p
+                 WHERE p.instrument_id = %s AND p.is_active AND p.kind::text = %s AND p.label ~ '^[0-9]+'""",
+                             (instrument_id, kind))
+            cache[(instrument_id, kind)] = self.cur.fetchone()[0]
+        return cache[(instrument_id, kind)]
+
     def child_by_label(self, unit: Unit, labels: list[str]) -> Unit:
         """descend by printed labels ('1' then 'b' for s.302(1)(b)); stops at the deepest label found"""
         cur_unit = unit

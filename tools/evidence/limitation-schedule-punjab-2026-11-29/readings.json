@@ -1,0 +1,3687 @@
+[
+ {
+  "document_id": 4006,
+  "page_no": 4,
+  "match_text": "1Substituted for the words “British India” by the Adaptation of Central Acts and Ordinances Order, 1949 (G.G.O. No. 4 of 1949),",
+  "before_text": "1Substituted for the words “British India” by the Adaptation of Central Acts and Ordinances Order, 1949 (G.G.O. No. 4 of 1949),",
+  "after_text": "1Substituted for the words “British India” by the Adaptation of Central Acts and Ordinances Order, 1949 (G.G.O. No. 4 of 1949),",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p4.png",
+  "render_sha256": "2d993f79235488f8c1a5b863e2c861a2fa10dd29dcb502789f62f0ec407a4b0d",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 4: 1 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_apparatus_blocks": [
+   547444
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 10,
+  "match_text": "1927; and, was published in the Gazette of India (Extraordinary), dated: 26 February 1927, pp. 1-2, s. 2: it came into force on 1",
+  "before_text": "1927; and, was published in the Gazette of India (Extraordinary), dated: 26 February 1927, pp. 1-2, s. 2: it came into force on 1",
+  "after_text": "1927; and, was published in the Gazette of India (Extraordinary), dated: 26 February 1927, pp. 1-2, s. 2: it came into force on 1",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p10.png",
+  "render_sha256": "3708730be1429f3d96756a558461b70689f3ed220feb373f4a1aa1dc43b4ebbb",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 10: 2 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_apparatus_blocks": [
+   547538,
+   547541
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 13,
+  "match_text": "“short title” of the Indian Contract Act by the Adaptation of Central Acts and Ordinances Order, 1949 (G.G.O. No. 4 of 1949),",
+  "before_text": "“short title” of the Indian Contract Act by the Adaptation of Central Acts and Ordinances Order, 1949 (G.G.O. No. 4 of 1949),",
+  "after_text": "“short title” of the Indian Contract Act by the Adaptation of Central Acts and Ordinances Order, 1949 (G.G.O. No. 4 of 1949),",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p13.png",
+  "render_sha256": "674abaa21156893b140bbac831fd937deac576e8d0d24a46304f0fceee1cddce",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 13: 3 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision; the note number '3.' after 'Indian Contract Act, 1872' in s.29(1) opens no section.",
+  "source_apparatus_blocks": [
+   547584,
+   547585,
+   547586
+  ],
+  "source_text_units": [
+   {
+    "source_block_id": 547577,
+    "kind": "section",
+    "label": "3"
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 14,
+  "match_text": "September 1914; and, was published in the Gazette of India (Extraordinary), dated: 19 September 1914, pp. 68-72, s. 3 read",
+  "before_text": "September 1914; and, was published in the Gazette of India (Extraordinary), dated: 19 September 1914, pp. 68-72, s. 3 read",
+  "after_text": "September 1914; and, was published in the Gazette of India (Extraordinary), dated: 19 September 1914, pp. 68-72, s. 3 read",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p14.png",
+  "render_sha256": "9d37c38e3810d70e37e6a0eea845853a80a27b513eb80714254ff1797084ba7a",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 14: 1 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_apparatus_blocks": [
+   547593
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 15,
+  "match_text": "and, was published in the Gazette of India (Extraordinary), dated: 17 April 1937, pp. 40-44, s. 3 read with the Second Schedule.",
+  "before_text": "and, was published in the Gazette of India (Extraordinary), dated: 17 April 1937, pp. 40-44, s. 3 read with the Second Schedule.",
+  "after_text": "and, was published in the Gazette of India (Extraordinary), dated: 17 April 1937, pp. 40-44, s. 3 read with the Second Schedule.",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p15.png",
+  "render_sha256": "dd1234641a36ce81f064fee931401225a2c1c23bf225dc3d6941f53fcba49fd5",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 15: Articles 1–3 (3 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; headings division FIRST DIVISION (Suits.), part I (Thirty days.), part II (Ninety days.), part III (Six months.), part IV (One year.); schedule heading(s) THE FIRST SCHEDULE; 5 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547602,
+    "source_prefix": "1.–",
+    "label": "1",
+    "kind": "article",
+    "parent_block_id": 547601,
+    "cells": [
+     [
+      547602,
+      547603
+     ],
+     [
+      547604
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547607,
+    "source_prefix": "2.–",
+    "label": "2",
+    "kind": "article",
+    "parent_block_id": 547605,
+    "cells": [
+     [
+      547607,
+      547608
+     ],
+     [
+      547606
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547611,
+    "source_prefix": "3.–",
+    "label": "3",
+    "kind": "article",
+    "parent_block_id": 547609,
+    "cells": [
+     [
+      547611
+     ],
+     [
+      547610
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 547598,
+    "kind": "division",
+    "label": "FIRST DIVISION",
+    "heading": "Suits.",
+    "parent_block_id": 547597,
+    "apparatus": [
+     "(See section 3.)"
+    ]
+   },
+   {
+    "source_block_id": 547601,
+    "kind": "part",
+    "label": "I",
+    "heading": "Thirty days.",
+    "parent_block_id": 547598,
+    "apparatus": []
+   },
+   {
+    "source_block_id": 547605,
+    "kind": "part",
+    "label": "II",
+    "heading": "Ninety days.",
+    "parent_block_id": 547598,
+    "apparatus": []
+   },
+   {
+    "source_block_id": 547609,
+    "kind": "part",
+    "label": "III",
+    "heading": "Six months.",
+    "parent_block_id": 547598,
+    "apparatus": []
+   },
+   {
+    "source_block_id": 547613,
+    "kind": "part",
+    "label": "IV",
+    "heading": "One year.",
+    "parent_block_id": 547598,
+    "apparatus": [
+     "5[",
+     "]"
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   547599,
+   547600,
+   547614,
+   547616,
+   547612
+  ],
+  "source_schedule_heading_blocks": [
+   547597
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 16,
+  "match_text": "59, s. 2. It was earlier substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the",
+  "before_text": "59, s. 2. It was earlier substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the",
+  "after_text": "59, s. 2. It was earlier substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p16.png",
+  "render_sha256": "f7cea56e24d66db1faa9ebdd98dd61921092f09fba19f4e8b92c54a16a126021",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 16: Articles 5–9 (5 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; 2 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547619,
+    "source_prefix": "5.–",
+    "label": "5",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547619,
+      547620,
+      547621
+     ],
+     [
+      547622
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547625,
+    "source_prefix": "6.– Upon a Statute, Act, Regulation or",
+    "label": "6",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547625
+     ],
+     [
+      547624
+     ],
+     [
+      547626
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547627,
+    "source_prefix": "7.– For the wages of a household",
+    "label": "7",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547627,
+      547629
+     ],
+     [
+      547628
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547631,
+    "source_prefix": "8.– For the price of food or drink sold ",
+    "label": "8",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547631
+     ],
+     [
+      547630
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547632,
+    "source_prefix": "9.– For the price of lodging.",
+    "label": "9",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547632
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   547633,
+   547623
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 17,
+  "match_text": "4Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "before_text": "4Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "after_text": "4Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p17.png",
+  "render_sha256": "a4b658d209aa08c17747890466889e02fa2c3d99e7503179c32e82afdc3ebf35",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 17: Articles 10–11A (3 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; 2 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p18.png"
+  ],
+  "additional_render_sha256": [
+   "9a80f6218cc17cb1e6590421ebb500ec7278366e28b11a8ac66280f8604be860"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547642,
+    "source_prefix": "10.– To enforce a right of pre-emption,",
+    "label": "10",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547642
+     ],
+     [
+      547643
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547645,
+    "source_prefix": "11.– By a person, against whom any of",
+    "label": "11",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547645,
+      547646,
+      547647,
+      547648
+     ],
+     [
+      547644
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547650,
+    "source_prefix": "11A.– By a person against whom an",
+    "label": "11A",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547650,
+      547657
+     ],
+     [
+      547649
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   547652,
+   547655
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 18,
+  "match_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "before_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "after_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p18.png",
+  "render_sha256": "9a80f6218cc17cb1e6590421ebb500ec7278366e28b11a8ac66280f8604be860",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 18: Articles 12–16 (5 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547658,
+    "source_prefix": "12.– To set aside any of the following",
+    "label": "12",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547658,
+      547659,
+      547660,
+      547662,
+      547663,
+      547664
+     ],
+     [
+      547661
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547665,
+    "source_prefix": "13.– To alter or set aside a decision or",
+    "label": "13",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547665
+     ],
+     [
+      547666
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547668,
+    "source_prefix": "14.–  To set aside any act or order of a",
+    "label": "14",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547668
+     ],
+     [
+      547667
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547670,
+    "source_prefix": "15.– Against Government to set aside",
+    "label": "15",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547670
+     ],
+     [
+      547669
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547672,
+    "source_prefix": "16.– Against Government to recover",
+    "label": "16",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547672
+     ],
+     [
+      547671
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 19,
+  "match_text": "7Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "before_text": "7Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "after_text": "7Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p19.png",
+  "render_sha256": "f857240194d328e68eac4577fea5866fb44d8ee212a09e69b34c600fd6c9a843",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 19: Articles 17–25 (9 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; 2 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p20.png"
+  ],
+  "additional_render_sha256": [
+   "e96f62bf0ed53e3629eb9d81201cda5e2263228d3d6f276f892f8cdbfdcb4add"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547678,
+    "source_prefix": "17.– Against",
+    "label": "17",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547678
+     ],
+     [
+      547679
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547680,
+    "source_prefix": "18.– Like suit for compensation when the",
+    "label": "18",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547680
+     ],
+     [
+      547681
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547682,
+    "source_prefix": "19.–",
+    "label": "19",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547682
+     ],
+     [
+      547683
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547684,
+    "source_prefix": "20.– By executors, administrators or",
+    "label": "20",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547684,
+      547685
+     ],
+     [
+      547686
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547688,
+    "source_prefix": "21.– By executors, administrators or",
+    "label": "21",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547688,
+      547689
+     ],
+     [
+      547687
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547690,
+    "source_prefix": "22.– For compensation for any other",
+    "label": "22",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547690
+     ],
+     [
+      547691
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547692,
+    "source_prefix": "23.– For compensation for a malicious",
+    "label": "23",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547692
+     ],
+     [
+      547693
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547694,
+    "source_prefix": "24.– For compensation for libel.",
+    "label": "24",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547694
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547695,
+    "source_prefix": "25.– For compensation for slander.",
+    "label": "25",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547695
+     ],
+     [
+      547707
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   547699,
+   547701
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 20,
+  "match_text": "8Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "before_text": "8Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "after_text": "8Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p20.png",
+  "render_sha256": "e96f62bf0ed53e3629eb9d81201cda5e2263228d3d6f276f892f8cdbfdcb4add",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 20: Articles 26–33 (8 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; headings part V (Two Years); 1 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547709,
+    "source_prefix": "26.– For compensation for loss of",
+    "label": "26",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547709
+     ],
+     [
+      547708
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547711,
+    "source_prefix": "27.– For compensation for inducing a",
+    "label": "27",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547711
+     ],
+     [
+      547710
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547712,
+    "source_prefix": "28.– For compensation for an illegal,",
+    "label": "28",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547712
+     ],
+     [
+      547713
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547715,
+    "source_prefix": "29.– For compensation for wrongful",
+    "label": "29",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547715
+     ],
+     [
+      547714
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547716,
+    "source_prefix": "30.– Against a carrier for compensation",
+    "label": "30",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547716
+     ],
+     [
+      547717
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547719,
+    "source_prefix": "31.– Against a carrier for compensation",
+    "label": "31",
+    "kind": "article",
+    "parent_block_id": 547613,
+    "cells": [
+     [
+      547719
+     ],
+     [
+      547718
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547720,
+    "source_prefix": "32.– Against one who, having a right to",
+    "label": "32",
+    "kind": "article",
+    "parent_block_id": 547720,
+    "cells": [
+     [
+      547720
+     ],
+     [
+      {
+       "block": 547721,
+       "text": "Two years. \nWhen the perversion \nfirst becomes known \nto the person injured \nthereby."
+      }
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547721,
+    "source_prefix": "33.– Under the Legal Representatives’",
+    "label": "33",
+    "kind": "article",
+    "parent_block_id": 547720,
+    "cells": [
+     [
+      547721,
+      547722
+     ],
+     [
+      547723
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 547720,
+    "kind": "part",
+    "label": "V",
+    "heading": "Two Years",
+    "parent_block_id": 547598,
+    "apparatus": [],
+    "text": "Part V.–  \nTwo Years"
+   }
+  ],
+  "source_apparatus_blocks": [
+   547730
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 21,
+  "match_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "before_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "after_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p21.png",
+  "render_sha256": "efadce5a5e142453ed21ba9eedbdf9afef76b0c3f1cc5b3ad6abe63477ecafce",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 21: Articles 34–42 (9 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; headings part VI (Three Years.).",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547733,
+    "source_prefix": "34.– Under the same Act against an",
+    "label": "34",
+    "kind": "article",
+    "parent_block_id": 547720,
+    "cells": [
+     [
+      547733
+     ],
+     [
+      547732
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547735,
+    "source_prefix": "35.– Under the same Act against any",
+    "label": "35",
+    "kind": "article",
+    "parent_block_id": 547720,
+    "cells": [
+     [
+      547735
+     ],
+     [
+      547734
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547736,
+    "source_prefix": "36.– For",
+    "label": "36",
+    "kind": "article",
+    "parent_block_id": 547720,
+    "cells": [
+     [
+      547736
+     ],
+     [
+      547737
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547739,
+    "source_prefix": "37.– For compensation for obstructing",
+    "label": "37",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547739
+     ],
+     [
+      547740
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547741,
+    "source_prefix": "38.– For compensation for diverting a",
+    "label": "38",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547741
+     ],
+     [
+      547742
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547743,
+    "source_prefix": "39.– For compensation for trespass",
+    "label": "39",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547743
+     ],
+     [
+      547744
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547746,
+    "source_prefix": "40.– For compensation for infringing",
+    "label": "40",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547746
+     ],
+     [
+      547745
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547747,
+    "source_prefix": "41.– To restrain waste.",
+    "label": "41",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547747
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547749,
+    "source_prefix": "42.– For compensation for injury caused",
+    "label": "42",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547749
+     ],
+     [
+      547748
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 547738,
+    "kind": "part",
+    "label": "VI",
+    "heading": "Three Years.",
+    "parent_block_id": 547598,
+    "apparatus": []
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 22,
+  "match_text": "(G.G.O. No. 4 of 1949), published in the Gazette of Pakistan (Extraordinary), dated: 28 March 1949, pp. 223-283, Article 3 read",
+  "before_text": "(G.G.O. No. 4 of 1949), published in the Gazette of Pakistan (Extraordinary), dated: 28 March 1949, pp. 223-283, Article 3 read",
+  "after_text": "(G.G.O. No. 4 of 1949), published in the Gazette of Pakistan (Extraordinary), dated: 28 March 1949, pp. 223-283, Article 3 read",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p22.png",
+  "render_sha256": "555557ab82494bf3d96136cb86b73b04c51b389586327eb537c96c04d4bb1ea9",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 22: Articles 43–48 (4 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; 4 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547758,
+    "source_prefix": "43.– Under",
+    "label": "43",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547758,
+      547760
+     ],
+     [
+      547759
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547762,
+    "source_prefix": "44.– By a ward who has attained",
+    "label": "44",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547762
+     ],
+     [
+      547761
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547765,
+    "source_prefix": "47.– By any person bound by an order",
+    "label": "47",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547765,
+      547766
+     ],
+     [
+      547764
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547767,
+    "source_prefix": "48.– For specific moveable property",
+    "label": "48",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547767,
+      547769
+     ],
+     [
+      547768
+     ],
+     [
+      547770
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   547772,
+   547777,
+   547763
+  ],
+  "source_reviewed_grid_apparatus": [
+   {
+    "block": 547765,
+    "text": "6[46.–*       *    * \n \n* \n*\n \n* \n \n*]"
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 23,
+  "match_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "before_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "after_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p23.png",
+  "render_sha256": "a3b057fe4f223f583524e89e9cd9dfef9bc63f8330c38fd4a210e01cd535a721",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 23: Articles 48A–53 (7 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547782,
+    "source_prefix": "1[48-A.–",
+    "label": "48A",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547782
+     ],
+     [
+      547781
+     ]
+    ],
+    "marker": "1["
+   },
+   {
+    "source_block_id": 547783,
+    "source_prefix": "48-B.– To set aside sale of moveable",
+    "label": "48B",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547783,
+      547785
+     ],
+     [
+      547784
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547786,
+    "source_prefix": "49.–",
+    "label": "49",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547786
+     ],
+     [
+      547787
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547789,
+    "source_prefix": "50.– For the hire of animals, vehicles,",
+    "label": "50",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547789
+     ],
+     [
+      547788
+     ],
+     [
+      547790
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547791,
+    "source_prefix": "51.– For the balance of money advanced",
+    "label": "51",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547791
+     ],
+     [
+      547792
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547794,
+    "source_prefix": "52.– For the price of goods sold and",
+    "label": "52",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547794
+     ],
+     [
+      547793
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547796,
+    "source_prefix": "53.– For the price of goods sold and",
+    "label": "53",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547796
+     ],
+     [
+      547795
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 24,
+  "match_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "before_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "after_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p24.png",
+  "render_sha256": "63af56f7b02c93eae6fd602ccd80f4e01e28752facf0127741da5626499849d2",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 24: Articles 54–62 (9 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547804,
+    "source_prefix": "54.– For the price of goods sold and",
+    "label": "54",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547804
+     ],
+     [
+      547805
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547807,
+    "source_prefix": "55.– For the price of trees or growing",
+    "label": "55",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547807
+     ],
+     [
+      547806
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547809,
+    "source_prefix": "56.– For the price of work done by the",
+    "label": "56",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547809
+     ],
+     [
+      547808
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547810,
+    "source_prefix": "57.– For money payable for money lent.",
+    "label": "57",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547810
+     ],
+     [
+      547811
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547812,
+    "source_prefix": "58.– Like suit when the lender has given",
+    "label": "58",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547812
+     ],
+     [
+      547813
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547815,
+    "source_prefix": "59.–",
+    "label": "59",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547815
+     ],
+     [
+      547814
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547817,
+    "source_prefix": "60.– For money deposited  under  an",
+    "label": "60",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547817
+     ],
+     [
+      547816
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547818,
+    "source_prefix": "61.– For money payable to the plaintiff",
+    "label": "61",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547818
+     ],
+     [
+      547819
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547821,
+    "source_prefix": "62.–",
+    "label": "62",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547821
+     ],
+     [
+      547820
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 25,
+  "match_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "before_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "after_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p25.png",
+  "render_sha256": "0bb0cdf5d96338d13e4ac5535f766ba74f53afa72f0d59e6ba4b5575c266ece2",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 25: Articles 63–69 (8 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547832,
+    "source_prefix": "63.– For money payable for interest",
+    "label": "63",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547832
+     ],
+     [
+      547831
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547833,
+    "source_prefix": "64.– For money payable to the plaintiff",
+    "label": "64",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547833
+     ],
+     [
+      547834
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547836,
+    "source_prefix": "3[64A.–",
+    "label": "64A",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547836
+     ],
+     [
+      547835
+     ],
+     [
+      547837
+     ]
+    ],
+    "marker": "3["
+   },
+   {
+    "source_block_id": 547839,
+    "source_prefix": "65.– For compensation for breach of a",
+    "label": "65",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547839
+     ],
+     [
+      547838
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547841,
+    "source_prefix": "66.– On a single bond, where a day is",
+    "label": "66",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547841
+     ],
+     [
+      547840
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547842,
+    "source_prefix": "67.– On a single bond, where no such",
+    "label": "67",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547842
+     ],
+     [
+      547843
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547844,
+    "source_prefix": "68.– On a bond subject to a condition.",
+    "label": "68",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547844
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547844,
+    "source_prefix": "69.– On a bill of exchange or promissory",
+    "label": "69",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547844
+     ],
+     [
+      547845
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 26,
+  "match_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "before_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "after_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p26.png",
+  "render_sha256": "0d4d758b042b2a527a9877be4ac0868c236c91adbb6d29b054c8d817236a9731",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 26: Articles 70–76 (7 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547855,
+    "source_prefix": "70.– On a bill of exchange payable at",
+    "label": "70",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547855
+     ],
+     [
+      547854
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547856,
+    "source_prefix": "71.– On a bill of exchange accepted",
+    "label": "71",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547856
+     ],
+     [
+      {
+       "block": 547858,
+       "text": "2[Three years]. \nWhen \nthe \nbill \nis \npresented \nat \nthat \nplace."
+      }
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547858,
+    "source_prefix": "72.– On a bill of exchange or promissory",
+    "label": "72",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547858
+     ],
+     [
+      547857
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547860,
+    "source_prefix": "73.– On a bill of exchange or promissory",
+    "label": "73",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547860
+     ],
+     [
+      547859
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547861,
+    "source_prefix": "74.– On a promissory note or bond",
+    "label": "74",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547861
+     ],
+     [
+      547862
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547863,
+    "source_prefix": "75.– On a promissory note or bond",
+    "label": "75",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547863
+     ],
+     [
+      547864
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547866,
+    "source_prefix": "76.– On a promissory note given by the",
+    "label": "76",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547866
+     ],
+     [
+      547865
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 27,
+  "match_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "before_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "after_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p27.png",
+  "render_sha256": "4ff04c784482e1ced9dbdf70d932b492c8281e17a1a5162bf1d5ae9a0bee5a66",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 27: Articles 77–84 (8 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547876,
+    "source_prefix": "77.– On a dishonoured foreign bill,",
+    "label": "77",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547876
+     ],
+     [
+      547874
+     ],
+     [
+      547875
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547878,
+    "source_prefix": "78.– By the payee against the drawer of",
+    "label": "78",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547878
+     ],
+     [
+      547877
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547879,
+    "source_prefix": "79.– By",
+    "label": "79",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547879
+     ],
+     [
+      547880
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547881,
+    "source_prefix": "80.– Suit on a bill of exchange,",
+    "label": "80",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547881
+     ],
+     [
+      547882
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547883,
+    "source_prefix": "81.– By a surety against the principal",
+    "label": "81",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547883
+     ],
+     [
+      547884
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547885,
+    "source_prefix": "82.– By a surety against a co-surety.",
+    "label": "82",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547885
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547886,
+    "source_prefix": "83.– Upon",
+    "label": "83",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547886
+     ],
+     [
+      547887
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547888,
+    "source_prefix": "84.– By an attorney or vakil for his cos",
+    "label": "84",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547888
+     ],
+     [
+      547889
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 28,
+  "match_text": "and, was published in the Government Gazette, Punjab (Extraordinary), dated: 18 April 1941, pp. 107-130, s. 68. It was earlier",
+  "before_text": "and, was published in the Government Gazette, Punjab (Extraordinary), dated: 18 April 1941, pp. 107-130, s. 68. It was earlier",
+  "after_text": "and, was published in the Government Gazette, Punjab (Extraordinary), dated: 18 April 1941, pp. 107-130, s. 68. It was earlier",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p28.png",
+  "render_sha256": "d9790b6d510e7191562ab4d1738706a4d44c262d518e78b156112121e72f096e",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 28: Articles 85–89 (5 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547898,
+    "source_prefix": "85.– For the balance due on a mutual,",
+    "label": "85",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547898
+     ],
+     [
+      547899
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547900,
+    "source_prefix": "86.–",
+    "label": "86",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547900,
+      547901,
+      547904
+     ],
+     [
+      547902
+     ],
+     [
+      547903
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547905,
+    "source_prefix": "87.– By the assured to recover premia",
+    "label": "87",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547905
+     ],
+     [
+      547906
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547907,
+    "source_prefix": "88.– Against a factor for an account.",
+    "label": "88",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547907
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547909,
+    "source_prefix": "89.– By a principal against his agent",
+    "label": "89",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547909
+     ],
+     [
+      547908
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 29,
+  "match_text": "8Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "before_text": "8Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "after_text": "8Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p29.png",
+  "render_sha256": "9bd7f8e556a997fbe7de778fc4885b54a7ac0902de491fabbff557791f3e2959",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 29: Articles 90–97 (8 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547917,
+    "source_prefix": "90.– Other suits by principals against",
+    "label": "90",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547917
+     ],
+     [
+      547918
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547919,
+    "source_prefix": "91.– To",
+    "label": "91",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547919
+     ],
+     [
+      547920
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547921,
+    "source_prefix": "92.– To declare the forgery of an",
+    "label": "92",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547921
+     ],
+     [
+      547922
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547924,
+    "source_prefix": "93.– To declare the forgery of an",
+    "label": "93",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547924
+     ],
+     [
+      547923
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547925,
+    "source_prefix": "94.– For property which the plaintiff",
+    "label": "94",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547925
+     ],
+     [
+      547926
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547927,
+    "source_prefix": "95.– To set aside a decree obtained by",
+    "label": "95",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547927
+     ],
+     [
+      547928
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547929,
+    "source_prefix": "96.– For relief on the ground of mistake",
+    "label": "96",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547929
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547931,
+    "source_prefix": "97.– For money paid upon an existing",
+    "label": "97",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547931
+     ],
+     [
+      547930
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 30,
+  "match_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "before_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "after_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p30.png",
+  "render_sha256": "65e6e8d6dcd1a716bab4494673a9bf01cf84723be4944eaf31dd7835259066a2",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 30: Articles 98–103 (6 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547940,
+    "source_prefix": "98.– To make good out of the general",
+    "label": "98",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547940
+     ],
+     [
+      547941
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547943,
+    "source_prefix": "99.–  For contribution by a party who",
+    "label": "99",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547943
+     ],
+     [
+      547942
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547945,
+    "source_prefix": "100.– By a co-trustee to enforce against",
+    "label": "100",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547945
+     ],
+     [
+      547944
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547946,
+    "source_prefix": "101.– For a seaman’s wages.",
+    "label": "101",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547946
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547947,
+    "source_prefix": "102.– For",
+    "label": "102",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547947
+     ],
+     [
+      547948
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547949,
+    "source_prefix": "103.– By a",
+    "label": "103",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547949
+     ],
+     [
+      547950
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 31,
+  "match_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "before_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "after_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p31.png",
+  "render_sha256": "170c5986b950beb63498f8d96f17c27c36adfdfde5aec51b940aa490b3ed021d",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 31: Articles 104–111 (8 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547958,
+    "source_prefix": "104.– By a",
+    "label": "104",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547958
+     ],
+     [
+      547959
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547961,
+    "source_prefix": "105.– By",
+    "label": "105",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547961
+     ],
+     [
+      547960
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547962,
+    "source_prefix": "106.– For an account and a share of the",
+    "label": "106",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547962
+     ],
+     [
+      547963
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547965,
+    "source_prefix": "107.– By the manager of a joint estate o",
+    "label": "107",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547965
+     ],
+     [
+      547964
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547967,
+    "source_prefix": "108.– By a lessor for the value of trees",
+    "label": "108",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547967
+     ],
+     [
+      547966
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547969,
+    "source_prefix": "109.– For the profits of immoveable",
+    "label": "109",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547969
+     ],
+     [
+      547968
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547970,
+    "source_prefix": "110.– For arrears of rent.",
+    "label": "110",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547970
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547970,
+    "source_prefix": "111.– By a vendor of immoveable",
+    "label": "111",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547970
+     ],
+     [
+      547971
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 32,
+  "match_text": "4Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "before_text": "4Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "after_text": "4Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p32.png",
+  "render_sha256": "5a4623b9af074c3f8bce44da5ffb9ca9913d69078d0eebe44b693535f8d2d835",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 32: Articles 112–117 (6 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; headings part VII (Six years.); 1 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547981,
+    "source_prefix": "112.– For",
+    "label": "112",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547981
+     ],
+     [
+      547982
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547983,
+    "source_prefix": "113.– For specific performance of a",
+    "label": "113",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547983
+     ],
+     [
+      {
+       "block": 547984,
+       "text": "2[Three years]. \nThe date fixed for the \nperformance, or, if no \nsuch date is fixed, \nwhen the plaintiff has \nnotice \nthat \nperformance \nis \nrefused."
+      }
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547984,
+    "source_prefix": "114.– For the rescission of a contract.",
+    "label": "114",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547984
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547984,
+    "source_prefix": "115.– For compensation for the breach",
+    "label": "115",
+    "kind": "article",
+    "parent_block_id": 547738,
+    "cells": [
+     [
+      547984
+     ],
+     [
+      547985
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547987,
+    "source_prefix": "116.– For compensation for the breach",
+    "label": "116",
+    "kind": "article",
+    "parent_block_id": 547986,
+    "cells": [
+     [
+      547987
+     ],
+     [
+      547988
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547990,
+    "source_prefix": "117.– Upon a foreign judgment as",
+    "label": "117",
+    "kind": "article",
+    "parent_block_id": 547986,
+    "cells": [
+     [
+      547990
+     ],
+     [
+      547989
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 547986,
+    "kind": "part",
+    "label": "VII",
+    "heading": "Six years.",
+    "parent_block_id": 547598,
+    "apparatus": []
+   }
+  ],
+  "source_apparatus_blocks": [
+   547995
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 33,
+  "match_text": "(G.G.O. No. 4 of 1949), published in the Gazette of Pakistan (Extraordinary), dated: 28 March 1949, pp. 223-283, Article 3 read",
+  "before_text": "(G.G.O. No. 4 of 1949), published in the Gazette of Pakistan (Extraordinary), dated: 28 March 1949, pp. 223-283, Article 3 read",
+  "after_text": "(G.G.O. No. 4 of 1949), published in the Gazette of Pakistan (Extraordinary), dated: 28 March 1949, pp. 223-283, Article 3 read",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p33.png",
+  "render_sha256": "3cc2f4b1fdab0214f2c14e3f559731ef91fe1ccb329410ab51b7e29159d80103",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 33: Articles 118–124 (7 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; headings part VIII (Twelve years.).",
+  "additional_render": [
+   ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p34.png"
+  ],
+  "additional_render_sha256": [
+   "3926d915866bbca5df035dd5f1f29bc88d7e339504af588526c2f86cf2423fc8"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 547997,
+    "source_prefix": "118.– To obtain a declaration that an",
+    "label": "118",
+    "kind": "article",
+    "parent_block_id": 547986,
+    "cells": [
+     [
+      547997
+     ],
+     [
+      547998
+     ]
+    ]
+   },
+   {
+    "source_block_id": 547999,
+    "source_prefix": "119.– To obtain a declaration that an",
+    "label": "119",
+    "kind": "article",
+    "parent_block_id": 547986,
+    "cells": [
+     [
+      547999
+     ],
+     [
+      548000
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548002,
+    "source_prefix": "120.– Suit for which no period of",
+    "label": "120",
+    "kind": "article",
+    "parent_block_id": 547986,
+    "cells": [
+     [
+      548002
+     ],
+     [
+      548001
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548005,
+    "source_prefix": "121.– To avoid incumbrances or under-",
+    "label": "121",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548005
+     ],
+     [
+      548004
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548006,
+    "source_prefix": "122.– Upon a judgment obtained in",
+    "label": "122",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548006,
+      548007
+     ],
+     [
+      548008
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548010,
+    "source_prefix": "123.– For a legacy or for a share of a",
+    "label": "123",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548010
+     ],
+     [
+      548009
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548011,
+    "source_prefix": "124.– For possession of an hereditary",
+    "label": "124",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548011
+     ],
+     [
+      548012
+     ],
+     [
+      548020
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 548003,
+    "kind": "part",
+    "label": "VIII",
+    "heading": "Twelve years.",
+    "parent_block_id": 547598,
+    "apparatus": []
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 34,
+  "match_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "before_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "after_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p34.png",
+  "render_sha256": "3926d915866bbca5df035dd5f1f29bc88d7e339504af588526c2f86cf2423fc8",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 34: Articles 125–130 (6 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 548021,
+    "source_prefix": "125.– Suit during the life of a Hindu or",
+    "label": "125",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548021,
+      548023
+     ],
+     [
+      548022
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548024,
+    "source_prefix": "126.– By a Hindu governed by the law of",
+    "label": "126",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548024
+     ],
+     [
+      548025
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548026,
+    "source_prefix": "127.– By a person excluded from joint",
+    "label": "127",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548026
+     ],
+     [
+      548027
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548028,
+    "source_prefix": "128.– By",
+    "label": "128",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548028
+     ],
+     [
+      548029
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548030,
+    "source_prefix": "129.– By a Hindu for a declaration of hi",
+    "label": "129",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548030
+     ],
+     [
+      548031
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548032,
+    "source_prefix": "130.– For the resumption or assessment",
+    "label": "130",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548032
+     ],
+     [
+      548033
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 35,
+  "match_text": "7Substituted  for the words “the date of the transfer” by the Indian Limitation (Amendment) Act, 1929 (I of 1929); assented to by",
+  "before_text": "7Substituted  for the words “the date of the transfer” by the Indian Limitation (Amendment) Act, 1929 (I of 1929); assented to by",
+  "after_text": "7Substituted  for the words “the date of the transfer” by the Indian Limitation (Amendment) Act, 1929 (I of 1929); assented to by",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p35.png",
+  "render_sha256": "0e80933eb4a252336e631037a0eece0bac37a9e765ea16ca459c5faff078f4f1",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 35: Articles 131–134 (3 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; 1 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 548042,
+    "source_prefix": "131.– To",
+    "label": "131",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548042
+     ],
+     [
+      548043
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548044,
+    "source_prefix": "132.– To enforce payment of money",
+    "label": "132",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548044,
+      548046,
+      548047,
+      548048,
+      548049,
+      548050
+     ],
+     [
+      548045
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548052,
+    "source_prefix": "134.– To",
+    "label": "134",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548052,
+      548054
+     ],
+     [
+      548053
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   548051
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 36,
+  "match_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "before_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "after_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p36.png",
+  "render_sha256": "650bcc871c56783cce7937389801397795ba671279596aa47c0dc1177a44bf37",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 36: Articles 134A–137 (6 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p37.png"
+  ],
+  "additional_render_sha256": [
+   "f14307d97e7f5260aab6358e1b0f3f9a9df93e3cc40b077f16eca16e12f86bdd"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 548062,
+    "source_prefix": "1[134-A.– To set aside a transfer of",
+    "label": "134A",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548062,
+      548064
+     ],
+     [
+      548063
+     ]
+    ],
+    "marker": "1["
+   },
+   {
+    "source_block_id": 548065,
+    "source_prefix": "134-B.– By the manager of a Hindu,",
+    "label": "134B",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548065,
+      548067
+     ],
+     [
+      548066
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548068,
+    "source_prefix": "134-C.– By the manager of a Hindu,",
+    "label": "134C",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548068,
+      548070
+     ],
+     [
+      548069
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548072,
+    "source_prefix": "135.–  Suit instituted in a Court",
+    "label": "135",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548072
+     ],
+     [
+      548071
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548074,
+    "source_prefix": "136.–  By a purchaser at a private sale",
+    "label": "136",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548074
+     ],
+     [
+      548073
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548075,
+    "source_prefix": "137.– Like suit by a purchaser at a sale",
+    "label": "137",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548075,
+      548085
+     ],
+     [
+      548076
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 37,
+  "match_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "before_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "after_text": "Gazette of Pakistan (Extraordinary), dated: 1 August 1975, pp. 435-467, Article 2 read with the Table of General Adaptations.",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p37.png",
+  "render_sha256": "f14307d97e7f5260aab6358e1b0f3f9a9df93e3cc40b077f16eca16e12f86bdd",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 37: Articles 138–143 (6 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; 1 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 548087,
+    "source_prefix": "138.– Like suit by a purchaser at a sale",
+    "label": "138",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548087
+     ],
+     [
+      548086
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548088,
+    "source_prefix": "139.– By",
+    "label": "139",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548088
+     ],
+     [
+      548089
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548091,
+    "source_prefix": "140.– By a remainderman, a reversioner",
+    "label": "140",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548091
+     ],
+     [
+      548090
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548093,
+    "source_prefix": "141.– Like suit by a Hindu or",
+    "label": "141",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548093,
+      548094
+     ],
+     [
+      548092
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548096,
+    "source_prefix": "142.– For possession of immoveable",
+    "label": "142",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548096
+     ],
+     [
+      548095
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548097,
+    "source_prefix": "143.–  Like suit, when the plaintiff has",
+    "label": "143",
+    "kind": "article",
+    "parent_block_id": 548003,
+    "cells": [
+     [
+      548097
+     ],
+     [
+      548098
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   548099
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 38,
+  "match_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "before_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "after_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p38.png",
+  "render_sha256": "b34fed4b3f9a32094db22a6eae2fe25070a293b9d49d919a4fdb015e732415ae",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 38: Articles 145–147 (4 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; headings part IX (Thirty years.), part X (Sixty years.).",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 548111,
+    "source_prefix": "145.– Against a depositary or pawnee to",
+    "label": "145",
+    "kind": "article",
+    "parent_block_id": 548109,
+    "cells": [
+     [
+      548111
+     ],
+     [
+      548110
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548112,
+    "source_prefix": "146.–  Before a",
+    "label": "146",
+    "kind": "article",
+    "parent_block_id": 548109,
+    "cells": [
+     [
+      548112
+     ],
+     [
+      {
+       "block": 548114,
+       "text": "2[Thirty years]. \nWhen any part of the \nprincipal \nor \ninterest \nwas \nlast \npaid \non \naccount \nof \nthe \nmortgage-debt."
+      }
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548114,
+    "source_prefix": "146A.– By or on behalf of any local",
+    "label": "146A",
+    "kind": "article",
+    "parent_block_id": 548109,
+    "cells": [
+     [
+      548114
+     ],
+     [
+      548113
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548116,
+    "source_prefix": "147.– By a mortgagee for foreclosure or",
+    "label": "147",
+    "kind": "article",
+    "parent_block_id": 548115,
+    "cells": [
+     [
+      548116
+     ],
+     [
+      548117
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 548109,
+    "kind": "part",
+    "label": "IX",
+    "heading": "Thirty years.",
+    "parent_block_id": 547598,
+    "apparatus": []
+   },
+   {
+    "source_block_id": 548115,
+    "kind": "part",
+    "label": "X",
+    "heading": "Sixty years.",
+    "parent_block_id": 547598,
+    "apparatus": []
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 39,
+  "match_text": "2Omitted the expression “the Secretary of State for India in Council, [the Secretary of State, the Crown Representative,]” by the",
+  "before_text": "2Omitted the expression “the Secretary of State for India in Council, [the Secretary of State, the Crown Representative,]” by the",
+  "after_text": "2Omitted the expression “the Secretary of State for India in Council, [the Secretary of State, the Crown Representative,]” by the",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p39.png",
+  "render_sha256": "00a4a90641e1a06598d38849c6d02df5eb51bdf6f51058d2a7a442e1e9db2886",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 39: Articles 148–149 (2 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 548121,
+    "source_prefix": "148.– Against a mortgagee to redeem or",
+    "label": "148",
+    "kind": "article",
+    "parent_block_id": 548115,
+    "cells": [
+     [
+      548121
+     ],
+     [
+      548122
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548123,
+    "source_prefix": "149.– Any suit by or on behalf of",
+    "label": "149",
+    "kind": "article",
+    "parent_block_id": 548115,
+    "cells": [
+     [
+      548123,
+      548124,
+      548126
+     ],
+     [
+      548125
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 40,
+  "match_text": "Gazette of India (Extraordinary), dated: 1 April 1937, pp. 75-344, Article 3 read with the First Schedule. The words “Madras and",
+  "before_text": "Gazette of India (Extraordinary), dated: 1 April 1937, pp. 75-344, Article 3 read with the First Schedule. The words “Madras and",
+  "after_text": "Gazette of India (Extraordinary), dated: 1 April 1937, pp. 75-344, Article 3 read with the First Schedule. The words “Madras and",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p40.png",
+  "render_sha256": "4eb7f8a0a7f35dcf98f1f27cab6844bc395750e2f15e32e1e0e56f780716be8d",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 40: Articles 150–154 (5 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; headings division SECOND DIVISION (APPEALS); 6 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 548137,
+    "source_prefix": "150.–  Under the Code of Criminal",
+    "label": "150",
+    "kind": "article",
+    "parent_block_id": 548134,
+    "cells": [
+     [
+      548137,
+      548139,
+      548140
+     ],
+     [
+      548138
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548142,
+    "source_prefix": "151.– From a decree or order of",
+    "label": "151",
+    "kind": "article",
+    "parent_block_id": 548134,
+    "cells": [
+     [
+      548142
+     ],
+     [
+      548141
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548143,
+    "source_prefix": "152.– Under",
+    "label": "152",
+    "kind": "article",
+    "parent_block_id": 548134,
+    "cells": [
+     [
+      548143,
+      548144
+     ],
+     [
+      {
+       "block": 548146,
+       "text": "Thirty days. \nThe date of the decree \nor \norder \nappealed \nfrom."
+      }
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548146,
+    "source_prefix": "153.– Under the same Code, to a High",
+    "label": "153",
+    "kind": "article",
+    "parent_block_id": 548134,
+    "cells": [
+     [
+      548146,
+      548147
+     ],
+     [
+      548145
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548148,
+    "source_prefix": "154.– Under the Code of Criminal",
+    "label": "154",
+    "kind": "article",
+    "parent_block_id": 548134,
+    "cells": [
+     [
+      548148,
+      548149
+     ],
+     [
+      548150
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 548134,
+    "kind": "division",
+    "label": "SECOND DIVISION",
+    "heading": "APPEALS",
+    "parent_block_id": 547597,
+    "apparatus": []
+   }
+  ],
+  "source_apparatus_blocks": [
+   548135,
+   548136,
+   548151,
+   548155,
+   548158
+  ],
+  "source_reviewed_grid_apparatus": [
+   {
+    "block": 548142,
+    "text": "3[150A.–* \n* \n* \n* \n* \n* \n*   ]"
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 41,
+  "match_text": "published in the Gazette of India (Extraordinary), dated: 16 March 1940, pp. 41-52, s. 49 read with the Fourth Schedule: it came",
+  "before_text": "published in the Gazette of India (Extraordinary), dated: 16 March 1940, pp. 41-52, s. 49 read with the Fourth Schedule: it came",
+  "after_text": "published in the Gazette of India (Extraordinary), dated: 16 March 1940, pp. 41-52, s. 49 read with the Fourth Schedule: it came",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p41.png",
+  "render_sha256": "109e8408e39319df6b0a7fd1db048f09ef08ca8784999ef11773fe14bbf73cfc",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 41: Articles 155–161 (7 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; headings division THIRD DIVISION (APPLICATIONS.); 5 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p42.png"
+  ],
+  "additional_render_sha256": [
+   "c68990a3aa3631203d88031fcc2d72c01e8818fe018acb3a2b0f214dd3ea9d17"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 548161,
+    "source_prefix": "155.– Under the same Code, to a High",
+    "label": "155",
+    "kind": "article",
+    "parent_block_id": 548134,
+    "cells": [
+     [
+      548161
+     ],
+     [
+      548159
+     ],
+     [
+      548160
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548162,
+    "source_prefix": "156.–  Under",
+    "label": "156",
+    "kind": "article",
+    "parent_block_id": 548134,
+    "cells": [
+     [
+      548162,
+      548164
+     ],
+     [
+      548163
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548165,
+    "source_prefix": "157.– Under the Code of Criminal",
+    "label": "157",
+    "kind": "article",
+    "parent_block_id": 548134,
+    "cells": [
+     [
+      548165,
+      548167
+     ],
+     [
+      548166
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548170,
+    "source_prefix": "4[158.–",
+    "label": "158",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548170
+     ],
+     [
+      548171
+     ]
+    ],
+    "marker": "4["
+   },
+   {
+    "source_block_id": 548173,
+    "source_prefix": "159.– For leave to appear and defend a",
+    "label": "159",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548173,
+      548174,
+      548175,
+      548176
+     ],
+     [
+      548172
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548179,
+    "source_prefix": "160.–  For an order under the same",
+    "label": "160",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548179
+     ],
+     [
+      548177
+     ],
+     [
+      548178
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548180,
+    "source_prefix": "161.–  For a review of judgment  by  a",
+    "label": "161",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548180,
+      548190,
+      548192,
+      548193
+     ],
+     [
+      {
+       "block": 548180,
+       "text": "4[Fifteen days]. \nThe date of the decree"
+      }
+     ],
+     [
+      548191
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 548168,
+    "kind": "division",
+    "label": "THIRD DIVISION",
+    "heading": "APPLICATIONS.",
+    "parent_block_id": 547597,
+    "apparatus": [
+     "Description of application.",
+     "Period of",
+     "limitation."
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   548169,
+   548182,
+   548183,
+   548185,
+   548188
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 42,
+  "match_text": "s. 2. It was earlier inserted by the Limitation (Amendment) Ordinance, 1962 (XLIII of 1962), published in the Gazette of Pakistan",
+  "before_text": "s. 2. It was earlier inserted by the Limitation (Amendment) Ordinance, 1962 (XLIII of 1962), published in the Gazette of Pakistan",
+  "after_text": "s. 2. It was earlier inserted by the Limitation (Amendment) Ordinance, 1962 (XLIII of 1962), published in the Gazette of Pakistan",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p42.png",
+  "render_sha256": "c68990a3aa3631203d88031fcc2d72c01e8818fe018acb3a2b0f214dd3ea9d17",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 42: Articles 162–163 (3 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; 1 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 548196,
+    "source_prefix": "162.–  For a review of judgment by",
+    "label": "162",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548196
+     ],
+     [
+      548194
+     ],
+     [
+      548195
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548197,
+    "source_prefix": "6[162-A. Revision under section 115 of",
+    "label": "162A",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548197
+     ],
+     [
+      {
+       "block": 548199,
+       "text": "Ninety days. \nFrom the date of the \ndecision sought to be \nrevised.]"
+      }
+     ]
+    ],
+    "marker": "6["
+   },
+   {
+    "source_block_id": 548199,
+    "source_prefix": "163.–  By a plaintiff, for an  order  to",
+    "label": "163",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548199
+     ],
+     [
+      548198
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   548202
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 43,
+  "match_text": "4Added by the Indian Limitation (Amendment) Act, 1927 (I of 1927); assented to by the Governor General on 18 February 1927;",
+  "before_text": "4Added by the Indian Limitation (Amendment) Act, 1927 (I of 1927); assented to by the Governor General on 18 February 1927;",
+  "after_text": "4Added by the Indian Limitation (Amendment) Act, 1927 (I of 1927); assented to by the Governor General on 18 February 1927;",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p43.png",
+  "render_sha256": "c5d0ce775b944c03233d2c771f23a456cae93952796960bf93d4b67955105ff3",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 43: Articles 164–168 (5 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; 1 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 548206,
+    "source_prefix": "164.–  By a defendant, for an order to s",
+    "label": "164",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548206
+     ],
+     [
+      {
+       "block": 548208,
+       "text": "1[Thirty days]. \nThe date of the decree \nor \nwhere \nthe \nsummons \nwas \nnot \nduly served, when the \napplicant \nhas \nknowledge \nof \nthe \ndecree."
+      }
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548208,
+    "source_prefix": "165.– Under",
+    "label": "165",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548208
+     ],
+     [
+      548207
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548210,
+    "source_prefix": "166.– Under the same Code to set aside",
+    "label": "166",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548210,
+      548211
+     ],
+     [
+      548209
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548213,
+    "source_prefix": "167.– Complaining",
+    "label": "167",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548213
+     ],
+     [
+      548212
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548215,
+    "source_prefix": "168.– For the readmission of an appeal",
+    "label": "168",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548215
+     ],
+     [
+      548214
+     ],
+     [
+      548216
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   548218
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 44,
+  "match_text": "7Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "before_text": "7Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "after_text": "7Substituted for the word “Ditto” by the Repealing and Amending Act, 1923 (XI of 1923); assented to by the Governor General",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p44.png",
+  "render_sha256": "4c80cedeadc6b091ea7e926e70b1c3761aae64a262f6865fbfc1044aa5221db2",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 44: Articles 169–175 (7 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; 1 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 548224,
+    "source_prefix": "169.– For the re-hearing of an appeal",
+    "label": "169",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548224
+     ],
+     [
+      {
+       "block": 548227,
+       "text": "1[Thirty days]. \nThe date of the decree \nin appeal or, where \nnotice of the appeal \nwas not duly served, \nwhen \nthe \napplicant \nhas knowledge of the \ndecree."
+      }
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548227,
+    "source_prefix": "170.– For leave to appeal as a pauper.",
+    "label": "170",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548227
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548227,
+    "source_prefix": "171.– Under",
+    "label": "171",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548227
+     ],
+     [
+      548225
+     ],
+     [
+      548226
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548229,
+    "source_prefix": "172.–  Under the same Code by the",
+    "label": "172",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548229
+     ],
+     [
+      548228
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548231,
+    "source_prefix": "173.–  For a review of judgment except",
+    "label": "173",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548231
+     ],
+     [
+      548230
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548233,
+    "source_prefix": "174.–  For the issue of a notice under t",
+    "label": "174",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548233
+     ],
+     [
+      548232
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548234,
+    "source_prefix": "175.–  For payment of the amount of a",
+    "label": "175",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548234
+     ],
+     [
+      548235
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   548238
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 45,
+  "match_text": "published in the Gazette of India (Extraordinary), dated: 16 March 1940, pp. 41-52, s. 49 read with the Fourth Schedule: it came",
+  "before_text": "published in the Gazette of India (Extraordinary), dated: 16 March 1940, pp. 41-52, s. 49 read with the Fourth Schedule: it came",
+  "after_text": "published in the Gazette of India (Extraordinary), dated: 16 March 1940, pp. 41-52, s. 49 read with the Fourth Schedule: it came",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p45.png",
+  "render_sha256": "3c450fc116cee954697b577f3840ec455e89dbb8198b85613ad0f47f47a5232c",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 45: Articles 176–180 (5 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; 2 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 548244,
+    "source_prefix": "176.–  Under the same Code to have the",
+    "label": "176",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548244
+     ],
+     [
+      548243
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548245,
+    "source_prefix": "177.–  Under the same Code to have the",
+    "label": "177",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548245
+     ],
+     [
+      548246
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548248,
+    "source_prefix": "3[178.– Under the Arbitration Act, 1940",
+    "label": "178",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548248
+     ],
+     [
+      548247
+     ],
+     [
+      {
+       "block": 548249,
+       "text": "The date of service of \nthe notice of making of \nthe award.]"
+      }
+     ]
+    ],
+    "marker": "3["
+   },
+   {
+    "source_block_id": 548249,
+    "source_prefix": "179.–  By a person desiring to appeal",
+    "label": "179",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548249,
+      548251
+     ],
+     [
+      548250
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548254,
+    "source_prefix": "180.–  By a purchaser of immoveable",
+    "label": "180",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548254
+     ],
+     [
+      548252
+     ],
+     [
+      548253
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   548258,
+   548260
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 46,
+  "match_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "before_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "after_text": "on 5 March 1923; and, was published in the Gazette of India (Extraordinary), dated: 10 March 1923, pp. 51-56, s. 2 read with",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p46.png",
+  "render_sha256": "fe24f4194a2862e1ebcb8ba87daef8ff89f94d22967b7878db275aeb361b425b",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 46: Articles 181–183 (2 rows) as printed: each row's description, period and starting point read line by line from the cells level with its number; 2 set aside: the column header, rows of stars for omitted Articles, the omitted heading 'Part IV.– One year', or a page-foot note the footnote rule left inside a provision.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p47.png"
+  ],
+  "additional_render_sha256": [
+   "745ab3259402ac89b8c15387ce3812c85a98bc2a908b0fbd4e3c35485ee7b000"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 548264,
+    "source_prefix": "181.–  Applications for which no period ",
+    "label": "181",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548264,
+      548265
+     ],
+     [
+      548263
+     ]
+    ]
+   },
+   {
+    "source_block_id": 548266,
+    "source_prefix": "183.–  To enforce a judgment, decree",
+    "label": "183",
+    "kind": "article",
+    "parent_block_id": 548168,
+    "cells": [
+     [
+      548266,
+      548267,
+      548274
+     ],
+     [
+      548268
+     ],
+     [
+      548275,
+      548276
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   548269
+  ],
+  "source_reviewed_grid_apparatus": [
+   {
+    "block": 548266,
+    "text": "3[182.– * \n* \n* \n*\n \n* \n* \n*   ]"
+   }
+  ]
+ },
+ {
+  "document_id": 4006,
+  "page_no": 47,
+  "match_text": "1Substituted for the words “His Majesty in Council” by the Central Laws (Adaptation) Order, 1961 (P. O. No. 1 of 1961); made by",
+  "before_text": "1Substituted for the words “His Majesty in Council” by the Central Laws (Adaptation) Order, 1961 (P. O. No. 1 of 1961); made by",
+  "after_text": "1Substituted for the words “His Majesty in Council” by the Central Laws (Adaptation) Order, 1961 (P. O. No. 1 of 1961); made by",
+  "render": ".artifacts/limitation-schedule-punjab-2026-11-29/renders/doc4006-p47.png",
+  "render_sha256": "745ab3259402ac89b8c15387ce3812c85a98bc2a908b0fbd4e3c35485ee7b000",
+  "defect": "the First Schedule's Articles were read as clauses under the wrong Parts (Articles 5-31 under Part III, not IV) and blocks setting several cells in one ran rows together (Article 16 printed no period or starting point)",
+  "fixes": "D-186 readings (reviewed_grid_rows kind article, read line by line; reviewed_table_container; reviewed_schedule_heading; reviewed_apparatus_block): the page's own rows, headings and set-asides, no law text changed",
+  "observed": "Page 47: schedule heading(s) 2[THE SECOND SCHEDULE.–, 3[THE THIRD SCHEDULE.–.",
+  "source_schedule_heading_blocks": [
+   548277,
+   548278
+  ]
+ }
+]

@@ -178,3 +178,68 @@ def test_header_piece_of_a_cell_block_is_set_aside_not_served():
     assert a12.text_parts == ['For the price of lodging.', '1[One year]', 'When the price becomes payable.']
     with pytest.raises(ValueError, match='tile'):
         segment(blocks, structural_overrides={**ov, 'source_reviewed_grid_apparatus': [{'block': 60, 'text': 'years'}]})
+
+
+def test_a_rows_first_block_gives_its_trailing_words_to_a_later_column():
+    # 29 Nov (D-186): doc 4237 p20 prints '24.—For compensation for libel. When the libel is published.' in one block,
+    # its period set apart between the two cells; the starting point is the row's third cell, in column order
+    blocks = BLOCKS + [b(70, '24.—For compensation for libel. When the libel\nis published.', 2),
+                       b(71, '1[One year] ..', 2)]
+    row = dict(source_block_id=70, source_prefix='24.—For compensation', label='24', kind='article',
+               parent_block_id=13, cells=[[70], [71], [{'block': 70, 'text': 'When the libel\nis published.'}]])
+    assert reviewed_grid_row_shape_ok(row)
+    ov = {'source_schedule_heading_blocks': [10], 'source_reviewed_containers': CONTAINERS,
+          'source_reviewed_grid_rows': ROWS + [row]}
+    a24 = next(n for n in seg_flat(segment(blocks, structural_overrides=ov)) if n.kind == 'article' and n.label == '24')
+    assert a24.text_parts == ['For compensation for libel.', '1[One year] ..', 'When the libel is published.']
+    # the piece must be the block's LAST words: words from its middle are refused, not moved
+    mid = dict(row, cells=[[70], [71], [{'block': 70, 'text': 'for libel.'}]])
+    with pytest.raises(ValueError, match='trailing'):
+        segment(blocks, structural_overrides={**ov, 'source_reviewed_grid_rows': ROWS + [mid]})
+    # never in the first column, and never twice
+    assert not reviewed_grid_row_shape_ok(dict(row, cells=[[70, {'block': 70, 'text': 'is published.'}], [71]]))
+    assert not reviewed_grid_row_shape_ok(dict(row, cells=[[70], [{'block': 70, 'text': 'When the libel'}],
+                                                           [{'block': 70, 'text': 'is published.'}]]))
+
+
+def test_a_part_heading_leading_a_rows_block_opens_the_part_then_the_row():
+    # D-186: doc 4006 p20 prints 'Part V.– Two Years' and '32.– Against one who ...' in one block
+    blocks = BLOCKS + [b(80, 'Part V.–\nTwo Years\n32.– Against one who perverts property.', 2),
+                       b(81, 'Two years. When the perversion first becomes known.', 2),
+                       b(82, '33.– Under the Legal Representatives Act.', 2),
+                       b(83, 'Two years. When the wrong is done.', 2)]
+    pv = dict(source_block_id=80, kind='part', label='V', heading='Two Years', parent_block_id=11, apparatus=[],
+              text='Part V.–\nTwo Years')
+    rows = ROWS + [dict(source_block_id=80, source_prefix='32.– Against one', label='32', kind='article',
+                        parent_block_id=80, cells=[[80], [81]]),
+                   dict(source_block_id=82, source_prefix='33.– Under the', label='33', kind='article',
+                        parent_block_id=80, cells=[[82], [83]])]
+    ov = {'source_schedule_heading_blocks': [10], 'source_reviewed_containers': CONTAINERS + [pv],
+          'source_reviewed_grid_rows': rows}
+    nodes = seg_flat(segment(blocks, structural_overrides=ov))
+    part5 = next(n for n in nodes if n.kind == 'part' and n.label == 'V')
+    assert part5.heading == 'Two Years' and part5.parent.label == 'FIRST DIVISION'
+    assert [c.label for c in part5.children] == ['32', '33']
+    assert part5.children[0].text_parts == ['Against one who perverts property.',
+                                            'Two years. When the perversion first becomes known.']
+    # the piece must be the block's lead and print only the label and heading
+    with pytest.raises(ValueError):
+        segment(blocks, structural_overrides={**ov, 'source_reviewed_containers': CONTAINERS + [
+            dict(pv, text='Part V.–\nTwo Years\n32.– Against')]})
+    with pytest.raises(ValueError):
+        segment(blocks, structural_overrides={**ov, 'source_reviewed_containers': CONTAINERS + [
+            dict(pv, heading='Three Years', text='Part V.–\nTwo Years')]})
+
+
+def test_a_contents_row_for_a_body_section_is_not_lost_to_a_schedule_article_of_the_same_number():
+    # D-186: the Punjab copy's contents prints 'Sections 30-32 [Repealed]'; once the First Schedule's Articles 30-32 were
+    # read as articles, the label match saw two candidates and the rows went unmatched (contents agreement 0.909)
+    toc = ([b(900, "CONTENTS", 1), b(901, "1. [Repealed]", 1)]
+           + [b(901 + n, f"{n}. Heading number {n}.", 1) for n in range(2, 12)])
+    body = [b(950 + n, f"{n}. Heading number {n}. Some enacted text here.", 1) for n in range(2, 12)]
+    blocks = toc + BLOCKS[:2] + body + BLOCKS[2:]
+    ov = {'source_schedule_heading_blocks': [10], 'source_reviewed_containers': CONTAINERS,
+          'source_reviewed_grid_rows': ROWS}
+    seg = segment(blocks, structural_overrides=ov)
+    row = next(e for e in seg.toc_entries if e['label'] == '1')
+    assert row['node'] is not None and row['node'].kind == 'section' and row['method'] == 'label'

@@ -287,11 +287,37 @@ def rows_of(table: dict, blocks_by_id: dict) -> tuple[list[dict], list[str]]:
                     uniq.append(v)
             cells.append(sorted(uniq, key=order))
         cells[0] = [r["block"]] + [v for v in cells[0] if v != r["block"]]
+        # 29 Nov: a first block printed across the page ('24.—For compensation for libel. When the libel is published.',
+        # its period a separate block between) gives its time-column words to the row's third cell, as a piece
+        anchor = blocks_by_id[r["block"]]
+        if not cells[2] and anchor["x1"] > TIME_MIN + 20:
+            tail = own_tail(anchor)
+            if tail:
+                cells[2] = [{"block": r["block"], "text": tail}]
         r["cells"] = cells
         spans_time = any(blocks_by_id[v if type(v) is int else v["block"]]["x1"] > TIME_MIN + 20 for v in cells[1])
         if not cells[1] or not (cells[2] or spans_time):
             problems.append(f"p{r['page']} Article {r['label']}: {len(cells[1])} period, {len(cells[2])} time")
     return rows, problems
+
+
+def own_tail(b: dict) -> str | None:
+    """the words of block `b` printed in the time column (span x0 >= TIME_MIN - 10), when they are the block's last
+    words; None otherwise (then the row is reported, not guessed)"""
+    line_tops(b["page"])                                   # opens the PDF
+    spans = []
+    for blk in _PDF[b["page"] - 1].get_text("dict")["blocks"]:
+        for ln in blk.get("lines", []):
+            for s in ln["spans"]:
+                x0, y0 = s["bbox"][0], s["bbox"][1]
+                if (b["y0"] - 2 <= y0 <= b["y1"] + 2 and b["x0"] - 3 <= x0 <= b["x1"] + 3
+                        and x0 >= TIME_MIN - 10 and s["text"].strip()):
+                    spans.append((round(y0, 0), x0, s["text"]))
+    words = " ".join(t.strip() for _y, _x, t in sorted(spans)).split()
+    whole = b["text"].rstrip()
+    # the block's own characters (its line break kept), matched word by word at its end
+    m = re.search(r"\s(" + r"\s+".join(map(re.escape, words)) + r")$", whole) if words else None
+    return m.group(1) if m else None
 
 
 def _line_positions(b: dict, lines: list) -> list | None:
@@ -526,7 +552,8 @@ def proto(extra: dict) -> None:
     res = legal_write.structural_resolutions_for(DOC)
     ov = reviewed_structural_overrides(res, patches) or {}
     for k, v in extra.items():
-        ov[k] = list(ov.get(k) or []) + list(v)
+        # once recorded, the readings under test REPLACE the recorded ones (they are a full set, never a delta)
+        ov[k] = list(v)
     inst, seg = build(DOC, sha, obs, source_id, title, year, url, blocks, legal_write.observed_on(obs), patches,
                       toc_dispositions=legal_write.toc_dispositions_for(obs), structural_resolutions=res,
                       structural_overrides=ov)

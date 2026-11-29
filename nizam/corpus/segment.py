@@ -5466,8 +5466,15 @@ def reviewed_grid_label_print(label: str, marker: str = "") -> str:
     number (a capital suffix included, '11A'), never followed by a digit, a stop and digit, or a capital stop ('11'
     does not match '11A.'). D-185: a printed note marker may stand before it, '3[' (an insertion) or a superscript
     note number glued to the label ('252.—' is note 2 on Article 52); the reading names it, it is never inferred."""
-    body = (r"\(" + label + r"\)" if label.isalpha()
-            else re.escape(label) + r"(?![0-9])(?!\.[0-9])" + (r"(?![A-Z]\s*\.)" if label[-1:].isdigit() else ""))
+    # D-186: the Punjab copy prints a lettered Article with a hyphen, '48-A.–' (Article 48A); '48' never matches it
+    lettered = re.fullmatch(r"([0-9]+)([A-Z])", label)
+    if label.isalpha():
+        body = r"\(" + label + r"\)"
+    elif lettered:
+        body = re.escape(lettered.group(1)) + r"-?" + lettered.group(2) + r"(?![0-9])(?!\.[0-9])"
+    else:
+        body = (re.escape(label) + r"(?![0-9])(?!\.[0-9])"
+                + (r"(?![A-Z]\s*\.)(?!-[A-Z]\s*\.)" if label[-1:].isdigit() else ""))
     return re.escape(marker) + body
 
 
@@ -5502,9 +5509,18 @@ def reviewed_grid_row_shape_ok(item) -> bool:
             == len({v for c in item["cells"] for v in c if type(v) is int})
             and len([(v["block"], v["text"]) for c in item["cells"] for v in c if type(v) is not int])
             == len({(v["block"], v["text"]) for c in item["cells"] for v in c if type(v) is not int})
+            # the row's own first block may also give it ONE trailing piece in a later column (D-185, 29 Nov: '24.—For
+            # compensation for libel. When the libel is published.', the period set apart between its two cells)
             and not ({v for c in item["cells"] for v in c if type(v) is int}
-                     & {v["block"] for c in item["cells"] for v in c if type(v) is not int})
-            and item["parent_block_id"] not in {grid_cell_block(v) for c in item["cells"] for v in c})
+                     & ({v["block"] for c in item["cells"] for v in c if type(v) is not int}
+                        - {item["source_block_id"]}))
+            and not any(type(v) is not int and v["block"] == item["source_block_id"] for v in item["cells"][0])
+            and len([v for c in item["cells"] for v in c
+                     if type(v) is not int and v["block"] == item["source_block_id"]]) <= 1
+            # its own first block may be its parent's only when a reviewed container's heading leads that block (D-186);
+            # without one the parent lookup finds no owner and the build fails
+            and item["parent_block_id"] not in ({grid_cell_block(v) for c in item["cells"] for v in c}
+                                                - {item["source_block_id"]}))
 
 
 def reviewed_grid_piece_ok(v) -> bool:
@@ -5525,7 +5541,11 @@ def reviewed_container_shape_ok(item) -> bool:
     """D-185 `reviewed_table_container`: a page-read Division or Part heading inside a schedule, opened under an
     explicit parent. `label` and `heading` are as printed; `apparatus` lists the block's other printed fragments,
     which are not law (a column header's wrapped 'run.', a note marker '1[' and its ']'); nothing else may remain."""
-    return (isinstance(item, dict) and set(item) in (_CONTAINER_KEYS, _CONTAINER_KEYS | {"continued_block_id"})
+    return (isinstance(item, dict)
+            and set(item) in (_CONTAINER_KEYS, _CONTAINER_KEYS | {"continued_block_id"}, _CONTAINER_KEYS | {"text"})
+            # D-186: `text` -- the heading is the LEADING piece of a block whose rest opens an Article ('Part V.–
+            # Two Years' / '32.– Against one who ...', doc 4006 p20); checked against the block where rows are read
+            and ("text" not in item or (isinstance(item["text"], str) and item["text"].strip() != ""))
             and type(item["source_block_id"]) is int and item["source_block_id"] > 0
             # a heading printed over two blocks ('Part X.—Sixty' / 'years.'): the second, whole, completes it
             and ("continued_block_id" not in item or (type(item["continued_block_id"]) is int
@@ -5550,7 +5570,8 @@ def reviewed_container_text_ok(item: dict, block_text: str) -> bool:
             return False
         rest = rest.replace(frag, " ", 1)
     printed = (item["label"] if item["kind"] == "division" else "Part " + item["label"]) + " " + item["heading"]
-    letters = lambda s: re.sub(r"[^A-Za-z0-9]", "", s)  # noqa: E731
+    # case aside: the Punjab copy prints 'First Division: Suits.' where the federal prints 'FIRST DIVISION : SUITS'
+    letters = lambda s: re.sub(r"[^A-Za-z0-9]", "", s).lower()  # noqa: E731
     return letters(rest) == letters(printed)
 
 
@@ -12196,6 +12217,7 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
     _grid_articles: set[int] = set()        # id() of the article nodes reviewed rows open (kept articles, D-185)
     _grid_piece_of: dict[int, list[str]] = {}           # D-185: block -> the pieces rows take of it
     _grid_whole: set[int] = set()
+    _grid_tail: dict[int, str] = {}                     # D-185: a row's first block -> its trailing later-column piece
     for _grid_s in _grid_specs:
         if not reviewed_grid_row_shape_ok(_grid_s):
             raise ValueError("malformed reviewed grid row")
@@ -12203,11 +12225,26 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
         _grid_ids = {grid_cell_block(v) for col in _grid_s["cells"] for v in col}
         _grid_new_whole = {v for col in _grid_s["cells"] for v in col if type(v) is int} - {_grid_anchor}
         _grid_new_piece = {v["block"] for col in _grid_s["cells"] for v in col if type(v) is not int}
+        # D-185 (29 Nov): the trailing piece of the row's own first block, in a later column ('24.—For compensation for
+        # libel. When the libel is published.'): it must end the block after white space, the row's words must remain
+        # before it, and no other row may share the block
+        _grid_own = [v for col in _grid_s["cells"][1:] for v in col if type(v) is not int and v["block"] == _grid_anchor]
+        if _grid_own:
+            _grid_whole_text = _grid_blocks[_grid_anchor]["text"].rstrip() if _grid_anchor in _grid_blocks else ""
+            _grid_tail_text = _grid_own[0]["text"].strip()
+            _grid_k = len(_grid_whole_text) - len(_grid_tail_text)
+            if (_grid_anchor in _grid_by_anchor or not _grid_whole_text.endswith(_grid_tail_text) or _grid_k <= 0
+                    or not _grid_whole_text[_grid_k - 1].isspace()
+                    or not _grid_whole_text[:_grid_k].strip().startswith(_grid_s["source_prefix"].strip())):
+                raise ValueError(f"reviewed grid row {_grid_s['label']!r}: its own block's later piece is not the "
+                                 "block's trailing words")
+            _grid_tail[_grid_anchor] = _grid_tail_text
+            _grid_new_piece -= {_grid_anchor}
         # D-185: rows may share their first block when the page set several rows' first cells in one block ('58.—Like
         # suit ... 259.—For money lent ...'); each row then starts at its own printed prefix. A period or time block
         # holding two rows' cells is shared as exact pieces. Any other block belongs to one row.
         _grid_shared = _grid_anchor in _grid_by_anchor
-        if ((_grid_new_whole & _grid_cells) or (_grid_new_piece & (_grid_whole - set(_grid_by_anchor)))
+        if ((_grid_shared and _grid_anchor in _grid_tail) or (_grid_new_whole & _grid_cells) or (_grid_new_piece & (_grid_whole - set(_grid_by_anchor)))
                 or _grid_anchor in _grid_new_piece
                 or (_grid_anchor in (_grid_cells - set(_grid_piece_of)) and not _grid_shared)
                 or not _grid_ids <= set(_grid_blocks)
@@ -12226,7 +12263,7 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
         _grid_whole.update(_grid_new_whole | {_grid_anchor})
         for col in _grid_s["cells"]:
             for v in col:
-                if type(v) is not int:
+                if type(v) is not int and v["block"] != _grid_anchor:
                     _grid_piece_of.setdefault(v["block"], []).append(v["text"])
     # D-185 `source_reviewed_grid_apparatus`: the piece of a shared cell block that is the table's repeated header, not
     # law ('years—contd.' printed above a row's '2[Three years]' in one block); it tiles the block but no row takes it
@@ -12236,6 +12273,13 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
             raise ValueError(f"reviewed grid apparatus {_grid_ap!r} names no shared grid block")
         # (on a row's first block it is the text before the row: p39 'run.' / '150.—Under the Code ...')
         _grid_piece_of.setdefault(_grid_ap["block"], []).append(_grid_ap["text"])
+    # D-186: a container heading printed as the leading piece of a row's first block ('Part V.– Two Years' above
+    # '32.– Against one who ...' in one block): the piece the rows' lead must tile; read as a heading below
+    for _grid_ce in (overrides.get("source_reviewed_containers") or []):
+        if isinstance(_grid_ce, dict) and "text" in _grid_ce:
+            if _grid_ce.get("source_block_id") not in _grid_by_anchor:
+                raise ValueError(f"reviewed container piece {_grid_ce!r} is not on a reviewed row's first block")
+            _grid_piece_of.setdefault(_grid_ce["source_block_id"], []).append(_grid_ce["text"])
     def _grid_tiles(texts: list[str], whole: str) -> bool:
         # each piece printed once in `whole`, and together every character of it, nothing twice
         return (all(whole.count(t) == 1 for t in texts)
@@ -12250,6 +12294,8 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
     _grid_pieces: dict[int, list[tuple[dict, str]]] = {}
     for _grid_anchor, _grid_rows in _grid_by_anchor.items():
         _grid_text = _grid_blocks[_grid_anchor]["text"]
+        if _grid_anchor in _grid_tail:      # its trailing words are the row's later cell, taken there
+            _grid_text = _grid_text.rstrip()[:len(_grid_text.rstrip()) - len(_grid_tail[_grid_anchor])].rstrip()
         if len(_grid_rows) == 1 and _grid_anchor not in _grid_piece_of:   # one row: its block, whole, as before D-185
             if not _grid_text.lstrip().startswith(_grid_rows[0]["source_prefix"].lstrip()):
                 raise ValueError("reviewed grid lacks disjoint exact source cells/prefix/parent")
@@ -12280,8 +12326,15 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
         if not reviewed_container_shape_ok(_rc_e) or _rc_e["source_block_id"] in _rc_specs:
             raise ValueError(f"malformed reviewed table container {_rc_e!r}")
         _rc_ids = [_rc_e["source_block_id"]] + ([_rc_e["continued_block_id"]] if "continued_block_id" in _rc_e else [])
-        if (any(i not in _grid_blocks or i in _grid_cells or i in source_apparatus_blocks or i in _rc_cont
-                or i in _rc_specs for i in _rc_ids)
+        if "text" in _rc_e:
+            # the piece's block is a row's first block (checked above, and its lead tiled by this piece); the piece
+            # must print the label and heading and nothing but the named apparatus
+            if (_rc_e["source_block_id"] in source_apparatus_blocks or _rc_e["source_block_id"] in _rc_specs
+                    or not _grid_blocks[_rc_e["source_block_id"]]["text"].lstrip().startswith(_rc_e["text"].strip())
+                    or not reviewed_container_text_ok(_rc_e, _rc_e["text"])):
+                raise ValueError(f"reviewed table container at block {_rc_e['source_block_id']} is not printed as read")
+        elif (any(i not in _grid_blocks or i in _grid_cells or i in source_apparatus_blocks or i in _rc_cont
+                  or i in _rc_specs for i in _rc_ids)
                 or not reviewed_container_text_ok(_rc_e, "\n".join(_grid_blocks[i]["text"] for i in _rc_ids))):
             raise ValueError(f"reviewed table container at block {_rc_e['source_block_id']} is not printed as read")
         _rc_specs[_rc_e["source_block_id"]] = _rc_e
@@ -12388,7 +12441,7 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
                 current = _tc_hits[0]
         if b.get("id") in _rc_cont:
             continue                         # taken with its container's heading (marked there)
-        if b.get("id") in _rc_specs:
+        if b.get("id") in _rc_specs and not (b.get("id") in _rc_done and "text" in _rc_specs[b.get("id")]):
             if b.get("id") in _rc_done:
                 continue
             _rc_e = _rc_specs[b.get("id")]
@@ -12423,18 +12476,24 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
                 _rc_p.last_page = max(_rc_p.last_page or 0, b["page_no"])
                 _rc_chain.append(_rc_p); _rc_p = _rc_p.parent
             stack = list(reversed(_rc_chain)); current = node
-            mark(b, "heading", node)
-            if "continued_block_id" in _rc_e:
-                node.blocks.append(_rc_e["continued_block_id"])
-                mark(_grid_blocks[_rc_e["continued_block_id"]], "heading", node)
             _rc_done.add(b.get("id"))
-            continue
+            if "text" in _rc_e:
+                pass                       # D-186: the block's rest opens its Articles, read as grid rows just below
+            else:
+                mark(b, "heading", node)
+                if "continued_block_id" in _rc_e:
+                    node.blocks.append(_rc_e["continued_block_id"])
+                    mark(_grid_blocks[_rc_e["continued_block_id"]], "heading", node)
+                continue
         if b.get("id") in _grid_cells:
             _grid_rows_here = _grid_pieces.get(b.get("id"))
             if _grid_rows_here is None or b.get("id") in _grid_done:
                 continue
             for _grid_s, _grid_piece in _grid_rows_here:
-                _grid_parents = [n for n in _grid_walk(root) if n.first_block == _grid_s["parent_block_id"]]
+                # (a Part whose heading leads a row's block shares that block with the row's Article, D-186: only the
+                # structural owner counts)
+                _grid_parents = [n for n in _grid_walk(root) if n.first_block == _grid_s["parent_block_id"]
+                                 and n.kind not in ("article",)]
                 if len(_grid_parents) != 1 or _grid_parents[0].kind not in ("schedule", "division", "part", "section",
                                                                              "subsection", "clause"):
                     raise ValueError(f"reviewed grid at {b.get('id')} parent {_grid_s['parent_block_id']} is not one already-open structural owner")
@@ -12448,7 +12507,7 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
                         _grid_bid = grid_cell_block(_grid_cell)
                         _grid_bt = (_grid_blocks[_grid_bid]["text"] if type(_grid_cell) is int
                                     else _grid_cell["text"])
-                        if _grid_bid == b.get("id"):
+                        if _grid_bid == b.get("id") and type(_grid_cell) is int:
                             # the row's own piece of its first block, its printed note marker and label taken off
                             _grid_bt = re.sub(r"^\s*" + reviewed_grid_label_print(_grid_s["label"], _grid_s.get("marker", ""))
                                               + (r"\s*\.?\s*[—–-]?" if _grid_s["kind"] == "article" else "")
@@ -17678,6 +17737,19 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
             # present, their rows unmatched, and exactly two demotions.
             primary = [node for node in candidates
                        if node.kind in {"section", "article"}]
+            # D-186: an Article of a schedule (the Limitation Act's First Schedule, Articles 1-183) never competes with
+            # the body's own section for a contents row: 'Sections 30-32 [Repealed]' had matched s.30-32 by label
+            # until the schedule's Articles 30-32 were read as articles. Only with no body unit is one counted.
+            def _in_schedule(node: Node) -> bool:
+                p = node.parent
+                while p is not None:
+                    if p.kind == "schedule":
+                        return True
+                    p = p.parent
+                return False
+            body_primary = [node for node in primary if not (node.kind == "article" and _in_schedule(node))]
+            if body_primary:
+                primary = body_primary
             if (len(primary) == 1
                     and toc_key_counts[citation_key] == 1
                     and (not mixed_numbering_entry(entry)

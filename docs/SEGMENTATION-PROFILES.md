@@ -1127,3 +1127,28 @@ below acts only where a reviewed reading names the blocks; no other tree changes
 Path segment for a Division: `div_` (`...sch_FIRST_SCHEDULE.div_SECOND_DIVISION.art_150`). Readings:
 tools/evidence/limitation-schedule-2026-11-28/ (build_readings.py, readings.json; renders under
 .artifacts/limitation-schedule-2026-11-28/renders).
+
+## As built 29 Nov 2026 -- the same table, read line by line; its row a heading may lead (D-186, every profile, data-gated)
+
+D-186 corrects two federal Articles and repairs the Punjab copy of the same Act (doc 4006). That copy's text layer
+often sets one row's cells, or two rows', and once a Part heading with a row, in a single block. The readings are
+built line by line from the PDF's own line positions: a line's column comes from its x, and its row from where it
+sits. Each rule acts only where a reviewed reading names the blocks.
+
+| Rule / key | Behaviour | Evidence |
+|---|---|---|
+| own trailing piece | A row's first block may also give it ONE trailing piece in a later column. The piece must be the block's last words after white space, and no other row may share the block. The row then reads description, period, starting point in column order. The page prints '24.--For compensation for libel. When the libel is published.' with the period set apart between the two. Never in the first column, never twice, never a piece from the middle of the block. | doc 4237 pp20, 30 (Arts. 24, 101); doc 4006 p41 (Art. 161) |
+| container `text` | A reviewed container may name `text`: its heading is the leading piece of a row's first block ('Part V.-- Two Years' / '32.-- Against one who ...'). The piece must be the block's lead and print only the label and heading (plus named apparatus). It tiles the rows' lead, and the Part opens there before its first row. The row may then name its own first block as its parent. | doc 4006 p20 |
+| hyphenated serial | `48A` matches '48-A.--' (the Punjab copy prints a hyphen), and '48' never matches '48-A.'. | doc 4006 pp23, 36 |
+| container case | A container's printed label is compared without case ('First Division: Suits.' is FIRST DIVISION). | doc 4006 p15 |
+| contents row vs schedule Article | An Article inside a schedule never competes with the body's own section for a contents row. 'Sections 30-32 [Repealed]' matched s.30-32 by label until the schedule's Articles 30-32 were read as articles, which dropped contents agreement to 0.909. Only when no body unit exists is a schedule Article counted. | doc 4006 contents |
+
+Two body defects in the Punjab copy were read too:
+- The note number '3.' after 'Indian Contract Act, 1872' in s.29(1) is a block of its own. It had opened a false
+  section 3 holding s.29's sub-sections (2)-(4); `source_text_units` now reads it as s.29's own text.
+- 31 page-foot notes the footnote rule did not take ('1V of 1908.', '7XII of 1855.') are set aside as apparatus.
+
+Readings: tools/evidence/limitation-schedule-punjab-2026-11-29/ (build_readings.py, readings.json, and checks
+check_proto.py, scan_articles.py, compare_federal.py). Federal: readings-2026-11-29-p20-p30.json, given fresh locator
+lines (relocate.py), because the recorder treats a reading on an already-recorded locator, retired or not, as
+carried.

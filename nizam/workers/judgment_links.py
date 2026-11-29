@@ -50,8 +50,10 @@ from nizam.storage.lexical import Filters
 # '2020 IHC 146') are read as citations and resolve through the widened index (D-162); /10 a judgment's own short
 # forms ('the 2001 Ordinance' it defined), a schedule's article naming its Act, a hyphen a title prints (D-164); /11
 # the printed word chooses between a law's section and its schedule's article sharing a label ('Article 5 of the
-# Limitation Act' is the First Schedule's Article 5, D-185)
-LINKER = "nizam.judgment_links/11"
+# Limitation Act' is the First Schedule's Article 5, D-185); /12 a printed word inside the law's own numbering of that
+# kind never moves to the other kind ('section 30' of an Act of ss.1-32 that holds no s.30 is unresolved, not Article
+# 30; 'section 120' beyond s.32 stays the Article, D-186)
+LINKER = "nizam.judgment_links/12"
 
 
 def _todo(cur, rebuild: bool) -> list[tuple]:

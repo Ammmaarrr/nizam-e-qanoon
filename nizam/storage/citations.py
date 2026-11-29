@@ -387,6 +387,14 @@ def resolve(session, cit: Citation, copies_in: tuple[str, ...] | None = None) ->
             chosen = [u for u in ounits if kind_of(u) == word]
             if chosen and len(chosen) < len(ounits):
                 ounits = chosen
+        elif word and len(ounits) == 1 and _kind(ounits[0]) in ("s", "art") and _kind(ounits[0]) != word:
+            # D-186: the one unit with this label is of the OTHER kind. When the law numbers units of the printed kind
+            # at least this far ('section 30' in an Act of ss.1-32 that holds no s.30), the court named a unit the
+            # law does not hold: unresolved, never moved to Article 30. Beyond that range ('section 120 of the
+            # Limitation Act') the printed word is the courts' loose usage for the Article, and the one unit stands.
+            n = re.match(r"\d+", cit.label or "")
+            if n and int(n.group(0)) <= _kind_ceiling(session, oid, word):
+                ounits = []
         if sched:
             # a schedule's article: a unit of any kind inside the law's marked schedule; in a law whose copy marks
             # no schedule, the label's only unit. A label the law's own sections share too ('Article 29' and s.29)
@@ -402,6 +410,17 @@ def resolve(session, cit: Citation, copies_in: tuple[str, ...] | None = None) ->
     cit.alternate_laws = [t for t, _u in rest]
     cit.alternates = [u for _t, u in rest]
     return cit
+
+
+def _kind(u) -> str:
+    """'s', 'art', 'cl' ... -- the kind abbreviation of a unit's last path segment"""
+    return u.path.rsplit(".", 1)[-1].split("_", 1)[0]
+
+
+def _kind_ceiling(session, instrument_id: str, word: str) -> int:
+    """the highest leading number printed on the law's units of kind `word` ('s' sections, 'art' articles); 0 when it
+    holds none (a constitution's Articles are stored as sections, so 'art' has no range there)"""
+    return session.kind_ceiling(instrument_id, "article" if word == "art" else "section")
 
 
 def _unit_word(raw: str | None) -> str | None:

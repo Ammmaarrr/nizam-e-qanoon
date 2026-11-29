@@ -1,0 +1,322 @@
+[
+ {
+  "document_id": 4237,
+  "page_no": 20,
+  "match_text": "When the plaintiff is acquitted, or",
+  "before_text": "When the plaintiff is acquitted, or",
+  "after_text": "When the plaintiff is acquitted, or",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p20.png",
+  "render_sha256": "26cd1d0a57d0da06cc69a648d47ed4563e522419acfe24ecc6b44ca53e5878ff",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 20: Articles 23–31 (9 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636311,
+    "source_prefix": "23.—For compensation for a",
+    "label": "23",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636311
+     ],
+     [
+      636313
+     ],
+     [
+      636312
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636314,
+    "source_prefix": "24.—For compensation for libel.",
+    "label": "24",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636314
+     ],
+     [
+      636315
+     ],
+     [
+      {
+       "block": 636314,
+       "text": "When the libel is published."
+      }
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636316,
+    "source_prefix": "25.—For compensation for",
+    "label": "25",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636316
+     ],
+     [
+      636318
+     ],
+     [
+      636317
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636320,
+    "source_prefix": "26.—For compensation for loss of",
+    "label": "26",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636320
+     ],
+     [
+      636321
+     ],
+     [
+      636319
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636323,
+    "source_prefix": "27.—For",
+    "label": "27",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636323
+     ],
+     [
+      636324
+     ],
+     [
+      636322
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636326,
+    "source_prefix": "28.—For compensation for and",
+    "label": "28",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636326
+     ],
+     [
+      636327
+     ],
+     [
+      636325
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636329,
+    "source_prefix": "29.—For",
+    "label": "29",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636329
+     ],
+     [
+      636330
+     ],
+     [
+      636328
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636332,
+    "source_prefix": "30.—Against",
+    "label": "30",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636332
+     ],
+     [
+      636333
+     ],
+     [
+      636331
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636336,
+    "source_prefix": "31.—Against",
+    "label": "31",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636336
+     ],
+     [
+      636334
+     ],
+     [
+      636335
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636305,
+   636306,
+   636307,
+   636308,
+   636309,
+   636310
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 30,
+  "match_text": "2 Subs. by F.A.O., 1975, Art. 2 and Table, for “Muhammadan”.",
+  "before_text": "2 Subs. by F.A.O., 1975, Art. 2 and Table, for “Muhammadan”.",
+  "after_text": "2 Subs. by F.A.O., 1975, Art. 2 and Table, for “Muhammadan”.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p30.png",
+  "render_sha256": "473db561198559dfc97cf87c14fcc590f8786ff301987b397a5aed0c8e2aa7f9",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 30: Articles 98–103 (6 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636611,
+    "source_prefix": "98.—To make good out of the",
+    "label": "98",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636611
+     ],
+     [
+      636612
+     ],
+     [
+      636610
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636614,
+    "source_prefix": "99.—For contribution by a party",
+    "label": "99",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636614
+     ],
+     [
+      636615
+     ],
+     [
+      636613
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636617,
+    "source_prefix": "100.—By a co-trustee to enforce",
+    "label": "100",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636617
+     ],
+     [
+      636618
+     ],
+     [
+      636616
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636619,
+    "source_prefix": "101.—For a seaman’s wages.",
+    "label": "101",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636619
+     ],
+     [
+      636620
+     ],
+     [
+      {
+       "block": 636619,
+       "text": "The end of the voyage during \nwhich the wages are earned."
+      }
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636622,
+    "source_prefix": "102.—For wages not other wise",
+    "label": "102",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636622
+     ],
+     [
+      636623
+     ],
+     [
+      636621
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636625,
+    "source_prefix": "103.— By a 2[Muslim] for",
+    "label": "103",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636625
+     ],
+     [
+      636624
+     ],
+     [
+      636626
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636604,
+   636605,
+   636606,
+   636607,
+   636608,
+   636609
+  ]
+ }
+]
