@@ -21,6 +21,7 @@ dev = [
 ]
 generation = [
     "pydantic>=2.13,<3",  # L4: one model is the provider's JSON Schema (2020-12) and the reply's validator (D-190)
+    "httpx>=0.28,<1",     # L4: the self-hosted generator's OpenAI-compatible adapter, no vendor SDK (D-195)
 ]
 inference = [
     "numpy>=2.5.5",

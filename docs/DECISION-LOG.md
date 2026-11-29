@@ -1172,6 +1172,43 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-195 · 2026-11-29 · G2a: the self-hosted generator's adapter, OpenAI-compatible and pinned
+Area: L4 provider port (docs/05 §5, §4.1; D-187; ADR-2) · Status: standing
+- **Decision:** `nizam/generation/providers/openai_compat.py: OpenAICompatProvider(base_url, model)`, the D-187
+  model's adapter. It speaks the OpenAI-compatible chat-completions API that vLLM and llama.cpp's llama-server both
+  serve, in plain HTTP (httpx). No vendor SDK is imported (.importlinter provider-port).
+  - **One request:** messages plus `response_format: {type: json_schema, json_schema: {name, schema, strict}}`. No
+    tools, functions or other fields (docs/05 §4.1).
+    - The schema's `$ref`s are inlined: llama.cpp converts only a subset of JSON Schema to its grammar.
+    - Decoding to the schema is an aid, never trust: T0 validates every reply (a well-formed but wrong reply is
+      `SCHEMA_INVALID`).
+  - **Pinned model:**
+    - The model id is mandatory.
+    - `GET /v1/models` must list exactly that id (checked once per provider), and every reply's `model` must equal
+      it.
+    - A request for another snapshot is refused. A different or "latest" model is `MODEL_NOT_PINNED`, never a
+      silent swap (docs/05 §5).
+  - **Typed outcomes, no retry:**
+    - timeout, transport error, HTTP 5xx or 429, a refused request (4xx), an unreadable reply, or an attempted tool
+      call → `PROVIDER_UNAVAILABLE`;
+    - `length` → `TRUNCATED`;
+    - a refusal or content filter → `PROVIDER_REFUSAL`.
+- **Verified 29 Nov** (not recalled):
+  - vLLM's OpenAI-compatible server supports `response_format` with `json_schema` by default; the older
+    `guided_json` was removed in v0.12.0 (docs.vllm.ai, structured outputs).
+  - llama-server converts the schema to a grammar per request and supports a subset of JSON Schema
+    (ggml-org/llama.cpp issue 11847; the chat-completions API reference).
+
+  The serving engine and the model are still to choose. The adapter fits both engines.
+- **Tests:** `tests/test_generation_g2_provider.py`, 15 cases on httpx's mock transport:
+  - the good path, and a body of messages and an inlined schema only;
+  - model pinning three ways; length, refusal, tool call;
+  - 500, 429, 400, timeout, connect error;
+  - a schema-conforming but wrong reply refused by T0;
+  - the model list read once.
+- Where: nizam/generation/providers/openai_compat.py; tests/test_generation_g2_provider.py; pyproject.toml
+  (`generation` extra: httpx).
+
 ### D-194 · 2026-11-29 · G1c: the INV-3 generation record, append-only and sealed, with exact replay
 Area: L4 generation, L2 storage, security (docs/05 §1.1, §10, §10.1; docs/11; INV-3) · Status: standing
 - **Decision:** migrations 0151–0152 and `nizam/generation/record.py` + `nizam/storage/generation_record.py`.
