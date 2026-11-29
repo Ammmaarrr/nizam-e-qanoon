@@ -116,7 +116,7 @@ def unit_label(chain: list[Node]) -> str:
     out = ""
     for nd in chain:
         k, lab = nd.kind, (nd.label or "").strip()
-        if k in ("chapter", "part"):
+        if k in ("chapter", "part", "division"):      # division: a schedule's Division (D-185)
             continue
         if k in ("section", "article", "order"):
             out = f"{_UNIT_ABBR[k]} {lab}".strip()

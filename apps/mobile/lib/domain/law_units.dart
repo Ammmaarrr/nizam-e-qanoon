@@ -87,7 +87,9 @@ String divisionTitle(String instrumentKind, String kind, String? label, String? 
   final noun = unitNoun(instrumentKind, kind);
   final l = (label ?? '').trim();
   final repeats = l.isEmpty || l.toLowerCase() == noun.toLowerCase() || l.toLowerCase() == kind.toLowerCase();
-  final head = repeats ? noun : (kind == 'schedule' ? captionCase(l) : '$noun $l');
+  // a schedule and a schedule's Division print their own name as the label ('FIRST SCHEDULE', 'FIRST DIVISION',
+  // DECISION-LOG D-185): shown as printed, never after the noun again
+  final head = repeats ? noun : (kind == 'schedule' || kind == 'division' ? captionCase(l) : '$noun $l');
   final c = (caption ?? '').trim();
   return c.isEmpty ? head : '$head — ${captionCase(c)}';
 }

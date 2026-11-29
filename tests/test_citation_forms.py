@@ -34,7 +34,8 @@ def test_an_article_of_a_schedule_names_the_act_and_its_schedule(resolver):
 
 
 def test_a_schedule_article_sharing_a_section_label_is_never_chosen_between(resolver):
-    # the federal copy holds both s.29 and Article 29 as sections: not chosen between, unresolved
+    # a copy that marks its First Schedule (the federal copy since D-185, Article 29 an article there) resolves into it,
+    # never to the Act's s.29; a copy that marks none leaves a shared label unresolved
     r = resolver(None).resolve(_one("under Article 29 of the First Schedule to the Limitation Act, 1908."))
     assert r.resolved_unit is None or ".sch_" in (r.resolved_unit.path or "")
 

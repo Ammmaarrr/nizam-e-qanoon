@@ -1136,6 +1136,81 @@ Area: client · Status: Superseded by D-084 (the whole-page cloth; the hem, the 
   design/heritage_art.dart, presentation/discover.dart, presentation/heritage.dart; test/heritage_test.dart
   (golden embroidery.png, a review sheet at 3x).
 
+### D-185 · 2026-11-29 · The Limitation Act 1908's First Schedule repaired as Articles; the printed word chooses Article or section
+Area: corpus, linking, serving (docs/02 §5; docs/03b §4; SEGMENTATION-PROFILES "As built 28 Nov"; D-024, D-136, D-184) ·
+Status: standing
+- **Decision:** the federal Limitation Act 1908 (doc 4237) was repaired under the released-document repair route. Its
+  First Schedule is now a schedule of 185 Articles under three Divisions and their Parts. Each Article's three cells
+  (description, period, the time from which the period begins to run) are its own row's, read from the page.
+  This decides the open question recorded on 28 Nov.
+- **Why:** judgments cite this copy more than 4,400 times. Before the repair the third column was shifted one row
+  throughout: Article 17 ended with Article 18's "The date of the refusal to complete". A reader shown the wrong
+  starting point beside the right Article could miss a limitation period, which is docs/13's first-order harm.
+  Today's segmenter, under every profile, rebuilt the same wrong tree.
+- **Segmenter (every profile, data-gated; nothing changes without a reading):**
+  - `source_reviewed_grid_rows` now takes kind `article`. A row's label may carry a printed marker ("3[", a glued
+    superscript). Several rows may share a first block, each starting at its printed prefix. A cell may be a piece
+    (`{"block", "text"}`) of a block, and the pieces must tile their block exactly.
+  - `source_reviewed_grid_apparatus` names the header pieces that tile a block but belong to no row: the repeated
+    table header, "contd." lines and stars.
+  - `source_reviewed_containers` opens a Division or a Part under an explicit parent. The block must print the label
+    and heading, with only the named apparatus besides; `continued_block_id` takes a heading printed over two blocks.
+    A schedule given Divisions moves to the root, and a schedule printed after it becomes its sibling.
+  - Every reviewed container and row must open where printed, or the build fails. Grid-row Articles are never retyped
+    to clauses beneath a schedule.
+  - New provision kind `division` (migration 0150, path `div_`).
+- **The readings:** 35 page readings in `tools/evidence/limitation-schedule-2026-11-28/readings.json`, built from
+  block geometry by `build_readings.py`. Each row's cells were read against the page renders. Five leaked footnotes
+  were set aside.
+- **Done 28–29 Nov:**
+  - **Replay:** held (`tools/evidence/hold-limitation-schedule-2026-11-28.sql`), replayed with an approved release
+    change, and released again.
+    - New instrument 39bde2d8 (was f034431f): 316 provisions, including 185 Articles, 3 Divisions, 3 schedules and
+      14 Parts. Every Article holds a period.
+    - Verifiers pass (character precision 1.00000).
+    - The tree diff shows the body's 106 units identical except s.32, which lost the schedule heading, a footnote
+      and the table's first row.
+  - **Serving:** `post_replay_sequence` ran: 10,758 laws served, 8,705 current.
+  - **Search:** 15,430 chunks were re-cut and embedded in both spaces (bge-m3 on the laptop; the 8B on a private
+    Kaggle T4 pair, 0.11 h).
+  - **Links:** the law link tables were rebuilt (`nizam.links/9`). Facets and the heading census were rebuilt,
+    because 110 facet rows still named the old ids.
+- **Linker /11 (`nizam.judgment_links/11`):** where a law holds both a section and a schedule Article under one
+  label, the printed word ("Art."/"Article" vs "s."/"section") chooses between them. The resolver's cache key
+  includes that word. Every judgment was relinked, because A26 requires one linker.
+  - Statute citations resolved: 329,141 → 329,310 of 437,377.
+  - Links to the Limitation Act: 4,421 → 4,624. 2,486 printed "Article" land on Articles. Two read "Articles 4",
+    which the schedule does not hold, and land on s.4.
+  - 194 printed "section N" land on Article N, because the Act holds no section N. Most are N > 32, the courts' own
+    loose usage for an Article. 27 of them are "section 30"/"section 31", sections the body does not hold.
+  - Privacy was rebuilt: the four categories still total 2,204 judgments (family 798, medical 16, minor 333,
+    sexual offence 1,057).
+- **Serving and client:**
+  - The library's section index lists the Articles inside a schedule, grouped "FIRST SCHEDULE · Part VI — Three
+    years." or by Division. The law shows 218 units, with citations rendered "Limitation Act, 1908, Art. 181".
+  - Chunking skips `division` in a unit label.
+  - The app captions a Division as it does a schedule (`law_units.dart`, test added).
+- **Checked 29 Nov:**
+  - Audit 59 of 59 criteria pass.
+  - The full Python test suite passes (2,738 passed, 42 skipped).
+  - Golden sets 1–10 and both precedent sets rebuild with 0 problems; set 1's two Article 113 cases were re-pointed
+    to `…sch_FIRST_SCHEDULE.div_FIRST_DIVISION.pt_VI.art_113`.
+  - API: 1,289 decisions cite the law, 181 of them Article 181.
+- **Open:**
+  - Articles 24 and 101 hold the right cells, but print the period after the starting point. These are 2 of 185;
+    the fix is a cell-order reading at the next replay of this law.
+  - The 27 "section 30/31" links.
+  - The Punjab copy (doc 4006) still needs its own repair slice (below).
+  - The structured `limitation_article` table stays expert double-entry (docs/03b §4).
+  - An emulator check of the reader.
+- Where: nizam/corpus/segment.py, nizam/workers/segment.py, tools/record_curation_patch.py,
+  tools/materialize_multi_instrument.py; infra/postgres/migrations/0150_provision_kind_division.sql;
+  nizam/storage/{chunking,library_read,citations}.py, nizam/workers/judgment_links.py;
+  apps/mobile/lib/domain/law_units.dart; tools/evidence/limitation-schedule-2026-11-28/,
+  tools/evidence/hold-limitation-schedule-2026-11-28.sql; docs/SEGMENTATION-PROFILES.md ("As built 28 Nov 2026");
+  tests/test_reviewed_schedule_articles.py, tests/test_citation_unit_word.py, apps/mobile/test/law_units_test.dart;
+  evals/golden/build_set1.py.
+
 ### D-183 · 2026-11-28 · Retired revisions pruned under D-024, judgment reads included; the judgment side's foreign keys indexed
 Area: L2 storage (docs/03; D-024, D-071, D-125, D-146) · Status: standing
 - **Decision:** the retired statute revisions and, for the first time, the retired judgment reads are removed from
@@ -5533,34 +5608,11 @@ Area: L1 corpus · Status: standing (closes two of the D-080 "what remains" item
 
 These were found and deliberately left open. Each will become an entry when it is decided.
 
-- **The Limitation Act 1908's First Schedule is mis-segmented in the federal copy (found 27 Nov in D-184; scoped
-  28 Nov).** This supersedes D-184's "renders s. 159": the defect is deeper than a label.
-  - **What is wrong in doc 4237:**
-    - The heading "THE FIRST SCHEDULE" (p14) opens nothing. Its Articles were cut as body sections and its Parts as
-      body Parts.
-    - Its continuation headings ("Twelve Years—contd.", "Sixty Years—") became seven more Parts.
-    - The Second and Third Schedules hang under one of those Parts. Article 4 has no unit.
-    - Section 32 holds the schedule heading, a footnote and the table's first row.
-    - **The third column ("time from which period begins to run") is shifted by one row throughout.** For example,
-      Article 17 (land acquired) ends with Article 18's "The date of the refusal to complete". The PDF reads each
-      row's last cell before the next row's number.
-    - The table header repeated on every page leaks into the Articles.
-  - **What does not fix it:** today's segmenter rebuilds the same tree under the pinned and default profiles.
-    `unreleased-v5` opens the Schedule and its Parts, but keeps the shifted cells, the leaked headers and the
-    duplicated Parts.
-  - **Why it matters:** judgments cite this copy 4,421 times, 2,399 of them into the Schedule. The reader shows a
-    wrong starting point beside the right Article, which is docs/13's first-order harm (a missed limitation period).
-  - **The Punjab copy (doc 4006)** has the Schedule and reads Articles 17–19 correctly. But its Articles sit under
-    the wrong Part (Part III, not IV), some cells are missing (Article 16's period and start), and its Articles are
-    kind `clause`.
-  - **Recommendation:** a repair slice per copy, under the released-document repair route (hold, readings, replay
-    with an approved release change, tree diff, then the full post-replay sequence, chunks, both embedding spaces, link
-    tables, the judgment relink, privacy and the golden rebuild).
-    - The readings: `source_reviewed_grid_rows` (one per Article: printed label, parent Part and cells in column order,
-      as for doc 4058's 553 tariff rows); the Schedule opener (`reviewed_division_unit_opener`); and the repeated
-      header and "contd." lines as apparatus.
-    - Each row is read against the page image. The structured `limitation_article` table stays expert double-entry
-      (docs/03b §4); this repair only makes the law's own text right.
+- **The Limitation Act 1908's First Schedule in the Punjab copy (doc 4006).** The federal copy was decided and
+  repaired by D-185 (29 Nov); the 28 Nov scoping note for both copies is in commit bf3b9ef. The Punjab copy has the Schedule and reads
+  Articles 17–19 correctly. But its Articles sit under the wrong Part (Part III, not IV), some cells are missing
+  (Article 16's period and start), and its Articles are kind `clause`. Recommendation: the same repair slice as
+  D-185 (grid-row readings with pieces, reviewed containers, apparatus), read against its own pages.
 
 - **Urdu and Roman Urdu precedent questions miss (D-133; D-137 measured the statute gloss here, no gain).**
   Recommendation: embed the judgment chunks in the 8B GPU space (D-099's route, which took statute Urdu r@50 to 1.0)

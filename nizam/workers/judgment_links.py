@@ -48,8 +48,10 @@ from nizam.storage.lexical import Filters
 # title fits it before the court's territory is preferred (D-149), and a reporter citation resolves through the
 # law-report index the court publishes (D-150); /9 the courts' neutral citations ('2022 SCP 313', '2015 LHC 3623',
 # '2020 IHC 146') are read as citations and resolve through the widened index (D-162); /10 a judgment's own short
-# forms ('the 2001 Ordinance' it defined), a schedule's article naming its Act, a hyphen a title prints (D-164)
-LINKER = "nizam.judgment_links/10"
+# forms ('the 2001 Ordinance' it defined), a schedule's article naming its Act, a hyphen a title prints (D-164); /11
+# the printed word chooses between a law's section and its schedule's article sharing a label ('Article 5 of the
+# Limitation Act' is the First Schedule's Article 5, D-185)
+LINKER = "nizam.judgment_links/11"
 
 
 def _todo(cur, rebuild: bool) -> list[tuple]:
@@ -131,7 +133,8 @@ class Resolver:
         self.pairs: dict[tuple, bool] = {}
 
     def resolve(self, c: JL.StatuteCitation) -> C.Citation:
-        key = (c.law, c.label, tuple(c.subs))
+        # the printed word is part of the key: 'Article 5' and 'section 5' of one law are different units (D-185)
+        key = (c.law, c.label, tuple(c.subs), C._unit_word(c.raw))
         if key not in self.units:
             r = C.resolve(self.session, C.Citation(c.raw, c.label, list(c.subs), c.law),
                           copies_in=(self.territory,) if self.territory else None)

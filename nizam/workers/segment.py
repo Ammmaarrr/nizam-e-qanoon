@@ -1298,12 +1298,30 @@ def reviewed_structural_overrides(resolutions: list[dict] | None,
             if key == "source_reviewed_grid_rows":
                 if not (isinstance(value, list) and value and all(reviewed_grid_row_shape_ok(v) for v in value)):
                     raise ValueError(f"unsupported curation structural override {key}")
-                prior = {v["source_block_id"]: v for v in merged.get(key, [])}
+                # keyed by block AND printed prefix: rows sharing their first block (D-185) are distinct rows
+                prior = {(v["source_block_id"], v["source_prefix"].strip()): v for v in merged.get(key, [])}
                 for row_spec in value:
-                    bid = row_spec["source_block_id"]
+                    bid = (row_spec["source_block_id"], row_spec["source_prefix"].strip())
                     if bid in prior and prior[bid] != row_spec:
                         raise ValueError("conflicting reviewed grid row")
                     prior[bid] = row_spec
+                merged[key] = list(prior.values())
+                continue
+            if key == "source_reviewed_grid_apparatus":
+                from nizam.corpus.segment import reviewed_grid_piece_ok
+                if not (isinstance(value, list) and value and all(reviewed_grid_piece_ok(v) for v in value)):
+                    raise ValueError(f"unsupported curation structural override {key}")
+                merged[key] = list(merged.get(key) or []) + [v for v in value if v not in (merged.get(key) or [])]
+                continue
+            if key == "source_reviewed_containers":
+                from nizam.corpus.segment import reviewed_container_shape_ok
+                if not (isinstance(value, list) and value and all(reviewed_container_shape_ok(v) for v in value)):
+                    raise ValueError(f"unsupported curation structural override {key}")
+                prior = {v["source_block_id"]: v for v in merged.get(key, [])}
+                for spec in value:
+                    if spec["source_block_id"] in prior and prior[spec["source_block_id"]] != spec:
+                        raise ValueError("conflicting reviewed table container")
+                    prior[spec["source_block_id"]] = spec
                 merged[key] = list(prior.values())
                 continue
             if key == "source_unit_moves":

@@ -1107,3 +1107,23 @@ holds law. A document gets this profile only by a pin recorded before its first 
 | `notification_unit` | From the number line (`S.R.O. 123(I)/2024`, `No. ...`, up to two more lines, then a dash before "In exercise of") or a NOTIFICATION heading followed by the formula, through to a body or heading block, a closing file number (`[File No. ...]`, also glued to the last line) or a signature: one unit of kind `notification`, label "Notification" (the printed heading word, never a number), depth 3, path `<prefix>.notif_Notification`. Every root unit that is not a preamble, schedule, form, appendix or annexure goes under it, in order. A document with numbered sections, articles, orders, Parts or chapters is left as `default` reads it. | 238 landed 22 Nov 2026: 237 carry the unit, the Rules text with rules does not. tests/test_notification_unit.py |
 
 Both rules record a `reviews_enacted` resolution when they fire.
+
+## As built 28 Nov 2026 -- a schedule printed as a table of Articles (D-185, every profile, data-gated)
+
+The Limitation Act 1908's First Schedule (federal copy, doc 4237) prints three Divisions (Suits, with Parts I-X;
+Appeals; Applications) over a three-column table: description, period of limitation, time from which the period
+begins to run. Read as body text, its Articles were sections, the Parts printed between rows were read before the
+previous row's last cells (every starting point one row down), and repeated headers ran into the rows. Each rule
+below acts only where a reviewed reading names the blocks; no other tree changes.
+
+| Rule / key | Behaviour | Evidence |
+|---|---|---|
+| `source_reviewed_grid_rows` kind `article` | A row may be an Article: a capital-lettered serial (`11A`, `134B`) and an optional printed note `marker` before it (`3[`, an insertion; `2`, a superscript note number glued to the label, '252.--' = note 2 on Article 52). The marker and the label's stop and dash are taken off the row's text. A reviewed Article is never retyped as a clause beneath its schedule. Label `11` never matches '11A.'. | tests/test_reviewed_schedule_articles.py |
+| shared first block | Several rows may share their first block (short rows set in one block, '58.--... 259.--...'); each starts at its own printed prefix, after white space ('110.--For arrears of rent .. 111.--', two openers on one line). Text before the first prefix is empty, or exactly the pieces an earlier row takes of it (p28: Article 86(b)'s last lines open the block holding 87 and 88). | doc 4237 pp24-36 |
+| piece cells | A cell may be `{block, text}`, an exact piece of a block holding two rows' cells (p31: Article 111's starting point and Article 112's in one block). The pieces of a block tile it: each printed once, together every character of it. A row may take several pieces of one block (p47: Article 183's last words in two columns, lines interleaved). A column continues onto later pages, never back; within a page the reading gives the printed order. | doc 4237 pp31, 44, 47 |
+| `source_reviewed_grid_apparatus` | The piece of a cell block that is the table's repeated header, not law ('years--contd.' above '2[Three years]'; the column header's 'run.' above a row's words); it tiles the block, no row takes it. | doc 4237 pp31, 34, 39, 41, 42 |
+| `source_reviewed_containers` (`reviewed_table_container`) | A Division (kind `division`, label 'FIRST DIVISION', 0150) or a Part opened under an explicit schedule/Division parent, its label and heading as printed; the block may hold only the named `apparatus` besides ('1[', ']', 'run.'); `continued_block_id` takes a heading printed over two blocks ('Part X.--Sixty' / 'years.'). A schedule given Divisions and hanging in a body Part moves to the root (as `ordinal_schedule_closes_part` reads the CPC), and a schedule printed after it is its sibling. Every reviewed container and Article row must open where printed, or the build fails. | doc 4237 pp14-47 |
+
+Path segment for a Division: `div_` (`...sch_FIRST_SCHEDULE.div_SECOND_DIVISION.art_150`). Readings:
+tools/evidence/limitation-schedule-2026-11-28/ (build_readings.py, readings.json; renders under
+.artifacts/limitation-schedule-2026-11-28/renders).

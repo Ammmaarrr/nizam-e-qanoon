@@ -2,7 +2,7 @@
 
 Set 1: the first 50 cases — citizen scenarios, professional lookups, procedure, Urdu/Roman Urdu and deliberately unanswerable questions.
 
-Corpus revision d1f73af. Strata: citizen 20, professional 12, procedural 8, urdu 5, unanswerable 5.
+Corpus revision bf3b9ef. Strata: citizen 20, professional 12, procedural 8, urdu 5, unanswerable 5.
 Status: **draft** — A0 authoring and A3 identity resolution only. Not gold until two legal annotators (A1) and a senior advocate (A2) have reviewed it; do not tune or report on it before then.
 
 ## S1-C01 · citizen · punjab/punjab · as of 2026-11-16 · expect **answer**
@@ -154,16 +154,16 @@ Status: **draft** — A0 authoring and A3 identity resolution only. Not gold unt
 - *Proposition:* Specific performance of a contract may, in the court's discretion, be enforced in the cases the Specific Relief Act, 1877 lists.
 - **Necessary (grade 3)** — Specific Relief Act, 1877, s./art. 12 (current: owner_presumption_in_force; served in sindh) · `35e8603c-087e-4c5f-936a-e5e356ee01d3` · [source](https://pakistancode.gov.pk/pdffiles/administratorf257754bbb3c6863d879492bc8cd8f6e.pdf)
   > Cases in which specific performance enforceable. Except as otherwise provided in this Chapter, the specific performance of any contract may in the discretion of the Court be enforced___ when the act agreed to be done is in the performance, wholly or partly, of
-- **Relevant (grade 2)** — Limitation Act, 1908, s./art. 113 (current: owner_presumption_in_force; served in sindh) · `232a4270-1da6-4291-92e2-40c1e500700b` · [source](https://pakistancode.gov.pk/pdffiles/administrator3294e35255f255ea96b3356091fb4844.pdf)
-  > For specific performance of a contract The date fixed for the performance, or, if no such date is fixed, when the plaintiff has notice that performance is refused. 1[Three years]
+- **Relevant (grade 2)** — Limitation Act, 1908, s./art. 113 (current: owner_presumption_in_force; served in sindh) · `637741a8-a830-4d23-b585-58a19637047b` · [source](https://pakistancode.gov.pk/pdffiles/administrator3294e35255f255ea96b3356091fb4844.pdf)
+  > For specific performance of a contract. 1[Three years] The date fixed for the performance, or, if no such date is fixed, when the plaintiff has notice that performance is refused.
 
 ## S1-C17 · citizen · fed/punjab · as of 2026-11-16 · expect **answer**
 
 **Q:** How long do I have to file a case to force the seller to complete the sale?
 
 - *Proposition:* The period is three years, running from the date fixed for performance or, if none, from when the plaintiff has notice that performance is refused.
-- **Necessary (grade 3)** — Limitation Act, 1908, s./art. 113 (current: owner_presumption_in_force; served in punjab) · `232a4270-1da6-4291-92e2-40c1e500700b` · [source](https://pakistancode.gov.pk/pdffiles/administrator3294e35255f255ea96b3356091fb4844.pdf)
-  > For specific performance of a contract The date fixed for the performance, or, if no such date is fixed, when the plaintiff has notice that performance is refused. 1[Three years]
+- **Necessary (grade 3)** — Limitation Act, 1908, s./art. 113 (current: owner_presumption_in_force; served in punjab) · `637741a8-a830-4d23-b585-58a19637047b` · [source](https://pakistancode.gov.pk/pdffiles/administrator3294e35255f255ea96b3356091fb4844.pdf)
+  > For specific performance of a contract. 1[Three years] The date fixed for the performance, or, if no such date is fixed, when the plaintiff has notice that performance is refused.
 - **Relevant (grade 3)** — Limitation Act, 1908, s./art. 113 (current: owner_presumption_in_force; served in punjab) · `10e584b4-0a8d-4a08-a4c6-16e7e168ed4b` · [source](https://punjabcode.punjab.gov.pk/uploads/articles/2-limitation-act-1908-pdf.pdf)
   > – For specific performance of a contract. 2[Three years]. The date fixed for the performance, or, if no such date is fixed, when the plaintiff has notice that performance is refused. 114.– For the rescission of a contract. 3[Three years]. When the facts entitl
 

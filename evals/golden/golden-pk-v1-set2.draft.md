@@ -2,7 +2,7 @@
 
 Set 2: the core codes (PPC, CrPC, CPC, Contract, Qanun-e-Shahadat, Limitation, TPA, Specific Relief), personal law and online offences.
 
-Corpus revision d1f73af. Strata: citizen 20, professional 12, procedural 8, urdu 5, unanswerable 5.
+Corpus revision bf3b9ef. Strata: citizen 20, professional 12, procedural 8, urdu 5, unanswerable 5.
 Status: **draft** — A0 authoring and A3 identity resolution only. Not gold until two legal annotators (A1) and a senior advocate (A2) have reviewed it; do not tune or report on it before then.
 
 ## S2-C01 · citizen · fed/kp · as of 2026-11-16 · expect **answer**
@@ -248,7 +248,7 @@ Status: **draft** — A0 authoring and A3 identity resolution only. Not gold unt
 **Q:** Condonation of delay in filing an appeal
 
 - *Proposition:* An appeal or an application to which section 5 applies may be admitted after the limitation period if the appellant or applicant satisfies the Court that he had sufficient cause for the delay.
-- **Necessary (grade 3)** — Limitation Act, 1908, s./art. 5 (current: owner_presumption_in_force; served in sindh) · `a62fbe27-1036-4fcf-9bf1-21c33263592c` · [source](https://pakistancode.gov.pk/pdffiles/administrator3294e35255f255ea96b3356091fb4844.pdf)
+- **Necessary (grade 3)** — Limitation Act, 1908, s./art. 5 (current: owner_presumption_in_force; served in sindh) · `de0d4944-7610-41ba-a491-9304be98b13c` · [source](https://pakistancode.gov.pk/pdffiles/administrator3294e35255f255ea96b3356091fb4844.pdf)
   > Extension of period in certain cases Any appeal or application for 1[a revision or] a review of judgment or for leave to appeal or any other application to which this section may be made applicable 2[by or under any enactment] for the time being in force may b
 
 ## S2-P10 · professional · fed/balochistan · as of 2026-11-16 · expect **answer**
@@ -256,7 +256,7 @@ Status: **draft** — A0 authoring and A3 identity resolution only. Not gold unt
 **Q:** Must a court dismiss a time-barred suit even if limitation is not pleaded?
 
 - *Proposition:* Subject to sections 4 to 25, every suit, appeal or application made after the prescribed period shall be dismissed although limitation has not been set up as a defence.
-- **Necessary (grade 3)** — Limitation Act, 1908, s./art. 3 (current: owner_presumption_in_force; served in balochistan) · `73dbac7b-b82b-4eb5-8a09-0e0741410501` · [source](https://pakistancode.gov.pk/pdffiles/administrator3294e35255f255ea96b3356091fb4844.pdf)
+- **Necessary (grade 3)** — Limitation Act, 1908, s./art. 3 (current: owner_presumption_in_force; served in balochistan) · `46d40a98-32ed-4bc7-a446-e1563fdcfd97` · [source](https://pakistancode.gov.pk/pdffiles/administrator3294e35255f255ea96b3356091fb4844.pdf)
   > Dismissal of suits, etc., instituted, etc., after period of limitation Subject to the provisions contained in sections 4 to 25 (inclusive), every suit institute, appeal preferred, and application made, after the period of limitation prescribed therefore by the
 
 ## S2-P11 · professional · fed/sindh · as of 2026-11-16 · expect **answer**

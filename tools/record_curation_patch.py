@@ -63,6 +63,8 @@ STRUCTURAL_KEYS = frozenset({
     # rule `reviewed_paragraph_run` (D-140, the AJK Interim Constitution's Art. 4(4) rights)
     "source_paragraph_runs",
     "source_unit_moves", "source_reviewed_grid_rows", "source_reviewed_table_blocks",
+    # rule `reviewed_table_container` (D-185, the Limitation Act's First Schedule Divisions and Parts)
+    "source_reviewed_containers", "source_reviewed_grid_apparatus",
     # rule `reviewed_hyphen_rule_numbers` (agent JE, doc 4498)
     "source_hyphen_rule_numbers",
     # rule `reviewed_printed_rule_opener` (agent JE, doc 4431)
@@ -225,6 +227,9 @@ GENERIC_STRUCTURAL_KEYS = frozenset({
     # rule `reviewed_paragraph_run` (D-140): the parser refuses a run that does not fit the paragraph grammar
     "source_paragraph_runs",
     "source_unit_moves", "source_reviewed_grid_rows", "source_reviewed_table_blocks",
+    # rule `reviewed_table_container` (D-185): the parser refuses a heading not printed as read; a grid apparatus
+    # piece must tile its block with the rows' pieces
+    "source_reviewed_containers", "source_reviewed_grid_apparatus",
     # rule `reviewed_hyphen_rule_numbers` (agent JE, doc 4498)
     "source_hyphen_rule_numbers",
     # rule `reviewed_printed_rule_opener` (agent JE, doc 4431)
@@ -333,8 +338,8 @@ def named_block_ids(value, key: str = "") -> set[int]:
     elif isinstance(value, list):
         for inner in value:
             found |= named_block_ids(inner, key)
-    elif type(value) is int and (key == "cells" or key.endswith(("_block", "_blocks", "_block_id", "_block_ids"))):
-        found.add(value)
+    elif type(value) is int and (key in ("cells", "block") or key.endswith(("_block", "_blocks", "_block_id", "_block_ids"))):
+        found.add(value)                  # 'block': a reviewed grid row's piece cell names its block (D-185)
     return found
 
 
@@ -1390,13 +1395,14 @@ def main() -> int:
                         refused.append((where, str(error)))
                         continue
                 if "source_reviewed_grid_rows" in generic:
-                    from nizam.corpus.segment import reviewed_grid_row_shape_ok
+                    from nizam.corpus.segment import reviewed_grid_row_shape_ok, grid_cell_block
                     grid = generic["source_reviewed_grid_rows"]
                     db = {b['id']: b for b in legal_write.blocks_for(doc)}
                     cited_pages = reading_cited_pages(r, doc, page)
                     if not (isinstance(grid, list) and grid and all(reviewed_grid_row_shape_ok(v) for v in grid)
                             and all(v['source_block_id'] in db and db[v['source_block_id']]['page_no'] == page
-                                    and all(bid in db and db[bid]['page_no'] in cited_pages for col in v['cells'] for bid in col)
+                                    and all(grid_cell_block(c) in db and db[grid_cell_block(c)]['page_no'] in cited_pages
+                                            for col in v['cells'] for c in col)
                                     for v in grid)):
                         refused.append((where, 'reviewed grid needs exact well-shaped rows and images for all cell pages'))
                         continue

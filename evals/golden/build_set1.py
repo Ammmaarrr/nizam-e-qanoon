@@ -120,13 +120,13 @@ case("S1-C16", "citizen", "F-specific-performance", "property", ["en"], "latin",
      "Specific performance of a contract for sale", "fed", "sindh", "conditional",
      ["Specific performance of a contract may, in the court's discretion, be enforced in the cases the Specific "
       "Relief Act, 1877 lists."],
-     necessary=[(3944, "12", 3)], relevant=[(4237, "fed.act.y1908_o107.pt_VI_n10_1.s_113", 2)])
+     necessary=[(3944, "12", 3)], relevant=[(4237, "fed.act.y1908_o107.sch_FIRST_SCHEDULE.div_FIRST_DIVISION.pt_VI.art_113", 2)])
 case("S1-C17", "citizen", "F-specific-performance", "deadline", ["en"], "latin",
      "How long do I have to file a case to force the seller to complete the sale?",
      "Limitation period for a suit for specific performance", "fed", "punjab", "answer",
      ["The period is three years, running from the date fixed for performance or, if none, from when the plaintiff "
       "has notice that performance is refused."],
-     necessary=[(4237, "fed.act.y1908_o107.pt_VI_n10_1.s_113", 3)],
+     necessary=[(4237, "fed.act.y1908_o107.sch_FIRST_SCHEDULE.div_FIRST_DIVISION.pt_VI.art_113", 3)],
      # the Punjab text prints the same Article 113 (its unit also runs on into Arts. 114-115: a segmentation defect)
      equivalent=[(4006, "punjab.act.y1908_IX_o2075.pt_V.sch_FIRST_SCHEDULE.pt_VI.cl_113")])
 case("S1-C18", "citizen", "F-rti-kp", "routine", ["en"], "latin",

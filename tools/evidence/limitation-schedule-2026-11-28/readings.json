@@ -1,0 +1,4361 @@
+[
+ {
+  "document_id": 4237,
+  "page_no": 13,
+  "match_text": "1The original sub-sections (2) and (3) were re-numbered as (3) and (4), by the Indian Limitation (Amdt.) Act, 1922 (10 of 1922), s. 3.",
+  "before_text": "1The original sub-sections (2) and (3) were re-numbered as (3) and (4), by the Indian Limitation (Amdt.) Act, 1922 (10 of 1922), s. 3.",
+  "after_text": "1The original sub-sections (2) and (3) were re-numbered as (3) and (4), by the Indian Limitation (Amdt.) Act, 1922 (10 of 1922), s. 3.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p13.png",
+  "render_sha256": "0b3a7afee0d25ea0965b4858e63d214f8a80258f90932f971c4c38eb67680090",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 13: 1 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_apparatus_blocks": [
+   636175
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 14,
+  "match_text": "1Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch. (with effect from the 14th October, 1955), for “the Province",
+  "before_text": "1Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch. (with effect from the 14th October, 1955), for “the Province",
+  "after_text": "1Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch. (with effect from the 14th October, 1955), for “the Province",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p14.png",
+  "render_sha256": "ae149d718447edd94fcbde4b2a6f89ffa55478c5a020a15320300f114f2e80ab",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 14: Articles 1–3 (3 rows) as printed: each row's description, period and starting point read from the cells level with its number; headings division FIRST DIVISION (SUITS), part I (Thirty days.), part II (Ninety days.), part III (Six months.); schedule heading(s) THE FIRST SCHEDULE; 5 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636186,
+    "source_prefix": "1. — To contest an award of the",
+    "label": "1",
+    "kind": "article",
+    "parent_block_id": 636181,
+    "cells": [
+     [
+      636186
+     ],
+     [
+      636183
+     ],
+     [
+      636185
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636189,
+    "source_prefix": "2. — For compensation for doing",
+    "label": "2",
+    "kind": "article",
+    "parent_block_id": 636184,
+    "cells": [
+     [
+      636189
+     ],
+     [
+      636187
+     ],
+     [
+      636190
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636193,
+    "source_prefix": "3. — Under the Specific Relief",
+    "label": "3",
+    "kind": "article",
+    "parent_block_id": 636188,
+    "cells": [
+     [
+      636193
+     ],
+     [
+      636191
+     ],
+     [
+      636192
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 636179,
+    "kind": "division",
+    "label": "FIRST DIVISION",
+    "heading": "SUITS",
+    "parent_block_id": 636177,
+    "apparatus": []
+   },
+   {
+    "source_block_id": 636181,
+    "kind": "part",
+    "label": "I",
+    "heading": "Thirty days.",
+    "parent_block_id": 636179,
+    "apparatus": []
+   },
+   {
+    "source_block_id": 636184,
+    "kind": "part",
+    "label": "II",
+    "heading": "Ninety days.",
+    "parent_block_id": 636179,
+    "apparatus": []
+   },
+   {
+    "source_block_id": 636188,
+    "kind": "part",
+    "label": "III",
+    "heading": "Six months.",
+    "parent_block_id": 636179,
+    "apparatus": []
+   }
+  ],
+  "source_apparatus_blocks": [
+   636180,
+   636182,
+   636194,
+   636195,
+   636196
+  ],
+  "source_schedule_heading_blocks": [
+   636177
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 15,
+  "match_text": "6 The words “not provided for by this Schedule, Article 4” omitted by the Repealing and Amending Act, 1939 (34 of 1939) s.2 and First Sch.",
+  "before_text": "6 The words “not provided for by this Schedule, Article 4” omitted by the Repealing and Amending Act, 1939 (34 of 1939) s.2 and First Sch.",
+  "after_text": "6 The words “not provided for by this Schedule, Article 4” omitted by the Repealing and Amending Act, 1939 (34 of 1939) s.2 and First Sch.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p15.png",
+  "render_sha256": "c6af72f9535c9011e4a659eb1481c7fff12f652094d42103716174d1f28b6db7",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 15: Articles 5–8 (4 rows) as printed: each row's description, period and starting point read from the cells level with its number; headings part IV (One year); 5 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636206,
+    "source_prefix": "5.—",
+    "label": "5",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636206
+     ],
+     [
+      636205
+     ],
+     [
+      636204
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636210,
+    "source_prefix": "6.—",
+    "label": "6",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636210
+     ],
+     [
+      636208
+     ],
+     [
+      636209
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636212,
+    "source_prefix": "7.— For the wages",
+    "label": "7",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636212
+     ],
+     [
+      636213
+     ],
+     [
+      636211
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636216,
+    "source_prefix": "8.— For the price of food or",
+    "label": "8",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636216
+     ],
+     [
+      636214
+     ],
+     [
+      636215
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 636203,
+    "kind": "part",
+    "label": "IV",
+    "heading": "One year",
+    "parent_block_id": 636179,
+    "apparatus": [
+     "1[",
+     "]"
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636199,
+   636200,
+   636201,
+   636202,
+   636207
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 16,
+  "match_text": "2 Clause (2) omitted by the Federal Laws (Revision and Declaration) Act, 1951 (26 of 1951), s.3 and Second Sch.",
+  "before_text": "2 Clause (2) omitted by the Federal Laws (Revision and Declaration) Act, 1951 (26 of 1951), s.3 and Second Sch.",
+  "after_text": "2 Clause (2) omitted by the Federal Laws (Revision and Declaration) Act, 1951 (26 of 1951), s.3 and Second Sch.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p16.png",
+  "render_sha256": "aa0e5efc791e444f1ef5d5996aba699285edfe578f288b78c89364ef4b2b6934",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 16: Articles 9–11A (4 rows) as printed: each row's description, period and starting point read from the cells level with its number; 7 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p17.png"
+  ],
+  "additional_render_sha256": [
+   "7bcb4c18f047b42dfed1c5455a2b254a7f2e5f0a2a10a9963ecbc628af37dd95"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636225,
+    "source_prefix": "9.— For the price of lodging.",
+    "label": "9",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636225
+     ],
+     [
+      636227
+     ],
+     [
+      636226
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636228,
+    "source_prefix": "10.—To enforce a right of pre-",
+    "label": "10",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636228
+     ],
+     [
+      636230
+     ],
+     [
+      636229
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636232,
+    "source_prefix": "11.—By a person, against whom",
+    "label": "11",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636232,
+      636233
+     ],
+     [
+      636235
+     ],
+     [
+      636231
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636238,
+    "source_prefix": "11A.—By a person against whom",
+    "label": "11A",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636238,
+      636246
+     ],
+     [
+      636237
+     ],
+     [
+      636236
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636219,
+   636220,
+   636221,
+   636222,
+   636223,
+   636224,
+   636234
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 17,
+  "match_text": "1Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "before_text": "1Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "after_text": "1Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p17.png",
+  "render_sha256": "7bcb4c18f047b42dfed1c5455a2b254a7f2e5f0a2a10a9963ecbc628af37dd95",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 17: Articles 12–12 (1 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p18.png"
+  ],
+  "additional_render_sha256": [
+   "649232e6f6975c50a4773e304be1f2ca9b1b7187fc6de15669e85d4c52aff022"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636249,
+    "source_prefix": "12.—",
+    "label": "12",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636249,
+      636251,
+      636252,
+      636253,
+      636261,
+      636262,
+      636263
+     ],
+     [
+      636248
+     ],
+     [
+      636250
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636241,
+   636242,
+   636243,
+   636244,
+   636245,
+   636247
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 18,
+  "match_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”",
+  "before_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”",
+  "after_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p18.png",
+  "render_sha256": "649232e6f6975c50a4773e304be1f2ca9b1b7187fc6de15669e85d4c52aff022",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 18: Articles 13–15 (3 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636266,
+    "source_prefix": "13.—To alter or set aside a",
+    "label": "13",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636266
+     ],
+     [
+      636267
+     ],
+     [
+      636265
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636269,
+    "source_prefix": "14.—To set aside any act or order",
+    "label": "14",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636269
+     ],
+     [
+      636270
+     ],
+     [
+      636268
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636273,
+    "source_prefix": "15.—Against Government to set",
+    "label": "15",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636273
+     ],
+     [
+      636271
+     ],
+     [
+      636272
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636256,
+   636257,
+   636258,
+   636259,
+   636260,
+   636264
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 19,
+  "match_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”",
+  "before_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”",
+  "after_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p19.png",
+  "render_sha256": "ff5df3b6092ef035d88911f7efbfe61c10667c06bf173fd365b16bd42b44f222",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 19: Articles 16–22 (7 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636283,
+    "source_prefix": "16.—Against",
+    "label": "16",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636283
+     ],
+     [
+      636284
+     ],
+     [
+      636282
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636286,
+    "source_prefix": "17.—Against",
+    "label": "17",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636286
+     ],
+     [
+      636287
+     ],
+     [
+      636285
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636289,
+    "source_prefix": "18.—Like suit for compensation",
+    "label": "18",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636289
+     ],
+     [
+      636290
+     ],
+     [
+      636288
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636292,
+    "source_prefix": "19.—For compensation for false",
+    "label": "19",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636292
+     ],
+     [
+      636293
+     ],
+     [
+      636291
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636295,
+    "source_prefix": "20.—By executors, administrators",
+    "label": "20",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636295
+     ],
+     [
+      636296
+     ],
+     [
+      636294
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636298,
+    "source_prefix": "21.—By executors, administrators",
+    "label": "21",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636298
+     ],
+     [
+      636299
+     ],
+     [
+      636297
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636302,
+    "source_prefix": "22.—For compensation for any",
+    "label": "22",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636302
+     ],
+     [
+      636301
+     ],
+     [
+      636300
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636276,
+   636277,
+   636278,
+   636279,
+   636280,
+   636281
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 20,
+  "match_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "before_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "after_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p20.png",
+  "render_sha256": "26cd1d0a57d0da06cc69a648d47ed4563e522419acfe24ecc6b44ca53e5878ff",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 20: Articles 23–31 (9 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636311,
+    "source_prefix": "23.—For compensation for a",
+    "label": "23",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636311
+     ],
+     [
+      636313
+     ],
+     [
+      636312
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636314,
+    "source_prefix": "24.—For compensation for libel.",
+    "label": "24",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636314
+     ],
+     [
+      636315
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636316,
+    "source_prefix": "25.—For compensation for",
+    "label": "25",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636316
+     ],
+     [
+      636318
+     ],
+     [
+      636317
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636320,
+    "source_prefix": "26.—For compensation for loss of",
+    "label": "26",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636320
+     ],
+     [
+      636321
+     ],
+     [
+      636319
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636323,
+    "source_prefix": "27.—For",
+    "label": "27",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636323
+     ],
+     [
+      636324
+     ],
+     [
+      636322
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636326,
+    "source_prefix": "28.—For compensation for and",
+    "label": "28",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636326
+     ],
+     [
+      636327
+     ],
+     [
+      636325
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636329,
+    "source_prefix": "29.—For",
+    "label": "29",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636329
+     ],
+     [
+      636330
+     ],
+     [
+      636328
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636332,
+    "source_prefix": "30.—Against",
+    "label": "30",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636332
+     ],
+     [
+      636333
+     ],
+     [
+      636331
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636336,
+    "source_prefix": "31.—Against",
+    "label": "31",
+    "kind": "article",
+    "parent_block_id": 636203,
+    "cells": [
+     [
+      636336
+     ],
+     [
+      636334
+     ],
+     [
+      636335
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636305,
+   636306,
+   636307,
+   636308,
+   636309,
+   636310
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 21,
+  "match_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "before_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "after_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p21.png",
+  "render_sha256": "98f3d618024494651e713134dbeae7af4dd3bd5f38bd9693146c1729163493c6",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 21: Articles 32–39 (8 rows) as printed: each row's description, period and starting point read from the cells level with its number; headings part V (Two years.), part VI (Three years.); 3 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636344,
+    "source_prefix": "32.—Against one who having a",
+    "label": "32",
+    "kind": "article",
+    "parent_block_id": 636342,
+    "cells": [
+     [
+      636344
+     ],
+     [
+      636343
+     ],
+     [
+      636345
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636347,
+    "source_prefix": "33.—Under",
+    "label": "33",
+    "kind": "article",
+    "parent_block_id": 636342,
+    "cells": [
+     [
+      636347
+     ],
+     [
+      636346
+     ],
+     [
+      636348
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636351,
+    "source_prefix": "34.—Under the same Act against",
+    "label": "34",
+    "kind": "article",
+    "parent_block_id": 636342,
+    "cells": [
+     [
+      636351
+     ],
+     [
+      636349
+     ],
+     [
+      636350
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636354,
+    "source_prefix": "35.—Under the same Act against",
+    "label": "35",
+    "kind": "article",
+    "parent_block_id": 636342,
+    "cells": [
+     [
+      636354
+     ],
+     [
+      636352
+     ],
+     [
+      636353
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636356,
+    "source_prefix": "36.—For compensation for any",
+    "label": "36",
+    "kind": "article",
+    "parent_block_id": 636342,
+    "cells": [
+     [
+      636356
+     ],
+     [
+      636355
+     ],
+     [
+      636358
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636361,
+    "source_prefix": "37.—For",
+    "label": "37",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636361
+     ],
+     [
+      636359
+     ],
+     [
+      636360
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636364,
+    "source_prefix": "38.—For",
+    "label": "38",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636364
+     ],
+     [
+      636362
+     ],
+     [
+      636363
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636367,
+    "source_prefix": "39.—For",
+    "label": "39",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636367
+     ],
+     [
+      636366
+     ],
+     [
+      636365
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 636342,
+    "kind": "part",
+    "label": "V",
+    "heading": "Two years.",
+    "parent_block_id": 636179,
+    "apparatus": [
+     "run."
+    ]
+   },
+   {
+    "source_block_id": 636357,
+    "kind": "part",
+    "label": "VI",
+    "heading": "Three years.",
+    "parent_block_id": 636179,
+    "apparatus": []
+   }
+  ],
+  "source_apparatus_blocks": [
+   636339,
+   636340,
+   636341
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 22,
+  "match_text": "2 Subs. by the Repealing and Amending Act, 1930 (8 of 1930), s.2 and First Sch., for “Indian Succession Act, 1865, section 320 or section 321, or",
+  "before_text": "2 Subs. by the Repealing and Amending Act, 1930 (8 of 1930), s.2 and First Sch., for “Indian Succession Act, 1865, section 320 or section 321, or",
+  "after_text": "2 Subs. by the Repealing and Amending Act, 1930 (8 of 1930), s.2 and First Sch., for “Indian Succession Act, 1865, section 320 or section 321, or",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p22.png",
+  "render_sha256": "21de75080b62e78602707b8ddcd10a0e87d0d4ab34d219f0af892153cef73a11",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 22: Articles 40–44 (5 rows) as printed: each row's description, period and starting point read from the cells level with its number; 9 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636376,
+    "source_prefix": "40. —For",
+    "label": "40",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636376
+     ],
+     [
+      636378
+     ],
+     [
+      636377
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636379,
+    "source_prefix": "41. —To restrain waste",
+    "label": "41",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636379
+     ],
+     [
+      636381
+     ],
+     [
+      636380
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636384,
+    "source_prefix": "42.—For compensation for injury",
+    "label": "42",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636384
+     ],
+     [
+      636383
+     ],
+     [
+      636382
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636385,
+    "source_prefix": "43. —Under the 2[Succession Act,",
+    "label": "43",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636385
+     ],
+     [
+      636386
+     ],
+     [
+      636387
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636389,
+    "source_prefix": "44. —By a ward who has attained",
+    "label": "44",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636389
+     ],
+     [
+      636390
+     ],
+     [
+      636388
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636370,
+   636371,
+   636372,
+   636373,
+   636374,
+   636375,
+   636391,
+   636392,
+   636393
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 23,
+  "match_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "before_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "after_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p23.png",
+  "render_sha256": "12cd299c27227dadb25800bac5f97abaf91677f68e13b2cedcc85957a172b577",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 23: Articles 47–48B (4 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636403,
+    "source_prefix": "47.—By any person bound by an",
+    "label": "47",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636403
+     ],
+     [
+      636404
+     ],
+     [
+      636402
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636406,
+    "source_prefix": "48.—For",
+    "label": "48",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636406
+     ],
+     [
+      636407
+     ],
+     [
+      636405
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636409,
+    "source_prefix": "3[48A.—To",
+    "label": "48A",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636409
+     ],
+     [
+      636410
+     ],
+     [
+      636408
+     ]
+    ],
+    "marker": "3["
+   },
+   {
+    "source_block_id": 636413,
+    "source_prefix": "3[48B.—To set aside sale of",
+    "label": "48B",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636413
+     ],
+     [
+      636411
+     ],
+     [
+      636412
+     ]
+    ],
+    "marker": "3["
+   }
+  ],
+  "source_apparatus_blocks": [
+   636396,
+   636397,
+   636398,
+   636399,
+   636400,
+   636401
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 24,
+  "match_text": "2 For period of limitation for these and certain other suits in the Province of the Punjab, see the Punjab Loans Limitation Act, 1904 (Punjab 1 of 1904),",
+  "before_text": "2 For period of limitation for these and certain other suits in the Province of the Punjab, see the Punjab Loans Limitation Act, 1904 (Punjab 1 of 1904),",
+  "after_text": "2 For period of limitation for these and certain other suits in the Province of the Punjab, see the Punjab Loans Limitation Act, 1904 (Punjab 1 of 1904),",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p24.png",
+  "render_sha256": "c177e26dae98c176b1bb24895432f2669c0a91d30bdd80f5ecac10d3d336955a",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 24: Articles 49–57 (9 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636423,
+    "source_prefix": "49.—For other specific moveable",
+    "label": "49",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636423
+     ],
+     [
+      636424
+     ],
+     [
+      636422
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636426,
+    "source_prefix": "50.—For the hired of animals,",
+    "label": "50",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636426
+     ],
+     [
+      636427
+     ],
+     [
+      636425
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636429,
+    "source_prefix": "51.—For the balance of money",
+    "label": "51",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636429
+     ],
+     [
+      636430
+     ],
+     [
+      636428
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636432,
+    "source_prefix": "252.—For the price of goods sold",
+    "label": "52",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636432
+     ],
+     [
+      636433
+     ],
+     [
+      636431
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636435,
+    "source_prefix": "253.—For the price of goods sold",
+    "label": "53",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636435
+     ],
+     [
+      636436
+     ],
+     [
+      636434
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636445,
+    "source_prefix": "54. —For the price of goods sold",
+    "label": "54",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636445
+     ],
+     [
+      636438
+     ],
+     [
+      636437
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636445,
+    "source_prefix": "55. —For the price of trees",
+    "label": "55",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636445
+     ],
+     [
+      636440
+     ],
+     [
+      636439
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636445,
+    "source_prefix": "56. —For the price of work done",
+    "label": "56",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636445
+     ],
+     [
+      636442
+     ],
+     [
+      636441
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636445,
+    "source_prefix": "257.—For",
+    "label": "57",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636445
+     ],
+     [
+      636444
+     ],
+     [
+      636443
+     ]
+    ],
+    "marker": "2"
+   }
+  ],
+  "source_apparatus_blocks": [
+   636416,
+   636417,
+   636418,
+   636419,
+   636420,
+   636421
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 25,
+  "match_text": "3 Articles 64A ins. by the Civil Procedure and Limitation (Amdt.) Ordinance, 1961 (9 of 1961), s.3.",
+  "before_text": "3 Articles 64A ins. by the Civil Procedure and Limitation (Amdt.) Ordinance, 1961 (9 of 1961), s.3.",
+  "after_text": "3 Articles 64A ins. by the Civil Procedure and Limitation (Amdt.) Ordinance, 1961 (9 of 1961), s.3.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p25.png",
+  "render_sha256": "4f52c2d987a025b45c65d24e226b2bba2f30bd3c767913565d560d2b4c6ae7d0",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 25: Articles 58–64A (8 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636462,
+    "source_prefix": "58.—Like suit when the lender",
+    "label": "58",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636462
+     ],
+     [
+      636454
+     ],
+     [
+      636455
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636462,
+    "source_prefix": "259.—For money lent under an",
+    "label": "59",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636462
+     ],
+     [
+      636456
+     ],
+     [
+      636457
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636462,
+    "source_prefix": "60.—For money deposited under",
+    "label": "60",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636462
+     ],
+     [
+      636458
+     ],
+     [
+      636459
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636462,
+    "source_prefix": "261.—For money payable to the",
+    "label": "61",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636462
+     ],
+     [
+      636461
+     ],
+     [
+      636460
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636462,
+    "source_prefix": "62.—For money payable by the",
+    "label": "62",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636462
+     ],
+     [
+      636463
+     ],
+     [
+      636464
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636467,
+    "source_prefix": "263.—For money payable for",
+    "label": "63",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636467
+     ],
+     [
+      636465
+     ],
+     [
+      636466
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636467,
+    "source_prefix": "264.—For money payable to the",
+    "label": "64",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636467
+     ],
+     [
+      636468
+     ],
+     [
+      636469
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636472,
+    "source_prefix": "3[64A.—Under Order XXXVII of",
+    "label": "64A",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636472
+     ],
+     [
+      636470
+     ],
+     [
+      636471
+     ]
+    ],
+    "marker": "3["
+   }
+  ],
+  "source_apparatus_blocks": [
+   636448,
+   636449,
+   636450,
+   636451,
+   636452,
+   636453
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 26,
+  "match_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "before_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "after_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p26.png",
+  "render_sha256": "30a0b08a56753dfa372a4c44325dca33f9b310f3b5d5f7e94eae354c40165276",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 26: Articles 65–73 (9 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636483,
+    "source_prefix": "65.—For compensation for breach",
+    "label": "65",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636483
+     ],
+     [
+      636482
+     ],
+     [
+      636481
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636486,
+    "source_prefix": "266.—On a single bond, where a",
+    "label": "66",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636486
+     ],
+     [
+      636485
+     ],
+     [
+      636484
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636489,
+    "source_prefix": "267.—On a single bond, where no",
+    "label": "67",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636489
+     ],
+     [
+      636488
+     ],
+     [
+      636487
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636492,
+    "source_prefix": "268.—On a bond subject to a",
+    "label": "68",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636492
+     ],
+     [
+      636490
+     ],
+     [
+      636491
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636495,
+    "source_prefix": "269.—On a bill of exchange or",
+    "label": "69",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636495
+     ],
+     [
+      636493
+     ],
+     [
+      636494
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636498,
+    "source_prefix": "270.—On a bill of exchange",
+    "label": "70",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636498
+     ],
+     [
+      636497
+     ],
+     [
+      636496
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636501,
+    "source_prefix": "271.—On a bill of exchange",
+    "label": "71",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636501
+     ],
+     [
+      636499
+     ],
+     [
+      636500
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636503,
+    "source_prefix": "72. —On a bill of exchange or",
+    "label": "72",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636503
+     ],
+     [
+      636504
+     ],
+     [
+      636502
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636507,
+    "source_prefix": "73. —On a bill of exchange or",
+    "label": "73",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636507
+     ],
+     [
+      636505
+     ],
+     [
+      636506
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636475,
+   636476,
+   636477,
+   636478,
+   636479,
+   636480
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 27,
+  "match_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "before_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "after_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p27.png",
+  "render_sha256": "031e2e787a25dc2030ffabb0d97e77c7d95b27a35ab3282e7069f994eeb8dd40",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 27: Articles 74–81 (8 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636516,
+    "source_prefix": "74.—On a promissory note or",
+    "label": "74",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636516
+     ],
+     [
+      636518
+     ],
+     [
+      636517
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636520,
+    "source_prefix": "75.—On a promissory note or",
+    "label": "75",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636520
+     ],
+     [
+      636521
+     ],
+     [
+      636519
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636523,
+    "source_prefix": "276.—On a promissory note given",
+    "label": "76",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636523
+     ],
+     [
+      636524
+     ],
+     [
+      636522
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636526,
+    "source_prefix": "277.—On a dishonoured foreign",
+    "label": "77",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636526
+     ],
+     [
+      636527
+     ],
+     [
+      636525
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636529,
+    "source_prefix": "278.—By the payee against the",
+    "label": "78",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636529
+     ],
+     [
+      636530
+     ],
+     [
+      636528
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636532,
+    "source_prefix": "279.—By the acceptor of an",
+    "label": "79",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636532
+     ],
+     [
+      636533
+     ],
+     [
+      636531
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636535,
+    "source_prefix": "280.-Suit on a bill of exchange,",
+    "label": "80",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636535
+     ],
+     [
+      636536
+     ],
+     [
+      636534
+     ]
+    ],
+    "marker": "2"
+   },
+   {
+    "source_block_id": 636539,
+    "source_prefix": "81.—By a surety against .. the",
+    "label": "81",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636539
+     ],
+     [
+      636538
+     ],
+     [
+      636537
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636510,
+   636511,
+   636512,
+   636513,
+   636514,
+   636515
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 28,
+  "match_text": "2 Subs. for the original entry, by s. 122 of the Insurance Act, 1938 ( 4 of 1938), as a mended by the Insurance (Amdt.) Act, 1941 (13 of 1941), s. 68.",
+  "before_text": "2 Subs. for the original entry, by s. 122 of the Insurance Act, 1938 ( 4 of 1938), as a mended by the Insurance (Amdt.) Act, 1941 (13 of 1941), s. 68.",
+  "after_text": "2 Subs. for the original entry, by s. 122 of the Insurance Act, 1938 ( 4 of 1938), as a mended by the Insurance (Amdt.) Act, 1941 (13 of 1941), s. 68.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p28.png",
+  "render_sha256": "cce326417e57c68160aa52477bc63037395eeee5cee8cff5a9fc6327d818971d",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 28: Articles 82–88 (7 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636549,
+    "source_prefix": "82. —By a surety against a co-",
+    "label": "82",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636549
+     ],
+     [
+      636548
+     ],
+     [
+      636550
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636552,
+    "source_prefix": "83. —Upon any other contract to",
+    "label": "83",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636552
+     ],
+     [
+      636551
+     ],
+     [
+      636553
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636559,
+    "source_prefix": "84. —By an attorney or vakil for",
+    "label": "84",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636559
+     ],
+     [
+      636554
+     ],
+     [
+      636555
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636559,
+    "source_prefix": "85. —For the balance due on a",
+    "label": "85",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636559
+     ],
+     [
+      636557
+     ],
+     [
+      636556
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636559,
+    "source_prefix": "86. —2[(a)",
+    "label": "86",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636559,
+      {
+       "block": 636565,
+       "text": "when the sum insured is \npayable after proof of the \nloss has been given to or \nreceived by the insurers.]"
+      }
+     ],
+     [
+      636561
+     ],
+     [
+      636558,
+      636560
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636565,
+    "source_prefix": "87. —By the assured to recover",
+    "label": "87",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636565
+     ],
+     [
+      636562
+     ],
+     [
+      636563
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636565,
+    "source_prefix": "88. —Against a factor for an",
+    "label": "88",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636565
+     ],
+     [
+      636564
+     ],
+     [
+      636566
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636542,
+   636543,
+   636544,
+   636545,
+   636546,
+   636547
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 29,
+  "match_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "before_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "after_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p29.png",
+  "render_sha256": "e929da3c3bd1d52b33fd3a649cc91e806a3f784ecb064e760a26f620d3b4701b",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 29: Articles 89–97 (9 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636576,
+    "source_prefix": "89. —By a principal against his",
+    "label": "89",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636576
+     ],
+     [
+      636577
+     ],
+     [
+      636575
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636579,
+    "source_prefix": "90. —Other suits by principals",
+    "label": "90",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636579
+     ],
+     [
+      636578
+     ],
+     [
+      636580
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636582,
+    "source_prefix": "91. —To cancel or set aside an",
+    "label": "91",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636582
+     ],
+     [
+      636583
+     ],
+     [
+      636581
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636585,
+    "source_prefix": "92. —To declare the forgery of an",
+    "label": "92",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636585
+     ],
+     [
+      636584
+     ],
+     [
+      636586
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636588,
+    "source_prefix": "93. —To declare the forgery of an",
+    "label": "93",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636588
+     ],
+     [
+      636589
+     ],
+     [
+      636587
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636592,
+    "source_prefix": "94. —For property which the",
+    "label": "94",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636592
+     ],
+     [
+      636590
+     ],
+     [
+      636591
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636594,
+    "source_prefix": "95. —To",
+    "label": "95",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636594
+     ],
+     [
+      636595
+     ],
+     [
+      636593
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636597,
+    "source_prefix": "96. —For relief on the ground of",
+    "label": "96",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636597
+     ],
+     [
+      636596
+     ],
+     [
+      636598
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636601,
+    "source_prefix": "97. —For money paid upon an",
+    "label": "97",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636601
+     ],
+     [
+      636599
+     ],
+     [
+      636600
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636569,
+   636570,
+   636571,
+   636572,
+   636573,
+   636574
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 30,
+  "match_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "before_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "after_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p30.png",
+  "render_sha256": "473db561198559dfc97cf87c14fcc590f8786ff301987b397a5aed0c8e2aa7f9",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 30: Articles 98–103 (6 rows) as printed: each row's description, period and starting point read from the cells level with its number; 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636611,
+    "source_prefix": "98.—To make good out of the",
+    "label": "98",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636611
+     ],
+     [
+      636612
+     ],
+     [
+      636610
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636614,
+    "source_prefix": "99.—For contribution by a party",
+    "label": "99",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636614
+     ],
+     [
+      636615
+     ],
+     [
+      636613
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636617,
+    "source_prefix": "100.—By a co-trustee to enforce",
+    "label": "100",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636617
+     ],
+     [
+      636618
+     ],
+     [
+      636616
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636619,
+    "source_prefix": "101.—For a seaman’s wages.",
+    "label": "101",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636619
+     ],
+     [
+      636620
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636622,
+    "source_prefix": "102.—For wages not other wise",
+    "label": "102",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636622
+     ],
+     [
+      636623
+     ],
+     [
+      636621
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636625,
+    "source_prefix": "103.— By a 2[Muslim] for",
+    "label": "103",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636625
+     ],
+     [
+      636624
+     ],
+     [
+      636626
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636604,
+   636605,
+   636606,
+   636607,
+   636608,
+   636609
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 31,
+  "match_text": "2Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "before_text": "2Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "after_text": "2Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p31.png",
+  "render_sha256": "237204e117ea88acd2f5ee9752b61c1aa51573750693b9657bd4e7903b5ace20",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 31: Articles 104–112 (9 rows) as printed: each row's description, period and starting point read from the cells level with its number; 5 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636635,
+    "source_prefix": "104. —By",
+    "label": "104",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636635
+     ],
+     [
+      {
+       "block": 636634,
+       "text": "2[Three years]"
+      }
+     ],
+     [
+      636636
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636641,
+    "source_prefix": "105. —By a mortgagor after the",
+    "label": "105",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636641
+     ],
+     [
+      636638
+     ],
+     [
+      636637
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636641,
+    "source_prefix": "106. —For an account and a share",
+    "label": "106",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636641
+     ],
+     [
+      636640
+     ],
+     [
+      636639
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636644,
+    "source_prefix": "107. —By the manager of a joint",
+    "label": "107",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636644
+     ],
+     [
+      636643
+     ],
+     [
+      636642
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636647,
+    "source_prefix": "108. —By a lessor for the value of",
+    "label": "108",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636647
+     ],
+     [
+      636646
+     ],
+     [
+      636645
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636647,
+    "source_prefix": "109. —For",
+    "label": "109",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636647
+     ],
+     [
+      636649
+     ],
+     [
+      636648
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636650,
+    "source_prefix": "110. —For arrears of rent .. 111.—",
+    "label": "110",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636650
+     ],
+     [
+      636651
+     ],
+     [
+      636652
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636650,
+    "source_prefix": "111.—",
+    "label": "111",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636650,
+      636653,
+      636654
+     ],
+     [
+      636655
+     ],
+     [
+      {
+       "block": 636657,
+       "text": "The time fixed for completing the \nsale, or (where the title is accepted \nafter \nthe \ntime \nfixed \nfor \ncompletion) \nthe \ndate \nof \nthe \nacceptance."
+      }
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636658,
+    "source_prefix": "112.—For a call by a company",
+    "label": "112",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636658
+     ],
+     [
+      636656
+     ],
+     [
+      {
+       "block": 636657,
+       "text": "When the call is payable."
+      }
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636629,
+   636630,
+   636631,
+   636632,
+   636633
+  ],
+  "source_reviewed_grid_apparatus": [
+   {
+    "block": 636634,
+    "text": "years—contd."
+   }
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 32,
+  "match_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "before_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "after_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p32.png",
+  "render_sha256": "49e1e002098c197b818e08c84e7eacf3710b7d4f54c3ca3e503bee151f8b480d",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 32: Articles 113–121 (9 rows) as printed: each row's description, period and starting point read from the cells level with its number; headings part VII (Six years.), part VIII (Twelve years.); 5 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p33.png"
+  ],
+  "additional_render_sha256": [
+   "21966b624111c4426e83a950362563fda2b5e6d1c997968e6e2b870c0d5a3e94"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636666,
+    "source_prefix": "113.—For specific performance of a",
+    "label": "113",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636666
+     ],
+     [
+      636668
+     ],
+     [
+      636667
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636669,
+    "source_prefix": "114.—For",
+    "label": "114",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636669
+     ],
+     [
+      636671
+     ],
+     [
+      636670
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636672,
+    "source_prefix": "115.—For",
+    "label": "115",
+    "kind": "article",
+    "parent_block_id": 636357,
+    "cells": [
+     [
+      636672
+     ],
+     [
+      636674
+     ],
+     [
+      636673
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636676,
+    "source_prefix": "116.—For",
+    "label": "116",
+    "kind": "article",
+    "parent_block_id": 636675,
+    "cells": [
+     [
+      636676
+     ],
+     [
+      636678
+     ],
+     [
+      636677
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636680,
+    "source_prefix": "117.—Upon a foreign judgment as",
+    "label": "117",
+    "kind": "article",
+    "parent_block_id": 636675,
+    "cells": [
+     [
+      636680
+     ],
+     [
+      636681
+     ],
+     [
+      636679
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636683,
+    "source_prefix": "118.—To obtain a declaration   that",
+    "label": "118",
+    "kind": "article",
+    "parent_block_id": 636675,
+    "cells": [
+     [
+      636683
+     ],
+     [
+      636684
+     ],
+     [
+      636682
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636685,
+    "source_prefix": "119.—To obtain a declaration   that",
+    "label": "119",
+    "kind": "article",
+    "parent_block_id": 636675,
+    "cells": [
+     [
+      636685
+     ],
+     [
+      636687
+     ],
+     [
+      636686
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636690,
+    "source_prefix": "120.—Suit for which no period of",
+    "label": "120",
+    "kind": "article",
+    "parent_block_id": 636675,
+    "cells": [
+     [
+      636690
+     ],
+     [
+      636689
+     ],
+     [
+      636688
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636694,
+    "source_prefix": "121.—To",
+    "label": "121",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636694,
+      636702
+     ],
+     [
+      636692,
+      636703
+     ],
+     [
+      636693
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 636675,
+    "kind": "part",
+    "label": "VII",
+    "heading": "Six years.",
+    "parent_block_id": 636179,
+    "apparatus": []
+   },
+   {
+    "source_block_id": 636691,
+    "kind": "part",
+    "label": "VIII",
+    "heading": "Twelve years.",
+    "parent_block_id": 636179,
+    "apparatus": []
+   }
+  ],
+  "source_apparatus_blocks": [
+   636661,
+   636662,
+   636663,
+   636664,
+   636665
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 33,
+  "match_text": "1 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch, (with effect from the 14th October, 1955), for “the",
+  "before_text": "1 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch, (with effect from the 14th October, 1955), for “the",
+  "after_text": "1 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch, (with effect from the 14th October, 1955), for “the",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p33.png",
+  "render_sha256": "21966b624111c4426e83a950362563fda2b5e6d1c997968e6e2b870c0d5a3e94",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 33: Articles 122–125 (4 rows) as printed: each row's description, period and starting point read from the cells level with its number; 5 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636704,
+    "source_prefix": "122.—Upon a judgment obtained",
+    "label": "122",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636704
+     ],
+     [
+      636706
+     ],
+     [
+      636705
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636708,
+    "source_prefix": "123.—For a legacy or for a share",
+    "label": "123",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636708
+     ],
+     [
+      636709
+     ],
+     [
+      636707
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636710,
+    "source_prefix": "124.—For",
+    "label": "124",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636710
+     ],
+     [
+      636712
+     ],
+     [
+      636711
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636715,
+    "source_prefix": "125.—Suit during the life of a",
+    "label": "125",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636715
+     ],
+     [
+      636714
+     ],
+     [
+      636713
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636697,
+   636698,
+   636699,
+   636700,
+   636701
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 34,
+  "match_text": "2 Subs. by the Indian Limitation (Amdt.) Act, 1927 (1 of 1927), s.4 (1), for the original Explanation.",
+  "before_text": "2 Subs. by the Indian Limitation (Amdt.) Act, 1927 (1 of 1927), s.4 (1), for the original Explanation.",
+  "after_text": "2 Subs. by the Indian Limitation (Amdt.) Act, 1927 (1 of 1927), s.4 (1), for the original Explanation.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p34.png",
+  "render_sha256": "ade66fdaafcafb85df286efc67b55dfe4cba3e3b0fe6f545e764bbf14f75fbbd",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 34: Articles 126–132 (7 rows) as printed: each row's description, period and starting point read from the cells level with its number; 5 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p35.png"
+  ],
+  "additional_render_sha256": [
+   "f7c53f2054a3a654ba1f3308d0846bc5597bfdc641ec46b46f288e69026f56a2"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636728,
+    "source_prefix": "126. —By a Hindu governed by",
+    "label": "126",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636728
+     ],
+     [
+      {
+       "block": 636725,
+       "text": "1[Twelve years]"
+      }
+     ],
+     [
+      636724
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636728,
+    "source_prefix": "127. —By a person excluded from",
+    "label": "127",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636728
+     ],
+     [
+      636726
+     ],
+     [
+      636727
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636728,
+    "source_prefix": "128. —By a Hindu for arrears of",
+    "label": "128",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636728
+     ],
+     [
+      636730
+     ],
+     [
+      636729
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636732,
+    "source_prefix": "129.—By",
+    "label": "129",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636732
+     ],
+     [
+      636733
+     ],
+     [
+      636731
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636735,
+    "source_prefix": "130.—For the resumption",
+    "label": "130",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636735
+     ],
+     [
+      636734
+     ],
+     [
+      636736
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636738,
+    "source_prefix": "131.—To establish a periodically",
+    "label": "131",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636738
+     ],
+     [
+      636737
+     ],
+     [
+      636739
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636742,
+    "source_prefix": "132.—To enforce payment of",
+    "label": "132",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636742,
+      636743,
+      636744,
+      636745,
+      636746,
+      636753,
+      636754
+     ],
+     [
+      636740
+     ],
+     [
+      636741
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636719,
+   636720,
+   636721,
+   636722,
+   636723
+  ],
+  "source_reviewed_grid_apparatus": [
+   {
+    "block": 636725,
+    "text": "Twelve \nYears—contd."
+   }
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 35,
+  "match_text": "4 Articles 134A, 134B and 134C, ins. by the Indian Limitation (Amdt.) Act, 1929 (1 of 1929), s.3.",
+  "before_text": "4 Articles 134A, 134B and 134C, ins. by the Indian Limitation (Amdt.) Act, 1929 (1 of 1929), s.3.",
+  "after_text": "4 Articles 134A, 134B and 134C, ins. by the Indian Limitation (Amdt.) Act, 1929 (1 of 1929), s.3.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p35.png",
+  "render_sha256": "f7c53f2054a3a654ba1f3308d0846bc5597bfdc641ec46b46f288e69026f56a2",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 35: Articles 134–134B (3 rows) as printed: each row's description, period and starting point read from the cells level with its number; 9 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636760,
+    "source_prefix": "134.—To recover possession of",
+    "label": "134",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636760
+     ],
+     [
+      636761
+     ],
+     [
+      636759
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636764,
+    "source_prefix": "4[134A.—To set aside   a   transfer",
+    "label": "134A",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636764
+     ],
+     [
+      636763
+     ],
+     [
+      636762
+     ]
+    ],
+    "marker": "4["
+   },
+   {
+    "source_block_id": 636767,
+    "source_prefix": "134B.—By",
+    "label": "134B",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636767
+     ],
+     [
+      636765
+     ],
+     [
+      636766
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636768,
+   636749,
+   636750,
+   636751,
+   636752,
+   636755,
+   636756,
+   636757,
+   636758
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 36,
+  "match_text": "2 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s. 3 and 2nd Sch., for “not established by Royal Charterl” (with effect from",
+  "before_text": "2 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s. 3 and 2nd Sch., for “not established by Royal Charterl” (with effect from",
+  "after_text": "2 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s. 3 and 2nd Sch., for “not established by Royal Charterl” (with effect from",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p36.png",
+  "render_sha256": "bab4b0a74a8458273631967a0f1dc8212691da12c5940cb42ab7b0e1c4bc78b8",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 36: Articles 134C–139 (6 rows) as printed: each row's description, period and starting point read from the cells level with its number; 5 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636778,
+    "source_prefix": "134C.—By",
+    "label": "134C",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636778
+     ],
+     [
+      636776
+     ],
+     [
+      636775
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636778,
+    "source_prefix": "135.—Suit instituted in a Court",
+    "label": "135",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636778
+     ],
+     [
+      636779
+     ],
+     [
+      636777
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636781,
+    "source_prefix": "136.—By a purchaser at a private",
+    "label": "136",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636781
+     ],
+     [
+      636782
+     ],
+     [
+      636780
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636784,
+    "source_prefix": "137.—Like suit by a purchaser at",
+    "label": "137",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636784
+     ],
+     [
+      636785
+     ],
+     [
+      636783
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636787,
+    "source_prefix": "138.—Like suit by a   purchaser at",
+    "label": "138",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636787
+     ],
+     [
+      636788
+     ],
+     [
+      636786
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636791,
+    "source_prefix": "139.—By a landlord to recover",
+    "label": "139",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636791
+     ],
+     [
+      636790
+     ],
+     [
+      636789
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636770,
+   636771,
+   636772,
+   636773,
+   636774
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 37,
+  "match_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "before_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "after_text": "1 Subs. by the Repealing and Amending Act, 1923 (11 of 1923), s.2 and First Sch., for “Ditto”.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p37.png",
+  "render_sha256": "30efcfbbed89eb671c51aeda0238c9e88b80d6bdc3444ed705607331148f34d2",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 37: Articles 140–145 (5 rows) as printed: each row's description, period and starting point read from the cells level with its number; headings part IX (Thirty years.); 7 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p38.png"
+  ],
+  "additional_render_sha256": [
+   "460d8e0df548f9c2f61939ed54a1bea4604128270f99017609a945f94cf9147b"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636801,
+    "source_prefix": "140. — By a remainderman, a",
+    "label": "140",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636801
+     ],
+     [
+      636800
+     ],
+     [
+      636799
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636803,
+    "source_prefix": "141. — Like suits by a Hindu or",
+    "label": "141",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636803
+     ],
+     [
+      636802
+     ],
+     [
+      636804
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636805,
+    "source_prefix": "142. —",
+    "label": "142",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636805
+     ],
+     [
+      636806
+     ],
+     [
+      636807
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636811,
+    "source_prefix": "143. —Like",
+    "label": "143",
+    "kind": "article",
+    "parent_block_id": 636691,
+    "cells": [
+     [
+      636811
+     ],
+     [
+      636809
+     ],
+     [
+      636808
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636816,
+    "source_prefix": "145.—Against a depositary or",
+    "label": "145",
+    "kind": "article",
+    "parent_block_id": 636813,
+    "cells": [
+     [
+      636816,
+      636824
+     ],
+     [
+      636814
+     ],
+     [
+      636815
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 636813,
+    "kind": "part",
+    "label": "IX",
+    "heading": "Thirty years.",
+    "parent_block_id": 636179,
+    "apparatus": []
+   }
+  ],
+  "source_apparatus_blocks": [
+   636794,
+   636795,
+   636796,
+   636797,
+   636798,
+   636810,
+   636812
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 38,
+  "match_text": "1 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch. for “Court established by Royal Charter” (with effect from",
+  "before_text": "1 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch. for “Court established by Royal Charter” (with effect from",
+  "after_text": "1 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch. for “Court established by Royal Charter” (with effect from",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p38.png",
+  "render_sha256": "460d8e0df548f9c2f61939ed54a1bea4604128270f99017609a945f94cf9147b",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 38: Articles 146–148 (4 rows) as printed: each row's description, period and starting point read from the cells level with its number; headings part X (Sixty years.); 6 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p39.png"
+  ],
+  "additional_render_sha256": [
+   "2a97422b01b7ba8dd071357cf9cb40352bfd042e1e71fda0f8b7acc2081ab968"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636827,
+    "source_prefix": "146.— Before a 1[High Court] in",
+    "label": "146",
+    "kind": "article",
+    "parent_block_id": 636813,
+    "cells": [
+     [
+      636827
+     ],
+     [
+      636828
+     ],
+     [
+      636826
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636830,
+    "source_prefix": "146A.—By or on behalf of any",
+    "label": "146A",
+    "kind": "article",
+    "parent_block_id": 636813,
+    "cells": [
+     [
+      636830
+     ],
+     [
+      636831
+     ],
+     [
+      636829
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636834,
+    "source_prefix": "147.— By a mortgagor for",
+    "label": "147",
+    "kind": "article",
+    "parent_block_id": 636832,
+    "cells": [
+     [
+      636834
+     ],
+     [
+      636836
+     ],
+     [
+      636835
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636839,
+    "source_prefix": "148.— Against a mortgagee to",
+    "label": "148",
+    "kind": "article",
+    "parent_block_id": 636832,
+    "cells": [
+     [
+      636839
+     ],
+     [
+      636837
+     ],
+     [
+      636838,
+      636840,
+      636847
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 636832,
+    "kind": "part",
+    "label": "X",
+    "heading": "Sixty years.",
+    "parent_block_id": 636179,
+    "apparatus": [],
+    "continued_block_id": 636833
+   }
+  ],
+  "source_apparatus_blocks": [
+   636819,
+   636820,
+   636821,
+   636822,
+   636823,
+   636825
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 39,
+  "match_text": "1 The original words “Any suit by or on behalf of the Secretary of State for India in Council,” have successively been amended by A.O., 1937, and",
+  "before_text": "1 The original words “Any suit by or on behalf of the Secretary of State for India in Council,” have successively been amended by A.O., 1937, and",
+  "after_text": "1 The original words “Any suit by or on behalf of the Secretary of State for India in Council,” have successively been amended by A.O., 1937, and",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p39.png",
+  "render_sha256": "2a97422b01b7ba8dd071357cf9cb40352bfd042e1e71fda0f8b7acc2081ab968",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 39: Articles 149–150 (2 rows) as printed: each row's description, period and starting point read from the cells level with its number; headings division SECOND DIVISION (APPEALS); 7 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636851,
+    "source_prefix": "149.—1[Any suit by or on behalf",
+    "label": "149",
+    "kind": "article",
+    "parent_block_id": 636832,
+    "cells": [
+     [
+      636851
+     ],
+     [
+      636849
+     ],
+     [
+      636850
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636855,
+    "source_prefix": "150.—",
+    "label": "150",
+    "kind": "article",
+    "parent_block_id": 636852,
+    "cells": [
+     [
+      636855
+     ],
+     [
+      636854
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 636852,
+    "kind": "division",
+    "label": "SECOND DIVISION",
+    "heading": "APPEALS",
+    "parent_block_id": 636177,
+    "apparatus": []
+   }
+  ],
+  "source_apparatus_blocks": [
+   636856,
+   636843,
+   636844,
+   636845,
+   636846,
+   636848,
+   636853
+  ],
+  "source_reviewed_grid_apparatus": [
+   {
+    "block": 636855,
+    "text": "run."
+   }
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 40,
+  "match_text": "2 The original words “any of the High Courts of Judicature at Fort William, Madras and Bombay or the Chief Court of the Punjab or the Chief Court of",
+  "before_text": "2 The original words “any of the High Courts of Judicature at Fort William, Madras and Bombay or the Chief Court of the Punjab or the Chief Court of",
+  "after_text": "2 The original words “any of the High Courts of Judicature at Fort William, Madras and Bombay or the Chief Court of the Punjab or the Chief Court of",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p40.png",
+  "render_sha256": "0fb32cf3686cef82b5fe9f63cbb460d7d2019713c2aeda4861f8cc4c9086b422",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 40: Articles 151–155 (5 rows) as printed: each row's description, period and starting point read from the cells level with its number; 5 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636864,
+    "source_prefix": "151.— From a decree or order",
+    "label": "151",
+    "kind": "article",
+    "parent_block_id": 636852,
+    "cells": [
+     [
+      636864
+     ],
+     [
+      636862
+     ],
+     [
+      636863
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636866,
+    "source_prefix": "152.— Under the Code of Civil",
+    "label": "152",
+    "kind": "article",
+    "parent_block_id": 636852,
+    "cells": [
+     [
+      636866
+     ],
+     [
+      636865
+     ],
+     [
+      636867
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636869,
+    "source_prefix": "153.— Under the same Code to",
+    "label": "153",
+    "kind": "article",
+    "parent_block_id": 636852,
+    "cells": [
+     [
+      636869
+     ],
+     [
+      636868
+     ],
+     [
+      636870
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636872,
+    "source_prefix": "154.— Under",
+    "label": "154",
+    "kind": "article",
+    "parent_block_id": 636852,
+    "cells": [
+     [
+      636872
+     ],
+     [
+      636871
+     ],
+     [
+      636873
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636876,
+    "source_prefix": "155.— Under the same Code to",
+    "label": "155",
+    "kind": "article",
+    "parent_block_id": 636852,
+    "cells": [
+     [
+      636876
+     ],
+     [
+      636874
+     ],
+     [
+      636875
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636877,
+   636858,
+   636859,
+   636860,
+   636861
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 41,
+  "match_text": "1 Subs. (from the 1st July, 1940) by the Arbitration Act, 1940 (10 of 1940), s. 49 (2) and Fourth Sch., for Art. 158 which was previously amended by the",
+  "before_text": "1 Subs. (from the 1st July, 1940) by the Arbitration Act, 1940 (10 of 1940), s. 49 (2) and Fourth Sch., for Art. 158 which was previously amended by the",
+  "after_text": "1 Subs. (from the 1st July, 1940) by the Arbitration Act, 1940 (10 of 1940), s. 49 (2) and Fourth Sch., for Art. 158 which was previously amended by the",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p41.png",
+  "render_sha256": "9397be296616f2a1526b9d88faacd9afb5fe2436199b0e4b1fed7cc919a99ded",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 41: Articles 156–160 (5 rows) as printed: each row's description, period and starting point read from the cells level with its number; headings division THIRD DIVISION (APPLICATIONS.); 5 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p42.png"
+  ],
+  "additional_render_sha256": [
+   "2995366a721b6b86c6f5847a0936ccf83d0c7bf4515550fd52e5f24e1f30c0ec"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636886,
+    "source_prefix": "156.— Under the Code of Civil",
+    "label": "156",
+    "kind": "article",
+    "parent_block_id": 636852,
+    "cells": [
+     [
+      636886
+     ],
+     [
+      636883,
+      636884
+     ],
+     [
+      636885
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636888,
+    "source_prefix": "157.— Under the Code of",
+    "label": "157",
+    "kind": "article",
+    "parent_block_id": 636852,
+    "cells": [
+     [
+      636888
+     ],
+     [
+      636887
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636892,
+    "source_prefix": "1[158.— Under the Arbitration",
+    "label": "158",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636892
+     ],
+     [
+      636891
+     ]
+    ],
+    "marker": "1["
+   },
+   {
+    "source_block_id": 636895,
+    "source_prefix": "159.— For leave to appear and",
+    "label": "159",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636895
+     ],
+     [
+      636893
+     ],
+     [
+      636894
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636898,
+    "source_prefix": "160.— For an order under the",
+    "label": "160",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636898,
+      {
+       "block": 636904,
+       "text": "rejected in consequence \nof the failure of the \napplicant to appear when \nthe \napplication \nwas \ncalled \non \nfor \nhearing."
+      }
+     ],
+     [
+      636896
+     ],
+     [
+      636897
+     ]
+    ]
+   }
+  ],
+  "source_reviewed_containers": [
+   {
+    "source_block_id": 636889,
+    "kind": "division",
+    "label": "THIRD DIVISION",
+    "heading": "APPLICATIONS.",
+    "parent_block_id": 636177,
+    "apparatus": []
+   }
+  ],
+  "source_apparatus_blocks": [
+   636879,
+   636880,
+   636881,
+   636882,
+   636890
+  ],
+  "source_reviewed_grid_apparatus": [
+   {
+    "block": 636892,
+    "text": "run."
+   }
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 42,
+  "match_text": "4 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch. (with effect from the 14th October, 1955), for “any of *[the",
+  "before_text": "4 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch. (with effect from the 14th October, 1955), for “any of *[the",
+  "after_text": "4 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch. (with effect from the 14th October, 1955), for “any of *[the",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p42.png",
+  "render_sha256": "2995366a721b6b86c6f5847a0936ccf83d0c7bf4515550fd52e5f24e1f30c0ec",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 42: Articles 161–162 (2 rows) as printed: each row's description, period and starting point read from the cells level with its number; 3 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p43.png"
+  ],
+  "additional_render_sha256": [
+   "dfee8a2548afb44782ac8e7f32a91f8e3dd5d57eff63dc0e54b061b2be7e3ae0"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636906,
+    "source_prefix": "161.— For",
+    "label": "161",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636906
+     ],
+     [
+      636905
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636908,
+    "source_prefix": "162.— For",
+    "label": "162",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636908,
+      {
+       "block": 636915,
+       "text": "Court] in the exercise of \nits original jurisdiction."
+      }
+     ],
+     [
+      636907
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636901,
+   636902,
+   636903
+  ],
+  "source_reviewed_grid_apparatus": [
+   {
+    "block": 636904,
+    "text": "run."
+   }
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 43,
+  "match_text": "1 Article 162A as ins. by the Limitation (Amdt.) Ordinance, 1962 (43 of 1962), s.5 has been omitted by the Limitation (Amdt.) Act, 1965, (11 of 1965),",
+  "before_text": "1 Article 162A as ins. by the Limitation (Amdt.) Ordinance, 1962 (43 of 1962), s.5 has been omitted by the Limitation (Amdt.) Act, 1965, (11 of 1965),",
+  "after_text": "1 Article 162A as ins. by the Limitation (Amdt.) Ordinance, 1962 (43 of 1962), s.5 has been omitted by the Limitation (Amdt.) Act, 1965, (11 of 1965),",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p43.png",
+  "render_sha256": "dfee8a2548afb44782ac8e7f32a91f8e3dd5d57eff63dc0e54b061b2be7e3ae0",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 43: Articles 163–165 (3 rows) as printed: each row's description, period and starting point read from the cells level with its number; 7 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636920,
+    "source_prefix": "163. — By a plaintiff, for an",
+    "label": "163",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636920
+     ],
+     [
+      636921
+     ],
+     [
+      636919
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636923,
+    "source_prefix": "164. — By a defendant, for an",
+    "label": "164",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636923
+     ],
+     [
+      636922
+     ],
+     [
+      636924
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636927,
+    "source_prefix": "165. — Under the Code of Civil",
+    "label": "165",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636927
+     ],
+     [
+      636925
+     ],
+     [
+      636926
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636928,
+   636912,
+   636913,
+   636914,
+   636916,
+   636917,
+   636918
+  ],
+  "source_reviewed_grid_apparatus": [
+   {
+    "block": 636915,
+    "text": "run."
+   }
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 44,
+  "match_text": "3 Subs. by the Law Reforms Ordinance, 1972 (12 of 1972), s.2 and Sch., for “an order to set aside an abatement”.",
+  "before_text": "3 Subs. by the Law Reforms Ordinance, 1972 (12 of 1972), s.2 and Sch., for “an order to set aside an abatement”.",
+  "after_text": "3 Subs. by the Law Reforms Ordinance, 1972 (12 of 1972), s.2 and Sch., for “an order to set aside an abatement”.",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p44.png",
+  "render_sha256": "6330a13b981b8caece1cd18b8ad79abcdd73accf7ca1872dfb9b23ac4a942f81",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 44: Articles 166–172 (7 rows) as printed: each row's description, period and starting point read from the cells level with its number; 3 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636933,
+    "source_prefix": "166.—",
+    "label": "166",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636933,
+      636937
+     ],
+     [
+      636934,
+      636935
+     ],
+     [
+      636936
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636939,
+    "source_prefix": "167.—",
+    "label": "167",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636939
+     ],
+     [
+      636938
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636941,
+    "source_prefix": "168.—",
+    "label": "168",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636941
+     ],
+     [
+      636940
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636945,
+    "source_prefix": "169.—",
+    "label": "169",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636945,
+      636944
+     ],
+     [
+      636942,
+      636943
+     ],
+     [
+      {
+       "block": 636949,
+       "text": "The date of the decree in appeal, or, \nwhere notice of the appeal was not duly \nserved, \nwhen \nthe \napplicant \nhas \nknowledge of the decree."
+      }
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636946,
+    "source_prefix": "170.—",
+    "label": "170",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636946,
+      636950
+     ],
+     [
+      636947,
+      636948
+     ],
+     [
+      {
+       "block": 636949,
+       "text": "The date of the decree appealed from."
+      }
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636952,
+    "source_prefix": "171.—",
+    "label": "171",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636952
+     ],
+     [
+      636951
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636954,
+    "source_prefix": "172.—",
+    "label": "172",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636954
+     ],
+     [
+      636953
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636930,
+   636931,
+   636932
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 45,
+  "match_text": "3 Subs. by the Arbitration Act, 1940 (10 of 1940), Fourth Sch., for the original Art. 178 (with effect from the 1st July, 1940).",
+  "before_text": "3 Subs. by the Arbitration Act, 1940 (10 of 1940), Fourth Sch., for the original Art. 178 (with effect from the 1st July, 1940).",
+  "after_text": "3 Subs. by the Arbitration Act, 1940 (10 of 1940), Fourth Sch., for the original Art. 178 (with effect from the 1st July, 1940).",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p45.png",
+  "render_sha256": "13150f526e6e216b9e9f2ffb4cd644d0e5505b0c8d6eb1882a2748d60c6bf790",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 45: Articles 173–178 (6 rows) as printed: each row's description, period and starting point read from the cells level with its number; 4 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636963,
+    "source_prefix": "173.— For",
+    "label": "173",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636963
+     ],
+     [
+      636961
+     ],
+     [
+      636962
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636965,
+    "source_prefix": "174.— For the issue of a notice",
+    "label": "174",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636965
+     ],
+     [
+      636964
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636967,
+    "source_prefix": "175.— For payment of",
+    "label": "175",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636967
+     ],
+     [
+      636966
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636969,
+    "source_prefix": "176.— Under the same Code to",
+    "label": "176",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636969
+     ],
+     [
+      636968
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636971,
+    "source_prefix": "177.— Under the same Code to",
+    "label": "177",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636971
+     ],
+     [
+      636970
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636973,
+    "source_prefix": "3[178.—Under",
+    "label": "178",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636973
+     ],
+     [
+      636972
+     ]
+    ],
+    "marker": "3["
+   }
+  ],
+  "source_apparatus_blocks": [
+   636957,
+   636958,
+   636959,
+   636960
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 46,
+  "match_text": "6 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch. for “Court established by Royal Charter” (with effect from",
+  "before_text": "6 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch. for “Court established by Royal Charter” (with effect from",
+  "after_text": "6 Subs. by the Central Laws (Statute Reform) Ordinance, 1960 (21 of 1960), s.3 and 2nd Sch. for “Court established by Royal Charter” (with effect from",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p46.png",
+  "render_sha256": "8d1c1f698a317b33dae91d0d91c565b45ff7333de31b47ada5f3ba891f6b49bb",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 46: Articles 179–183 (4 rows) as printed: each row's description, period and starting point read from the cells level with its number; 7 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "additional_render": [
+   ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p47.png"
+  ],
+  "additional_render_sha256": [
+   "faee96a459878b88dac504f79c7bdeb7a7667d2afaa8178023ff57db531399ea"
+  ],
+  "source_reviewed_grid_rows": [
+   {
+    "source_block_id": 636982,
+    "source_prefix": "179. — By a person desiring to",
+    "label": "179",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636982
+     ],
+     [
+      636981
+     ],
+     [
+      636980
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636984,
+    "source_prefix": "180. —",
+    "label": "180",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636984
+     ],
+     [
+      636983
+     ],
+     [
+      636985
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636986,
+    "source_prefix": "181. — Applications for which",
+    "label": "181",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636986
+     ],
+     [
+      636987
+     ],
+     [
+      636988
+     ]
+    ]
+   },
+   {
+    "source_block_id": 636994,
+    "source_prefix": "183.— To enforce a judgment,",
+    "label": "183",
+    "kind": "article",
+    "parent_block_id": 636889,
+    "cells": [
+     [
+      636994,
+      {
+       "block": 637000,
+       "text": "order of \n1[the supreme"
+      },
+      {
+       "block": 637000,
+       "text": "Court]."
+      }
+     ],
+     [
+      636992
+     ],
+     [
+      636993,
+      {
+       "block": 637000,
+       "text": "Provided that when the judgment,"
+      },
+      {
+       "block": 637000,
+       "text": "decree or order has been revived, \n \n \nor some   part   of   the   principal \n \n \nmoney secured thereby, or some \n \n \ninterest on such money has been \n \n \npaid, or some acknowledgment of \n \n \nthe right thereto has been given in \n \n \nwriting signed by the person liable \n \n \nto pay such principal or interest or \n \n \nhis agent, to the person entitled \n \n \nthereto or his agent, the twelve \n \n \nyears shall be computed from the \n \n \ndate of such revivor, payment or \n \n \nacknowledgment or the latest of \n \n \nsuch \nrevivors, \npayments \nor \n \n \nacknowledgments, as the case may \n \n \nbe."
+      }
+     ]
+    ]
+   }
+  ],
+  "source_apparatus_blocks": [
+   636976,
+   636977,
+   636978,
+   636979,
+   636989,
+   636990,
+   636991
+  ]
+ },
+ {
+  "document_id": 4237,
+  "page_no": 47,
+  "match_text": "1 Subs. by F.A.O. 1961, Art. 2 and Sch., for “His Majesty in Council” (with effect from the 23rd March, 1956).",
+  "before_text": "1 Subs. by F.A.O. 1961, Art. 2 and Sch., for “His Majesty in Council” (with effect from the 23rd March, 1956).",
+  "after_text": "1 Subs. by F.A.O. 1961, Art. 2 and Sch., for “His Majesty in Council” (with effect from the 23rd March, 1956).",
+  "render": ".artifacts/limitation-schedule-2026-11-28/renders/doc4237-p47.png",
+  "render_sha256": "faee96a459878b88dac504f79c7bdeb7a7667d2afaa8178023ff57db531399ea",
+  "defect": "the First Schedule's table was read as body text: its heading opened nothing, Part headings printed between rows were read before the previous row's last cells (each starting point moved one row down), and repeated headers and page-foot notes ran into the Articles",
+  "fixes": "D-185 readings (reviewed_grid_rows kind article, reviewed_table_container, reviewed_schedule_heading, reviewed_apparatus_block): the page's own rows, headings and apparatus, no law text changed",
+  "observed": "Page 47: schedule heading(s) THE SECOND SCHEDULE.—[TERRITORIES REFERRED TO IN SECTION 31.] Rep. by the, THE THIRD SCHEDULE.—[ENACTMENTS REPEALED.]; 3 block(s) set aside: the repeated schedule/division/column header, the open Part repeated, rows of stars for omitted entries, or a page-foot note the footnote rule missed.",
+  "source_apparatus_blocks": [
+   636997,
+   636998,
+   636999
+  ],
+  "source_reviewed_grid_apparatus": [
+   {
+    "block": 637000,
+    "text": "run."
+   }
+  ],
+  "source_schedule_heading_blocks": [
+   637001,
+   637003
+  ]
+ }
+]

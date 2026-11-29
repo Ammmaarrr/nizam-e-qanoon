@@ -44,5 +44,8 @@ void main() {
     expect(divisionTitle('constitution', 'annexure', 'ANNEX', null), 'Annex');
     expect(divisionTitle('constitution', 'schedule', 'FIRST SCHEDULE', null), 'First Schedule');
     expect(divisionTitle('act', 'chapter', '1', null), 'Chapter 1');
+    // the Limitation Act's First Schedule prints Divisions by name (D-185)
+    expect(divisionTitle('act', 'division', 'SECOND DIVISION', 'APPEALS'), 'Second Division — Appeals');
+    expect(unitNoun('act', 'article'), 'Article');
   });
 }

@@ -403,6 +403,7 @@ class LibraryRead:
     SECTION_KINDS = ('preamble', 'notification', 'section', 'article', 'rule', 'regulation', 'schedule', 'annexure',
                      'appendix')   # notification: an unnumbered notification's one unit (D-115)
     CONTAINER_KINDS = ('part', 'chapter', 'division', 'title')
+    SCHEDULE_KINDS = ('schedule', 'annexure', 'appendix')
     PREVIEW_CHARS = 300
     _index_cache: dict = {}
     _INDEX_TTL = 600.0
@@ -447,17 +448,22 @@ class LibraryRead:
         """, (instrument_id,)).fetchall()}
         served = {r['path']: r for r in rows}
         law = self._law_status(conn, instrument_id)
-        # pass 1: the outermost section-level units that have anything served under them
+        # pass 1: the outermost section-level units that have anything served under them -- and, inside a schedule
+        # that numbers Articles (the Limitation Act's First Schedule, D-185), each Article too: they are what a
+        # citation names ('Article 181 of the Limitation Act')
         section_paths = set()
         for path in sorted({p for r in rows for p in self._prefixes(r['path'])} & set(tree),
                            key=lambda p: (tree[p]['ordinal'], p)):
-            if tree[path]['kind'] in self.SECTION_KINDS and not any(
-                    a in section_paths for a in self._prefixes(path)[:-1]):
+            listed_above = [a for a in self._prefixes(path)[:-1] if a in section_paths]
+            if tree[path]['kind'] in self.SECTION_KINDS and (not listed_above or (
+                    tree[path]['kind'] == 'article' and all(tree[a]['kind'] in self.SCHEDULE_KINDS
+                                                            for a in listed_above))):
                 section_paths.add(path)
-        # pass 2: each served row's words go to its section, in printed order, until the preview is long enough
+        # pass 2: each served row's words go to its innermost listed unit, in printed order, until the preview is
+        # long enough (without Articles in a schedule, the innermost listed unit is the only one)
         words: dict[str, list[str]] = {}
         for r in rows:
-            owner = next((a for a in self._prefixes(r['path']) if a in section_paths), None)
+            owner = next((a for a in reversed(self._prefixes(r['path'])) if a in section_paths), None)
             if owner is None or not (r['text'] or '').strip():
                 continue
             bucket = words.setdefault(owner, [])
@@ -479,12 +485,22 @@ class LibraryRead:
             # a preview only: leading print artefacts ('__', a dash after the heading) are trimmed here; the reader
             # serves the full text unchanged
             preview = re.sub(r'^[\s_–—\-:.]+', '', ' '.join(words.get(path, [])))
+            # a Division is named by its own label ('SECOND DIVISION — APPEALS'), a Part or Chapter by kind and label;
+            # inside a schedule the schedule is named first, since the body has a Part IV too (D-185)
+            group_name = None
+            if group:
+                group_name = (group['label'] if group['kind'] == 'division'
+                              else ' '.join(x for x in (group['kind'].title(), group['label'] or '') if x))
+                group_name += f" — {group_title}" if group_title else ''
+                sched = next((tree[a] for a in reversed(self._prefixes(path)[:-1])
+                              if a in tree and tree[a]['kind'] in self.SCHEDULE_KINDS), None)
+                if sched and len(path) > len(sched['path']) and group['path'].startswith(sched['path'] + '.'):
+                    group_name = f"{sched['label']} · {group_name}"
             item = dict(id=node['id'], kind=node['kind'], label=node['label'],
                         heading=node['heading'] or node['marginal_note'], ordinal=node['ordinal'],
                         first_page=node['first_page'],
                         preview=preview[:self.PREVIEW_CHARS] + ('…' if len(preview) > self.PREVIEW_CHARS else ''),
-                        group=(' '.join(x for x in (group['kind'].title(), group['label'] or '') if x)
-                               + (f" — {group_title}" if group_title else '')) if group else None,
+                        group=group_name,
                         citation=render_citation(inst['title'], inst['year'], node['kind'], node['label'],
                                                  inst['kind']),
                         survives_repeal=bool(served.get(path, {}).get('survives_repeal')))

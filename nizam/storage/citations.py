@@ -376,8 +376,17 @@ def resolve(session, cit: Citation, copies_in: tuple[str, ...] | None = None) ->
         laws = laws + [x for x in lookup(words, tuple(copies_in)) if x[0] not in seen]
     same = [x for x in laws if same_law(laws[0][1], x[1])]      # copies of the one law, in preference order
     found = []
+    word = _unit_word(cit.raw)
     for oid, otitle, _r in same:
         ounits = _label_units(session, cit.label, oid)
+        if word and len(ounits) > 1:
+            # the printed word chooses between a law's own section and its schedule's article that share a label:
+            # 'Article 5 of the Limitation Act' is the First Schedule's Article 5, 'section 5' the Act's s.5 (D-185).
+            # A constitution's Articles are stored as sections, so no article unit is there to choose.
+            kind_of = lambda u: u.path.rsplit(".", 1)[-1].split("_", 1)[0]  # noqa: E731
+            chosen = [u for u in ounits if kind_of(u) == word]
+            if chosen and len(chosen) < len(ounits):
+                ounits = chosen
         if sched:
             # a schedule's article: a unit of any kind inside the law's marked schedule; in a law whose copy marks
             # no schedule, the label's only unit. A label the law's own sections share too ('Article 29' and s.29)
@@ -393,6 +402,14 @@ def resolve(session, cit: Citation, copies_in: tuple[str, ...] | None = None) ->
     cit.alternate_laws = [t for t, _u in rest]
     cit.alternates = [u for _t, u in rest]
     return cit
+
+
+def _unit_word(raw: str | None) -> str | None:
+    """'art' or 's' from a citation's printed unit word ('Article 181', 'Art. 5', 'section 5', 'S. 3'), else None"""
+    m = re.match(r"(?i)\s*(arts?|articles?|ss?|secs?|sections?)\b\.?", raw or "")
+    if not m:
+        return None
+    return "art" if m.group(1).lower().startswith("art") else "s"
 
 
 _SCHEDULE_OF = re.compile(r"(?i)^(?:the\s+)?(?P<ord>first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|"

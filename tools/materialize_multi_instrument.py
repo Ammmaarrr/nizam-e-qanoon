@@ -553,6 +553,7 @@ STRUCTURAL_PATCH_KEYS = (
     # group 27 (agent JF D)
     "source_schedule_row_cells",
     "source_unit_moves", "source_reviewed_grid_rows", "source_reviewed_table_blocks",
+    "source_reviewed_containers", "source_reviewed_grid_apparatus",   # D-185
     # group 26 (agent JF A)
     "source_long_romanette_cut_blocks",
     # group 24 (agent K6 F)
