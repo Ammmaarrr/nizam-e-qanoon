@@ -1136,6 +1136,129 @@ Area: client · Status: Superseded by D-084 (the whole-page cloth; the hem, the 
   design/heritage_art.dart, presentation/discover.dart, presentation/heritage.dart; test/heritage_test.dart
   (golden embroidery.png, a review sheet at 3x).
 
+### D-189 · 2026-11-29 · Lay words the statute book does not use: a bribe is searched as "gratification"
+Area: L3 query understanding (docs/04 R0; D-105) · Status: standing · Extends D-105 to English questions, for lay terms
+only
+- **Decision:** `nizam/retrieval/aliases.py` gains a lay-term table (`_LAY_TABLE`, `lay_gloss`). It maps an English
+  lay word to the word the statute book uses for that thing. It applies to every Latin-script question, English or
+  Roman Urdu, and only ADDS the statute's word to the lexical (BM25) query. Dense search and the reranker read the
+  question as written.
+  - **First row:** bribe, bribes, bribed, bribing, bribery, briber(s), kickback(s) → "gratification".
+    - The PPC uses "bribery" only for elections (ss.171B, 171E).
+    - A bribe to an official is "gratification": PPC ss.161–165A, and the Prevention of Corruption Act 1947
+      ss.3–5, which also says "criminal misconduct".
+    - Each row is read against the corpus's own text before it is added.
+  - **The Urdu table** gains rishwat / rishvat / rishwat khori / رشوت → "bribery gratification".
+  - D-105's rule that "an English question is never changed" still holds for everything except a listed lay word.
+    `NIZAM_LAY_TERMS=off` is the ablation arm.
+- **Why:** found by the bribery probe (29 Nov). Before the change:
+  - "What is the punishment for bribery" found s.161 nowhere in the top 150 candidates; the top answer was
+    election bribery, s.171E;
+  - "rishwat lene ki saza kya hai" found none of the bribery sections.
+
+  A citizen asking about a bribe to an official got the wrong law.
+- **Measured** (CPU hybrid and reranked, the served path):
+  - **Probe:**
+    - "punishment for bribery": s.161 not in the top 150 → rank 42.
+    - "a bribe to a government officer": s.161 reranked 24 → 5.
+    - "rishwat …": the election sections now found (ranks 1 and 4). s.161 is still not in the top 150, because
+      "bribery" outweighs "gratification" in BM25.
+
+    Ranking between the two readings is left to the answer's missing-fact question (D-190: "who received it?").
+  - **Dev 276** (`evals/results/lay-terms-{off,on}-dev-2026-11-29.json`): every case's results are identical, on
+    hybrid and ranked alike (recall@10 .618, recall@50 .768, NDCG@10 .448 hybrid / .526 ranked). No dev question
+    uses a listed word. So this shows no regression; it does not measure the gain. The gain is the probe's, and a
+    bribery case belongs in the next golden set.
+- Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
+  tests/test_aliases.py.
+
+### D-190 · 2026-11-29 · G0 built: the sealed packet, the claim-graph contract, the prompt compiler and the T0 boundary
+Area: L4 generation (docs/05 §3, §4.1, §6, §7 T0, §13 G0; ANSWER-COMPOSITION §5, §9; D-187) · Status: standing
+- **Decision:** `nizam/generation/` holds G0. It is the boundary every model reply crosses, or does not. No model
+  is needed to test it.
+  - **Packet** (`packet.py`):
+    - `from_grounding()` takes a passing `GroundingContext` only. Given an Abstention it raises `TypeError` (INV-2).
+    - Items are the assembly's evidence in legal order. Each item's key is the provision node it is (INV-4); it
+      also carries the version ids it was read from (INV-5) and the record label, which the model reads and may
+      never write.
+    - Judgment paragraphs are added by L5 (`nizam/domain/precedent/packet.py: packet_items`), which refuses an
+      ungated context. A machine-read treatment awaiting review is never a fact in it.
+    - Handles are E1…En, request-local (docs/05 §6).
+    - `digest()` is the packet's sha256.
+  - **Contract** (`contracts.py`):
+    - **One pydantic model** is both the JSON Schema 2020-12 handed to the provider and the validator of its reply
+      (strict, `extra=forbid`, bounded). The handle field is narrowed per request to that packet's handles.
+    - **Tasks:** `legal_answer` only. `procedure_walkthrough` and `document_fill` come with their L5 producers,
+      which a teammate is building. A task that is not built is refused, not stubbed.
+    - **Block kinds:** docs/05's kinds plus **`interpretation`** (ANSWER-COMPOSITION §9.2: its claims cite at least
+      one judgment paragraph).
+    - **New: `missing_facts`**, at most 3 questions to the user. Each names the handles whose application it
+      decides. This is how "who received the bribe?" is asked; the branches are `conditional_application` claims.
+    - **`DraftBlock.required` is not the model's:** T4 assigns materiality (G2).
+    - A pydantic dependency is declared as the `generation` extra.
+  - **Prompt compiler** (`prompt.py`):
+    - Policy and schema first, then task and scope, manifest, evidence, findings, and the question last
+      (docs/05 §4.1).
+    - Every data block is delimited with a nonce derived from the packet digest, so a replay is the same bytes and
+      no text can close a block early.
+    - Control and bidirectional characters are removed. The zero-width non-joiner Urdu uses is kept.
+  - **T0** (`t0.py`), with no repair and no partial acceptance:
+    - Strict JSON: one object, no duplicate keys, no NaN.
+    - Then the schema, then the words. No provision reference (English or Urdu), law title with its year, law
+      number, law report, case number or name, date, URL, markup, or quotation.
+    - Judgment-only treatment words (persuasive, overruled, good law, per incuriam) are refused everywhere.
+      "binding" and "followed" are refused only where a claim speaks of a judgment, because statutes use them too.
+    - Then support: every claim supported (except `coverage_limit`); spans inside their item; `rule` and
+      `qualification` cite provisions only; ids unique.
+  - **`propose()`** (`draft.py`) makes one provider call. Its outcomes are typed: `TRUNCATED`, `PROVIDER_REFUSAL`,
+    `PROVIDER_UNAVAILABLE`, `SCHEMA_INVALID`, `FORBIDDEN_CONTENT`, `SUPPORT_INVALID`. The raw completion is kept
+    either way, for G1's INV-3 record.
+  - **Providers:** `ScriptedProvider` and `ReplayProvider` (stored completion by exact prompt bytes). The D-187
+    model's adapter is added when its serving engine is chosen.
+- **Why:** docs/05 §13 G0, "malformed/forged output cannot cross the adapter; no external model required in CI".
+  The rest of L4 (renderer, verification, persistence) and the teammate's document and procedure work build on
+  this contract.
+- **Tests:** 61 pure tests in `tests/test_generation_g0.py`:
+  - forged handles, extra fields, bounds, unsupported claims, bad spans, a rule citing a judgment;
+  - 22 citation, URL, date, quote, markup, treatment and bidi cases refused;
+  - 6 ordinary legal wordings accepted ("2000 rupees", "2 (two) years", "shall be binding on the parties");
+  - truncation, refusal, timeout; replay; prompt order and injection containment; INV-2; L5 items.
+
+  2 database tests in `tests/test_generation_g0_db.py`: a packet from a real `retrieve()` names only operative
+  versions and answers through its handles, and an ungated precedent context is refused. The 7 import-linter
+  contracts are kept, now with `nizam.generation` checked.
+- **Found on the way (open):** on the CPU profile the bare citation "s.302 PPC" abstains (p .645 < τ .807), while
+  "section 302 Pakistan Penal Code" passes (.961). The citation fast path should not depend on how the citation is
+  written; this is to look at in L3.
+- Where: nizam/generation/{__init__,packet,contracts,prompt,t0,draft}.py, nizam/generation/providers/{__init__,fake}.py,
+  nizam/domain/precedent/packet.py; tests/test_generation_g0.py, tests/test_generation_g0_db.py; pyproject.toml
+  (`generation` extra); docs/05 §13 ("As built 29 Nov 2026").
+
+### D-188 · 2026-11-29 · The portal's own repeal note is read for every kind of law, not only Acts
+Area: corpus, serving (status recorder, 0088 currency; D-103, owner presumption 16 Nov) · Status: standing
+- **Decision:** `tools/record_status.py` reads the official portal's catalogue note "(Repealed by …)" / "(Repeal by …)"
+  (`portal_marks_repealed`) for every kind of law. Before, only the Act path read it (`screen()`).
+  - An Ordinance inside a protected window (Art. 270A, 270AA, a pre-1973 regime), a Regulation or an Order whose
+    enabling law is not linked took another path and fell to the owner's presumption of force.
+  - The note now replaces only that presumption. A dated lapse or an established repeal stays as recorded.
+  - Basis `portal_repeal_note` (already in `NOT_PRESUMED`), served as `not_current`, reason
+    `official_portal_marks_repealed`.
+- **Why:** found by a bribery probe on 29 Nov. The Cantonments Ordinance, 2002, whose catalogue title prints
+  "(Repealed by Act No. XLVII of 2023)", was served as current law. A reader shown a repealed law as in force is the
+  worst failure the product has (docs/02).
+- **Done 29 Nov:** 19 presumptions replaced (17 Ordinances, 1 Order, 1 Regulation). 10 laws changed from current to
+  not current; the other 9 were already not current by a recorded repeal.
+  - The 10: 1288 Securities and Exchange Ordinance 1969; 1655 Regional Development Finance Corporation Ordinance 1985;
+    2715 Associated Press of Pakistan (Taking over) Ordinance 1961; 3084 Capital Territory Local Government Ordinance
+    1979; 3446 Islamabad Wildlife Ordinance 1979; 3588 Cantonments Local Government (Elections) Ordinance 2002;
+    4212 the Federal Bank for Cooperatives Regulation; 4398 Cantonments Ordinance 2002; 7977 Salary of Judges of
+    Superior Court Order 2003; 11036 an AJK law "(Repealed vide Act XVIII of 2020)".
+  - Serving refreshed: 10,758 laws served, **8,695 current** (was 8,705). Doc 7520, the as-made Gazette text of the
+    Cantonments Ordinance, is served through its consolidated twin 4398 and follows it.
+  - As before for an undated repeal, `not_current_from` is the capture date; the repeal's own date is not guessed.
+- Where: tools/record_status.py (`portal_marks_repealed`, the Ordinance and subordinate paths);
+  tests/test_record_status.py.
+
 ### D-187 · 2026-11-29 · The answer generator is a self-hosted, fine-tuned 27–32B model in 4-bit, the one language model for every L4 task
 Area: generation, inference, deployment (docs/05 §3, §5, §8; docs/06; ANSWER-COMPOSITION §5, §8; ADR-2) ·
 Status: standing (owner decision) · Supersedes the self-hosting bullet of docs/05 §5 and, for the generator, ADR-2's

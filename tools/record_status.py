@@ -295,6 +295,14 @@ def _contains(longer: str, shorter: str) -> bool:
     return f" {shorter} " in f" {longer} "
 
 
+def portal_marks_repealed(*titles: str | None) -> bool:
+    """The official portal's catalogue title prints '(Repealed by ...)' or '(Repeal by ...)' after the law's title.
+    D-188, 29 Nov 2026: this is read for every kind, before the Ordinance lapse test and the subordinate-law test. Doc
+    4398, the Cantonments Ordinance, 2002 '(Repealed by Act No. XLVII of 2023)', was protected by the Art. 270AA window
+    and so never reached the Act-only screen, and was presumed in force (9 laws in all)."""
+    return any(PORTAL_REPEAL_NOTE.search(t or "") for t in titles)
+
+
 def screen(keys: set[str], year: int, own: set[str], hits: dict, portal_title: str) -> str | None:
     """The reason no 'in_force' may be claimed, or None. keys: the instrument's title keys; own: its own id and its
     twins' (a law's own text naming itself is not a repeal of it). A clause naming the law by a longer or shorter
@@ -491,6 +499,10 @@ def main() -> int:
              portal_title, host) in todo:
             reason, basis = None, None
             survived = None
+            # D-188: the portal's own repeal note is read for every kind. It replaces only what would otherwise be a
+            # presumption (an Ordinance in a protected window, a Regulation or Order whose enabling law is not linked);
+            # a dated lapse or an established repeal stays as recorded. Acts read it in screen() below.
+            portal = portal_marks_repealed(short, display, portal_title)
             # A pre-1947 Ordinance read from an archive, not from an official consolidated code, is the same case as
             # a pre-1947 Act (below) and is never presumed in force (NOT_PRESUMED). Found 17 Nov 2026: correcting doc
             # 6688's kind to 'ordinance' (migration 0101) sent it through the lapse test instead, which has no window
@@ -520,6 +532,7 @@ def main() -> int:
                 else:
                     survived = None
                 if not lb and not survived:
+                    why = "portal_repeal_note" if portal else why
                     counts[f"ordinance: {why}"] += 1
                     record_unknown(obs, ordinal, iid, why, kind)
                     continue
@@ -527,7 +540,8 @@ def main() -> int:
                     record_lapsed(obs, ordinal, iid, doc, jur, kind, year, short, display, lb, latest)
                     continue
             if kind not in KINDS and not (kind == "ordinance" and survived):
-                reason = "kind_not_asserted" + (f":{parent_currency[iid]}" if iid in parent_currency else "")
+                reason = ("portal_repeal_note" if portal else
+                          "kind_not_asserted" + (f":{parent_currency[iid]}" if iid in parent_currency else ""))
             elif year is None:
                 reason = "no_year"
             elif pre_independence_archive_text(year, host):

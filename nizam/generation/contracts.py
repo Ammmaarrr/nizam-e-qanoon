@@ -1,0 +1,211 @@
+"""L4's typed contracts (docs/05 §3, §5; ANSWER-COMPOSITION §5 stage 5, §9; D-187, D-190).
+
+The model's reply is a claim graph, never prose: typed blocks of atomic claims, each supported by the packet's
+handles, plus the facts it needs from the user (`missing_facts`). One pydantic model is both the JSON Schema handed
+to the provider for constrained decoding (draft 2020-12) and the validator its reply must pass; the handle field is
+narrowed per request to that packet's own handles, so the model cannot cite a handle it was not given.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Literal, Protocol
+
+from pydantic import BaseModel, ConfigDict, Field, create_model
+
+from nizam.generation.packet import EvidencePacket
+
+SCHEMA_VERSION = "nizam.draft/1"
+
+# G0 builds the legal answer only. procedure_walkthrough and document_fill (D-187) are added with their L5 producers;
+# provision_explainer and judgment_summary with their own slices. A task that is not built is refused, not stubbed.
+TASKS = ("legal_answer",)
+LANGUAGES = ("en", "ur")
+READING_LEVELS = ("plain", "professional")
+
+BlockKind = Literal["short_answer", "rule", "interpretation", "conditional_application", "qualification", "conflict",
+                    "procedure", "coverage_limit"]
+SupportRole = Literal["primary", "definition", "qualification", "counterauthority"]
+Epistemic = Literal["source_stated", "conditional_inference", "uncertain"]
+RiskTag = Literal["deadline", "liberty", "custody", "eviction", "family_status", "authority", "conflict",
+                  "irreversible_transfer", "eligibility", "liability"]
+
+# bounds (docs/05 §5.2: normal output is 4-7 atomic claims, ~600 output tokens; these are ceilings, not targets)
+MAX_BLOCKS = 8
+MAX_CLAIMS_PER_BLOCK = 6
+MAX_CLAIMS = 20
+MAX_SUPPORT = 4
+MAX_CLAIM_CHARS = 400
+MAX_FACTS = 3
+MAX_QUESTION_CHARS = 200
+MAX_SPAN_CHARS = 600
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+
+
+class Span(_Strict):
+    """an exact span of the cited item's text, requested for quotation; the renderer slices it (docs/05 §6)"""
+    start: int = Field(ge=0)
+    end: int = Field(ge=1)
+
+
+def output_model(handles: tuple[str, ...]) -> type[BaseModel]:
+    """The reply's model for one packet: `handle` may only be one of `handles` (docs/05 §3, dynamic allow-list)."""
+    if not handles:
+        raise ValueError("a packet with no handles cannot be answered from")
+    H = Literal.__getitem__(tuple(handles))           # noqa: N806 -- a type built per request
+    support = create_model("Support", __base__=_Strict, handle=(H, ...), role=(SupportRole, ...),
+                           span=(Span | None, None))
+    claim = create_model(
+        "Claim", __base__=_Strict,
+        claim_id=(str, Field(pattern=r"^C[1-9][0-9]?$")),
+        text=(str, Field(min_length=1, max_length=MAX_CLAIM_CHARS)),
+        support=(list[support], Field(max_length=MAX_SUPPORT)),
+        epistemic=(Epistemic, ...),
+        risk_tags=(list[RiskTag], Field(default_factory=list, max_length=4)))
+    block = create_model(
+        "Block", __base__=_Strict,
+        block_id=(str, Field(pattern=r"^B[1-9]$")),
+        kind=(BlockKind, ...),
+        claims=(list[claim], Field(min_length=1, max_length=MAX_CLAIMS_PER_BLOCK)))
+    fact = create_model(
+        "MissingFact", __base__=_Strict,
+        fact_id=(str, Field(pattern=r"^F[1-9]$")),
+        question=(str, Field(min_length=1, max_length=MAX_QUESTION_CHARS)),
+        turns_on=(list[H], Field(min_length=1, max_length=MAX_SUPPORT)))
+    return create_model(
+        "Draft", __base__=_Strict,
+        blocks=(list[block], Field(min_length=1, max_length=MAX_BLOCKS)),
+        missing_facts=(list[fact], Field(default_factory=list, max_length=MAX_FACTS)))
+
+
+def output_schema(handles: tuple[str, ...]) -> dict:
+    """the JSON Schema (draft 2020-12) a provider decodes against"""
+    s = output_model(handles).model_json_schema()
+    s["$schema"] = "https://json-schema.org/draft/2020-12/schema"
+    s["$id"] = SCHEMA_VERSION
+    return s
+
+
+@dataclass(frozen=True)
+class GenerationRequest:
+    request_id: str
+    task: str
+    packet: EvidencePacket
+    language: str = "en"
+    reading_level: str = "plain"
+    anonymous: bool = False
+    register: str = "legal_information"
+    schema_version: str = SCHEMA_VERSION
+
+    def __post_init__(self):
+        if self.task not in TASKS:
+            raise ValueError(f"task {self.task!r} is not built (built: {', '.join(TASKS)})")
+        if self.language not in LANGUAGES or self.reading_level not in READING_LEVELS:
+            raise ValueError("language must be en|ur and reading level plain|professional")
+        if not isinstance(self.packet, EvidencePacket):
+            raise TypeError("a generation request carries a sealed EvidencePacket")
+
+
+# ------------------------------------------------------------------------------------------------ the provider port
+
+@dataclass(frozen=True)
+class ProviderRequest:
+    messages: tuple                  # ({role, content}, ...)
+    json_schema: dict
+    schema_version: str
+    model_snapshot: str | None = None
+    max_tokens: int = 1200
+    temperature: float = 0.0
+    deadline_s: float = 30.0
+    prefix_cache_key: str | None = None
+
+
+@dataclass(frozen=True)
+class ProviderCompletion:
+    text: str                        # the raw reply, verbatim (INV-3 stores it)
+    finish: str                      # stop | length | refusal
+    model: str
+    usage: dict = field(default_factory=dict)
+
+
+FAILURE_CODES = frozenset({
+    "PROVIDER_UNAVAILABLE",          # timeout, transport, overload, no recorded completion (replay)
+    "PROVIDER_REFUSAL",
+    "TRUNCATED",                     # the reply hit its token limit
+    "SCHEMA_INVALID",                # not JSON, duplicate keys, a field or bound the schema forbids, a foreign handle
+    "FORBIDDEN_CONTENT",             # a citation-shaped string, URL, markup, date, quotation or authority word
+    "SUPPORT_INVALID",               # a claim without support, a span outside its item, a block citing the wrong kind
+})
+
+
+@dataclass(frozen=True)
+class ProviderFailure:
+    code: str
+    detail: str = ""
+
+
+class LLMProvider(Protocol):
+    """ILLMProvider (docs/05 §5). Vendor and engine imports live only in nizam.generation.providers (ADR-2)."""
+
+    def complete(self, req: ProviderRequest) -> ProviderCompletion | ProviderFailure: ...
+
+    def capabilities(self) -> dict: ...
+
+
+# ------------------------------------------------------------------------------------------------ L4's outputs
+
+@dataclass(frozen=True)
+class SupportRef:
+    handle: str
+    role: str
+    span: tuple | None               # (start, end) in the item's text
+
+
+@dataclass(frozen=True)
+class Claim:
+    claim_id: str
+    text: str
+    support: tuple                   # SupportRef
+    epistemic: str
+    risk_tags: tuple
+
+
+@dataclass(frozen=True)
+class Block:
+    block_id: str
+    kind: str
+    claims: tuple
+
+
+@dataclass(frozen=True)
+class MissingFact:
+    fact_id: str
+    question: str
+    turns_on: tuple                  # handles: the provisions or paragraphs whose application the fact decides
+
+
+@dataclass(frozen=True)
+class Draft:
+    """A reply that crossed T0. Not yet a verified answer: G1+ render citations and verify claims (docs/05 §7)."""
+    request_id: str
+    blocks: tuple
+    missing_facts: tuple
+    packet_digest: str
+    prompt_sha256: str
+    completion: ProviderCompletion
+
+
+@dataclass(frozen=True)
+class GenerationFailure:
+    """A typed failure: nothing of the reply crosses (docs/05 §7, §11). Never retried with a repair prompt."""
+    code: str
+    detail: str
+    request_id: str
+    prompt_sha256: str | None = None
+    completion: ProviderCompletion | None = None
+
+    def __post_init__(self):
+        if self.code not in FAILURE_CODES:
+            raise ValueError(f"{self.code!r} is not a generation failure code")

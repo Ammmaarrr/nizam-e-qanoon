@@ -74,6 +74,10 @@ def parse(text: str) -> QuerySpec:
     # an Urdu-language question gains the English words of the legal terms it uses (D-105, nizam.retrieval.aliases):
     # the English index cannot read Urdu script at all, nor most Roman Urdu. The question's own words stay.
     g = _aliases.gloss(t) if os.environ.get("NIZAM_ALIASES", "on") != "off" else []   # off: the ablation's arm
+    # a lay word the statute book does not use ('bribery' for a bribe to an official: 'gratification') gains the
+    # statute's word, in English and Roman Urdu questions alike (D-189); NIZAM_LAY_TERMS=off is its ablation arm
+    if os.environ.get("NIZAM_LAY_TERMS", "on") != "off":
+        g = g + [w for w in _aliases.lay_gloss(t) if w not in g]
     if (script == "latin" and _aliases.is_urdu(t) and os.environ.get("NIZAM_ROMAN_FRAME", "on") != "off"):
         # a Roman Urdu question's own function words match nothing in the English statute book and dilute its
         # content words ('swara', 'ECL', 'cheque'): they leave the lexical query, never the text (D-109)

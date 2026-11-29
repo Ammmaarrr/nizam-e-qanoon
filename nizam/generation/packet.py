@@ -1,0 +1,142 @@
+"""The sealed evidence packet L4 reads (docs/05 §3; ANSWER-COMPOSITION §5 stage 4), and its request-local handles.
+
+A packet is built from a passing GroundingContext only. An Abstention cannot become one (INV-2: abstention never
+enters L4). Law evidence comes in the assembly's legal order (docs/04 §7); judgment paragraphs are added by L5
+(nizam.domain.precedent.packet_items), from a precedent context that passed its own gate. L4 never calls L5: the
+items are handed in.
+
+Every item gets a handle E1..En in packet order. A handle is a request-local alias, never a public id (docs/05 §6):
+the model cites handles, and the database renders what they name. The model reads each item's record label (e.g.
+"Pakistan Penal Code, 1860, s. 161") as context, but may never write one.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass, field
+from datetime import date
+
+from nizam.retrieval.gate import GroundingContext
+
+KINDS = ("provision", "judgment_paragraph")
+PROVISION_ROLES = ("governing", "qualification", "definition", "reference", "schedule")
+JUDGMENT_ROLES = ("interpretation",)
+MAX_ITEMS = 60               # assembly admits at most ~50 units under its 50,000-character budget (D-107)
+
+
+@dataclass(frozen=True)
+class PacketItem:
+    kind: str                        # provision | judgment_paragraph
+    role: str                        # PROVISION_ROLES or JUDGMENT_ROLES
+    key: str                         # the citable node the item IS: a provision id or a judgment paragraph id (INV-4)
+    label: str                       # the record's own citation, rendered from records (INV-1); read, never written
+    text: str                        # the operative words, as served at as_of (provisions) or as shown (judgments)
+    heading: str | None = None
+    unit_id: str | None = None       # provisions: the unit (section, article) the node belongs to
+    judgment_id: str | None = None
+    version_ids: tuple = ()          # provisions: the versions the text was read from (INV-5)
+    facts: tuple = ()                # ((name, value), ...) from records: the law's or the court's facts
+    notes: tuple = ()                # printed amendment footnotes, verbatim
+
+    def __post_init__(self):
+        if self.kind not in KINDS:
+            raise ValueError(f"packet item kind {self.kind!r}")
+        roles = PROVISION_ROLES if self.kind == "provision" else JUDGMENT_ROLES
+        if self.role not in roles:
+            raise ValueError(f"{self.kind} item role {self.role!r}")
+        if not self.key or not self.text:
+            raise ValueError("a packet item needs its node id and its text")
+
+
+@dataclass(frozen=True)
+class EvidencePacket:
+    question: str
+    as_of: date
+    territory: str | None
+    jurisdictions: tuple
+    items: tuple                     # PacketItem, packet order
+    conflicts: tuple = ()            # {prevails, over, kind}: keys of items, statutory precedence (docs/04 §7)
+    coverage: dict = field(default_factory=dict)
+    precedent_coverage: tuple = ()   # the courts and years held, when judgment items are present
+
+    @property
+    def handles(self) -> tuple:
+        return tuple(f"E{i}" for i in range(1, len(self.items) + 1))
+
+    def item(self, handle: str) -> PacketItem:
+        """the item a handle names; KeyError for a handle this packet did not issue"""
+        if not (handle[:1] == "E" and handle[1:].isdigit()):
+            raise KeyError(handle)
+        i = int(handle[1:])
+        if not 1 <= i <= len(self.items) or handle != f"E{i}":
+            raise KeyError(handle)
+        return self.items[i - 1]
+
+    def handle_of(self, key: str) -> str | None:
+        for h, it in zip(self.handles, self.items):
+            if it.key == key:
+                return h
+        return None
+
+    def digest(self) -> str:
+        """sha256 of the packet's canonical form: what the prompt was built from (INV-3)"""
+        body = dict(
+            question=self.question, as_of=self.as_of.isoformat(), territory=self.territory,
+            jurisdictions=list(self.jurisdictions),
+            items=[dict(kind=i.kind, role=i.role, key=i.key, label=i.label, heading=i.heading, unit_id=i.unit_id,
+                        judgment_id=i.judgment_id, version_ids=list(i.version_ids), facts=[list(f) for f in i.facts],
+                        notes=list(i.notes), text_sha256=hashlib.sha256(i.text.encode("utf-8")).hexdigest())
+                   for i in self.items],
+            conflicts=[dict(sorted(c.items())) for c in self.conflicts], coverage=self.coverage,
+            precedent_coverage=list(self.precedent_coverage))
+        return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, default=str)
+                              .encode("utf-8")).hexdigest()
+
+
+def _scalar_facts(d: dict | None) -> tuple:
+    """the record facts a model may read: scalar values only, stable order"""
+    out = []
+    for k, v in sorted((d or {}).items()):
+        if isinstance(v, (str, int, float, bool)) and v != "":
+            out.append((str(k), v))
+        elif isinstance(v, date):
+            out.append((str(k), v.isoformat()))
+    return tuple(out)
+
+
+def from_grounding(context: GroundingContext, extra_items: tuple = (), precedent_coverage: tuple = ()
+                   ) -> EvidencePacket:
+    """The packet for a passing statute context, with any judgment paragraphs L5 hands in. TypeError for anything
+    that is not a GroundingContext: an Abstention never becomes a packet (INV-2)."""
+    if not isinstance(context, GroundingContext):
+        raise TypeError(f"a packet is built from a passing GroundingContext, not {type(context).__name__}")
+    if not context.evidence:
+        raise ValueError("the context passed its gate but holds no evidence: nothing to generate from")
+    items = []
+    for e in context.evidence:
+        items.append(PacketItem(
+            kind="provision", role=e.role, key=e.provision_id, label=e.citation, text=e.text, heading=e.heading,
+            unit_id=e.unit_id, version_ids=tuple(n[1] for n in e.nodes if len(n) > 1 and n[1]),
+            facts=_scalar_facts(e.law), notes=tuple(e.amendments)))
+    for x in extra_items:
+        if not isinstance(x, PacketItem) or x.kind != "judgment_paragraph":
+            raise TypeError("extra items are judgment paragraphs from a gated precedent context (L5)")
+        items.append(x)
+    if len(items) > MAX_ITEMS:
+        raise ValueError(f"{len(items)} items exceed the packet's {MAX_ITEMS}")
+    keys = [i.key for i in items]
+    if len(set(keys)) != len(keys):
+        raise ValueError("a node appears twice in the packet")
+    # statutory precedence, by item key: a conflict names units; it is carried when both units are items
+    unit_key = {}
+    for i in items:
+        if i.kind == "provision":
+            unit_key.setdefault(i.unit_id, i.key)
+    conflicts = tuple(dict(prevails=unit_key[c["prevails"]], over=unit_key[c["over"]], kind=c.get("kind"))
+                      for c in context.conflicts
+                      if c.get("prevails") in unit_key and c.get("over") in unit_key)
+    f = context.filters
+    return EvidencePacket(
+        question=context.query.text, as_of=f.as_of, territory=getattr(f, "territory", None),
+        jurisdictions=tuple(getattr(f, "jurisdictions", None) or ()), items=tuple(items), conflicts=conflicts,
+        coverage=dict(context.coverage or {}), precedent_coverage=tuple(precedent_coverage))

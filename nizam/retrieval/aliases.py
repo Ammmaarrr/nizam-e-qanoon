@@ -118,6 +118,7 @@ theft                            <- chori                                     | 
 robbery dacoity                  <- dakaiti                                   | ڈکیتی
 cheating fraud                   <- dhoka, dhokha, dhoke, dhokhe              | دھوکہ, دھوکے, دھوکا, دھوکہ دہی
 forgery forged                   <- jali, jalsazi                             | جعلی, جعلسازی
+bribery gratification            <- rishwat, rishvat, rishwat khori, rishwatkhori | رشوت, رشوت خوری, رشوت خور
 signature                        <- dastakhat, dastkhat                       | دستخط
 threat intimidation              <- dhamki                                    | دھمکی
 hurt injury                      <- zakhm, zakhmi, chot                       | زخم, چوٹ
@@ -160,6 +161,53 @@ hospital                         <- haspatal                                  | 
 education                        <- talim                                     | تعلیم
 protest assembly                 <- ehtijaj                                   | احتجاج
 """
+
+# D-189: English lay words the statute book does not use for the thing they name. Applied to every Latin-script
+# question (English or Roman Urdu); only ADDS the statute's word to the lexical query. Each row is read against the
+# corpus's own text before it is added, and the table is measured on dev:
+#   bribe / bribery: the PPC uses "bribery" only for elections (ss.171B, 171E); a bribe to an official is
+#   "gratification" (ss.161-165A, and the Prevention of Corruption Act 1947 ss.3-5). Without it, "what is the
+#   punishment for bribery" found s.161 nowhere in the top 150 (29 Nov 2026).
+#   statute words   <-   lay forms (whole words, lower case; each inflection listed)
+_LAY_TABLE = """
+gratification    <- bribe, bribes, bribed, bribing, bribery, briber, bribers, kickback, kickbacks
+"""
+
+
+def _build_lay():
+    table: dict[tuple[str, ...], str] = {}
+    for line in _LAY_TABLE.strip().splitlines():
+        words, _, forms = line.partition("<-")
+        for form in (f.strip() for f in forms.split(",")):
+            if form:
+                table.setdefault(tuple(form.lower().split()), " ".join(words.split()))
+    return table
+
+
+_LAY = _build_lay()
+_LAY_MAX = max(len(k) for k in _LAY)
+
+
+def lay_gloss(text: str) -> list[str]:
+    """the statute's words for the lay terms a Latin-script question uses (D-189), in order, no repeats, none the
+    question already holds; [] for a question in Urdu script"""
+    if re.search(r"[؀-ۿ]", text or ""):
+        return []
+    toks = [t.lower() for t in re.findall(r"[A-Za-z]+", text or "")]
+    have = set(toks)
+    out: list[str] = []
+    i = 0
+    while i < len(toks):
+        for n in range(min(_LAY_MAX, len(toks) - i), 0, -1):
+            g = _LAY.get(tuple(toks[i:i + n]))
+            if g:
+                out += [w for w in g.split() if w not in out and w not in have]
+                i += n
+                break
+        else:
+            i += 1
+    return out
+
 
 # words that mark a Latin-script question as Roman Urdu (none is an English word a legal question would use)
 _ROMAN_MARKERS = frozenset("""hai hain mein mujhe mera meri mere hum humara kya kia ka ki ke ko se ne kar karna karein

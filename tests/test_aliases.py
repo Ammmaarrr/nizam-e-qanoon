@@ -71,6 +71,25 @@ def test_a_roman_urdu_question_keeps_its_content_words_not_its_frame():
     assert parse("Is it legal to give a girl in swara?").lexical == parse("Is it legal to give a girl in swara?").lexical
 
 
+def test_a_bribe_is_searched_by_the_statutes_word_gratification():
+    # D-189: the PPC says 'bribery' only of elections (ss.171B, 171E); a bribe to an official is 'gratification'
+    # (ss.161-165A). Before, "what is the punishment for bribery" found s.161 nowhere in the top 150.
+    s = parse("What is the punishment for bribery?")
+    assert "gratification" in s.gloss and "bribery" in s.lexical and "gratification" in s.lexical
+    assert "gratification" in parse("Can I be jailed for paying a bribe to a police officer?").lexical
+    # Roman Urdu and Urdu script reach it too
+    assert {"bribery", "gratification"} <= set(parse("Rishwat lene ki saza kya hai?").gloss)
+    assert {"bribery", "gratification"} <= set(parse("رشوت لینے کی سزا کیا ہے؟").gloss)
+    # a question with no lay term is unchanged, and a word already present is not added twice
+    assert aliases.lay_gloss("What is the punishment for theft under the PPC?") == []
+    assert aliases.lay_gloss("Is a bribe the same as illegal gratification?") == []
+
+
+def test_the_lay_table_can_be_switched_off_for_its_ablation(monkeypatch):
+    monkeypatch.setenv("NIZAM_LAY_TERMS", "off")
+    assert "gratification" not in parse("What is the punishment for bribery?").lexical
+
+
 def test_the_table_has_no_empty_or_duplicate_forms():
     latin, urdu = aliases._LATIN, aliases._URDU
     assert all(k and all(k) for k in list(latin) + list(urdu))

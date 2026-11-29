@@ -1,0 +1,154 @@
+"""T0 (docs/05 §7): the structural boundary every reply crosses, or does not. No repair, no partial acceptance: one
+violation rejects the whole completion with a typed code.
+
+  parse(text)           strict JSON: one object, no duplicate keys, no NaN/Infinity
+  forbidden(text)       INV-1 in words: no citation-shaped string, URL, markup, date, quotation or authority word
+  support_errors(...)   every claim supported, spans inside their items, blocks citing the right kind of evidence
+"""
+from __future__ import annotations
+
+import json
+import re
+
+from nizam.generation.contracts import MAX_CLAIMS, MAX_SPAN_CHARS
+from nizam.generation.packet import EvidencePacket
+from nizam.generation.prompt import _BIDI, _CONTROL
+
+
+class T0Error(Exception):
+    def __init__(self, code: str, detail: str):
+        super().__init__(detail)
+        self.code, self.detail = code, detail
+
+
+def _no_dupes(pairs):
+    d = {}
+    for k, v in pairs:
+        if k in d:
+            raise T0Error("SCHEMA_INVALID", f"duplicate key {k!r}")
+        d[k] = v
+    return d
+
+
+def _no_constant(c):
+    raise T0Error("SCHEMA_INVALID", f"non-finite number {c}")
+
+
+def parse(text: str) -> dict:
+    try:
+        obj = json.loads(text, object_pairs_hook=_no_dupes, parse_constant=_no_constant)
+    except T0Error:
+        raise
+    except (ValueError, TypeError) as e:
+        raise T0Error("SCHEMA_INVALID", f"not JSON: {e}") from None
+    if not isinstance(obj, dict):
+        raise T0Error("SCHEMA_INVALID", "the reply is not one JSON object")
+    return obj
+
+
+_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?"
+_AMOUNT_AFTER = r"(?!\s*(?:rupees|rs\b|pkr|/-|days|months|years|persons|people|members|acres|kanals?|marlas?|units))"
+_RULES = [
+    ("url", re.compile(r"https?://|\bwww\.|\b[\w-]+\.(?:gov|com|org|net|edu)(?:\.pk)?\b", re.I)),
+    ("markup", re.compile(r"<\s*/?\s*[a-z!]|\[[^\]]*\]\(|```|\*\*", re.I)),
+    # a provision reference: a unit word with its number, a numbered sub-part, a roman-numbered Order/Part/Chapter
+    ("provision_reference", re.compile(
+        r"\b(?:s|ss|sec|secs|section|sections|art|arts|article|articles|rules?|clauses?|cl|paras?|paragraphs?|"
+        r"sub-?sections?|sub-?clauses?|schedules?|entry|entries|items?|regulations?|reg|provisos?)\.?\s*\(?\s*\d", re.I)),
+    # 302(b), 5(1)(iv); not "2 (two) years"
+    ("provision_reference", re.compile(r"\b\d+[A-Z]?\s*\(\s*(?:[0-9]{1,3}|[a-z]{1,2}|[ivx]{1,5})\s*\)")),
+    ("provision_reference", re.compile(r"\b(?:order|part|chapter|schedule|division)\s+[IVXLC]+\b", re.I)),
+    ("provision_reference", re.compile(r"(?:دفعہ|دفعات|آرٹیکل|شق|قاعدہ)\s*[0-9۰-۹٠-٩]")),
+    # a law named with its year or number
+    ("law_title_with_year", re.compile(
+        r"\b(?:act|ordinance|order|code|regulations?|rules|constitution|amendment)\W{0,3}(?:no\.?\s*\w+\s*)?"
+        r"(?:of\s+)?(?:1[6-9]|20)\d\d\b", re.I)),
+    ("law_number", re.compile(r"\(\s*[IVXLC]+\s+of\s+\d{4}\s*\)|\bact\s+no\b", re.I)),
+    # a judgment: a law report, a case number, a case name
+    ("law_report", re.compile(r"\b(?:PLD|SCMR|YLR|MLD|CLC|PLC|PTD|CLD|NLR|KLR|PLJ|SBLR|GBLR|YLJ)\b|"
+                              r"\bP\s?\.?\s?Cr\.?\s?L\.?\s?J\b")),
+    ("case_number", re.compile(r"\b\d+\s*/\s*(?:19|20)\d\d\b|\b(?:SC|LHC|SHC|PHC|BHC|IHC|FSC|FCC)\s*/", re.I)),
+    ("case_number", re.compile(r"\b(?:c\.?\s?p\.?\s?l\.?\s?a|crl\.?\s?a|w\.?\s?p|writ petition|civil appeal|"
+                               r"criminal appeal|petition no|appeal no)\b\.?\s*(?:no\.?\s*)?\d", re.I)),
+    ("case_name", re.compile(r"\s(?:v|vs|versus)\.?\s+(?:the\s+)?(?:state|federation|province|[A-Z])")),
+    # a date
+    ("date", re.compile(rf"\b\d{{1,2}}(?:st|nd|rd|th)?\s+(?:of\s+)?{_MONTH},?\s+\d{{4}}\b|\b{_MONTH}\s+\d{{1,2}},?\s+\d{{4}}\b",
+                        re.I)),
+    ("date", re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b")),
+    ("date", re.compile(rf"\b(?:in|since|from|of|on|dated|until|till|before|after|year)\s+(?:1[89]|20)\d\d\b{_AMOUNT_AFTER}",
+                        re.I)),
+    # a quotation: the renderer prints exact words from a requested span (docs/05 §6)
+    ("quotation", re.compile(r"[\"“”«»„]|(?<![\w])['‘][^'’]*\s[^'’]*['’](?![\w])")),
+    # a judgment's treatment is rendered from records (ANSWER-COMPOSITION §5): words that only describe a judgment
+    ("authority_word", re.compile(r"\b(?:persuasive|overrul\w*|good law|bad law|per incuriam)\b", re.I)),
+]
+# words a statute uses too ("the award shall be binding"), forbidden only where a claim speaks of a judgment
+_AUTHORITY_OF_A_JUDGMENT = re.compile(r"\b(?:binding|binds|bound by|controlling|followed|not followed)\b", re.I)
+
+
+def forbidden(text: str, about_a_judgment: bool = False) -> str | None:
+    """the first INV-1 rule a text breaks, with the words, or None. about_a_judgment: the claim cites a judgment
+    paragraph or sits in an interpretation block, so its authority words are the records' to render."""
+    if _CONTROL.search(text) or _BIDI.search(text):
+        return "control_or_bidi_character"
+    for name, rx in _RULES:
+        m = rx.search(text)
+        if m:
+            return f"{name}: {m.group(0).strip()!r}"
+    if about_a_judgment:
+        m = _AUTHORITY_OF_A_JUDGMENT.search(text)
+        if m:
+            return f"authority_word: {m.group(0).strip()!r}"
+    return None
+
+
+def support_errors(draft: dict, packet: EvidencePacket) -> list[str]:
+    """What T0 checks beyond the schema: ids unique, every claim supported, spans inside their items, each block
+    citing its kind of evidence (rule and qualification: provisions; interpretation: at least one judgment)."""
+    errs: list[str] = []
+    seen_claims, seen_blocks = set(), set()
+    total = 0
+    for b in draft["blocks"]:
+        if b["block_id"] in seen_blocks:
+            errs.append(f"block id {b['block_id']} repeated")
+        seen_blocks.add(b["block_id"])
+        for c in b["claims"]:
+            total += 1
+            if c["claim_id"] in seen_claims:
+                errs.append(f"claim id {c['claim_id']} repeated")
+            seen_claims.add(c["claim_id"])
+            if not c["support"] and b["kind"] != "coverage_limit":
+                errs.append(f"{c['claim_id']}: no support")
+            kinds = []
+            for s in c["support"]:
+                it = packet.item(s["handle"])
+                kinds.append(it.kind)
+                sp = s.get("span")
+                if sp is not None:
+                    if not (0 <= sp["start"] < sp["end"] <= len(it.text)):
+                        errs.append(f"{c['claim_id']}: span {sp['start']}-{sp['end']} outside {s['handle']}")
+                    elif sp["end"] - sp["start"] > MAX_SPAN_CHARS:
+                        errs.append(f"{c['claim_id']}: span longer than {MAX_SPAN_CHARS}")
+            if b["kind"] in ("rule", "qualification") and "judgment_paragraph" in kinds:
+                errs.append(f"{c['claim_id']}: a {b['kind']} claim cites a judgment (provisions only)")
+            if b["kind"] == "interpretation" and "judgment_paragraph" not in kinds:
+                errs.append(f"{c['claim_id']}: an interpretation claim cites no judgment paragraph")
+    if total > MAX_CLAIMS:
+        errs.append(f"{total} claims exceed {MAX_CLAIMS}")
+    seen_facts = set()
+    for f in draft.get("missing_facts", []):
+        if f["fact_id"] in seen_facts:
+            errs.append(f"fact id {f['fact_id']} repeated")
+        seen_facts.add(f["fact_id"])
+    return errs
+
+
+def texts(draft: dict, packet: EvidencePacket):
+    """(where, text, about a judgment) for every string the model wrote that a reader could see"""
+    for b in draft["blocks"]:
+        for c in b["claims"]:
+            judged = b["kind"] == "interpretation" or any(
+                packet.item(s["handle"]).kind == "judgment_paragraph" for s in c["support"])
+            yield c["claim_id"], c["text"], judged
+    for f in draft.get("missing_facts", []):
+        yield f["fact_id"], f["question"], False

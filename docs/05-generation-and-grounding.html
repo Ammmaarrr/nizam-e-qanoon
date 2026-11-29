@@ -365,6 +365,16 @@ E3 -&gt; { legalUnitId, sourceVersionId, allowedOffsets, contextDigest }
    <tr><td class="id">G4</td><td>Batch provision explainers, dependency invalidation, signed answer tier</td><td>Cache/pack precision &ge;0.95; stale served = 0; release review complete</td></tr>
    <tr><td class="id">G5</td><td>L5 task profiles and independently benchmarked self-hosted option</td><td>Authority/calculator boundaries proven and provider swap is configuration</td></tr>
   </tbody></table></div>
+  <p><b>As built 29 Nov 2026 (G0, D-190).</b> <code>nizam/generation/</code> contains:</p>
+  <ul>
+   <li><b>The packet</b> (<code>packet.py</code>). It is built only from a passing <code>GroundingContext</code>, and handles run E1&hellip;En in legal order. Judgment paragraphs are handed in by L5 from a precedent context that passed its gate (<code>nizam/domain/precedent/packet.py</code>).</li>
+   <li><b>The contracts</b> (<code>contracts.py</code>). One pydantic model is both the provider's JSON Schema 2020-12 and the reply's validator, narrowed per request to that packet's handles. The task is <code>legal_answer</code> only. The block kinds add <code>interpretation</code> (ANSWER-COMPOSITION §9). The reply carries <code>missing_facts</code>: the questions the user is asked, each tied to the handles whose application it decides. <code>DraftBlock.required</code> is not the model's to set; T4 assigns it.</li>
+   <li><b>The prompt compiler</b> (<code>prompt.py</code>). Data blocks carry a nonce derived from the digest, and control and bidirectional characters are removed.</li>
+   <li><b>T0</b> (<code>t0.py</code>). It enforces strict JSON, ids, spans and the evidence kind each block may cite. It refuses any citation-shaped string, URL, markup, date, quotation or authority word.</li>
+   <li><b><code>propose()</code></b> (<code>draft.py</code>): one call, no repair.</li>
+   <li><b>Providers with no model</b> (<code>providers/fake.py</code>): scripted and replay.</li>
+  </ul>
+  <p>The G1 renderer, T1&ndash;T4 and persistence follow.</p>
   <h3><span class="mk">13.1</span>Definition of done</h3>
   <ul>
    <li>No code path generates after L3 abstention or for exact-citation lookup.</li>

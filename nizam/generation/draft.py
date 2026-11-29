@@ -1,0 +1,72 @@
+"""propose(request, provider) -> Draft | GenerationFailure: G0's one entry point (docs/05 §4, §13 G0).
+
+compile the prompt -> one provider call -> finish reason -> strict JSON -> the request's own schema -> T0 words and
+support -> a Draft. One call, no retry and no repair prompt (docs/05 §7: "Try again creates a differently worded risk,
+not external evidence"). The raw completion is kept on both outcomes, for the INV-3 record G1 persists.
+"""
+from __future__ import annotations
+
+from pydantic import ValidationError
+
+from nizam.generation import t0
+from nizam.generation.contracts import (Block, Claim, Draft, GenerationFailure, GenerationRequest, LLMProvider,
+                                        MissingFact, ProviderCompletion, ProviderFailure, ProviderRequest,
+                                        SupportRef, output_model)
+from nizam.generation.prompt import compile_prompt
+
+_PROVIDER_CODES = {"PROVIDER_REFUSAL": "PROVIDER_REFUSAL", "TRUNCATED": "TRUNCATED"}
+
+
+def propose(req: GenerationRequest, provider: LLMProvider, model_snapshot: str | None = None,
+            max_tokens: int = 1200) -> Draft | GenerationFailure:
+    prompt = compile_prompt(req)
+
+    def fail(code, detail, completion=None):
+        return GenerationFailure(code=code, detail=detail, request_id=req.request_id, prompt_sha256=prompt.sha256,
+                                 completion=completion)
+
+    out = provider.complete(ProviderRequest(
+        messages=prompt.messages, json_schema=prompt.json_schema, schema_version=prompt.schema_version,
+        model_snapshot=model_snapshot, max_tokens=max_tokens, temperature=0.0,
+        prefix_cache_key=f"{prompt.policy_version}|{prompt.schema_version}"))
+    if isinstance(out, ProviderFailure):
+        return fail(_PROVIDER_CODES.get(out.code, "PROVIDER_UNAVAILABLE"), f"{out.code}: {out.detail}")
+    if not isinstance(out, ProviderCompletion):
+        return fail("PROVIDER_UNAVAILABLE", f"the provider returned {type(out).__name__}")
+    if out.finish == "length":
+        return fail("TRUNCATED", "the reply reached its token limit", out)
+    if out.finish == "refusal":
+        return fail("PROVIDER_REFUSAL", "the provider refused", out)
+    if out.finish != "stop":
+        return fail("PROVIDER_UNAVAILABLE", f"finish reason {out.finish!r}", out)
+    p = req.packet
+    try:
+        obj = t0.parse(out.text)
+        model = output_model(p.handles)
+        try:
+            parsed = model.model_validate(obj, strict=True)
+        except ValidationError as e:
+            first = e.errors()[0]
+            raise t0.T0Error("SCHEMA_INVALID", f"{'.'.join(str(x) for x in first['loc'])}: {first['msg']}") from None
+        d = parsed.model_dump()
+        for where, text, judged in t0.texts(d, p):
+            why = t0.forbidden(text, about_a_judgment=judged)
+            if why:
+                raise t0.T0Error("FORBIDDEN_CONTENT", f"{where}: {why}")
+        errs = t0.support_errors(d, p)
+        if errs:
+            raise t0.T0Error("SUPPORT_INVALID", "; ".join(errs[:5]))
+    except t0.T0Error as e:
+        return fail(e.code, e.detail, out)
+    blocks = tuple(
+        Block(block_id=b["block_id"], kind=b["kind"], claims=tuple(
+            Claim(claim_id=c["claim_id"], text=c["text"], epistemic=c["epistemic"], risk_tags=tuple(c["risk_tags"]),
+                  support=tuple(SupportRef(handle=s["handle"], role=s["role"],
+                                           span=(s["span"]["start"], s["span"]["end"]) if s.get("span") else None)
+                                for s in c["support"]))
+            for c in b["claims"]))
+        for b in d["blocks"])
+    facts = tuple(MissingFact(fact_id=f["fact_id"], question=f["question"], turns_on=tuple(f["turns_on"]))
+                  for f in d["missing_facts"])
+    return Draft(request_id=req.request_id, blocks=blocks, missing_facts=facts, packet_digest=p.digest(),
+                 prompt_sha256=prompt.sha256, completion=out)

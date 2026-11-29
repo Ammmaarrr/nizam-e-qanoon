@@ -57,6 +57,18 @@ def test_the_portal_repeal_note_stops_the_claim():
         "portal_repeal_note"
 
 
+def test_the_portal_repeal_note_is_read_for_every_kind_not_only_acts():
+    # D-188: doc 4398, an Ordinance of 2002 inside the Art. 270AA window, was presumed in force though its catalogue
+    # title prints the repeal; so were a Regulation (4212) and an Order (7977)
+    assert st.portal_marks_repealed("Cantonments Ordinance, 2002 (CXXXVII)(Repealed by Act No. XLVII of 2023)", None)
+    assert st.portal_marks_repealed(None, "Boilers Act, 1923(Repeal by Ord. 52 of 2001, s,610)")
+    assert st.portal_marks_repealed("The Salary of Judges of Superior Court Order, 2003 (Repealed by Act")
+    # a repealing law's own title is not a note that it was repealed
+    assert not st.portal_marks_repealed("Explosives (Repeal) Act, 2024", "Sindh Laws (Amending and Repealing) Act, 1993")
+    assert not st.portal_marks_repealed("National Accountability Ordinance 1999 Sindh Repeal Act, 2016")
+    assert "portal_repeal_note" in st.NOT_PRESUMED
+
+
 def test_an_ordinance_lapses_only_outside_the_protected_windows_and_after_its_maximum_life():
     from datetime import date
     today = date(2026, 11, 16)

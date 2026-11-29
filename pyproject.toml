@@ -19,6 +19,9 @@ dev = [
     "pytest>=8.0",
     "import-linter>=2.0",
 ]
+generation = [
+    "pydantic>=2.13,<3",  # L4: one model is the provider's JSON Schema (2020-12) and the reply's validator (D-190)
+]
 inference = [
     "numpy>=2.5.5",
     "onnxruntime>=1.32.0",
