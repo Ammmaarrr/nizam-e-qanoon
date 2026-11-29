@@ -23,6 +23,9 @@ generation = [
     "pydantic>=2.13,<3",  # L4: one model is the provider's JSON Schema (2020-12) and the reply's validator (D-190)
     "httpx>=0.28,<1",     # L4: the self-hosted generator's OpenAI-compatible adapter, no vendor SDK (D-195)
 ]
+export = [
+    "onnx>=1.17,<2",      # one-off graph tools only (tools/nli_quantize.py); never needed to serve (D-196)
+]
 inference = [
     "numpy>=2.5.5",
     "onnxruntime>=1.32.0",

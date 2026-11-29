@@ -1,0 +1,35 @@
+{
+ "model": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7@b5113eb38ab63efdd7f280f8c144ea8b13f978ce@fp32",
+ "model_file": "model-fp32.onnx",
+ "pairs": 1334,
+ "provisions": 300,
+ "dev": 973,
+ "test": 361,
+ "tau_entail": 0.3894,
+ "test_precision": 0.9790209790209791,
+ "test_support_recall": 0.8641975308641975,
+ "test_by_kind": {
+  "copy": {
+   "n": 81,
+   "passed": 59
+  },
+  "framed": {
+   "n": 81,
+   "passed": 81
+  },
+  "number": {
+   "n": 42,
+   "passed": 0
+  },
+  "negation": {
+   "n": 76,
+   "passed": 0
+  },
+  "foreign": {
+   "n": 81,
+   "passed": 3
+  }
+ },
+ "seconds": 298.8,
+ "ms_per_pair": 224.0
+}

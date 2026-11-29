@@ -1172,6 +1172,71 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-196 · 2026-11-29 · G2b: T2, a multilingual NLI model checks each claim's support; served in fp32
+Area: L4 verification, shared inference (docs/05 §7 T2; D-098 precedent; INV-2) · Status: standing (calibration
+provisional)
+- **Decision:** T2 is `MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7`, pinned at
+  `b5113eb38ab63efdd7f280f8c144ea8b13f978ce`, served on the CPU in **fp32**.
+  - Verified 29 Nov from the Hugging Face API: MIT licence, Urdu in its XNLI table, labels entailment / neutral /
+    contradiction, 512 tokens.
+  - Chosen because a 2025 study found a small XLM-R checker beat 7–12B LLM judges at multilingual claim verification
+    (Shcharbakova et al., arXiv 2507.20700).
+  - **`nizam/inference/nli.py: OnnxNLI`** uses onnxruntime, tokenizers and numpy (no torch). It refuses a bundle
+    whose files do not hash to `nli.json`'s recorded sha256, or whose labels are out of order.
+  - **`tools/nli_bundle.py`** fetches every file from the pinned commit and records its sha256.
+  - **`nizam/generation/t2.py: apply()`** cuts each cited text into windows that fit the model with the claim (line
+    ends first, overlapping by a line), and scores each window as premise against the claim.
+    - A claim passes iff some window's entailment ≥ τ.
+    - Otherwise `T2_CONTRADICTED` (contradiction ≥ 0.5; this only chooses the reason) or `T2_NOT_SUPPORTED`.
+    - The best scores are kept in the verdict.
+    - No calibration for the loaded model@revision@precision → every claim `T2_UNCALIBRATED`: an uncalibrated
+      check passes nothing (INV-2).
+- **int8 failed, so fp32 is served:**
+  - The repository's own int8 graph scored a sentence against itself at entailment .515, where fp32 gives .942,
+    and agreed with fp32 on 64% of 200 corpus pairs.
+  - Three int8 graphs of our own (`tools/nli_quantize.py`: MatMul per channel, per tensor, feed-forward only, the
+    embeddings left fp32) all collapsed to near-even scores.
+  - fp32 costs 224–230 ms per pair on the laptop's 4 threads. An answer of ~5 claims × ~2 windows is ~2.3 s of T2
+    on the CPU, which is over docs/05's p95 4 s together with retrieval and generation.
+  - The repository's int8 graph is kept as `model-repo-int8.onnx`, never served. `onnx` is declared as the `export`
+    extra (tooling only).
+- **Measured provisionally** (`evals/t2_synthetic.py`): no lawyer-labelled claim set exists, so pairs are built from
+  300 released provisions.
+  - Supported: a sentence as written, and the same after "The provision states that".
+  - Unsupported: a number changed, a negation inserted, a sentence of an unrelated law.
+  - Split 2:1 by provision: τ = 0.3894 is calibrated on dev for 0.95 precision; test scored once.
+  - Results (`evals/results/t2-synthetic-model-fp32-2026-11-29.json`; the repository int8 run is
+    `t2-synthetic-2026-11-29.json`):
+
+    | test (361 pairs) | passed |
+    |---|---|
+    | precision / support recall | .979 / .864 |
+    | copied sentence | 59 of 81 |
+    | framed sentence | 81 of 81 |
+    | number changed | 0 of 42 |
+    | negation inserted | 0 of 76 |
+    | unrelated law | 3 of 81 |
+
+  - **These pairs are easier than a model's paraphrases,** and τ is marked PROVISIONAL in
+    `t2_calibration.json`. The oracle-context set (lawyer-labelled, docs/05 §12.1) recalibrates it before G2's
+    exit.
+  - A long sentence scored against an exact copy of itself is sometimes not entailed (22 of 81), while the framed
+    copy is (81 of 81). The model's behaviour on verbatim copies is to look at; real claims are paraphrases.
+- **Open:**
+  - Speed: static int8 with calibration data, run on Kaggle; or the smaller multilingual MiniLM, measured; or T2 on
+    the GPU host.
+  - Urdu parity is measured on lawyer-labelled pairs (docs/05 §8.3); the synthetic set is English.
+  - Citation necessity (docs/05 T2: "each citation also tested for necessity").
+- **Tests:**
+  - `tests/test_generation_g2_t2.py` (fake model): windows fit, cut at lines and overlap; support passes;
+    contradicted and unsupported claims rejected with their codes; uncalibrated passes nothing; a claim already
+    rejected is not scored.
+  - `tests/test_generation_g2_t2_model.py` (the real model; skipped without the bundle): on s.161 a paraphrase
+    passes, an inserted "not" is contradicted, an unrelated claim is rejected.
+- Where: nizam/inference/nli.py, nizam/generation/t2.py, nizam/generation/t2_calibration.json; tools/nli_bundle.py,
+  tools/nli_quantize.py; evals/t2_synthetic.py; tests/test_generation_g2_t2.py, tests/test_generation_g2_t2_model.py;
+  pyproject.toml (`export` extra); bundle at <CORPUS_ROOT>/models/nli.
+
 ### D-195 · 2026-11-29 · G2a: the self-hosted generator's adapter, OpenAI-compatible and pinned
 Area: L4 provider port (docs/05 §5, §4.1; D-187; ADR-2) · Status: standing
 - **Decision:** `nizam/generation/providers/openai_compat.py: OpenAICompatProvider(base_url, model)`, the D-187

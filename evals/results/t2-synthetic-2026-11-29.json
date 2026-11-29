@@ -1,0 +1,39 @@
+{
+ "model": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7@b5113eb38ab63efdd7f280f8c144ea8b13f978ce@int8",
+ "pairs": 1334,
+ "provisions": 300,
+ "dev": 973,
+ "test": 361,
+ "tau_entail": 0.7181,
+ "test_precision": 1.0,
+ "test_support_recall": 0.030864197530864196,
+ "test_by_kind": {
+  "copy": {
+   "n": 81,
+   "passed": 5
+  },
+  "framed": {
+   "n": 81,
+   "passed": 0
+  },
+  "number": {
+   "n": 42,
+   "passed": 0
+  },
+  "negation": {
+   "n": 76,
+   "passed": 0
+  },
+  "foreign": {
+   "n": 81,
+   "passed": 0
+  }
+ },
+ "int8_vs_fp32": {
+  "pairs": 200,
+  "label_agreement_at_0_5": 0.64,
+  "max_entail_diff": 0.9047
+ },
+ "seconds_int8": 202.2,
+ "ms_per_pair": 151.6
+}

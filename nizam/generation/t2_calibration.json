@@ -1,0 +1,13 @@
+{
+ "models": {
+  "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7@b5113eb38ab63efdd7f280f8c144ea8b13f978ce@fp32": {
+   "tau_entail": 0.3894,
+   "tau_contradiction": 0.5,
+   "basis": "synthetic corpus pairs v1 (evals/t2_synthetic.py): dev precision >= 0.95; PROVISIONAL until the oracle-context set (lawyer-labelled) recalibrates it",
+   "measured": "2026-11-29",
+   "test_precision": 0.9790209790209791,
+   "test_support_recall": 0.8641975308641975,
+   "note": "tau_contradiction only chooses the reject reason (T2_CONTRADICTED vs T2_NOT_SUPPORTED); both reject"
+  }
+ }
+}
