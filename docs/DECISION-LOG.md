@@ -1172,6 +1172,29 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-206 · 2026-11-30 · The writer cannot be fine-tuned on Kaggle's T4s; training needs a bf16 GPU; inference on Kaggle works
+Area: L4 fine-tuning (D-187; docs/05 §13) · Status: standing (measured)
+- **Measured:** `qlorahf1` and `qlorahf2`, transformers 5.24.1 + PEFT 0.22.0 + bitsandbytes 0.50.2 nf4, fp16
+  compute, Qwen/Qwen3.8-27B at commit 37561816e66b.
+  - **It loads across both T4s** (`device_map="auto"`, `max_memory` 14/11 GiB). LoRA r=16 attaches to every
+    language-model linear layer, the Gated DeltaNet projections included: 116,727,808 trainable.
+  - **Its forward pass is numerically broken in fp16:** the loss on the reply tokens, before any training, was
+    `[nan, nan, nan, 0.148, 0.099, nan, nan, nan]` for the 8 examples. The model is bf16-trained, and the T4 has no
+    bf16. This is the "4-bit on DeltaNet" report's symptom, on this hardware.
+  - **Memory:** even with logits kept for the reply only (run 1 had run out computing 248,320-wide logits for
+    every prompt position), the first training step ran out of memory on cuda:1.
+  - Unsloth's 22.3 GB 4-bit build would not split across the cards at all (D-204, D-205).
+- **Decision:**
+  - **Fine-tuning runs on a rented bf16-capable GPU** (Ampere or newer), one card of about 48 GB or more for QLoRA
+    on the 27B. The card and its price are to choose, verified online when it is chosen; no price is assumed here.
+  - **Inference for testing stays on Kaggle**, which works (D-203–D-205). But at 60–184 s per answer on a T4,
+    generating the rejection-sampling training answers there is slow, so that generation also belongs on the
+    rented GPU.
+- **Why:** measured, not assumed. Two free runs settled what the sources disagreed about. The Unsloth claim of
+  2× T4 QLoRA did not hold for this build, and fp16 on the T4 cannot carry this model's forward pass.
+- Where: tools/kaggle/qlora_smoke_hf_kernel.py (logits for the reply only, the placement, the NaN record); this
+  entry.
+
 ### D-205 · 2026-11-30 · Smoke run 3 under policy /3: 7 of 9 verified, 8 of 9 after a register fix; policy /4
 Area: L4 (D-203, D-204; docs/05 §7, §8.1) · Status: standing
 - **Measured (run 3, the same 9 real prompts, Qwen3.8-27B Q4_K_M, thinking off, policy /3, max_tokens 2,000):**

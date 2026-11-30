@@ -10,7 +10,9 @@
 import glob
 import json
 import os
-import shutil
+
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")       # run 1: fragmentation advice
+import shutil  # noqa: E402
 import subprocess
 import time
 import traceback
@@ -61,8 +63,9 @@ def disk():
 
 
 def install():
+    # causal-conv1d compiled from source for 29 minutes in run 1; transformers falls back to torch without it
     r = subprocess.run("pip install -q -U 'transformers>=5.17' 'peft>=0.21' 'bitsandbytes>=0.50' accelerate "
-                       "'huggingface_hub>=0.25' flash-linear-attention causal-conv1d 2>&1 | tail -n 3",
+                       "'huggingface_hub>=0.25' flash-linear-attention 2>&1 | tail -n 3",
                        shell=True, capture_output=True, text=True)
     say(r.stdout[-800:])
     import importlib.metadata as md
@@ -84,7 +87,9 @@ def load():
     n = torch.cuda.device_count()
     cls = getattr(transformers, "AutoModelForImageTextToText", None) or transformers.AutoModelForCausalLM
     model = cls.from_pretrained(MODEL, revision=REV, cache_dir=CACHE, quantization_config=q, torch_dtype=torch.float16,
-                                device_map="auto", max_memory={i: "13GiB" for i in range(n)} | {"cpu": "28GiB"},
+                                # run 1 filled cuda:1 (the output layer's card): it gets headroom for the logits
+                                device_map="auto", max_memory={0: "14GiB", 1: "11GiB", "cpu": "28GiB"} if n == 2
+                                else {i: "13GiB" for i in range(n)} | {"cpu": "28GiB"},
                                 low_cpu_mem_usage=True)
     res["model_class"] = type(model).__name__
     res["placement"] = sorted({str(p.device) for p in model.parameters()})
@@ -123,12 +128,24 @@ def first_device(model):
     return next(p.device for p in model.parameters())
 
 
+def reply_loss(model, i, a, l):
+    """the loss on the reply tokens only: logits are kept for the reply alone (run 1 ran out of memory computing
+    248,320-wide logits for every prompt position), in fp32, as next-token cross-entropy"""
+    import torch
+    d = first_device(model)
+    n_prompt = int((l[0] == -100).sum())
+    keep = i.shape[1] - n_prompt + 1                               # the last prompt position predicts the first reply
+    out = model(input_ids=i.to(d), attention_mask=a.to(d), logits_to_keep=keep)
+    logits = out.logits[:, :-1, :].float()
+    target = i[:, n_prompt:].to(logits.device)
+    return torch.nn.functional.cross_entropy(logits.reshape(-1, logits.shape[-1]), target.reshape(-1))
+
+
 def mean_loss(model, exs):
     import torch
     model.eval()
-    d = first_device(model)
     with torch.no_grad():
-        return [float(model(input_ids=i.to(d), attention_mask=a.to(d), labels=l.to(d)).loss) for i, a, l in exs]
+        return [float(reply_loss(model, i, a, l)) for i, a, l in exs]
 
 
 def train(model, exs, steps=10):
@@ -142,7 +159,7 @@ def train(model, exs, steps=10):
     for s in range(steps):
         i, a, l = exs[s % len(exs)]
         t = time.time()
-        loss = model(input_ids=i.to(d), attention_mask=a.to(d), labels=l.to(d)).loss
+        loss = reply_loss(model, i, a, l)
         loss.backward()
         opt.step()
         opt.zero_grad(set_to_none=True)
