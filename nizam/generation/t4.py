@@ -24,7 +24,11 @@ DISCLAIMER = "nizam.disclaimer/1"        # counsel-approved, versioned text rend
 _DIRECTIVE = re.compile(
     r"\byou\s+(?:should|must|need to|have to|ought to|are advised to|had better)\b|\b(?:i|we)\s+(?:recommend|advise|"
     r"suggest|urge)\b|\bmy advice\b|\bin your (?:case|matter),?\s+(?:you|the court) will\b|\byou will (?:win|lose|get|"
-    r"succeed)\b|\b(?:will|would) (?:certainly|definitely|surely)\b|\bguarantee[sd]?\b|\bbound to (?:win|succeed|fail)\b",
+    r"succeed)\b|\b(?:will|would) (?:certainly|definitely|surely)\b|\bbound to (?:win|succeed|fail)\b"
+    # D-205: "guarantee" only where it promises an outcome; the Constitution's "equality guarantee", "rights
+    # guaranteed by Article 25" are the law's own words (smoke run 3 refused one)
+    r"|\b(?:conviction|acquittal|success|relief|bail|a win|victory|the outcome|your case)\s+(?:is|are)\s+guaranteed\b"
+    r"|\bguarantee[sd]?\s+(?:that\s+)?(?:you|your|a\s+win|success|acquittal|conviction|the\s+outcome)\b",
     re.I)
 REQUIRED_BLOCKS = ("short_answer", "rule")
 ESCALATING_TAGS = {"liberty", "deadline", "custody", "eviction", "family_status", "irreversible_transfer"}

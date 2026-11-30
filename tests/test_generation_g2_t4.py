@@ -55,7 +55,10 @@ def test_advice_and_predictions_are_refused_by_the_register(text):
 
 @pytest.mark.parametrize("text", ["The provision states that a public servant who accepts gratification shall be "
                                   "punished.", "The law provides imprisonment, a fine, or both.",
-                                  "If the payment was legal remuneration, the provision does not apply."])
+                                  "If the payment was legal remuneration, the provision does not apply.",
+                                  # D-205: the law's own guarantee is not a promised outcome (smoke run 3)
+                                  "The State may make special provisions for women, notwithstanding the equality "
+                                  "guarantee.", "The rights guaranteed by the Constitution include equality."])
 def test_the_laws_own_register_is_not_mistaken_for_advice(text):
     assert t4._DIRECTIVE.search(text) is None
 

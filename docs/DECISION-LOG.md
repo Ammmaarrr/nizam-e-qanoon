@@ -1172,6 +1172,34 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-205 · 2026-11-30 · Smoke run 3 under policy /3: 7 of 9 verified, 8 of 9 after a register fix; policy /4
+Area: L4 (D-203, D-204; docs/05 §7, §8.1) · Status: standing
+- **Measured (run 3, the same 9 real prompts, Qwen3.8-27B Q4_K_M, thinking off, policy /3, max_tokens 2,000):**
+  - replies 453–1,139 tokens, 66–148 s on the T4; none truncated;
+  - **7 of 9 verified; 40 of 41 claims pass**, against run 2's 0 of 9 under policy /2 and its checks;
+  - the policy-/3 lessons held: no law named with its year, no `interpretation` block for a statute, no overlong
+    reply.
+- **The two failures, read:**
+  - **A false positive of ours (fixed):** T4's register rule refused "notwithstanding the equality guarantee": the
+    Constitution's guarantee, not a promised outcome.
+    - "guarantee" is now refused only where it predicts an outcome ("conviction is guaranteed", "guarantees you
+      will win").
+    - The register tests keep five refusals and add two of the law's own uses.
+  - **A genuine model error, rightly refused:** a claim quoted the words of PPC s.309 (waiver of qisas) under
+    s.311's handle. Shown, it would have attributed one section's words to another. Policy /4 adds the lesson: the
+    quoted words must be in the item whose handle is given.
+- **Regrade of run 3 with the register fix: 8 of 9 verified, 41 of 41 claims pass.** The ninth is the miscited
+  quote, refused.
+- **Fine-tuning on Kaggle:** Unsloth's `Qwen3.8-27B-unsloth-bnb-4bit` (22.3 GB) would not load on 2× T4 in two
+  runs. It placed the whole build on cuda:0, with `device_map="balanced"`, with `device_map="auto"` and both cards'
+  `max_memory`, and with `offload_layers="auto"`. Run `qlorahf1` tries the standard stack (transformers + PEFT +
+  bitsandbytes nf4 quantized on load, split across both GPUs) with a disk check first.
+  - The 4-bit-on-DeltaNet question is still unanswered.
+- **Verified is not legally correct:** these are the system's own checks. Support and legal correctness are
+  measured on the lawyer-labelled set (D-201).
+- Where: nizam/generation/t4.py (register), prompt.py (policy /4); tools/kaggle/qlora_smoke_hf_kernel.py;
+  tests/test_generation_g2_t4.py, tests/test_generation_p1.py.
+
 ### D-204 · 2026-11-30 · The smoke test's first answers: three check fixes, three prompt lessons (policy /3)
 Area: L4 (D-202, D-203; docs/05 §7) · Status: standing · Supersedes D-202's "T1 reads a quoting claim against its
 quote"

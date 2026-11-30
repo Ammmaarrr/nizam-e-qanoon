@@ -118,6 +118,7 @@ def test_the_policy_states_the_drafting_rules_and_quote_first():
     for rule in ("may extend to", "not less than", "Provided that", "notwithstanding", "includes", "shall be deemed",
                  "as may be prescribed", "previous sanction", "within N days", "Quote first", "not evidence"):
         assert rule in POLICY, rule
-    assert compile_prompt(_req()).policy_version == "nizam.policy/3"
-    for lesson in ("with its year", "ONLY for items of kind", "At most 8 claims"):        # D-204, the smoke test's
+    assert compile_prompt(_req()).policy_version == "nizam.policy/4"
+    for lesson in ("with its year", "ONLY for items of kind", "At most 8 claims",          # D-204, the smoke test's
+                   "under another's handle"):                                             # D-205
         assert lesson in POLICY, lesson
