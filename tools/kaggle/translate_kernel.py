@@ -12,8 +12,9 @@ import traceback
 
 OUT = "/kaggle/working/out"
 os.makedirs(OUT, exist_ok=True)
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "transformers", "accelerate", "sentencepiece"],
-               check=False)
+if len(sys.argv) == 1:                                     # the parent installs once; each model runs in a child
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "transformers", "accelerate", "sentencepiece"],
+                   check=False)
 import torch  # noqa: E402
 import transformers  # noqa: E402
 from huggingface_hub import HfApi  # noqa: E402
@@ -40,10 +41,12 @@ def save():
     json.dump(out, open(f"{OUT}/translations.json", "w"), ensure_ascii=False, indent=1)
 
 
-for slug in wanted:
+def one(slug):
+    """one model, in its own process (D-214): a model that fails can never leave the GPUs full for the next"""
     hub, kind, tmpl = MODELS[slug]
-    rec = run["models"].setdefault(slug, {"hub": hub})
+    rec = {"hub": hub}
     t0 = time.time()
+    res = {}
     try:
         rec["revision"] = HfApi().model_info(hub).sha
         tok = AutoTokenizer.from_pretrained(hub, trust_remote_code=True)
@@ -51,26 +54,39 @@ for slug in wanted:
         m = cls.from_pretrained(hub, torch_dtype=torch.float16 if kind == "seq2seq" else torch.bfloat16
                                 if torch.cuda.is_bf16_supported() else torch.float16, device_map="auto",
                                 trust_remote_code=True).eval()
-        res = {}
         for q in qs:
             text = tmpl.format(t=q["text"])
             if kind == "chat":
-                ids = tok.apply_chat_template([{"role": "user", "content": text}], add_generation_prompt=True,
-                                              return_tensors="pt")
+                # transformers 5 returns a BatchEncoding here, not a tensor (the first run's Hy-MT3 failure)
+                enc = tok.apply_chat_template([{"role": "user", "content": text}], add_generation_prompt=True,
+                                              return_tensors="pt", return_dict=True)
+                ids = enc["input_ids"]
             else:
                 ids = tok(text, return_tensors="pt").input_ids
             ids = ids.to(m.device)
             with torch.inference_mode():
-                g = m.generate(ids, max_new_tokens=256, do_sample=False)
+                g = m.generate(input_ids=ids, max_new_tokens=256, do_sample=False)
             new = g[0] if kind == "seq2seq" else g[0, ids.shape[1]:]
             res[q["id"]] = tok.decode(new, skip_special_tokens=True).strip().split("\n")[0].strip()
             print(slug, q["id"], "->", res[q["id"]][:100], flush=True)
-        out[slug] = res
         rec.update(ok=True, seconds=round(time.time() - t0))
-        del m
-        torch.cuda.empty_cache()
     except Exception as e:  # noqa: BLE001
         rec.update(ok=False, seconds=round(time.time() - t0), error=repr(e)[:500], trace=traceback.format_exc()[-2500:])
         print(slug, "FAILED", repr(e)[:300], flush=True)
-    save()
-print("done", flush=True)
+    json.dump(dict(rec=rec, res=res), open(f"{OUT}/one-{slug}.json", "w"), ensure_ascii=False)
+
+
+if len(sys.argv) > 1:
+    one(sys.argv[1])
+else:
+    for slug in wanted:
+        subprocess.run([sys.executable, os.path.abspath(__file__), slug], check=False)
+        try:
+            d = json.load(open(f"{OUT}/one-{slug}.json", encoding="utf-8"))
+            run["models"][slug] = d["rec"]
+            if d["rec"].get("ok"):
+                out[slug] = d["res"]
+        except FileNotFoundError:
+            run["models"][slug] = {"ok": False, "error": "the model's process wrote nothing (crashed)"}
+        save()
+    print("done", flush=True)

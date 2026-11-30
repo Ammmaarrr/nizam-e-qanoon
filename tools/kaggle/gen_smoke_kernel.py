@@ -171,7 +171,7 @@ def run_prompts(m, cfg):
     k, temp, budget = int(cfg.get("k", 1)), float(cfg.get("temperature", 0.0)), float(cfg.get("time_budget_s", 1e12))
     res["config"] = dict(k=k, temperature=temp, time_budget_s=budget)
     prompts = load_prompts()
-    with urllib.request.urlopen("http://127.0.0.1:8080/v1/models", timeout=30) as r:
+    with urllib.request.urlopen(f"http://127.0.0.1:{m['port']}/v1/models", timeout=30) as r:
         res.setdefault("served_models", []).extend(x.get("id") for x in json.load(r).get("data", []))
     res.setdefault("replies", [])
     start = time.time()
