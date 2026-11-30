@@ -109,11 +109,14 @@ trained as it stands.
 
   So: bf16 LoRA, merge, then quantise to Q4_K_M for serving. The evaluation compares the 4-bit models (§5), so any
   quantisation loss is measured, not assumed.
-- **Where:** the Kaggle TPU v5e-8 if the TPU smoke test passes (D-208), otherwise one rented bf16 GPU of 48 GB or
-  more (D-206).
+- **Where (D-210):** the Kaggle TPU v5e-8 in bf16 if the TPU smoke test passes (D-208). Otherwise **4-bit QLoRA
+  with Unsloth on Colab Pro's A100** (an L4 if none is free), driven from Claude Code through the Colab MCP server
+  (`tools/colab/qlora_train.py`).
+  - A measuring run (4 optimizer steps) gives the exact seconds per step and compute units before the full run.
+  - Checkpoints go to Drive about every 30 minutes, and the run resumes after a disconnect.
 - **Configuration (first run):**
-  - LoRA r=32, alpha 32, dropout 0.05, on every language-model linear layer including the Gated DeltaNet
-    projections;
+  - LoRA r=32, alpha 32, dropout 0 (Unsloth's fast path; D-210), on every language-model linear layer including the
+    Gated DeltaNet projections;
   - learning rate 1e-4, cosine, 3% warmup; 2 epochs; batch 8 (one per TPU chip);
   - sequences up to 8,192 tokens (§3.3); loss on the reply tokens only;
   - a checkpoint every half epoch.
@@ -158,8 +161,8 @@ generating with plain PyTorch on XLA recompiles per length.
 
 ## 7. Decision points
 
-1. **TPU smoke test (D-208):** loss finite and falling, and seconds per step. Pass: train on the TPU. Fail: rent one
-   48 GB+ bf16 GPU for training.
+1. **TPU smoke test (D-208):** loss finite and falling, and seconds per step. Pass: train on the TPU. Fail: 4-bit
+   QLoRA on Colab Pro's A100 (D-210), after its measuring run gives the exact compute units.
 2. **Pilot:** 200 prompts → yield, failure classes, and the lawyer's first 50. Adjust the policy and checks before
    scaling.
 3. **Full data:** about 2,000 prompts → about 1,700 examples → lawyer review (§3.6).

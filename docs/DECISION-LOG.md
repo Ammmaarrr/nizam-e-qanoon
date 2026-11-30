@@ -1172,6 +1172,55 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-210 · 2026-11-30 · Training route: 4-bit QLoRA on Colab Pro's A100, driven from Claude Code through the Colab MCP server
+Area: L4 fine-tuning (D-206, D-208, D-209) · Status: standing (owner: Colab Pro; supersedes D-208's fallback of a rented 48 GB GPU in part)
+- **Decision (owner, 30 Nov):** the writer's training runs as **4-bit QLoRA** with Unsloth on one bf16 GPU, Colab Pro's
+  A100 (an L4 if no A100 is free), unless the Kaggle TPU smoke test passes first. The TPU route stays bf16 LoRA (D-208).
+  The served writer stays Q4_K_M, and the ship rule stays tuned 4-bit against base 4-bit (D-187).
+  - Why 4-bit fits here: Unsloth's guide gives QLoRA of Qwen3.8-27B at about 24 GB (16-bit LoRA needs more than
+    36 GB). Kaggle's T4s failed for want of memory (16 GB a card) and bf16, not because of 4-bit (D-206).
+  - Cost, from third-party figures that disagree (Google publishes no per-GPU rate): Colab Pro is $9.99 for 100
+    compute units, reported at about 5.4 units an hour on an A100 40GB and about 1.7 on an L4. The full run is
+    estimated at 8–15 A100 hours, roughly 45–80 units. The measurement below replaces that estimate before any full
+    run starts.
+  - Disconnects (third-party, not Google's figures): Pro sessions run up to about 24 hours with an idle timeout
+    of about 90 minutes; background running after the tab is closed is reported to be Pro+ only. So the tab stays
+    open, and the run saves a checkpoint to Drive about every 30 minutes and resumes from the newest after a drop.
+- **How it runs:**
+  - `tools/colab/qlora_train.py` and its data travel in a **private Kaggle dataset** (`nizam-colab-*`, privacy
+    checked by `kg.sh dsup`). A notebook cell (`tools/colab/fetch_cell.py`) downloads it into
+    `/content/nizam-finetune` with the owner's Kaggle token, read from Colab's Secrets (`KAGGLE_API_TOKEN`), never
+    printed or written into the notebook.
+    - The laptop's Drive for desktop was first tried and rejected: on 30 Nov its sync engine was 306,351 operations
+      behind, so a new folder had not reached Drive after more than 15 minutes.
+  - The measure and train cells are two lines each (set `NIZAM_MODE`, `exec` the file). Claude Code adds and runs
+    cells through Google's Colab MCP server (`googlecolab/colab-mcp`, local `.mcp.json`).
+  - **Checkpoints and the adapter go to Drive** (`MyDrive/nizam-finetune/run1`). Colab writes Drive directly, so the
+    laptop's sync queue does not matter.
+    - The server's first start took 38 s against a 30 s startup limit, which is why it failed to connect earlier.
+      It was pre-downloaded, and its limit raised to 180 s.
+  - **measure:** four optimizer steps (32 sequences of up to 8,192 tokens) on the 8 smoke replies that passed every
+    production check, trimmed by the real trimmer (`tools/colab/measure_export.py`). It reports seconds per step,
+    peak memory and loss, and projects the full run's hours, compute units and checkpoint interval.
+  - **train:** `train.jsonl` from `trim_examples.py`, LoRA r=32 and alpha 32 on every text linear layer (the Gated
+    DeltaNet projections included). Learning rate 1e-4, cosine, 3% warmup; 2 epochs; effective batch 8 (1 × 8
+    accumulation); 8-bit AdamW; loss on the reply tokens only, masked through the production chat template with
+    thinking off.
+    - An example whose template does not extend its prompt is skipped, never guessed.
+    - LoRA dropout is 0 (Unsloth's fast path), a change from the plan's 0.05.
+    - The adapter is saved to Drive. Serving is planned as the adapter applied to the base Q4_K_M in llama.cpp
+      (merge optional); the tuned-vs-base comparison measures the result either way.
+  - The base is pinned: `unsloth/Qwen3.8-27B-unsloth-bnb-4bit` at revision 8aa5f05d26b7205477066e1449e0af13f762a299.
+- **Checked on 30 Nov:**
+  - The Colab MCP connection worked: Claude Code edited and ran cells in the owner's notebook (CPU runtime, no
+    Pro yet) and mounted Drive.
+  - CPU pre-check of the pinned model's chat template with thinking off: it extends the prompt exactly, token for
+    token. The reply part is the JSON plus `<|im_end|>`, so the loss also teaches the model to stop.
+  - The pilot (200 prompts × 2, `pilot-20261130`, private) was pushed to Kaggle's T4s as `pilot1`.
+  - The packet build stood at 1,542 prompts, 161 abstentions (9.5%) and 0 packet errors.
+- Where: tools/colab/{qlora_train,measure_export,fetch_cell}.py; docs/FINETUNE-PLAN.md §4; data under
+  <CORPUS_ROOT>/finetune/colab, Kaggle dataset nizam-colab-20261130 (private); outputs in Drive nizam-finetune/.
+
 ### D-209 · 2026-11-30 · The packet's item ceiling follows assembly; training packets trimmed with distractors; the pilot kernel
 Area: L4 generation and fine-tuning (D-107, D-190, D-207, D-208) · Status: standing
 - **Defect found by the packet build:** a passing context for "What does the law say about facilities for making
@@ -1214,7 +1263,7 @@ Area: L4 generation and fine-tuning (D-107, D-190, D-207, D-208) · Status: stan
   docs/FINETUNE-PLAN.md §3.3.
 
 ### D-208 · 2026-11-30 · The fine-tuning plan: bf16 LoRA on the TPU, served as Q4_K_M; questions v2 stratified by drafting pattern
-Area: L4 fine-tuning (D-187, D-206, D-207; docs/10) · Status: standing
+Area: L4 fine-tuning (D-187, D-206, D-207; docs/10) · Status: standing; superseded in part by D-210 (the fallback is Colab Pro's A100 in 4-bit)
 - **Decision:** `docs/FINETUNE-PLAN.md` is the plan for fine-tuning the writer (Qwen3.8-27B). Its targets come from
   the failures the smoke runs measured (D-203–D-205): T0 refusals, a quote from the wrong item, the wrong block kind,
   a law named with its year, over-long replies. Two behaviours the prompt can only ask for are also targets: asking
