@@ -1019,5 +1019,185 @@
     "finish": "stop"
    }
   ]
+ },
+ "translation_rerun": {
+  "run": "urdutr (Kaggle main, same 12 packets; question = the author's faithful English translation, tools/kaggle/urdu_writer_translations.json)",
+  "table": {
+   "qwen3.8-27b-q4km": {
+    "prompts": 12,
+    "answered": 12,
+    "verified": 10,
+    "clean": 9,
+    "claims_rendered": "59/60",
+    "refusals": {
+     "T0 SUPPORT_INVALID": 2
+    },
+    "seconds_median": 109.8,
+    "output_tokens_median": 936.0
+   }
+  },
+  "detail": [
+   {
+    "model": "qwen3.8-27b-q4km",
+    "request_id": "t-S1-U02",
+    "outcome": "VERIFIED",
+    "clean": true,
+    "reason": "",
+    "claims": 6,
+    "rendered": 6,
+    "rejected": [],
+    "scope_missing": [],
+    "seconds": 116.2,
+    "finish": "stop"
+   },
+   {
+    "model": "qwen3.8-27b-q4km",
+    "request_id": "t-S1-U03",
+    "outcome": "VERIFIED",
+    "clean": true,
+    "reason": "",
+    "claims": 7,
+    "rendered": 7,
+    "rejected": [],
+    "scope_missing": [],
+    "seconds": 145.5,
+    "finish": "stop"
+   },
+   {
+    "model": "qwen3.8-27b-q4km",
+    "request_id": "t-S10-U01",
+    "outcome": "VERIFIED",
+    "clean": true,
+    "reason": "",
+    "claims": 5,
+    "rendered": 5,
+    "rejected": [],
+    "scope_missing": [],
+    "seconds": 112.3,
+    "finish": "stop"
+   },
+   {
+    "model": "qwen3.8-27b-q4km",
+    "request_id": "t-S10-U02",
+    "outcome": "VERIFIED",
+    "clean": true,
+    "reason": "",
+    "claims": 7,
+    "rendered": 7,
+    "rejected": [],
+    "scope_missing": [],
+    "seconds": 106.5,
+    "finish": "stop"
+   },
+   {
+    "model": "qwen3.8-27b-q4km",
+    "request_id": "t-S2-U02",
+    "outcome": "VERIFIED",
+    "clean": true,
+    "reason": "",
+    "claims": 6,
+    "rendered": 6,
+    "rejected": [],
+    "scope_missing": [],
+    "seconds": 140.6,
+    "finish": "stop"
+   },
+   {
+    "model": "qwen3.8-27b-q4km",
+    "request_id": "t-S2-U03",
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "reason": "C4: the quoted words are not in E4; C4: a procedure claim must first quote the words it rests on",
+    "claims": 0,
+    "rendered": 0,
+    "rejected": [],
+    "scope_missing": [],
+    "seconds": 142.7,
+    "finish": "stop"
+   },
+   {
+    "model": "qwen3.8-27b-q4km",
+    "request_id": "t-S2-U04",
+    "outcome": "VERIFIED",
+    "clean": true,
+    "reason": "",
+    "claims": 7,
+    "rendered": 7,
+    "rejected": [],
+    "scope_missing": [],
+    "seconds": 129.7,
+    "finish": "stop"
+   },
+   {
+    "model": "qwen3.8-27b-q4km",
+    "request_id": "t-S3-U03",
+    "outcome": "VERIFIED",
+    "clean": true,
+    "reason": "",
+    "claims": 7,
+    "rendered": 7,
+    "rejected": [],
+    "scope_missing": [],
+    "seconds": 107.3,
+    "finish": "stop"
+   },
+   {
+    "model": "qwen3.8-27b-q4km",
+    "request_id": "t-S3-U05",
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "reason": "C5: the quoted words are not in E10; C5: a procedure claim must first quote the words it rests on",
+    "claims": 0,
+    "rendered": 0,
+    "rejected": [],
+    "scope_missing": [],
+    "seconds": 87.5,
+    "finish": "stop"
+   },
+   {
+    "model": "qwen3.8-27b-q4km",
+    "request_id": "t-S5-U01",
+    "outcome": "VERIFIED",
+    "clean": false,
+    "reason": "",
+    "claims": 3,
+    "rendered": 2,
+    "rejected": [
+     [
+      "C3",
+      "T1_NEGATION: the claim negates what its sources do not"
+     ]
+    ],
+    "scope_missing": [],
+    "seconds": 76.6,
+    "finish": "stop"
+   },
+   {
+    "model": "qwen3.8-27b-q4km",
+    "request_id": "t-S7-U02",
+    "outcome": "VERIFIED",
+    "clean": true,
+    "reason": "",
+    "claims": 6,
+    "rendered": 6,
+    "rejected": [],
+    "scope_missing": [],
+    "seconds": 85.4,
+    "finish": "stop"
+   },
+   {
+    "model": "qwen3.8-27b-q4km",
+    "request_id": "t-S9-U01",
+    "outcome": "VERIFIED",
+    "clean": true,
+    "reason": "",
+    "claims": 6,
+    "rendered": 6,
+    "rejected": [],
+    "scope_missing": [],
+    "seconds": 104.7,
+    "finish": "stop"
+   }
+  ]
  }
 }

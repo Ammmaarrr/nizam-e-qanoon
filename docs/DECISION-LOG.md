@@ -1172,6 +1172,21 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-219 · 2026-12-01 · Test (a) closed: Urdu 9 of 12 against a faithful English translation 10 of 12, same evidence
+Area: models, evaluation (D-215, D-216, D-218; register C1) · Status: standing
+- `urdutr` (Kaggle main, 2× T4, Qwen3.8-27B Q4_K_M) asked the author's faithful English translation of each of test
+  (a)'s 12 Urdu questions, on the same packets (proved identical, D-216).
+- Verified 10 of 12 (9 clean), against 9 of 12 as asked in Urdu (8 clean, graded after D-218) and 8 of 12 for the
+  topic label.
+- Every case verified in Urdu also verified in English. The only English-only case, S2-U04, failed in Urdu because
+  the writer wrote "section 5" (INV-1, C11), not because it misread the question.
+- **C1 test (a) is closed:** the writer needs no helper to read Urdu or Roman Urdu questions. Test (b), its Urdu
+  answers read by a native reader, stays open.
+- Limits: 12 cases; author translations; the CPU gate passes few Urdu questions as asked (C8), so retrieval used the
+  English meaning.
+- Where: docs/MODEL-EVALUATIONS.md §8.1 and C1; evals/results/urdu-writer-test-a-2026-11-30.json
+  (`translation_rerun`).
+
 ### D-218 · 2026-11-30 · The writer's six failures read: two were checker defects (fixed), four are citations in claims; Saul-7B rerun inside its context; token plan registered
 Area: generation, models, evaluation (D-190, D-192, D-202, D-204, D-217; register C9–C11) · Status: standing
 - **The six failed replies in `legalcmp4`, each read against its evidence:**

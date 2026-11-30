@@ -28,7 +28,7 @@ Each row is a change the evidence calls for, kept here until it is applied. When
 
 | # | change | evidence | where it lands | status |
 |---|---|---|---|---|
-| C1 | **Urdu helper: none by default.** A helper is added only if a test shows the writer needs one. If one is needed: GemmaX2-28-9B (check the Gemma licence) or Gemma-4-E4B (Apache-2.0); never Hy-MT3-7B | §8: for search, no helper was best (.774, against at most .710 from any translator); Hy-MT3 ranked last and misread *zamanat* (bail). Two jobs are untested: (a) whether Qwen3.8 answers an Urdu or Roman Urdu question as well as its English meaning, on the same evidence (31 dev questions, graded by the production checks); (b) Qwen3.8's own Urdu answers against a helper's, read by a native reader | D-200 (superseded in part); docs/FINETUNE-PLAN.md §1, §5 | **default decided (none). Test (a) done (§8.1, D-216): asked in Urdu, 8 of 12 verified, the same as in English, so the writer needs no helper to read; the rerun with faithful translations is running. Test (b) open** |
+| C1 | **Urdu helper: none by default.** A helper is added only if a test shows the writer needs one. If one is needed: GemmaX2-28-9B (check the Gemma licence) or Gemma-4-E4B (Apache-2.0); never Hy-MT3-7B | §8: for search, no helper was best (.774, against at most .710 from any translator); Hy-MT3 ranked last and misread *zamanat* (bail). Two jobs are untested: (a) whether Qwen3.8 answers an Urdu or Roman Urdu question as well as its English meaning, on the same evidence (31 dev questions, graded by the production checks); (b) Qwen3.8's own Urdu answers against a helper's, read by a native reader | D-200 (superseded in part); docs/FINETUNE-PLAN.md §1, §5 | **default decided (none). Test (a) done (§8.1, D-216, D-219): on the same evidence, asked in Urdu 9 of 12 verified, in a faithful English translation 10 of 12; the one difference is a citation the writer wrote, not a misreading. The writer needs no helper to read. Test (b) open** |
 | C2 | **Search Urdu questions as written; translation never feeds retrieval** | §8: no translator beat the question as asked (best .710 against .774 r@50, CPU profile) | docs/05 §8.3; docs/04 query understanding; the helper's integration: it serves the writer and the Urdu rendering only | **decided; apply when the helper is built** |
 | C3 | **If a model checker (T2) returns: ModernBERT-large-zeroshot-v2.0 replaces mDeBERTa**, exported and checked (int8 against fp32, as D-196 did) and calibrated on lawyer-labelled claims | §4: AUROC .856 against .720, accuracy .819 against .627, on 164 of our claims | `nizam/inference/nli.py` (bundle), `nizam/generation/t2_calibration.json`, `tools/nli_quantize.py`, D-196 (superseded in part) | **conditional: T2 stays off (D-201, D-211)** |
 | C4 | **Keep Qwen3.8-27B as the writer against legal LLMs** | §7: on the same 9 questions, Qwen verified 9 of 9 and gpt-oss-20B Indian-legal 0 of 9; the legal model answered from memory, wrote citations and stated the wrong law on eviction | no change | **confirmed on 39 prompts (§7.3, D-217): Qwen 33 verified, gpt-oss-20B 1, Saul-7B 0 (cannot read a 20k-token prompt); SaulLM-54B rerun without grammar (`legalcmp5`) running** |
@@ -449,6 +449,14 @@ retrieval, same cases):
 | Urdu or Roman Urdu, as asked | **8 / 12** | 7 | 3 | 1 (wrote "section 5") |
 | English `intendedMeaning` | **8 / 12** | 7 | 4 | 0 |
 | *regraded after D-218 (dash runs in quotes):* Urdu as asked | **9 / 12** | 8 | 2 | 1 |
+| **faithful English translation** (`urdutr`, D-219; same packets) | **10 / 12** | 9 | 2 | 0 |
+
+**The fair comparison (D-219): the question in Urdu against its faithful English translation, same evidence.**
+- Urdu 9 of 12, English 10 of 12. Every case verified in Urdu also verified in English.
+- The one case only English verified, S2-U04 (forcible occupation of a plot), failed in Urdu because the writer
+  wrote "section 5" into a claim (INV-1, C11). It did not misread the question.
+- Both forms failed S2-U03 (maintenance) and S3-U05 (AJK rent appeal) by the same quote error.
+- So reading Urdu costs at most one case in twelve here, and that one is a citation habit fine-tuning targets.
 
 - **No loss from reading Urdu.** Per case:
   - both verified: 6;
@@ -466,12 +474,14 @@ retrieval, same cases):
   - Regrading `legalcmp1` and `legalcmp2` with the fix changed no outcome.
 - **Limits of this comparison.**
   - The "e" form is a topic label, not a question, e.g. "Disability and employment (Urdu variant of S10-C08)".
-  - A rerun (`urdutr`, running) asks the author's faithful English translation of each of the 12 questions on the same
-    packets (`tools/kaggle/urdu_writer_translations.json`). The evidence was checked identical (24 of 24 packets).
-  - 12 cases: one case is about 8 points, so this shows no gap, not a proven parity.
-- **The answer for C1 so far:** the writer needs no helper to read the question. Test (b), Qwen's own Urdu
+  - The rerun (`urdutr`, done) asked the author's faithful English translation of each of the 12 questions on the
+    same packets (`tools/kaggle/urdu_writer_translations.json`); the evidence was checked identical (24 of 24
+    packets). The translations are the author's, not a native reviewer's.
+  - 12 cases: one case is about 8 points, so this shows no meaningful gap, not a proven parity.
+- **The answer for C1 (test a):** the writer needs no helper to read the question. Test (b), Qwen's own Urdu
   answers read by a native reader, is still open.
-- Results: `evals/results/urdu-writer-test-a-2026-11-30.json` (graded before and after the fix).
+- Results: `evals/results/urdu-writer-test-a-2026-11-30.json` (graded before and after the fixes, and the
+  translation rerun).
 
 ## 9. Run log (what happened, in order)
 
@@ -484,7 +494,7 @@ retrieval, same cases):
 | evening | `translatecmp`: 4 translators | 4 | Hy-MT3 failed (transformers 5 returns a dictionary from the chat template); the others ran out of GPU memory left by it. Fixed, rerun as `translatecmp2`. |
 | evening | `writercmp2`: Gemma-4-31B, Qwen3.6-27B, Mistral-24B | 2 | All three servers started, but the run checked the **old port 8080**, so every model stopped at "connection refused" before answering; nothing wrong was recorded. Fixed; rerun as `writercmp3`. |
 | 21:03–22:40 | `urduwriter`: test (a), Qwen3.8 on 12 Urdu cases, 24 prompts | main | Valid. 8 of 12 verified asked in Urdu, against 6 for the English label; 8 and 8 once T0's apostrophe defect was fixed (D-216, §8.1). |
-| 23:00 | `urdutr`: the same 12 cases asked in a faithful English translation, same packets | main | Running. |
+| 23:00–00:15 | `urdutr`: the same 12 cases asked in a faithful English translation, same packets | main | Valid: 10 of 12 verified, 9 clean (§8.1, D-219). |
 | to 23:05 | `legalcmp4`: Qwen3.8, Saul-7B, SaulLM-54B on the 39 prompts | 2 | Valid for Qwen (33/39) and Saul-7B (0/39). SaulLM-54B: llama.cpp could not build the schema grammar for its GGUF ("token pieces do not match the text"), all 39 HTTP 400. |
 | 23:09 | `legalcmp5`: SaulLM-54B alone, schema in the prompt, no grammar (`"grammar": false`); a ```json fence is removed before grading | 2 | Running. |
 | evening | queued jobs on main, 3 and 4 | — | Several jobs sat queued for hours with quota available. Deleting and re-pushing freed some. Kaggle gives no reason for a queued job, and in practice only account 2 ran two GPU jobs at once. |
