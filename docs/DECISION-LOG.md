@@ -1172,6 +1172,44 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-215 · 2026-11-30 · Benchmark results so far: legal LLMs below the writer; the Urdu helper and the claim checker each lose to a rival
+Area: models, evaluation (D-196, D-200, D-201, D-211, D-213) · Status: standing; the changes are registered in
+docs/MODEL-EVALUATIONS.md ("Changes to make" C1–C7) and applied when each component is built
+- **Legal LLMs (C4).**
+  - On the same 9 smoke questions (policy /4), Qwen3.8-27B verified **9 of 9** (8 clean, 47 of 47 claims) and
+    gpt-oss-20B Indian-legal verified **0 of 9** (1 of 39 overall).
+  - The legal model answered in one unquoted sentence from memory. It wrote section numbers itself, refused at T0
+    (INV-1), and dropped the exceptions.
+  - On Lahore eviction it stated the wrong law: "only under … CPC section 96" (CPC s.96 is about appeals). The
+    Punjab Rented Premises Act s.15 makes non-payment within thirty days a ground for eviction.
+  - Our checks refused every one of its bad answers. The writer stays; Saul-7B and SaulLM-54B are pending
+    (`legalcmp4`).
+- **Urdu helper (C1, C2).**
+  - The dev split's 31 Urdu questions were each translated and searched by L3's hybrid (CPU profile). Recall@50:
+    GemmaX2-28-9B .710, Gemma-4-E4B .677, MADLAD-400-7B .645, Hy-MT3-7B .645 (Roman Urdu .60, last). The Urdu
+    question as asked scored .774, against a ceiling of .774 for its English intended meaning.
+  - Hy-MT3 read *zamanat* (bail) as a deposit.
+  - **Decision:** Urdu questions are searched as written, and translation never feeds retrieval. The helper serves
+    only the writer's English question and the Urdu rendering. **D-200's recommendation is withdrawn:** the helper
+    is GemmaX2-28-9B (Gemma licence to be checked for commercial use) or Gemma-4-E4B (Apache-2.0), after a native
+    reader checks a sample.
+  - English → Urdu rendering was not measured; it needs that reader.
+- **Claim checker (C3).**
+  - 164 pairs: 66 correct claims of the clean smoke answers, with the law text they cite, and 98 wrong twins
+    (negation 48, number 23, modal 27). The threshold was fixed on half the claims and scored on the other half.
+  - AUROC: ModernBERT-large-zeroshot-v2.0 .856 (accuracy .819), bge-m3-zeroshot-v2.0 .766, mDeBERTa (ours) .720
+    (.627), xlm-roberta-large-xnli .638.
+  - Modal swaps are the weakest kind for all four (AUROC ≤ .68), and T1 checks shall/may deterministically.
+  - **Decision:** T2 stays off (D-201, D-211), since none is fit to gate alone. If a model checker returns,
+    ModernBERT-large replaces mDeBERTa, exported, checked against fp32 and calibrated on lawyer labels.
+- **Retrieval note (C5):** the general marriage-age question retrieved the Sindh Hindus Marriage Act first. To
+  investigate in L3.
+- **Pending (C6, C7):** the writer bake-off (`writercmp3`) and the embeddings and rerankers (`slatecmp2`).
+- **Limits:** small sets (9 and 39 prompts, 31 Urdu questions, 164 claim pairs); provisional golden sets; synthetic
+  wrong claims; author-read labels, not a lawyer's.
+- Where: docs/MODEL-EVALUATIONS.md ("Changes to make", §4, §7, §8, §9);
+  evals/results/{modelcmp-legalcmp1,modelcmp-legalcmp2,translation-compare,nli-compare}-2026-11-30.json.
+
 ### D-214 · 2026-11-30 · Multi-model kernel defect: a stale server answered for the next model; Saul-7B's first result withdrawn
 Area: models, evaluation (D-212, D-213) · Status: standing
 - **Defect, found in grading `legalcmp1`:** all 9 replies recorded for Saul-7B came from Qwen3.8-27B. Every reply
@@ -1698,7 +1736,7 @@ Area: L4 (docs/05 §7, §8.3, §12; D-196, D-199, D-200) · Status: owner decisi
 ### D-200 · 2026-11-30 · An Urdu helper beside the writer (Hy-MT3-7B), the writer answers in English, T3 waits
 Area: L4 model selection and bilingual rendering (docs/05 §8.3, §7 T3, §13 G3; D-187, D-196, D-199) · Status: owner
 direction (30 Nov); the model is recommended, and the bake-off and native review decide · Superseded in part by D-201
-(no back-translation check by mDeBERTa for now)
+(no back-translation check by mDeBERTa for now); superseded in part by D-215 (Hy-MT3-7B withdrawn as the helper)
 - **Decision (owner, 30 Nov):** an ~8B quantised model supports Qwen3.8-27B in Urdu. Recommended: `tencent/Hy-MT3-7B`
   (commit 769b1a2c00af), a translation specialist.
   - **The writer works in English**, its strongest language. Hy-MT3-7B does three things:
@@ -1875,7 +1913,7 @@ Area: L4 (docs/05 §3.1, §7 T4, §8.1, §8.2, §11; INV-2, INV-3) · Status: st
 
 ### D-196 · 2026-11-29 · G2b: T2, a multilingual NLI model checks each claim's support; served in fp32
 Area: L4 verification, shared inference (docs/05 §7 T2; D-098 precedent; INV-2) · Status: standing (calibration
-provisional)
+provisional) · Superseded in part by D-215 (ModernBERT-large-zeroshot is the checker if T2 returns)
 - **Decision:** T2 is `MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7`, pinned at
   `b5113eb38ab63efdd7f280f8c144ea8b13f978ce`, served on the CPU in **fp32**.
   - Verified 29 Nov from the Hugging Face API: MIT licence, Urdu in its XNLI table, labels entailment / neutral /

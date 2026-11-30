@@ -20,7 +20,7 @@ showed, plus the behaviours the prompt can only request:
 | Say what the evidence does not cover | policy rule "own knowledge is not evidence" | `coverage_limit` use where the packet is partial |
 
 Not targets: teaching the model law (the corpus is the evidence, and memorised law goes stale, INV-5), and Urdu (the
-writer works in English; Hy-MT3-7B renders Urdu, D-200).
+writer works in English; the Urdu helper renders Urdu: GemmaX2-28-9B or Gemma-4-E4B, D-215, which withdrew Hy-MT3-7B).
 
 ## 2. Rules the data and the training keep
 
@@ -162,7 +162,7 @@ trained as it stands.
 | Held-out training-style questions | 10% of packets, split by law, never trained on | choosing the checkpoint |
 | Golden dev questions (through `retrieve()`) | the project's dev split | the base-vs-tuned decision |
 | Golden test questions | scored once | the reported figure |
-| Lawyer-labelled oracle set | when built | support precision (target 0.97), Urdu parity via Hy-MT3 |
+| Lawyer-labelled oracle set | when built | support precision (target 0.97), Urdu parity via the Urdu helper (D-215) |
 
 Measured for base 4-bit and tuned 4-bit, on the same llama.cpp server (Kaggle T4 or the rented GPU):
 - verified answers per 100;

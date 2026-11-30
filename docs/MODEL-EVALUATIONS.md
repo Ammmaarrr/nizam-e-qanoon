@@ -21,6 +21,26 @@ then a new line here.
 | Urdu helper | Hy-MT3-7B (recommended) | — | Gemma-4-31B, Index-Translate-9B, Gemma-4-E4B, Hy-MT3-1.8B (CPU), Qalb-1.0-8B, Alif-1.0-8B | vendor legal-domain score 91.69 vs 88.18 for Qwen3.8-27B |
 | OCR | Google Document AI + Tesseract cross-read | Qwen3-VL-8B (as a check) | Surya (would not build on Kaggle) | release only where two engines agree |
 
+## Changes to make (from the measurements; D-215)
+
+Each row is a change the evidence calls for, kept here until it is applied. When one is applied, its row moves to
+"Done", with the commit and decision.
+
+| # | change | evidence | where it lands | status |
+|---|---|---|---|---|
+| C1 | **Urdu helper: replace Hy-MT3-7B with GemmaX2-28-9B** (check the Gemma licence for commercial use) **or Gemma-4-E4B** (Apache-2.0), after a native Urdu reader checks a sample | §8: Hy-MT3 ranked last (r@50 .645, Roman Urdu .60) and misread *zamanat* (bail) as a deposit; GemmaX2 led (.710, Roman Urdu .70), with Gemma-4-E4B tied on Roman Urdu | D-200 (superseded in part); docs/FINETUNE-PLAN.md §1, §5; the helper module when built (not yet in code) | **decided; apply when the helper is built** |
+| C2 | **Search Urdu questions as written; translation never feeds retrieval** | §8: no translator beat the question as asked (best .710 against .774 r@50, CPU profile) | docs/05 §8.3; docs/04 query understanding; the helper's integration: it serves the writer and the Urdu rendering only | **decided; apply when the helper is built** |
+| C3 | **If a model checker (T2) returns: ModernBERT-large-zeroshot-v2.0 replaces mDeBERTa**, exported and checked (int8 against fp32, as D-196 did) and calibrated on lawyer-labelled claims | §4: AUROC .856 against .720, accuracy .819 against .627, on 164 of our claims | `nizam/inference/nli.py` (bundle), `nizam/generation/t2_calibration.json`, `tools/nli_quantize.py`, D-196 (superseded in part) | **conditional: T2 stays off (D-201, D-211)** |
+| C4 | **Keep Qwen3.8-27B as the writer against legal LLMs** | §7: on the same 9 questions, Qwen verified 9 of 9 and gpt-oss-20B Indian-legal 0 of 9; the legal model answered from memory, wrote citations and stated the wrong law on eviction | no change | **confirmed; Saul-7B and SaulLM-54B pending (`legalcmp4`)** |
+| C5 | **Look at retrieval for general questions where a community's personal law outranks the general law** | §3 and D-211: "minimum age of marriage for a girl in Sindh" retrieved the Sindh Hindus Marriage Act first, and the writer applied it to everyone | L3 ranking (docs/04); the D-211 scope rule already keeps such answers out of training | **to investigate** |
+| C6 | Writer, 24–31B: keep or replace Qwen3.8-27B | `writercmp3` (Gemma-4-31B, Qwen3.6-27B, Mistral-Small-24B) on 39 prompts | — | **pending: running** |
+| C7 | Embeddings and rerankers: keep or replace Qwen3-Embedding-8B, bge-m3 and Qwen3-Reranker-8B | `slatecmp2`: 11 models on the dev slates | — | **pending: running** |
+
+**Done:**
+- the multi-model kernel's guards (D-214);
+- the one-job-at-a-time Kaggle scheduler (`<CORPUS_ROOT>/acquire/work/sched.sh`);
+- the training-data bar (D-211).
+
 ## 1. Embeddings (L2/L3 dense search)
 
 **Bake-off for the first space (D-098).** Each model embedded all 1,132,245 chunks on a Kaggle T4. Dev, 108
