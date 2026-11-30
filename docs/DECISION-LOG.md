@@ -1172,6 +1172,35 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-212 · 2026-11-30 · A record of every model evaluated; the legal-domain LLMs (SaulLM) tested against the writer
+Area: models, evaluation (D-098–D-211) · Status: standing
+- **Decision (owner, 30 Nov):** `docs/MODEL-EVALUATIONS.md` records every model tested on our data or considered,
+  by role, with its measured figure, its decision and its D-number: embeddings, rerankers, the writer, the claim
+  checker, the Urdu helper, OCR and legal LLMs. A new measurement gets its own decision entry and then a line there;
+  no figure is edited by hand.
+- **Legal-domain LLMs: the test.**
+  - **Models.** Equall's SaulLM family is the established open legal LLM line, MIT licensed. Verified 30 Nov from
+    the Hugging Face API:
+    - **Saul-7B-Instruct-v1** (Mistral-7B base, March 2024; 32,768 positions, 4,096 sliding window), tested at Q4_K_M
+      (mradermacher GGUF d29201363c90);
+    - **SaulLM-54B-Instruct** (Mixtral 8×7B base, July 2024; 32,768), tested at Q3_K_M (GGUF 80fb1eaf4929), since
+      Q4_K_M (26.5 GB) leaves no room for its cache on 2× T4;
+    - SaulLM-141B is too large for any host available.
+  - **Against Qwen3.8-27B Q4_K_M, in the same session** (`legalcmp1`, Kaggle account 2):
+    - the 9 smoke questions rebuilt under policy /4 (`legalcmp-20261130`, private);
+    - one JSON schema, temperature 0;
+    - graded by the production checks (`tools/kaggle/model_compare_grade.py`).
+  - **Fairness:** the Saul models' chat template has no system role, so the policy text heads the first user turn,
+    word for word (`merge_system`).
+- `gen_smoke_kernel.py` now takes a list of models from `config.json` ({repo, file, rev, alias, ctx, flags,
+  merge_system}) and runs them one after another on the same prompts. A model that fails never stops the next.
+  Without `models` it serves the pinned Qwen3.8-27B, as every earlier run did.
+- **Observed:** account 2 started its kernel at once, while the main account's TPU and GPU kernels had been queued
+  for hours. This points to the main account's quota, not to Kaggle's capacity.
+- Results: the next entry.
+- Where: docs/MODEL-EVALUATIONS.md; tools/kaggle/{gen_smoke_kernel,model_compare_grade}.py; CLAUDE.md (documents
+  table).
+
 ### D-211 · 2026-11-30 · Training-data audit: only clean replies, no golden evidence, a law cap, a scope rule; T2 not a filter; teammates' accounts
 Area: L4 fine-tuning (D-207–D-210; docs/10) · Status: standing
 - **Audit of the 2,540 built packets** (2,965 questions; 425 abstained, all `INSUFFICIENT_EVIDENCE`; 0 packet errors):
