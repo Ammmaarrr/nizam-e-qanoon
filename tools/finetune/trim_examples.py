@@ -34,7 +34,9 @@ from nizam.generation.packet import EvidencePacket, from_record  # noqa: E402
 from nizam.generation.prompt import compile_prompt  # noqa: E402
 from nizam.generation.providers.fake import ScriptedProvider  # noqa: E402
 
-CHARS_PER_TOKEN = 3.4        # measured on the smoke prompts: 45.6k-78.2k characters for 11.9k-22.7k tokens
+# conservative (D-210): 3.4, the smoke prompts' average, let one trimmed example reach 8,632 tokens under the real
+# tokenizer (statute text with numbers and citations is denser); the training script also skips anything over its SEQ
+CHARS_PER_TOKEN = 3.1
 DISTRACTORS = (0.30, 0.50)
 
 
