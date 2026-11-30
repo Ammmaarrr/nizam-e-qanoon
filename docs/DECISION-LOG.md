@@ -1172,6 +1172,37 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-207 · 2026-11-30 · The writer's training-data pipeline: corpus questions, real packets, rejection sampling by the production checks
+Area: L4 fine-tuning (D-187, D-206; docs/10) · Status: standing
+- **Decision:** `tools/finetune/` builds the training data in four stages. Rejection sampling: only replies that pass
+  every production check become examples (arXiv 2402.04315: more efficient and effective than RL for attributable
+  text).
+  1. **`build_questions.py`:** about 3,000 questions from released, current sections with a heading, a fixed md5
+     sample spread by place (fed 40%, Punjab 15, Sindh 15, KP 12, Balochistan 8, ICT 4, AJK 4, GB 2).
+     - Three forms: "What is the punishment for …?" from punishment/penalty headings; "What does the law / the
+       <Act> say about …?"; and one in ten a section lookup.
+     - **A section that is a gold unit of any golden case (sets 1–10, dev and test), lies inside one or contains
+       one, is never a seed** (docs/10: training never sees the exam).
+  2. **`build_prompts.py`:** each question through the real `retrieve()`, then the exact compiled prompt.
+     Resumable. A question that abstains is recorded, not trained on. A packet holding Supreme Court text is refused
+     (D-144).
+  3. **`generate_candidates.py`:** K candidates per prompt through the production adapter: pinned model, inlined
+     schema, thinking off, no tools. `propose()` gains a `temperature` for sampling; answers stay at 0.
+  4. **`select_examples.py`:** every candidate graded by `tools/finetune/grading.py` (T0 with quotes located, the
+     renderer against the database, T1, T4), the same path as a served answer. It writes:
+     - `sft.jsonl`: the best verified reply per prompt, as chat messages;
+     - `dpo.jsonl`: chosen against a failure, with its reason (the optional preference round);
+     - `report.json`: yield rate and failure reasons.
+
+     A lawyer spot-checks a sample of `sft.jsonl` before any training.
+- **Tests:** `tests/test_finetune_pipeline.py`, 6 cases: gold exclusion inside, beside and above a unit; the three
+  question forms; K candidates sampled and resumable; selection keeps the best verified reply and pairs it with a
+  failure; no verified candidate, no example; Supreme Court text refused.
+- **Where the stages run:** 1, 2 and 4 on the laptop (the database). Stage 3 needs the served writer: on the rented
+  bf16 GPU (D-206), or on Kaggle's llama-server for a small pilot (60–184 s an answer on a T4).
+- Where: tools/finetune/{__init__,grading,build_questions,build_prompts,generate_candidates,select_examples}.py,
+  nizam/generation/draft.py (`temperature`); tests/test_finetune_pipeline.py. Data under <CORPUS_ROOT>/finetune/.
+
 ### D-206 · 2026-11-30 · The writer cannot be fine-tuned on Kaggle's T4s; training needs a bf16 GPU; inference on Kaggle works
 Area: L4 fine-tuning (D-187; docs/05 §13) · Status: standing (measured)
 - **Measured:** `qlorahf1` and `qlorahf2`, transformers 5.24.1 + PEFT 0.22.0 + bitsandbytes 0.50.2 nf4, fp16

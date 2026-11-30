@@ -18,7 +18,8 @@ _PROVIDER_CODES = {"PROVIDER_REFUSAL": "PROVIDER_REFUSAL", "TRUNCATED": "TRUNCAT
 
 
 def propose(req: GenerationRequest, provider: LLMProvider, model_snapshot: str | None = None,
-            max_tokens: int = 2000) -> Draft | GenerationFailure:
+            max_tokens: int = 2000, temperature: float = 0.0) -> Draft | GenerationFailure:
+    """temperature: 0 for answers (docs/05 §5: low variance); above 0 only to sample training candidates (D-207)"""
     prompt = compile_prompt(req)
 
     def fail(code, detail, completion=None):
@@ -27,7 +28,7 @@ def propose(req: GenerationRequest, provider: LLMProvider, model_snapshot: str |
 
     out = provider.complete(ProviderRequest(
         messages=prompt.messages, json_schema=prompt.json_schema, schema_version=prompt.schema_version,
-        model_snapshot=model_snapshot, max_tokens=max_tokens, temperature=0.0,
+        model_snapshot=model_snapshot, max_tokens=max_tokens, temperature=temperature,
         prefix_cache_key=f"{prompt.policy_version}|{prompt.schema_version}"))
     if isinstance(out, ProviderFailure):
         return fail(_PROVIDER_CODES.get(out.code, "PROVIDER_UNAVAILABLE"), f"{out.code}: {out.detail}")
