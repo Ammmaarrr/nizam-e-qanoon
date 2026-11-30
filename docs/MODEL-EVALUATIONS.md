@@ -16,7 +16,7 @@ then a new line here.
 | Embeddings, CPU and offline | bge-m3 (`bit(1024)`) | as above | — | best CPU-sized model on the Urdu stratum |
 | Reranker, GPU | Qwen3-Reranker-8B (fp16, or NF4 on one card) | Qwen3-Reranker-0.6B and -4B, bge-reranker-v2-m3, gte-multilingual-reranker, mMiniLM | jina-reranker-v2 (CC-BY-NC, excluded) | test NDCG@10 .531 → .775 |
 | Reranker, CPU | mMiniLM distilled from the 8B (int8) | mMiniLM off the shelf, mMiniLM fine-tuned on court citations, weight-merge search | — | test NDCG@10 +2.2 over off-the-shelf; gate answers more |
-| Writer (27–32B, 4-bit) | Qwen3.8-27B, Q4_K_M, thinking off | Saul-7B, SaulLM-54B (legal LLMs, D-212) | Gemma-4-31B-it, Qwen3.6-27B | 8 of 9 real answers verified (smoke run 3) |
+| Writer (27–32B, 4-bit) | Qwen3.8-27B, Q4_K_M, thinking off | Gemma-4-31B-it (backup), Qwen3.6-27B, Mistral-Small-3.2-24B; legal: gpt-oss-20B Indian-legal, Saul-7B, SaulLM-54B | — | same 39 prompts verified: ours 35, Gemma 28, Qwen3.6 14, Mistral 12; legal 1, 0, 0 (D-217–D-222) |
 | Claim checker (T2) | mDeBERTa-v3 XNLI, fp32, **off** | its int8 builds | Qwen3-14B, Gemma-4-12B-it, Ministral-3-14B | int8 broken; fp32 rejects correct legal claims (D-211) |
 | Urdu helper | Hy-MT3-7B (recommended) | — | Gemma-4-31B, Index-Translate-9B, Gemma-4-E4B, Hy-MT3-1.8B (CPU), Qalb-1.0-8B, Alif-1.0-8B | vendor legal-domain score 91.69 vs 88.18 for Qwen3.8-27B |
 | OCR | Google Document AI + Tesseract cross-read | Qwen3-VL-8B (as a check) | Surya (would not build on Kaggle) | release only where two engines agree |
@@ -34,7 +34,7 @@ Each row is a change the evidence calls for, kept here until it is applied. When
 | C4 | **Keep Qwen3.8-27B as the writer against legal LLMs** | §7: on the same 9 questions, Qwen verified 9 of 9 and gpt-oss-20B Indian-legal 0 of 9; the legal model answered from memory, wrote citations and stated the wrong law on eviction | no change | **confirmed on 39 prompts (§7.3, D-217, D-221): Qwen 35 verified (after D-218), gpt-oss-20B 1, Saul-7B 0 (cannot read a 20k-token prompt), SaulLM-54B 0 (faithful to the evidence, but no JSON, writes citations, never stops); Saul-7B in-context run (`legalsmall`) running** |
 | C5 | **Look at retrieval for general questions where a community's personal law outranks the general law** | §3 and D-211: "minimum age of marriage for a girl in Sindh" retrieved the Sindh Hindus Marriage Act first, and the writer applied it to everyone | L3 ranking (docs/04); the D-211 scope rule already keeps such answers out of training | **to investigate** |
 | C8 | **The CPU gate answers almost no Urdu question as asked** | 30 Nov (`tools/kaggle/urdu_writer_export.py`): of the dev split's 31 Urdu questions, the CPU profile's gate passed **3** as asked, against **12** for their English meanings. Searching Urdu finds the law (r@50 .774) but the gate does not trust it | L3 gate calibration for Urdu (docs/04 §8; D-102, D-175); the GPU profile is to be measured the same way | **to investigate** |
-| C6 | Writer, 24–31B: keep or replace Qwen3.8-27B | `writercmp3` (Gemma-4-31B, Qwen3.6-27B, Mistral-Small-24B) on 39 prompts | — | **pending: running** |
+| C6 | Writer, 24–31B: keep or replace Qwen3.8-27B | `writercmp3` (§3, D-222), same 39 prompts: Qwen3.8-27B 35 verified, Gemma-4-31B 28, Qwen3.6-27B 14, Mistral-Small-24B 12; paired against Gemma 10 to 3 | Gemma-4-31B named the backup writer (FINETUNE-PLAN §5) | **decided: keep Qwen3.8-27B** |
 | C7 | Embeddings and rerankers: keep or replace Qwen3-Embedding-8B, bge-m3 and Qwen3-Reranker-8B | `slatecmp3` (§1, §2, D-220): **rerankers done**: ours .832, bge-reranker-v2-gemma .822 (2.5B; Roman Urdu .507 against .867; licence to check), Qwen3-4B .782, mxbai .685. **Embeddings:** Linq .754 is non-commercial; the four last-token models are rerun after a tokenisation defect (`slatecmp4`) | — | **reranker: keep ours (bge-v2-gemma noted for a smaller host). Embeddings pending `slatecmp4`** |
 | C9 | **Cut the writer's tokens, in and out, without losing an answer** (owner, 30 Nov). Steps, each kept only if dev shows no loss (verified answers, necessary units kept, the gate unchanged), as D-180 did for the reranker: (1) cache the fixed policy and schema prefix on the serving host; (2) send a definition only when its term appears in a governing provision or the question; (3) a smaller evidence budget (50,000 → about 25,000 characters; `NIZAM_EVIDENCE_CHARS`), measured; (4) drop what the model cannot use from FINDINGS (the `omitted` and `continued_definitions` lists of provision ids); (5) a shorter output: shorter schema keys, no repeated scaffolding, and a fine-tuned writer trained to be brief. The full plan is in §10 | §10, measured on `legalcmp4`'s 39 prompts: median 18,905 tokens in (policy and schema about 3,000; evidence about 15,000), about 900 out. On 2× T4 reading took 40 s (34%), writing 81 s (66%). Verified answers cited a median 4% of the evidence characters, and 3 of 566 definitions. Of the ~3,000 characters of output JSON, about 1,100 are the answer (quotes and claim text) | nizam/retrieval/assembly.py (budget, definitions), nizam/generation/prompt.py (FINDINGS), nizam/generation/contracts.py (schema keys; a contract change, its own decision), the serving host's prefix cache (docs/09b), FINETUNE-PLAN §1 | **planned: after the models are final (C4, C6, C7)** |
 | C10 | **Saul-7B: a fair run inside its context** (owner, 30 Nov) | §7.3: Saul-7B wrote noise on prompts of 11k–27k tokens; its window is 4,096 tokens. The same 39 questions are re-assembled under a 4,000-character evidence budget (prompts median about 7,000 tokens), and Saul-7B (with and without the grammar) and the writer answer those same prompts (D-218) | tools/kaggle/small_packet_export.py; §7.5 | **running (`legalsmall`)** |
@@ -201,7 +201,42 @@ holds no tools; the reranker and the gate stay.
 - Olmo-3.1-32B lists English only, and Mistral-Small-3.x-24B does not list Urdu.
 - **Decision (owner, D-201):** Qwen3.8-27B with thinking off. The writer answers in English, and Urdu goes through
   the helper (§5).
-- Gemma-4-31B has **not yet been run on our data**; the bake-off is open.
+- Gemma-4-31B was run on our data in `writercmp3` (below).
+
+**The bake-off (`writercmp3`, D-222).** Kaggle 2× T4, account 2, llama.cpp Q4_K_M, schema grammar on, greedy.
+- The same 39 prompts as the legal comparison, byte for byte (39 of 39 identical messages): the 9 smoke questions
+  and 30 training-style packets.
+- Every reply was checked to come from the model named. Graded by the production checks after D-218.
+
+| writer | verified | clean | smoke 9 | training-style 30 | refused at T0 for a written citation | quote not in the law | incomplete or cut off | median s / output tokens |
+|---|---|---|---|---|---|---|---|---|
+| **Qwen3.8-27B (ours)** | **35 / 39** | **28** | **9** | **26** | 4 | 0 | 0 | 123 / 907 |
+| Gemma-4-31B-it | 28 / 39 | 26 | 7 | 21 | 5 | 3 | 3 | 146 / 853 |
+| Qwen3.6-27B | 14 / 39 | 12 | 4 | 10 | 16 | 8 | 1 | 124 / 897 |
+| Mistral-Small-3.2-24B | 12 / 39 | 11 | 5 | 7 | 14 | 8 | 5 | 101 / 811 |
+
+**Paired, question by question** (where only one of the two verified):
+- ours against Gemma-4-31B: **10 to 3** (exact sign test p ≈ .09: a clear direction, not a proven gap on 39);
+- ours against Qwen3.6-27B: 22 to 1;
+- ours against Mistral-Small: 24 to 1.
+
+**What the runner-up does differently:**
+- Gemma verified 3 that ours lost, and **all three are where ours wrote a citation into a claim** (tq-00003,
+  tq-00039, tq-00057, §7.4). So Gemma follows rule 2 a little better there.
+- It loses more elsewhere:
+  - it wrote citations in 5 of its own replies ("section 5", "Act, 1947");
+  - it quoted words not in the law 3 times;
+  - 3 answers were left without a verified rule. Smoke-04, the marriage age, was refused by T1: it stated a duty
+    and "18 years", which the cited text does not hold. tq-00021 stated "two-thirds", which its source does not
+    state.
+- It is about 20% slower on a T4 (146 s against 123 s median), at 31B against 27B.
+
+**Decision (C6): keep Qwen3.8-27B.** It verifies most, is smallest and fastest of the top two, and its one
+weakness (citations in claims) is the fine-tuning target (C11). Gemma-4-31B is the **backup writer**: if the
+fine-tuned Qwen fails its comparison (FINETUNE-PLAN §5), Gemma is the next base to try. Qwen3.6-27B and
+Mistral-Small-24B are out: they wrote citations in 16 and 14 of 39 replies.
+
+Results: `evals/results/modelcmp-writercmp3-2026-12-01.json`.
 
 **Qwen3.8-27B on our data** (Kaggle 2× T4, llama.cpp, Q4_K_M, structured output, graded by the production checks):
 
@@ -554,6 +589,7 @@ retrieval, same cases):
 | evening | `translatecmp`: 4 translators | 4 | Hy-MT3 failed (transformers 5 returns a dictionary from the chat template); the others ran out of GPU memory left by it. Fixed, rerun as `translatecmp2`. |
 | evening | `writercmp2`: Gemma-4-31B, Qwen3.6-27B, Mistral-24B | 2 | All three servers started, but the run checked the **old port 8080**, so every model stopped at "connection refused" before answering; nothing wrong was recorded. Fixed; rerun as `writercmp3`. |
 | 21:03–22:40 | `urduwriter`: test (a), Qwen3.8 on 12 Urdu cases, 24 prompts | main | Valid. 8 of 12 verified asked in Urdu, against 6 for the English label; 8 and 8 once T0's apostrophe defect was fixed (D-216, §8.1). |
+| to 01:40 | `writercmp3`: Gemma-4-31B, Qwen3.6-27B, Mistral-Small-3.2-24B on the 39 prompts | 2 | Valid: 28, 14 and 12 verified, against ours 35 (§3, D-222). |
 | 21:22–00:30 | `slatecmp3`: 8 embedders + bge-reranker-v2-gemma, each in its own process | 4 | All 9 ran. Rerankers valid (§2). Embedders: the four last-token models' rows invalid (appended end token, D-220). |
 | 00:39 | `slatecmp4`: the four last-token embedders, tokenised as their cards do, with a sentence-transformers check | 4 | Running. |
 | 23:00–00:15 | `urdutr`: the same 12 cases asked in a faithful English translation, same packets | main | Valid: 10 of 12 verified, 9 clean (§8.1, D-219). |
@@ -614,7 +650,7 @@ reported before and after, with the time per question on the serving host.
 
 ## 11. What is still open
 
-- The writer bake-off on our data: Gemma-4-31B-it and Qwen3.6-27B against Qwen3.8-27B.
+- ~~The writer bake-off on our data~~: done (§3, D-222). Qwen3.8-27B kept; Gemma-4-31B the backup.
 - Hy-MT3-7B's Urdu on legal text, with a native reviewer.
 - The fine-tuned writer against its base, tuned 4-bit vs base 4-bit (FINETUNE-PLAN §5).
 - A lawyer-labelled oracle set, the only fair way to measure any claim checker.

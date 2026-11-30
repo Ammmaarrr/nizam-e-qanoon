@@ -1172,6 +1172,29 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-222 · 2026-12-01 · Writer bake-off: Qwen3.8-27B kept (35 of 39); Gemma-4-31B (28) is the backup writer
+Area: models, generation (D-187, D-198, D-201, D-212; register C6) · Status: standing
+- **`writercmp3`** (Kaggle 2× T4, account 2, llama.cpp Q4_K_M, grammar on, greedy): Gemma-4-31B-it, Qwen3.6-27B and
+  Mistral-Small-3.2-24B, on the same 39 prompts as `legalcmp4` (39 of 39 identical messages). Every reply came from
+  the model named. Graded by the production checks after D-218.
+- **Verified / clean:**
+  - Qwen3.8-27B **35 / 28**;
+  - Gemma-4-31B 28 / 26;
+  - Qwen3.6-27B 14 / 12;
+  - Mistral-Small 12 / 11.
+- **Paired** (one verified, the other not): ours against Gemma 10 to 3 (exact sign test p ≈ .09), against Qwen3.6
+  22 to 1, against Mistral 24 to 1.
+- Gemma's 3 wins are the three prompts where ours wrote a citation into a claim (C11). Its own losses:
+  - citations in claims (5);
+  - quotes not in the law (3);
+  - claims T1 rejected ("18 years" and a duty on the marriage-age question; "two-thirds" its source does not
+    state).
+  - It is about 20% slower per answer on a T4.
+- **Decision (C6):** keep Qwen3.8-27B (D-201 stands). Gemma-4-31B-it is the backup base if the fine-tuned writer
+  fails its comparison (FINETUNE-PLAN §5). Qwen3.6-27B and Mistral-Small-24B are dropped: they wrote citations in 16
+  and 14 replies.
+- Where: docs/MODEL-EVALUATIONS.md §3, C6, §9, §11; evals/results/modelcmp-writercmp3-2026-12-01.json.
+
 ### D-221 · 2026-12-01 · SaulLM-54B: 0 of 39 -- faithful to the evidence, but no JSON, writes citations, never stops; the writer stays
 Area: models, evaluation (D-212, D-217; register C4) · Status: standing
 - **`legalcmp5`** (Kaggle 2× T4, account 2): SaulLM-54B-Instruct Q3_K_M, no grammar (D-217), on the same 39 prompts.
