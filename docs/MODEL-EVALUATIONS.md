@@ -35,7 +35,7 @@ Each row is a change the evidence calls for, kept here until it is applied. When
 | C5 | **Look at retrieval for general questions where a community's personal law outranks the general law** | §3 and D-211: "minimum age of marriage for a girl in Sindh" retrieved the Sindh Hindus Marriage Act first, and the writer applied it to everyone | L3 ranking (docs/04); the D-211 scope rule already keeps such answers out of training | **to investigate** |
 | C8 | **The CPU gate answers almost no Urdu question as asked** | 30 Nov (`tools/kaggle/urdu_writer_export.py`): of the dev split's 31 Urdu questions, the CPU profile's gate passed **3** as asked, against **12** for their English meanings. Searching Urdu finds the law (r@50 .774) but the gate does not trust it | L3 gate calibration for Urdu (docs/04 §8; D-102, D-175); the GPU profile is to be measured the same way | **to investigate** |
 | C6 | Writer, 24–31B: keep or replace Qwen3.8-27B | `writercmp3` (Gemma-4-31B, Qwen3.6-27B, Mistral-Small-24B) on 39 prompts | — | **pending: running** |
-| C7 | Embeddings and rerankers: keep or replace Qwen3-Embedding-8B, bge-m3 and Qwen3-Reranker-8B | `slatecmp2`: 11 models on the dev slates | — | **pending: running** |
+| C7 | Embeddings and rerankers: keep or replace Qwen3-Embedding-8B, bge-m3 and Qwen3-Reranker-8B | `slatecmp3` (§1, §2, D-220): **rerankers done**: ours .832, bge-reranker-v2-gemma .822 (2.5B; Roman Urdu .507 against .867; licence to check), Qwen3-4B .782, mxbai .685. **Embeddings:** Linq .754 is non-commercial; the four last-token models are rerun after a tokenisation defect (`slatecmp4`) | — | **reranker: keep ours (bge-v2-gemma noted for a smaller host). Embeddings pending `slatecmp4`** |
 | C9 | **Cut the writer's tokens, in and out, without losing an answer** (owner, 30 Nov). Steps, each kept only if dev shows no loss (verified answers, necessary units kept, the gate unchanged), as D-180 did for the reranker: (1) cache the fixed policy and schema prefix on the serving host; (2) send a definition only when its term appears in a governing provision or the question; (3) a smaller evidence budget (50,000 → about 25,000 characters; `NIZAM_EVIDENCE_CHARS`), measured; (4) drop what the model cannot use from FINDINGS (the `omitted` and `continued_definitions` lists of provision ids); (5) a shorter output: shorter schema keys, no repeated scaffolding, and a fine-tuned writer trained to be brief. The full plan is in §10 | §10, measured on `legalcmp4`'s 39 prompts: median 18,905 tokens in (policy and schema about 3,000; evidence about 15,000), about 900 out. On 2× T4 reading took 40 s (34%), writing 81 s (66%). Verified answers cited a median 4% of the evidence characters, and 3 of 566 definitions. Of the ~3,000 characters of output JSON, about 1,100 are the answer (quotes and claim text) | nizam/retrieval/assembly.py (budget, definitions), nizam/generation/prompt.py (FINDINGS), nizam/generation/contracts.py (schema keys; a contract change, its own decision), the serving host's prefix cache (docs/09b), FINETUNE-PLAN §1 | **planned: after the models are final (C4, C6, C7)** |
 | C10 | **Saul-7B: a fair run inside its context** (owner, 30 Nov) | §7.3: Saul-7B wrote noise on prompts of 11k–27k tokens; its window is 4,096 tokens. The same 39 questions are re-assembled under a 4,000-character evidence budget (prompts median about 7,000 tokens), and Saul-7B (with and without the grammar) and the writer answer those same prompts (D-218) | tools/kaggle/small_packet_export.py; §7.5 | **running (`legalsmall`)** |
 | C11 | **The writer writes citations into claims** (4 of 39 replies refused at T0, §7.4) | a law's title with its year (2), "sub-section (8)" (1), the user's own "section 20" (1); 3 of the 4 where it had to name a law it could not cite by a handle | fine-tuning on clean answers (main fix); then, measured on dev, a yearless short name per law in the manifest and a line in rule 2 about citations in the question (policy /5); never a repair prompt (docs/05) | **fine-tuning planned; the prompt change to measure** |
@@ -88,6 +88,34 @@ memory).
 **Sign bits after reranking (ADR-1d, D-112):** bge-m3 binary costs +0.6 NDCG@10 [−1.7, +2.9] after reranking, inside
 the 2-point allowance, so the sign bits stay.
 
+**Embedding models as rankers of the dev slates (D-213, D-220).** Each model embeds the question and each slate
+passage; cosine orders the slate; the same evaluator as the rerankers. This measures how well a model judges
+relevance in our domain. It is a proxy: candidate generation over the whole corpus (recall@50, D-098/D-099) would need
+the 1.1M chunks embedded again per model.
+
+| embedder | params | licence (HF tag) | GPU served slate NDCG@10 | by script: Latin / Urdu / Roman Urdu | status |
+|---|---|---|---|---|---|
+| no ranking (fused order) | — | — | .704 | .695 / .792 / .758 | |
+| Linq-Embed-Mistral | 7.1B | **CC-BY-NC-4.0** | .754 | .765 / .643 / .700 | valid; **excluded: non-commercial** |
+| snowflake-arctic-embed-l-v2.0 | 568M | Apache-2.0 | .658 | .657 / .667 / .652 | valid |
+| bge-m3 (ours, CPU) | 568M | MIT | .647 | .672 / .663 / .138 | valid |
+| multilingual-e5-large-instruct | 560M | MIT | .604 | .613 / .521 / .540 | valid |
+| Qwen3-Embedding-8B (ours, GPU) | 7.6B | Apache-2.0 | ~~.542~~ | — | **invalid**: tokenisation defect, rerun `slatecmp4` |
+| Qwen3-Embedding-0.6B | 0.6B | Apache-2.0 | ~~.531~~ | — | invalid, rerun |
+| gte-Qwen2-7B-instruct | 7.6B | Apache-2.0 | ~~.667~~ | — | invalid, rerun |
+| e5-mistral-7b-instruct | 7.1B | MIT | ~~.686~~ | — | invalid, rerun |
+
+- **The defect (D-220).** The kernel appended the tokenizer's declared end token after every text. Qwen3-Embedding's
+  tokenizer already ends each text with `<|endoftext|>` but declares `<|im_end|>`, so the vector came from an extra
+  token the model never pools. Our own 8B scored .542, below the unranked slate, though it serves recall@50 .958.
+  - The model cards (read 1 Dec) tokenise as shipped and append nothing.
+  - Linq's tokenizer already ends with its own end token, so nothing was appended and its row stands. The 568M
+    models pool CLS or mean, so they are unaffected.
+  - `slatecmp4` reruns the four with the cards' tokenisation. It also checks the code path against
+    sentence-transformers on Qwen3-Embedding-0.6B.
+- Among the valid rows, **no permitted embedder beats the unranked slate** on the served profile. bge-m3 collapses on
+  Roman Urdu (.138), as it did for retrieval before the 8B space (D-099).
+
 **Judgments:**
 - A per-judgment "card" embedding was measured on dev and **not adopted**: it made results worse (D-155).
 - Embedding judgment chunks in the 8B space lifted precedent dev hit@10 from .686 to .714 and recall@50 from .738
@@ -136,6 +164,26 @@ the 2-point allowance, so the sign bits stay.
 - bge-reranker-v2-gemma, and all eight embedding models, ran out of GPU memory in `slatecmp2`: the first 8B
   embedder's batch was too large, and later models inherited the full GPUs. They are rerun in `slatecmp3`, each model
   in its own process, at 512-token passages.
+
+**`slatecmp3` (1 Dec, D-220; same slates and evaluator; `evals/results/rerank-slatecmp3-dev-2026-12-01.json`):**
+
+| reranker | params | licence (HF tag, read 1 Dec) | GPU citations + dense (served) | GPU hybrid | CPU hybrid | GPU served, by script: Latin / Urdu / Roman Urdu |
+|---|---|---|---|---|---|---|
+| no reranker | — | — | .704 | .573 | .454 | .695 / .792 / .758 |
+| **Qwen3-Reranker-8B (ours)** | 8.2B | Apache-2.0 | **.832** | **.824** | .687 | .828 / .864 / **.867** |
+| bge-reranker-v2-gemma | 2.5B | Apache-2.0 tag; built on gemma-2b (Gemma terms: check) | .822 | .800 | .684 | **.830** / **.930** / .507 |
+| Qwen3-Reranker-4B | 4.0B | Apache-2.0 | .782 | .792 | .673 | .776 / .876 / .763 |
+| mxbai-rerank-large-v2 | 1.5B | Apache-2.0 | .685 | .692 | .622 | — |
+
+- **Ours stays.** It is best on the served slate. bge-v2-gemma comes within one point (.822 against .832 NDCG@10;
+  MRR .791 against .802), at under a third of the size.
+  - The rule (a cheaper model within 1 point on both measures replaces the best) does not pick it, by 0.1 point on
+    MRR.
+  - It is much worse on Roman Urdu (.507 against .867, 5 cases), the main input path.
+- **A candidate to keep in mind for a smaller GPU host:** bge-v2-gemma, if its licence allows and if Roman Urdu holds
+  on more cases. Urdu script is 7 cases and Roman Urdu 5, so these per-script figures are direction only.
+- The CPU-hybrid column is a GPU-sized model on the CPU's slate, not a CPU candidate (the CPU serves the distilled
+  mMiniLM, D-181).
 
 ## 3. The writer, 27–32B in 4-bit (L4)
 
@@ -494,6 +542,8 @@ retrieval, same cases):
 | evening | `translatecmp`: 4 translators | 4 | Hy-MT3 failed (transformers 5 returns a dictionary from the chat template); the others ran out of GPU memory left by it. Fixed, rerun as `translatecmp2`. |
 | evening | `writercmp2`: Gemma-4-31B, Qwen3.6-27B, Mistral-24B | 2 | All three servers started, but the run checked the **old port 8080**, so every model stopped at "connection refused" before answering; nothing wrong was recorded. Fixed; rerun as `writercmp3`. |
 | 21:03–22:40 | `urduwriter`: test (a), Qwen3.8 on 12 Urdu cases, 24 prompts | main | Valid. 8 of 12 verified asked in Urdu, against 6 for the English label; 8 and 8 once T0's apostrophe defect was fixed (D-216, §8.1). |
+| 21:22–00:30 | `slatecmp3`: 8 embedders + bge-reranker-v2-gemma, each in its own process | 4 | All 9 ran. Rerankers valid (§2). Embedders: the four last-token models' rows invalid (appended end token, D-220). |
+| 00:39 | `slatecmp4`: the four last-token embedders, tokenised as their cards do, with a sentence-transformers check | 4 | Running. |
 | 23:00–00:15 | `urdutr`: the same 12 cases asked in a faithful English translation, same packets | main | Valid: 10 of 12 verified, 9 clean (§8.1, D-219). |
 | to 23:05 | `legalcmp4`: Qwen3.8, Saul-7B, SaulLM-54B on the 39 prompts | 2 | Valid for Qwen (33/39) and Saul-7B (0/39). SaulLM-54B: llama.cpp could not build the schema grammar for its GGUF ("token pieces do not match the text"), all 39 HTTP 400. |
 | 23:09 | `legalcmp5`: SaulLM-54B alone, schema in the prompt, no grammar (`"grammar": false`); a ```json fence is removed before grading | 2 | Running. |

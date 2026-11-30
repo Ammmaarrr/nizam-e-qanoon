@@ -42,6 +42,7 @@ RERANK = {
     "rr-mxbai-large-v2": "mixedbread-ai/mxbai-rerank-large-v2",
     "rr-jina-m0": "jinaai/jina-reranker-m0",
 }
+CHECK: dict = {}               # self-checks a model's run records in its one-<slug>.json
 MAXLEN = 1024                  # rerankers read question and passage together
 EMBED_MAXLEN = 512             # what the corpus was embedded at (D-098, D-099)
 
@@ -72,10 +73,12 @@ def embed_all(tok, m, pooling, texts, batch):
     order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
     for s in range(0, len(order), batch):
         idx = order[s:s + batch]
-        enc = tok([texts[i] for i in idx], truncation=True, max_length=EMBED_MAXLEN - 1, padding=False)
+        # D-220: tokenised exactly as each model card does (the tokenizer as shipped, nothing appended). slatecmp3
+        # appended tok.eos_token after the tokenizer's own end: Qwen3-Embedding ends every text with <|endoftext|>
+        # but declares <|im_end|> as eos, so the pooled position was a token the model never pools (.542 for the
+        # served 8B, below the unranked slate)
+        enc = tok([texts[i] for i in idx], truncation=True, max_length=EMBED_MAXLEN, padding=False)
         ids = enc["input_ids"]
-        if pooling == "last" and tok.eos_token_id is not None:
-            ids = [x if x and x[-1] == tok.eos_token_id else x + [tok.eos_token_id] for x in ids]
         n = max(map(len, ids))
         pad = tok.pad_token_id if tok.pad_token_id is not None else (tok.eos_token_id or 0)
         if pooling == "last":
@@ -109,6 +112,19 @@ def score_embedding(slug):
     qv = embed_all(tok, m, pooling, [qt.format(q=q) for q in qs], batch)
     pv = embed_all(tok, m, pooling, ps, batch)
     qi, pi = {q: i for i, q in enumerate(qs)}, {p: i for i, p in enumerate(ps)}
+    if slug == "emb-qwen3-0.6b":                       # D-220: this file's path against sentence-transformers' own
+        del m
+        torch.cuda.empty_cache()
+        try:
+            from sentence_transformers import SentenceTransformer
+            st = SentenceTransformer(hub, device="cuda:0", model_kwargs={"torch_dtype": torch.float16},
+                                     tokenizer_kwargs={"padding_side": "left"})
+            st.max_seq_length = EMBED_MAXLEN
+            ref = st.encode(ps[:16], batch_size=8, normalize_embeddings=True, convert_to_numpy=True)
+            CHECK["st_cos_min"] = round(float(min((ref * pv[:16]).sum(1))), 4)
+            say(slug, "agreement with sentence-transformers, min cosine", CHECK["st_cos_min"])
+        except Exception as e:  # noqa: BLE001  -- the check never costs the scores
+            CHECK["st_check_error"] = repr(e)[:300]
     return np.array([float(qv[qi[x["q"]]] @ pv[pi[x["p"]]]) for x in pairs], dtype=np.float32)
 
 
@@ -151,7 +167,7 @@ def one(slug):
         s = score_embedding(slug) if slug in EMBED else score_reranker(slug)
         assert len(s) == len(pairs) and np.isfinite(s).all(), "scores missing or not finite"
         np.save(f"{OUT}/scores-{slug}.npy", s)
-        rec.update(ok=True, seconds=round(time.time() - t))
+        rec.update(ok=True, seconds=round(time.time() - t), **CHECK)
         say(slug, "ok", rec["seconds"], "s")
     except Exception as e:  # noqa: BLE001
         rec.update(ok=False, seconds=round(time.time() - t), error=repr(e)[:500], trace=traceback.format_exc()[-2500:])

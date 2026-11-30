@@ -1172,6 +1172,33 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-220 · 2026-12-01 · Rerankers: ours stays (.832; bge-v2-gemma .822 noted); embedding rows for last-token models invalid, rerun
+Area: models, evaluation (D-101, D-213, D-215; register C7) · Status: standing
+- **`slatecmp3`** (Kaggle 2× T4, account 4): all 9 models ran, each in its own process. They were scored by
+  `evals/rerank_eval.py` on the D-101 dev slates with the D-101 runs (`out-rr1`, `out-rr2`) and mxbai (`slatecmp2`).
+- **Rerankers, served GPU slate, NDCG@10:**
+  - Qwen3-Reranker-8B **.832** (ours);
+  - bge-reranker-v2-gemma .822;
+  - Qwen3-Reranker-4B .782;
+  - mxbai .685;
+  - unreranked .704.
+  - The D-101 rule keeps ours. bge-v2-gemma is within 1.0 on NDCG@10 but 1.1 on MRR, and is much worse on Roman
+    Urdu (.507 against .867, n = 5). Its HF tag is Apache-2.0, but it is built on gemma-2b (Gemma terms).
+  - **Decision:** keep ours. bge-v2-gemma is noted as the candidate for a smaller GPU host, subject to the licence
+    and more Urdu cases.
+- **Embeddings as slate rankers.**
+  - Valid rows: Linq-Embed-Mistral .754 (CC-BY-NC-4.0, excluded), arctic-embed-l-v2 .658, bge-m3 .647, me5-large
+    .604. None that may be used beats the unranked slate.
+  - **Defect.** For the last-token models the kernel appended `tok.eos_token` after the tokenizer's own end.
+    Qwen3-Embedding ends each text with `<|endoftext|>` but declares `<|im_end|>`, so the pooled vector was wrong:
+    our served 8B scored .542.
+  - The four affected models (Qwen3-Embedding-8B and -0.6B, gte-Qwen2-7B, e5-mistral-7b) are rerun with each card's
+    tokenisation (`slatecmp4`), with a check of the code path against sentence-transformers on the 0.6B. Their
+    `slatecmp3` rows are withdrawn.
+- Where:
+  - tools/kaggle/slate_scores_kernel.py (no appended end token; the sentence-transformers check);
+  - docs/MODEL-EVALUATIONS.md §1, §2, C7; evals/results/rerank-slatecmp3-dev-2026-12-01.json.
+
 ### D-219 · 2026-12-01 · Test (a) closed: Urdu 9 of 12 against a faithful English translation 10 of 12, same evidence
 Area: models, evaluation (D-215, D-216, D-218; register C1) · Status: standing
 - `urdutr` (Kaggle main, 2× T4, Qwen3.8-27B Q4_K_M) asked the author's faithful English translation of each of test
