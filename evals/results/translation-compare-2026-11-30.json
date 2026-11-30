@@ -1,0 +1,582 @@
+{
+ "original": {
+  "cases": 31,
+  "recall10": 0.532,
+  "recall50": 0.774,
+  "mrr10": 0.304,
+  "meaning_kept": 0.035,
+  "recall50_urdu_script": 1.0,
+  "recall50_roman": 0.65,
+  "per_case": [
+   {
+    "case": "S1-U02",
+    "script": "roman_urdu",
+    "text": "Na-qabil-e-zamanat jurm mein zamanat kab mil sakti hai?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S1-U03",
+    "script": "arabic",
+    "text": "پنجاب میں مالک مکان کرایہ دار کو کن وجوہات پر مکان خالی کروا سکتا ہے؟",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 0.0
+   },
+   {
+    "case": "S1-U04",
+    "script": "arabic",
+    "text": "چیک باؤنس ہونے پر کیا سزا ہے؟",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.25,
+    "kept": 0.0
+   },
+   {
+    "case": "S1-U05",
+    "script": "roman_urdu",
+    "text": "Kya doosri shadi ke liye pehli biwi ki ijazat zaroori hai?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 0.0
+   },
+   {
+    "case": "S10-U01",
+    "script": "roman_urdu",
+    "text": "Kya Peshawar mein plastic ke shoppers par pabandi hai?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.25
+   },
+   {
+    "case": "S10-U02",
+    "script": "arabic",
+    "text": "کیا اسلام آباد میں کوئی کمپنی معذوری کی وجہ سے مجھے نوکری دینے سے انکار کر سکتی ہے؟",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S10-U04",
+    "script": "roman_urdu",
+    "text": "Gilgit mein solah saal ki larki ki shadi karwana kya jurm hai?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S2-U02",
+    "script": "arabic",
+    "text": "پولیس گرفتاری کے بعد کسی کو مجسٹریٹ کے سامنے پیش کیے بغیر کتنی دیر تک رکھ سکتی ہے؟",
+    "recall10": 0.5,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 0.0
+   },
+   {
+    "case": "S2-U03",
+    "script": "roman_urdu",
+    "text": "Shohar ghar ka kharcha nahi deta, biwi kya kar sakti hai?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.3333333333333333,
+    "kept": 0.0
+   },
+   {
+    "case": "S2-U04",
+    "script": "arabic",
+    "text": "کسی نے میرے خالی پلاٹ پر زبردستی قبضہ کر لیا ہے، کیا یہ جرم ہے؟",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S2-U05",
+    "script": "roman_urdu",
+    "text": "Koi online meri jhooti baatein phaila kar meri izzat kharab kar raha hai, kya yeh jurm hai?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.125
+   },
+   {
+    "case": "S3-U03",
+    "script": "arabic",
+    "text": "کیا سندھ میں بچوں کی تعلیم مفت اور لازمی ہے؟",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S3-U04",
+    "script": "roman_urdu",
+    "text": "KP mein ghar mein aurat par tashaddud ki saza kya hai?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 0.0
+   },
+   {
+    "case": "S3-U05",
+    "script": "arabic",
+    "text": "آزاد کشمیر میں رینٹ کنٹرولر کے فیصلے کے خلاف اپیل کتنے دن میں کی جا سکتی ہے؟",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 0.0
+   },
+   {
+    "case": "S4-U04",
+    "script": "arabic",
+    "text": "سندھ میں نوکری ختم ہونے کے بعد بقایا تنخواہ کب تک ملنی چاہیے؟",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.3333333333333333,
+    "kept": 0.0
+   },
+   {
+    "case": "S5-U01",
+    "script": "roman_urdu",
+    "text": "Mere bhai Lahore mein abbu ke ghar mein mera hissa nahi de rahe, court ke ilawa kahan shikayat kar sakti hoon?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S5-U04",
+    "script": "roman_urdu",
+    "text": "Mein 25 saal se hamsaye ki zameen se guzar kar sadak tak jata hoon, kya ab yeh rasta mera haq hai?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S6-U01",
+    "script": "roman_urdu",
+    "text": "Police ne mere bhai ko Mardan mein pakra hai, magistrate kitne din tak police hirasat ki ijazat de sakta hai?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.2,
+    "kept": 0.0
+   },
+   {
+    "case": "S6-U03",
+    "script": "roman_urdu",
+    "text": "Karachi mein police ne mere bete se aadha kilo bhang pakri hai, kya saza ho sakti hai?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.16666666666666666
+   },
+   {
+    "case": "S6-U04",
+    "script": "roman_urdu",
+    "text": "Islamabad mein hamsaye ne mujhe jaan se marne ki dhamki di hai, kya yeh jurm hai?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S6-U05",
+    "script": "roman_urdu",
+    "text": "Kisi ne Karachi mein mere jaali dastakhat kar ke plot ki registry bana li, uski kya saza hai?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.14285714285714285,
+    "kept": 0.0
+   },
+   {
+    "case": "S7-U01",
+    "script": "roman_urdu",
+    "text": "Mera shohar paanch saal se laapata hai, kya mein Karachi mein nikah khatam karwa sakti hoon?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S7-U02",
+    "script": "arabic",
+    "text": "میرے بھائیوں نے دھوکے سے مجھے والد کی جائیداد کے حصے سے محروم کر دیا، کیا یہ جرم ہے؟",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S7-U03",
+    "script": "roman_urdu",
+    "text": "Jirga ne qatl ka faisla karne ke liye meri cousin ko swara mein dene ka kaha hai, kya yeh qanooni hai?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.3333333333333333,
+    "kept": 0.25
+   },
+   {
+    "case": "S7-U05",
+    "script": "arabic",
+    "text": "بچے کی پیدائش کے بعد نادرا میں اندراج کب تک کروانا ضروری ہے؟",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S8-U01",
+    "script": "roman_urdu",
+    "text": "Police ne mujhe Karachi mein giraftar kiya magar wajah nahi batai aur wakeel se milne nahi diya, kya yeh jaiz hai?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S8-U02",
+    "script": "arabic",
+    "text": "میرا نام ووٹر لسٹ میں نہیں ہے، میں اپنا نام کیسے شامل کرواؤں؟",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.3333333333333333,
+    "kept": 0.0
+   },
+   {
+    "case": "S8-U03",
+    "script": "roman_urdu",
+    "text": "Mera naam ECL mein daal diya gaya hai, mein isay kaise challenge karoon?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S9-U01",
+    "script": "roman_urdu",
+    "text": "Lahore mein ek shakhs logon ko sood par qarz deta hai, kya yeh jurm hai?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S9-U03",
+    "script": "roman_urdu",
+    "text": "Mein dost ke qarz ka zamin bana hoon, agar woh ada na kare to mujh se kitna wasool ho sakta hai?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S9-U04",
+    "script": "roman_urdu",
+    "text": "Bank ne mere account mein paise hone ke bawajood mera cheque wapas kar diya, kya bank zimmedar hai?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.2857142857142857
+   }
+  ]
+ },
+ "reference": {
+  "cases": 31,
+  "recall10": 0.484,
+  "recall50": 0.774,
+  "mrr10": 0.317,
+  "meaning_kept": 1.0,
+  "recall50_urdu_script": 0.818,
+  "recall50_roman": 0.75,
+  "per_case": [
+   {
+    "case": "S1-U02",
+    "script": "roman_urdu",
+    "text": "Bail in non-bailable offences (Roman Urdu variant of S1-P01)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.3333333333333333,
+    "kept": 1.0
+   },
+   {
+    "case": "S1-U03",
+    "script": "arabic",
+    "text": "Grounds for eviction in Punjab (Urdu variant of S1-C01)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S1-U04",
+    "script": "arabic",
+    "text": "Dishonoured cheque (Urdu variant of S1-C10)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.16666666666666666,
+    "kept": 1.0
+   },
+   {
+    "case": "S1-U05",
+    "script": "roman_urdu",
+    "text": "Permission for a second marriage (Roman Urdu variant of S1-C03)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.25,
+    "kept": 1.0
+   },
+   {
+    "case": "S10-U01",
+    "script": "roman_urdu",
+    "text": "KP's plastic ban (Roman Urdu variant of S10-C03)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.25,
+    "kept": 1.0
+   },
+   {
+    "case": "S10-U02",
+    "script": "arabic",
+    "text": "Disability and employment (Urdu variant of S10-C08)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 1.0
+   },
+   {
+    "case": "S10-U04",
+    "script": "roman_urdu",
+    "text": "Child marriage in GB (Roman Urdu variant of S10-C17)",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S2-U02",
+    "script": "arabic",
+    "text": "Production before a magistrate (Urdu variant of S2-C05)",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S2-U03",
+    "script": "roman_urdu",
+    "text": "Wife's remedy for failure to maintain (Roman Urdu variant of S2-C08)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S2-U04",
+    "script": "arabic",
+    "text": "Illegal dispossession (Urdu variant of S2-C07)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S2-U05",
+    "script": "roman_urdu",
+    "text": "False information harming reputation online (Roman Urdu variant of S2-C18)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.3333333333333333,
+    "kept": 1.0
+   },
+   {
+    "case": "S3-U03",
+    "script": "arabic",
+    "text": "Free education in Sindh (Urdu variant of S3-C13)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 1.0
+   },
+   {
+    "case": "S3-U04",
+    "script": "roman_urdu",
+    "text": "Domestic violence punishment in KP (Roman Urdu variant of S3-C10)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S3-U05",
+    "script": "arabic",
+    "text": "Rent appeal in AJK (Urdu variant of S3-R01)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S4-U04",
+    "script": "arabic",
+    "text": "Wages on termination in Sindh (Urdu variant of S4-C02)",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S5-U01",
+    "script": "roman_urdu",
+    "text": "Women's property complaint in Punjab (Roman Urdu variant of S5-C01)",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S5-U04",
+    "script": "roman_urdu",
+    "text": "A right of way by prescription (Roman Urdu variant of S5-C11)",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S6-U01",
+    "script": "roman_urdu",
+    "text": "Remand (Roman Urdu variant of S6-C13)",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S6-U03",
+    "script": "roman_urdu",
+    "text": "Bhang possession in Sindh (Roman Urdu variant of S6-C11)",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S6-U04",
+    "script": "roman_urdu",
+    "text": "A threat to kill (Roman Urdu variant of S6-C08)",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S6-U05",
+    "script": "roman_urdu",
+    "text": "Forgery (Roman Urdu variant of S6-C07)",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S7-U01",
+    "script": "roman_urdu",
+    "text": "A missing husband (Roman Urdu variant of S7-C01)",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S7-U02",
+    "script": "arabic",
+    "text": "Depriving a woman of inheritance (Urdu variant of S7-C10)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S7-U03",
+    "script": "roman_urdu",
+    "text": "Swara (Roman Urdu variant of S7-C13)",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S7-U05",
+    "script": "arabic",
+    "text": "Registering a newborn (Urdu variant of S7-C18)",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S8-U01",
+    "script": "roman_urdu",
+    "text": "Arrest safeguards (Roman Urdu variant of S8-C01)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S8-U02",
+    "script": "arabic",
+    "text": "Missing from the voters' list (Urdu variant of S8-C19)",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S8-U03",
+    "script": "roman_urdu",
+    "text": "The Exit Control List (Roman Urdu variant of S8-C14)",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S9-U01",
+    "script": "roman_urdu",
+    "text": "Private interest lending in Punjab (Roman Urdu variant of S9-C01)",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 1.0
+   },
+   {
+    "case": "S9-U03",
+    "script": "roman_urdu",
+    "text": "A guarantor's liability (Roman Urdu variant of S9-C06)",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   },
+   {
+    "case": "S9-U04",
+    "script": "roman_urdu",
+    "text": "A bank refusing a funded cheque (Roman Urdu variant of S9-C20)",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 1.0
+   }
+  ]
+ }
+}

@@ -173,27 +173,106 @@ Vendor figures (Tencent's paper; 33-language FLORES-200 averages, no Urdu-only f
   table columns and misread damaged glyphs; each disagreement was settled against the image.
 - **Surya** could not run: CMake could not enable CUDA on the Kaggle image.
 
-## 7. Legal-domain LLMs (D-212)
+## 7. Legal-domain LLMs (D-212, D-213)
 
 **Question:** does a model trained for law write better grounded answers for us than the general writer?
 
-**Models:**
+**Design (owner, 30 Nov):** two legal LLMs against two top general models of their size, all on the **same 39
+prompts** (the 9 smoke questions plus 30 training-style packets), graded by the same production checks:
 
-| model | base | licence | context | tested as |
-|---|---|---|---|---|
-| Equall/Saul-7B-Instruct-v1 (Mar 2024) | Mistral-7B | MIT | 32,768 positions, 4,096 sliding window | Q4_K_M (mradermacher GGUF d29201363c90) |
-| Equall/SaulLM-54B-Instruct (Jul 2024) | Mixtral 8×7B | MIT | 32,768 | Q3_K_M (mradermacher GGUF 80fb1eaf4929): Q4_K_M (26.5 GB) does not fit 2× T4 with its cache |
-| Equall/SaulLM-141B-Instruct | Mixtral 8×22B | MIT | 65,536 | not tested: too large for any host available |
+| model | kind | base | licence | context | tested as |
+|---|---|---|---|---|---|
+| Suvir-Misra/gpt-oss-20b-indian-legal | legal (Indian statutes, tax) | gpt-oss-20B | Apache-2.0 | — | Q4_K_M (GGUF aff34310ca41) |
+| Equall/SaulLM-54B-Instruct (Jul 2024) | legal (common law) | Mixtral 8×7B | MIT | 32,768 | Q3_K_M (GGUF 80fb1eaf4929); Q4_K_M (26.5 GB) does not fit 2× T4 with its cache |
+| **Qwen/Qwen3.8-27B (ours)** | general | — | Apache-2.0 | 262,144 | Q4_K_M |
+| google/gemma-4-31B-it | general | — | Apache-2.0 | 262,144 | Q4_K_M |
+| Equall/Saul-7B-Instruct-v1 (Mar 2024) | legal, side note | Mistral-7B | MIT | 32,768, 4,096 window | Q4_K_M |
 
-**Method:**
-- The 9 smoke questions, rebuilt under policy /4. All three models ran in one Kaggle session (2× T4, llama.cpp),
-  with the same prompts and the same JSON schema.
-- Temperature 0; graded by the same production checks.
+- SaulLM-141B is too large for any host available. LegalEvolver-Qwen3-8B is trained on Chinese law, so it is not a
+  fair candidate.
 - The Saul models' chat template has no system role, so the policy text heads the first user turn, word for word.
 
-**Results:** *pending: the run `legalcmp1` is on Kaggle.*
+### 7.1 Results so far: the same 9 questions (smoke set, policy /4)
 
-## 8. What is still open
+| model | verified | clean (D-211) | claims passing | why answers failed |
+|---|---|---|---|---|
+| **Qwen3.8-27B (ours)** | **9 / 9** | **8 / 9** | 47 / 47 | — |
+| gpt-oss-20B Indian-legal | **0 / 9** | 0 / 9 | 6 / 6 | 3 refused for writing a citation from memory (`FORBIDDEN_CONTENT`); 6 too thin to stand as an answer (`ANSWER_INCOMPLETE`: no verified rule claim) |
+
+Over all 39 prompts, gpt-oss-20B Indian-legal verified **1 of 39**:
+- 13 were refused for content written from memory;
+- 23 were incomplete;
+- 1 was cut off, and 1 quoted words not in its source.
+
+Its replies were short: a median of 125 output tokens, against about 900 for Qwen. Qwen3.8-27B's own 39-prompt run is
+in `legalcmp4`, pending.
+
+### 7.2 How the legal model answered, question by question (gpt-oss-20B vs ours)
+
+Read from the graded replies (`evals/results/modelcmp-legalcmp{1,2}-2026-11-30.json`).
+
+| question | gpt-oss-20B Indian-legal | Qwen3.8-27B (ours) |
+|---|---|---|
+| Can my landlord in Lahore evict me for not paying rent? | **Wrong law, from memory.** "No, the landlord cannot evict you for non-payment … eviction only … under the Code of Civil Procedure, 1908, section 96 … must file an application under section 13". The Punjab Rented Premises Act says the opposite (s.15: failure to pay rent within thirty days is a ground for eviction), and CPC s.96 is about appeals. Refused: a section number written by the model. | Correct, quoted: eviction lies if rent is not paid within thirty days of the due period (s.15); rent is due by the tenth of the next month where the agreement is silent. 6/6 claims, each with the Act's own words. |
+| What is the punishment for qatl-i-amd? | A right-sounding paraphrase with **no quote**, and "section 304" written by the model. Refused (INV-1: the model may not write citations). | Verified, 7/7 claims, each resting on the words of PPC s.302. |
+| section 302 Pakistan Penal Code | The closest to a good answer: it quoted s.302 and its fasad-fil-arz proviso and asked the deciding fact. But it **wrote "section 304" into a claim** (refused) and **repeated the same conflict block twice**. | Verified, 8/8, including the ta'zir branches, each quoted. |
+| What does Article 25 say about equality? | The Article **pasted in one block, unquoted**; no rule claims. Incomplete. | Verified, 3/3, with the women-and-children exception kept as a qualification. |
+| Within how many days must an arrested person be produced? | "Within twenty-four hours …" in one line, **unquoted**. Incomplete. | Verified, 3/3, including the **preventive-detention exception** of Art. 10(3). |
+| Is a husband required to give notice after talaq? | "Yes, … notice in writing to the Chairman …": correct but **unquoted** and alone. Incomplete. | Verified, 5/5, including the penalty for not giving notice (simple imprisonment up to one year, a fine up to five thousand rupees, or both). |
+| Punishment for cheque dishonour? | Correct in substance, **unquoted**, one line. Incomplete. | Verified, 5/5: the general offence, the financial-institution limb and the defence. |
+| Punishment for a public servant who takes a bribe? | Correct in substance, unquoted. Incomplete. | Verified, 6/6, quoting the offence's four forms (accepts, obtains, agrees to accept, attempts to obtain). |
+| Minimum age of marriage for a girl in Sindh? | "18 years", quoted, but no rule claim. Incomplete. | Verified, but **not clean**: it applied the Sindh **Hindus** Marriage Act to every girl in Sindh (the scope rule of D-211 drops it from training). |
+
+**What the comparison shows:**
+- **The legal model knows law but does not do our task.** It answers in one sentence from memory, and it does not
+  quote the evidence it was given or split its answer into rule, qualification and condition. Where it relied on
+  memory for a Pakistani question, it was wrong in substance (the eviction answer).
+- **Our checks caught every one of its failures.** None of its wrong answers would have reached a user: the
+  citation it invented was refused at T0, and its unquoted one-liners never passed the gate.
+- **Ours is right because it reads, quotes and keeps the exceptions.** Every claim rests on the provision's own
+  words, and exceptions a one-liner drops (Art. 10(3), Art. 25(3), the s.489F defence) are kept as qualifications.
+
+**Withdrawn:** a first "Saul-7B" result (9 answered, 8 verified) was Qwen answering from a server left running
+(D-214). Saul-7B and SaulLM-54B are being rerun.
+
+## 8. Urdu helper: first measurements (D-213)
+
+The baseline, measured on the laptop's retrieval (CPU profile, 31 dev Urdu questions, gold units at recall@50):
+
+| input to retrieval | recall@10 | recall@50 | MRR@10 | Urdu script r@50 | Roman Urdu r@50 |
+|---|---|---|---|---|---|
+| the Urdu question as asked (served today) | .532 | .774 | .304 | **1.0** | .65 |
+| the English intended meaning (a translator's ceiling) | .484 | .774 | .317 | .818 | **.75** |
+
+- On the CPU profile, **translation can only help Roman Urdu** (.65 → at most .75). Urdu-script questions already
+  retrieve perfectly as asked, from the Urdu query understanding of D-109.
+- The GPU profile's 8B space already reads both scripts (D-099). So the helper's main value is for the writer and for
+  rendering Urdu answers, not for retrieval.
+- The four translation models' first run failed (a kernel defect, fixed: each model now runs in its own process).
+  The rerun `translatecmp2` is running.
+
+## 9. Run log (what happened, in order)
+
+| when (30 Nov) | run | account | what happened |
+|---|---|---|---|
+| afternoon | `legalcmp1`: Qwen3.8, Saul-7B, SaulLM-54B, 9 prompts | 2 | Qwen valid (9/9). **Saul-7B's 9 replies were Qwen's**: the previous server still held port 8080 (D-214). SaulLM-54B's server could not bind its port. |
+| afternoon | `writercmp1`: 4 writers, 39 prompts | 2 | Only Qwen's part was valid (same defect); deleted to free the slot. |
+| afternoon | `slatecmpa` | 3 | Ran with **no GPU and no internet**: the account was not yet phone-verified. Deleted. |
+| evening | `legalcmp2`: gpt-oss-20B Indian-legal, SaulLM-54B | main | gpt-oss valid: **1/39 verified**. SaulLM-54B failed again (pushed before the fix). |
+| evening | `translatecmp`: 4 translators | 4 | Hy-MT3 failed (transformers 5 returns a dictionary from the chat template); the others ran out of GPU memory left by it. Fixed, rerun as `translatecmp2`. |
+| evening | `writercmp2`: Gemma-4-31B, Qwen3.6-27B, Mistral-24B | 2 | All three servers started, but the run checked the **old port 8080**, so every model stopped at "connection refused" before answering; nothing wrong was recorded. Fixed; rerun as `writercmp3`. |
+| evening | queued jobs on main, 3 and 4 | — | Several jobs sat queued for hours with quota available. Deleting and re-pushing freed some. Kaggle gives no reason for a queued job, and in practice only account 2 ran two GPU jobs at once. |
+
+**Pending:**
+- `writercmp3`: Gemma-4-31B, Qwen3.6-27B, Mistral-24B on the 39 prompts;
+- `legalcmp4`: Qwen3.8, Saul-7B, SaulLM-54B on the 39 prompts;
+- `translatecmp2` (running);
+- `slatecmp2`: embeddings and rerankers;
+- `pilot2`;
+- the TPU test;
+- the claim-checker comparison (laptop).
+
+## 10. What is still open
 
 - The writer bake-off on our data: Gemma-4-31B-it and Qwen3.6-27B against Qwen3.8-27B.
 - Hy-MT3-7B's Urdu on legal text, with a native reviewer.
