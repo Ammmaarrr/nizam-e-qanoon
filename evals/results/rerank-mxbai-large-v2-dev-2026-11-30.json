@@ -1,0 +1,7916 @@
+{
+ "split": "dev",
+ "rule": "evals/results/rerank-rule-2026-11-20.json",
+ "runs": {
+  "rr-mxbai-large-v2": {
+   "hub": "mixedbread-ai/mxbai-rerank-large-v2",
+   "revision": "ca7e1ee484c37c0ddd8d178a9a5c33cec575c5e6",
+   "ok": true,
+   "seconds": 1400
+  }
+ },
+ "table": {
+  "cpu/cited_dense|fused": {
+   "ndcg10": 0.4694,
+   "mrr10": 0.4331,
+   "r10": 0.625,
+   "r50": 0.7824,
+   "n": 108
+  },
+  "cpu/cited_dense|rr-mxbai-large-v2": {
+   "ndcg10": 0.6167,
+   "mrr10": 0.5874,
+   "r10": 0.7454,
+   "r50": 0.7824,
+   "n": 108
+  },
+  "cpu/hybrid|fused": {
+   "ndcg10": 0.4544,
+   "mrr10": 0.4122,
+   "r10": 0.6157,
+   "r50": 0.7639,
+   "n": 108
+  },
+  "cpu/hybrid|rr-mxbai-large-v2": {
+   "ndcg10": 0.622,
+   "mrr10": 0.5951,
+   "r10": 0.7454,
+   "r50": 0.7639,
+   "n": 108
+  },
+  "gpu/cited_dense|fused": {
+   "ndcg10": 0.7041,
+   "mrr10": 0.6589,
+   "r10": 0.8889,
+   "r50": 0.9907,
+   "n": 108
+  },
+  "gpu/cited_dense|rr-mxbai-large-v2": {
+   "ndcg10": 0.6852,
+   "mrr10": 0.6415,
+   "r10": 0.8704,
+   "r50": 0.9907,
+   "n": 108
+  },
+  "gpu/hybrid|fused": {
+   "ndcg10": 0.5727,
+   "mrr10": 0.5245,
+   "r10": 0.7454,
+   "r50": 0.9583,
+   "n": 108
+  },
+  "gpu/hybrid|rr-mxbai-large-v2": {
+   "ndcg10": 0.6917,
+   "mrr10": 0.6444,
+   "r10": 0.875,
+   "r50": 0.9583,
+   "n": 108
+  }
+ },
+ "decision": {
+  "gpu": {
+   "best": [
+    "gpu/hybrid",
+    "rr-mxbai-large-v2"
+   ],
+   "chosen": [
+    "gpu/hybrid",
+    "rr-mxbai-large-v2"
+   ],
+   "chosen_scores": {
+    "ndcg10": 0.6917,
+    "mrr10": 0.6444,
+    "r10": 0.875,
+    "r50": 0.9583,
+    "n": 108
+   },
+   "vs_unreranked_hybrid": {
+    "ndcg10": {
+     "n": 108,
+     "mean": 0.119,
+     "ci95": [
+      0.0397,
+      0.1963
+     ],
+     "worse": 20,
+     "better": 45
+    },
+    "mrr10": {
+     "n": 108,
+     "mean": 0.1199,
+     "ci95": [
+      0.0316,
+      0.207
+     ],
+     "worse": 20,
+     "better": 43
+    },
+    "r10": {
+     "n": 108,
+     "mean": 0.1296,
+     "ci95": [
+      0.0417,
+      0.213
+     ],
+     "worse": 6,
+     "better": 23
+    }
+   },
+   "ships": true
+  }
+ },
+ "per_case": {
+  "cpu/cited_dense|fused": [
+   {
+    "case": "S1-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.2890648263178879,
+    "mrr10": 0.1,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P09",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U02",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6131471927654584,
+    "mrr10": 1.0,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C09",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P05",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U02",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.8065735963827293,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U03",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6131471927654584,
+    "mrr10": 1.0,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C07",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6131471927654584,
+    "mrr10": 1.0,
+    "r10": 0.5,
+    "r50": 0.5
+   },
+   {
+    "case": "S3-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P03",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U04",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-U05",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S4-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.2890648263178879,
+    "mrr10": 0.1,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S4-R02",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.5802792108518124,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.3010299956639812,
+    "mrr10": 0.1111111111111111,
+    "r10": 1.0,
+    "r50": 1.0
+   }
+  ],
+  "cpu/cited_dense|rr-mxbai-large-v2": [
+   {
+    "case": "S1-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P09",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.8315546295836225,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U02",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.8503449055347546,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C09",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P05",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U02",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.8065735963827293,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U03",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.5437713091520254,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.8772153153380493,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C07",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6131471927654584,
+    "mrr10": 1.0,
+    "r10": 0.5,
+    "r50": 0.5
+   },
+   {
+    "case": "S3-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P03",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U04",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-U05",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S4-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S4-R02",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.3010299956639812,
+    "mrr10": 0.1111111111111111,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.8772153153380493,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.2890648263178879,
+    "mrr10": 0.1,
+    "r10": 1.0,
+    "r50": 1.0
+   }
+  ],
+  "cpu/hybrid|fused": [
+   {
+    "case": "S1-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P09",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.39564672360221187,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U02",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.2640681225725909,
+    "mrr10": 0.25,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C09",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P05",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U02",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.5640920940185894,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U03",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.21840743681816419,
+    "mrr10": 0.16666666666666666,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6131471927654584,
+    "mrr10": 1.0,
+    "r10": 0.5,
+    "r50": 0.5
+   },
+   {
+    "case": "S3-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C07",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3333333333333333,
+    "mrr10": 0.14285714285714285,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6131471927654584,
+    "mrr10": 1.0,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P03",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U04",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-U05",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S4-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S4-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.3333333333333333,
+    "mrr10": 0.14285714285714285,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S4-R02",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.18457569677956817,
+    "mrr10": 0.1111111111111111,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.2890648263178879,
+    "mrr10": 0.1,
+    "r10": 1.0,
+    "r50": 1.0
+   }
+  ],
+  "cpu/hybrid|rr-mxbai-large-v2": [
+   {
+    "case": "S1-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P09",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.8065735963827293,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U02",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.8315546295836225,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C09",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P05",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.2890648263178879,
+    "mrr10": 0.1,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U02",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.8065735963827293,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U03",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6240505200038379,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6131471927654584,
+    "mrr10": 1.0,
+    "r10": 0.5,
+    "r50": 0.5
+   },
+   {
+    "case": "S3-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C07",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.8772153153380493,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P03",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U04",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-U05",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S4-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S4-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S4-R02",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.8772153153380493,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.2890648263178879,
+    "mrr10": 0.1,
+    "r10": 1.0,
+    "r50": 1.0
+   }
+  ],
+  "gpu/cited_dense|fused": [
+   {
+    "case": "S1-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.19342640361727081,
+    "mrr10": 0.125,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3010299956639812,
+    "mrr10": 0.1111111111111111,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P09",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U02",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.2890648263178879,
+    "mrr10": 0.1,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.8175295903539445,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C09",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P05",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U02",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.6131471927654584,
+    "mrr10": 1.0,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U03",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.19342640361727081,
+    "mrr10": 0.125,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6131471927654584,
+    "mrr10": 1.0,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C07",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.2890648263178879,
+    "mrr10": 0.1,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.2640681225725909,
+    "mrr10": 0.25,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P03",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U04",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U05",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.2890648263178879,
+    "mrr10": 0.1,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R02",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.3333333333333333,
+    "mrr10": 0.14285714285714285,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6131471927654584,
+    "mrr10": 1.0,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   }
+  ],
+  "gpu/cited_dense|rr-mxbai-large-v2": [
+   {
+    "case": "S1-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.7977228895450266,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P09",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.8065735963827293,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U02",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.3010299956639812,
+    "mrr10": 0.1111111111111111,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.3333333333333333,
+    "mrr10": 0.14285714285714285,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.2890648263178879,
+    "mrr10": 0.1,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.8315546295836225,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C09",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P05",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U02",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.5,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U03",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.21840743681816419,
+    "mrr10": 0.16666666666666666,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.8175295903539445,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C07",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.8772153153380493,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P03",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.3333333333333333,
+    "mrr10": 0.14285714285714285,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U04",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.3333333333333333,
+    "mrr10": 0.14285714285714285,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U05",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.2890648263178879,
+    "mrr10": 0.1,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R02",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.8315546295836225,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.3010299956639812,
+    "mrr10": 0.1111111111111111,
+    "r10": 1.0,
+    "r50": 1.0
+   }
+  ],
+  "gpu/hybrid|fused": [
+   {
+    "case": "S1-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P09",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.2640681225725909,
+    "mrr10": 0.25,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U02",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.23719771276929622,
+    "mrr10": 0.2,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3333333333333333,
+    "mrr10": 0.14285714285714285,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C09",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P05",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U02",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.5,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U03",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.21840743681816419,
+    "mrr10": 0.16666666666666666,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6131471927654584,
+    "mrr10": 1.0,
+    "r10": 0.5,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C07",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3333333333333333,
+    "mrr10": 0.14285714285714285,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.9197207891481876,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P03",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U04",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U05",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S4-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R02",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.3333333333333333,
+    "mrr10": 0.14285714285714285,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.5
+   },
+   {
+    "case": "S4-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   }
+  ],
+  "gpu/hybrid|rr-mxbai-large-v2": [
+   {
+    "case": "S1-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.8065735963827293,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S1-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P09",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.8065735963827293,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U02",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S1-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.3333333333333333,
+    "mrr10": 0.14285714285714285,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C01",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S2-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.8315546295836225,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C09",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P05",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.2890648263178879,
+    "mrr10": 0.1,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U02",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.5640920940185894,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U03",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S2-U05",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C03",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.41443699955334395,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C05",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.8175295903539445,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C07",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C08",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S3-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C11",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C13",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.5,
+    "mrr10": 0.3333333333333333,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C19",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-C20",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.9197207891481876,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P03",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-P12",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R04",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U03",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.3333333333333333,
+    "mrr10": 0.14285714285714285,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U04",
+    "stratum": "urdu",
+    "script": "roman_urdu",
+    "ndcg10": 0.38685280723454163,
+    "mrr10": 0.2,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S3-U05",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C02",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C06",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C10",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C12",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.0,
+    "mrr10": 0.0,
+    "r10": 0.0,
+    "r50": 0.0
+   },
+   {
+    "case": "S4-C14",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.43067655807339306,
+    "mrr10": 0.25,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C15",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C16",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C17",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-C18",
+    "stratum": "citizen",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P01",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P02",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P04",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P06",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P07",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P08",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P10",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-P11",
+    "stratum": "professional",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R01",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R02",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R03",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.3562071871080222,
+    "mrr10": 0.16666666666666666,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R05",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.6309297535714575,
+    "mrr10": 0.5,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R06",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 1.0,
+    "mrr10": 1.0,
+    "r10": 1.0,
+    "r50": 1.0
+   },
+   {
+    "case": "S4-R07",
+    "stratum": "procedural",
+    "script": "latin",
+    "ndcg10": 0.23719771276929622,
+    "mrr10": 0.2,
+    "r10": 0.5,
+    "r50": 0.5
+   },
+   {
+    "case": "S4-U04",
+    "stratum": "urdu",
+    "script": "arabic",
+    "ndcg10": 0.31546487678572877,
+    "mrr10": 0.125,
+    "r10": 1.0,
+    "r50": 1.0
+   }
+  ]
+ }
+}

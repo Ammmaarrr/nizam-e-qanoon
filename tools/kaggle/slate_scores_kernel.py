@@ -16,8 +16,9 @@ import traceback
 
 OUT = "/kaggle/working/out"
 os.makedirs(OUT, exist_ok=True)
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==4.51.3", "accelerate==1.6.0",
-                "FlagEmbedding", "mxbai-rerank", "sentencepiece"], check=False)
+if len(sys.argv) == 1:                                     # the parent installs once; each model runs in a child
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==4.51.3", "accelerate==1.6.0",
+                    "FlagEmbedding", "mxbai-rerank", "sentencepiece"], check=False)
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
@@ -41,7 +42,8 @@ RERANK = {
     "rr-mxbai-large-v2": "mixedbread-ai/mxbai-rerank-large-v2",
     "rr-jina-m0": "jinaai/jina-reranker-m0",
 }
-MAXLEN = 1024
+MAXLEN = 1024                  # rerankers read question and passage together
+EMBED_MAXLEN = 512             # what the corpus was embedded at (D-098, D-099)
 
 pairs = [json.loads(x) for x in open(sorted(glob.glob("/kaggle/input/**/pairs.jsonl", recursive=True))[0])]
 models = json.load(open(sorted(glob.glob("/kaggle/input/**/models.json", recursive=True))[0]))
@@ -57,16 +59,20 @@ def say(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
-def embed_all(hub, pooling, texts, batch):
+def load(hub, pooling):
     tok = AutoTokenizer.from_pretrained(hub, trust_remote_code=True, padding_side="left" if pooling == "last" else "right")
     m = AutoModel.from_pretrained(hub, trust_remote_code=True, torch_dtype=torch.float16, device_map="auto",
-                                  max_memory={0: "13GiB", 1: "14GiB"}).eval()
+                                  max_memory={0: "12GiB", 1: "13GiB"}).eval()
+    return tok, m
+
+
+def embed_all(tok, m, pooling, texts, batch):
     dev = next(m.parameters()).device
     out = [None] * len(texts)
     order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
     for s in range(0, len(order), batch):
         idx = order[s:s + batch]
-        enc = tok([texts[i] for i in idx], truncation=True, max_length=MAXLEN - 1, padding=False)
+        enc = tok([texts[i] for i in idx], truncation=True, max_length=EMBED_MAXLEN - 1, padding=False)
         ids = enc["input_ids"]
         if pooling == "last" and tok.eos_token_id is not None:
             ids = [x if x and x[-1] == tok.eos_token_id else x + [tok.eos_token_id] for x in ids]
@@ -79,19 +85,18 @@ def embed_all(hub, pooling, texts, batch):
             input_ids = torch.tensor([x + [pad] * (n - len(x)) for x in ids])
             mask = torch.tensor([[1] * len(x) + [0] * (n - len(x)) for x in ids])
         with torch.inference_mode():
-            h = m(input_ids=input_ids.to(dev), attention_mask=mask.to(dev)).last_hidden_state.float()
+            h = m(input_ids=input_ids.to(dev), attention_mask=mask.to(dev)).last_hidden_state
             mk = mask.to(h.device)
-            if pooling == "last":
-                v = h[:, -1]
+            if pooling == "last":                      # pool first, then fp32: never the whole [b, n, d] in fp32
+                v = h[:, -1].float()
             elif pooling == "cls":
-                v = h[:, 0]
+                v = h[:, 0].float()
             else:
-                v = (h * mk[..., None]).sum(1) / mk.sum(1, keepdim=True)
+                v = (h.float() * mk[..., None]).sum(1) / mk.sum(1, keepdim=True)
             v = F.normalize(v, dim=-1).cpu().numpy()
+            del h
         for j, i in enumerate(idx):
             out[i] = v[j]
-    del m
-    torch.cuda.empty_cache()
     return np.stack(out)
 
 
@@ -99,8 +104,10 @@ def score_embedding(slug):
     hub, pooling, qt = EMBED[slug]
     qs = sorted({p["q"] for p in pairs})
     ps = sorted({p["p"] for p in pairs})
-    qv = embed_all(hub, pooling, [qt.format(q=q) for q in qs], 16)
-    pv = embed_all(hub, pooling, ps, 16)
+    tok, m = load(hub, pooling)                        # loaded once for questions and passages
+    batch = 4 if hub.endswith(("8B", "7B-instruct", "7b-instruct", "Mistral")) else 16
+    qv = embed_all(tok, m, pooling, [qt.format(q=q) for q in qs], batch)
+    pv = embed_all(tok, m, pooling, ps, batch)
     qi, pi = {q: i for i, q in enumerate(qs)}, {p: i for i, p in enumerate(ps)}
     return np.array([float(qv[qi[x["q"]]] @ pv[pi[x["p"]]]) for x in pairs], dtype=np.float32)
 
@@ -133,10 +140,12 @@ def score_reranker(slug):
     raise KeyError(slug)
 
 
-for slug in models:
+def one(slug):
+    """one model, in its own process (slatecmp2: the first 8B ran out of memory and every model after it inherited
+    the full GPUs; D-214's lesson, as in translate_kernel.py)"""
     t = time.time()
     hub = EMBED[slug][0] if slug in EMBED else RERANK.get(slug)
-    rec = run["models"].setdefault(slug, {"hub": hub})
+    rec = {"hub": hub}
     try:
         rec["revision"] = HfApi().model_info(hub).sha
         s = score_embedding(slug) if slug in EMBED else score_reranker(slug)
@@ -147,6 +156,17 @@ for slug in models:
     except Exception as e:  # noqa: BLE001
         rec.update(ok=False, seconds=round(time.time() - t), error=repr(e)[:500], trace=traceback.format_exc()[-2500:])
         say(slug, "FAILED", repr(e)[:300])
-    torch.cuda.empty_cache()
-    save()
-say("done")
+    json.dump(rec, open(f"{OUT}/one-{slug}.json", "w"))
+
+
+if len(sys.argv) > 1:
+    one(sys.argv[1])
+else:
+    for slug in models:
+        subprocess.run([sys.executable, os.path.abspath(__file__), slug], check=False)
+        try:
+            run["models"][slug] = json.load(open(f"{OUT}/one-{slug}.json"))
+        except FileNotFoundError:
+            run["models"][slug] = {"ok": False, "error": "the model's process wrote nothing (crashed)"}
+        save()
+    say("done")

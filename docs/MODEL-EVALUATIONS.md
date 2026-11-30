@@ -115,6 +115,23 @@ the 2-point allowance, so the sign bits stay.
 | 8B reranking precedent (D-167) | dev hit@10 .714 → .600: better paragraphs, worse judgments | not adopted |
 | 8B choosing the paragraph a judgment shows (D-176) | test .654 → .769 | adopted, GPU profile |
 
+**Rivals measured on 30 Nov (D-213, run `slatecmp2`; the same dev slates and evaluator as D-101):**
+
+| reranker | params | licence | GPU citations + dense | GPU hybrid | CPU hybrid | Urdu script / Roman Urdu (GPU hybrid) |
+|---|---|---|---|---|---|---|
+| no reranker (fused order) | — | — | .704 | .573 | .454 | .625 / .515 |
+| **Qwen3-Reranker-8B (ours)** | 8.2B | Apache-2.0 | **.832** | **.824** | — | — |
+| mxbai-rerank-large-v2 | 1.5B | Apache-2.0 | .685 (below no reranker) | .692 | .622 | **.316 / .221** (below no reranker) |
+
+- **Ours stays, by a wide margin** (+14.7 NDCG@10 on the served slate).
+- mxbai would be the best CPU-profile reranker measured (.622 against bge-v2-m3's .601), but at 1.5B it is not
+  CPU-sized, and it **hurts Urdu badly**.
+- jina-reranker-m0 could not be loaded (no weights file its loader recognises); it is CC-BY-NC anyway, so it is
+  dropped.
+- bge-reranker-v2-gemma, and all eight embedding models, ran out of GPU memory in `slatecmp2`: the first 8B
+  embedder's batch was too large, and later models inherited the full GPUs. They are rerun in `slatecmp3`, each model
+  in its own process, at 512-token passages.
+
 ## 3. The writer, 27–32B in 4-bit (L4)
 
 **Owner's frame (D-187):** a self-hosted 27–32B open-weight model in 4-bit, fine-tuned on the grounded task. It
