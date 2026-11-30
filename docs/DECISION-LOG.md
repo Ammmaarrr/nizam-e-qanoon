@@ -1172,6 +1172,62 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-213 · 2026-11-30 · The model benchmark: four comparable models per role, on our own data, scored by our own measures
+Area: models, evaluation (D-098–D-212) · Status: standing (method; the results are the next entries)
+- **Decision (owner, 30 Nov):** each of our model choices is tested against comparable models of a similar size, on
+  our own data and with our own scoring. A choice stands only if it is at least as good as its rivals. All
+  candidates were verified on the Hugging Face API on 30 Nov: licence, size, context, revision.
+  - **Writer, 24–31B, Q4_K_M:** Qwen3.8-27B (ours) against Gemma-4-31B-it, Qwen3.6-27B and Mistral-Small-3.2-24B
+    (all Apache-2.0).
+    - **39 prompts:** the 9 smoke questions under policy /4, plus 30 built training packets taken round-robin over
+      the five question forms (`tools/kaggle/compare_export.py`).
+    - One session, one JSON schema, temperature 0; graded by the production checks (`model_compare_grade.py`).
+    - Kernel `writercmp1`, Kaggle account 2.
+  - **Legal LLMs (owner: two legal models and two top general models of their size):**
+    - legal: SaulLM-54B (Q3_K_M) and gpt-oss-20B Indian-legal (Q4_K_M; Indian statute law, the nearest legal
+      system), on the same 39 prompts (`legalcmp2`);
+    - general: Qwen3.8-27B and Gemma-4-31B, carried over from `writercmp1`;
+    - Saul-7B, from `legalcmp1` (9 prompts), as a side note.
+    - LegalEvolver-Qwen3-8B was excluded: it is trained on Chinese law.
+  - **Embeddings and rerankers, on the reranker bake-off's dev slates** (D-101: 108 answerable cases, 11,346
+    question–passage pairs, the gold kept on the laptop):
+    - An embedding model ranks each slate by cosine, and `evals/rerank_eval.py` scores every model alike (NDCG@10,
+      MRR@10).
+    - 7–8B embedders: Qwen3-Embedding-8B (ours), gte-Qwen2-7B-instruct, e5-mistral-7b-instruct and
+      Linq-Embed-Mistral (CC-BY-NC, a reference only).
+    - CPU-sized embedders: bge-m3 (ours), multilingual-e5-large-instruct, Qwen3-Embedding-0.6B and
+      snowflake-arctic-embed-l-v2.0.
+    - Rerankers: Qwen3-Reranker-8B (ours, measured in D-101) against bge-reranker-v2-gemma (2.5B),
+      mxbai-rerank-large-v2 (1.5B) and jina-reranker-m0 (2.4B, CC-BY-NC).
+      - No other open reranker near 8B could be run fairly on 2× T4: bge-reranker-v2.5-gemma2 (9.2B) has no
+        model-parallel loader in its library, and ctxl-rerank-v2-6b is CC-BY-NC-SA. The 0.6B and 4B Qwen
+        rerankers and bge-v2-m3 are already measured.
+    - Kernel `tools/kaggle/slate_scores_kernel.py`: fp16, pooling per model card, the statutes' task text on
+      questions only.
+  - **Urdu helper:** Hy-MT3-7B (recommended) against MADLAD-400-7B, GemmaX2-28-9B and Gemma-4-E4B, each with its
+    model card's prompt (`translate_kernel.py`).
+    - Input: the dev split's 31 Urdu golden questions (11 in Urdu script, 20 in Roman Urdu).
+    - Judged by what the helper is for: each English rendering is searched by L3's hybrid, and recall of the gold
+      units is compared with the Urdu question as served today and with the case's English intended meaning, the
+      ceiling (`evals/translation_eval.py`).
+  - **Claim checker:** mDeBERTa-v3 XNLI (ours) against bge-m3-zeroshot-v2.0, xlm-roberta-large-xnli and
+    ModernBERT-large-zeroshot-v2.0, on the CPU (`evals/nli_compare.py`).
+    - Correct claims: every claim of the clean smoke answers, with the law text it cites.
+    - Wrong twins of each: negation, number and modal edits. 164 pairs.
+    - Reported: AUROC, and accuracy at a threshold fixed on the even-numbered claims and scored on the odd ones.
+- **Kaggle allows 2 batch GPU sessions per account** (the error "Maximum batch GPU session count of 2 reached").
+  - Runs are spread over account 2 (darashikohbodla) and account 3 (dbzzakriya, a teammate's, with the owner's
+    consent; D-211).
+  - Account 3 also reported "Maximum batch CPU session count of 1": it may not be phone-verified for GPUs. Its
+    run records its GPUs.
+- **Limits, stated:**
+  - small sets: 39 writer prompts, 108 slate cases, 31 Urdu questions, 164 claim pairs;
+  - provisional golden sets, κ not yet measured;
+  - the claim labels rest on our checks and an author reading, not a lawyer;
+  - SaulLM-54B runs at 3-bit to fit.
+- Where: tools/kaggle/{compare_export,slate_scores_kernel,translate_kernel,translate_export}.py;
+  evals/{nli_compare,translation_eval}.py; evals/rerank_eval.py (sizes of the new slugs); docs/MODEL-EVALUATIONS.md.
+
 ### D-212 · 2026-11-30 · A record of every model evaluated; the legal-domain LLMs (SaulLM) tested against the writer
 Area: models, evaluation (D-098–D-211) · Status: standing
 - **Decision (owner, 30 Nov):** `docs/MODEL-EVALUATIONS.md` records every model tested on our data or considered,

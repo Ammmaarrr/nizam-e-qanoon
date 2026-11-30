@@ -28,7 +28,13 @@ from evals.paired_bootstrap import paired  # noqa: E402
 
 RULE = json.loads((ROOT / "evals/results/rerank-rule-2026-11-20.json").read_text(encoding="utf-8"))
 PARAMS = {"mminilm": 117641603, "gte-ml": 305959681, "bge-v2-m3": 567755777, "qwen3-0.6b": 595776512,
-          "qwen3-4b": 4021784576, "qwen3-8b": 8188548096}
+          "qwen3-4b": 4021784576, "qwen3-8b": 8188548096,
+          # D-213: embedding models scored as rankers of the same slates (tools/kaggle/slate_scores_kernel.py), and the
+          # rerankers that need their own libraries; sizes from the Hugging Face API, 30 Nov 2026
+          "emb-qwen3-8b": 7_570_000_000, "emb-gte-qwen2-7b": 7_610_000_000, "emb-e5-mistral-7b": 7_110_000_000,
+          "emb-linq-mistral-7b": 7_110_000_000, "emb-bge-m3": 567_754_752, "emb-me5-large-instruct": 559_890_432,
+          "emb-qwen3-0.6b": 595_776_512, "emb-arctic-l-v2": 567_754_752, "rr-bge-v2-gemma": 2_510_000_000,
+          "rr-mxbai-large-v2": 1_540_000_000, "rr-jina-m0": 2_440_000_000}
 CPU_MAX_PARAMS = 600_000_000
 
 

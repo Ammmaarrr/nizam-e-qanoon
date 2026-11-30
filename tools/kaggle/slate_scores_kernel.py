@@ -1,0 +1,152 @@
+# Kaggle GPU kernel (D-213): score the reranker bake-off's (question, passage) pairs with EMBEDDING models and with
+# rerankers that need their own libraries, so every model is judged on the same dev slates by evals/rerank_eval.py.
+# The dataset holds pairs.jsonl ({"pid", "q", "p"}; evals/rerank_slates.py: questions and statute passages, no gold)
+# and models.json: [slug, ...]. Output: out/scores-<slug>.npy (float32 by pid), out/run.json (versions, revisions,
+# seconds, errors). A model that fails is recorded and the next one runs.
+#
+# Embedding models: question and passage embedded separately, score = cosine. fp16, spread over both GPUs; pooling as
+# each model card states. Instruct models get the statutes' task text on the question only (as D-099 embedded it).
+import glob
+import json
+import os
+import subprocess
+import sys
+import time
+import traceback
+
+OUT = "/kaggle/working/out"
+os.makedirs(OUT, exist_ok=True)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==4.51.3", "accelerate==1.6.0",
+                "FlagEmbedding", "mxbai-rerank", "sentencepiece"], check=False)
+import numpy as np  # noqa: E402
+import torch  # noqa: E402
+import torch.nn.functional as F  # noqa: E402
+from huggingface_hub import HfApi  # noqa: E402
+from transformers import AutoModel, AutoTokenizer  # noqa: E402
+
+TASK = "Given a question about Pakistani law, retrieve the statutory provisions that answer it"
+# slug: (hub, pooling, query template). Pooling: last (last token, left padding, EOS appended), cls, mean.
+EMBED = {
+    "emb-qwen3-8b": ("Qwen/Qwen3-Embedding-8B", "last", "Instruct: " + TASK + "\nQuery:{q}"),
+    "emb-gte-qwen2-7b": ("Alibaba-NLP/gte-Qwen2-7B-instruct", "last", "Instruct: " + TASK + "\nQuery: {q}"),
+    "emb-e5-mistral-7b": ("intfloat/e5-mistral-7b-instruct", "last", "Instruct: " + TASK + "\nQuery: {q}"),
+    "emb-linq-mistral-7b": ("Linq-AI-Research/Linq-Embed-Mistral", "last", "Instruct: " + TASK + "\nQuery: {q}"),
+    "emb-bge-m3": ("BAAI/bge-m3", "cls", "{q}"),
+    "emb-me5-large-instruct": ("intfloat/multilingual-e5-large-instruct", "mean", "Instruct: " + TASK + "\nQuery: {q}"),
+    "emb-qwen3-0.6b": ("Qwen/Qwen3-Embedding-0.6B", "last", "Instruct: " + TASK + "\nQuery:{q}"),
+    "emb-arctic-l-v2": ("Snowflake/snowflake-arctic-embed-l-v2.0", "cls", "query: {q}"),
+}
+RERANK = {
+    "rr-bge-v2-gemma": "BAAI/bge-reranker-v2-gemma",
+    "rr-mxbai-large-v2": "mixedbread-ai/mxbai-rerank-large-v2",
+    "rr-jina-m0": "jinaai/jina-reranker-m0",
+}
+MAXLEN = 1024
+
+pairs = [json.loads(x) for x in open(sorted(glob.glob("/kaggle/input/**/pairs.jsonl", recursive=True))[0])]
+models = json.load(open(sorted(glob.glob("/kaggle/input/**/models.json", recursive=True))[0]))
+run = {"pairs": len(pairs), "gpus": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
+       "torch": torch.__version__, "models": {}}
+
+
+def save():
+    json.dump(run, open(f"{OUT}/run.json", "w"), indent=1)
+
+
+def say(*a):
+    print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+def embed_all(hub, pooling, texts, batch):
+    tok = AutoTokenizer.from_pretrained(hub, trust_remote_code=True, padding_side="left" if pooling == "last" else "right")
+    m = AutoModel.from_pretrained(hub, trust_remote_code=True, torch_dtype=torch.float16, device_map="auto",
+                                  max_memory={0: "13GiB", 1: "14GiB"}).eval()
+    dev = next(m.parameters()).device
+    out = [None] * len(texts)
+    order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+    for s in range(0, len(order), batch):
+        idx = order[s:s + batch]
+        enc = tok([texts[i] for i in idx], truncation=True, max_length=MAXLEN - 1, padding=False)
+        ids = enc["input_ids"]
+        if pooling == "last" and tok.eos_token_id is not None:
+            ids = [x if x and x[-1] == tok.eos_token_id else x + [tok.eos_token_id] for x in ids]
+        n = max(map(len, ids))
+        pad = tok.pad_token_id if tok.pad_token_id is not None else (tok.eos_token_id or 0)
+        if pooling == "last":
+            input_ids = torch.tensor([[pad] * (n - len(x)) + x for x in ids])
+            mask = torch.tensor([[0] * (n - len(x)) + [1] * len(x) for x in ids])
+        else:
+            input_ids = torch.tensor([x + [pad] * (n - len(x)) for x in ids])
+            mask = torch.tensor([[1] * len(x) + [0] * (n - len(x)) for x in ids])
+        with torch.inference_mode():
+            h = m(input_ids=input_ids.to(dev), attention_mask=mask.to(dev)).last_hidden_state.float()
+            mk = mask.to(h.device)
+            if pooling == "last":
+                v = h[:, -1]
+            elif pooling == "cls":
+                v = h[:, 0]
+            else:
+                v = (h * mk[..., None]).sum(1) / mk.sum(1, keepdim=True)
+            v = F.normalize(v, dim=-1).cpu().numpy()
+        for j, i in enumerate(idx):
+            out[i] = v[j]
+    del m
+    torch.cuda.empty_cache()
+    return np.stack(out)
+
+
+def score_embedding(slug):
+    hub, pooling, qt = EMBED[slug]
+    qs = sorted({p["q"] for p in pairs})
+    ps = sorted({p["p"] for p in pairs})
+    qv = embed_all(hub, pooling, [qt.format(q=q) for q in qs], 16)
+    pv = embed_all(hub, pooling, ps, 16)
+    qi, pi = {q: i for i, q in enumerate(qs)}, {p: i for i, p in enumerate(ps)}
+    return np.array([float(qv[qi[x["q"]]] @ pv[pi[x["p"]]]) for x in pairs], dtype=np.float32)
+
+
+def score_reranker(slug):
+    hub = RERANK[slug]
+    qp = [[x["q"], x["p"]] for x in pairs]
+    if slug == "rr-bge-v2-gemma":
+        from FlagEmbedding import FlagLLMReranker
+        m = FlagLLMReranker(hub, use_fp16=True, devices=["cuda:0"])
+        return np.array(m.compute_score(qp, batch_size=8, max_length=MAXLEN), dtype=np.float32)
+    if slug == "rr-mxbai-large-v2":
+        from mxbai_rerank import MxbaiRerankV2
+        m = MxbaiRerankV2(hub, torch_dtype=torch.float16, device="cuda:0", max_length=MAXLEN)
+        scores = np.full(len(pairs), np.nan, dtype=np.float32)
+        by_q = {}
+        for x in pairs:
+            by_q.setdefault(x["q"], []).append(x)
+        for q, xs in by_q.items():
+            res = m.rank(q, [x["p"] for x in xs], return_documents=False, top_k=len(xs))
+            for r in res:
+                scores[xs[r.index]["pid"]] = r.score
+        return scores
+    if slug == "rr-jina-m0":
+        m = AutoModel.from_pretrained(hub, torch_dtype=torch.float16, trust_remote_code=True).to("cuda:0").eval()
+        out = []
+        for s in range(0, len(qp), 16):
+            out += list(m.compute_score(qp[s:s + 16], max_length=MAXLEN, doc_type="text"))
+        return np.array(out, dtype=np.float32)
+    raise KeyError(slug)
+
+
+for slug in models:
+    t = time.time()
+    hub = EMBED[slug][0] if slug in EMBED else RERANK.get(slug)
+    rec = run["models"].setdefault(slug, {"hub": hub})
+    try:
+        rec["revision"] = HfApi().model_info(hub).sha
+        s = score_embedding(slug) if slug in EMBED else score_reranker(slug)
+        assert len(s) == len(pairs) and np.isfinite(s).all(), "scores missing or not finite"
+        np.save(f"{OUT}/scores-{slug}.npy", s)
+        rec.update(ok=True, seconds=round(time.time() - t))
+        say(slug, "ok", rec["seconds"], "s")
+    except Exception as e:  # noqa: BLE001
+        rec.update(ok=False, seconds=round(time.time() - t), error=repr(e)[:500], trace=traceback.format_exc()[-2500:])
+        say(slug, "FAILED", repr(e)[:300])
+    torch.cuda.empty_cache()
+    save()
+say("done")
