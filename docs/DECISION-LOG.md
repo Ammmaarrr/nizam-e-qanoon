@@ -1172,6 +1172,33 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-214 · 2026-11-30 · Multi-model kernel defect: a stale server answered for the next model; Saul-7B's first result withdrawn
+Area: models, evaluation (D-212, D-213) · Status: standing
+- **Defect, found in grading `legalcmp1`:** all 9 replies recorded for Saul-7B came from Qwen3.8-27B. Every reply
+  carries the serving model's name, and the 9 "saul-7b" rows read `qwen3.8-27b-q4km`.
+  - `gen_smoke_kernel.py` started each llama-server under a shell and, between models, killed only the shell. The
+    previous server kept port 8080, the next model's health check reached it, and its prompts were answered by the
+    old model.
+  - SaulLM-54B's own server then failed: "couldn't bind HTTP server socket".
+- **Withdrawn:** the Saul-7B figures from `legalcmp1` (9 of 9 answered, 8 verified). They are Qwen's second pass, not
+  Saul's.
+  - Also affected: `writercmp1` after its first model. Its Gemma, Qwen3.6 and Mistral rows are Qwen's, and are not
+    used.
+  - Valid: the first model of each run (Qwen3.8-27B in `writercmp1` and `legalcmp1`; gpt-oss-20B Indian-legal in
+    `legalcmp2`).
+- **Fix:**
+  - each model gets its own port, and its server runs `exec`'d in its own session, so the whole group is stopped
+    between models;
+  - the server must list the expected model in `/v1/models` before any prompt is sent;
+  - a reply whose `model` differs from the expected one is recorded as an error, never as that model's answer;
+  - after each model, nothing named llama-server survives.
+- **Rerun:** `writercmp2` (Gemma-4-31B-it, Qwen3.6-27B, Mistral-Small-3.2-24B, 39 prompts) on the fixed kernel. Saul-7B
+  and SaulLM-54B are rerun when a slot frees.
+- **Also found:** queued Kaggle jobs hold an account's slots without starting: the main account's `pilot1` and
+  `tpusmoke1`, and account 3's `slatecmp` and `translatecmp`. The CLI cannot cancel them, so the owner cancels them
+  in the Kaggle UI. Freshly pushed jobs start at once.
+- Where: tools/kaggle/gen_smoke_kernel.py (`stop`, `serve`, `post`); evals/results to follow in the benchmark entries.
+
 ### D-213 · 2026-11-30 · The model benchmark: four comparable models per role, on our own data, scored by our own measures
 Area: models, evaluation (D-098–D-212) · Status: standing (method; the results are the next entries)
 - **Decision (owner, 30 Nov):** each of our model choices is tested against comparable models of a similar size, on

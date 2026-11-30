@@ -92,32 +92,57 @@ def fetch(m):
     return p
 
 
+PORT = {"n": 8080}
+
+
+def stop(proc):
+    """the server's whole process group, then wait: killing only a shell wrapper left the previous model's server on
+    the port, and the next model's prompts were answered by it (legalcmp1, 30 Nov; D-213)"""
+    import signal
+    try:
+        os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    proc.wait(timeout=60)
+
+
 def serve(path, m):
-    base = (f"/kaggle/tmp/llama.cpp/build/bin/llama-server -m {path} --alias {m['alias']} -ngl 999 --split-mode layer "
-            f"-c {m['ctx']} -np 1 --host 127.0.0.1 --port 8080 --jinja {m.get('flags') or ''}")
+    PORT["n"] += 1                                         # a fresh port per model: nothing stale can answer
+    port = PORT["n"]
+    base = (f"exec /kaggle/tmp/llama.cpp/build/bin/llama-server -m {path} --alias {m['alias']} -ngl 999 "
+            f"--split-mode layer -c {m['ctx']} -np 1 --host 127.0.0.1 --port {port} --jinja {m.get('flags') or ''}")
     for extra in (" --chat-template-kwargs '{\"enable_thinking\": false}'", ""):
         proc = subprocess.Popen(base + extra, shell=True, stdout=open(OUT + "/server.log", "a"),
-                                stderr=subprocess.STDOUT)
+                                stderr=subprocess.STDOUT, start_new_session=True)
         for _ in range(180):                                       # up to 15 minutes to load
             time.sleep(5)
             if proc.poll() is not None:
                 break
             try:
-                with urllib.request.urlopen("http://127.0.0.1:8080/health", timeout=5) as r:
-                    if r.status == 200:
-                        res.setdefault("server_flags", {})[m["alias"]] = extra.strip() or "(none)"
-                        return proc
+                with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=5) as r:
+                    if r.status != 200:
+                        continue
+                with urllib.request.urlopen(f"http://127.0.0.1:{port}/v1/models", timeout=10) as r:
+                    ids = [x.get("id") for x in json.load(r).get("data", [])]
+                if m["alias"] not in ids:                  # the server must be THIS model, or nothing is sent
+                    stop(proc)
+                    raise RuntimeError(f"server on {port} reports {ids}, not {m['alias']}")
+                res.setdefault("server_flags", {})[m["alias"]] = extra.strip() or "(none)"
+                m["port"] = port
+                return proc
+            except RuntimeError:
+                raise
             except Exception:                                      # noqa: BLE001
                 pass
         if proc.poll() is None:
-            proc.kill()
+            stop(proc)
         say("server did not come up with flags:", extra or "(none)")
     raise RuntimeError("llama-server never became healthy (see server.log)")
 
 
-def post(body, timeout=1800):
-    req = urllib.request.Request("http://127.0.0.1:8080/v1/chat/completions", data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json"})
+def post(body, timeout=1800, port=None):
+    req = urllib.request.Request(f"http://127.0.0.1:{port or PORT['n']}/v1/chat/completions",
+                                 data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.load(r)
 
@@ -165,7 +190,9 @@ def run_prompts(m, cfg):
                     "chat_template_kwargs": {"enable_thinking": False}}
             t = time.time()
             try:
-                d = post(body)
+                d = post(body, port=m.get("port"))
+                if d.get("model") not in (None, m["alias"]):   # a reply from another model is never recorded as this one's
+                    raise RuntimeError(f"reply from {d.get('model')}, not {m['alias']}")
                 ch = d["choices"][0]
                 usage = d.get("usage") or {}
                 secs = round(time.time() - t, 1)
@@ -197,16 +224,19 @@ _cfg = glob.glob("/kaggle/input/**/config.json", recursive=True)
 CFG = json.load(open(_cfg[0])) if _cfg else {}
 stage("build", build)
 for M in CFG.get("models") or [DEFAULT]:
+    proc = path = None
     try:
         path = stage(f"fetch:{M['alias']}", lambda: fetch(M))
         proc = stage(f"serve:{M['alias']}", lambda: serve(path, M))
         res.setdefault("gpu_loaded", {})[M["alias"]] = gpu_mem()
         stage(f"prompts:{M['alias']}", lambda: run_prompts(M, CFG))
-        proc.kill()
-        proc.wait(timeout=60)
-        os.remove(path)                                    # disk for the next model
     except Exception as e:                                 # noqa: BLE001  -- one model failing never stops the next
         say("model failed:", M["alias"], repr(e))
-        subprocess.run("pkill -f 'llama-server -m' || true", shell=True)
+    finally:
+        if proc is not None:
+            stop(proc)
+        subprocess.run("pkill -9 -f '[l]lama-server -m' || true", shell=True)   # nothing of this model survives it
+        if path and os.path.exists(path):
+            os.remove(path)                                # disk for the next model
     save()
 say("done")
