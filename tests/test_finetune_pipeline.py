@@ -35,6 +35,35 @@ def test_questions_take_the_three_forms_people_use():
     assert forms >= {"citizen", "professional", "lookup"}
 
 
+def test_questions_read_as_a_person_asks():
+    from tools.finetune.build_questions import askable, tidy_title
+    assert tidy_title("The The Land Revenue Act, 1967") == "Land Revenue Act, 1967"
+    assert tidy_title("NADIRSHAW EDULJI DINSHAW UNIVERSITY ORDINANCE, 1977") == "Nadirshaw Edulji Dinshaw University " \
+        "Ordinance, 1977"
+    assert tidy_title("PAK-AUSTRIA FACHHOCHSCHULE ACT, 2020.") == "Pak-Austria Fachhochschule Act, 2020"
+    assert tidy_title("CIVIL SERVANTS (AMENDMENT) ACT, PART II") == "Civil Servants (Amendment) Act, Part II"
+    for bad in ("driver (BPS-04)", "All the Under Secretaries/Section Officers in S&GAD, Quetta", "Power to make "
+                "regulations", "If claim established, possession not to be given", "Ordinance to override other laws",
+                "General power to make rules", "Vacancy etc, not to invalidate Acts or proceedings",
+                "Directorate General 432[...] Internal Audit"):
+        assert not askable(bad), bad
+    assert askable("Grounds for eviction") and askable("Punishment for qatl-i-amd")
+
+
+def test_every_drafting_pattern_gets_its_quota_and_some_questions_are_left_open():
+    from tools.finetune.build_questions import patterns_in, pick, question
+    assert patterns_in("Provided that the period shall not be less than seven years, subject to section 5") == \
+        {"proviso", "not_less_than", "subject_to"}
+    assert patterns_in("within thirty days of the order") == {"within_period"}
+    plain = [dict(pid=f"p{i}", patterns=set(), shared=False) for i in range(100)]
+    rare = [dict(pid=f"r{i}", patterns={"deemed"}, shared=True) for i in range(10)]
+    got = pick(plain + rare, 50)                      # the rare pattern sits after 100 plain sections
+    assert len(got) == 50 and sum("deemed" in x["patterns"] for x in got) == 4     # 7% of 50
+    assert sum(x["open"] for x in got) == 4 and all(x["shared"] for x in got if x["open"])
+    assert question("Grounds for eviction", "15", "Rented Premises Act", "p1", open_=True) == \
+        ("What does the law say about grounds for eviction?", "open")
+
+
 def test_candidates_are_sampled_k_times_and_resume_by_question():
     p = dict(qid="tq-1", packet=to_record(_packet()))
     sink = io.StringIO()

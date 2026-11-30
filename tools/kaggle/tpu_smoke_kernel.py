@@ -1,0 +1,250 @@
+# Kaggle TPU v5e-8 kernel (D-208): can Qwen3.8-27B be LoRA-trained on Kaggle's free TPU?
+# Pushed by `tools/kaggle/kg.sh tpupush NAME DATASET tpu_smoke_kernel.py`; DATASET holds train_examples.jsonl
+# (tools/kaggle/tpu_smoke_export.py: the smoke run's 8 replies that passed every production check, real prompts).
+#
+# The T4s failed (D-206): no bf16 (NaN) and too little memory. The TPU has bf16 and 8 x 16 GB, so:
+#   1. environment: torch / torch_xla versions, TPU devices, host RAM, disk;
+#   2. load Qwen/Qwen3.8-27B (pinned) in bf16 on the host, no 4-bit (bitsandbytes is CUDA-only; not needed here);
+#   3. LoRA r=16 on the language model's linear layers, Gated DeltaNet projections included (the DeltaNet layers run
+#      transformers' plain-PyTorch fallback: flash-linear-attention's Triton kernels are GPU-only);
+#   4. move to the TPU one parameter at a time, each sharded over the 8 chips along its first divisible dimension
+#      (SPMD, FSDP-style); the batch of 8 examples is sharded one per chip;
+#   5. every example exactly SEQ tokens (the prompt trimmed in the middle of its evidence, the verified reply kept
+#      whole at the end): no padding; loss on the reply tokens only, logits kept for the reply window alone;
+#   6. loss before, 10 AdamW steps, loss after: the first step's seconds (XLA compile) apart from the rest;
+#      per-chip memory. Finite and falling loss = the TPU can train this model.
+import glob
+import json
+import os
+import subprocess
+import time
+import traceback
+
+os.environ.setdefault("PJRT_DEVICE", "TPU")
+OUT = "/kaggle/working/out"
+os.makedirs(OUT, exist_ok=True)
+LOG = open(os.path.join(OUT, "run.log"), "a")
+MODEL, REV = "Qwen/Qwen3.8-27B", "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+SEQ, KEEP = 4096, 1280          # tokens per example; the reply window the loss reads (replies were 453-1,139 tokens)
+STEPS = 10
+res = {"stages": {}, "seq": SEQ, "keep": KEEP}
+
+
+def say(*a):
+    m = time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a)
+    print(m, flush=True)
+    LOG.write(m + "\n")
+    LOG.flush()
+
+
+def save():
+    json.dump(res, open(os.path.join(OUT, "results.json"), "w"), ensure_ascii=False, indent=1, default=str)
+
+
+def stage(name, fn):
+    t = time.time()
+    try:
+        out = fn()
+        res["stages"][name] = dict(ok=True, seconds=round(time.time() - t, 1))
+        save()
+        return out
+    except Exception as e:                                         # noqa: BLE001
+        res["stages"][name] = dict(ok=False, seconds=round(time.time() - t, 1), error=repr(e)[:1500],
+                                   trace=traceback.format_exc()[-5000:])
+        say("FAILED", name, repr(e)[:400])
+        save()
+        raise
+
+
+def env():
+    import shutil
+    info = {}
+    try:
+        import psutil
+        info["host_ram_gib"] = round(psutil.virtual_memory().total / 2**30, 1)
+    except Exception:                                              # noqa: BLE001
+        info["host_ram_gib"] = None
+    info["disk_free_gib"] = {p: round(shutil.disk_usage(p).free / 2**30, 1) for p in ("/kaggle/tmp", "/kaggle/working",
+                                                                                     "/") if os.path.exists(p)}
+    r = subprocess.run("pip list 2>/dev/null | grep -i -E '^(torch|torch[-_]xla|jax|libtpu|transformers|peft) '",
+                       shell=True, capture_output=True, text=True)
+    info["preinstalled"] = r.stdout.strip().splitlines()
+    res["env"] = info
+    say("env", info)
+
+
+def install():
+    r = subprocess.run("pip install -q -U 'transformers>=5.17' 'peft>=0.21' accelerate 'huggingface_hub>=0.25' "
+                       "2>&1 | tail -n 3", shell=True, capture_output=True, text=True)
+    say(r.stdout[-600:])
+    try:
+        import torch_xla  # noqa: F401
+    except ImportError:
+        import torch
+        v = torch.__version__.split("+")[0]
+        r = subprocess.run(f"pip install -q 'torch_xla[tpu]=={v}' -f https://storage.googleapis.com/libtpu-releases/"
+                           f"index.html 2>&1 | tail -n 3", shell=True, capture_output=True, text=True)
+        say("torch_xla install:", r.stdout[-600:])
+    import importlib.metadata as md
+    res["versions"] = {}
+    for p in ("torch", "torch_xla", "transformers", "peft", "accelerate", "libtpu", "libtpu-nightly"):
+        try:
+            res["versions"][p] = md.version(p)
+        except md.PackageNotFoundError:
+            pass
+
+
+def devices():
+    import torch_xla.runtime as xr
+    xr.use_spmd()
+    n = xr.global_runtime_device_count()
+    res["tpu_devices"] = n
+    say("TPU devices", n)
+    return n
+
+
+def load():
+    import torch
+    import transformers
+    from peft import LoraConfig, get_peft_model
+    from transformers import AutoTokenizer
+    cache = "/kaggle/tmp/hf" if os.path.exists("/kaggle/tmp") else "/root/hf"
+    tok = AutoTokenizer.from_pretrained(MODEL, revision=REV, cache_dir=cache)
+    model = None
+    for cls in (transformers.AutoModelForCausalLM, getattr(transformers, "AutoModelForImageTextToText", None)):
+        if cls is None:
+            continue
+        try:
+            model = cls.from_pretrained(MODEL, revision=REV, cache_dir=cache, torch_dtype=torch.bfloat16,
+                                        low_cpu_mem_usage=True)
+            break
+        except Exception as e:                                     # noqa: BLE001
+            res.setdefault("load_attempts", []).append(f"{cls.__name__}: {repr(e)[:400]}")
+    if model is None:
+        raise RuntimeError("no model class loaded the checkpoint")
+    res["model_class"] = type(model).__name__
+    res["delta_net_backend"] = sorted({type(m).__name__ for m in model.modules() if "Delta" in type(m).__name__ or
+                                       "Linear" in type(m).__name__ and "Attention" in type(m).__name__})
+    names = sorted({n.split(".")[-1] for n, m in model.named_modules()
+                    if isinstance(m, torch.nn.Linear) and not any(v in n for v in ("visual", "vision", "lm_head"))})
+    res["lora_targets"] = names
+    model.gradient_checkpointing_enable()
+    model.enable_input_require_grads()
+    model = get_peft_model(model, LoraConfig(r=16, lora_alpha=16, lora_dropout=0.0, target_modules=names,
+                                             task_type="CAUSAL_LM"))
+    res["trainable_params"] = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    res["total_params"] = sum(p.numel() for p in model.parameters())
+    return model, tok
+
+
+def to_tpu(model, n):
+    import numpy as np
+    import torch_xla.core.xla_model as xm
+    import torch_xla.distributed.spmd as xs
+    mesh = xs.Mesh(np.arange(n), (n, 1), ("fsdp", "model"))
+    dev = xm.xla_device()
+    sharded = replicated = 0
+    for _, p in model.named_parameters():
+        p.data = p.data.to(dev)
+        dim = next((d for d in range(p.dim()) if p.dim() >= 2 and p.shape[d] % n == 0), None)
+        if dim is not None and p.numel() >= 1_000_000:
+            spec = tuple("fsdp" if d == dim else None for d in range(p.dim()))
+            xs.mark_sharding(p, mesh, spec)
+            sharded += 1
+        else:
+            replicated += 1
+        xm.mark_step()
+    for _, b in model.named_buffers():
+        b.data = b.data.to(dev)
+    xm.mark_step()
+    res["params_sharded"], res["params_replicated"] = sharded, replicated
+    return mesh, dev
+
+
+def examples(tok, n):
+    import torch
+    rows = [json.loads(x) for x in open(glob.glob("/kaggle/input/**/train_examples.jsonl", recursive=True)[0],
+                                        encoding="utf-8")]
+    ids, masks = [], []
+    for r in (rows * ((n // len(rows)) + 1))[:n]:
+        prompt = tok.apply_chat_template(r["messages"][:-1], tokenize=False, add_generation_prompt=True,
+                                         enable_thinking=False)
+        p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
+        a_ids = tok(r["messages"][-1]["content"] + (tok.eos_token or ""), add_special_tokens=False)["input_ids"]
+        a_ids = a_ids[:KEEP - 1]
+        room = SEQ - len(a_ids)
+        if len(p_ids) > room:                                      # trim the middle: keep policy head, question tail
+            head, tail = int(room * 0.6), room - int(room * 0.6)
+            p_ids = p_ids[:head] + p_ids[-tail:]
+        x = (p_ids + a_ids)[-SEQ:]
+        if len(x) < SEQ:
+            raise ValueError("an example is shorter than SEQ; padding is not used in this test")
+        m = [0] * (SEQ - len(a_ids)) + [1] * len(a_ids)
+        ids.append(x)
+        masks.append(m)
+    res["examples"] = dict(count=n, reply_tokens=[sum(m) for m in masks])
+    return torch.tensor(ids), torch.tensor(masks)
+
+
+def loss_fn(model, X, M):
+    import torch
+    out = model(input_ids=X, logits_to_keep=KEEP)
+    logits = out.logits[:, :-1, :].float()
+    target = X[:, -KEEP + 1:]
+    mask = M[:, -KEEP + 1:].float()
+    ce = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.shape[-1]), target.reshape(-1),
+                                           reduction="none").reshape(target.shape)
+    return (ce * mask).sum() / mask.sum()
+
+
+def run(model, mesh, dev, X, M):
+    import torch
+    import torch_xla.core.xla_model as xm
+    import torch_xla.distributed.spmd as xs
+    X, M = X.to(dev), M.to(dev)
+    xs.mark_sharding(X, mesh, ("fsdp", None))
+    xs.mark_sharding(M, mesh, ("fsdp", None))
+    model.eval()
+    t = time.time()
+    with torch.no_grad():
+        lb = loss_fn(model, X, M)
+        xm.mark_step()
+        res["loss_before"] = float(lb.cpu())
+    res["eval_seconds_incl_compile"] = round(time.time() - t, 1)
+    say("loss before", res["loss_before"], res["eval_seconds_incl_compile"], "s")
+    save()
+    model.train()
+    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=1e-4)
+    res["steps"] = []
+    for s in range(STEPS):
+        t = time.time()
+        loss = loss_fn(model, X, M)
+        loss.backward()
+        opt.step()
+        opt.zero_grad(set_to_none=True)
+        xm.mark_step()
+        lv = float(loss.detach().cpu())
+        res["steps"].append(dict(step=s + 1, loss=lv, seconds=round(time.time() - t, 1)))
+        say("step", s + 1, lv, round(time.time() - t, 1), "s")
+        save()
+    try:
+        res["tpu_memory"] = xm.get_memory_info(dev)
+    except Exception as e:                                         # noqa: BLE001
+        res["tpu_memory"] = repr(e)[:200]
+    model.eval()
+    with torch.no_grad():
+        la = loss_fn(model, X, M)
+        xm.mark_step()
+        res["loss_after"] = float(la.cpu())
+    say("loss after", res["loss_after"])
+
+
+stage("env", env)
+stage("install", install)
+n = stage("devices", devices)
+model, tok = stage("load", load)
+X, M = stage("examples", lambda: examples(tok, n))
+mesh, dev = stage("to_tpu", lambda: to_tpu(model, n))
+stage("train", lambda: run(model, mesh, dev, X, M))
+save()
+say("done", res.get("loss_before"), "->", res.get("loss_after"))

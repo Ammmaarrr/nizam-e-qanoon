@@ -224,6 +224,17 @@ smokepush)
  "dataset_sources": ["$USER/nizam-$3"], "kernel_sources": [], "competition_sources": []}
 EOF3
   timeout 900 $KG kernels push -p $K --accelerator ${KG_ACCEL:-NvidiaTeslaT4} ;;
+tpupush)
+  # kg.sh tpupush NAME DATASET FILE : a TPU v5e-8 kernel (D-208): tools/kaggle/FILE over private dataset nizam-DATASET.
+  # Output: embedfetch NAME. TPU hours are scarce (owner, 30 Nov: 20 available): every run records why it stopped.
+  K=/mnt/e/nizam-data/embed/kernel-$2; mkdir -p $K
+  cp /mnt/e/Nizam_e_Qanoon/tools/kaggle/$4 $K/$4
+  cat > $K/kernel-metadata.json <<EOF3
+{"id": "$USER/nizam-embed-run-$2", "title": "nizam-embed-run-$2", "code_file": "$4",
+ "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": false, "enable_internet": true,
+ "dataset_sources": ["$USER/nizam-$3"], "kernel_sources": [], "competition_sources": []}
+EOF3
+  timeout 900 $KG kernels push -p $K --accelerator TpuV5E8 ;;
 hydepush)
   # kg.sh hydepush NAME DATASET : HyDE drafts + their 8B document vectors for questions.json of nizam-DATASET
   # (tools/kaggle/hyde_kernel.py, D-175) at KG_REV (the embedding corpus run). Output: embedfetch NAME.

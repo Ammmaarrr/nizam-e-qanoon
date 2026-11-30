@@ -1,0 +1,187 @@
+# Fine-tuning the writer: the plan
+
+Status: proposed 30 Nov 2026 (D-208). The model is `Qwen/Qwen3.8-27B` (D-199, D-201), served in 4-bit, thinking off.
+This plan uses only what has been measured; each figure says where it came from.
+
+## 1. What fine-tuning is for
+
+The writer already answers well on the system's own checks. Base Qwen3.8-27B at Q4_K_M under policy /4 verified 8 of 9
+real answers, with 41 of 41 claims passing (D-205). Fine-tuning targets the failure classes the smoke runs actually
+showed, plus the behaviours the prompt can only request:
+
+| Target | Evidence | Measured by |
+|---|---|---|
+| Never refused at T0 (format, handles, words, quotes) | run 2: 6 of 9 refused at T0; run 3: 1 of 9 | T0 refusals per 100 answers, by code |
+| Quote from the right item | run 3: s.309's words cited as s.311 | `SUPPORT_INVALID` "not in E…" count |
+| Right block for the evidence | run 2: two `interpretation` blocks for statutes | block-kind errors |
+| No law named with its year | run 2: "the Sindh Hindus Marriage Act, 2016" | `FORBIDDEN_CONTENT` count |
+| Short, complete answers | run 2: one reply past 1,500 tokens | tokens per answer, truncations |
+| Ask for the deciding fact; branch on it | the bribery case (D-189/D-190) | `missing_facts` on ambiguous questions |
+| Say what the evidence does not cover | policy rule "own knowledge is not evidence" | `coverage_limit` use where the packet is partial |
+
+Not targets: teaching the model law (the corpus is the evidence, and memorised law goes stale, INV-5), and Urdu (the
+writer works in English; Hy-MT3-7B renders Urdu, D-200).
+
+## 2. Rules the data and the training keep
+
+1. **Train on the task, not on statute text:** packet in, claim graph out.
+2. **Only replies that pass every production check become examples** (rejection sampling; arXiv 2402.04315 found it
+   more efficient and effective than RL for attributable text). The checks are the production path itself:
+   `tools/finetune/grading.py`.
+3. **Never the exam:** no seed inside, beside or above a golden gold unit (sets 1–10). The held-out evaluation set is
+   split by law, not by question.
+4. **No Supreme Court text** (its site says ai-train=no, D-144). Statute packets hold none; any judgment item is
+   checked.
+5. **A lawyer reads a sample before training.**
+6. **The comparison is between what would be served:** tuned 4-bit against base 4-bit. A tuned model ships only if it
+   beats its base (D-187).
+
+## 3. The data
+
+### 3.1 Questions: about 3,000, stratified (built: `tools/finetune/build_questions.py`)
+
+Drawn from released, current sections of Acts, Ordinances, Orders and constitutions, spread by place (fed 40%,
+Punjab 15, Sindh 15, KP 12, Balochistan 8, ICT 4, AJK 4, GB 2). ICT is drawn from federal laws whose title names
+Islamabad, because the corpus holds ICT law as federal. The forms are punishment, plain-language, section lookup and
+open. Built (v2, D-208): 2,965 questions.
+
+**Drafting patterns (built, D-208):** each pattern the policy teaches gets at least 7% of a place's questions, so
+that every rule has examples; the built set has 202–526 per pattern. The counts below are from the released statute
+book (D-202):
+
+| Pattern | Provisions | The example teaches |
+|---|---|---|
+| "subject to" | 35,890 | the rule yields to another |
+| "as may be prescribed" | 25,681 | the detail is in rules; say so |
+| "means" / "includes" | 17,292 / 7,331 | complete vs inclusive definitions |
+| "shall be deemed" | 15,089 | a legal fiction |
+| "notwithstanding" | 14,091 | a conflict block |
+| "within N days/months" | 12,577 | an exact deadline, tagged |
+| "not less than" | 9,377 | a minimum kept |
+| "may extend to" | 8,876 | a maximum ("up to") |
+| "Provided that" | 8,723 | a qualification kept |
+
+**Open questions (built, D-208):** about 10% (294) are deliberately underspecified. Each takes a heading that several
+laws of the place share and asks it without the law, like "punishment for bribery" with both the official and the
+election provisions in the packet. This way `missing_facts` and conditional branches are learnt from real packets.
+
+### 3.2 Packets (built: `build_prompts.py`)
+
+Each question runs through the real `retrieve()`. An abstention is recorded and not trained on: the model learns only
+what production would answer.
+
+### 3.3 Trimming the packet (to build)
+
+Real prompts are 11,900–22,700 tokens (smoke runs). Training at that length costs memory and time. Each verified
+reply says which items it cited, so the training packet keeps:
+- every cited item;
+- a random 30–50% of the rest, as distractors, so the model still learns to choose its evidence;
+- trimmed to fit 8,192 tokens.
+
+Handles are renumbered for the trimmed packet, and the reply's handles are rewritten to match. The rewritten pair
+must pass T0 again before it is kept.
+
+### 3.4 Candidates (built: `generate_candidates.py`)
+
+K = 2 to 4 per prompt (one at temperature 0, the rest at 0.7, for diversity), through the production adapter with
+thinking off.
+
+### 3.5 Selection (built: `select_examples.py`)
+
+Per prompt: the best verified reply (more verified claims and quotes, every qualification kept, then the shorter).
+Near-identical replies are deduplicated. The DPO pairs (a verified reply against a failure, with its reason) are kept
+for the optional second round.
+
+**Expected yield:** the smoke runs verified 8 of 9 under policy /4, so about 1,500–1,800 examples from about 2,000
+packets. This is an estimate; the pilot measures it.
+
+### 3.6 Lawyer review (people)
+
+200 random examples plus 100 high-risk ones (liberty, deadline, custody, eviction). Acceptance: at least 97% of claims
+faithful to their section (docs/05 §1.1). Below that, the policy or checks are fixed and the batch regenerated, never
+trained as it stands.
+
+## 4. Training
+
+- **4-bit:** the served model is 4-bit (Q4_K_M; the smoke runs used it). Training is not 4-bit:
+  - on the TPU, 4-bit training (QLoRA) cannot run, because bitsandbytes is CUDA-only;
+  - it is not needed: the TPU's 128 GB holds the 16-bit model.
+
+  So: bf16 LoRA, merge, then quantise to Q4_K_M for serving. The evaluation compares the 4-bit models (§5), so any
+  quantisation loss is measured, not assumed.
+- **Where:** the Kaggle TPU v5e-8 if the TPU smoke test passes (D-208), otherwise one rented bf16 GPU of 48 GB or
+  more (D-206).
+- **Configuration (first run):**
+  - LoRA r=32, alpha 32, dropout 0.05, on every language-model linear layer including the Gated DeltaNet
+    projections;
+  - learning rate 1e-4, cosine, 3% warmup; 2 epochs; batch 8 (one per TPU chip);
+  - sequences up to 8,192 tokens (§3.3); loss on the reply tokens only;
+  - a checkpoint every half epoch.
+- **Budget:**
+  - Steps = examples × epochs ÷ 8, so 1,700 × 2 ÷ 8 ≈ 425 steps.
+  - Time = steps × seconds per step, from the TPU smoke test (§7).
+  - Kaggle TPU sessions are reported capped at about 9 hours (third-party sources), so training resumes from
+    checkpoints across sessions.
+
+## 5. Evaluation
+
+| Set | What | Used for |
+|---|---|---|
+| Held-out training-style questions | 10% of packets, split by law, never trained on | choosing the checkpoint |
+| Golden dev questions (through `retrieve()`) | the project's dev split | the base-vs-tuned decision |
+| Golden test questions | scored once | the reported figure |
+| Lawyer-labelled oracle set | when built | support precision (target 0.97), Urdu parity via Hy-MT3 |
+
+Measured for base 4-bit and tuned 4-bit, on the same llama.cpp server (Kaggle T4 or the rented GPU):
+- verified answers per 100;
+- T0 refusals by code;
+- claims passing;
+- quotes per claim;
+- tokens per answer;
+- seconds per answer.
+
+**Ship rule:** tuned beats base on verified answers, with no failure class worse, then test once. Otherwise the
+LoRA is not shipped, and the reason is recorded.
+
+## 6. Compute
+
+| Work | Where | Cost (measured or estimated) |
+|---|---|---|
+| Questions, packets, selection | laptop | packets ~3–10 s each on the CPU; ~2,000 ≈ several hours |
+| Candidates, pilot (200 prompts × 2) | Kaggle T4, free | ~2 min per answer measured (12–23k-token prompts); about 13 GPU hours |
+| Candidates, full (~2,000 × 2) | rented GPU, or Kaggle T4 over weeks | ~130 T4 hours at the measured rate (less with trimmed packets) |
+| Training | Kaggle TPU (20 h available, owner) or a rented GPU | from the TPU smoke test's seconds per step |
+| Evaluation | Kaggle T4 | ~2 min per answer per model |
+
+Candidate generation stays on GPUs. The fast serving engines lack TPU kernels for Gated DeltaNet (vLLM forum), and
+generating with plain PyTorch on XLA recompiles per length.
+
+## 7. Decision points
+
+1. **TPU smoke test (D-208):** loss finite and falling, and seconds per step. Pass: train on the TPU. Fail: rent one
+   48 GB+ bf16 GPU for training.
+2. **Pilot:** 200 prompts → yield, failure classes, and the lawyer's first 50. Adjust the policy and checks before
+   scaling.
+3. **Full data:** about 2,000 prompts → about 1,700 examples → lawyer review (§3.6).
+4. **Train → evaluate (§5) → ship or not.**
+5. **Optional DPO round** on the saved pairs, only if §5 shows the SFT model still makes a measurable class of
+   errors.
+
+## 8. Risks
+
+| Risk | Mitigation |
+|---|---|
+| XLA cannot compile the DeltaNet fallback, or is too slow | the TPU smoke test decides before any data is spent; fall back to a rented GPU |
+| Overfitting to one answer shape | stratified questions, distractor-trimmed packets, held-out laws, 2 epochs |
+| Quantisation erases the gains | evaluate the tuned 4-bit, not the bf16 |
+| Training data teaches a wrong reading | only verified replies; the lawyer gate at 97% |
+| Leakage into the exam | gold-unit exclusion; split by law; test once |
+| The model forgets general instruction following | small LoRA, 2 epochs, evaluation on laws it never saw |
+| Session caps interrupt training | checkpoints every half epoch; resumable |
+
+## 9. Where things are
+
+- Pipeline: `tools/finetune/` (D-207).
+- Smoke tools: `tools/kaggle/` (D-203–D-208).
+- Decisions: D-187, D-199–D-208.
+- Results: `evals/results/` and `<CORPUS_ROOT>/finetune/`.

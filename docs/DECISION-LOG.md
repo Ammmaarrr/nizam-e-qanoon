@@ -1172,6 +1172,53 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-208 · 2026-11-30 · The fine-tuning plan: bf16 LoRA on the TPU, served as Q4_K_M; questions v2 stratified by drafting pattern
+Area: L4 fine-tuning (D-187, D-206, D-207; docs/10) · Status: standing
+- **Decision:** `docs/FINETUNE-PLAN.md` is the plan for fine-tuning the writer (Qwen3.8-27B). Its targets come from
+  the failures the smoke runs measured (D-203–D-205): T0 refusals, a quote from the wrong item, the wrong block kind,
+  a law named with its year, over-long replies. Two behaviours the prompt can only ask for are also targets: asking
+  for the deciding fact, and saying what the evidence does not cover. Teaching the model law is not a target.
+- **4-bit (owner):** the served writer is 4-bit (Q4_K_M, as in the smoke runs). Training is not 4-bit:
+  - QLoRA cannot run on the TPU, because bitsandbytes is CUDA-only;
+  - it is not needed, because the v5e-8's 8 × 16 GB holds the bf16 model.
+
+  So: **bf16 LoRA, merge, quantise to Q4_K_M**. The evaluation compares tuned 4-bit with base 4-bit on the same
+  llama.cpp server, so any quantisation loss is measured. A tuned model ships only if it beats its base on verified
+  answers with no failure class worse (D-187).
+- **Where:** the Kaggle TPU v5e-8 (20 hours available, owner) if the TPU smoke test passes; otherwise one rented bf16
+  GPU of 48 GB or more (D-206).
+  - `kg.sh tpupush NAME DATASET FILE` pushes a kernel with `--accelerator TpuV5E8`.
+  - `tools/kaggle/tpu_smoke_kernel.py` loads the model in bf16 under SPMD, puts LoRA r=16 on every text linear
+    layer, and shards each parameter on its first dimension divisible by 8. It trains 10 AdamW steps on 8 verified
+    run-3 replies (dataset `tpusmoke-20261130`, private, made by `tpu_smoke_export.py`), on 4,096-token sequences
+    with reply-only loss, and reports loss before and after, compile time, seconds per step and memory per chip.
+  - The Gated DeltaNet layers run transformers' torch fallback (the fla kernels are GPU-only). Whether XLA compiles
+    that fallback, and how fast it runs, is what the smoke test decides.
+  - Candidate generation stays on GPUs: no TPU serving kernels for Gated DeltaNet.
+- **Questions v2** (`build_questions.py`; FINETUNE-PLAN §3.1):
+  - **Acts, Ordinances, Orders and constitutions only.** Rules, regulations, notifications and SROs gave service
+    posts and form headings ("driver (BPS-04)", "Section Officers in S&GAD").
+  - **ICT:** the corpus has no ICT jurisdiction of its own (ICT laws are federal), so ICT is drawn from federal laws
+    whose title names Islamabad. ICT had 0 questions before; it now has 120.
+  - **Each drafting pattern the policy teaches gets at least 7% of a place's questions** before the plain fill. The
+    patterns are "subject to", "as may be prescribed", "means", "includes", "shall be deemed", "notwithstanding",
+    "within N days/months/years", "not (be) less than", "may extend to" and "Provided that". They are read from the
+    section's current words with its sub-sections and provisos.
+  - **About 10% are deliberately open:** a heading that several laws of the place share, asked without its law, so
+    that `missing_facts` and conditional branches are learnt from real packets.
+  - **Headings nobody asks** are skipped: general rule-making powers, "not to invalidate" clauses, "amendment of …",
+    headings that are posts or office lists, mostly-capital headings, and headings with an amendment marker left in.
+  - **Titles are written as people write them:** the doubled leading "The" is removed, all-capital titles are put
+    in title case (roman numerals and bracketed short forms stay in capitals), the portal's "Baln" is spelt out, and
+    "(… website … dated …)" notes are dropped.
+  - Result: **2,965 questions**: citizen 1,324, professional 1,010, open 294, lookup 278, punishment 59. By place:
+    fed 1,200, Punjab 450, Sindh 450, KP 360, Balochistan 240, ICT 120, AJK 120, GB 25. Each pattern appears in
+    202–526 questions; 82 seeds were excluded as near gold.
+- **Tests:** `tests/test_finetune_pipeline.py`, now 8 cases. New: titles and headings read as a person asks; every
+  pattern gets its quota even when it sits behind 100 plain sections; open questions only from shared headings.
+- Where: docs/FINETUNE-PLAN.md; tools/finetune/build_questions.py; tools/kaggle/{tpu_smoke_kernel,tpu_smoke_export}.py,
+  tools/kaggle/kg.sh (`tpupush`); tests/test_finetune_pipeline.py; CLAUDE.md (documents table).
+
 ### D-207 · 2026-11-30 · The writer's training-data pipeline: corpus questions, real packets, rejection sampling by the production checks
 Area: L4 fine-tuning (D-187, D-206; docs/10) · Status: standing
 - **Decision:** `tools/finetune/` builds the training data in four stages. Rejection sampling: only replies that pass
