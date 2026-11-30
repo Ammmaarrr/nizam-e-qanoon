@@ -21,6 +21,17 @@ from nizam.generation.packet import from_record  # noqa: E402
 from tools.finetune.grading import grade  # noqa: E402
 
 
+def unfence(text: str) -> str:
+    """a model run without the schema grammar ("grammar": false) may wrap its JSON in a ```json fence; the fence is
+    removed before grading so the comparison judges the answer, not the wrapping. A grammar-bound reply has none."""
+    t = text.strip()
+    if t.startswith("```"):
+        t = t.split("\n", 1)[1] if "\n" in t else ""
+        if t.rstrip().endswith("```"):
+            t = t.rstrip()[:-3]
+    return t if t != text.strip() else text
+
+
 def main() -> int:
     prompts_dir, results = Path(sys.argv[1]), Path(sys.argv[2])
     from nizam.generation.render import DatabaseReader
@@ -43,7 +54,8 @@ def main() -> int:
                 detail.append(dict(model=alias, request_id=r["request_id"], outcome="NO_REPLY", reason=r["error"][:200]))
                 continue
             answered += 1
-            g = grade(from_record(p["packet"]), r["request_id"], r.get("text") or "", r.get("finish") or "stop", reader)
+            g = grade(from_record(p["packet"]), r["request_id"], unfence(r.get("text") or ""), r.get("finish") or "stop",
+                      reader)
             verified += g.verified
             clean += g.clean
             claims += g.claims

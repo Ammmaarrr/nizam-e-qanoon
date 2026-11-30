@@ -1172,6 +1172,26 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-217 · 2026-11-30 · Legal LLMs on all 39 prompts: the writer 33, gpt-oss-20B 1, Saul-7B 0; SaulLM-54B rerun without grammar
+Area: models, evaluation (D-212, D-214, D-215; register C4) · Status: standing
+- **`legalcmp4`** (Kaggle 2× T4, after the D-214 guards; every reply's model checked against its alias). The prompts
+  are the 39 that gpt-oss-20B Indian-legal answered in `legalcmp2`, graded by the production checks.
+  - **Qwen3.8-27B:** 33 verified, 26 clean, 178 of 185 claims. The smoke 9: 9 verified, 8 clean.
+  - Qwen's failures: 4 wrote a law's year or a section number into a claim (T0, INV-1), 1 quoted words not in the
+    law, 1 was incomplete. These are the fine-tuning targets.
+  - **Saul-7B-Instruct: 0 of 39.** The prompts run 11,383–27,314 tokens. Saul-7B is Mistral-7B v0.1, with a 4,096
+    sliding window (its config.json). Under the schema grammar it wrote digit runs (13) or claims with empty support.
+- **SaulLM-54B was not measured.**
+  - llama.cpp could not initialise the schema grammar for the mradermacher Q3_K_M GGUF; it also warned "token pieces
+    do not match the text". All 39 requests were rejected (HTTP 400) before generation.
+  - Rerun as `legalcmp5`. The kernel's per-model `"grammar": false` sends no `response_format`; the schema stays in
+    the system prompt, unenforced. `model_compare_grade.py` removes a ```json fence before grading (`unfence`). A
+    grammar-bound reply has none, so earlier grades are unchanged.
+- **C4 stands:** the writer stays. SaulLM-54B's result will be added when `legalcmp5` finishes.
+- Where:
+  - tools/kaggle/gen_smoke_kernel.py (`grammar`), tools/kaggle/model_compare_grade.py (`unfence`);
+  - docs/MODEL-EVALUATIONS.md §7.3, C4, §9; evals/results/modelcmp-legalcmp4-2026-11-30.json.
+
 ### D-216 · 2026-11-30 · Test (a): the writer reads Urdu questions as well as English; T0's apostrophe defect and prompt timings fixed
 Area: generation, models, evaluation (D-190, D-204, D-215; register C1) · Status: standing
 - **Test (a)** (`urduwriter`, Kaggle 2× T4, Qwen3.8-27B Q4_K_M, thinking off, greedy):

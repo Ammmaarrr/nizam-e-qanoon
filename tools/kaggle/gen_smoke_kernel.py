@@ -185,9 +185,12 @@ def run_prompts(m, cfg):
             body = {"model": m["alias"], "messages": as_messages(p["messages"], m.get("merge_system")),
                     "max_tokens": 2000,
                     "temperature": 0.0 if j == 0 else temp, "seed": j,
-                    "response_format": {"type": "json_schema",
-                                        "json_schema": {"name": "draft", "schema": p["json_schema"], "strict": True}},
                     "chat_template_kwargs": {"enable_thinking": False}}
+            # "grammar": false (legalcmp4: SaulLM-54B's GGUF could not build the schema's grammar, every request 400):
+            # the schema stays in the system prompt, unenforced; the reply is graded by the same checks
+            if m.get("grammar", True):
+                body["response_format"] = {"type": "json_schema",
+                                           "json_schema": {"name": "draft", "schema": p["json_schema"], "strict": True}}
             t = time.time()
             try:
                 d = post(body, port=m.get("port"))

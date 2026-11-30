@@ -31,7 +31,7 @@ Each row is a change the evidence calls for, kept here until it is applied. When
 | C1 | **Urdu helper: none by default.** A helper is added only if a test shows the writer needs one. If one is needed: GemmaX2-28-9B (check the Gemma licence) or Gemma-4-E4B (Apache-2.0); never Hy-MT3-7B | §8: for search, no helper was best (.774, against at most .710 from any translator); Hy-MT3 ranked last and misread *zamanat* (bail). Two jobs are untested: (a) whether Qwen3.8 answers an Urdu or Roman Urdu question as well as its English meaning, on the same evidence (31 dev questions, graded by the production checks); (b) Qwen3.8's own Urdu answers against a helper's, read by a native reader | D-200 (superseded in part); docs/FINETUNE-PLAN.md §1, §5 | **default decided (none). Test (a) done (§8.1, D-216): asked in Urdu, 8 of 12 verified, the same as in English, so the writer needs no helper to read; the rerun with faithful translations is running. Test (b) open** |
 | C2 | **Search Urdu questions as written; translation never feeds retrieval** | §8: no translator beat the question as asked (best .710 against .774 r@50, CPU profile) | docs/05 §8.3; docs/04 query understanding; the helper's integration: it serves the writer and the Urdu rendering only | **decided; apply when the helper is built** |
 | C3 | **If a model checker (T2) returns: ModernBERT-large-zeroshot-v2.0 replaces mDeBERTa**, exported and checked (int8 against fp32, as D-196 did) and calibrated on lawyer-labelled claims | §4: AUROC .856 against .720, accuracy .819 against .627, on 164 of our claims | `nizam/inference/nli.py` (bundle), `nizam/generation/t2_calibration.json`, `tools/nli_quantize.py`, D-196 (superseded in part) | **conditional: T2 stays off (D-201, D-211)** |
-| C4 | **Keep Qwen3.8-27B as the writer against legal LLMs** | §7: on the same 9 questions, Qwen verified 9 of 9 and gpt-oss-20B Indian-legal 0 of 9; the legal model answered from memory, wrote citations and stated the wrong law on eviction | no change | **confirmed; Saul-7B and SaulLM-54B pending (`legalcmp4`)** |
+| C4 | **Keep Qwen3.8-27B as the writer against legal LLMs** | §7: on the same 9 questions, Qwen verified 9 of 9 and gpt-oss-20B Indian-legal 0 of 9; the legal model answered from memory, wrote citations and stated the wrong law on eviction | no change | **confirmed on 39 prompts (§7.3, D-217): Qwen 33 verified, gpt-oss-20B 1, Saul-7B 0 (cannot read a 20k-token prompt); SaulLM-54B rerun without grammar (`legalcmp5`) running** |
 | C5 | **Look at retrieval for general questions where a community's personal law outranks the general law** | §3 and D-211: "minimum age of marriage for a girl in Sindh" retrieved the Sindh Hindus Marriage Act first, and the writer applied it to everyone | L3 ranking (docs/04); the D-211 scope rule already keeps such answers out of training | **to investigate** |
 | C8 | **The CPU gate answers almost no Urdu question as asked** | 30 Nov (`tools/kaggle/urdu_writer_export.py`): of the dev split's 31 Urdu questions, the CPU profile's gate passed **3** as asked, against **12** for their English meanings. Searching Urdu finds the law (r@50 .774) but the gate does not trust it | L3 gate calibration for Urdu (docs/04 §8; D-102, D-175); the GPU profile is to be measured the same way | **to investigate** |
 | C6 | Writer, 24–31B: keep or replace Qwen3.8-27B | `writercmp3` (Gemma-4-31B, Qwen3.6-27B, Mistral-Small-24B) on 39 prompts | — | **pending: running** |
@@ -270,8 +270,8 @@ Over all 39 prompts, gpt-oss-20B Indian-legal verified **1 of 39**:
 - 23 were incomplete;
 - 1 was cut off, and 1 quoted words not in its source.
 
-Its replies were short: a median of 125 output tokens, against about 900 for Qwen. Qwen3.8-27B's own 39-prompt run is
-in `legalcmp4`, pending.
+Its replies were short: a median of 125 output tokens, against about 900 for Qwen. Qwen3.8-27B verified 33 of the
+same 39 (§7.3).
 
 ### 7.2 How the legal model answered, question by question (gpt-oss-20B vs ours)
 
@@ -300,6 +300,34 @@ Read from the graded replies (`evals/results/modelcmp-legalcmp{1,2}-2026-11-30.j
 
 **Withdrawn:** a first "Saul-7B" result (9 answered, 8 verified) was Qwen answering from a server left running
 (D-214). Saul-7B and SaulLM-54B are being rerun.
+
+### 7.3 All 39 prompts (`legalcmp4`, D-217)
+
+Kaggle 2× T4, account 2, after the D-214 fixes. Every reply was confirmed to come from the model named. The prompts
+are the same 39 that gpt-oss-20B answered in `legalcmp2`.
+
+| model | verified | clean (D-211) | claims passing | why answers failed | median output tokens |
+|---|---|---|---|---|---|
+| **Qwen3.8-27B (ours)** | **33 / 39** | **26 / 39** | 178 / 185 | 4 wrote a law's year or a section number (T0); 1 quoted words not in the law; 1 had no verified rule claim | 907 |
+| gpt-oss-20B Indian-legal (`legalcmp2`) | 1 / 39 | 1 / 39 | 26 / 29 | 13 wrote from memory (T0); 23 incomplete; 1 cut off; 1 bad quote | 125 |
+| Saul-7B-Instruct | **0 / 39** | 0 | 7 / 7 | 30 had claims with no support; 7 incomplete; 1 forbidden content; 1 cut off | 856 |
+| SaulLM-54B-Instruct | — | — | — | **not run:** the server could not build the answer schema's grammar for this GGUF, so all 39 requests were rejected (HTTP 400) before generation. Rerun without the grammar: `legalcmp5`, running | — |
+
+- **Qwen3.8-27B** repeats its smoke result on the 9 smoke questions (9 verified, 8 clean).
+  - On the 30 training-style packets it verified 24.
+  - Of its 7 verified answers that are not clean, 6 carry one claim the renderer or T1 rejected, and 1 is the Sindh
+    Hindus Marriage Act answer (C5).
+  - Its failures are the fine-tuning targets: writing a law's year ("Ordinance, 1971") or "section 2" into a claim,
+    where the renderer should print them.
+- **Saul-7B cannot read our prompts.**
+  - The prompts run from 11,383 to 27,314 tokens (median 21,187). Saul-7B is Mistral-7B v0.1, with a sliding
+    attention window of 4,096 tokens (its config, read 30 Nov).
+  - Under the schema grammar it filled the JSON with noise: 13 of 39 replies are runs of digits ("4, 4, 4, …"), and
+    the rest are claims with empty support.
+  - This is the model's design, not our checks: it was built for short legal passages, not a 20,000-token packet.
+- **Conclusion for C4:** two legal LLMs measured on the same 39 prompts verified 1 and 0, against 33 for the writer.
+  SaulLM-54B is the last one.
+- Results: `evals/results/modelcmp-legalcmp4-2026-11-30.json`.
 
 ## 8. Urdu helper: first measurements (D-213)
 
@@ -394,6 +422,8 @@ retrieval, same cases):
 | evening | `writercmp2`: Gemma-4-31B, Qwen3.6-27B, Mistral-24B | 2 | All three servers started, but the run checked the **old port 8080**, so every model stopped at "connection refused" before answering; nothing wrong was recorded. Fixed; rerun as `writercmp3`. |
 | 21:03–22:40 | `urduwriter`: test (a), Qwen3.8 on 12 Urdu cases, 24 prompts | main | Valid. 8 of 12 verified asked in Urdu, against 6 for the English label; 8 and 8 once T0's apostrophe defect was fixed (D-216, §8.1). |
 | 23:00 | `urdutr`: the same 12 cases asked in a faithful English translation, same packets | main | Running. |
+| to 23:05 | `legalcmp4`: Qwen3.8, Saul-7B, SaulLM-54B on the 39 prompts | 2 | Valid for Qwen (33/39) and Saul-7B (0/39). SaulLM-54B: llama.cpp could not build the schema grammar for its GGUF ("token pieces do not match the text"), all 39 HTTP 400. |
+| 23:09 | `legalcmp5`: SaulLM-54B alone, schema in the prompt, no grammar (`"grammar": false`); a ```json fence is removed before grading | 2 | Running. |
 | evening | queued jobs on main, 3 and 4 | — | Several jobs sat queued for hours with quota available. Deleting and re-pushing freed some. Kaggle gives no reason for a queued job, and in practice only account 2 ran two GPU jobs at once. |
 
 **Pending:**
