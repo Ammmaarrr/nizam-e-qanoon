@@ -146,6 +146,8 @@ def test_text_that_is_not_one_json_object_is_refused_without_repair(raw):
     "Read more at https://pakistancode.gov.pk.",
     "The provision says \"any gratification whatever other than legal remuneration\".",
     "The provision says ‘any gratification whatever other than remuneration’ in its text.",
+    "The provision says 'any gratification whatever other than remuneration' in its text.",
+    "The widow's share is stated as 'the same share as a son of the deceased' in the Act.",
     "This is <b>important</b>.",
     "This is **important**.",
     "Order XXXIX of the Code governs injunctions.",
@@ -171,6 +173,10 @@ def test_a_claim_that_writes_a_citation_url_date_quote_or_treatment_is_refused(t
     "The offence is complete within 30 days of the demand.",
     "The term 'legal remuneration' includes what the employer permits.",        # D-204: a defined term, not a quote
     "A “public servant” includes an employee of a corporation.",
+    # D-216: possessives are not quotation marks (test (a): both replies were refused as quotations)
+    "A woman's property complaint under the Punjab Enforcement of Women's Property Rights Act goes to the Ombudsperson.",
+    "A Hindu widow's share is the same as a son's share, subject to the limited interest called a Hindu woman's estate.",
+    "The parties' rights under the agreement continue until the landlord's notice expires.",
 ])
 def test_ordinary_legal_wording_is_not_mistaken_for_a_citation(text):
     d = _reply()
@@ -218,6 +224,16 @@ def test_the_prompt_is_policy_then_data_and_the_same_bytes_on_replay():
     order = [user.index(k) for k in ("TASK:", "EVIDENCE MANIFEST:", "EVIDENCE:", "FINDINGS:", "QUESTION:")]
     assert order == sorted(order)
     assert f"<<DATA {a.nonce} E1>>" in user and f"<<END {a.nonce} QUESTION>>" in user
+
+
+def test_timings_do_not_reach_the_prompt():
+    """D-216: the same evidence assembled twice took 716 ms and 8,823 ms; the prompt is the same bytes either way"""
+    from dataclasses import replace
+    fast = replace(_packet(), coverage={"budget_chars": 50000, "assembly_ms": 716.2, "timings_ms": {"units": 71.8}})
+    slow = replace(_packet(), coverage={"budget_chars": 50000, "assembly_ms": 8822.6, "timings_ms": {"units": 76.2}})
+    a, b = compile_prompt(_req(fast)), compile_prompt(_req(slow))
+    assert a.messages == b.messages and a.sha256 == b.sha256
+    assert "assembly_ms" not in a.messages[1]["content"] and '"budget_chars": 50000' in a.messages[1]["content"]
 
 
 def test_injected_instructions_stay_inside_their_data_block():

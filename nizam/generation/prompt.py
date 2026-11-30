@@ -12,7 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from nizam.generation.contracts import GenerationRequest, output_schema
 from nizam.generation.packet import EvidencePacket
@@ -150,8 +150,17 @@ def model_facts(facts: tuple) -> str:
     return "; ".join(f"{k}: {clean(str(v))}" for k, v in facts if k in MODEL_FACTS)
 
 
+def _model_coverage(coverage: dict | None) -> dict:
+    """the coverage findings the model reads. D-216: wall-clock timings (assembly_ms, timings_ms) say nothing about
+    the law and differ on every run of the same evidence, so they reach neither the prompt nor its delimiter"""
+    return {k: v for k, v in (coverage or {}).items()
+            if isinstance(v, (str, int, float, bool, list)) and not k.endswith("_ms")}
+
+
 def _nonce(packet: EvidencePacket) -> str:
-    return hashlib.sha256(("delimiter:" + packet.digest()).encode()).hexdigest()[:16]
+    # the packet's digest (INV-3) keeps everything it holds; the delimiter is derived from what the prompt shows
+    return hashlib.sha256(("delimiter:" + replace(packet, coverage=_model_coverage(packet.coverage)).digest())
+                          .encode()).hexdigest()[:16]
 
 
 def compile_prompt(req: GenerationRequest) -> PromptArtifact:
@@ -174,7 +183,7 @@ def compile_prompt(req: GenerationRequest) -> PromptArtifact:
     findings = dict(
         conflicts=[dict(prevails=p.handle_of(c["prevails"]), over=p.handle_of(c["over"]), kind=c.get("kind"))
                    for c in p.conflicts],
-        coverage={k: v for k, v in (p.coverage or {}).items() if isinstance(v, (str, int, float, bool, list))},
+        coverage=_model_coverage(p.coverage),
         precedent_coverage=list(p.precedent_coverage))
     schema = output_schema(p.handles)
     system = (f"{POLICY}\nOutput schema ({req.schema_version}):\n"

@@ -1172,6 +1172,39 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-216 · 2026-11-30 · Test (a): the writer reads Urdu questions as well as English; T0's apostrophe defect and prompt timings fixed
+Area: generation, models, evaluation (D-190, D-204, D-215; register C1) · Status: standing
+- **Test (a)** (`urduwriter`, Kaggle 2× T4, Qwen3.8-27B Q4_K_M, thinking off, greedy):
+  - The dev split's 31 Urdu questions were each retrieved once, using the English meaning, on the CPU profile. 12
+    passed the gate.
+  - On each packet the writer answered the question as asked (7 Urdu script, 5 Roman Urdu) and its English
+    `intendedMeaning`. Only the question differed; the answers were graded by the production checks.
+  - Verified: **8 of 12 in Urdu, 8 of 12 in English**; clean 7 and 7. Each form alone verified 2 cases.
+  - The failures are quote errors (a quoted phrase not in the law) in both languages.
+  - **C1:** the writer needs no helper to read the question. The default stays "no helper" (D-215, C1 revised).
+  - Limits:
+    - 12 cases;
+    - the English side is a topic label, not a question. A rerun with the author's faithful translations on the same
+      packets (`urdutr`) is running;
+    - test (b), Qwen's own Urdu answers read by a native reader, is open.
+- **T0 quotation defect, found in grading.**
+  - Two English answers were refused as quotations. The pattern opened a "quotation" at the apostrophe of "Women's"
+    and closed it at the next one ("'s property complaint under the Punjab Enforcement of Women'").
+  - Now a straight or curly single mark opens a quotation only after a non-word character, and closes one only
+    before a non-word character. A real quotation in single marks is still refused (tests).
+  - Before the fix test (a) read 8 against 6. Regrading `legalcmp1` and `legalcmp2` changed nothing.
+- **Prompt timings.**
+  - The same evidence, assembled twice, gave different prompt bytes: the FINDINGS line carried `assembly_ms`, and the
+    delimiter nonce is derived from the packet digest, which held the timings.
+  - Keys ending `_ms` no longer reach the prompt or its nonce. The packet digest (INV-3) still holds everything the
+    packet held.
+  - Now the same evidence compiles to the same prompt, which lets a rerun prove its packets identical (24 of 24).
+- Where:
+  - nizam/generation/t0.py (`quotation`); nizam/generation/prompt.py (`_model_coverage`, `_nonce`);
+    tests/test_generation_g0.py;
+  - tools/kaggle/urdu_writer_export.py (`--translations`), tools/kaggle/urdu_writer_translations.json;
+  - docs/MODEL-EVALUATIONS.md §8.1 and C1; evals/results/urdu-writer-test-a-2026-11-30.json.
+
 ### D-215 · 2026-11-30 · Benchmark results so far: legal LLMs below the writer; the Urdu helper and the claim checker each lose to a rival
 Area: models, evaluation (D-196, D-200, D-201, D-211, D-213) · Status: standing; the changes are registered in
 docs/MODEL-EVALUATIONS.md ("Changes to make" C1–C7) and applied when each component is built

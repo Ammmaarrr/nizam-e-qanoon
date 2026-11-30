@@ -33,11 +33,17 @@ from nizam.storage.lexical import Filters  # noqa: E402
 
 
 def main() -> int:
-    """urdu_writer_export.py OUT [--retrieve-with asked|english]. 'asked' (default) is production; 'english' fetches
-    the evidence with the English meaning, so the test isolates the writer's reading of the question: on 30 Nov the
-    CPU gate passed only 3 of the 31 Urdu questions as asked"""
+    """urdu_writer_export.py OUT [--retrieve-with asked|english] [--translations FILE]. 'asked' (default) is
+    production; 'english' fetches the evidence with the English meaning, so the test isolates the writer's reading of
+    the question: on 30 Nov the CPU gate passed only 3 of the 31 Urdu questions as asked.
+    --translations (D-216): a third prompt per case, "t-<case>", asks the author's faithful English translation on the
+    same packet (urdu_writer_translations.json), since intendedMeaning is a topic label, not a question"""
     out = Path(sys.argv[1])
-    via = sys.argv[3] if len(sys.argv) > 3 and sys.argv[2] == "--retrieve-with" else "asked"
+    args = sys.argv[2:]
+    via = args[args.index("--retrieve-with") + 1] if "--retrieve-with" in args else "asked"
+    tr = {}
+    if "--translations" in args:
+        tr = json.loads(Path(args[args.index("--translations") + 1]).read_text(encoding="utf-8"))
     out.mkdir(parents=True, exist_ok=True)
     rows, abst = [], []
     for d, _ in cases("dev"):
@@ -56,7 +62,8 @@ def main() -> int:
             abst.append(dict(case=cid, code=getattr(ctx, "code", "no English meaning")))
             continue
         packet = from_grounding(ctx)
-        for tag, q in (("u", asked), ("e", english)):
+        forms = [("u", asked), ("e", english)] + ([("t", tr[cid])] if cid in tr else [])
+        for tag, q in forms:
             p = replace(packet, question=q)
             pr = compile_prompt(GenerationRequest(request_id=f"{tag}-{cid}", task="legal_answer", packet=p))
             rows.append(dict(request_id=f"{tag}-{cid}", question=q, script=d["question"].get("script"),
@@ -65,7 +72,8 @@ def main() -> int:
         print(cid, d["question"].get("script"), "->", len(packet.items), "items", flush=True)
     (out / "prompts.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
     (out / "abstained.json").write_text(json.dumps(abst, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps(dict(retrieved_with=via, cases=len(rows) // 2, prompts=len(rows), abstained=len(abst))))
+    print(json.dumps(dict(retrieved_with=via, cases=sum(r["request_id"].startswith("u-") for r in rows),
+                          prompts=len(rows), abstained=len(abst))))
     return 0
 
 

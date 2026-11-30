@@ -1,0 +1,15 @@
+{
+  "_note": "D-216, register C1 test (a) rerun: a faithful English translation of each dev Urdu question that test (a) answered, written by the author (not a native reviewer). The golden set's intendedMeaning is a topic label ('Disability and employment (Urdu variant of S10-C08)'), not a question; the English twin cases are half in the test split and name other places. Nothing is added or dropped: no place, party or detail the Urdu does not state.",
+  "S1-U02": "When can bail be granted in a non-bailable offence?",
+  "S1-U03": "On what grounds can a landlord in Punjab get a tenant to vacate a house?",
+  "S10-U01": "Is there a ban on plastic shopping bags in Peshawar?",
+  "S10-U02": "Can a company in Islamabad refuse to give me a job because of my disability?",
+  "S2-U02": "After an arrest, how long can the police keep someone without producing them before a magistrate?",
+  "S2-U03": "The husband does not pay for the household expenses. What can the wife do?",
+  "S2-U04": "Someone has forcibly taken possession of my empty plot. Is this a crime?",
+  "S3-U03": "Is education for children free and compulsory in Sindh?",
+  "S3-U05": "In Azad Kashmir, within how many days can an appeal be made against a Rent Controller's decision?",
+  "S5-U01": "My brothers in Lahore are not giving me my share in my father's house. Apart from a court, where can I complain?",
+  "S7-U02": "My brothers fraudulently deprived me of my share of my father's property. Is this a crime?",
+  "S9-U01": "A man in Lahore lends money to people on interest. Is this a crime?"
+}

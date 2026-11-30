@@ -80,7 +80,10 @@ _RULES = [
     # a quotation: the renderer prints exact words from a requested span (docs/05 §6)
     # D-204: a defined term named in quotation marks ('legal remuneration', “public servant”) is how law is written
     # about; a run of five or more quoted words is a quotation, which only the renderer prints
-    ("quotation", re.compile(r"[\"“”«»„'‘](?:[^\"“”«»„'‘’\s]+\s+){4,}[^\"“”«»„'‘’]*[\"“”«»„'’]")),
+    # D-216: an apostrophe inside or after a word ("Women's", "parties'") opens no quotation; a straight or curly
+    # single mark opens one only after a non-word character and closes one only before a non-word character
+    ("quotation", re.compile(r"(?:[\"“”«»„‘]|(?<!\w)')(?:[^\"“”«»„'‘’\s]+\s+){4,}[^\"“”«»„'‘’]*"
+                             r"(?:[\"“”«»„]|['’](?!\w))")),
     # a judgment's treatment is rendered from records (ANSWER-COMPOSITION §5): words that only describe a judgment
     ("authority_word", re.compile(r"\b(?:persuasive|overrul\w*|good law|bad law|per incuriam)\b", re.I)),
 ]
