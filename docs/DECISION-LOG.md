@@ -1172,6 +1172,22 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-221 · 2026-12-01 · SaulLM-54B: 0 of 39 -- faithful to the evidence, but no JSON, writes citations, never stops; the writer stays
+Area: models, evaluation (D-212, D-217; register C4) · Status: standing
+- **`legalcmp5`** (Kaggle 2× T4, account 2): SaulLM-54B-Instruct Q3_K_M, no grammar (D-217), on the same 39 prompts.
+  Every reply came from the model named.
+- **Result:** 0 of 39.
+  - All 39 ran to the 2,000-token limit (`T0 TRUNCATED`), in prose with a heading "Answer:". None is a JSON object;
+    8 mention "blocks".
+  - It wrote section numbers (31) and years (35) itself. In 7 it went on to invent a next "user" turn and answer it.
+- **Read closely:** its rules were right and its law lines real. All 14 lines it presented as the law's text are in
+  the evidence, under the law it named; e.g. the Punjab Rented Premises Act s.7 and s.20 on smoke-03, the eviction
+  question gpt-oss answered wrongly from memory.
+- **C4:** the writer stays. Three legal LLMs on the same 39 prompts verified 1, 0 and 0, against 35 for the writer.
+  SaulLM-54B would need fine-tuning on our format and is twice the writer's size. The last item is Saul-7B inside
+  its context (`legalsmall`, C10).
+- Where: docs/MODEL-EVALUATIONS.md §7.3, C4, §9; evals/results/modelcmp-legalcmp5-2026-12-01.json.
+
 ### D-220 · 2026-12-01 · Rerankers: ours stays (.832; bge-v2-gemma .822 noted); embedding rows for last-token models invalid, rerun
 Area: models, evaluation (D-101, D-213, D-215; register C7) · Status: standing
 - **`slatecmp3`** (Kaggle 2× T4, account 4): all 9 models ran, each in its own process. They were scored by
