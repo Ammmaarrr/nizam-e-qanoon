@@ -1172,6 +1172,27 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-223 · 2026-12-01 · Saul-7B inside its context: 0 of 39 either way, out; the writer at a 4,000-character budget: 31 of 39
+Area: models, evaluation (D-217, D-218; register C9, C10, C11) · Status: standing
+- **`legalsmall`** (Kaggle main, 2× T4): the 39 questions re-assembled under `NIZAM_EVIDENCE_CHARS=4000` (D-218).
+  Saul-7B ran with the grammar and without it, and Qwen3.8-27B ran too, on the same prompts. Every reply came from
+  the model named.
+  - Prompt lengths: Saul median 8,141 tokens (5,891–9,756), context 10,240; Qwen median 7,590.
+- **Saul-7B: 0 of 39 with the grammar, 0 of 39 without.**
+  - The noise of `legalcmp4` is gone, and its claims are sensible.
+  - With the grammar: 19 paraphrased where the policy requires the law's exact words (P1, D-202); 11 wrote
+    citations; 7 had no quoted rule claim; 2 were cut off.
+  - Without it: 23 were not valid JSON or had the wrong shape, and 14 were cut off.
+  - **C10 closed:** Saul-7B is out. Three legal LLMs, measured fairly, verified 1, 0 and 0.
+- **Qwen3.8-27B at 4,000 characters: 31 of 39** (26 clean), against 35 at the served 50,000. Paired: 6 lost, 2
+  gained.
+  - The prompt fell from a median 18,905 to 7,590 tokens; the time per answer from 123 s to 86 s on a T4.
+  - 7 of its 8 failures are citations in claims, mostly coverage-limit claims naming law it was not given. A budget
+    cut raises C11's habit.
+  - This is a C9 data point, not a decision: 4,000 is too low, and step 3 measures about 25,000 on dev after the
+    models are final.
+- Where: docs/MODEL-EVALUATIONS.md §7.5, C4, C10; evals/results/modelcmp-legalsmall-2026-12-01.json.
+
 ### D-222 · 2026-12-01 · Writer bake-off: Qwen3.8-27B kept (35 of 39); Gemma-4-31B (28) is the backup writer
 Area: models, generation (D-187, D-198, D-201, D-212; register C6) · Status: standing
 - **`writercmp3`** (Kaggle 2× T4, account 2, llama.cpp Q4_K_M, grammar on, greedy): Gemma-4-31B-it, Qwen3.6-27B and

@@ -31,13 +31,13 @@ Each row is a change the evidence calls for, kept here until it is applied. When
 | C1 | **Urdu helper: none by default.** A helper is added only if a test shows the writer needs one. If one is needed: GemmaX2-28-9B (check the Gemma licence) or Gemma-4-E4B (Apache-2.0); never Hy-MT3-7B | §8: for search, no helper was best (.774, against at most .710 from any translator); Hy-MT3 ranked last and misread *zamanat* (bail). Two jobs are untested: (a) whether Qwen3.8 answers an Urdu or Roman Urdu question as well as its English meaning, on the same evidence (31 dev questions, graded by the production checks); (b) Qwen3.8's own Urdu answers against a helper's, read by a native reader | D-200 (superseded in part); docs/FINETUNE-PLAN.md §1, §5 | **default decided (none). Test (a) done (§8.1, D-216, D-219): on the same evidence, asked in Urdu 9 of 12 verified, in a faithful English translation 10 of 12; the one difference is a citation the writer wrote, not a misreading. The writer needs no helper to read. Test (b) open** |
 | C2 | **Search Urdu questions as written; translation never feeds retrieval** | §8: no translator beat the question as asked (best .710 against .774 r@50, CPU profile) | docs/05 §8.3; docs/04 query understanding; the helper's integration: it serves the writer and the Urdu rendering only | **decided; apply when the helper is built** |
 | C3 | **If a model checker (T2) returns: ModernBERT-large-zeroshot-v2.0 replaces mDeBERTa**, exported and checked (int8 against fp32, as D-196 did) and calibrated on lawyer-labelled claims | §4: AUROC .856 against .720, accuracy .819 against .627, on 164 of our claims | `nizam/inference/nli.py` (bundle), `nizam/generation/t2_calibration.json`, `tools/nli_quantize.py`, D-196 (superseded in part) | **conditional: T2 stays off (D-201, D-211)** |
-| C4 | **Keep Qwen3.8-27B as the writer against legal LLMs** | §7: on the same 9 questions, Qwen verified 9 of 9 and gpt-oss-20B Indian-legal 0 of 9; the legal model answered from memory, wrote citations and stated the wrong law on eviction | no change | **confirmed on 39 prompts (§7.3, D-217, D-221): Qwen 35 verified (after D-218), gpt-oss-20B 1, Saul-7B 0 (cannot read a 20k-token prompt), SaulLM-54B 0 (faithful to the evidence, but no JSON, writes citations, never stops); Saul-7B in-context run (`legalsmall`) running** |
+| C4 | **Keep Qwen3.8-27B as the writer against legal LLMs** | §7: on the same 9 questions, Qwen verified 9 of 9 and gpt-oss-20B Indian-legal 0 of 9; the legal model answered from memory, wrote citations and stated the wrong law on eviction | no change | **decided (§7.3, §7.5, D-217, D-221, D-223): Qwen 35 verified (after D-218), gpt-oss-20B 1, Saul-7B 0 (and 0 again inside its context, with or without the grammar), SaulLM-54B 0 (faithful to the evidence, but no JSON, writes citations, never stops)** |
 | C5 | **Look at retrieval for general questions where a community's personal law outranks the general law** | §3 and D-211: "minimum age of marriage for a girl in Sindh" retrieved the Sindh Hindus Marriage Act first, and the writer applied it to everyone | L3 ranking (docs/04); the D-211 scope rule already keeps such answers out of training | **to investigate** |
 | C8 | **The CPU gate answers almost no Urdu question as asked** | 30 Nov (`tools/kaggle/urdu_writer_export.py`): of the dev split's 31 Urdu questions, the CPU profile's gate passed **3** as asked, against **12** for their English meanings. Searching Urdu finds the law (r@50 .774) but the gate does not trust it | L3 gate calibration for Urdu (docs/04 §8; D-102, D-175); the GPU profile is to be measured the same way | **to investigate** |
 | C6 | Writer, 24–31B: keep or replace Qwen3.8-27B | `writercmp3` (§3, D-222), same 39 prompts: Qwen3.8-27B 35 verified, Gemma-4-31B 28, Qwen3.6-27B 14, Mistral-Small-24B 12; paired against Gemma 10 to 3 | Gemma-4-31B named the backup writer (FINETUNE-PLAN §5) | **decided: keep Qwen3.8-27B** |
 | C7 | Embeddings and rerankers: keep or replace Qwen3-Embedding-8B, bge-m3 and Qwen3-Reranker-8B | `slatecmp3` (§1, §2, D-220): **rerankers done**: ours .832, bge-reranker-v2-gemma .822 (2.5B; Roman Urdu .507 against .867; licence to check), Qwen3-4B .782, mxbai .685. **Embeddings:** Linq .754 is non-commercial; the four last-token models are rerun after a tokenisation defect (`slatecmp4`) | — | **reranker: keep ours (bge-v2-gemma noted for a smaller host). Embeddings pending `slatecmp4`** |
 | C9 | **Cut the writer's tokens, in and out, without losing an answer** (owner, 30 Nov). Steps, each kept only if dev shows no loss (verified answers, necessary units kept, the gate unchanged), as D-180 did for the reranker: (1) cache the fixed policy and schema prefix on the serving host; (2) send a definition only when its term appears in a governing provision or the question; (3) a smaller evidence budget (50,000 → about 25,000 characters; `NIZAM_EVIDENCE_CHARS`), measured; (4) drop what the model cannot use from FINDINGS (the `omitted` and `continued_definitions` lists of provision ids); (5) a shorter output: shorter schema keys, no repeated scaffolding, and a fine-tuned writer trained to be brief. The full plan is in §10 | §10, measured on `legalcmp4`'s 39 prompts: median 18,905 tokens in (policy and schema about 3,000; evidence about 15,000), about 900 out. On 2× T4 reading took 40 s (34%), writing 81 s (66%). Verified answers cited a median 4% of the evidence characters, and 3 of 566 definitions. Of the ~3,000 characters of output JSON, about 1,100 are the answer (quotes and claim text) | nizam/retrieval/assembly.py (budget, definitions), nizam/generation/prompt.py (FINDINGS), nizam/generation/contracts.py (schema keys; a contract change, its own decision), the serving host's prefix cache (docs/09b), FINETUNE-PLAN §1 | **planned: after the models are final (C4, C6, C7)** |
-| C10 | **Saul-7B: a fair run inside its context** (owner, 30 Nov) | §7.3: Saul-7B wrote noise on prompts of 11k–27k tokens; its window is 4,096 tokens. The same 39 questions are re-assembled under a 4,000-character evidence budget (prompts median about 7,000 tokens), and Saul-7B (with and without the grammar) and the writer answer those same prompts (D-218) | tools/kaggle/small_packet_export.py; §7.5 | **running (`legalsmall`)** |
+| C10 | **Saul-7B: a fair run inside its context** (owner, 30 Nov) | §7.3: Saul-7B wrote noise on prompts of 11k–27k tokens; its window is 4,096 tokens. The same 39 questions are re-assembled under a 4,000-character evidence budget (prompts median about 7,000 tokens), and Saul-7B (with and without the grammar) and the writer answer those same prompts (D-218) | tools/kaggle/small_packet_export.py; §7.5 | **closed (D-223): 0 of 39 with and without the grammar; it reads the evidence now but paraphrases instead of quoting and writes citations. Saul-7B is out** |
 | C11 | **The writer writes citations into claims** (4 of 39 replies refused at T0, §7.4) | a law's title with its year (2), "sub-section (8)" (1), the user's own "section 20" (1); 3 of the 4 where it had to name a law it could not cite by a handle | fine-tuning on clean answers (main fix); then, measured on dev, a yearless short name per law in the manifest and a line in rule 2 about citations in the question (policy /5); never a repair prompt (docs/05) | **fine-tuning planned; the prompt change to measure** |
 
 **Done:**
@@ -484,7 +484,34 @@ into a claim. The policy forbids it (rule 2, INV-1), and T0 refuses the whole re
   All on the same prompts. Saul's server context is 10,240, so no prompt is refused; results will be reported by
   prompt length.
 - Qwen's score here is also a first look at C9's step 3 (a much smaller budget), not a decision.
-- Running.
+
+**Result (`legalsmall`, D-223).** Every reply came from the model named. Prompts as each model counted them: Saul
+5,891–9,756 tokens (median 8,141); Qwen 5,472–9,203 (median 7,590).
+
+| model, 4,000-character evidence | verified | clean | why answers failed | median s / output tokens |
+|---|---|---|---|---|
+| Saul-7B, grammar on | **0 / 39** | 0 | 19 quoted words not in the law; 11 wrote a citation ("s. 2"); 7 incomplete (claims with no quote, so no rule claim passed); 2 cut off | 12 / 325 |
+| Saul-7B, no grammar | **0 / 39** | 0 | 23 not valid JSON or wrong shape (e.g. "The punishment for qatl-i-amd is death as qisas." as bare prose); 14 cut off; 2 others | 12 / 345 |
+| **Qwen3.8-27B** | **31 / 39** | 26 | 7 wrote a citation into a claim; 1 quoted fewer than three words | 86 / 853 |
+
+- **Saul-7B now reads the evidence but cannot do the task.**
+  - Inside its context the noise is gone: no digit runs, and its claims are sensible ("A public servant who accepts
+    a payment other than legal remuneration … can be imprisoned, fined, or both").
+  - But it does not quote the law's exact words, which the policy requires before every rule claim (P1, D-202):
+    19 quotes were paraphrases. And it writes citations itself.
+  - Without the grammar it mostly cannot hold the JSON shape.
+  - Half its prompts were over 8,000 tokens, but the failures are the same kind at every length, so the verdict
+    does not rest on length.
+  - **Saul-7B is out (C10 closed).**
+- **Qwen at a tenth of the evidence (C9, first data point):**
+  - 31 verified against 35 at the served 50,000. Paired: 6 lost, 2 gained.
+  - The prompt fell from a median 18,905 to 7,590 tokens, and the time per answer from 123 s to 86 s (−30%) on a T4.
+  - What was lost is telling. 7 of the 8 failures are citations in claims, mostly in coverage-limit claims ("section
+    5", "sub-sections (4)"). With less evidence the model points more often at law it was not given, and names it.
+  - So 4,000 is too low, and a cut to the budget raises C11's citation habit. C9's step 3 measures 25,000 on dev,
+    as planned, after the models are final.
+
+Results: `evals/results/modelcmp-legalsmall-2026-12-01.json`.
 
 ## 8. Urdu helper: first measurements (D-213)
 
@@ -589,6 +616,7 @@ retrieval, same cases):
 | evening | `translatecmp`: 4 translators | 4 | Hy-MT3 failed (transformers 5 returns a dictionary from the chat template); the others ran out of GPU memory left by it. Fixed, rerun as `translatecmp2`. |
 | evening | `writercmp2`: Gemma-4-31B, Qwen3.6-27B, Mistral-24B | 2 | All three servers started, but the run checked the **old port 8080**, so every model stopped at "connection refused" before answering; nothing wrong was recorded. Fixed; rerun as `writercmp3`. |
 | 21:03–22:40 | `urduwriter`: test (a), Qwen3.8 on 12 Urdu cases, 24 prompts | main | Valid. 8 of 12 verified asked in Urdu, against 6 for the English label; 8 and 8 once T0's apostrophe defect was fixed (D-216, §8.1). |
+| 23:55–01:50 | `legalsmall`: Saul-7B (grammar on, off) and Qwen3.8 on the 39 questions at a 4,000-character evidence budget | main | Valid: Saul-7B 0 and 0; Qwen 31 (§7.5, D-223). |
 | to 01:40 | `writercmp3`: Gemma-4-31B, Qwen3.6-27B, Mistral-Small-3.2-24B on the 39 prompts | 2 | Valid: 28, 14 and 12 verified, against ours 35 (§3, D-222). |
 | 21:22–00:30 | `slatecmp3`: 8 embedders + bge-reranker-v2-gemma, each in its own process | 4 | All 9 ran. Rerankers valid (§2). Embedders: the four last-token models' rows invalid (appended end token, D-220). |
 | 00:39 | `slatecmp4`: the four last-token embedders, tokenised as their cards do, with a sentence-transformers check | 4 | Running. |
