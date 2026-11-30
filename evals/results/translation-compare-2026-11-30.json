@@ -578,5 +578,1165 @@
     "kept": 1.0
    }
   ]
+ },
+ "hy-mt3-7b": {
+  "cases": 31,
+  "recall10": 0.387,
+  "recall50": 0.645,
+  "mrr10": 0.268,
+  "meaning_kept": 0.161,
+  "recall50_urdu_script": 0.727,
+  "recall50_roman": 0.6,
+  "per_case": [
+   {
+    "case": "S1-U02",
+    "script": "roman_urdu",
+    "text": "Can a deposit be considered a debt in the case of breach of deposit?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S1-U03",
+    "script": "arabic",
+    "text": "On what grounds can a landlord in Punjab have a tenant vacate the house?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.4
+   },
+   {
+    "case": "S1-U04",
+    "script": "arabic",
+    "text": "What is the penalty for a check bounce?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S1-U05",
+    "script": "roman_urdu",
+    "text": "Is the permission of the first wife necessary for a second marriage?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.2,
+    "kept": 0.5
+   },
+   {
+    "case": "S10-U01",
+    "script": "roman_urdu",
+    "text": "Is there a ban on plastic shoppers in Peshawar?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.25
+   },
+   {
+    "case": "S10-U02",
+    "script": "arabic",
+    "text": "Can any company in Islamabad refuse to hire me due to my disability?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.25
+   },
+   {
+    "case": "S10-U04",
+    "script": "roman_urdu",
+    "text": "What sin is it to marry an eleven-year-old girl in Gilgit?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S2-U02",
+    "script": "arabic",
+    "text": "How long can the police keep someone after arrest without presenting them before a magistrate?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.14285714285714285,
+    "kept": 0.4
+   },
+   {
+    "case": "S2-U03",
+    "script": "roman_urdu",
+    "text": "The husband doesn’t cover the household expenses—what can the wife do?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.14285714285714285
+   },
+   {
+    "case": "S2-U04",
+    "script": "arabic",
+    "text": "Someone has forcibly taken possession of my vacant plot—is this a crime?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S2-U05",
+    "script": "roman_urdu",
+    "text": "Some person online is spreading false rumors about me and ruining my dignity—is this a crime?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.25
+   },
+   {
+    "case": "S3-U03",
+    "script": "arabic",
+    "text": "Is children's education free and compulsory in Sindh?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.6
+   },
+   {
+    "case": "S3-U04",
+    "script": "roman_urdu",
+    "text": "What is the punishment for taşaddud against a woman in one's home under KP?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.16666666666666666
+   },
+   {
+    "case": "S3-U05",
+    "script": "arabic",
+    "text": "Within how many days can an appeal be filed against the Rent Controller's decision in Azad Kashmir?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.3333333333333333,
+    "kept": 0.5
+   },
+   {
+    "case": "S4-U04",
+    "script": "arabic",
+    "text": "How long after a job ends in Sindh should outstanding salary be paid?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.125,
+    "kept": 0.2
+   },
+   {
+    "case": "S5-U01",
+    "script": "roman_urdu",
+    "text": "Brother, they’re not giving me my share at Abbu’s house in Lahore; apart from court, where can I file a complaint?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.14285714285714285
+   },
+   {
+    "case": "S5-U04",
+    "script": "roman_urdu",
+    "text": "I go through my neighbor’s land that is 25 saal wide and reach the road—does this path now belong to me?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S6-U01",
+    "script": "roman_urdu",
+    "text": "The police have detained my brother in Mardan; for how many days can the magistrate grant permission for police custody?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S6-U03",
+    "script": "roman_urdu",
+    "text": "In Karachi, the police found half a kilo of bhang packed with my son—what punishment can he face?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 0.16666666666666666
+   },
+   {
+    "case": "S6-U04",
+    "script": "roman_urdu",
+    "text": "In Islamabad, my enemies have sworn to kill me—is this an offense?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.2
+   },
+   {
+    "case": "S6-U05",
+    "script": "roman_urdu",
+    "text": "Someone in Karachi made forged documents of mine and registered a plot; what is their punishment?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S7-U01",
+    "script": "roman_urdu",
+    "text": "My marriage has been pending for five years; can I complete the marriage in Karachi?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S7-U02",
+    "script": "arabic",
+    "text": "My brothers have deceitfully deprived me of my share of my father's property—is this a crime?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S7-U03",
+    "script": "roman_urdu",
+    "text": "They have told my cousin to speak up so as not to fall behind in the Jirga—is this legal?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S7-U05",
+    "script": "arabic",
+    "text": "Within how long after a child is born is it necessary to register with NADRA?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S8-U01",
+    "script": "roman_urdu",
+    "text": "The police detained me in Karachi but did not state the reason, and did not allow me to meet my lawyer—is this permissible?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S8-U02",
+    "script": "arabic",
+    "text": "My name is not on the voter list; how can I get my name added?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.2
+   },
+   {
+    "case": "S8-U03",
+    "script": "roman_urdu",
+    "text": "My name has been dropped in ECL; how can I challenge it?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S9-U01",
+    "script": "roman_urdu",
+    "text": "In Lahore, a person lends money to people on interest; is this a sin?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.14285714285714285
+   },
+   {
+    "case": "S9-U03",
+    "script": "roman_urdu",
+    "text": "I have made my friend the guarantor for a loan; if he does not repay it, how much can he demand from me?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.2
+   },
+   {
+    "case": "S9-U04",
+    "script": "roman_urdu",
+    "text": "Even though there was money in my bank account, the bank returned my cheque—is the bank liable?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.2857142857142857
+   }
+  ]
+ },
+ "madlad400-7b": {
+  "cases": 31,
+  "recall10": 0.565,
+  "recall50": 0.645,
+  "mrr10": 0.29,
+  "meaning_kept": 0.177,
+  "recall50_urdu_script": 0.636,
+  "recall50_roman": 0.65,
+  "per_case": [
+   {
+    "case": "S1-U02",
+    "script": "roman_urdu",
+    "text": "When can a person be granted bail in a na-qabil-e-zamanat case?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.2,
+    "kept": 0.16666666666666666
+   },
+   {
+    "case": "S1-U03",
+    "script": "arabic",
+    "text": "On what grounds can a landlord in Punjab force a tenant to vacate the property?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.4
+   },
+   {
+    "case": "S1-U04",
+    "script": "arabic",
+    "text": "What's the penalty for a bounced check?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S1-U05",
+    "script": "roman_urdu",
+    "text": "Is the permission of the first wife required for another marriage?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.2,
+    "kept": 0.3333333333333333
+   },
+   {
+    "case": "S10-U01",
+    "script": "roman_urdu",
+    "text": "Is there a ban on plastic shoppers in Peshawar?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.25
+   },
+   {
+    "case": "S10-U02",
+    "script": "arabic",
+    "text": "Can a company in Islamabad refuse to hire me because of my disability?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.25
+   },
+   {
+    "case": "S10-U04",
+    "script": "roman_urdu",
+    "text": "Is it a crime to marry a six year old girl in Gilgit?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S2-U02",
+    "script": "arabic",
+    "text": "After arrest, how long can the police hold someone without bringing him before a magistrate?",
+    "recall10": 0.5,
+    "recall50": 1.0,
+    "mrr10": 0.1,
+    "kept": 0.4
+   },
+   {
+    "case": "S2-U03",
+    "script": "roman_urdu",
+    "text": "Shohar does not pay the expenses of the house, what can wife do?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.25,
+    "kept": 0.14285714285714285
+   },
+   {
+    "case": "S2-U04",
+    "script": "arabic",
+    "text": "Someone has forcibly occupied my empty plot. Is this a crime?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S2-U05",
+    "script": "roman_urdu",
+    "text": "Someone is online spreading my sexual content and harming my dignity, is this a crime?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.2,
+    "kept": 0.25
+   },
+   {
+    "case": "S3-U03",
+    "script": "arabic",
+    "text": "Is education for children in Sindh free and compulsory?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.6
+   },
+   {
+    "case": "S3-U04",
+    "script": "roman_urdu",
+    "text": "What is the penalty for assaulting a woman in the home in the KP?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.1,
+    "kept": 0.0
+   },
+   {
+    "case": "S3-U05",
+    "script": "arabic",
+    "text": "How many days are there to appeal against the decision of the rent controller in Azad Kashmir?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.5
+   },
+   {
+    "case": "S4-U04",
+    "script": "arabic",
+    "text": "How long should the remaining salary be paid after the job in Sindh is terminated?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.1111111111111111,
+    "kept": 0.2
+   },
+   {
+    "case": "S5-U01",
+    "script": "roman_urdu",
+    "text": "My brother is not giving me my share in my father's house in Lahore, where can I complain except to the court?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S5-U04",
+    "script": "roman_urdu",
+    "text": "I have been crossing the Hamsaye land for 25 years to reach the road, is this now my right?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.1111111111111111,
+    "kept": 0.2
+   },
+   {
+    "case": "S6-U01",
+    "script": "roman_urdu",
+    "text": "Police have arrested my brother in Mardan, how many days can the magistrate authorize police custody?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S6-U03",
+    "script": "roman_urdu",
+    "text": "In Karachi, police seized half a kilo of bhang from my son, what could be the punishment?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.16666666666666666
+   },
+   {
+    "case": "S6-U04",
+    "script": "roman_urdu",
+    "text": "A Hamsa in Islamabad threatened to kill me, is this a crime?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.2
+   },
+   {
+    "case": "S6-U05",
+    "script": "roman_urdu",
+    "text": "Someone in Karachi took my jaali and registered it as a plot, what is the penalty?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S7-U01",
+    "script": "roman_urdu",
+    "text": "My husband has been missing for five years, can I terminate my marriage in Karachi?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.3333333333333333,
+    "kept": 0.4
+   },
+   {
+    "case": "S7-U02",
+    "script": "arabic",
+    "text": "My brothers cheated me out of my father's inheritance. Is that a crime?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.2
+   },
+   {
+    "case": "S7-U03",
+    "script": "roman_urdu",
+    "text": "The Jirga has asked for my cousin to be put to the vote to decide the execution, is this legal?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S7-U05",
+    "script": "arabic",
+    "text": "How long after the birth of a child is it necessary to register the child in Nadra?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.125,
+    "kept": 0.0
+   },
+   {
+    "case": "S8-U01",
+    "script": "roman_urdu",
+    "text": "Police arrested me in Karachi but did not give me reasons and did not let me meet my lawyer, is this legal?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.25,
+    "kept": 0.0
+   },
+   {
+    "case": "S8-U02",
+    "script": "arabic",
+    "text": "My name is not on the voter list, how can I add my name?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.2
+   },
+   {
+    "case": "S8-U03",
+    "script": "roman_urdu",
+    "text": "My name has been added to the ECL, how can I challenge it?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S9-U01",
+    "script": "roman_urdu",
+    "text": "A person in Lahore lends money to people at interest, is this a crime?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.14285714285714285
+   },
+   {
+    "case": "S9-U03",
+    "script": "roman_urdu",
+    "text": "I am a guarantor for a friend's debt, if he is unable to pay, how much can I recover?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.2
+   },
+   {
+    "case": "S9-U04",
+    "script": "roman_urdu",
+    "text": "The bank returned my cheque despite the fact that there was money in my account, is the bank responsible?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.2857142857142857
+   }
+  ]
+ },
+ "gemmax2-9b": {
+  "cases": 31,
+  "recall10": 0.565,
+  "recall50": 0.71,
+  "mrr10": 0.302,
+  "meaning_kept": 0.204,
+  "recall50_urdu_script": 0.727,
+  "recall50_roman": 0.7,
+  "per_case": [
+   {
+    "case": "S1-U02",
+    "script": "roman_urdu",
+    "text": "When can bail be granted in a non-bailable offence?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.3333333333333333,
+    "kept": 0.3333333333333333
+   },
+   {
+    "case": "S1-U03",
+    "script": "arabic",
+    "text": "What are the reasons for a landlord to evict a tenant in Punjab?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.2
+   },
+   {
+    "case": "S1-U04",
+    "script": "arabic",
+    "text": "What is the punishment for bouncing a cheque?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.3333333333333333,
+    "kept": 0.25
+   },
+   {
+    "case": "S1-U05",
+    "script": "roman_urdu",
+    "text": "Is the permission of the first wife necessary for the second marriage?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.16666666666666666,
+    "kept": 0.5
+   },
+   {
+    "case": "S10-U01",
+    "script": "roman_urdu",
+    "text": "Is there a ban on plastic shoppers in Peshawar?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.25
+   },
+   {
+    "case": "S10-U02",
+    "script": "arabic",
+    "text": "Can a company in Islamabad refuse to hire me because of a disability?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.25
+   },
+   {
+    "case": "S10-U04",
+    "script": "roman_urdu",
+    "text": "Is it a crime to get a 16 year old girl married in Gilgit?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S2-U02",
+    "script": "arabic",
+    "text": "How long can the police hold a person without bringing them before a magistrate after arrest?",
+    "recall10": 0.5,
+    "recall50": 1.0,
+    "mrr10": 0.1,
+    "kept": 0.4
+   },
+   {
+    "case": "S2-U03",
+    "script": "roman_urdu",
+    "text": "Husband doesn't pay for the house, what can the wife do?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.14285714285714285
+   },
+   {
+    "case": "S2-U04",
+    "script": "arabic",
+    "text": "Someone has forcibly occupied my vacant plot, is it a crime?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S2-U05",
+    "script": "roman_urdu",
+    "text": "Someone is defaming me by spreading lies online, is it a crime?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.125
+   },
+   {
+    "case": "S3-U03",
+    "script": "arabic",
+    "text": "Is education free and compulsory in Sindh?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.6
+   },
+   {
+    "case": "S3-U04",
+    "script": "roman_urdu",
+    "text": "What is the punishment for violence against women in KP?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.3333333333333333,
+    "kept": 0.3333333333333333
+   },
+   {
+    "case": "S3-U05",
+    "script": "arabic",
+    "text": "How many days can an appeal be made against the decision of the Rent Controller in Azad Kashmir?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.5
+   },
+   {
+    "case": "S4-U04",
+    "script": "arabic",
+    "text": "How long should the salary be paid after the job is terminated in Sindh?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.1111111111111111,
+    "kept": 0.2
+   },
+   {
+    "case": "S5-U01",
+    "script": "roman_urdu",
+    "text": "My brother is not giving me my share in my father’s house in Lahore, where can I complain other than the court?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S5-U04",
+    "script": "roman_urdu",
+    "text": "I have been using the neighbour's land for 25 years, is this road now my right?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.14285714285714285,
+    "kept": 0.2
+   },
+   {
+    "case": "S6-U01",
+    "script": "roman_urdu",
+    "text": "Police arrested my brother in Mardan, how many days can the magistrate allow police custody?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S6-U03",
+    "script": "roman_urdu",
+    "text": "Police in Karachi has seized half a kilo of bhang from my son, what could be the punishment?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 0.16666666666666666
+   },
+   {
+    "case": "S6-U04",
+    "script": "roman_urdu",
+    "text": "My neighbor in Islamabad threatened to kill me, is it a crime?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.2
+   },
+   {
+    "case": "S6-U05",
+    "script": "roman_urdu",
+    "text": "Someone forged my signature in Karachi and made a plot registry, what is his punishment?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S7-U01",
+    "script": "roman_urdu",
+    "text": "My husband has been missing for five years, can I get a divorce in Karachi?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 0.4
+   },
+   {
+    "case": "S7-U02",
+    "script": "arabic",
+    "text": "My brothers have cheated me of my share of my father’s inheritance, is this a crime?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.2
+   },
+   {
+    "case": "S7-U03",
+    "script": "roman_urdu",
+    "text": "The jirga has asked my cousin to give me a swara to decide the murder, is it legal?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.25
+   },
+   {
+    "case": "S7-U05",
+    "script": "arabic",
+    "text": "How long do you have to register a child after birth?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.1,
+    "kept": 0.0
+   },
+   {
+    "case": "S8-U01",
+    "script": "roman_urdu",
+    "text": "The police arrested me in Karachi but did not tell me the reason and did not allow me to meet a lawyer, is this permissible?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 0.0
+   },
+   {
+    "case": "S8-U02",
+    "script": "arabic",
+    "text": "My name is not in the voters list, how can I get my name in the voters list?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.4
+   },
+   {
+    "case": "S8-U03",
+    "script": "roman_urdu",
+    "text": "My name has been put on the ECL, how do I challenge it?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S9-U01",
+    "script": "roman_urdu",
+    "text": "A person in Lahore gives loans to people at interest, is this a crime?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.25,
+    "kept": 0.14285714285714285
+   },
+   {
+    "case": "S9-U03",
+    "script": "roman_urdu",
+    "text": "I have mortgaged my friend’s loan, how much can I recover from him if he does not pay?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S9-U04",
+    "script": "roman_urdu",
+    "text": "The bank returned my cheque even though I had money in my account, is the bank responsible?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.2857142857142857
+   }
+  ]
+ },
+ "gemma-4-e4b": {
+  "cases": 31,
+  "recall10": 0.468,
+  "recall50": 0.677,
+  "mrr10": 0.259,
+  "meaning_kept": 0.188,
+  "recall50_urdu_script": 0.636,
+  "recall50_roman": 0.7,
+  "per_case": [
+   {
+    "case": "S1-U02",
+    "script": "roman_urdu",
+    "text": "When can bail be granted in a non-bailable offense?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.25,
+    "kept": 0.3333333333333333
+   },
+   {
+    "case": "S1-U03",
+    "script": "arabic",
+    "text": "On what grounds can a landlord evict a tenant in Punjab?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.4
+   },
+   {
+    "case": "S1-U04",
+    "script": "arabic",
+    "text": "What is the penalty for a check bounce?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S1-U05",
+    "script": "roman_urdu",
+    "text": "Is the first wife's permission necessary for a second marriage?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.25,
+    "kept": 0.5
+   },
+   {
+    "case": "S10-U01",
+    "script": "roman_urdu",
+    "text": "Is there a ban on plastic shoppers in Peshawar?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.25
+   },
+   {
+    "case": "S10-U02",
+    "script": "arabic",
+    "text": "Can a company in Islamabad refuse to give me a job due to a disability?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.25
+   },
+   {
+    "case": "S10-U04",
+    "script": "roman_urdu",
+    "text": "Is it a crime to marry a sixteen-year-old girl in Gilgit?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S2-U02",
+    "script": "arabic",
+    "text": "How long can the police hold someone after arrest without presenting them before a magistrate?",
+    "recall10": 0.5,
+    "recall50": 1.0,
+    "mrr10": 0.125,
+    "kept": 0.4
+   },
+   {
+    "case": "S2-U03",
+    "script": "roman_urdu",
+    "text": "The husband doesn't spend on the household, what can the wife do?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.14285714285714285
+   },
+   {
+    "case": "S2-U04",
+    "script": "arabic",
+    "text": "Someone has forcibly occupied my empty plot, is this a crime?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S2-U05",
+    "script": "roman_urdu",
+    "text": "Someone is damaging my reputation by spreading lies about me online, is this a crime?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.125,
+    "kept": 0.25
+   },
+   {
+    "case": "S3-U03",
+    "script": "arabic",
+    "text": "Is education for children free and compulsory in Sindh?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.6
+   },
+   {
+    "case": "S3-U04",
+    "script": "roman_urdu",
+    "text": "What is the punishment for violence against women in KP?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.3333333333333333,
+    "kept": 0.3333333333333333
+   },
+   {
+    "case": "S3-U05",
+    "script": "arabic",
+    "text": "Within how many days can an appeal be filed against the decision of the Rent Controller in Azad Kashmir?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.3333333333333333,
+    "kept": 0.5
+   },
+   {
+    "case": "S4-U04",
+    "script": "arabic",
+    "text": "When should the remaining salary be received after the job ends in Sindh?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.125,
+    "kept": 0.2
+   },
+   {
+    "case": "S5-U01",
+    "script": "roman_urdu",
+    "text": "My brother is not giving me my share at father's house in Lahore, where else can I complain besides court?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S5-U04",
+    "script": "roman_urdu",
+    "text": "I pass through my neighbor's land to reach the road for 25 years, is this path now my right?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.2
+   },
+   {
+    "case": "S6-U01",
+    "script": "roman_urdu",
+    "text": "The police have arrested my brother in Mardan, for how many days can the magistrate grant police custody?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S6-U03",
+    "script": "roman_urdu",
+    "text": "The police have caught half a kilo of cannabis from my son in Karachi, what punishment can there be?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 0.0
+   },
+   {
+    "case": "S6-U04",
+    "script": "roman_urdu",
+    "text": "Has a neighbor in Islamabad threatened me with death, is this a crime?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S6-U05",
+    "script": "roman_urdu",
+    "text": "Someone forged my signature in Karachi and registered the plot, what is the punishment for that?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S7-U01",
+    "script": "roman_urdu",
+    "text": "My husband has been missing for five years, can I get the marriage dissolved in Karachi?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 0.4
+   },
+   {
+    "case": "S7-U02",
+    "script": "arabic",
+    "text": "My brothers cheated me out of my share of my father's property, is this a crime?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S7-U03",
+    "script": "roman_urdu",
+    "text": "The Jirga has asked my cousin to be given to Swara to decide the murder case, is this legal?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.25
+   },
+   {
+    "case": "S7-U05",
+    "script": "arabic",
+    "text": "By when is it necessary to register the birth of a child in Nadra after birth?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S8-U01",
+    "script": "roman_urdu",
+    "text": "The police arrested me in Karachi but did not state the reason and did not allow me to meet a lawyer, is this legal?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 0.5,
+    "kept": 0.0
+   },
+   {
+    "case": "S8-U02",
+    "script": "arabic",
+    "text": "My name is not in the voter list, how can I get my name included?",
+    "recall10": 0.0,
+    "recall50": 1.0,
+    "mrr10": 0.0,
+    "kept": 0.2
+   },
+   {
+    "case": "S8-U03",
+    "script": "roman_urdu",
+    "text": "My name has been entered in ECL, how can I challenge it?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.0
+   },
+   {
+    "case": "S9-U01",
+    "script": "roman_urdu",
+    "text": "Is it a crime for a person in Lahore to lend money to people at interest?",
+    "recall10": 1.0,
+    "recall50": 1.0,
+    "mrr10": 1.0,
+    "kept": 0.14285714285714285
+   },
+   {
+    "case": "S9-U03",
+    "script": "roman_urdu",
+    "text": "I am the guarantor for my friend's debt, if he doesn't repay it, how much can I recover from him?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.2
+   },
+   {
+    "case": "S9-U04",
+    "script": "roman_urdu",
+    "text": "Even though there was money in my account, the bank returned my cheque, is the bank responsible?",
+    "recall10": 0.0,
+    "recall50": 0.0,
+    "mrr10": 0.0,
+    "kept": 0.2857142857142857
+   }
+  ]
  }
 }

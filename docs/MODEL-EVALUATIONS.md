@@ -249,7 +249,35 @@ The baseline, measured on the laptop's retrieval (CPU profile, 31 dev Urdu quest
 - The GPU profile's 8B space already reads both scripts (D-099). So the helper's main value is for the writer and for
   rendering Urdu answers, not for retrieval.
 - The four translation models' first run failed (a kernel defect, fixed: each model now runs in its own process).
-  The rerun `translatecmp2` is running.
+
+**The four translators** (`translatecmp2`, Kaggle 2× T4; each model card's own prompt; greedy; scored on the laptop's
+retrieval, same cases):
+
+| model | licence | recall@10 | recall@50 | MRR@10 | Urdu script r@50 | Roman Urdu r@50 | reference words kept |
+|---|---|---|---|---|---|---|---|
+| *the Urdu question as asked* | — | .532 | **.774** | .304 | **1.0** | .65 | — |
+| *the English meaning (ceiling)* | — | .484 | .774 | .317 | .818 | **.75** | 1.0 |
+| **GemmaX2-28-9B** | Gemma | **.565** | **.710** | .302 | .727 | **.70** | .204 |
+| Gemma-4-E4B | Apache-2.0 | .468 | .677 | .259 | .636 | **.70** | .188 |
+| MADLAD-400-7B | Apache-2.0 | **.565** | .645 | .290 | .636 | .65 | .177 |
+| Hy-MT3-7B (recommended in D-200) | Apache-2.0 | .387 | .645 | .268 | .727 | .60 | .161 |
+
+**Findings** (31 questions, so one case is about 3 points; read the direction, not the decimals):
+- **Hy-MT3-7B, the model D-200 recommended, ranked last, and it fails Roman Urdu**, the main input path.
+  - "Na-qabil-e-zamanat jurm mein zamanat kab mil sakti hai?" (when is bail granted in a non-bailable offence) became
+    "Can a deposit be considered a debt in the case of breach of deposit?". It read *zamanat* (bail) as a security
+    deposit.
+  - GemmaX2-9B and Gemma-4-E4B both gave "When can bail be granted in a non-bailable offence?".
+- **On Urdu script all four are fluent**, e.g. "On what grounds can a landlord in Punjab evict a tenant?". The
+  differences are in Roman Urdu.
+- **No translation beat the question as asked** on the CPU profile (best .710 against .774 at r@50). For retrieval,
+  the Urdu question should be searched as written; D-109's Urdu query understanding already serves it.
+- **So the helper's job narrows** to giving the writer an English question and rendering verified claims into Urdu.
+  On the evidence here, **D-200's recommendation does not stand**:
+  - GemmaX2-28-9B leads overall, but carries the Gemma licence, to be checked for commercial use;
+  - Gemma-4-E4B (Apache-2.0) ties it on Roman Urdu;
+  - either should be checked by a native reader before adoption.
+- Not measured here: English → Urdu rendering of legal claims, the helper's other job. It needs a native reviewer.
 
 ## 9. Run log (what happened, in order)
 
