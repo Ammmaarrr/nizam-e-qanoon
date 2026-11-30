@@ -113,15 +113,16 @@ def main() -> int:
     sys.argv = [sys.argv[0], sys.argv[2]]
     print(len(data), "pairs:", {k: sum(d["kind"] == k for d in data) for k in ("correct", "negation", "number", "modal")})
     results = {}
+    dev = "cuda" if torch.cuda.is_available() else "cpu"           # a Kaggle GPU when run there (D-213), else the CPU
     for name, hub in MODELS.items():
         t = time.time()
         tok = AutoTokenizer.from_pretrained(hub)
-        m = AutoModelForSequenceClassification.from_pretrained(hub).eval()
+        m = AutoModelForSequenceClassification.from_pretrained(hub).to(dev).eval()
         lab = {v.lower(): k for k, v in m.config.id2label.items()}
         ent = next(i for k, i in lab.items() if k.startswith("entail"))
         scores = []
         for d in data:
-            x = tok(d["premise"], d["claim"], truncation="only_first", max_length=512, return_tensors="pt")
+            x = tok(d["premise"], d["claim"], truncation="only_first", max_length=512, return_tensors="pt").to(dev)
             with torch.inference_mode():
                 p = torch.softmax(m(**x).logits[0], -1)
             scores.append(float(p[ent]))
