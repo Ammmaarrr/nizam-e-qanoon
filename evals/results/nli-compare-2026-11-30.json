@@ -1,0 +1,1215 @@
+{
+ "pairs": 164,
+ "results": {
+  "mdeberta-v3-base-xnli (ours)": {
+   "hub": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+   "auroc": 0.72,
+   "threshold": 0.7349,
+   "test_accuracy": 0.627,
+   "wrong_caught": 0.68,
+   "correct_kept": 0.545,
+   "by_kind": {
+    "negation": 0.779,
+    "number": 0.89,
+    "modal": 0.471
+   },
+   "at_production_tau": 0.646,
+   "seconds": 18
+  },
+  "bge-m3-zeroshot-v2.0": {
+   "hub": "MoritzLaurer/bge-m3-zeroshot-v2.0",
+   "auroc": 0.766,
+   "threshold": 0.8374,
+   "test_accuracy": 0.699,
+   "wrong_caught": 0.72,
+   "correct_kept": 0.667,
+   "by_kind": {
+    "negation": 0.846,
+    "number": 0.879,
+    "modal": 0.527
+   },
+   "at_production_tau": null,
+   "seconds": 16
+  },
+  "xlm-roberta-large-xnli": {
+   "hub": "joeddav/xlm-roberta-large-xnli",
+   "auroc": 0.638,
+   "threshold": 0.9828,
+   "test_accuracy": 0.59,
+   "wrong_caught": 0.64,
+   "correct_kept": 0.515,
+   "by_kind": {
+    "negation": 0.721,
+    "number": 0.717,
+    "modal": 0.425
+   },
+   "at_production_tau": null,
+   "seconds": 30
+  },
+  "modernbert-large-zeroshot-v2.0": {
+   "hub": "MoritzLaurer/ModernBERT-large-zeroshot-v2.0",
+   "auroc": 0.856,
+   "threshold": 0.9609,
+   "test_accuracy": 0.819,
+   "wrong_caught": 0.84,
+   "correct_kept": 0.788,
+   "by_kind": {
+    "negation": 0.936,
+    "number": 0.897,
+    "modal": 0.679
+   },
+   "at_production_tau": null,
+   "seconds": 22
+  }
+ },
+ "data": [
+  {
+   "claim": "The law provides that a person who commits qatl-i-amd is punished with death as qisas, or with death or imprisonment for life as ta'zir, or with imprisonment up to twenty-five years, subject to the conditions stated in the provision.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "correct",
+   "id": 0,
+   "label": 1
+  },
+  {
+   "claim": "The law provides that a person who commits qatl-i-amd is not punished with death as qisas, or with death or imprisonment for life as ta'zir, or with imprisonment up to twenty-five years, subject to the conditions stated in the provision.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "negation",
+   "id": 0,
+   "label": 0
+  },
+  {
+   "claim": "The law provides that a person who commits qatl-i-amd is punished with death as qisas, or with death or imprisonment for life as ta'zir, or with imprisonment up to twenty-ten years, subject to the conditions stated in the provision.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "number",
+   "id": 0,
+   "label": 0
+  },
+  {
+   "claim": "The primary punishment for qatl-i-amd is death as qisas.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "correct",
+   "id": 1,
+   "label": 1
+  },
+  {
+   "claim": "The primary punishment for qatl-i-amd is not death as qisas.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "negation",
+   "id": 1,
+   "label": 0
+  },
+  {
+   "claim": "If the proof in the forms specified in the relevant section is not available, the offender is punished with death or imprisonment for life as ta'zir, having regard to the facts and circumstances of the case.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "correct",
+   "id": 2,
+   "label": 1
+  },
+  {
+   "claim": "If the proof in the forms specified in the relevant section is available, the offender is punished with death or imprisonment for life as ta'zir, having regard to the facts and circumstances of the case.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "negation",
+   "id": 2,
+   "label": 0
+  },
+  {
+   "claim": "Where, according to the Injunctions of Islam, the punishment of qisas is not applicable, the offender is punished with imprisonment of either description for a term which may extend to twenty-five years.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "correct",
+   "id": 3,
+   "label": 1
+  },
+  {
+   "claim": "Where, according to the Injunctions of Islam, the punishment of qisas is applicable, the offender is punished with imprisonment of either description for a term which may extend to twenty-five years.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "negation",
+   "id": 3,
+   "label": 0
+  },
+  {
+   "claim": "Where, according to the Injunctions of Islam, the punishment of qisas is not applicable, the offender is punished with imprisonment of either description for a term which may extend to twenty-ten years.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "number",
+   "id": 3,
+   "label": 0
+  },
+  {
+   "claim": "Where, according to the Injunctions of Islam, the punishment of qisas is not applicable, the offender is punished with imprisonment of either description for a term which shall extend to twenty-five years.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "modal",
+   "id": 3,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that the twenty-five-year imprisonment option does not apply where the principle of fasad-fil-arz is attracted; in such cases, only the death as qisas or death/imprisonment for life as ta'zir options apply.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "correct",
+   "id": 4,
+   "label": 1
+  },
+  {
+   "claim": "The provision states that the twenty-five-year imprisonment option does apply where the principle of fasad-fil-arz is attracted; in such cases, only the death as qisas or death/imprisonment for life as ta'zir options apply.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "negation",
+   "id": 4,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that the twenty-ten-year imprisonment option does not apply where the principle of fasad-fil-arz is attracted; in such cases, only the death as qisas or death/imprisonment for life as ta'zir options apply.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "number",
+   "id": 4,
+   "label": 0
+  },
+  {
+   "claim": "The principle of fasad-fil-arz includes the past conduct of the offender, whether he has any previous conviction, the brutal or shocking manner in which the offence has been committed, whether the offender is considered a potential danger to the community, or whether the offence has been committed in the name or on the pretext of honour.",
+   "premise": "(ee) “fasad-fil-arz” includes the past conduct of the offender or whether he has any previous conviction or the brutal or shocking manner in which the offence has been committed which is outrageous to the public conscience or if the offender is considered a potential danger to the community or if the offence has been committed in the name or on the pretext of honour;]",
+   "kind": "correct",
+   "id": 5,
+   "label": 1
+  },
+  {
+   "claim": "The principle of fasad-fil-arz includes the past conduct of the offender, whether he has any previous conviction, the brutal or shocking manner in which the offence has been committed, whether the offender is not considered a potential danger to the community, or whether the offence has been committed in the name or on the pretext of honour.",
+   "premise": "(ee) “fasad-fil-arz” includes the past conduct of the offender or whether he has any previous conviction or the brutal or shocking manner in which the offence has been committed which is outrageous to the public conscience or if the offender is considered a potential danger to the community or if the offence has been committed in the name or on the pretext of honour;]",
+   "kind": "negation",
+   "id": 5,
+   "label": 0
+  },
+  {
+   "claim": "Proof of qatl-i-amd is in the form of a voluntary and true confession made by the accused before a competent court, or by evidence as provided in the relevant evidence law.",
+   "premise": "304. Proof of qatl-i-amd liable to qisas, etc __ (1) Proof of qatl-i-amd shall be in any of the following forms, namely:__\n  (a) the accused makes before a court competent to try the offence a voluntary and true confession of the commission of the offence; or\n  (b) by the evidence as provided in Article 17 of the Qanun-e-Shahadat, 1984 (P.O. No. 10 of 1984).\n  (2) The provisions of sub-section (1) shall, mutatis mutandis, apply to a hurt liable to qisas.",
+   "kind": "correct",
+   "id": 6,
+   "label": 1
+  },
+  {
+   "claim": "Proof of qatl-i-amd is not in the form of a voluntary and true confession made by the accused before a competent court, or by evidence as provided in the relevant evidence law.",
+   "premise": "304. Proof of qatl-i-amd liable to qisas, etc __ (1) Proof of qatl-i-amd shall be in any of the following forms, namely:__\n  (a) the accused makes before a court competent to try the offence a voluntary and true confession of the commission of the offence; or\n  (b) by the evidence as provided in Article 17 of the Qanun-e-Shahadat, 1984 (P.O. No. 10 of 1984).\n  (2) The provisions of sub-section (1) shall, mutatis mutandis, apply to a hurt liable to qisas.",
+   "kind": "negation",
+   "id": 6,
+   "label": 0
+  },
+  {
+   "claim": "Where the principle of fasad-fil-arz is attracted, the waiver of qisas is subject to the provision that allows the court to punish the offender with death or imprisonment for life as ta'zir, even after waiver or compounding.",
+   "premise": "309. Waiver (Afw) (عفو) of qisas in qatl-i-amd Waiver-Afw (عفو) of qisas in qatl-i-amd.__ (1) In the case of qatl-i-amd, an adult sane wali may, at any time and without any compensation, waive his right of qisas:\n  Provided that the right of qisas shall not be waived-\n  (a) where the Government is the wali ; or\n  (b) where the right of qisas vests in a minor or insane 1[:]\n    Provided further that where the principle of fasad-fil-arz is attracted, waiver of qisas shall be subject to the provisions of section 311.]\n  (2) Where a victim has more than one wali, anyone of them may waive his right of qisas:\n    Provided that the wali who does not waive the right of qisas shall be entitled to his share of diyat.\n  (3) Where there are more than one victim, the waiver of the right of qisas by the wali of one victim shall not affect the right of qisas of the wali of the other victim.\n  (4) Where there are more than one offenders, the waiver of the right of qisas against one offender shall not affect the right of qisas against the other offender.",
+   "kind": "correct",
+   "id": 7,
+   "label": 1
+  },
+  {
+   "claim": "Where the principle of fasad-fil-arz is not attracted, the waiver of qisas is subject to the provision that allows the court to punish the offender with death or imprisonment for life as ta'zir, even after waiver or compounding.",
+   "premise": "309. Waiver (Afw) (عفو) of qisas in qatl-i-amd Waiver-Afw (عفو) of qisas in qatl-i-amd.__ (1) In the case of qatl-i-amd, an adult sane wali may, at any time and without any compensation, waive his right of qisas:\n  Provided that the right of qisas shall not be waived-\n  (a) where the Government is the wali ; or\n  (b) where the right of qisas vests in a minor or insane 1[:]\n    Provided further that where the principle of fasad-fil-arz is attracted, waiver of qisas shall be subject to the provisions of section 311.]\n  (2) Where a victim has more than one wali, anyone of them may waive his right of qisas:\n    Provided that the wali who does not waive the right of qisas shall be entitled to his share of diyat.\n  (3) Where there are more than one victim, the waiver of the right of qisas by the wali of one victim shall not affect the right of qisas of the wali of the other victim.\n  (4) Where there are more than one offenders, the waiver of the right of qisas against one offender shall not affect the right of qisas against the other offender.",
+   "kind": "negation",
+   "id": 7,
+   "label": 0
+  },
+  {
+   "claim": "A public servant who takes a bribe for an official act can be imprisoned for up to three years, fined, or both.",
+   "premise": "g to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’",
+   "kind": "correct",
+   "id": 8,
+   "label": 1
+  },
+  {
+   "claim": "A public servant who takes a bribe for an official act can be imprisoned for up to seven years, fined, or both.",
+   "premise": "g to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’",
+   "kind": "number",
+   "id": 8,
+   "label": 0
+  },
+  {
+   "claim": "The law provides that a person who is, or expects to be, a public servant and accepts, obtains, agrees to accept, or attempts to obtain any gratification other than legal remuneration as a motive or reward for doing or forbearing to do any official act commits an offence.",
+   "premise": "161. Public servant taking gratification other than legal remuneration in respect of an official act Whoever, being or expecting to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guil",
+   "kind": "correct",
+   "id": 9,
+   "label": 1
+  },
+  {
+   "claim": "The law provides that a person who is not, or expects to be, a public servant and accepts, obtains, agrees to accept, or attempts to obtain any gratification other than legal remuneration as a motive or reward for doing or forbearing to do any official act commits an offence.",
+   "premise": "161. Public servant taking gratification other than legal remuneration in respect of an official act Whoever, being or expecting to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guil",
+   "kind": "negation",
+   "id": 9,
+   "label": 0
+  },
+  {
+   "claim": "The punishment for this offence is imprisonment of either description for a term which may extend to three years, or a fine, or both.",
+   "premise": "g to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’",
+   "kind": "correct",
+   "id": 10,
+   "label": 1
+  },
+  {
+   "claim": "The punishment for this offence is not imprisonment of either description for a term which may extend to three years, or a fine, or both.",
+   "premise": "g to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’",
+   "kind": "negation",
+   "id": 10,
+   "label": 0
+  },
+  {
+   "claim": "The punishment for this offence is imprisonment of either description for a term which may extend to seven years, or a fine, or both.",
+   "premise": "g to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’",
+   "kind": "number",
+   "id": 10,
+   "label": 0
+  },
+  {
+   "claim": "The punishment for this offence is imprisonment of either description for a term which shall extend to three years, or a fine, or both.",
+   "premise": "g to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’",
+   "kind": "modal",
+   "id": 10,
+   "label": 0
+  },
+  {
+   "claim": "The term 'gratification' is not restricted to pecuniary gratifications or those estimable in money.",
+   "premise": "service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’. In this section and in sections 162, 163, 164, 165, 166, 167, 168, 169 and 409, ‘public servant’ includes an employee of any corporation or other body or organization set up, controlled or administered by, or under the authority of, the Federal Government.]\n  (a) A, a munsif, obtains from Z, a banker, a situation in Z's bank for A’s brother, as a reward to A for deciding a cause in favour of Z. A has committed the offence define",
+   "kind": "correct",
+   "id": 11,
+   "label": 1
+  },
+  {
+   "claim": "The term 'gratification' is restricted to pecuniary gratifications or those estimable in money.",
+   "premise": "service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’. In this section and in sections 162, 163, 164, 165, 166, 167, 168, 169 and 409, ‘public servant’ includes an employee of any corporation or other body or organization set up, controlled or administered by, or under the authority of, the Federal Government.]\n  (a) A, a munsif, obtains from Z, a banker, a situation in Z's bank for A’s brother, as a reward to A for deciding a cause in favour of Z. A has committed the offence define",
+   "kind": "negation",
+   "id": 11,
+   "label": 0
+  },
+  {
+   "claim": "The term 'legal remuneration' includes all remuneration which the public servant is permitted by the authority by which he is employed to accept, not just what he can lawfully demand.",
+   "premise": "s such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’. In this section and in sections 162, 163, 164, 165, 166, 167, 168, 169 and 409, ‘public servant’ includes an employee of any corporation or other body or organization set up, controlled or administered by, or under the authority of, the Federal Government.]\n  (a) A, a munsif, obtains from Z, a banker, a situation in Z's bank for A’s brother, as a reward to A for deciding a cause in favour of Z. A has committed the offence defined in this section.\n  (b) A, holding the office of 2[Consul] at the Court of a 3[Foreign] Power accepts a lakh of rupees from the Minist",
+   "kind": "correct",
+   "id": 12,
+   "label": 1
+  },
+  {
+   "claim": "The term 'legal remuneration' includes all remuneration which the public servant is not permitted by the authority by which he is employed to accept, not just what he can lawfully demand.",
+   "premise": "s such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’. In this section and in sections 162, 163, 164, 165, 166, 167, 168, 169 and 409, ‘public servant’ includes an employee of any corporation or other body or organization set up, controlled or administered by, or under the authority of, the Federal Government.]\n  (a) A, a munsif, obtains from Z, a banker, a situation in Z's bank for A’s brother, as a reward to A for deciding a cause in favour of Z. A has committed the offence defined in this section.\n  (b) A, holding the office of 2[Consul] at the Court of a 3[Foreign] Power accepts a lakh of rupees from the Minist",
+   "kind": "negation",
+   "id": 12,
+   "label": 0
+  },
+  {
+   "claim": "For the purposes of this provision, 'public servant' includes an employee of any corporation or other body or organization set up, controlled, or administered by, or under the authority of, the Federal Government.",
+   "premise": " this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’. In this section and in sections 162, 163, 164, 165, 166, 167, 168, 169 and 409, ‘public servant’ includes an employee of any corporation or other body or organization set up, controlled or administered by, or under the authority of, the Federal Government.]\n  (a) A, a munsif, obtains from Z, a banker, a situation in Z's bank for A’s brother, as a reward to A for deciding a cause in favour of Z. A has committed the offence defined in this section.\n  (b) A, holding the office of 2[Consul] at the Court of a 3[Foreign] Power accepts a lakh of rupees from the Minister of that Power. It does not appear, that A accepted this sum as a motive or reward for doing or forbearing to do any particular official act, or for rendering or attempting to render any particular service to that Power with the 4[Government of Pakistan]. But it does appear that A accepted the sum as a motive or reward for generally showing favour in the exercise of his official functions to that Power. A has committed the offe",
+   "kind": "correct",
+   "id": 13,
+   "label": 1
+  },
+  {
+   "claim": "Under the Punjab Rented Premises Act, a landlord may seek eviction if the tenant has failed to pay or tender rent within thirty days after the expiry of the period stipulated for payment.",
+   "premise": "15. Grounds for eviction – A landlord may seek eviction of the tenant if–\n  (a) the period of tenancy has expired;\n  (b) the tenant has failed to pay or tender the rent within a period of thirty days after the expiry of the period stipulated in section 7;\n  (c) the tenant has committed breach of a term or condition of the tenancy agreement;\n  (d) the tenant has committed a violation of an obligation under section 13;\n  (e) the tenant has used the premises for a purpose which is different from the purpose for which it has been let out; or\n  (f) the tenant has sub-let the premises without the prior written consent of the landlord.",
+   "kind": "correct",
+   "id": 14,
+   "label": 1
+  },
+  {
+   "claim": "Under the Punjab Rented Premises Act, a landlord may seek eviction if the tenant has failed to pay or tender rent within sixty days after the expiry of the period stipulated for payment.",
+   "premise": "15. Grounds for eviction – A landlord may seek eviction of the tenant if–\n  (a) the period of tenancy has expired;\n  (b) the tenant has failed to pay or tender the rent within a period of thirty days after the expiry of the period stipulated in section 7;\n  (c) the tenant has committed breach of a term or condition of the tenancy agreement;\n  (d) the tenant has committed a violation of an obligation under section 13;\n  (e) the tenant has used the premises for a purpose which is different from the purpose for which it has been let out; or\n  (f) the tenant has sub-let the premises without the prior written consent of the landlord.",
+   "kind": "number",
+   "id": 14,
+   "label": 0
+  },
+  {
+   "claim": "Under the Punjab Rented Premises Act, a landlord shall seek eviction if the tenant has failed to pay or tender rent within thirty days after the expiry of the period stipulated for payment.",
+   "premise": "15. Grounds for eviction – A landlord may seek eviction of the tenant if–\n  (a) the period of tenancy has expired;\n  (b) the tenant has failed to pay or tender the rent within a period of thirty days after the expiry of the period stipulated in section 7;\n  (c) the tenant has committed breach of a term or condition of the tenancy agreement;\n  (d) the tenant has committed a violation of an obligation under section 13;\n  (e) the tenant has used the premises for a purpose which is different from the purpose for which it has been let out; or\n  (f) the tenant has sub-let the premises without the prior written consent of the landlord.",
+   "kind": "modal",
+   "id": 14,
+   "label": 0
+  },
+  {
+   "claim": "If the tenancy agreement does not specify a payment date, the tenant must pay or tender rent not later than the tenth day of the following month.",
+   "premise": "7. Payment of rent – (1) A tenant shall pay or tender the rent to the landlord in the mode and by the date mentioned in the tenancy agreement.\n  (2) If the date of payment is not mentioned in the tenancy agreement, a tenant shall pay or tender the rent not later than tenth day of the following month.\n  (3) If the mode of payment is not mentioned in the tenancy agreement, a tenant shall pay or tender the rent to the landlord through money order or deposit in the bank account of the landlord.",
+   "kind": "correct",
+   "id": 15,
+   "label": 1
+  },
+  {
+   "claim": "If the tenancy agreement does specify a payment date, the tenant must pay or tender rent not later than the tenth day of the following month.",
+   "premise": "7. Payment of rent – (1) A tenant shall pay or tender the rent to the landlord in the mode and by the date mentioned in the tenancy agreement.\n  (2) If the date of payment is not mentioned in the tenancy agreement, a tenant shall pay or tender the rent not later than tenth day of the following month.\n  (3) If the mode of payment is not mentioned in the tenancy agreement, a tenant shall pay or tender the rent to the landlord through money order or deposit in the bank account of the landlord.",
+   "kind": "negation",
+   "id": 15,
+   "label": 0
+  },
+  {
+   "claim": "If the tenancy agreement does not specify a payment date, the tenant may pay or tender rent not later than the tenth day of the following month.",
+   "premise": "7. Payment of rent – (1) A tenant shall pay or tender the rent to the landlord in the mode and by the date mentioned in the tenancy agreement.\n  (2) If the date of payment is not mentioned in the tenancy agreement, a tenant shall pay or tender the rent not later than tenth day of the following month.\n  (3) If the mode of payment is not mentioned in the tenancy agreement, a tenant shall pay or tender the rent to the landlord through money order or deposit in the bank account of the landlord.",
+   "kind": "modal",
+   "id": 15,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that a landlord may seek eviction of the tenant if specific grounds are met, including failure to pay rent within the stipulated period.",
+   "premise": "15. Grounds for eviction – A landlord may seek eviction of the tenant if–\n  (a) the period of tenancy has expired;\n  (b) the tenant has failed to pay or tender the rent within a period of thirty days after the expiry of the period stipulated in section 7;\n  (c) the tenant has committed breach of a term or condition of the tenancy agreement;\n  (d) the tenant has committed a violation of an obligation under section 13;\n  (e) the tenant has used the premises for a purpose which is different from the purpose for which it has been let out; or\n  (f) the tenant has sub-let the premises without the prior written consent of the landlord.",
+   "kind": "correct",
+   "id": 16,
+   "label": 1
+  },
+  {
+   "claim": "The provision states that a landlord may seek eviction of the tenant if specific grounds are not met, including failure to pay rent within the stipulated period.",
+   "premise": "15. Grounds for eviction – A landlord may seek eviction of the tenant if–\n  (a) the period of tenancy has expired;\n  (b) the tenant has failed to pay or tender the rent within a period of thirty days after the expiry of the period stipulated in section 7;\n  (c) the tenant has committed breach of a term or condition of the tenancy agreement;\n  (d) the tenant has committed a violation of an obligation under section 13;\n  (e) the tenant has used the premises for a purpose which is different from the purpose for which it has been let out; or\n  (f) the tenant has sub-let the premises without the prior written consent of the landlord.",
+   "kind": "negation",
+   "id": 16,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that a landlord shall seek eviction of the tenant if specific grounds are met, including failure to pay rent within the stipulated period.",
+   "premise": "15. Grounds for eviction – A landlord may seek eviction of the tenant if–\n  (a) the period of tenancy has expired;\n  (b) the tenant has failed to pay or tender the rent within a period of thirty days after the expiry of the period stipulated in section 7;\n  (c) the tenant has committed breach of a term or condition of the tenancy agreement;\n  (d) the tenant has committed a violation of an obligation under section 13;\n  (e) the tenant has used the premises for a purpose which is different from the purpose for which it has been let out; or\n  (f) the tenant has sub-let the premises without the prior written consent of the landlord.",
+   "kind": "modal",
+   "id": 16,
+   "label": 0
+  },
+  {
+   "claim": "The Rent Tribunal exercises exclusive jurisdiction over cases under this Act, meaning eviction proceedings must be brought before the Rent Tribunal.",
+   "premise": "16. Establishment of Rent Tribunal – (1) The Government shall establish a Rent Tribunal in a district or an area as it may deem necessary.\n  (2) A Rent Tribunal shall consist of one or more Special Judges (Rent) to be appointed by the Government in consultation with the Lahore High Court.\n  (3) Subject to this Act, the Lahore High Court may empower a civil judge or a judicial magistrate to act as Rent Tribunal for a district or an area.\n  (4) The Rent Tribunal shall exercise exclusive jurisdiction over a case under this Act.\n  (5) If there are more than one Special Judges (Rent) in a district or an area, a Special Judge (Rent) designated by the Lahore High Court shall act as an Administrative Special Judge (Rent) in the district or the area.",
+   "kind": "correct",
+   "id": 17,
+   "label": 1
+  },
+  {
+   "claim": "The Rent Tribunal exercises exclusive jurisdiction over cases under this Act, meaning eviction proceedings must not be brought before the Rent Tribunal.",
+   "premise": "16. Establishment of Rent Tribunal – (1) The Government shall establish a Rent Tribunal in a district or an area as it may deem necessary.\n  (2) A Rent Tribunal shall consist of one or more Special Judges (Rent) to be appointed by the Government in consultation with the Lahore High Court.\n  (3) Subject to this Act, the Lahore High Court may empower a civil judge or a judicial magistrate to act as Rent Tribunal for a district or an area.\n  (4) The Rent Tribunal shall exercise exclusive jurisdiction over a case under this Act.\n  (5) If there are more than one Special Judges (Rent) in a district or an area, a Special Judge (Rent) designated by the Lahore High Court shall act as an Administrative Special Judge (Rent) in the district or the area.",
+   "kind": "negation",
+   "id": 17,
+   "label": 0
+  },
+  {
+   "claim": "The Rent Tribunal exercises exclusive jurisdiction over cases under this Act, meaning eviction proceedings may be brought before the Rent Tribunal.",
+   "premise": "16. Establishment of Rent Tribunal – (1) The Government shall establish a Rent Tribunal in a district or an area as it may deem necessary.\n  (2) A Rent Tribunal shall consist of one or more Special Judges (Rent) to be appointed by the Government in consultation with the Lahore High Court.\n  (3) Subject to this Act, the Lahore High Court may empower a civil judge or a judicial magistrate to act as Rent Tribunal for a district or an area.\n  (4) The Rent Tribunal shall exercise exclusive jurisdiction over a case under this Act.\n  (5) If there are more than one Special Judges (Rent) in a district or an area, a Special Judge (Rent) designated by the Lahore High Court shall act as an Administrative Special Judge (Rent) in the district or the area.",
+   "kind": "modal",
+   "id": 17,
+   "label": 0
+  },
+  {
+   "claim": "If an eviction application is filed, the Rent Tribunal shall direct the tenant to deposit the rent due within a specified time and continue depositing it until the final order.",
+   "premise": "24. Payment of rent and other dues pending proceedings – (1) If an eviction application is filed, the Rent Tribunal, while granting leave to contest, shall direct the tenant to deposit the rent due from him within a specified time and continue to deposit the same in accordance with the tenancy agreement or as may be directed by the Rent Tribunal in the bank account of the landlord or in the Rent Tribunal till the final order.\n  (2) If there is a dispute as to the amount of rent due or rate of rent, the Rent Tribunal shall tentatively determine the dispute and pass the order for deposit of the rent in terms of sub-section (1).\n  (3) In case the tenant has not paid a utility bill, the Rent Tribunal shall direct the tenant to pay the utility bill.\n  (4) If a tenant fails to comply with a direction or order of the Rent Tribunal, the Rent Tribunal shall forthwith pass the final order.",
+   "kind": "correct",
+   "id": 18,
+   "label": 1
+  },
+  {
+   "claim": "If an eviction application is not filed, the Rent Tribunal shall direct the tenant to deposit the rent due within a specified time and continue depositing it until the final order.",
+   "premise": "24. Payment of rent and other dues pending proceedings – (1) If an eviction application is filed, the Rent Tribunal, while granting leave to contest, shall direct the tenant to deposit the rent due from him within a specified time and continue to deposit the same in accordance with the tenancy agreement or as may be directed by the Rent Tribunal in the bank account of the landlord or in the Rent Tribunal till the final order.\n  (2) If there is a dispute as to the amount of rent due or rate of rent, the Rent Tribunal shall tentatively determine the dispute and pass the order for deposit of the rent in terms of sub-section (1).\n  (3) In case the tenant has not paid a utility bill, the Rent Tribunal shall direct the tenant to pay the utility bill.\n  (4) If a tenant fails to comply with a direction or order of the Rent Tribunal, the Rent Tribunal shall forthwith pass the final order.",
+   "kind": "negation",
+   "id": 18,
+   "label": 0
+  },
+  {
+   "claim": "If an eviction application is filed, the Rent Tribunal may direct the tenant to deposit the rent due within a specified time and continue depositing it until the final order.",
+   "premise": "24. Payment of rent and other dues pending proceedings – (1) If an eviction application is filed, the Rent Tribunal, while granting leave to contest, shall direct the tenant to deposit the rent due from him within a specified time and continue to deposit the same in accordance with the tenancy agreement or as may be directed by the Rent Tribunal in the bank account of the landlord or in the Rent Tribunal till the final order.\n  (2) If there is a dispute as to the amount of rent due or rate of rent, the Rent Tribunal shall tentatively determine the dispute and pass the order for deposit of the rent in terms of sub-section (1).\n  (3) In case the tenant has not paid a utility bill, the Rent Tribunal shall direct the tenant to pay the utility bill.\n  (4) If a tenant fails to comply with a direction or order of the Rent Tribunal, the Rent Tribunal shall forthwith pass the final order.",
+   "kind": "modal",
+   "id": 18,
+   "label": 0
+  },
+  {
+   "claim": "If the landlord refuses to accept the rent, the tenant may file an application in the Rent Tribunal for deposit of the rent, which may affect the determination of non-payment.",
+   "premise": "20. Application for deposit of rent – (1) Notwithstanding anything contained in this Act, if a landlord refuses to accept the rent, the tenant may file an application in the Rent Tribunal for deposit of the rent.\n  (2) The Rent Tribunal shall, without prejudice to the rights of the landlord, allow the tenant to deposit the rent for the period for which the landlord has refused to receive the rent.\n  (3) The Rent Tribunal shall inform the landlord of the deposit of rent by the tenant and may pass an order permitting the landlord to collect the same.",
+   "kind": "correct",
+   "id": 19,
+   "label": 1
+  },
+  {
+   "claim": "If the landlord refuses to accept the rent, the tenant shall file an application in the Rent Tribunal for deposit of the rent, which may affect the determination of non-payment.",
+   "premise": "20. Application for deposit of rent – (1) Notwithstanding anything contained in this Act, if a landlord refuses to accept the rent, the tenant may file an application in the Rent Tribunal for deposit of the rent.\n  (2) The Rent Tribunal shall, without prejudice to the rights of the landlord, allow the tenant to deposit the rent for the period for which the landlord has refused to receive the rent.\n  (3) The Rent Tribunal shall inform the landlord of the deposit of rent by the tenant and may pass an order permitting the landlord to collect the same.",
+   "kind": "modal",
+   "id": 19,
+   "label": 0
+  },
+  {
+   "claim": "The Constitution provides that all citizens are equal before law and are entitled to equal protection of law, and that there shall be no discrimination on the basis of sex.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "correct",
+   "id": 20,
+   "label": 1
+  },
+  {
+   "claim": "The Constitution provides that all citizens are not equal before law and are entitled to equal protection of law, and that there shall be no discrimination on the basis of sex.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "negation",
+   "id": 20,
+   "label": 0
+  },
+  {
+   "claim": "The Constitution provides that all citizens are equal before law and are entitled to equal protection of law, and that there may be no discrimination on the basis of sex.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "modal",
+   "id": 20,
+   "label": 0
+  },
+  {
+   "claim": "All citizens are equal before law and are entitled to equal protection of law.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "correct",
+   "id": 21,
+   "label": 1
+  },
+  {
+   "claim": "All citizens are not equal before law and are entitled to equal protection of law.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "negation",
+   "id": 21,
+   "label": 0
+  },
+  {
+   "claim": "There shall be no discrimination on the basis of sex.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "correct",
+   "id": 22,
+   "label": 1
+  },
+  {
+   "claim": "There shall not be no discrimination on the basis of sex.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "negation",
+   "id": 22,
+   "label": 0
+  },
+  {
+   "claim": "There may be no discrimination on the basis of sex.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "modal",
+   "id": 22,
+   "label": 0
+  },
+  {
+   "claim": "Nothing in this Article prevents the State from making any special provision for the protection of women and children.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "correct",
+   "id": 23,
+   "label": 1
+  },
+  {
+   "claim": "Yes, the law requires a man who pronounces talaq to give the Chairman notice in writing as soon as may be after the pronouncement.",
+   "premise": "7. Talaq. (1) Any man who wishes to divorce his wife shall, as soon as may be after the pronouncement of talaq in any form whatsoever, give the Chairman notice in writing of his having done so, and shall supply a copy thereof to the wife 2[:]\n  Provided that where the parties belong to Fiqah-e-Jafria,⸺\n  (a) the man may voluntarily and with his free will pronounce himself or through duly authorized attorney (Vakil) Talaq uttering in literal Arabic words (seegha) in the physical presence of at least two witnesses qualifying the requirements of clause (1) of Article 17 of the Qanun-e-Shahadat, 1984 (P.O. No. 1 of 1984);\n  (b) the pronouncement of Talaq shall be ineffective if it is done jokingly or under anger, intoxication, insanity, duress or coercion of any kind and from any corner whatsoever; and\n  (c) in case of dispute, with reference to clauses (a) or (b) arising due to difference of opinion, the parties or any of the parties may have recourse to a court of competent jurisdiction or by approach",
+   "kind": "correct",
+   "id": 24,
+   "label": 1
+  },
+  {
+   "claim": "Yes, the law requires a man who pronounces talaq to give the Chairman notice in writing as soon as shall be after the pronouncement.",
+   "premise": "7. Talaq. (1) Any man who wishes to divorce his wife shall, as soon as may be after the pronouncement of talaq in any form whatsoever, give the Chairman notice in writing of his having done so, and shall supply a copy thereof to the wife 2[:]\n  Provided that where the parties belong to Fiqah-e-Jafria,⸺\n  (a) the man may voluntarily and with his free will pronounce himself or through duly authorized attorney (Vakil) Talaq uttering in literal Arabic words (seegha) in the physical presence of at least two witnesses qualifying the requirements of clause (1) of Article 17 of the Qanun-e-Shahadat, 1984 (P.O. No. 1 of 1984);\n  (b) the pronouncement of Talaq shall be ineffective if it is done jokingly or under anger, intoxication, insanity, duress or coercion of any kind and from any corner whatsoever; and\n  (c) in case of dispute, with reference to clauses (a) or (b) arising due to difference of opinion, the parties or any of the parties may have recourse to a court of competent jurisdiction or by approach",
+   "kind": "modal",
+   "id": 24,
+   "label": 0
+  },
+  {
+   "claim": "The man must give the Chairman notice in writing and supply a copy of that notice to the wife.",
+   "premise": "7. Talaq. (1) Any man who wishes to divorce his wife shall, as soon as may be after the pronouncement of talaq in any form whatsoever, give the Chairman notice in writing of his having done so, and shall supply a copy thereof to the wife 2[:]\n  Provided that where the parties belong to Fiqah-e-Jafria,⸺\n  (a) the man may voluntarily and with his free will pronounce himself or through duly authorized attorney (Vakil) Talaq uttering in literal Arabic words (seegha) in the physical presence of at least two witnesses qualifying the requirements of clause (1) of Article 17 of the Qanun-e-Shahadat, 1984 (P.O. No. 1 of 1984);\n  (b) the pronouncement of Talaq shall be ineffective if it is done jokingly or under anger, intoxication, insanity, duress or coercion of any kind and from any corner whatsoever; and\n  (c) in case of dispute, with reference to clauses (a) or (b) arising due to difference of opinion, the parties or any of the parties may have recourse to a court of competent jurisdiction or by approaching the “Mujtahid-e-Alam” and the decision of Mujtahid-e-Alam shall have a status of an award and the same shall be dealt",
+   "kind": "correct",
+   "id": 25,
+   "label": 1
+  },
+  {
+   "claim": "The man must not give the Chairman notice in writing and supply a copy of that notice to the wife.",
+   "premise": "7. Talaq. (1) Any man who wishes to divorce his wife shall, as soon as may be after the pronouncement of talaq in any form whatsoever, give the Chairman notice in writing of his having done so, and shall supply a copy thereof to the wife 2[:]\n  Provided that where the parties belong to Fiqah-e-Jafria,⸺\n  (a) the man may voluntarily and with his free will pronounce himself or through duly authorized attorney (Vakil) Talaq uttering in literal Arabic words (seegha) in the physical presence of at least two witnesses qualifying the requirements of clause (1) of Article 17 of the Qanun-e-Shahadat, 1984 (P.O. No. 1 of 1984);\n  (b) the pronouncement of Talaq shall be ineffective if it is done jokingly or under anger, intoxication, insanity, duress or coercion of any kind and from any corner whatsoever; and\n  (c) in case of dispute, with reference to clauses (a) or (b) arising due to difference of opinion, the parties or any of the parties may have recourse to a court of competent jurisdiction or by approaching the “Mujtahid-e-Alam” and the decision of Mujtahid-e-Alam shall have a status of an award and the same shall be dealt",
+   "kind": "negation",
+   "id": 25,
+   "label": 0
+  },
+  {
+   "claim": "The man may give the Chairman notice in writing and supply a copy of that notice to the wife.",
+   "premise": "7. Talaq. (1) Any man who wishes to divorce his wife shall, as soon as may be after the pronouncement of talaq in any form whatsoever, give the Chairman notice in writing of his having done so, and shall supply a copy thereof to the wife 2[:]\n  Provided that where the parties belong to Fiqah-e-Jafria,⸺\n  (a) the man may voluntarily and with his free will pronounce himself or through duly authorized attorney (Vakil) Talaq uttering in literal Arabic words (seegha) in the physical presence of at least two witnesses qualifying the requirements of clause (1) of Article 17 of the Qanun-e-Shahadat, 1984 (P.O. No. 1 of 1984);\n  (b) the pronouncement of Talaq shall be ineffective if it is done jokingly or under anger, intoxication, insanity, duress or coercion of any kind and from any corner whatsoever; and\n  (c) in case of dispute, with reference to clauses (a) or (b) arising due to difference of opinion, the parties or any of the parties may have recourse to a court of competent jurisdiction or by approaching the “Mujtahid-e-Alam” and the decision of Mujtahid-e-Alam shall have a status of an award and the same shall be dealt",
+   "kind": "modal",
+   "id": 25,
+   "label": 0
+  },
+  {
+   "claim": "A person who contravenes the notice requirement may be punished with simple imprisonment for a term up to one year, or a fine up to five thousand rupees, or both.",
+   "premise": "cil of Islamic Ideology shall maintain a panel of Mujtahid- e-Alam having aforesaid qualifications.] _________________________________________________________________________________ 1Subs. by F.A.O., 1975, Art. 2 & Sch., for certain words. 2Subs. and ins. by the Muslim Family Law (Second Amendment) Act, 2021 (XXIX of 2021), s. 2.\n  (1A) As enshrined in Article 227 of the Constitution of the Islamic Republic of Pakistan, the divorce and matters connected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq ",
+   "kind": "correct",
+   "id": 26,
+   "label": 1
+  },
+  {
+   "claim": "A person who contravenes the notice requirement may be punished with simple imprisonment for a term up to three year, or a fine up to five thousand rupees, or both.",
+   "premise": "cil of Islamic Ideology shall maintain a panel of Mujtahid- e-Alam having aforesaid qualifications.] _________________________________________________________________________________ 1Subs. by F.A.O., 1975, Art. 2 & Sch., for certain words. 2Subs. and ins. by the Muslim Family Law (Second Amendment) Act, 2021 (XXIX of 2021), s. 2.\n  (1A) As enshrined in Article 227 of the Constitution of the Islamic Republic of Pakistan, the divorce and matters connected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq ",
+   "kind": "number",
+   "id": 26,
+   "label": 0
+  },
+  {
+   "claim": "A person who contravenes the notice requirement shall be punished with simple imprisonment for a term up to one year, or a fine up to five thousand rupees, or both.",
+   "premise": "cil of Islamic Ideology shall maintain a panel of Mujtahid- e-Alam having aforesaid qualifications.] _________________________________________________________________________________ 1Subs. by F.A.O., 1975, Art. 2 & Sch., for certain words. 2Subs. and ins. by the Muslim Family Law (Second Amendment) Act, 2021 (XXIX of 2021), s. 2.\n  (1A) As enshrined in Article 227 of the Constitution of the Islamic Republic of Pakistan, the divorce and matters connected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq ",
+   "kind": "modal",
+   "id": 26,
+   "label": 0
+  },
+  {
+   "claim": "Unless revoked earlier, a talaq is not effective until ninety days have expired from the day the notice is delivered to the Chairman.",
+   "premise": "d ins. by the Muslim Family Law (Second Amendment) Act, 2021 (XXIX of 2021), s. 2.\n  (1A) As enshrined in Article 227 of the Constitution of the Islamic Republic of Pakistan, the divorce and matters connected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "correct",
+   "id": 27,
+   "label": 1
+  },
+  {
+   "claim": "Unless revoked earlier, a talaq is effective until ninety days have expired from the day the notice is delivered to the Chairman.",
+   "premise": "d ins. by the Muslim Family Law (Second Amendment) Act, 2021 (XXIX of 2021), s. 2.\n  (1A) As enshrined in Article 227 of the Constitution of the Islamic Republic of Pakistan, the divorce and matters connected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "negation",
+   "id": 27,
+   "label": 0
+  },
+  {
+   "claim": "Unless revoked earlier, a talaq is not effective until thirty days have expired from the day the notice is delivered to the Chairman.",
+   "premise": "d ins. by the Muslim Family Law (Second Amendment) Act, 2021 (XXIX of 2021), s. 2.\n  (1A) As enshrined in Article 227 of the Constitution of the Islamic Republic of Pakistan, the divorce and matters connected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "number",
+   "id": 27,
+   "label": 0
+  },
+  {
+   "claim": "If the wife is pregnant when talaq is pronounced, the talaq is not effective until the ninety-day period or the pregnancy, whichever is later, ends.",
+   "premise": "th fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "correct",
+   "id": 28,
+   "label": 1
+  },
+  {
+   "claim": "If the wife is pregnant when talaq is pronounced, the talaq is effective until the ninety-day period or the pregnancy, whichever is later, ends.",
+   "premise": "th fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "negation",
+   "id": 28,
+   "label": 0
+  },
+  {
+   "claim": "If the wife is pregnant when talaq is pronounced, the talaq is not effective until the thirty-day period or the pregnancy, whichever is later, ends.",
+   "premise": "th fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "number",
+   "id": 28,
+   "label": 0
+  },
+  {
+   "claim": "Within thirty days of receiving the notice, the Chairman shall constitute an Arbitration Council to bring about reconciliation between the parties.",
+   "premise": "nnected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "correct",
+   "id": 29,
+   "label": 1
+  },
+  {
+   "claim": "Within thirty days of receiving the notice, the Chairman shall not constitute an Arbitration Council to bring about reconciliation between the parties.",
+   "premise": "nnected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "negation",
+   "id": 29,
+   "label": 0
+  },
+  {
+   "claim": "Within sixty days of receiving the notice, the Chairman shall constitute an Arbitration Council to bring about reconciliation between the parties.",
+   "premise": "nnected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "number",
+   "id": 29,
+   "label": 0
+  },
+  {
+   "claim": "Within thirty days of receiving the notice, the Chairman may constitute an Arbitration Council to bring about reconciliation between the parties.",
+   "premise": "nnected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "modal",
+   "id": 29,
+   "label": 0
+  },
+  {
+   "claim": "A public servant who takes a bribe for an official act can be imprisoned, fined, or both.",
+   "premise": "g to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’",
+   "kind": "correct",
+   "id": 30,
+   "label": 1
+  },
+  {
+   "claim": "The law provides for imprisonment of either description for a term which may extend to three years, or a fine, or both.",
+   "premise": "g to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’",
+   "kind": "correct",
+   "id": 31,
+   "label": 1
+  },
+  {
+   "claim": "The law provides for imprisonment of either description for a term which may extend to seven years, or a fine, or both.",
+   "premise": "g to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’",
+   "kind": "number",
+   "id": 31,
+   "label": 0
+  },
+  {
+   "claim": "The law provides for imprisonment of either description for a term which shall extend to three years, or a fine, or both.",
+   "premise": "g to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” are not restricted to remuneration which a public servant can lawfully demand, but include all remuneration which he is permitted by the 4[authority by which he is employed], to accept. “A motive or reward for doing.” A person who receives a gratification as a motive for doing what he does not intend to do, or as a reward for doing what he has not done, comes within these words. 1[‘Public servant’",
+   "kind": "modal",
+   "id": 31,
+   "label": 0
+  },
+  {
+   "claim": "The provision applies to accepting, obtaining, agreeing to accept, or attempting to obtain the gratification.",
+   "premise": "161. Public servant taking gratification other than legal remuneration in respect of an official act Whoever, being or expecting to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratific",
+   "kind": "correct",
+   "id": 32,
+   "label": 1
+  },
+  {
+   "claim": "The gratification must be other than legal remuneration.",
+   "premise": "161. Public servant taking gratification other than legal remuneration in respect of an official act Whoever, being or expecting to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in mon",
+   "kind": "correct",
+   "id": 33,
+   "label": 1
+  },
+  {
+   "claim": "The gratification must not be other than legal remuneration.",
+   "premise": "161. Public servant taking gratification other than legal remuneration in respect of an official act Whoever, being or expecting to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in mon",
+   "kind": "negation",
+   "id": 33,
+   "label": 0
+  },
+  {
+   "claim": "The gratification may be other than legal remuneration.",
+   "premise": "161. Public servant taking gratification other than legal remuneration in respect of an official act Whoever, being or expecting to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in mon",
+   "kind": "modal",
+   "id": 33,
+   "label": 0
+  },
+  {
+   "claim": "The gratification must be taken as a motive or reward for doing or forbearing to do an official act.",
+   "premise": "161. Public servant taking gratification other than legal remuneration in respect of an official act Whoever, being or expecting to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” ar",
+   "kind": "correct",
+   "id": 34,
+   "label": 1
+  },
+  {
+   "claim": "The gratification must not be taken as a motive or reward for doing or forbearing to do an official act.",
+   "premise": "161. Public servant taking gratification other than legal remuneration in respect of an official act Whoever, being or expecting to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” ar",
+   "kind": "negation",
+   "id": 34,
+   "label": 0
+  },
+  {
+   "claim": "The gratification may be taken as a motive or reward for doing or forbearing to do an official act.",
+   "premise": "161. Public servant taking gratification other than legal remuneration in respect of an official act Whoever, being or expecting to be a public servant, accepts or obtains, or agrees to accept, or attempts to obtain from any person, for himself or for any other person, any gratification whatever, other than legal remuneration, as a motive or reward for doing or for bearing to do any official act or for showing or for bearing to show, in the exercise of his official functions, favour or disfavour to any person, or for rendering or attempting to render any service or disservice to any person, 2[with the 3[Federal], or any Provincial Government or Legislature], or with any public servant, as such, shall be punished with imprisonment of either description for a term which may extend to three years or with fine or with both.\n  Explanation __ “Expecting to be a public servant.” If a person not expecting to be in office obtains a gratification by deceiving others into a belief that he is about to be in office, and that he will then serve them, he may be guilty of cheating, but he is not guilty of the offence defined in this section. “Gratification.” The word “gratification” is not restricted to pecuniary gratifications, or to gratifications estimable in money. “Legal remuneration.” The words “legal remuneration” ar",
+   "kind": "modal",
+   "id": 34,
+   "label": 0
+  },
+  {
+   "claim": "The term public servant is defined by a list of descriptions in the Penal Code.",
+   "premise": "21. “Public servant” The words “public servant” denote a person falling under any of the descriptions hereinafter following, namely:__ 4[* * * * * * *] Second.__ Every Commissioned Officer in the Military 5[Naval or Air] Forces of 6[Pakistan] while serving under 7[the 8[Federal Government] or any Provincial Government]; Third.__ Every Judge ; Fourth.__ Every officer of a Court of Justice whose duty it is, as such officer, to investigate or report on any matter of law or fact, or to make, authenticate, or keep any document, or to take charge or dispose of any property, or to execute any judicial process, or to administer any oath, or to interpret, or to preserve order in the Court ; and every person specially authorized by a Court of Justice to perform any of such duties ; Fifth.__ Every juryman, assessor, or member of a panchayat assisting a Court of Justice or public servant ; Sixth.__ Every arbitrator or other person to whom any cause or matter has been referred for decision or report by any Court of Jus",
+   "kind": "correct",
+   "id": 35,
+   "label": 1
+  },
+  {
+   "claim": "The term public servant is not defined by a list of descriptions in the Penal Code.",
+   "premise": "21. “Public servant” The words “public servant” denote a person falling under any of the descriptions hereinafter following, namely:__ 4[* * * * * * *] Second.__ Every Commissioned Officer in the Military 5[Naval or Air] Forces of 6[Pakistan] while serving under 7[the 8[Federal Government] or any Provincial Government]; Third.__ Every Judge ; Fourth.__ Every officer of a Court of Justice whose duty it is, as such officer, to investigate or report on any matter of law or fact, or to make, authenticate, or keep any document, or to take charge or dispose of any property, or to execute any judicial process, or to administer any oath, or to interpret, or to preserve order in the Court ; and every person specially authorized by a Court of Justice to perform any of such duties ; Fifth.__ Every juryman, assessor, or member of a panchayat assisting a Court of Justice or public servant ; Sixth.__ Every arbitrator or other person to whom any cause or matter has been referred for decision or report by any Court of Jus",
+   "kind": "negation",
+   "id": 35,
+   "label": 0
+  },
+  {
+   "claim": "Under the Punjab law, a landlord may seek eviction if the tenant has failed to pay or tender rent within thirty days after the expiry of the period stipulated for payment.",
+   "premise": "15. Grounds for eviction – A landlord may seek eviction of the tenant if–\n  (a) the period of tenancy has expired;\n  (b) the tenant has failed to pay or tender the rent within a period of thirty days after the expiry of the period stipulated in section 7;\n  (c) the tenant has committed breach of a term or condition of the tenancy agreement;\n  (d) the tenant has committed a violation of an obligation under section 13;\n  (e) the tenant has used the premises for a purpose which is different from the purpose for which it has been let out; or\n  (f) the tenant has sub-let the premises without the prior written consent of the landlord.",
+   "kind": "correct",
+   "id": 36,
+   "label": 1
+  },
+  {
+   "claim": "Under the Punjab law, a landlord may seek eviction if the tenant has failed to pay or tender rent within sixty days after the expiry of the period stipulated for payment.",
+   "premise": "15. Grounds for eviction – A landlord may seek eviction of the tenant if–\n  (a) the period of tenancy has expired;\n  (b) the tenant has failed to pay or tender the rent within a period of thirty days after the expiry of the period stipulated in section 7;\n  (c) the tenant has committed breach of a term or condition of the tenancy agreement;\n  (d) the tenant has committed a violation of an obligation under section 13;\n  (e) the tenant has used the premises for a purpose which is different from the purpose for which it has been let out; or\n  (f) the tenant has sub-let the premises without the prior written consent of the landlord.",
+   "kind": "number",
+   "id": 36,
+   "label": 0
+  },
+  {
+   "claim": "Under the Punjab law, a landlord shall seek eviction if the tenant has failed to pay or tender rent within thirty days after the expiry of the period stipulated for payment.",
+   "premise": "15. Grounds for eviction – A landlord may seek eviction of the tenant if–\n  (a) the period of tenancy has expired;\n  (b) the tenant has failed to pay or tender the rent within a period of thirty days after the expiry of the period stipulated in section 7;\n  (c) the tenant has committed breach of a term or condition of the tenancy agreement;\n  (d) the tenant has committed a violation of an obligation under section 13;\n  (e) the tenant has used the premises for a purpose which is different from the purpose for which it has been let out; or\n  (f) the tenant has sub-let the premises without the prior written consent of the landlord.",
+   "kind": "modal",
+   "id": 36,
+   "label": 0
+  },
+  {
+   "claim": "If the tenancy agreement does not mention a date for payment, the tenant shall pay or tender the rent not later than the tenth day of the following month.",
+   "premise": "7. Payment of rent – (1) A tenant shall pay or tender the rent to the landlord in the mode and by the date mentioned in the tenancy agreement.\n  (2) If the date of payment is not mentioned in the tenancy agreement, a tenant shall pay or tender the rent not later than tenth day of the following month.\n  (3) If the mode of payment is not mentioned in the tenancy agreement, a tenant shall pay or tender the rent to the landlord through money order or deposit in the bank account of the landlord.",
+   "kind": "correct",
+   "id": 37,
+   "label": 1
+  },
+  {
+   "claim": "If the tenancy agreement does mention a date for payment, the tenant shall pay or tender the rent not later than the tenth day of the following month.",
+   "premise": "7. Payment of rent – (1) A tenant shall pay or tender the rent to the landlord in the mode and by the date mentioned in the tenancy agreement.\n  (2) If the date of payment is not mentioned in the tenancy agreement, a tenant shall pay or tender the rent not later than tenth day of the following month.\n  (3) If the mode of payment is not mentioned in the tenancy agreement, a tenant shall pay or tender the rent to the landlord through money order or deposit in the bank account of the landlord.",
+   "kind": "negation",
+   "id": 37,
+   "label": 0
+  },
+  {
+   "claim": "If the tenancy agreement does not mention a date for payment, the tenant may pay or tender the rent not later than the tenth day of the following month.",
+   "premise": "7. Payment of rent – (1) A tenant shall pay or tender the rent to the landlord in the mode and by the date mentioned in the tenancy agreement.\n  (2) If the date of payment is not mentioned in the tenancy agreement, a tenant shall pay or tender the rent not later than tenth day of the following month.\n  (3) If the mode of payment is not mentioned in the tenancy agreement, a tenant shall pay or tender the rent to the landlord through money order or deposit in the bank account of the landlord.",
+   "kind": "modal",
+   "id": 37,
+   "label": 0
+  },
+  {
+   "claim": "The Rent Tribunal exercises exclusive jurisdiction over a case under this Act.",
+   "premise": "16. Establishment of Rent Tribunal – (1) The Government shall establish a Rent Tribunal in a district or an area as it may deem necessary.\n  (2) A Rent Tribunal shall consist of one or more Special Judges (Rent) to be appointed by the Government in consultation with the Lahore High Court.\n  (3) Subject to this Act, the Lahore High Court may empower a civil judge or a judicial magistrate to act as Rent Tribunal for a district or an area.\n  (4) The Rent Tribunal shall exercise exclusive jurisdiction over a case under this Act.\n  (5) If there are more than one Special Judges (Rent) in a district or an area, a Special Judge (Rent) designated by the Lahore High Court shall act as an Administrative Special Judge (Rent) in the district or the area.",
+   "kind": "correct",
+   "id": 38,
+   "label": 1
+  },
+  {
+   "claim": "If an eviction application is filed, the Rent Tribunal shall direct the tenant to deposit the rent due from him within a specified time and continue to deposit the same till the final order.",
+   "premise": "24. Payment of rent and other dues pending proceedings – (1) If an eviction application is filed, the Rent Tribunal, while granting leave to contest, shall direct the tenant to deposit the rent due from him within a specified time and continue to deposit the same in accordance with the tenancy agreement or as may be directed by the Rent Tribunal in the bank account of the landlord or in the Rent Tribunal till the final order.\n  (2) If there is a dispute as to the amount of rent due or rate of rent, the Rent Tribunal shall tentatively determine the dispute and pass the order for deposit of the rent in terms of sub-section (1).\n  (3) In case the tenant has not paid a utility bill, the Rent Tribunal shall direct the tenant to pay the utility bill.\n  (4) If a tenant fails to comply with a direction or order of the Rent Tribunal, the Rent Tribunal shall forthwith pass the final order.",
+   "kind": "correct",
+   "id": 39,
+   "label": 1
+  },
+  {
+   "claim": "If an eviction application is not filed, the Rent Tribunal shall direct the tenant to deposit the rent due from him within a specified time and continue to deposit the same till the final order.",
+   "premise": "24. Payment of rent and other dues pending proceedings – (1) If an eviction application is filed, the Rent Tribunal, while granting leave to contest, shall direct the tenant to deposit the rent due from him within a specified time and continue to deposit the same in accordance with the tenancy agreement or as may be directed by the Rent Tribunal in the bank account of the landlord or in the Rent Tribunal till the final order.\n  (2) If there is a dispute as to the amount of rent due or rate of rent, the Rent Tribunal shall tentatively determine the dispute and pass the order for deposit of the rent in terms of sub-section (1).\n  (3) In case the tenant has not paid a utility bill, the Rent Tribunal shall direct the tenant to pay the utility bill.\n  (4) If a tenant fails to comply with a direction or order of the Rent Tribunal, the Rent Tribunal shall forthwith pass the final order.",
+   "kind": "negation",
+   "id": 39,
+   "label": 0
+  },
+  {
+   "claim": "If an eviction application is filed, the Rent Tribunal may direct the tenant to deposit the rent due from him within a specified time and continue to deposit the same till the final order.",
+   "premise": "24. Payment of rent and other dues pending proceedings – (1) If an eviction application is filed, the Rent Tribunal, while granting leave to contest, shall direct the tenant to deposit the rent due from him within a specified time and continue to deposit the same in accordance with the tenancy agreement or as may be directed by the Rent Tribunal in the bank account of the landlord or in the Rent Tribunal till the final order.\n  (2) If there is a dispute as to the amount of rent due or rate of rent, the Rent Tribunal shall tentatively determine the dispute and pass the order for deposit of the rent in terms of sub-section (1).\n  (3) In case the tenant has not paid a utility bill, the Rent Tribunal shall direct the tenant to pay the utility bill.\n  (4) If a tenant fails to comply with a direction or order of the Rent Tribunal, the Rent Tribunal shall forthwith pass the final order.",
+   "kind": "modal",
+   "id": 39,
+   "label": 0
+  },
+  {
+   "claim": "If a tenant fails to comply with a direction or order of the Rent Tribunal, the Rent Tribunal shall forthwith pass the final order.",
+   "premise": "t the tenant to deposit the rent due from him within a specified time and continue to deposit the same in accordance with the tenancy agreement or as may be directed by the Rent Tribunal in the bank account of the landlord or in the Rent Tribunal till the final order.\n  (2) If there is a dispute as to the amount of rent due or rate of rent, the Rent Tribunal shall tentatively determine the dispute and pass the order for deposit of the rent in terms of sub-section (1).\n  (3) In case the tenant has not paid a utility bill, the Rent Tribunal shall direct the tenant to pay the utility bill.\n  (4) If a tenant fails to comply with a direction or order of the Rent Tribunal, the Rent Tribunal shall forthwith pass the final order.",
+   "kind": "correct",
+   "id": 40,
+   "label": 1
+  },
+  {
+   "claim": "If a tenant fails to comply with a direction or order of the Rent Tribunal, the Rent Tribunal shall not forthwith pass the final order.",
+   "premise": "t the tenant to deposit the rent due from him within a specified time and continue to deposit the same in accordance with the tenancy agreement or as may be directed by the Rent Tribunal in the bank account of the landlord or in the Rent Tribunal till the final order.\n  (2) If there is a dispute as to the amount of rent due or rate of rent, the Rent Tribunal shall tentatively determine the dispute and pass the order for deposit of the rent in terms of sub-section (1).\n  (3) In case the tenant has not paid a utility bill, the Rent Tribunal shall direct the tenant to pay the utility bill.\n  (4) If a tenant fails to comply with a direction or order of the Rent Tribunal, the Rent Tribunal shall forthwith pass the final order.",
+   "kind": "negation",
+   "id": 40,
+   "label": 0
+  },
+  {
+   "claim": "If a tenant fails to comply with a direction or order of the Rent Tribunal, the Rent Tribunal may forthwith pass the final order.",
+   "premise": "t the tenant to deposit the rent due from him within a specified time and continue to deposit the same in accordance with the tenancy agreement or as may be directed by the Rent Tribunal in the bank account of the landlord or in the Rent Tribunal till the final order.\n  (2) If there is a dispute as to the amount of rent due or rate of rent, the Rent Tribunal shall tentatively determine the dispute and pass the order for deposit of the rent in terms of sub-section (1).\n  (3) In case the tenant has not paid a utility bill, the Rent Tribunal shall direct the tenant to pay the utility bill.\n  (4) If a tenant fails to comply with a direction or order of the Rent Tribunal, the Rent Tribunal shall forthwith pass the final order.",
+   "kind": "modal",
+   "id": 40,
+   "label": 0
+  },
+  {
+   "claim": "If a landlord refuses to accept the rent, the tenant may file an application in the Rent Tribunal for deposit of the rent.",
+   "premise": "20. Application for deposit of rent – (1) Notwithstanding anything contained in this Act, if a landlord refuses to accept the rent, the tenant may file an application in the Rent Tribunal for deposit of the rent.\n  (2) The Rent Tribunal shall, without prejudice to the rights of the landlord, allow the tenant to deposit the rent for the period for which the landlord has refused to receive the rent.\n  (3) The Rent Tribunal shall inform the landlord of the deposit of rent by the tenant and may pass an order permitting the landlord to collect the same.",
+   "kind": "correct",
+   "id": 41,
+   "label": 1
+  },
+  {
+   "claim": "If a landlord refuses to accept the rent, the tenant shall file an application in the Rent Tribunal for deposit of the rent.",
+   "premise": "20. Application for deposit of rent – (1) Notwithstanding anything contained in this Act, if a landlord refuses to accept the rent, the tenant may file an application in the Rent Tribunal for deposit of the rent.\n  (2) The Rent Tribunal shall, without prejudice to the rights of the landlord, allow the tenant to deposit the rent for the period for which the landlord has refused to receive the rent.\n  (3) The Rent Tribunal shall inform the landlord of the deposit of rent by the tenant and may pass an order permitting the landlord to collect the same.",
+   "kind": "modal",
+   "id": 41,
+   "label": 0
+  },
+  {
+   "claim": "The Constitution provides that all citizens are equal before law and are entitled to equal protection of law.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "correct",
+   "id": 42,
+   "label": 1
+  },
+  {
+   "claim": "The Constitution provides that all citizens are not equal before law and are entitled to equal protection of law.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "negation",
+   "id": 42,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that there shall be no discrimination on the basis of sex.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "correct",
+   "id": 43,
+   "label": 1
+  },
+  {
+   "claim": "The provision states that there shall not be no discrimination on the basis of sex.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "negation",
+   "id": 43,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that there may be no discrimination on the basis of sex.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "modal",
+   "id": 43,
+   "label": 0
+  },
+  {
+   "claim": "The provision allows the State to make special provisions for the protection of women and children, notwithstanding the equality guarantee.",
+   "premise": "25. Equality of citizens\n  (1) All citizens are equal before law and are entitled to equal protection of law.\n  (2) There shall be no discrimination on the basis of sex 1[*].\n  (3) Nothing in this Article shall prevent the State from making any special provision for the protection of women and children.",
+   "kind": "correct",
+   "id": 44,
+   "label": 1
+  },
+  {
+   "claim": "The law provides that a person who commits qatl-i-amd is punished with death as qisas, or with death or imprisonment for life as ta'zir, or with imprisonment up to twenty-five years where qisas is not applicable.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "correct",
+   "id": 45,
+   "label": 1
+  },
+  {
+   "claim": "The law provides that a person who commits qatl-i-amd is punished with death as qisas, or with death or imprisonment for life as ta'zir, or with imprisonment up to twenty-five years where qisas is applicable.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "negation",
+   "id": 45,
+   "label": 0
+  },
+  {
+   "claim": "The law provides that a person who commits qatl-i-amd is punished with death as qisas, or with death or imprisonment for life as ta'zir, or with imprisonment up to twenty-ten years where qisas is not applicable.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "number",
+   "id": 45,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that the punishment for qatl-i-amd is death as qisas.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "correct",
+   "id": 46,
+   "label": 1
+  },
+  {
+   "claim": "The provision states that the punishment for qatl-i-amd is not death as qisas.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "negation",
+   "id": 46,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that if the proof in the forms specified in the referenced section is not available, the punishment is death or imprisonment for life as ta'zir, having regard to the facts and circumstances of the case.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "correct",
+   "id": 47,
+   "label": 1
+  },
+  {
+   "claim": "The provision states that if the proof in the forms specified in the referenced section is available, the punishment is death or imprisonment for life as ta'zir, having regard to the facts and circumstances of the case.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "negation",
+   "id": 47,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that where, according to the Injunctions of Islam, the punishment of qisas is not applicable, the punishment is imprisonment of either description for a term which may extend to twenty-five years.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "correct",
+   "id": 48,
+   "label": 1
+  },
+  {
+   "claim": "The provision states that where, according to the Injunctions of Islam, the punishment of qisas is applicable, the punishment is imprisonment of either description for a term which may extend to twenty-five years.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "negation",
+   "id": 48,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that where, according to the Injunctions of Islam, the punishment of qisas is not applicable, the punishment is imprisonment of either description for a term which may extend to twenty-ten years.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "number",
+   "id": 48,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that where, according to the Injunctions of Islam, the punishment of qisas is not applicable, the punishment is imprisonment of either description for a term which shall extend to twenty-five years.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "modal",
+   "id": 48,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that the twenty-five-year imprisonment option does not apply where the principle of fasad-fil-arz is attracted, and in such cases only the death as qisas or death or imprisonment for life as ta'zir options apply.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "correct",
+   "id": 49,
+   "label": 1
+  },
+  {
+   "claim": "The provision states that the twenty-five-year imprisonment option does apply where the principle of fasad-fil-arz is attracted, and in such cases only the death as qisas or death or imprisonment for life as ta'zir options apply.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "negation",
+   "id": 49,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that the twenty-ten-year imprisonment option does not apply where the principle of fasad-fil-arz is attracted, and in such cases only the death as qisas or death or imprisonment for life as ta'zir options apply.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "number",
+   "id": 49,
+   "label": 0
+  },
+  {
+   "claim": "The law provides that proof of qatl-i-amd is in the form of a voluntary and true confession before a competent court, or by evidence as provided in the referenced evidence law.",
+   "premise": "304. Proof of qatl-i-amd liable to qisas, etc __ (1) Proof of qatl-i-amd shall be in any of the following forms, namely:__\n  (a) the accused makes before a court competent to try the offence a voluntary and true confession of the commission of the offence; or\n  (b) by the evidence as provided in Article 17 of the Qanun-e-Shahadat, 1984 (P.O. No. 10 of 1984).\n  (2) The provisions of sub-section (1) shall, mutatis mutandis, apply to a hurt liable to qisas.",
+   "kind": "correct",
+   "id": 50,
+   "label": 1
+  },
+  {
+   "claim": "The law provides that proof of qatl-i-amd is not in the form of a voluntary and true confession before a competent court, or by evidence as provided in the referenced evidence law.",
+   "premise": "304. Proof of qatl-i-amd liable to qisas, etc __ (1) Proof of qatl-i-amd shall be in any of the following forms, namely:__\n  (a) the accused makes before a court competent to try the offence a voluntary and true confession of the commission of the offence; or\n  (b) by the evidence as provided in Article 17 of the Qanun-e-Shahadat, 1984 (P.O. No. 10 of 1984).\n  (2) The provisions of sub-section (1) shall, mutatis mutandis, apply to a hurt liable to qisas.",
+   "kind": "negation",
+   "id": 50,
+   "label": 0
+  },
+  {
+   "claim": "The law defines qisas as punishment by causing similar hurt at the same part of the body of the convict as he has caused to the victim, or by causing his death if he has committed qatl-i-amd, in exercise of the right of the victim or a wali.",
+   "premise": "(k) “qisas” (قصاص) means punishment by causing similar hurt at the same part of the body of the convict as he has caused to the victim or by causing his death if he has committed qatl-i-amd, in exercise of the right of the victim or a wali ;",
+   "kind": "correct",
+   "id": 51,
+   "label": 1
+  },
+  {
+   "claim": "The provision states that the punishment is subject to the provisions of the chapter, and the full text of that chapter is not before you.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "correct",
+   "id": 52,
+   "label": 1
+  },
+  {
+   "claim": "The provision states that the punishment is subject to the provisions of the chapter, and the full text of that chapter is before you.",
+   "premise": "302. Punishment of qatl-i-amd Whoever commits qatl-e-amd shall, subject to the provisions of this Chapter be__\n  (a) punished with death as qisas;\n  (b) punished with death for imprisonment for life as ta'zir having regard to the facts and circumstances of the case, if the proof in either of the forms specified in section 304 is not available; or\n  (c) punished with imprisonment of either description for a term which may extend to twenty-five years, where according to the Injunctions of Islam the punishment of qisas is not applicable 2[:]\n    Provided that nothing in clause (c) shall apply where the principle of fasad-fil-arz is attracted and in such cases only clause (a) or clause (b) shall apply.]",
+   "kind": "negation",
+   "id": 52,
+   "label": 0
+  },
+  {
+   "claim": "An arrested person must be produced before a magistrate within twenty-four hours of the arrest.",
+   "premise": "10. Safeguards as to arrest and detention\n  (1) No person who is arrested shall be detained in custody without being informed, as soon as may be, of the grounds for such arrest, nor shall he be denied the right to consult and be defended by a legal practitioner of his choice.\n  (2) Every person who is arrested and detained in custody shall be produced before a magistrate within a period of twenty-four hours of such arrest, excluding the time necessary for the journey from the place of arrest to the court of the nearest magistrate, and no such person shall be detained in custody beyond the said period without the authority of a magistrate.\n  (3) Nothing in clauses (1) and (2) shall apply to any person who is arrested or detained under any law providing for preventive detention.\n  (4) No law providing for preventive detention shall be made except to deal with persons acting in a manner prejudicial to the integrity, security or defence of Pakistan or any part thereof, or external affairs of Pakistan, or public order, or the maintenance of supplies or services, and no such law shall authorise the detention of a person for a period exceeding 1[three months] unless the appropriate Review Board has, after affording him an opportunity of being heard in person, reviewed his case and reported, before the expiration of the said period",
+   "kind": "correct",
+   "id": 53,
+   "label": 1
+  },
+  {
+   "claim": "An arrested person must not be produced before a magistrate within twenty-four hours of the arrest.",
+   "premise": "10. Safeguards as to arrest and detention\n  (1) No person who is arrested shall be detained in custody without being informed, as soon as may be, of the grounds for such arrest, nor shall he be denied the right to consult and be defended by a legal practitioner of his choice.\n  (2) Every person who is arrested and detained in custody shall be produced before a magistrate within a period of twenty-four hours of such arrest, excluding the time necessary for the journey from the place of arrest to the court of the nearest magistrate, and no such person shall be detained in custody beyond the said period without the authority of a magistrate.\n  (3) Nothing in clauses (1) and (2) shall apply to any person who is arrested or detained under any law providing for preventive detention.\n  (4) No law providing for preventive detention shall be made except to deal with persons acting in a manner prejudicial to the integrity, security or defence of Pakistan or any part thereof, or external affairs of Pakistan, or public order, or the maintenance of supplies or services, and no such law shall authorise the detention of a person for a period exceeding 1[three months] unless the appropriate Review Board has, after affording him an opportunity of being heard in person, reviewed his case and reported, before the expiration of the said period",
+   "kind": "negation",
+   "id": 53,
+   "label": 0
+  },
+  {
+   "claim": "An arrested person must be produced before a magistrate within fifty-four hours of the arrest.",
+   "premise": "10. Safeguards as to arrest and detention\n  (1) No person who is arrested shall be detained in custody without being informed, as soon as may be, of the grounds for such arrest, nor shall he be denied the right to consult and be defended by a legal practitioner of his choice.\n  (2) Every person who is arrested and detained in custody shall be produced before a magistrate within a period of twenty-four hours of such arrest, excluding the time necessary for the journey from the place of arrest to the court of the nearest magistrate, and no such person shall be detained in custody beyond the said period without the authority of a magistrate.\n  (3) Nothing in clauses (1) and (2) shall apply to any person who is arrested or detained under any law providing for preventive detention.\n  (4) No law providing for preventive detention shall be made except to deal with persons acting in a manner prejudicial to the integrity, security or defence of Pakistan or any part thereof, or external affairs of Pakistan, or public order, or the maintenance of supplies or services, and no such law shall authorise the detention of a person for a period exceeding 1[three months] unless the appropriate Review Board has, after affording him an opportunity of being heard in person, reviewed his case and reported, before the expiration of the said period",
+   "kind": "number",
+   "id": 53,
+   "label": 0
+  },
+  {
+   "claim": "An arrested person may be produced before a magistrate within twenty-four hours of the arrest.",
+   "premise": "10. Safeguards as to arrest and detention\n  (1) No person who is arrested shall be detained in custody without being informed, as soon as may be, of the grounds for such arrest, nor shall he be denied the right to consult and be defended by a legal practitioner of his choice.\n  (2) Every person who is arrested and detained in custody shall be produced before a magistrate within a period of twenty-four hours of such arrest, excluding the time necessary for the journey from the place of arrest to the court of the nearest magistrate, and no such person shall be detained in custody beyond the said period without the authority of a magistrate.\n  (3) Nothing in clauses (1) and (2) shall apply to any person who is arrested or detained under any law providing for preventive detention.\n  (4) No law providing for preventive detention shall be made except to deal with persons acting in a manner prejudicial to the integrity, security or defence of Pakistan or any part thereof, or external affairs of Pakistan, or public order, or the maintenance of supplies or services, and no such law shall authorise the detention of a person for a period exceeding 1[three months] unless the appropriate Review Board has, after affording him an opportunity of being heard in person, reviewed his case and reported, before the expiration of the said period",
+   "kind": "modal",
+   "id": 53,
+   "label": 0
+  },
+  {
+   "claim": "The twenty-four-hour period excludes the time necessary for the journey from the place of arrest to the court of the nearest magistrate.",
+   "premise": "10. Safeguards as to arrest and detention\n  (1) No person who is arrested shall be detained in custody without being informed, as soon as may be, of the grounds for such arrest, nor shall he be denied the right to consult and be defended by a legal practitioner of his choice.\n  (2) Every person who is arrested and detained in custody shall be produced before a magistrate within a period of twenty-four hours of such arrest, excluding the time necessary for the journey from the place of arrest to the court of the nearest magistrate, and no such person shall be detained in custody beyond the said period without the authority of a magistrate.\n  (3) Nothing in clauses (1) and (2) shall apply to any person who is arrested or detained under any law providing for preventive detention.\n  (4) No law providing for preventive detention shall be made except to deal with persons acting in a manner prejudicial to the integrity, security or defence of Pakistan or any part thereof, or external affairs of Pakistan, or public order, or the maintenance of supplies or services, and no such law shall authorise the detention of a person for a period exceeding 1[three months] unless the appropriate Review Board has, after affording him an opportunity of being heard in person, reviewed his case and reported, before the expiration of the said period, that there is, in its opinion, sufficient cause for such detention, and, if the ",
+   "kind": "correct",
+   "id": 54,
+   "label": 1
+  },
+  {
+   "claim": "The fifty-four-hour period excludes the time necessary for the journey from the place of arrest to the court of the nearest magistrate.",
+   "premise": "10. Safeguards as to arrest and detention\n  (1) No person who is arrested shall be detained in custody without being informed, as soon as may be, of the grounds for such arrest, nor shall he be denied the right to consult and be defended by a legal practitioner of his choice.\n  (2) Every person who is arrested and detained in custody shall be produced before a magistrate within a period of twenty-four hours of such arrest, excluding the time necessary for the journey from the place of arrest to the court of the nearest magistrate, and no such person shall be detained in custody beyond the said period without the authority of a magistrate.\n  (3) Nothing in clauses (1) and (2) shall apply to any person who is arrested or detained under any law providing for preventive detention.\n  (4) No law providing for preventive detention shall be made except to deal with persons acting in a manner prejudicial to the integrity, security or defence of Pakistan or any part thereof, or external affairs of Pakistan, or public order, or the maintenance of supplies or services, and no such law shall authorise the detention of a person for a period exceeding 1[three months] unless the appropriate Review Board has, after affording him an opportunity of being heard in person, reviewed his case and reported, before the expiration of the said period, that there is, in its opinion, sufficient cause for such detention, and, if the ",
+   "kind": "number",
+   "id": 54,
+   "label": 0
+  },
+  {
+   "claim": "This provision does not apply to a person arrested or detained under a law providing for preventive detention.",
+   "premise": "rson who is arrested shall be detained in custody without being informed, as soon as may be, of the grounds for such arrest, nor shall he be denied the right to consult and be defended by a legal practitioner of his choice.\n  (2) Every person who is arrested and detained in custody shall be produced before a magistrate within a period of twenty-four hours of such arrest, excluding the time necessary for the journey from the place of arrest to the court of the nearest magistrate, and no such person shall be detained in custody beyond the said period without the authority of a magistrate.\n  (3) Nothing in clauses (1) and (2) shall apply to any person who is arrested or detained under any law providing for preventive detention.\n  (4) No law providing for preventive detention shall be made except to deal with persons acting in a manner prejudicial to the integrity, security or defence of Pakistan or any part thereof, or external affairs of Pakistan, or public order, or the maintenance of supplies or services, and no such law shall authorise the detention of a person for a period exceeding 1[three months] unless the appropriate Review Board has, after affording him an opportunity of being heard in person, reviewed his case and reported, before the expiration of the said period, that there is, in its opinion, sufficient cause for such detention, and, if the detention is continued after the said period of 1[three months], unless the appropriate Review Board has reviewed his case and reported, before the expiration of each period of three months, that there is, in its opinion, suff",
+   "kind": "correct",
+   "id": 55,
+   "label": 1
+  },
+  {
+   "claim": "This provision does apply to a person arrested or detained under a law providing for preventive detention.",
+   "premise": "rson who is arrested shall be detained in custody without being informed, as soon as may be, of the grounds for such arrest, nor shall he be denied the right to consult and be defended by a legal practitioner of his choice.\n  (2) Every person who is arrested and detained in custody shall be produced before a magistrate within a period of twenty-four hours of such arrest, excluding the time necessary for the journey from the place of arrest to the court of the nearest magistrate, and no such person shall be detained in custody beyond the said period without the authority of a magistrate.\n  (3) Nothing in clauses (1) and (2) shall apply to any person who is arrested or detained under any law providing for preventive detention.\n  (4) No law providing for preventive detention shall be made except to deal with persons acting in a manner prejudicial to the integrity, security or defence of Pakistan or any part thereof, or external affairs of Pakistan, or public order, or the maintenance of supplies or services, and no such law shall authorise the detention of a person for a period exceeding 1[three months] unless the appropriate Review Board has, after affording him an opportunity of being heard in person, reviewed his case and reported, before the expiration of the said period, that there is, in its opinion, sufficient cause for such detention, and, if the detention is continued after the said period of 1[three months], unless the appropriate Review Board has reviewed his case and reported, before the expiration of each period of three months, that there is, in its opinion, suff",
+   "kind": "negation",
+   "id": 55,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that the man shall give the Chairman notice in writing and shall supply a copy of that notice to the wife.",
+   "premise": "7. Talaq. (1) Any man who wishes to divorce his wife shall, as soon as may be after the pronouncement of talaq in any form whatsoever, give the Chairman notice in writing of his having done so, and shall supply a copy thereof to the wife 2[:]\n  Provided that where the parties belong to Fiqah-e-Jafria,⸺\n  (a) the man may voluntarily and with his free will pronounce himself or through duly authorized attorney (Vakil) Talaq uttering in literal Arabic words (seegha) in the physical presence of at least two witnesses qualifying the requirements of clause (1) of Article 17 of the Qanun-e-Shahadat, 1984 (P.O. No. 1 of 1984);\n  (b) the pronouncement of Talaq shall be ineffective if it is done jokingly or under anger, intoxication, insanity, duress or coercion of any kind and from any corner whatsoever; and\n  (c) in case of dispute, with reference to clauses (a) or (b) arising due to difference of opinion, the parties or any of the parties may have recourse to a court of competent jurisdiction or by approaching the “Mujtahid-e-Alam” and the decis",
+   "kind": "correct",
+   "id": 56,
+   "label": 1
+  },
+  {
+   "claim": "The provision states that the man shall not give the Chairman notice in writing and shall supply a copy of that notice to the wife.",
+   "premise": "7. Talaq. (1) Any man who wishes to divorce his wife shall, as soon as may be after the pronouncement of talaq in any form whatsoever, give the Chairman notice in writing of his having done so, and shall supply a copy thereof to the wife 2[:]\n  Provided that where the parties belong to Fiqah-e-Jafria,⸺\n  (a) the man may voluntarily and with his free will pronounce himself or through duly authorized attorney (Vakil) Talaq uttering in literal Arabic words (seegha) in the physical presence of at least two witnesses qualifying the requirements of clause (1) of Article 17 of the Qanun-e-Shahadat, 1984 (P.O. No. 1 of 1984);\n  (b) the pronouncement of Talaq shall be ineffective if it is done jokingly or under anger, intoxication, insanity, duress or coercion of any kind and from any corner whatsoever; and\n  (c) in case of dispute, with reference to clauses (a) or (b) arising due to difference of opinion, the parties or any of the parties may have recourse to a court of competent jurisdiction or by approaching the “Mujtahid-e-Alam” and the decis",
+   "kind": "negation",
+   "id": 56,
+   "label": 0
+  },
+  {
+   "claim": "The provision states that the man may give the Chairman notice in writing and shall supply a copy of that notice to the wife.",
+   "premise": "7. Talaq. (1) Any man who wishes to divorce his wife shall, as soon as may be after the pronouncement of talaq in any form whatsoever, give the Chairman notice in writing of his having done so, and shall supply a copy thereof to the wife 2[:]\n  Provided that where the parties belong to Fiqah-e-Jafria,⸺\n  (a) the man may voluntarily and with his free will pronounce himself or through duly authorized attorney (Vakil) Talaq uttering in literal Arabic words (seegha) in the physical presence of at least two witnesses qualifying the requirements of clause (1) of Article 17 of the Qanun-e-Shahadat, 1984 (P.O. No. 1 of 1984);\n  (b) the pronouncement of Talaq shall be ineffective if it is done jokingly or under anger, intoxication, insanity, duress or coercion of any kind and from any corner whatsoever; and\n  (c) in case of dispute, with reference to clauses (a) or (b) arising due to difference of opinion, the parties or any of the parties may have recourse to a court of competent jurisdiction or by approaching the “Mujtahid-e-Alam” and the decis",
+   "kind": "modal",
+   "id": 56,
+   "label": 0
+  },
+  {
+   "claim": "A person who contravenes the notice requirement is punishable with simple imprisonment for a term which may extend to one year, or with a fine which may extend to five thousand rupees, or with both.",
+   "premise": "cil of Islamic Ideology shall maintain a panel of Mujtahid- e-Alam having aforesaid qualifications.] _________________________________________________________________________________ 1Subs. by F.A.O., 1975, Art. 2 & Sch., for certain words. 2Subs. and ins. by the Muslim Family Law (Second Amendment) Act, 2021 (XXIX of 2021), s. 2.\n  (1A) As enshrined in Article 227 of the Constitution of the Islamic Republic of Pakistan, the divorce and matters connected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq ",
+   "kind": "correct",
+   "id": 57,
+   "label": 1
+  },
+  {
+   "claim": "A person who contravenes the notice requirement is not punishable with simple imprisonment for a term which may extend to one year, or with a fine which may extend to five thousand rupees, or with both.",
+   "premise": "cil of Islamic Ideology shall maintain a panel of Mujtahid- e-Alam having aforesaid qualifications.] _________________________________________________________________________________ 1Subs. by F.A.O., 1975, Art. 2 & Sch., for certain words. 2Subs. and ins. by the Muslim Family Law (Second Amendment) Act, 2021 (XXIX of 2021), s. 2.\n  (1A) As enshrined in Article 227 of the Constitution of the Islamic Republic of Pakistan, the divorce and matters connected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq ",
+   "kind": "negation",
+   "id": 57,
+   "label": 0
+  },
+  {
+   "claim": "A person who contravenes the notice requirement is punishable with simple imprisonment for a term which may extend to three year, or with a fine which may extend to five thousand rupees, or with both.",
+   "premise": "cil of Islamic Ideology shall maintain a panel of Mujtahid- e-Alam having aforesaid qualifications.] _________________________________________________________________________________ 1Subs. by F.A.O., 1975, Art. 2 & Sch., for certain words. 2Subs. and ins. by the Muslim Family Law (Second Amendment) Act, 2021 (XXIX of 2021), s. 2.\n  (1A) As enshrined in Article 227 of the Constitution of the Islamic Republic of Pakistan, the divorce and matters connected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq ",
+   "kind": "number",
+   "id": 57,
+   "label": 0
+  },
+  {
+   "claim": "A person who contravenes the notice requirement is punishable with simple imprisonment for a term which shall extend to one year, or with a fine which may extend to five thousand rupees, or with both.",
+   "premise": "cil of Islamic Ideology shall maintain a panel of Mujtahid- e-Alam having aforesaid qualifications.] _________________________________________________________________________________ 1Subs. by F.A.O., 1975, Art. 2 & Sch., for certain words. 2Subs. and ins. by the Muslim Family Law (Second Amendment) Act, 2021 (XXIX of 2021), s. 2.\n  (1A) As enshrined in Article 227 of the Constitution of the Islamic Republic of Pakistan, the divorce and matters connected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq ",
+   "kind": "modal",
+   "id": 57,
+   "label": 0
+  },
+  {
+   "claim": "Save as provided for pregnancy, a talaq is not effective until the expiration of ninety days from the day on which the notice is delivered to the Chairman, unless it is revoked earlier.",
+   "premise": "d ins. by the Muslim Family Law (Second Amendment) Act, 2021 (XXIX of 2021), s. 2.\n  (1A) As enshrined in Article 227 of the Constitution of the Islamic Republic of Pakistan, the divorce and matters connected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "correct",
+   "id": 58,
+   "label": 1
+  },
+  {
+   "claim": "Save as provided for pregnancy, a talaq is effective until the expiration of ninety days from the day on which the notice is delivered to the Chairman, unless it is revoked earlier.",
+   "premise": "d ins. by the Muslim Family Law (Second Amendment) Act, 2021 (XXIX of 2021), s. 2.\n  (1A) As enshrined in Article 227 of the Constitution of the Islamic Republic of Pakistan, the divorce and matters connected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "negation",
+   "id": 58,
+   "label": 0
+  },
+  {
+   "claim": "Save as provided for pregnancy, a talaq is not effective until the expiration of thirty days from the day on which the notice is delivered to the Chairman, unless it is revoked earlier.",
+   "premise": "d ins. by the Muslim Family Law (Second Amendment) Act, 2021 (XXIX of 2021), s. 2.\n  (1A) As enshrined in Article 227 of the Constitution of the Islamic Republic of Pakistan, the divorce and matters connected therewith or ancillary thereto shall be decided according to the personal law interpreted by Fiqah-e-Jafria (Shia school of thought).]\n  (2) Whoever contravenes the provisions of sub-section (1) shall be punishable with simple imprisonment for a term which may extend to one year or with fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "number",
+   "id": 58,
+   "label": 0
+  },
+  {
+   "claim": "If the wife is pregnant at the time talaq is pronounced, the talaq is not effective until the ninety-day period or the pregnancy, whichever is later, ends.",
+   "premise": "th fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "correct",
+   "id": 59,
+   "label": 1
+  },
+  {
+   "claim": "If the wife is pregnant at the time talaq is pronounced, the talaq is effective until the ninety-day period or the pregnancy, whichever is later, ends.",
+   "premise": "th fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "negation",
+   "id": 59,
+   "label": 0
+  },
+  {
+   "claim": "If the wife is pregnant at the time talaq is pronounced, the talaq is not effective until the thirty-day period or the pregnancy, whichever is later, ends.",
+   "premise": "th fine which may extend to five thousand rupees or with both.\n  (3) Save as provided in sub-section (5), a talaq unless revoked earlier, expressly or otherwise shall not be effective until the expiration of ninety days from the day on which notice under sub-section (1) is delivered to the Chairman.\n  (4) Within thirty days of the receipt of notice under sub-section (1), the Chairman shall constitute an Arbitration Council for the purpose of bringing about a reconciliation between the parties, and the Arbitration Council shall take all steps necessary to bring about such reconciliation.\n  (5) If the wife be pregnant at the time talaq is pronounced, talaq shall not be effective until the period mentioned in sub-section 2[(3)] or the pregnancy, whichever be later, ends.\n  (6) Nothing shall debar a wife whose marriage has been terminated by talaq effective under this section from re-marrying the same husband, without an intervening marriage with a third person unless such termination is for the third time so effective.",
+   "kind": "number",
+   "id": 59,
+   "label": 0
+  },
+  {
+   "claim": "The law provides for imprisonment up to three years, a fine, or both for dishonestly issuing a cheque that is dishonoured.",
+   "premise": "489F. Dishonestly issuing a cheque __ Whoever dishonestly issues a cheque towards re-payment of a loan or fulfillment of an obligation which is dishonoured on presentation, shall be punishable with imprisonment which may extend to three years, or with fine, or with both, unless he can establish, for which the burden of proof shall rest on him, that he had made arrangements with his bank to ensure that the cheque would be honoured and that the bank was at fault in not honouring the cheque.]",
+   "kind": "correct",
+   "id": 60,
+   "label": 1
+  },
+  {
+   "claim": "The law provides for imprisonment up to three years, a fine, or both for dishonestly issuing a cheque that is not dishonoured.",
+   "premise": "489F. Dishonestly issuing a cheque __ Whoever dishonestly issues a cheque towards re-payment of a loan or fulfillment of an obligation which is dishonoured on presentation, shall be punishable with imprisonment which may extend to three years, or with fine, or with both, unless he can establish, for which the burden of proof shall rest on him, that he had made arrangements with his bank to ensure that the cheque would be honoured and that the bank was at fault in not honouring the cheque.]",
+   "kind": "negation",
+   "id": 60,
+   "label": 0
+  },
+  {
+   "claim": "The law provides for imprisonment up to seven years, a fine, or both for dishonestly issuing a cheque that is dishonoured.",
+   "premise": "489F. Dishonestly issuing a cheque __ Whoever dishonestly issues a cheque towards re-payment of a loan or fulfillment of an obligation which is dishonoured on presentation, shall be punishable with imprisonment which may extend to three years, or with fine, or with both, unless he can establish, for which the burden of proof shall rest on him, that he had made arrangements with his bank to ensure that the cheque would be honoured and that the bank was at fault in not honouring the cheque.]",
+   "kind": "number",
+   "id": 60,
+   "label": 0
+  },
+  {
+   "claim": "The provision applies to a person who dishonestly issues a cheque for repayment of a loan or fulfillment of an obligation, which is then dishonoured on presentation.",
+   "premise": "489F. Dishonestly issuing a cheque __ Whoever dishonestly issues a cheque towards re-payment of a loan or fulfillment of an obligation which is dishonoured on presentation, shall be punishable with imprisonment which may extend to three years, or with fine, or with both, unless he can establish, for which the burden of proof shall rest on him, that he had made arrangements with his bank to ensure that the cheque would be honoured and that the bank was at fault in not honouring the cheque.]",
+   "kind": "correct",
+   "id": 61,
+   "label": 1
+  },
+  {
+   "claim": "The provision applies to a person who dishonestly issues a cheque for repayment of a loan or fulfillment of an obligation, which is not then dishonoured on presentation.",
+   "premise": "489F. Dishonestly issuing a cheque __ Whoever dishonestly issues a cheque towards re-payment of a loan or fulfillment of an obligation which is dishonoured on presentation, shall be punishable with imprisonment which may extend to three years, or with fine, or with both, unless he can establish, for which the burden of proof shall rest on him, that he had made arrangements with his bank to ensure that the cheque would be honoured and that the bank was at fault in not honouring the cheque.]",
+   "kind": "negation",
+   "id": 61,
+   "label": 0
+  },
+  {
+   "claim": "A cheque is dishonoured by non-payment when the drawee makes default in payment upon being duly required to pay it.",
+   "premise": "92. Dishonour by non-payment A promissory note, bill of exchange or cheque is said to be dishonoured by non-payment when the maker of the note, acceptor of the bill or drawee of the cheque makes default in payment upon being duly required to pay the same.",
+   "kind": "correct",
+   "id": 62,
+   "label": 1
+  },
+  {
+   "claim": "A cheque is not dishonoured by non-payment when the drawee makes default in payment upon being duly required to pay it.",
+   "premise": "92. Dishonour by non-payment A promissory note, bill of exchange or cheque is said to be dishonoured by non-payment when the maker of the note, acceptor of the bill or drawee of the cheque makes default in payment upon being duly required to pay the same.",
+   "kind": "negation",
+   "id": 62,
+   "label": 0
+  },
+  {
+   "claim": "The punishment does not apply if the accused establishes, with the burden of proof resting on him, that he had made arrangements with his bank to ensure the cheque would be honoured and that the bank was at fault in not honouring it.",
+   "premise": "489F. Dishonestly issuing a cheque __ Whoever dishonestly issues a cheque towards re-payment of a loan or fulfillment of an obligation which is dishonoured on presentation, shall be punishable with imprisonment which may extend to three years, or with fine, or with both, unless he can establish, for which the burden of proof shall rest on him, that he had made arrangements with his bank to ensure that the cheque would be honoured and that the bank was at fault in not honouring the cheque.]",
+   "kind": "correct",
+   "id": 63,
+   "label": 1
+  },
+  {
+   "claim": "The punishment does apply if the accused establishes, with the burden of proof resting on him, that he had made arrangements with his bank to ensure the cheque would be honoured and that the bank was at fault in not honouring it.",
+   "premise": "489F. Dishonestly issuing a cheque __ Whoever dishonestly issues a cheque towards re-payment of a loan or fulfillment of an obligation which is dishonoured on presentation, shall be punishable with imprisonment which may extend to three years, or with fine, or with both, unless he can establish, for which the burden of proof shall rest on him, that he had made arrangements with his bank to ensure that the cheque would be honoured and that the bank was at fault in not honouring the cheque.]",
+   "kind": "negation",
+   "id": 63,
+   "label": 0
+  },
+  {
+   "claim": "If the cheque was issued towards repayment of a finance from a financial institution, the law provides for imprisonment up to one year, a fine, or both.",
+   "premise": "rnishes a false statement of stocks in violation of the terms of the agreement with the financial institution or falsely denies his signatures on any banking document before the Banking Court, shall be guilty of an offence punishable with imprisonment of either description for a term which may extend to three years, or with fine, or with both.\n  (3) Whoever resists or obstructs, either by himself or on behalf of the judgment debtor, through the use of force, the execution of a decree, shall be punishable with imprisonment which may extend to one year, or with fine, or with both.\n  (4) Whoever dishonestly issues a cheque towards re-payment of a finance or fulfillment of an obligation which is dishonoured on presentation shall be punishable with imprisonment which may extend to one year, or with fine or with both, unless he can establish, for which the burden of proof shall rest on him, that he had made arrangements with his bank to ensure that the cheque would be honoured and that the bank was at fault in not honouring the cheque.\n  (5) Where the person guilty of an offence under this Ordinance is a company or other body corporate, the chief executive by whatever name called, and any director or officer involved shall be deemed to be guilty of the offence and shall be liable to be prosecuted against and punished accordingly.\n  (6) All offences under this Ordinance shall be triable by a Banking Court in accordance with section 7. All offenses, except for the offence of willful default, shall be bailable, non-cognizable and compoundable.]\n  (7) Notwithstanding anything to the ",
+   "kind": "correct",
+   "id": 64,
+   "label": 1
+  },
+  {
+   "claim": "If the cheque was issued towards repayment of a finance from a financial institution, the law provides for imprisonment up to three year, a fine, or both.",
+   "premise": "rnishes a false statement of stocks in violation of the terms of the agreement with the financial institution or falsely denies his signatures on any banking document before the Banking Court, shall be guilty of an offence punishable with imprisonment of either description for a term which may extend to three years, or with fine, or with both.\n  (3) Whoever resists or obstructs, either by himself or on behalf of the judgment debtor, through the use of force, the execution of a decree, shall be punishable with imprisonment which may extend to one year, or with fine, or with both.\n  (4) Whoever dishonestly issues a cheque towards re-payment of a finance or fulfillment of an obligation which is dishonoured on presentation shall be punishable with imprisonment which may extend to one year, or with fine or with both, unless he can establish, for which the burden of proof shall rest on him, that he had made arrangements with his bank to ensure that the cheque would be honoured and that the bank was at fault in not honouring the cheque.\n  (5) Where the person guilty of an offence under this Ordinance is a company or other body corporate, the chief executive by whatever name called, and any director or officer involved shall be deemed to be guilty of the offence and shall be liable to be prosecuted against and punished accordingly.\n  (6) All offences under this Ordinance shall be triable by a Banking Court in accordance with section 7. All offenses, except for the offence of willful default, shall be bailable, non-cognizable and compoundable.]\n  (7) Notwithstanding anything to the ",
+   "kind": "number",
+   "id": 64,
+   "label": 0
+  },
+  {
+   "claim": "If the cheque was issued in respect of non-performing assets, the law provides for imprisonment up to one year, a fine, or both.",
+   "premise": "ing to the non-performing assets was obtained by him, or furnished a false statement of stock in violation of the terms of the agreement with the Corporation, shall be guilty of an offence punishable with imprisonment of either description for a term which may extend to one year, or with fine, or with both.\n  (3) Whoever resists or obstructs, either by himself or on behalf of the judgement debtor, through the use of force, the execution of a decree in respect of non-performing assets, shall be punishable with imprisonment which may extend to one year, or with fine, or with both.\n  (4) Whoever dishonestly issues a cheque in respect of non-performing assets, which is dishonoured, shall be punishable with imprisonment which may extend to one year, or with fine or with both, unless he can establish, for which the burden of proof shall rest on him, that he had made arrangements with his bank to ensure that the cheque would be honoured and that the bank was at fault in not honouring the cheque.\n  (5) Where the person guilty of an offence under this Ordinance is a company or other body corporate, the chief executive by whatever name called, and any director or officer involved shall be deemed to be guilty of the offence and shall be liable to be proceeded against and be punished accordingly.\n  (6) All offences under this Ordinance shall be bailable, non-cognizable and compoundable.",
+   "kind": "correct",
+   "id": 65,
+   "label": 1
+  },
+  {
+   "claim": "If the cheque was issued in respect of non-performing assets, the law provides for imprisonment up to three year, a fine, or both.",
+   "premise": "ing to the non-performing assets was obtained by him, or furnished a false statement of stock in violation of the terms of the agreement with the Corporation, shall be guilty of an offence punishable with imprisonment of either description for a term which may extend to one year, or with fine, or with both.\n  (3) Whoever resists or obstructs, either by himself or on behalf of the judgement debtor, through the use of force, the execution of a decree in respect of non-performing assets, shall be punishable with imprisonment which may extend to one year, or with fine, or with both.\n  (4) Whoever dishonestly issues a cheque in respect of non-performing assets, which is dishonoured, shall be punishable with imprisonment which may extend to one year, or with fine or with both, unless he can establish, for which the burden of proof shall rest on him, that he had made arrangements with his bank to ensure that the cheque would be honoured and that the bank was at fault in not honouring the cheque.\n  (5) Where the person guilty of an offence under this Ordinance is a company or other body corporate, the chief executive by whatever name called, and any director or officer involved shall be deemed to be guilty of the offence and shall be liable to be proceeded against and be punished accordingly.\n  (6) All offences under this Ordinance shall be bailable, non-cognizable and compoundable.",
+   "kind": "number",
+   "id": 65,
+   "label": 0
+  }
+ ]
+}

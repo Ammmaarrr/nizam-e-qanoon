@@ -144,6 +144,32 @@ holds no tools; the reranker and the gate stay.
   catches that.
 - **Decision:** T2 is off for serving (D-201) and for selecting training data (D-211).
 
+**Four checkers compared on our own claims (D-213, run `nlicmp`, Kaggle T4; `evals/nli_compare.py`):**
+
+The set has 164 pairs:
+- **66 correct claims:** every claim of the clean smoke answers, with the law text it cites;
+- **98 wrong twins** made from them by the errors that matter in law: 48 negation flips ("shall" → "shall not"),
+  23 changed numbers (a term of years, a deadline, a fine) and 27 modal swaps ("may" ↔ "shall").
+
+The threshold is fixed on the even-numbered claims and scored on the odd ones.
+
+| checker | licence | languages | AUROC | accuracy (held-out half) | wrong caught | correct kept | AUROC negation / number / modal |
+|---|---|---|---|---|---|---|---|
+| **ModernBERT-large-zeroshot-v2.0** | Apache-2.0 | English | **.856** | **.819** | **.84** | **.79** | .936 / .897 / .679 |
+| bge-m3-zeroshot-v2.0 | MIT | multilingual | .766 | .699 | .72 | .67 | .846 / .879 / .527 |
+| mDeBERTa-v3-base-xnli (ours, D-196) | MIT | multilingual | .720 | .627 | .68 | .55 | .779 / .890 / .471 |
+| xlm-roberta-large-xnli | MIT | multilingual | .638 | .590 | .64 | .52 | .721 / .717 / .425 |
+
+- **Ours is not the best:** ModernBERT-large separates right from wrong claims clearly better (AUROC .856 against
+  .720). The writer works in English (D-200), so an English-only checker fits.
+- **None is good enough to gate answers on its own.** Even the best would drop about 1 correct claim in 5 and pass
+  about 1 wrong claim in 6. **Modal swaps ("may" ↔ "shall") are the weakest point for all four**, and that is exactly
+  the distinction T1's shall/may check already makes deterministically.
+- At our production threshold (τ .389), mDeBERTa labels .646 of all pairs correctly.
+- **Decision stands: T2 stays off (D-201, D-211).** If a model checker is brought back, ModernBERT-large-zeroshot
+  replaces mDeBERTa, calibrated on a lawyer-labelled set.
+- Limits: synthetic wrong claims, labels from our checks plus an author reading, and 164 pairs.
+
 **LLM checkers considered, not tested (D-198):** Qwen3-14B, Gemma-4-12B-it, Ministral-3-14B. Deferred: no
 claim-checking model for now (D-201); prevention first (D-202).
 
