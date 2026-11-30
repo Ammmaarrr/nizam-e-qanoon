@@ -54,7 +54,12 @@ def main() -> int:
                 ab.write(json.dumps(dict(qid=q["qid"], code=ctx.code)) + "\n")
                 abst += 1
                 continue
-            packet = from_grounding(ctx)
+            try:
+                packet = from_grounding(ctx)
+            except ValueError as exc:       # a passing context L4 cannot take is a production defect: kept for review
+                with open(a.dir / "errors.jsonl", "a", encoding="utf-8") as er:
+                    er.write(json.dumps(dict(qid=q["qid"], error=str(exc))) + "\n")
+                continue
             if not no_supreme_court_text(packet):
                 ab.write(json.dumps(dict(qid=q["qid"], code="SUPREME_COURT_TEXT")) + "\n")
                 continue

@@ -97,6 +97,68 @@ def test_a_prompt_with_no_verified_candidate_gives_no_example():
     assert sft == [] and dpo == [] and report["yield_rate"] == 0.0
 
 
+def _padded():
+    """the bribery packet with ten distractors around it, and the reply re-pointed at the cited items' new handles"""
+    import random
+    from dataclasses import replace
+    from nizam.generation.packet import PacketItem
+    from test_generation_g0 import _reply, quote_whole_items
+    from tools.finetune.trim_examples import rewrite
+    p = _packet()
+    pad = [PacketItem(kind="provision", role="reference", key=f"d{i}", label=f"Some Act, 2001, s. {i}",
+                      text=f"Distractor section {i} says nothing about bribery at all.", unit_id=f"ud{i}")
+           for i in range(10)]
+    big = replace(p, items=tuple(pad[:4]) + p.items + tuple(pad[4:]))
+    reply = quote_whole_items(_reply())
+    reply["missing_facts"] = [{"fact_id": "F1", "question": "Who received the payment?", "turns_on": ["E1", "E2"]}]
+    return big, reply, rewrite(reply, {"E1": "E5", "E2": "E6", "E3": "E7"}), random.Random(0)
+
+
+def test_trimming_keeps_every_cited_item_renumbers_and_rewrites_the_reply():
+    from tools.finetune.trim_examples import cited_handles, trim
+    big, reply, big_reply, rng = _padded()
+    assert cited_handles(big_reply) == {"E5", "E6", "E7"}
+    small, messages, text = trim(big, json.dumps(big_reply), "tq-1", rng, max_chars=10 ** 6)
+    keys = [i.key for i in small.items]
+    assert {"p161", "p171e", "para1"} <= set(keys)                       # every cited item, in packet order
+    assert keys == [i.key for i in big.items if i.key in set(keys)]
+    assert 3 <= len(keys) - 3 <= 5                                        # 30-50% of the ten distractors
+    new = json.loads(text)
+    back = {f"E{i}": k for i, k in enumerate(keys, 1)}
+    assert [back[s["handle"]] for s in new["blocks"][0]["claims"][0]["support"]] == ["p161", "p171e"]
+    assert [back[h] for h in new["missing_facts"][0]["turns_on"]] == ["p161", "p171e"]
+    assert messages[0]["role"] == "system" and f"E{len(small.items)}" in messages[1]["content"]   # recompiled
+
+
+def test_trimming_drops_distractors_to_fit_and_gives_no_example_when_the_cited_items_alone_do_not():
+    from tools.finetune.trim_examples import trim
+    big, _, big_reply, rng = _padded()
+    full = trim(big, json.dumps(big_reply), "tq-1", rng, max_chars=10 ** 6)
+    size = sum(len(m["content"]) for m in full[1]) + len(full[2])
+    small = trim(big, json.dumps(big_reply), "tq-1", rng, max_chars=size - 1)
+    assert small is None or len(small[0].items) < len(full[0].items)
+    assert trim(big, json.dumps(big_reply), "tq-1", rng, max_chars=500) is None
+
+
+def test_held_out_laws_are_a_fixed_tenth():
+    from tools.finetune.trim_examples import held_out
+    ids = [f"00000000-0000-0000-0000-{i:012d}" for i in range(2000)]
+    share = sum(map(held_out, ids)) / len(ids)
+    assert 0.07 < share < 0.13 and not held_out(None) and held_out(ids[0]) == held_out(ids[0])
+
+
+def test_the_pilot_samples_every_form_and_never_a_held_out_law():
+    from tools.finetune.trim_examples import held_out
+    from tools.kaggle.pilot_export import sample
+    laws = [f"00000000-0000-0000-0000-{i:012d}" for i in range(400)]
+    prompts = [dict(qid=f"tq-{i:05d}") for i in range(400)]
+    forms = {f"tq-{i:05d}": ("citizen" if i % 10 else "open") if i % 50 else "punishment" for i in range(400)}
+    law_of = {f"tq-{i:05d}": laws[i] for i in range(400)}
+    got = sample(prompts, forms, law_of, 30)
+    assert len(got) == 30 and {forms[p["qid"]] for p in got} == {"citizen", "open", "punishment"}
+    assert not any(held_out(law_of[p["qid"]]) for p in got)
+
+
 def test_a_packet_with_supreme_court_text_is_refused_for_training():
     from dataclasses import replace
     p = _packet()

@@ -1172,6 +1172,47 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-209 · 2026-11-30 · The packet's item ceiling follows assembly; training packets trimmed with distractors; the pilot kernel
+Area: L4 generation and fine-tuning (D-107, D-190, D-207, D-208) · Status: standing
+- **Defect found by the packet build:** a passing context for "What does the law say about facilities for making
+  complaints?" held 72 evidence items (10 governing, 3 qualification, 3 reference, 56 definitions).
+  `from_grounding()` refused it ("72 items exceed the packet's 60"). In production, `generate()` would have failed
+  on an answer the gate had passed.
+  - Cause: assembly caps whole units at 20 (`MAX_UNITS`) but in-scope definitions only by its 50,000-character
+    budget (D-107), and definitions are short (the shortest here: 56 characters). `MAX_ITEMS = 60` rested on a
+    wrong reading ("~50 units").
+  - **Decision:** `MAX_ITEMS = 250`, a sanity ceiling and not a selection. The prompt's size is bounded by the
+    character budget, not by the item count.
+  - Regression: `tests/test_generation_g0_db.py`, a passing context of many short definitions still becomes a
+    packet, with one item per evidence unit.
+  - `build_prompts.py` now records a context L4 cannot take in `errors.jsonl` and continues, so that such defects
+    are counted rather than stopping the build.
+- **Trimming (FINETUNE-PLAN §3.3), `tools/finetune/trim_examples.py`:**
+  - each verified example keeps every cited item (support handles and `turns_on`), plus a random 30–50% of the
+    other items as distractors;
+  - distractors are dropped at random until the recompiled prompt and the reply fit `--max-tokens` (8,192 by
+    default, at 3.4 characters a token as measured on the smoke prompts);
+  - items stay whole and in packet order; handles are renumbered and the reply rewritten to match;
+  - the pair is graded again through the production checks and kept only if still VERIFIED;
+  - if the cited items alone do not fit, there is no example.
+
+  **Held out by law:** md5(law id) % 10 == 0 on the seed's law. Such questions are never trained on; their full
+  production prompts are kept for choosing the checkpoint.
+- **Pilot (FINETUNE-PLAN §7 decision point 2):**
+  - `tools/kaggle/pilot_export.py` takes N built prompts, round-robin over the question forms, never from a
+    held-out law, and writes `prompts.jsonl`, `config.json` and `manifest.json` for a private dataset.
+  - `gen_smoke_kernel.py` reads `prompts.jsonl` as well as `prompts.json`. With `config.json` it writes K replies a
+    prompt, the first at temperature 0 and the rest at T with seeds 1..K−1, in `candidates.jsonl` (the format
+    `select_examples.py` reads). No new prompt starts after the time budget, so the session ends with its output
+    saved. Without `config.json` it behaves as the smoke runs did.
+- **Tests:** `tests/test_finetune_pipeline.py`, now 12 cases. New: trimming keeps every cited item in order, takes
+  30–50% distractors, and rewrites support and `turns_on` handles; distractors are dropped to fit, with no example
+  when the cited items alone overflow; held-out laws are a fixed tenth; the pilot samples every form and never a
+  held-out law.
+- Where: nizam/generation/packet.py (`MAX_ITEMS`); tools/finetune/{trim_examples,build_prompts}.py;
+  tools/kaggle/{pilot_export,gen_smoke_kernel}.py; tests/test_generation_g0_db.py, tests/test_finetune_pipeline.py;
+  docs/FINETUNE-PLAN.md §3.3.
+
 ### D-208 · 2026-11-30 · The fine-tuning plan: bf16 LoRA on the TPU, served as Q4_K_M; questions v2 stratified by drafting pattern
 Area: L4 fine-tuning (D-187, D-206, D-207; docs/10) · Status: standing
 - **Decision:** `docs/FINETUNE-PLAN.md` is the plan for fine-tuning the writer (Qwen3.8-27B). Its targets come from

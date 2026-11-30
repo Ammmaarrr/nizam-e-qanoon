@@ -123,6 +123,16 @@ def test_a_real_run_is_recorded_and_replays_exactly_against_the_database(law):
         _erase(connect, rid)
 
 
+def test_a_passing_context_with_many_short_definitions_still_becomes_a_packet(law):
+    """D-209: assembly caps whole units at 20 but definitions only by its character budget; a passing context of 72
+    items (56 definitions) was refused by the old ceiling of 60. Asserts the rule: whatever passes becomes a packet."""
+    out = G.retrieve("What does the law say about facilities for making complaints?", F)
+    if not isinstance(out, G.GroundingContext):
+        pytest.skip(f"the question did not pass the gate here: {out.code}")
+    p = from_grounding(out)
+    assert len(p.items) == len(out.evidence) and p.handles[-1] == f"E{len(out.evidence)}"
+
+
 def test_an_ungated_precedent_context_is_discovery_never_evidence(law):
     # the positive path is a pure function, proved in test_generation_g0.py with a gated context: the CPU precedent
     # gate passes about a third of answerable dev cases (D-174), so a live pass cannot be relied on here

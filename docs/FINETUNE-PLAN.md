@@ -70,7 +70,7 @@ election provisions in the packet. This way `missing_facts` and conditional bran
 Each question runs through the real `retrieve()`. An abstention is recorded and not trained on: the model learns only
 what production would answer.
 
-### 3.3 Trimming the packet (to build)
+### 3.3 Trimming the packet (built: `trim_examples.py`, D-209)
 
 Real prompts are 11,900–22,700 tokens (smoke runs). Training at that length costs memory and time. Each verified
 reply says which items it cited, so the training packet keeps:

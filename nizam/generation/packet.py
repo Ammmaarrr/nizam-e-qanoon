@@ -21,7 +21,10 @@ from nizam.retrieval.gate import GroundingContext
 KINDS = ("provision", "judgment_paragraph")
 PROVISION_ROLES = ("governing", "qualification", "definition", "reference", "schedule")
 JUDGMENT_ROLES = ("interpretation",)
-MAX_ITEMS = 60               # assembly admits at most ~50 units under its 50,000-character budget (D-107)
+# a sanity ceiling, not a selection (D-209): assembly caps whole units at 20, but in-scope definitions only by its
+# 50,000-character budget (D-107), and they are short (one passing context held 56, the shortest 56 characters).
+# 60 refused a passing context of 72 items; the prompt's size is bounded by the budget, not by this count
+MAX_ITEMS = 250
 
 
 @dataclass(frozen=True)

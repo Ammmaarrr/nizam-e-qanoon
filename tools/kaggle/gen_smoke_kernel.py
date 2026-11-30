@@ -118,30 +118,61 @@ def post(body, timeout=1800):
         return json.load(r)
 
 
+def load_prompts():
+    """prompts.json (the smoke sets) or prompts.jsonl (the fine-tuning pilot, D-209: tools/kaggle/pilot_export.py)"""
+    found = glob.glob("/kaggle/input/**/prompts.json", recursive=True)
+    if found:
+        return json.load(open(found[0], encoding="utf-8"))
+    path = glob.glob("/kaggle/input/**/prompts.jsonl", recursive=True)[0]
+    return [json.loads(x) for x in open(path, encoding="utf-8")]
+
+
 def run_prompts():
-    prompts = json.load(open(glob.glob("/kaggle/input/**/prompts.json", recursive=True)[0], encoding="utf-8"))
+    # config.json (optional, the pilot): {"k": K, "temperature": T, "time_budget_s": S}. The first reply of each prompt
+    # is at temperature 0, the rest at T with seeds 1..K-1 (FINETUNE-PLAN §3.4); no new prompt starts after S seconds,
+    # so the session ends with its output saved. Without it: one reply at temperature 0, as the smoke runs.
+    cfg_path = glob.glob("/kaggle/input/**/config.json", recursive=True)
+    cfg = json.load(open(cfg_path[0])) if cfg_path else {}
+    k, temp, budget = int(cfg.get("k", 1)), float(cfg.get("temperature", 0.0)), float(cfg.get("time_budget_s", 1e12))
+    res["config"] = dict(k=k, temperature=temp, time_budget_s=budget)
+    prompts = load_prompts()
     with urllib.request.urlopen("http://127.0.0.1:8080/v1/models", timeout=30) as r:
         res["served_models"] = [m.get("id") for m in json.load(r).get("data", [])]
     res["replies"] = []
+    start = time.time()
+    cands = open(os.path.join(OUT, "candidates.jsonl"), "a", encoding="utf-8")
     for p in prompts:
-        body = {"model": ALIAS, "messages": p["messages"], "max_tokens": 2000, "temperature": 0.0,
-                "response_format": {"type": "json_schema",
-                                    "json_schema": {"name": "draft", "schema": p["json_schema"], "strict": True}},
-                "chat_template_kwargs": {"enable_thinking": False}}
-        t = time.time()
-        try:
-            d = post(body)
-            ch = d["choices"][0]
-            usage = d.get("usage") or {}
-            secs = round(time.time() - t, 1)
-            res["replies"].append(dict(request_id=p["request_id"], seconds=secs, finish=ch.get("finish_reason"),
-                                       model=d.get("model"), usage=usage, timings=d.get("timings"),
-                                       text=(ch.get("message") or {}).get("content") or "",
-                                       reasoning=(ch.get("message") or {}).get("reasoning_content")))
-            say(p["request_id"], secs, "s", usage, ch.get("finish_reason"))
-        except Exception as e:                                     # noqa: BLE001
-            res["replies"].append(dict(request_id=p["request_id"], error=repr(e), seconds=round(time.time() - t, 1)))
-            say(p["request_id"], "ERROR", repr(e))
+        if time.time() - start > budget:
+            res["stopped"] = f"time budget reached after {len({r['request_id'] for r in res['replies']})} prompts"
+            say(res["stopped"])
+            break
+        for j in range(k):
+            body = {"model": ALIAS, "messages": p["messages"], "max_tokens": 2000,
+                    "temperature": 0.0 if j == 0 else temp, "seed": j,
+                    "response_format": {"type": "json_schema",
+                                        "json_schema": {"name": "draft", "schema": p["json_schema"], "strict": True}},
+                    "chat_template_kwargs": {"enable_thinking": False}}
+            t = time.time()
+            try:
+                d = post(body)
+                ch = d["choices"][0]
+                usage = d.get("usage") or {}
+                secs = round(time.time() - t, 1)
+                row = dict(request_id=p["request_id"], k=j, seconds=secs, finish=ch.get("finish_reason"),
+                           model=d.get("model"), usage=usage, timings=d.get("timings"),
+                           text=(ch.get("message") or {}).get("content") or "",
+                           reasoning=(ch.get("message") or {}).get("reasoning_content"))
+                say(p["request_id"], j, secs, "s", usage, ch.get("finish_reason"))
+            except Exception as e:                                 # noqa: BLE001
+                row = dict(request_id=p["request_id"], k=j, error=repr(e), seconds=round(time.time() - t, 1),
+                           text="", finish=None)
+                say(p["request_id"], j, "ERROR", repr(e))
+            res["replies"].append(row)
+            # the format tools/finetune/select_examples.py reads (as generate_candidates.py writes it)
+            cands.write(json.dumps(dict(qid=p.get("qid", p["request_id"]), k=j, text=row["text"],
+                                        finish=row["finish"], model=row.get("model"), usage=row.get("usage") or {},
+                                        failure=row.get("error"), seconds=row["seconds"]), ensure_ascii=False) + "\n")
+            cands.flush()
         res["gpu_after"] = gpu_mem()
         save()
 
