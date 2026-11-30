@@ -67,6 +67,38 @@ def _words_value(s: str) -> int | None:
     return total + cur if seen else None
 
 
+def _max_scale(words: list[str]) -> int:
+    return max((_SCALES[w] for w in words if w in _SCALES), default=1)
+
+
+def _numbers_in_run(s: str) -> list[tuple[int, int]]:
+    """the spans of the separate numbers in one run of number words. D-217: "between ten thousand and one hundred
+    thousand rupees" was read as 110,000. An "and" joins only a smaller part ("two thousand and fifty", "one lakh and
+    fifty thousand"); when the words after it reach the scale already reached ("... thousand and one hundred
+    thousand"), a new number starts."""
+    parts = [(m.start(), m.end()) for m in re.finditer(r"\S+", s)]
+    spans, start, reached = [], 0, 1
+    i = 0
+    while i < len(parts):
+        w = s[parts[i][0]:parts[i][1]].lower()
+        if w == "and" and i + 1 < len(parts):
+            nxt = []
+            for a, b in parts[i + 1:]:
+                t = s[a:b].lower()
+                if t == "and":
+                    break
+                nxt += re.split(r"-", t)
+            if reached > 1 and _max_scale(nxt) >= reached:
+                spans.append((start, parts[i - 1][1]))
+                start, reached = parts[i + 1][0], 1
+            i += 1
+            continue
+        reached = max(reached, _max_scale(re.split(r"-", w)))
+        i += 1
+    spans.append((start, len(s)))
+    return spans
+
+
 def _unit(text: str, start: int, end: int) -> str | None:
     m = _UNIT_AFTER.match(text[end:end + 40])
     if m:
@@ -92,9 +124,10 @@ def quantities(text: str) -> set[tuple]:
     for m in _WORDNUM.finditer(text):
         if any(a <= m.start() < b for a, b in taken):
             continue
-        v = _words_value(m.group(0))
-        if v is not None:
-            out.add((float(v), _unit(text, *m.span())))
+        for a, b in _numbers_in_run(m.group(0)):
+            v = _words_value(m.group(0)[a:b])
+            if v is not None:
+                out.add((float(v), _unit(text, m.start() + a, m.start() + b)))
     return out
 
 

@@ -58,6 +58,17 @@ def test_amendment_markers_and_quotation_marks_in_the_record_do_not_hide_a_faith
     assert t0.locate("fasad-fil-arz excludes the past conduct", defn) is None   # words still count
 
 
+def test_a_clause_lead_in_dash_reads_as_a_space():
+    # D-217 (legalcmp4 tq-00001): the Provident Funds Act s.5 prints "unless___" before clause (a)
+    law = "as the case may be, unless___\n  (a) such nomination is at any time varied by another nomination"
+    a, z = t0.locate("unless (a) such nomination is at any time varied", law)
+    assert law[a:z] == "unless___\n  (a) such nomination is at any time varied"
+    assert t0.locate("unless— (a) such nomination", law) is not None
+    assert t0.locate("punishment—", "the punishment⸻ shall be") is not None
+    assert t0.locate("unless (b) such nomination", law) is None                  # the clause letter still counts
+    assert t0.locate("fasad-fil-arz", "(ee) fasad-fil-arz includes") is not None  # a hyphen is a hyphen
+
+
 @pytest.mark.parametrize("quote,why", [
     ("shall be hanged forthwith", "not in E1"),                               # invented law
     ("three years", "fewer than 3 words"),

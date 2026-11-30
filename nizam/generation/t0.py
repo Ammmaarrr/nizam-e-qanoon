@@ -110,10 +110,14 @@ def forbidden(text: str, about_a_judgment: bool = False) -> str | None:
 # D-204: the printed record carries amendment markers ("sub-section 2[(3)]", "1[...]") and curly quotation marks around
 # defined terms; a model copying the law's words rightly leaves them out. They are ignored on both sides when locating.
 _IGNORABLE = re.compile(r"\d{1,2}\[|[\[\]*“”‘’\"']")
+# D-217: the record prints a clause's lead-in dash as "___", "—" or "⸻" ("unless___\n (a) such nomination"); a model
+# copying the words writes "unless (a) such nomination". A dash run reads as a space on both sides.
+_DASH_RUN = re.compile(r"_{2,}|[—–⸻]+")
 
 
 def _view(s: str) -> tuple[str, list[int]]:
-    """s without ignorable marks and with whitespace runs collapsed, and the index in s of every kept character"""
+    """s without ignorable marks, with dash runs read as spaces and whitespace runs collapsed, and the index in s of
+    every kept character"""
     out, pos = [], []
     i = 0
     while i < len(s):
@@ -121,14 +125,16 @@ def _view(s: str) -> tuple[str, list[int]]:
         if m:
             i = m.end()
             continue
-        ch = s[i]
+        d = _DASH_RUN.match(s, i)
+        ch = " " if d else s[i]
         if ch.isspace():
             if out and out[-1] != " ":
                 out.append(" ")
                 pos.append(i)
-        else:
-            out.append(ch)
-            pos.append(i)
+            i = d.end() if d else i + 1
+            continue
+        out.append(ch)
+        pos.append(i)
         i += 1
     return "".join(out), pos
 

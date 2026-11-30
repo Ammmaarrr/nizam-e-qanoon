@@ -31,6 +31,27 @@ def test_quantities_are_read_in_digits_and_in_words(text, expected):
     assert expected <= t1.quantities(text), t1.quantities(text)
 
 
+@pytest.mark.parametrize("text,expected,never", [
+    # D-217 (legalcmp4 tq-00329): a range is two numbers, not their sum
+    ("fined between ten thousand and one hundred thousand rupees", {(10000.0, None), (100000.0, "money")}, 110000.0),
+    ("two thousand and fifty rupees", {(2050.0, "money")}, 2000.0),
+    ("one lakh and fifty thousand rupees", {(150000.0, "money")}, 100000.0),
+    ("one hundred and ten days", {(110.0, "day")}, 100.0),
+])
+def test_an_and_joins_only_a_smaller_part(text, expected, never):
+    q = t1.quantities(text)
+    assert expected <= q and never not in {v for v, _ in q}, q
+
+
+def test_a_range_in_words_is_held_by_the_law_that_states_both_ends():
+    law = ("If any person overloads any animal, he shall be punished with fine which may extend to 5[one hundred "
+           "thousand rupees, but shall not be less than ten thousand rupees], or with imprisonment for a term which "
+           "may extend to one month.")
+    claim = ("A person who overloads an animal can be fined between ten thousand and one hundred thousand rupees, "
+             "or imprisoned for up to one month.")
+    assert t1.check(claim, [law], {"fed"}, None) is None
+
+
 SRC = [S161]                         # "... may extend to three years, or with fine, or with both."
 
 

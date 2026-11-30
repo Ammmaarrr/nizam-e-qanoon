@@ -36,6 +36,9 @@ Each row is a change the evidence calls for, kept here until it is applied. When
 | C8 | **The CPU gate answers almost no Urdu question as asked** | 30 Nov (`tools/kaggle/urdu_writer_export.py`): of the dev split's 31 Urdu questions, the CPU profile's gate passed **3** as asked, against **12** for their English meanings. Searching Urdu finds the law (r@50 .774) but the gate does not trust it | L3 gate calibration for Urdu (docs/04 §8; D-102, D-175); the GPU profile is to be measured the same way | **to investigate** |
 | C6 | Writer, 24–31B: keep or replace Qwen3.8-27B | `writercmp3` (Gemma-4-31B, Qwen3.6-27B, Mistral-Small-24B) on 39 prompts | — | **pending: running** |
 | C7 | Embeddings and rerankers: keep or replace Qwen3-Embedding-8B, bge-m3 and Qwen3-Reranker-8B | `slatecmp2`: 11 models on the dev slates | — | **pending: running** |
+| C9 | **Cut the writer's tokens, in and out, without losing an answer** (owner, 30 Nov). Steps, each kept only if dev shows no loss (verified answers, necessary units kept, the gate unchanged), as D-180 did for the reranker: (1) cache the fixed policy and schema prefix on the serving host; (2) send a definition only when its term appears in a governing provision or the question; (3) a smaller evidence budget (50,000 → about 25,000 characters; `NIZAM_EVIDENCE_CHARS`), measured; (4) drop what the model cannot use from FINDINGS (the `omitted` and `continued_definitions` lists of provision ids); (5) a shorter output: shorter schema keys, no repeated scaffolding, and a fine-tuned writer trained to be brief. The full plan is in §10 | §10, measured on `legalcmp4`'s 39 prompts: median 18,905 tokens in (policy and schema about 3,000; evidence about 15,000), about 900 out. On 2× T4 reading took 40 s (34%), writing 81 s (66%). Verified answers cited a median 4% of the evidence characters, and 3 of 566 definitions. Of the ~3,000 characters of output JSON, about 1,100 are the answer (quotes and claim text) | nizam/retrieval/assembly.py (budget, definitions), nizam/generation/prompt.py (FINDINGS), nizam/generation/contracts.py (schema keys; a contract change, its own decision), the serving host's prefix cache (docs/09b), FINETUNE-PLAN §1 | **planned: after the models are final (C4, C6, C7)** |
+| C10 | **Saul-7B: a fair run inside its context** (owner, 30 Nov) | §7.3: Saul-7B wrote noise on prompts of 11k–27k tokens; its window is 4,096 tokens. The same 39 questions are re-assembled under a 4,000-character evidence budget (prompts median about 7,000 tokens), and Saul-7B (with and without the grammar) and the writer answer those same prompts (D-218) | tools/kaggle/small_packet_export.py; §7.5 | **running (`legalsmall`)** |
+| C11 | **The writer writes citations into claims** (4 of 39 replies refused at T0, §7.4) | a law's title with its year (2), "sub-section (8)" (1), the user's own "section 20" (1); 3 of the 4 where it had to name a law it could not cite by a handle | fine-tuning on clean answers (main fix); then, measured on dev, a yearless short name per law in the manifest and a line in rule 2 about citations in the question (policy /5); never a repair prompt (docs/05) | **fine-tuning planned; the prompt change to measure** |
 
 **Done:**
 - T0's quotation pattern no longer takes possessive apostrophes for quotation marks, and assembly timings no longer
@@ -327,7 +330,66 @@ are the same 39 that gpt-oss-20B answered in `legalcmp2`.
   - This is the model's design, not our checks: it was built for short legal passages, not a 20,000-token packet.
 - **Conclusion for C4:** two legal LLMs measured on the same 39 prompts verified 1 and 0, against 33 for the writer.
   SaulLM-54B is the last one.
-- Results: `evals/results/modelcmp-legalcmp4-2026-11-30.json`.
+- Results: `evals/results/modelcmp-legalcmp4-2026-11-30.json` (regraded after D-218: Qwen **35 / 39 verified,
+  28 clean**, 187 / 193 claims; the other models unchanged).
+
+### 7.4 Why the writer failed 6 of the 39, and the fixes (D-218)
+
+Each failed reply was read against its evidence.
+
+| prompt | question | what failed | whose fault | fix |
+|---|---|---|---|---|
+| tq-00001 | rights of nominees | T0: "the quoted words are not in E3". The law prints `unless___` then clause (a); the model wrote "unless (a) such nomination …" | **our checker** | the quote locator reads a dash run (`___`, `—`, `⸻`) as a space (D-218). Now verified, clean |
+| tq-00329 | penalty for overloading animals | T1 rejected the short answer, "110000 money is in no cited text". The claim said "fined between ten thousand and one hundred thousand rupees"; T1 read the range as one number | **our checker** | an "and" joins only a smaller part ("two thousand and fifty"); a range is two numbers (D-218). Now verified, clean |
+| tq-00003 | release from requisition | a coverage-limit claim named "the Defence of Pakistan Ordinance, 1971" | the model (INV-1) | fine-tuning; see below |
+| tq-00057 | power to call for information | a rule claim named "the Requisitioned Land (Continuance of Powers) Ordinance, 1977" | the model | fine-tuning |
+| tq-00039 | s.103 Income Tax Ordinance | a coverage-limit claim pointed to "sub-section (8) of the provision" | the model | fine-tuning |
+| tq-00214 | penalty for contravention of section 20 | the short answer repeated the user's own words, "section 20 of the Patents Ordinance" | the model | fine-tuning |
+
+**The four model failures** are one habit: writing a law's title with its year, or a section or sub-section number,
+into a claim. The policy forbids it (rule 2, INV-1), and T0 refuses the whole reply.
+- Three of the four came where the model had to name a law or a part of one it could not cite by a handle: a
+  coverage-limit claim pointing outside the evidence (2), and an answer across several laws with the same heading
+  (1). The fourth echoed the user's own citation.
+- The manifest shows each item's label with its year ("…Ordinance, 1977, s. 3"), and the model copies it.
+
+**How to fix them, in order:**
+1. **Fine-tuning (FINETUNE-PLAN §1).** Only clean answers are kept, so the training set never shows a citation in a
+   claim's words. It shows the law named in words ("this Ordinance", "the Requisitioned Land Ordinance"). This is
+   the main fix.
+2. **No repair prompt.** docs/05 rules out asking the model to try again: T0 "whole completion rejected … no repair
+   prompt"; its failure table rejects a "repair loop", citing Huang et al., ICLR 2024. The reply stays refused and the user is told the answer could not be verified.
+3. **A name to write, measured before adoption (C11).** Give each law in the manifest a short name without its
+   year (`say: "the Requisitioned Land Ordinance"`) and add one line to rule 2: a section number in the question is
+   still written as "that section". This is a prompt change (policy /5), kept only if dev shows fewer T0 refusals
+   and no loss.
+4. **Training questions.** "What does the law say about power to call for information?" names no law, and
+   retrieval found the same heading in six laws, so the answer had to name laws. Open-form questions (10%, D-208)
+   are kept, but their answers are where most citation leaks happen; the pilot's refusals by form will show it.
+
+**What the checker fixes changed in the earlier runs** (regraded; nothing else moved):
+- `legalcmp4`: Qwen 33 → **35** verified, 26 → 28 clean.
+- `urduwriter` (test a): u-S1-U02 is now verified (its quote crossed a `___`), so Urdu **9 / 12** against English
+  8 / 12.
+- `legalcmp1`, `legalcmp2`: unchanged.
+
+### 7.5 Saul-7B inside its context (C10, D-218)
+
+- **Set-up.** The same 39 questions were re-retrieved with the same scope, and assembly admitted evidence in its own
+  rank order under a 4,000-character budget (`tools/kaggle/small_packet_export.py`, `NIZAM_EVIDENCE_CHARS=4000`).
+  - First, a rerun at the served 50,000 reproduced all 39 packets item for item, so the re-retrieval is sound.
+  - Prompts: median 22,394 characters (about 7,000 Saul tokens), max 25,808.
+  - At 8,000 the median was 27,915. The fixed policy and schema are 10,000 characters, and the FINDINGS id lists grow
+    as more is omitted (C9, step 4).
+- **Runs** (`legalsmall`, main):
+  - Saul-7B with the schema grammar;
+  - Saul-7B without it, in case the grammar is what drives a small model to noise;
+  - Qwen3.8-27B on the same small prompts.
+
+  All on the same prompts. Saul's server context is 10,240, so no prompt is refused; results will be reported by
+  prompt length.
+- Qwen's score here is also a first look at C9's step 3 (a much smaller budget), not a decision.
+- Running.
 
 ## 8. Urdu helper: first measurements (D-213)
 
@@ -386,6 +448,7 @@ retrieval, same cases):
 |---|---|---|---|---|
 | Urdu or Roman Urdu, as asked | **8 / 12** | 7 | 3 | 1 (wrote "section 5") |
 | English `intendedMeaning` | **8 / 12** | 7 | 4 | 0 |
+| *regraded after D-218 (dash runs in quotes):* Urdu as asked | **9 / 12** | 8 | 2 | 1 |
 
 - **No loss from reading Urdu.** Per case:
   - both verified: 6;
@@ -435,7 +498,49 @@ retrieval, same cases):
 - the TPU test;
 - the claim-checker comparison (laptop).
 
-## 10. What is still open
+## 10. Token budget plan (C9, to do after the models are final)
+
+**Why.** A question costs about two minutes on 2× T4 (the slowest card we use; the serving GPU is not chosen, so no
+serving figure is quoted). Measured on `legalcmp4`, Qwen3.8-27B Q4_K_M, the 39 comparison prompts:
+
+| part | median characters | about tokens |
+|---|---|---|
+| policy and answer schema (system; the same for every question) | 10,349 | ~3,000 |
+| evidence manifest | 2,949 | ~900 |
+| evidence (~39 items: 9.4 governing, 23.5 definitions, 4.9 references, 0.7 qualifications) | 51,175 | ~15,000 |
+| findings (conflicts, coverage) | 1,142 | ~350 |
+| **whole prompt** | 67,794 | **18,905** (measured) |
+| output: the JSON reply | 3,035 | ~900 (measured 907) |
+
+- Time: reading took 40 s (34%) at about 470 tokens/s; writing took 81 s (66%) at about 11 tokens/s. **Writing
+  is the larger cost.**
+- Use of the evidence: the 26 readable verified answers cited a median 4% of the evidence characters (mean 7%). By
+  role, items cited/given: governing 46/243, definition 3/566, reference 3/122, qualification 0/20.
+- Use of the output: of ~3,000 characters of JSON, quotes are 392 and claim text 700. The rest is keys, ids and
+  roles repeated per claim.
+- **Caution.** "Not cited" is not "not needed". Definitions and qualifications are given so the law is read rightly
+  (an exception the model never cites can still stop a wrong claim). Every cut is measured on dev before it is kept.
+
+**Steps, cheapest first:**
+1. **Prefix cache.** The system message is identical for every question. llama.cpp and vLLM can reuse its computed
+   state across requests. No quality risk; verify on the chosen serving stack.
+2. **Definitions by use.** Send a definition only when its defined term appears in a governing or qualification
+   item, or in the question. Measure on dev: verified answers, and necessary units kept (D-107's measure).
+3. **Evidence budget.** Assembly already admits by rank under `NIZAM_EVIDENCE_CHARS`. Try 25,000 against 50,000
+   on dev: necessary units kept, the writer's verified rate, and the gate (it does not read the budget, so it should
+   not move). The Saul-7B run at 8,000 (C10, §7.4) is a first data point for the writer, not a decision.
+4. **Findings.** The `omitted` and `continued_definitions` lists carry provision ids the model cannot use. Keep counts
+   and the `not_built` notes; drop the id lists from the prompt. The packet record (INV-3) keeps them.
+5. **Shorter output.** Shorter schema keys and less scaffolding (a contract change: its own decision, with the
+   renderer, T0 and the fine-tuning data moved together). Train the fine-tuned writer on concise answers
+   (FINETUNE-PLAN §1).
+6. **Training is already lean.** Fine-tuning examples are trimmed to about 7,800 tokens at most (`trim_examples.py`,
+   D-209). The full packet is only served.
+
+**Done means:** dev shows no loss of verified answers or necessary units, and the median prompt and reply tokens are
+reported before and after, with the time per question on the serving host.
+
+## 11. What is still open
 
 - The writer bake-off on our data: Gemma-4-31B-it and Qwen3.6-27B against Qwen3.8-27B.
 - Hy-MT3-7B's Urdu on legal text, with a native reviewer.

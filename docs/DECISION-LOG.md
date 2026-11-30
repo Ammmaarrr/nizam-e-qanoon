@@ -1172,6 +1172,42 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-218 · 2026-11-30 · The writer's six failures read: two were checker defects (fixed), four are citations in claims; Saul-7B rerun inside its context; token plan registered
+Area: generation, models, evaluation (D-190, D-192, D-202, D-204, D-217; register C9–C11) · Status: standing
+- **The six failed replies in `legalcmp4`, each read against its evidence:**
+  - **T0 quote locator (fixed).** The Provident Funds Act s.5 prints "unless___" before clause (a); the model
+    quoted "unless (a) such nomination …". A dash run (`___`, `—`, `–`, `⸻`) now reads as a space on both sides when
+    locating. The slice is still the record's own text, and a hyphen is still a hyphen (tests).
+  - **T1 quantities (fixed).** "fined between ten thousand and one hundred thousand rupees" was read as 110,000.
+    An "and" now joins only a smaller part ("two thousand and fifty", "one lakh and fifty thousand"). When the words
+    after it reach the scale already reached, a new number starts (tests).
+  - **Four model errors**, all INV-1: a law's title with its year (2), "sub-section (8)" (1), and the user's own
+    "section 20" (1). The fix is fine-tuning on clean answers. A yearless short name per law in the manifest and a
+    rule-2 line for citations in the question are to be measured on dev (C11, policy /5).
+  - **No repair prompt:** docs/05 rules one out.
+- **Regraded with the fixes:**
+  - `legalcmp4`: Qwen 33 → **35 of 39** verified, 26 → 28 clean;
+  - test (a): Urdu as asked 8 → **9 of 12** against English 8;
+  - `legalcmp1` and `legalcmp2`: unchanged.
+  - D-216's and D-217's figures are as graded then.
+- **Saul-7B inside its context (C10, owner).**
+  - The 39 questions were re-retrieved with the same scope; assembly admits evidence by its own rank under
+    `NIZAM_EVIDENCE_CHARS`. At 50,000 it reproduced all 39 packets item for item.
+  - At 4,000 the prompts are a median 22,394 characters (about 7,000 tokens).
+  - `legalsmall` runs Saul-7B with and without the grammar, and Qwen, on those same prompts. Saul's context is
+    10,240; results are reported by prompt length.
+- **Token budget plan (C9, owner: after the models are final).**
+  - Measured: median 18,905 tokens in; reading 34% of the time and writing 66% on 2× T4.
+  - Verified answers cite a median 4% of the evidence.
+  - Five steps, each kept only on dev evidence: prefix cache, definitions by use, a smaller budget, the FINDINGS id
+    lists dropped, a shorter output.
+- Where:
+  - nizam/generation/t0.py (`_DASH_RUN`), nizam/generation/t1.py (`_numbers_in_run`);
+  - tests/test_generation_p1.py, tests/test_generation_g1_t1.py;
+  - tools/kaggle/small_packet_export.py;
+  - docs/MODEL-EVALUATIONS.md (C9–C11, §7.3–7.5, §8.1, §10);
+  - evals/results/modelcmp-legalcmp4-2026-11-30.json (regraded), evals/results/urdu-writer-test-a-2026-11-30.json.
+
 ### D-217 · 2026-11-30 · Legal LLMs on all 39 prompts: the writer 33, gpt-oss-20B 1, Saul-7B 0; SaulLM-54B rerun without grammar
 Area: models, evaluation (D-212, D-214, D-215; register C4) · Status: standing
 - **`legalcmp4`** (Kaggle 2× T4, after the D-214 guards; every reply's model checked against its alias). The prompts

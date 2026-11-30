@@ -3,13 +3,11 @@
   "qwen3.8-27b-q4km": {
    "prompts": 39,
    "answered": 39,
-   "verified": 33,
-   "clean": 26,
-   "claims_rendered": "178/185",
+   "verified": 35,
+   "clean": 28,
+   "claims_rendered": "187/193",
    "refusals": {
-    "T0 SUPPORT_INVALID": 1,
-    "T0 FORBIDDEN_CONTENT": 4,
-    "ANSWER_INCOMPLETE_AFTER_VERIFICATION": 1
+    "T0 FORBIDDEN_CONTENT": 4
    },
    "seconds_median": 123.2,
    "output_tokens_median": 907
@@ -174,11 +172,11 @@
   {
    "model": "qwen3.8-27b-q4km",
    "request_id": "tq-00001",
-   "outcome": "T0 SUPPORT_INVALID",
-   "clean": false,
-   "reason": "C3: the quoted words are not in E3; C3: a rule claim must first quote the words it rests on",
-   "claims": 0,
-   "rendered": 0,
+   "outcome": "VERIFIED",
+   "clean": true,
+   "reason": "",
+   "claims": 8,
+   "rendered": 8,
    "rejected": [],
    "scope_missing": [],
    "seconds": 167.3,
@@ -610,17 +608,12 @@
   {
    "model": "qwen3.8-27b-q4km",
    "request_id": "tq-00329",
-   "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
-   "clean": false,
-   "reason": "no verified short_answer claim",
+   "outcome": "VERIFIED",
+   "clean": true,
+   "reason": "",
    "claims": 5,
-   "rendered": 4,
-   "rejected": [
-    [
-     "C1",
-     "T1_QUANTITY: 110000 money is in no cited text"
-    ]
-   ],
+   "rendered": 5,
+   "rejected": [],
    "scope_missing": [],
    "seconds": 122.3,
    "finish": "stop",
