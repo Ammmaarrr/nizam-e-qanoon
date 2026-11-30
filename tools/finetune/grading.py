@@ -9,6 +9,7 @@ the shorter reply (docs/05 §5.2: 4-7 claims is the normal answer).
 """
 from __future__ import annotations
 
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -17,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from nizam.generation import t1, t4  # noqa: E402
+from nizam.generation import t1, t2, t4  # noqa: E402
 from nizam.generation.contracts import Draft, GenerationRequest, ProviderCompletion  # noqa: E402
 from nizam.generation.draft import propose  # noqa: E402
 from nizam.generation.providers.fake import ScriptedProvider  # noqa: E402
@@ -35,23 +36,63 @@ class Grade:
     qualifications: int = 0
     chars: int = 0
     rejected: tuple = field(default_factory=tuple)
+    cites_rule: bool = False         # at least one claim rests on a governing or qualifying provision
+    asks_facts: bool = False         # missing facts asked, or a conditional branch given
+    t2: bool = False                 # the claim-faithfulness check (T2) was applied
+    scope_missing: tuple = ()        # communities a cited law is limited to that the answer never names
+
+    @property
+    def clean(self) -> bool:
+        """fit to train on (D-211): verified, and EVERY claim passed. A served answer may drop a rejected claim and
+        still verify, but the training target is the raw reply: a rejected claim in it would be taught. And the
+        answer names the community a cited personal law is limited to"""
+        return self.verified and not self.rejected and self.cites_rule and not self.scope_missing
 
     @property
     def score(self) -> tuple:
         return (self.rendered + 0.5 * self.quotes + self.qualifications, -self.chars)
 
 
-def grade(packet, request_id: str, text: str, finish: str, reader) -> Grade:
+RULE_ROLES = ("governing", "qualification")
+# a personal law limited by its title to one community: an answer citing it must say whom it covers (smoke run 3:
+# "the minimum age of marriage for a girl in Sindh is 18", from the Sindh Hindus Marriage Act alone; D-211)
+# Muslim personal law is left out: a talaq answer from the Muslim Family Laws Ordinance has its scope in its subject,
+# and requiring the word dropped such answers (smoke runs 2 and 3, smoke-08); applying a minority's law to everyone is
+# the error this catches
+COMMUNITIES = {"hindu": r"hindus?", "christian": r"christians?", "sikh": r"sikhs?", "parsi": r"parsis?",
+               "ahmadi": r"ahmadis?|qadianis?", "kalash": r"kalash"}
+
+
+def scope_missing(packet, out) -> tuple:
+    cited = {packet.item(s.handle).label or "" for b in out.blocks for c in b.claims for s in c.support}
+    said = " ".join(c.text for b in out.blocks for c in b.claims) + " " + " ".join(
+        f.question for f in out.missing_facts)
+    return tuple(sorted(k for k, rx in COMMUNITIES.items()
+                        if any(re.search(rf"\b(?:{rx})\b", lab, re.I) for lab in cited)
+                        and not re.search(rf"\b(?:{rx})\b", said, re.I)))
+
+
+def grade(packet, request_id: str, text: str, finish: str, reader, nli=None, t2_calibration=None) -> Grade:
+    """nli: when given, T2 (claim against its cited words) runs after T1, as generate() runs it with NIZAM_T2=on.
+    Serving keeps T2 off (D-201). For training data it is opt-in only: on the 8 verified smoke replies it rejected
+    6, with correct claims among them (a verbatim copy at entailment 0.03; legal exceptions read as contradictions)
+    (D-211)."""
     req = GenerationRequest(request_id=request_id, task="legal_answer", packet=packet)
     out = propose(req, ScriptedProvider(ProviderCompletion(text=text or "", finish=finish or "stop", model="candidate")))
     if not isinstance(out, Draft):
         return Grade(False, f"T0 {out.code}", out.detail[:300], chars=len(text or ""))
-    rendered = t4.register(t1.apply(render(out, packet, reader), packet))
+    rendered = t1.apply(render(out, packet, reader), packet)
+    if nli is not None:
+        rendered = t2.apply(rendered, packet, nli, t2_calibration)
+    rendered = t4.register(rendered)
     final = t4.gate(rendered, packet)
     quotes = sum(1 for b in out.blocks for c in b.claims for s in c.support if s.quote)
     quals = sum(1 for b in out.blocks if b.kind == "qualification" for _ in b.claims)
     rej = tuple((c.claim_id, c.reason) for c in rendered.claims if c.status != "rendered")
+    rule = any(packet.item(s.handle).role in RULE_ROLES for b in out.blocks for c in b.claims for s in c.support)
+    asks = bool(out.missing_facts) or any(b.kind == "conditional_application" for b in out.blocks)
     ok = isinstance(final, t4.VerifiedAnswer)
     return Grade(ok, "VERIFIED" if ok else final.code, "" if ok else "; ".join(final.reasons)[:300],
                  claims=len(rendered.claims), rendered=sum(c.status == "rendered" for c in rendered.claims),
-                 quotes=quotes, qualifications=quals, chars=len(text or ""), rejected=rej)
+                 quotes=quotes, qualifications=quals, chars=len(text or ""), rejected=rej, cites_rule=rule,
+                 asks_facts=asks, t2=nli is not None, scope_missing=scope_missing(packet, out))

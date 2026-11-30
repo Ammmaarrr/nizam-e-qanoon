@@ -91,6 +91,57 @@ def test_selection_keeps_the_best_verified_reply_and_pairs_it_with_a_failure():
     assert report["outcomes"]["VERIFIED"] == 1
 
 
+def test_a_verified_answer_with_a_rejected_claim_is_not_fit_to_train_on():
+    """D-211: a served answer may drop a rejected claim and still verify, but the training target is the raw reply"""
+    from tools.finetune.grading import Grade
+    assert Grade(True, "VERIFIED", cites_rule=True).clean
+    assert not Grade(True, "VERIFIED", rejected=(("C2", "T1_NEGATION"),), cites_rule=True).clean
+    assert not Grade(True, "VERIFIED", cites_rule=False).clean                # rests on no governing provision
+    assert not Grade(False, "T0 SCHEMA_INVALID", cites_rule=True).clean
+
+
+def test_an_answer_citing_a_minority_personal_law_must_say_whom_it_covers():
+    """D-211, from smoke run 3: "the minimum age of marriage for a girl in Sindh is 18", from the Hindu marriage law"""
+    from dataclasses import replace
+    from types import SimpleNamespace as NS
+    from tools.finetune.grading import Grade, scope_missing
+    p = _packet()
+    hindu = replace(p, items=(replace(p.items[0], label="Sindh Hindus Marriage Act, 2016, s. 4"),) + p.items[1:])
+    claim = lambda text: NS(text=text, support=[NS(handle="E1")])                       # noqa: E731
+    says = lambda text: NS(blocks=[NS(claims=[claim(text)])], missing_facts=[])         # noqa: E731
+    assert scope_missing(hindu, says("The minimum age of marriage for a girl is 18 years.")) == ("hindu",)
+    assert scope_missing(hindu, says("For a Hindu marriage in Sindh, both parties must be 18.")) == ()
+    assert scope_missing(p, says("A public servant who takes gratification is punished.")) == ()
+    assert not Grade(True, "VERIFIED", cites_rule=True, scope_missing=("hindu",)).clean
+
+
+def test_an_open_question_prefers_the_reply_that_asks_the_deciding_fact():
+    packet = _packet()
+    prompts = {q: dict(qid=q, messages=[{"role": "system", "content": "s"}, {"role": "user", "content": "u"}],
+                       packet=to_record(packet)) for q in ("tq-open", "tq-plain")}
+    asks = _d()                                     # the fixture asks who received the payment
+    assert asks["missing_facts"] and all(b["kind"] != "conditional_application" for b in asks["blocks"])
+    plain = json.dumps(dict(asks, missing_facts=[]))
+    asks = json.dumps(asks)
+    cands = [dict(qid=q, k=k, text=t, finish="stop") for q in ("tq-open", "tq-plain") for k, t in enumerate((plain, asks))]
+    sft, _, report = select(prompts, cands, FakeReader(), forms={"tq-open": "open", "tq-plain": "citizen"})
+    chosen = {r["qid"]: r["messages"][-1]["content"] for r in sft}
+    assert chosen["tq-open"] == asks and chosen["tq-plain"] == plain          # the plain one is shorter
+    assert report["outcomes"]["VERIFIED"] == 4
+
+
+def test_a_golden_gold_unit_is_never_trained_on_nor_kept_as_a_distractor():
+    from tools.finetune.trim_examples import cites_gold, trim
+    big, _, big_reply, rng = _padded()
+    assert cites_gold(big, json.dumps(big_reply), frozenset({"p161"}))       # E5 is s.161 in the padded packet
+    assert not cites_gold(big, json.dumps(big_reply), frozenset({"d0"}))
+    for seed in range(20):                                                   # d0..d3 are gold here: never kept
+        import random
+        small, _, _ = trim(big, json.dumps(big_reply), "tq-1", random.Random(seed), 10 ** 6,
+                           exclude=frozenset({"d0", "d1", "d2", "d3"}))
+        assert not {"d0", "d1", "d2", "d3"} & {i.key for i in small.items}
+
+
 def test_a_prompt_with_no_verified_candidate_gives_no_example():
     prompts = {"tq-2": dict(qid="tq-2", messages=[], packet=to_record(_packet()))}
     sft, dpo, report = select(prompts, [dict(qid="tq-2", k=0, text="not json", finish="stop")], FakeReader())

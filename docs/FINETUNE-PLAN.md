@@ -92,6 +92,35 @@ Per prompt: the best verified reply (more verified claims and quotes, every qual
 Near-identical replies are deduplicated. The DPO pairs (a verified reply against a failure, with its reason) are kept
 for the optional second round.
 
+**The bar for an example (D-211).** "Verified" is not enough. A reply is kept only when it is **clean**:
+- verified by the production gate;
+- **every claim passed**: a served answer may drop a rejected claim and still verify, but the training target is the
+  raw reply, so a rejected claim in it would be taught;
+- at least one claim rests on a governing or qualifying provision;
+- a law limited by its title to a minority community (Hindu, Christian, Sikh, Parsi, Ahmadi, Kalash) is cited only
+  in an answer that names that community. Smoke run 3 answered "the minimum age of marriage for a girl in Sindh is
+  18" from the Sindh Hindus Marriage Act alone.
+
+An open question prefers the clean reply that asks the deciding fact or branches on it.
+
+**Not the exam (D-211):** 12% of the built packets (309 of 2,540) held a golden gold unit. An example citing one is
+dropped, and a gold unit is never kept as a distractor.
+
+**No law dominates:** at most 12 examples per law. 1,167 laws lead the packets; the largest, the Penal Code, leads 44.
+
+**T2 is not used as a filter.** On the 8 verified smoke replies, the multilingual NLI check rejected 6, and the
+claims it rejected were nearly all correct:
+- a word-for-word copy of its quote scored entailment 0.03;
+- the legal exceptions in Arts. 10 and 25 and in PPC s.489F were read as contradictions (0.86–0.98).
+
+It stays opt-in (`--t2`); faithfulness rests on the checks above and the lawyer review (§3.6).
+
+**Known limits of this data:**
+- Questions are made from section headings by templates. They are plainer than real users' scenario questions;
+  the golden sets, not the training set, carry those. A later round may phrase questions as scenarios.
+- One answer per question at temperature 0 gives no preference pairs. Two (0 and 0.7) are generated where the
+  team's quota allows.
+
 **Expected yield:** the smoke runs verified 8 of 9 under policy /4, so about 1,500–1,800 examples from about 2,000
 packets. This is an estimate; the pilot measures it.
 

@@ -11,9 +11,12 @@ set -euo pipefail
 # kg.sh embeddata|embedpush|embedstatus|embedlogs|embedfetch : the embedding run (D-098, tools/kaggle/embed_kernel.py)
 # kg.sh exportpush|exportstatus|exportfetch : the int8 ONNX query encoder (D-098, tools/kaggle/export_kernel.py)
 # kg.sh rrpush|rrstatus|rrfetch : the reranker bake-off (D-101, tools/kaggle/rerank_kernel.py)
-# KG_ACCOUNT=2 : the second account (darashikohbodla, token in C:/Users/bilaa/.kaggle2) -- its own weekly GPU quota
+# KG_ACCOUNT=N : a teammate's own account, with the owner's consent (owner, 30 Nov 2026; D-211): token in
+# C:/Users/bilaa/.kaggleN/access_token and username in C:/Users/bilaa/.kaggleN/username -- its own weekly GPU quota.
+# Account 2 is darashikohbodla. Tokens are read from files only, never printed.
 export KAGGLE_CONFIG_DIR=/mnt/c/Users/bilaa/.kaggle${KG_ACCOUNT:-}
 [ "${KG_ACCOUNT:-}" = 2 ] && export KAGGLE_USERNAME=darashikohbodla
+[ -f $KAGGLE_CONFIG_DIR/username ] && export KAGGLE_USERNAME=$(tr -d ' \r\n' < $KAGGLE_CONFIG_DIR/username)
 export KAGGLE_API_TOKEN=$(cat $KAGGLE_CONFIG_DIR/access_token)
 KG=/mnt/e/nizam-data/kaggle-venv/bin/kaggle
 # Kaggle's API answers nothing to curl's default client name (27 Nov 2026); the generic crawler name gets an answer

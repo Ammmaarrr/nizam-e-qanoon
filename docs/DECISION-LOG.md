@@ -1172,6 +1172,47 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-211 · 2026-11-30 · Training-data audit: only clean replies, no golden evidence, a law cap, a scope rule; T2 not a filter; teammates' accounts
+Area: L4 fine-tuning (D-207–D-210; docs/10) · Status: standing
+- **Audit of the 2,540 built packets** (2,965 questions; 425 abstained, all `INSUFFICIENT_EVIDENCE`; 0 packet errors):
+  - the seed section or its parts are in the packet for 87.9% (open questions 55%, as intended, since they name no
+    law); the seed's law is in it for 90.5%;
+  - packets hold 30 items at the median, 53 at p90 and 95 at most;
+  - 1,167 laws lead the packets, the Penal Code most often (44);
+  - **309 packets (12.2%) hold a golden gold unit (435 items).**
+- **Decision: a training example must be clean** (`tools/finetune/grading.py`, `Grade.clean`):
+  - verified by the production gate;
+  - **every claim passed.** `select()` used to keep any VerifiedAnswer, but the gate may verify an answer after
+    dropping a rejected claim, and the training target is the raw reply, so that claim would have been taught;
+  - at least one claim rests on a governing or qualifying provision;
+  - a law whose title limits it to a minority community (Hindu, Christian, Sikh, Parsi, Ahmadi, Kalash) is cited
+    only in an answer that names the community. Smoke run 3, smoke-04 had answered "the minimum age of marriage
+    for a girl in Sindh is 18" from the Sindh Hindus Marriage Act alone.
+    - Muslim personal law is left out: requiring the word dropped correct talaq answers (smoke-08).
+
+  An open question prefers the clean reply that asks the deciding fact or branches on it. On the smoke replies,
+  12 of 13 verified stay clean; only smoke-04 drops.
+- **Never the exam:** an example whose reply cites a golden gold unit (any node under a gold path, sets 1–10) is
+  dropped, and no gold unit is kept as a distractor (`trim_examples.cites_gold`, `trim(exclude=…)`).
+- **At most 12 examples per law** (`--per-law`), so the big codes do not dominate.
+- **T2 is not a filter** (opt-in `--t2`). On the 8 verified smoke-run-3 replies, mDeBERTa NLI at τ .389 rejected 6.
+  Nearly every claim it rejected was correct:
+  - a verbatim copy of its quote at entailment 0.03 (smoke-03 C5);
+  - the exceptions of Arts. 10(3) and 25(3) and PPC s.489F read as contradictions (0.86–0.98);
+  - talaq's ninety days and the pregnancy proviso of MFLO s.7.
+
+  Only the Hindu-law over-generalisation was a real fault, and the scope rule above now catches it
+  deterministically. This confirms D-201 (T2 off) for the data as well as for serving.
+- **Teammates' Kaggle accounts (owner, 30 Nov):** the six teammates' own accounts generate candidates in parallel,
+  each owner consenting. Tokens live in files, never in chat or code: `C:/Users/bilaa/.kaggleN/access_token` and
+  `username`, read by `kg.sh` under `KG_ACCOUNT=N`. Kaggle's terms forbid one person operating several accounts:
+  the owner was told so, and each owner's consent is the condition.
+- **Tests:** `tests/test_finetune_pipeline.py`, now 16 cases. New: a verified reply with a rejected claim is not
+  clean; an open question prefers the reply that asks; a golden gold unit is never trained on nor kept as a
+  distractor; a minority personal law must be named.
+- Where: tools/finetune/{grading,select_examples,trim_examples}.py; tools/kaggle/kg.sh; docs/FINETUNE-PLAN.md §3.5;
+  tests/test_finetune_pipeline.py.
+
 ### D-210 · 2026-11-30 · Training route: 4-bit QLoRA on Colab Pro's A100, driven from Claude Code through the Colab MCP server
 Area: L4 fine-tuning (D-206, D-208, D-209) · Status: standing (owner: Colab Pro; supersedes D-208's fallback of a rented 48 GB GPU in part)
 - **Decision (owner, 30 Nov):** the writer's training runs as **4-bit QLoRA** with Unsloth on one bf16 GPU, Colab Pro's
