@@ -1172,6 +1172,26 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-224 · 2026-12-01 · Embeddings: both kept -- Qwen3-Embedding-8B is the best permitted embedder (.770; Urdu .956); bge-m3 the best CPU-sized
+Area: models, retrieval (D-098, D-099, D-213, D-220; register C7) · Status: standing
+- **`slatecmp4`** (Kaggle 2× T4, account 4): the four last-token embedders, tokenised as their model cards do (no
+  appended end token, D-220). The code path matches sentence-transformers on Qwen3-Embedding-0.6B (minimum cosine
+  0.9998). Scored with every valid `slatecmp3` row on the D-101 dev slates
+  (`evals/results/rerank-slatecmp4-dev-2026-12-01.json`).
+- **Served GPU slate, NDCG@10:**
+  - Qwen3-Embedding-8B **.770** (Latin .751, Urdu script .956, Roman Urdu .860);
+  - Linq-Embed-Mistral .754 (CC-BY-NC, excluded);
+  - e5-mistral .686, gte-Qwen2 .667, arctic-l-v2 .658, bge-m3 .647, me5-large .604, Qwen3-0.6B .560;
+  - unranked .704.
+- **CPU slate, CPU-sized models:** bge-m3 .555, arctic-l-v2 .545, me5-large .541, Qwen3-0.6B .538.
+- **Decision:** keep Qwen3-Embedding-8B (GPU) and bge-m3 (CPU); D-098 and D-099 stand.
+  - arctic-embed-l-v2 (Apache-2.0) is noted for the CPU. It is within a point of bge-m3 and far better on Roman Urdu
+    (.652 against .138, n = 5), so it is worth a full corpus recall test if CPU Roman Urdu becomes the priority.
+- **With D-220 and D-222, every model role is now decided:** writer, embedders, reranker, no Urdu helper, and the
+  T2 checker off.
+- Limits: a slate-ranking proxy, not corpus recall; 108 dev cases, 7 Urdu-script and 5 Roman Urdu.
+- Where: docs/MODEL-EVALUATIONS.md §1, C7, §9; tools/kaggle/slate_scores_kernel.py.
+
 ### D-223 · 2026-12-01 · Saul-7B inside its context: 0 of 39 either way, out; the writer at a 4,000-character budget: 31 of 39
 Area: models, evaluation (D-217, D-218; register C9, C10, C11) · Status: standing
 - **`legalsmall`** (Kaggle main, 2× T4): the 39 questions re-assembled under `NIZAM_EVIDENCE_CHARS=4000` (D-218).
