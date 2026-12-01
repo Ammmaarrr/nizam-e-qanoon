@@ -18,6 +18,20 @@ def test_a_printed_non_breaking_hyphen_is_a_hyphen():
     assert t0.locate("Any byelaw made by a Board", rec) is None    # a hyphen still is not nothing
 
 
+def test_a_space_before_a_words_hyphen_is_no_space():
+    # D-243: GCA 1897 s.24 as extracted reads "the provisions re -enacted"; the writer quoted the law's own words
+    rec = ("shall, so far as it is not inconsistent with the provisions re -enacted, continue in force, and be "
+           "deemed to have been made or issued under the provisions so re-enacted")
+    q = "so far as it is not inconsistent with the provisions re-enacted, continue in force"
+    a, z = t0.locate(q, rec)
+    assert rec[a:z].endswith("continue in force") and "re -enacted" in rec[a:z]   # the span is the record's own text
+    assert t0.locate("the provisions reenacted, continue in force", rec) is None  # a hyphen still is not nothing
+    assert t0.locate("the provisions re enacted, continue in force", rec) is None # nor a space
+    # a dash standing between words (spaced both sides, or a dash run) is not touched
+    assert t0.locate("shall be paid - in advance", "shall be paid - in advance") is not None
+    assert t0.locate("shall be paid in advance", "shall be paid - in advance") is None
+
+
 def test_a_label_opening_a_list_item_is_layout_not_words():
     rec = ("The Forest Settlement-officer may (i) exclude such land from the limits of the proposed forest; or "
            "(ii) come to an agreement with the owner thereof for the surrender of his rights; or (iii) proceed")

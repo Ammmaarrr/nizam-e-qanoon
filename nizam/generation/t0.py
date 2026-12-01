@@ -168,6 +168,14 @@ def _view(s: str, lenient: bool = False) -> tuple[str, list[int]]:
             if out and out[-1] == "-" and not d:        # D-225: a word broken at a line's hyphen ("powers-of- attorney")
                 i += 1
                 continue
+            if not d and out and out[-1].isalpha():     # D-243: an extraction space BEFORE a word's hyphen ("re -enacted",
+                j = i                                    # GCA 1897 s.24; 2,714 units in 900 laws) is no space either
+                while j < len(s) and s[j] in " \t":
+                    j += 1
+                if (j < len(s) - 1 and (s[j] == "-" or s[j] in _HYPHENS or s[j] == "­")
+                        and s[j + 1].isalpha()):
+                    i = j
+                    continue
             if out and out[-1] != " ":
                 out.append(" ")
                 pos.append(i)

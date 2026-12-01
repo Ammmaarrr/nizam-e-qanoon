@@ -1172,6 +1172,43 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-243 · 2026-12-02 · Policy /7 adopted; T0 reads a space before a word's hyphen as nothing; GPU packets confirmed under /7
+Area: L4 prompt and checks (D-226, D-234, D-238, D-239, D-240) · Status: standing
+- **`pol7ab`** (214 prompts, one reply each at temperature 0, against /4's k=0 under the same checks):
+
+  | | /4 | /7 |
+  |---|---|---|
+  | verified | 175 | **192** |
+  | clean | 165 | **181** |
+  | T0 FORBIDDEN_CONTENT | 17 | 8 |
+  | T0 SUPPORT_INVALID | 17 | 9 |
+  | ANSWER_INCOMPLETE_AFTER_VERIFICATION | 5 | 5 |
+
+  - D-226's rule is met: verified and clean rise, and no refusal class grows.
+  - Clean flips: 32 became clean and 16 stopped being clean. A one-reply A/B moves a lot by chance; the totals decide.
+  - **/7 is adopted, with /5's LAWS block inside it.** It is already `POLICY_VERSION` in `nizam/generation/prompt.py`.
+- **The same 39 questions under /7:**
+  - GPU-built packets (D-239): 36 verified, 36 clean.
+  - CPU-built packets (`pol7ab`'s 39): 35 verified, 34 clean.
+
+  The GPU path is not worse; the margin is within one-reply noise.
+- **T0 (`locate`)** reads an extraction space before a word's hyphen as nothing ("re -enacted" in GCA 1897 s.24, and
+  2,714 units in 900 laws like it). This completes D-240's pending change.
+  - It applies to both sides, quote and record, and the span returned is still the record's own text.
+  - A hyphen is still not nothing ("reenacted" refuses), and neither is a space ("re enacted" refuses). A dash
+    standing between words is untouched.
+  - Test: `test_a_space_before_a_words_hyphen_is_no_space`. 223 generation tests pass.
+- **Regraded with the fix:**
+  - `pol7ab` is unchanged (192 and 181).
+  - On the 39, tq-00012 now verifies.
+  - tq-00278 now fails with CITATION_DRIFT on E19 (National Accountability Ordinance s.10). This is not the
+    writer: today's `post_replay_sequence` (the D-242 batch) re-materialized multi-instrument document 4497 as it does
+    on every run, which gave its provisions new ids after the packet was built. The renderer refuses a retired
+    version, as it must.
+  - Training packets are therefore built only after the corpus settles: after `after_repair` and the D-238 test.
+- Where: nizam/generation/t0.py (`_view`); tests/test_generation_d234_checks.py;
+  /mnt/e/nizam-data/embed/out-pol7ab/out/compare.json.
+
 ### D-242 · 2026-12-02 · Hand-read repairs: the lane, margin notes as headings, faded words marked, missing pages declared; the corpus frozen while a test runs
 Area: L1 corpus (released-law repair; D-076, D-080, D-240, D-241) · Status: standing
 - **The lane** (`tools/evidence/ocr-garble-2026-12-02/`):
