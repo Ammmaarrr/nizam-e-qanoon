@@ -1172,6 +1172,61 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-230 · 2026-12-01 · Architectures studied; the chosen stack kept; GPU speed and memory measured and scaled; quantisation A/B; the coverage set's pipeline
+Area: L3–L4 architecture, serving, fine-tuning data (owner request; D-187, D-224, D-227, D-229) · Status: standing
+  (the coverage set's prompts and the quantisation choice wait on their runs)
+- **Architectures** (PRODUCTION-READINESS-PLAN §6):
+  - Self-RAG, CRAG, GraphRAG/HippoRAG 2, agentic RAG, long context against RAG, and serving engines were read
+    against our design.
+  - **Kept:** retrieve, rerank, a calibrated gate and deterministic checks outside the model. The tools stay with the
+    orchestrator (D-187).
+  - **Taken:**
+    - a bounded one-hop second pass over the law's own references (A3, CRAG/IRCoT-shaped);
+    - a separate claim judge (A2, Self-RAG's critique, kept outside the model).
+  - **Not taken:**
+    - model-driven tool loops on the answer path (INV-2, INV-3);
+    - learned entity graphs, because the statute's references are exact;
+    - long context across the corpus.
+  - **Later:** vLLM or SGLang at scale, once Gated DeltaNet support is verified.
+- **Chosen architecture and models:** as built, PRODUCTION-READINESS-PLAN §7.
+- **Speed and memory measured** (pilot3, 2× T4, llama.cpp, Q4_K_M):
+  - decode 11.0 tokens/s, prefill about 475 tokens/s;
+  - a median answer takes 117 s uncached and 69 s with its prompt cached;
+  - loaded 20.9 GB at a 32k context, on a 19.4 GB file.
+
+  Qwen3.8-27B has 16 full-attention layers of 64, so its cache is about 64 KB per token. **The KV cache stays 16-bit:**
+  8-bit saves about 1 GB.
+- **Other GPUs, estimated** by scaling decode with verified memory bandwidth at the T4's measured 67% efficiency, and
+  prefill pessimistically the same way:
+  - A10 ≤62 s per answer, L40S ≤43, RTX 4090 ≤37, RTX 5090 ≤21, A100 ≤19, H100 ≤11 (§8);
+  - ±30% until a card is measured.
+- **Quantisation rule (owner):** serve the smallest build whose answers are not measurably worse.
+  - `quantcmp` (account 2) runs Q6_K (22.0 GB), Q8_0 (28.6 GB, keys 8-bit to fit two T4s) and unsloth UD-Q4_K_M
+    (16.6 GB) on the 39 prompts. Same /4 messages, so the served Q4_K_M's 35/39 is the baseline.
+  - The retrieval 8Bs already serve 4-bit with no loss (D-169, D-182).
+- **Coverage set** (D-229 §5.2; owner: add before the full run):
+  - `tools/finetune/rewrite_export.py`: 600 built packets whose seed section is in the packet. One seed per law,
+    up to 4 for GB/ICT/AJK; held-out laws and the pilot's prompts excluded.
+    - By place: fed 98, Punjab 98, Sindh 98, KP 97, Balochistan 89, ICT 59, AJK 50, GB 11. GB is limited by the
+      packets that exist; more GB needs new GB seed questions.
+  - The writer (Kaggle `rewrite1`, account 4, temperature 0.7) writes for each seed:
+    - a first-person situation question in English;
+    - the same question in Urdu script;
+    - the same question in Roman Urdu.
+  - `tools/finetune/rewrite_import.py` checks scripts and T0's citation rules, then runs the English situation through
+    the real `retrieve()`. It keeps a rewrite only if the gate passes and the packet holds the seed's law, and
+    compiles three prompts (English, Urdu, Roman Urdu) on that same passing evidence.
+    - **Why Urdu takes the English packet:** the writer only ever sees passing evidence. Whether Urdu passes the gate
+      as asked is C8, an L3 matter. Serving always retrieves for the question as asked (C2).
+  - Proven end to end on stand-in replies: a citation and a non-JSON reply were refused; a valid one gave 3 prompts
+    under policy /5.
+  - **Before training:** a native Urdu reader checks a sample of the Urdu and Roman Urdu questions.
+  - **Precedent examples wait** for the precedent context in the packet (ANSWER-COMPOSITION S3 onward).
+- **Queue rule** (owner): `kg.sh embeddelete NAME` deletes a kernel only while it is QUEUED.
+- Where: docs/PRODUCTION-READINESS-PLAN.md §6–§8; tools/finetune/{rewrite_export,rewrite_import}.py;
+  tools/kaggle/kg.sh; data in <CORPUS_ROOT>/finetune/v3/; Kaggle datasets nizam-quantcmp-20261201 (account 2) and
+  nizam-rewrite-20261201 (account 4), both private.
+
 ### D-229 · 2026-12-01 · Production-readiness plan: accuracy first, measured against lawyers; the training set needs coverage, not count
 Area: L4–L6 planning, fine-tuning (owner request; D-187, D-211, D-225, D-227, D-228) · Status: proposed (plan)
 - **Owner request:** study how today's specialised legal assistants achieve accuracy, then plan the model, the

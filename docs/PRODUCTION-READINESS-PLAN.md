@@ -175,7 +175,111 @@ The tuned model ships only if, on held-out laws and golden dev (then test once),
 - keeps Urdu ability (the 12-case Urdu test, D-216);
 - worsens no failure class.
 
-## 6. Decisions the owner is asked for
+## 6. Recent architectures, and what we take from each (D-230)
+
+| Design | What it is, and the evidence | Our position |
+|---|---|---|
+| **Retrieve-then-read RAG** with hybrid search, reranking and a gate | The common base. Legal RAG Bench (2026) finds **retrieval quality is the main driver of end-to-end quality** [13]. LegalBench-RAG (2024) exists because generic RAG retrieves legal text poorly [14]. | **Ours** (L3, D-097–D-112), with a calibrated gate in front of the writer. Kept. |
+| **Self-RAG** (Asai et al., ICLR 2024) [15] | One model trained with "reflection tokens" to decide when to retrieve and to critique its own output. It beat retrieval-augmented baselines on factuality and citation accuracy. | Its critique is learned and inside the model; ours is deterministic and outside it (T0, the renderer, T1, the gate). That is auditable (INV-3) and cannot be talked out of a check. **Not adopted.** Its idea of trained self-critique returns as A2, a separate judge with an external rule. |
+| **Corrective RAG (CRAG)** [15] | A retrieval evaluator grades the documents and triggers a correction (re-search, web search) when they are weak. Figures not verified here. | Our gate is a calibrated retrieval evaluator (D-102, D-175). The "correction" may only be abstention, or A3's bounded second pass of the law's own references. Never web search and never a lower threshold (INV-2). |
+| **GraphRAG / HippoRAG 2** [16] | Retrieval over a knowledge graph of entities and relations. On a third-party benchmark, HippoRAG 2 led (56.48), ahead of Microsoft GraphRAG local (50.93) and LightRAG (45.09). Its lead is mostly on multi-hop questions. | Our statute **is** a graph: `refers_to`, `defines`, `subject_to`, `notwithstanding`, amendments, repeals, judgment→provision links, citator treatments (D-108, D-159–D-161). Assembly already expands along it. A3 extends it by one bounded hop. A learned entity graph is **not adopted**: the law's own references are exact and need no extraction model. |
+| **Agentic RAG** (planner, tools, verifier, several agents) [17] | Retrieval becomes a tool inside a multi-step loop. The vendors moved here (CoCounsel on an agent SDK, Harvey's agent benchmark). It gains on long, multi-step research; it costs latency and predictability. | **The orchestrator holds the tools, not the model (D-187).** Multi-step work is deterministic: sub-questions (D-110), A3's second pass, the citator, and the L5 calculators. A model-driven loop would make a gate decision depend on a model's choice, which INV-2 and INV-3 forbid on the answer path. Long research tasks (a memo, a brief) can be agentic later, in L5, with the same records. |
+| **Long context instead of retrieval** [18] | With enough compute, long-context models beat RAG in most settings (Li et al., EMNLP 2024), and agree with RAG on over 60% of queries. RAG is far cheaper. A "Self-Route" hybrid sends a query to long context only when needed. | The corpus (270M characters) cannot fit any context. Within one law it could. We already send whole units (assembly). Sending a larger part of **one** law when the question names it is a measured option for later, after C9. |
+| **Serving engines** [19] | llama.cpp with 4-bit weights is best for one request at a time. vLLM and SGLang win with many concurrent users and shared prefixes (SGLang's RadixAttention). | **llama.cpp for now** (one host, few users, GGUF 4-bit, the schema grammar proven). Before scale, test vLLM or SGLang with an int4 build. First check that they support Gated DeltaNet, which is not verified here. |
+
+## 7. The chosen architecture and models (as built, 1 Dec)
+
+```
+question (English, Urdu, Roman Urdu)
+  └─ L3 retrieve(question, as_of, territory)                                  nizam/retrieval/
+       ├─ query understanding: citation grammar fast path; Roman Urdu and lay-word aliases; place; sub-questions
+       ├─ candidates: BM25 (pg_search) + dense
+       │    GPU host: Qwen3-Embedding-8B, 4-bit (NF4) question encoder, bit(4096) index
+       │    CPU:      bge-m3 int8, bit(1024) index
+       ├─ reciprocal rank fusion → rerank
+       │    GPU host: Qwen3-Reranker-8B (fp16, or NF4 on a one-card host), 50 passages × 800 characters
+       │    CPU:      mMiniLM distilled from the 8B, int8, 10 passages
+       ├─ gate (calibrated per reranker, 0.95 answered precision) → GroundingContext | Abstention   (INV-2)
+       └─ assembly: whole units + definitions + references + conflicts, as at the date              (INV-4, INV-5)
+  └─ L4 generate()                                                             nizam/generation/
+       ├─ sealed evidence packet (E-handles; no identifiers the model can invent)
+       ├─ prompt compiler, policy /5 (quote first; LAWS names; data delimited; D-228)
+       ├─ writer: Qwen3.8-27B, Q4_K_M GGUF, llama.cpp, JSON-schema grammar, thinking off
+       ├─ T0: schema, no citation/URL/date/quote, every quote found in its item
+       ├─ renderer: citations, quotations and law facts from database records                     (INV-1)
+       ├─ T1: numbers, shall/may, negation, place, read against the cited items
+       ├─ T4: advice register, whole-answer veto
+       └─ INV-3 record (append-only, sealed, replayable) → VerifiedAnswer | Abstention
+  precedent: its own search (BM25 + binding-forum vote; 8B paragraph chooser on the GPU) and gate (S2)
+```
+
+| Role | Model | Precision served | Why (measured) |
+|---|---|---|---|
+| Writer | Qwen3.8-27B | 4-bit Q4_K_M (19.4 GB) | 35/39 verified, against Gemma-4-31B 28 and the legal LLMs 0–1 (D-222). 6- and 8-bit A/B running (`quantcmp`). |
+| Embedder, GPU | Qwen3-Embedding-8B | 4-bit NF4 question encoder | Served search unchanged against fp16 (D-165, D-169); best permitted embedder .770 (D-224) |
+| Embedder, CPU | bge-m3 | int8 ONNX | Best CPU-sized model (D-224) |
+| Reranker, GPU | Qwen3-Reranker-8B | fp16, or NF4 on one card | NF4 dev NDCG@10 +0.5 [−1.4, +2.3] against fp16 (D-182) |
+| Reranker, CPU | mMiniLM, distilled | int8 | Test NDCG@10 +2.2 over off-the-shelf (D-181) |
+| T2 checker | none (mDeBERTa off) | — | Rejected correct claims (D-201, D-211) |
+| Urdu helper | none | — | The writer reads Urdu as well as English on the same evidence (D-216, D-219) |
+
+## 8. Time and memory on different GPUs
+
+**Measured on Kaggle's 2× T4** (pilot3, 400 answers, llama.cpp, Q4_K_M, the model split across both cards):
+- writing (decode): **11.0 tokens/s**;
+- reading (prefill): **about 475 tokens/s**;
+- a median answer reads 16,951 tokens and writes 894: **117 s** when nothing is cached, **69 s** when the same
+  prompt was just read;
+- memory: model file 19.4 GB, loaded with a 32,768-token context **20.9 GB** (10.1 + 10.8 GB).
+
+**Why the context cache is small:** Qwen3.8-27B has 64 layers, but only 16 use full attention (4 key-value heads × 256
+dimensions). The rest are Gated DeltaNet layers, which keep a fixed state instead of a growing cache. That is about
+64 KB per token, or about 2 GB at 32k tokens (`config.json`; matches the measured 1.5 GB over the file). Quantising
+that cache to 8-bit would save about 1 GB. **Not worth any risk, so it stays 16-bit.**
+
+**Estimates for other GPUs.** Writing speed in llama.cpp is limited by memory bandwidth, so the T4 figure is scaled by
+each card's bandwidth. On the T4 we reach 67% of the bandwidth limit (11.0 of 16.5 tokens/s), and the same share is
+assumed elsewhere. Reading is limited by compute, which grows faster than bandwidth on newer cards, so scaling it by
+bandwidth is **pessimistic**. These are **estimates, ±30%**, until a card is measured (T5).
+
+| GPU (bandwidth, memory) | Q4_K_M fits? | Writing, tokens/s | Reading 17k tokens | Answer, 894 out | Answer, 450 out (C9 target) |
+|---|---|---|---|---|---|
+| 2× T4 (320 GB/s, 2×16 GB), **measured** | yes (20.9 GB) | **11.0** | **36 s** | **117 s** | ~77 s |
+| L4 (300 GB/s, 24 GB) | yes, about 22 GB used | ~10 | ~38 s | ~125 s | ~82 s |
+| A10 / A10G (600 GB/s, 24 GB) | yes | ~21 | ≤19 s | ≤62 s | ≤41 s |
+| L40S (864 GB/s, 48 GB) | yes, room for the 8B models too | ~30 | ≤13 s | ≤43 s | ≤28 s |
+| RTX 4090 (≈1,008 GB/s, 24 GB) | yes | ~35 | ≤11 s | ≤37 s | ≤24 s |
+| RTX 5090 (1,792 GB/s, 32 GB) | yes | ~62 | ≤6 s | ≤21 s | ≤14 s |
+| A100 80 GB SXM (2,039 GB/s) | yes, everything on one card | ~70 | ≤6 s | ≤19 s | ≤12 s |
+| H100 SXM (3,350 GB/s, 80 GB) | yes, everything on one card | ~115 | ≤3.5 s | ≤11 s | ≤7.5 s |
+
+Bandwidths are from NVIDIA's pages and datasheets (A100 and H100 are the SXM parts; the RTX 4090 is listed as 1,008–1,010
+GB/s) [20]. The L4 figure is from a third-party catalogue.
+
+**Precision against memory and speed** (file sizes from the model repositories; writing speed relative to 4-bit, since
+decoding reads every weight once per token):
+
+| Build | File | Needs (with 32k cache) | Writing speed vs Q4_K_M | Fits |
+|---|---|---|---|---|
+| Q4_K_M (served) | 19.4 GB (unsloth's UD-Q4_K_M: 16.6 GB) | ~22 GB | 1.0× | 24 GB cards and up |
+| Q6_K (unsloth UD) | 22.0 GB | ~25 GB | ~0.88× | 32 GB cards and up |
+| Q8_0 | 28.6 GB | ~31 GB | ~0.68× | 48 GB cards and up (tight on 2× T4) |
+| BF16 | 53.8 GB | ~57 GB | ~0.36× | 80 GB cards |
+
+**The rule, as the owner asked:** serve the smallest build whose answers are not measurably worse.
+- `quantcmp` (running, account 2) answers the same 39 prompts with Q6_K, Q8_0 and unsloth's smaller Q4_K_M.
+- It is compared with the served Q4_K_M (35/39 verified, 32 clean).
+- If 8-bit verifies no more than 4-bit (within one or two answers on 39), 4-bit stays: it is 1.5× faster and fits a
+  24 GB card.
+- If 6- or 8-bit is clearly better, the serving card must be 32–48 GB.
+- The 8B retrieval models already run in 4-bit with no measured loss (D-169, D-182).
+
+**Speculative decoding** (T4): the official repository also ships a multi-token-prediction head (`mtp-…Q8_0.gguf`,
+3.2 GB) and a small draft model (`dflash-…`, 1.1–2.1 GB). Either could raise writing speed with identical output.
+Whether the pinned llama.cpp uses them, and how much they gain on our JSON replies, is to be measured. It is not
+assumed.
+
+## 9. Decisions the owner is asked for
 
 1. **Add the coverage set of §5.2 before the full candidate run (recommended)**, or run the 2,540 now and add it as
    a second round.
@@ -202,6 +306,20 @@ https://www.lexisnexis.com/community/pressroom/b/news/posts/lexis-with-protege-a
 [11] Anthropic, Contextual Retrieval: https://www.anthropic.com/engineering/contextual-retrieval
 [12] llama.cpp server documentation (cache_prompt, --cache-type-k/-v, speculative decoding):
 https://github.com/ggml-org/llama.cpp ; flags to be confirmed against `llama-server --help` of the pinned build
+
+[13] Legal RAG Bench: https://arxiv.org/pdf/2603.01710
+[14] Pipitone, Houir Alami, LegalBench-RAG, 2024: https://arxiv.org/abs/2408.10343
+[15] Asai et al., Self-RAG, ICLR 2024: https://arxiv.org/abs/2310.11511 (CRAG described in the agentic survey [17]; its
+own figures not verified here)
+[16] "When to use Graphs in RAG", 2025 (GraphRAG-Bench table): https://arxiv.org/pdf/2506.05690
+[17] Singh et al., Agentic RAG survey: https://arxiv.org/abs/2501.09136 ; SoK Agentic RAG: https://arxiv.org/pdf/2603.07379
+[18] Li et al., "Retrieval Augmented Generation or Long-Context LLMs?", EMNLP 2024: https://aclanthology.org/2024.emnlp-industry.66
+[19] Red Hat, vLLM or llama.cpp (2025): https://developers.redhat.com/articles/2025/09/30/vllm-or-llamacpp-choosing-right-llm-inference-engine-your-use-case
+[20] NVIDIA: T4 https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/solutions/resources/documents1/Datasheet_NVIDIA_T4_Virtualization.pdf ;
+L40S https://www.nvidia.com/en-us/data-center/l40s/ ; A10 datasheet (via Cisco) https://bxin.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/nvidia-a10-gpu.pdf ;
+H100 https://www.nvidia.com/en-us/data-center/h100/ ; A100, RTX 4090, RTX 5090 via https://getdeploying.com/gpus/nvidia-a100-vs-nvidia-rtx-5090
+Model file sizes: https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF and https://huggingface.co/unsloth/Qwen3.8-27B-GGUF ;
+layer layout: https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json
 
 Vendor figures in [2]–[4] are the vendors' own. [1] is the only independent evaluation of commercial legal RAG tools
 found, and it tested 2024 versions.

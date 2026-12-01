@@ -1,0 +1,128 @@
+"""rewrite_import.py REWRITE_DIR RESULTS_JSON OUT_DIR [--limit N] : the coverage set's questions and prompts (D-230).
+
+Reads the writer's rewrites (rewrite_export.py's seeds, gen_smoke_kernel.py's results.json) and builds training prompts:
+  1. each reply is checked: three non-empty questions; situation_en and roman_urdu in Latin letters, urdu mostly in
+     Arabic script; none breaks T0's citation rules (INV-1: a training question must not teach the model a citation);
+  2. situation_en goes through the real retrieve() at today's date, as build_prompts.py does. An abstention is
+     recorded and not trained. The packet must hold the seed's law (else the rewrite drifted to another law), and no
+     Supreme Court text (D-144);
+  3. three prompts are compiled from that packet with the production compiler: the English situation (form
+     "scenario"), and the same evidence asked in Urdu script and in Roman Urdu.
+
+Why the Urdu questions take the English situation's packet: the writer only ever sees a packet that passed the gate,
+and these are the same question. Whether Urdu questions pass the gate as asked is L3's problem (C8), measured there;
+the writer must learn to answer an Urdu question from passing evidence. The serving path always retrieves for the
+question as asked (C2).
+
+OUT_DIR gets questions.jsonl, prompts.jsonl and abstained.jsonl in the shape of finetune/v1; every row carries
+seed_qid and lang (en, ur, roman). Resumable: request ids already written are skipped.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from dataclasses import replace
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+URDU = re.compile(r"[؀-ۿ]")
+LATIN = re.compile(r"[A-Za-z]")
+
+
+def check(reply: dict) -> str | None:
+    """why a rewrite is not used, or None"""
+    from nizam.generation import t0
+    for k in ("situation_en", "urdu", "roman_urdu"):
+        v = (reply.get(k) or "").strip()
+        if len(v) < 15:
+            return f"{k} empty"
+        bad = t0.forbidden(v)
+        if bad:
+            return f"{k}: {bad}"
+    if URDU.search(reply["situation_en"]) or URDU.search(reply["roman_urdu"]):
+        return "Urdu script outside urdu"
+    letters = URDU.findall(reply["urdu"]) + LATIN.findall(reply["urdu"])
+    if not letters or len(URDU.findall(reply["urdu"])) / len(letters) < 0.8:
+        return "urdu is not in Urdu script"
+    return None
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("rewrite_dir", type=Path)
+    ap.add_argument("results", type=Path)
+    ap.add_argument("out", type=Path)
+    ap.add_argument("--limit", type=int, default=0)
+    a = ap.parse_args()
+    from nizam.generation.contracts import GenerationRequest
+    from nizam.generation.packet import from_grounding, to_record
+    from nizam.generation.prompt import POLICY_VERSION, compile_prompt
+    from nizam.generation.providers.openai_compat import inline_refs
+    from nizam.retrieval import gate as G
+    from nizam.storage.lexical import Filters
+    from tools.finetune.build_prompts import no_supreme_court_text
+    seeds = {json.loads(x)["request_id"]: json.loads(x) for x in open(a.rewrite_dir / "seeds.jsonl", encoding="utf-8")}
+    replies = json.loads(a.results.read_text(encoding="utf-8")).get("replies", [])
+    a.out.mkdir(parents=True, exist_ok=True)
+    done = set()
+    for name in ("questions.jsonl", "abstained.jsonl"):
+        p = a.out / name
+        if p.exists():
+            done |= {json.loads(x)["seed_request"] for x in open(p, encoding="utf-8")}
+    stats = dict(kept=0, abstained=0, rejected=0, drifted=0, skipped=len(done))
+    with open(a.out / "questions.jsonl", "a", encoding="utf-8") as qf, \
+            open(a.out / "prompts.jsonl", "a", encoding="utf-8") as pf, \
+            open(a.out / "abstained.jsonl", "a", encoding="utf-8") as af:
+        for r in replies[: a.limit or None]:
+            rid = r["request_id"]
+            s = seeds.get(rid)
+            if s is None or rid in done:
+                continue
+            try:
+                reply = json.loads(r.get("text") or "")
+            except ValueError:
+                reply = {}
+            why = check(reply) if reply else "not JSON"
+            if why:
+                af.write(json.dumps(dict(seed_request=rid, code="REWRITE_REJECTED", why=why), ensure_ascii=False) + "\n")
+                stats["rejected"] += 1
+                continue
+            juris = ("fed",) if s["place"] == "fed" else (s["place"], "fed")
+            ctx = G.retrieve(reply["situation_en"], Filters(as_of=date.today(), jurisdictions=juris))
+            if not isinstance(ctx, G.GroundingContext):
+                af.write(json.dumps(dict(seed_request=rid, code=ctx.code)) + "\n")
+                stats["abstained"] += 1
+                continue
+            packet = from_grounding(ctx)
+            if not no_supreme_court_text(packet):
+                af.write(json.dumps(dict(seed_request=rid, code="SUPREME_COURT_TEXT")) + "\n")
+                continue
+            if not any(dict(i.facts).get("instrument_id") == s["law"] for i in packet.items):
+                af.write(json.dumps(dict(seed_request=rid, code="SEED_LAW_NOT_RETRIEVED")) + "\n")
+                stats["drifted"] += 1
+                continue
+            n = rid.split("-")[1]
+            for lang, key, qid in (("en", "situation_en", f"sc-{n}"), ("ur", "urdu", f"ur-{n}"),
+                                   ("roman", "roman_urdu", f"ro-{n}")):
+                pk = packet if lang == "en" else replace(packet, question=reply[key].strip())
+                pr = compile_prompt(GenerationRequest(request_id=qid, task="legal_answer", packet=pk))
+                q = dict(qid=qid, question=reply[key].strip(), jurisdiction=s["place"], form="scenario", lang=lang,
+                         seed_qid=s["seed_qid"], seed_request=rid, law=s["law"])
+                qf.write(json.dumps(q, ensure_ascii=False) + "\n")
+                pf.write(json.dumps(dict(qid=qid, request_id=qid, question=q["question"], messages=list(pr.messages),
+                                         json_schema=inline_refs(pr.json_schema), prompt_sha256=pr.sha256,
+                                         policy=POLICY_VERSION, packet=to_record(pk)), ensure_ascii=False) + "\n")
+            stats["kept"] += 1
+            qf.flush()
+            pf.flush()
+    print(json.dumps(stats))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

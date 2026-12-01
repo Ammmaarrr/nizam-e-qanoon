@@ -286,6 +286,11 @@ privacy)
   done ;;
 embedstatus)
   timeout 120 $KG kernels status $USER/nizam-embed-run-$2 ;;
+embeddelete)
+  # kg.sh embeddelete NAME : delete kernel nizam-embed-run-NAME (owner's queue rule, 1 Dec 2026: a job still queued
+  # after a minute is deleted and pushed again). Only for a job that is QUEUED; a running or finished one is refused.
+  S=$(timeout 120 $KG kernels status $USER/nizam-embed-run-$2 2>&1 | tail -1)
+  case "$S" in *QUEUED*) timeout 120 $KG kernels delete -y $USER/nizam-embed-run-$2 ;; *) echo "refused: $S"; exit 1 ;; esac ;;
 exportpush)
   # kg.sh exportpush NAME VERSION SLUG RUN : export model SLUG (as embedded by bake-off run nizam-embed-run-RUN) to an
   # int8 ONNX query encoder and validate it on the dev questions (tools/kaggle/export_kernel.py, D-098). The hub id,
