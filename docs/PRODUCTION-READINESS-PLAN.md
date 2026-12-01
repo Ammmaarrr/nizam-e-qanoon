@@ -48,9 +48,18 @@ We have the first; the second is the biggest gap.
 - **Speed (2× T4, a stand-in for the serving host):**
   - 91 s median per answer: about 17,400 prompt tokens and 820 output tokens;
   - reading is about 34% of the time and writing about 66% (C9, §10 of MODEL-EVALUATIONS).
+- **End to end on the GPU profile (D-239, 2 Dec):**
+  - The 39 comparison questions went through the served GPU search, then the writer, the checks and the renderer.
+  - Search: 39 of 39 pass the gate.
+  - Answers: **36 verified and clean**; 192 of 192 claims rendered from records.
+  - Time per answer on T4s: about 2 min 10 s at p50 (database 2.1 s, reranker 17.7 s, writer 109 s).
+  - Writer memory: 20.9 GB.
+  - Against CPU-built packets under the same policy: pending `pol7ab`.
+- **Fine-tune data on the GPU profile (D-239):**
+  - Of the 383 situations the CPU gate refused, the GPU gate keeps 350 with the right law, giving 1,050 prompts.
 - **What does not exist yet:**
   - an answer route (L6) and the L5 producers;
-  - an end-to-end score on the golden set;
+  - an end-to-end score on the golden set (only the 39 above);
   - a lawyer-labelled oracle set;
   - a decided serving host.
 

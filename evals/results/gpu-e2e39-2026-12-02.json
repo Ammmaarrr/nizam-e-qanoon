@@ -1,0 +1,163 @@
+{
+ "policy_note": "both arms answered under the same prompt policy; only the search that built the packet differs",
+ "search": {
+  "questions": 39,
+  "outcomes": {
+   "PASS": 39
+  },
+  "abstained": [],
+  "packet_items_median": 28,
+  "laws_median": 6,
+  "cpu_overlap_jaccard_median": 0.226
+ },
+ "accuracy_same_questions": {
+  "gpu_packets": {
+   "n": 39,
+   "verified": 36,
+   "clean": 36,
+   "refusals": {
+    "T0 SUPPORT_INVALID": 3
+   },
+   "claims_rendered": "192/192"
+  },
+  "cpu_packets": {
+   "n": 39,
+   "verified": 33,
+   "clean": 32,
+   "refusals": {
+    "T0 SUPPORT_INVALID": 3,
+    "T0 TRUNCATED": 2,
+    "T0 FORBIDDEN_CONTENT": 1
+   },
+   "claims_rendered": "174/175"
+  }
+ },
+ "accuracy_gpu_all_answered": {
+  "n": 39,
+  "verified": 36,
+  "clean": 36
+ },
+ "moved": [
+  {
+   "request_id": "smoke-04",
+   "cpu": [
+    "VERIFIED",
+    true
+   ],
+   "gpu": [
+    "T0 SUPPORT_INVALID",
+    false
+   ],
+   "gpu_reason": "C4: the quoted words are not in E15; C4: a rule claim must first quote the words it rests on"
+  },
+  {
+   "request_id": "smoke-09",
+   "cpu": [
+    "T0 SUPPORT_INVALID",
+    false
+   ],
+   "gpu": [
+    "VERIFIED",
+    true
+   ],
+   "gpu_reason": ""
+  },
+  {
+   "request_id": "tq-00007",
+   "cpu": [
+    "T0 TRUNCATED",
+    false
+   ],
+   "gpu": [
+    "VERIFIED",
+    true
+   ],
+   "gpu_reason": ""
+  },
+  {
+   "request_id": "tq-00011",
+   "cpu": [
+    "T0 TRUNCATED",
+    false
+   ],
+   "gpu": [
+    "VERIFIED",
+    true
+   ],
+   "gpu_reason": ""
+  },
+  {
+   "request_id": "tq-00013",
+   "cpu": [
+    "VERIFIED",
+    false
+   ],
+   "gpu": [
+    "T0 SUPPORT_INVALID",
+    false
+   ],
+   "gpu_reason": "C3: the quoted words are not in E27"
+  },
+  {
+   "request_id": "tq-00024",
+   "cpu": [
+    "T0 SUPPORT_INVALID",
+    false
+   ],
+   "gpu": [
+    "VERIFIED",
+    true
+   ],
+   "gpu_reason": ""
+  },
+  {
+   "request_id": "tq-00214",
+   "cpu": [
+    "T0 FORBIDDEN_CONTENT",
+    false
+   ],
+   "gpu": [
+    "VERIFIED",
+    true
+   ],
+   "gpu_reason": ""
+  }
+ ],
+ "time": {
+  "local_retrieve_wall_ms": {
+   "p50": 2076,
+   "p95": 4096,
+   "note": "this host: database stages, gate, assembly; the 8B models replayed"
+  },
+  "encoder_t4": {
+   "gpu": "Tesla T4",
+   "n": 38,
+   "p50_ms": 88.2,
+   "p95_ms": 89.6,
+   "max_ms": 90.3,
+   "note": "batch 1, fp16, token table looked up on the CPU; includes tokenisation and the copy back"
+  },
+  "reranker_t4": {
+   "n": 20,
+   "p50_ms_50": 17693.8,
+   "p95_ms_50": 18673.6,
+   "p50_ms_10": 3055.3,
+   "p95_ms_10": 4673.5,
+   "tokens_per_batch": 16384,
+   "note": "one question's passages micro-batched by the scoring token budget, fp16, Kaggle T4 (proxy)"
+  },
+  "writer_t4_seconds": {
+   "p50": 108.7,
+   "p95": 154.6,
+   "max": 174.6
+  }
+ },
+ "space": {
+  "prompt_chars_median": 53394,
+  "prompt_chars_max": 84025,
+  "writer_gpu_mib_max": 0,
+  "gpu_mib_total": 15360,
+  "reranker_run": {},
+  "answer_tokens_median": null
+ }
+}

@@ -1172,6 +1172,64 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-239 · 2026-12-02 · The 39 comparison questions end to end on the GPU profile; the CPU-refused situations through the GPU gate; the within-law measurement's second round
+Area: L3 GPU retrieval (D-099, D-180, D-182), L4 writer and checks (D-187, D-202), fine-tune data (D-236) · Status: measured; the GPU-vs-CPU-packet accuracy comparison under the same policy waits for `pol7ab`; D-238's rules not yet applied
+- **The 39 end to end on the GPU profile** (`tools/kaggle/gpu_e2e.py`; report `evals/results/gpu-e2e39-2026-12-02.json`).
+  It is the first answer made through the served GPU search rather than a CPU-built packet. The question vectors
+  come from the 8B encoder (q8 on a T4) and the reranker scores from the 8B in NF4 at 800 × 50 (Kaggle account 4).
+  `retrieve()` ran on this host with both replayed. The writer was Qwen3.8-27B Q4_K_M, temperature 0, one reply,
+  policy /7:
+
+  | Step | Result |
+  |---|---|
+  | Search + gate (gpu-nf4 calibration) | 39 / 39 PASS, 0 abstained; packet median 28 items from 6 laws |
+  | Writer | 39 / 39 answered |
+  | Checks T0, T1, T4 (T2 off) | **36 verified, 36 clean**; 3 T0 SUPPORT_INVALID (smoke-04, tq-00012, tq-00013: words quoted that the cited item does not hold) |
+  | Renderer | 192 / 192 claims rendered from records |
+
+  - The GPU and CPU packets share a median of 22.6% of their items (Jaccard).
+  - **Provisional comparison, not decisive:** the same 39 on CPU-built packets under policy /5 (`pol5ab`) gave 33
+    verified and 32 clean. 6 replies improved on the GPU packets (2 truncations, 1 forbidden content, 3 quotes) and
+    2 fell (smoke-04, tq-00013). The policies differ, so the decision waits for `pol7ab`, whose 214 prompts hold the
+    same 39 under /7.
+  - **Time on Kaggle T4s, a proxy for the serving host:**
+
+    | Stage | p50 | p95 / max |
+    |---|---|---|
+    | Encoder | 0.09 s | 0.09 s |
+    | Database stages, gate, assembly (this host) | 2.1 s | 4.1 s |
+    | Reranker, 50 passages NF4 | 17.7 s | 18.7 s |
+    | Writer | 108.7 s | 154.6 s / 174.6 s |
+
+    - The dense window on the 8B space dominates the database stages (p50 1.0 s, max 7.3 s).
+    - The writer is about 85% of the answer's time and the reranker about 14%. On T4s the path is far over docs/10's
+      p95 < 4 s. §8 of the readiness plan scales it to other cards; nothing else is measured.
+  - **Space:**
+    - writer 20.9 GB on 2 × T4 (10.1 + 10.8 GB; the file is 19.4 GB);
+    - prompt median 15,063 tokens, max 24,356;
+    - output median 889 tokens, max 1,567.
+  - "Verified" means grounded in the cited law by the automatic checks. It is not a lawyer's judgment that the reading
+    is right (readiness plan A1).
+- **The CPU-refused situations through the GPU gate** (D-236's move; `tools/finetune/rewrite_import.py --gpu`):
+  - Of the 383 rewritten situations the CPU gate refused, the GPU gate passes 380.
+    - **350 kept**, with the seed law in the packet, giving 1,050 prompts (`/mnt/e/nizam-data/finetune/v3gpu`): 775
+      hard and 275 medium; 699 Urdu, 339 quantity, 261 proviso, 183 "prescribed", 45 long unit, 24 conflict.
+    - **30 dropped** because the seed law was not retrieved.
+    - **3 refused** by the gate.
+  - The 211 situations the CPU had already kept were not sent to Kaggle, so on this run they are marked
+    RETRIEVAL_DEGRADED and are not answered. INV-2 holds: one lacked a vector and was served `lexical_only`, then
+    refused. For one profile throughout, those 211 go through the GPU path before the final export.
+- **D-238's measurement, round 2:**
+  - Round 1 ran all four dev arms (base, within, gloss, glosswithin).
+  - The within arms left 41 and 62 cases pending: 472 pairs in all. In round 1 those cases' base slates had not yet
+    been scored, so the pass never reached them. This is not nondeterminism: the unit search orders its ties by id.
+  - The 472 pairs are being scored (`rrwithin2`, main account). Then both within arms rerun, the four arms are
+    compared (`evals/features_paired.py`), and each is refitted (`gate_fit --reach`, written to scratch, never
+    serving).
+  - D-238's two rules decide. Nothing is adopted before that.
+- Where: tools/kaggle/gpu_e2e.py; tools/kaggle/kg.sh (`rrdelete`: deletes a rerank kernel only while it is queued);
+  evals/results/gpu-e2e39-2026-12-02.json.
+
 ### D-238 · 2026-12-01 · Policy /5 graded; the GPU gate's wrong-law answers read; a within-law pass and glossed GPU queries built, off until measured
 Area: L4 prompt (D-226, D-234), L3 GPU retrieval (D-099, D-101, D-189, D-232) · Status: standing; /5's decision waits for `pol7ab`; both retrieval changes are off until their rules are met
 - **Policy /5 (`pol5ab`, 214 prompts, one reply each at temperature 0, against /4's k=0 under today's checks):**
