@@ -168,9 +168,14 @@ protest assembly                 <- ehtijaj                                   | 
 #   bribe / bribery: the PPC uses "bribery" only for elections (ss.171B, 171E); a bribe to an official is
 #   "gratification" (ss.161-165A, and the Prevention of Corruption Act 1947 ss.3-5). Without it, "what is the
 #   punishment for bribery" found s.161 nowhere in the top 150 (29 Nov 2026).
+#   age of marriage (D-236, legalcmp smoke-04): the provinces' laws on the age of marriage are named and worded as
+#   "child marriage" (Sindh Child Marriages Restraint Act 2013 s.2: a child is under eighteen; ss.3-5 punish it).
+#   "What is the minimum age of marriage for a girl in Sindh?" retrieved only the Sindh Hindus Marriage Act, and the
+#   writer stated its age for everyone.
 #   statute words   <-   lay forms (whole words, lower case; each inflection listed)
 _LAY_TABLE = """
 gratification    <- bribe, bribes, bribed, bribing, bribery, briber, bribers, kickback, kickbacks
+child marriage   <- age of marriage, marriage age, marriageable age, age to marry, age for marriage, underage marriage, under age marriage, early marriage
 """
 
 

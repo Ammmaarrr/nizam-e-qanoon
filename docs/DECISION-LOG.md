@@ -1172,6 +1172,62 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-237 · 2026-12-01 · The baseline's 4 failures and 3 unclean replies read; the GPU-profile import built; "age of marriage" finds the child-marriage laws
+Area: L3 lay terms (D-189), fine-tuning checks and data (D-235, D-236) · Status: standing; the community-scope prompt rule waits for policy /8
+- **Owner:** build the GPU import, and look into the 4 failures and 3 unclean replies (Q4_K_M on the 39 comparison
+  prompts: 35 verified, 32 clean).
+- **The 7, read:**
+  - **4 failures, all T0 citations:** "Ordinance, 1971", "Ordinance, 1977" (a year in a law's title), "section 2",
+    "sub-section (8" (a number from an item's words). These are policy /5's target, measured by `pol5ab`.
+  - **tq-00014:** a claim counting items ("the two provisions"). This is /7's target, measured by `pol7ab`.
+  - **smoke-06 (PPC s.302) was the convention check's own error** (D-235): "the twenty-five-year imprisonment
+    option does not apply" names the option and does not state the term.
+    - Fixed: a number joined to its unit and followed by a word for the rule itself (option, period, limit,
+      provision, ...) is a name.
+    - "faces a three-year sentence" is still refused. Tested both ways.
+  - **smoke-04, a real and grave error:** asked "the minimum age of marriage for a girl in Sindh", the writer answered
+    18 from the Sindh Hindus Marriage Act alone. The scope check caught it.
+    - **Search:** the Sindh Child Marriages Restraint Act 2013 is in the corpus and in force, but was not retrieved.
+      The question says "age of marriage", and the law says "child marriage".
+    - **Lay table row** (D-189's mechanism, read against the Act's own words: s.2 a child is under eighteen; ss.3–5
+      punish it): `child marriage <- age of marriage, marriage age, marriageable age, age to marry, age for marriage,
+      underage marriage, under age marriage, early marriage`.
+    - **Probe** (CPU profile):
+      - the Sindh question's packet now leads with the Child Marriages Restraint Act ss.2, 4, 5;
+      - "What is the age of marriage for a boy in Punjab?" abstained before and now passes on the Punjab Child
+        Marriage Restraint Act 2026;
+      - "my daughter is 15, can she be married in Balochistan?" still abstains (a situation: the GPU import's case).
+    - **Dev 276** (`evals/results/lay-terms-on-dev-2026-12-01.json` against 29 Nov's): recall@10 and @50 are
+      identical. Hybrid NDCG@10 .4482 → .4483; ranked .5260 → .5255.
+      - Only 2 cases changed, and neither uses the row: S6-U01 is Roman Urdu with no lay word, and S7-C14 has no
+        marriage-age words. They move with the corpus changes since 29 Nov.
+      - No dev question uses the wording, so dev shows no regression and does not measure the gain. A marriage-age
+        case belongs in the next golden set.
+    - **Writer:** a rule for policy /8 (not changed in /7 while `pol7ab` measures it): a law limited by its title to
+      one community (Hindus, Christians, Sikhs, Parsis) must say whom it covers. If the question is about everyone
+      and only that law is in the evidence, say so in a coverage_limit.
+- **GPU-profile import, built** (D-236's decision):
+  - `tools/finetune/gpu_import.py questions` writes the situations (whitespace as `query.parse` reads them) and the
+    16-question dev check set.
+  - Kaggle `q8push` encodes them with Qwen3-Embedding-8B at the GPU space's revision.
+  - `gpu_import.py pairs`:
+    - checks the space first (the dev questions re-encoded against the reference bundle, cosine ≥ 0.99, D-169);
+    - builds each slate as `ranked()` does with the vectors replayed;
+    - writes the passages cut as `rerank()` cuts them (800 × 50, D-180).
+  - Kaggle `KG_QUANT=nf4 rrpush` scores them.
+  - `rewrite_import.py --gpu OUT --rerank-scores F`:
+    - calls the real `retrieve()` with both replayed: the reranker is keyed `nf4`, so the gate reads the `gpu-nf4`
+      calibration;
+    - refuses any context that degraded (a missing vector or score falls back to a mode with its own calibration);
+    - tags every row with its profile and as-of date.
+  - **Dry run** on 3 reference questions with stand-in scores: space check 1.0; 150 pairs at 800 × 50; every
+    retrieve reported `nf4`, 800 characters and gate `gpu-nf4`, with nothing degraded.
+  - **Chained:**
+    - rewrite1's 383 CPU abstentions on account 3 after `pol5ab`;
+    - hard1's 1,399 questions on account 4 after `hard1`.
+- Where: nizam/retrieval/aliases.py; tools/finetune/{conventions,gpu_import,rewrite_import}.py;
+  tests/test_finetune_{terms,hard}.py.
+
 ### D-236 · 2026-12-01 · The writer stays 4-bit; the CPU gate refuses most situations, so the situation and hard-family imports move to the GPU profile
 Area: L4 writer precision (C12), fine-tuning data (D-230, D-235) · Status: 4-bit standing; GPU-profile import to be built
 - **`quantcmp`** (the 39 comparison prompts, policy /4, graded under today's checks):

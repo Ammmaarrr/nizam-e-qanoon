@@ -92,6 +92,11 @@ def test_the_quota_drops_only_examples_that_are_easy_on_both_counts():
     ("The punishment is imprisonment for up to three years.", None),
     ("The imprisonment may extend to three years.", None),
     ("The court may fine between ten thousand and one hundred thousand rupees.", None),
+    # D-236: naming the rule is not stating its term (legalcmp smoke-06) ...
+    ("The twenty-five-year imprisonment option does not apply where fasad-fil-arz is attracted.", None),
+    ("The three-year period does not apply to a minor.", None),
+    # ... but a compound that states a sentence still does
+    ("The offender faces a three-year sentence.", "ceiling"),
 ])
 def test_a_ceiling_is_never_stated_as_a_fixed_term(claim, broken):
     from tools.finetune.conventions import claim_violations

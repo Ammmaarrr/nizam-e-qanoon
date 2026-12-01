@@ -68,7 +68,20 @@ def main() -> int:
     ap.add_argument("results", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--gpu", type=Path, help="D-236: a gpu_import.py OUT dir: retrieve on the GPU profile, its 8B "
+                                             "question vectors (OUT/q) and NF4 reranker scores replayed")
+    ap.add_argument("--rerank-scores", type=Path, help="with --gpu: the Kaggle scores for OUT/rr-kaggle/pairs.jsonl")
+    ap.add_argument("--as-of", help="the date retrieved at (with --gpu: OUT/config.json's, the slates' date)")
     a = ap.parse_args()
+    enc = rr = None
+    as_of = date.fromisoformat(a.as_of) if a.as_of else date.today()
+    if a.gpu:
+        from tools.finetune.gpu_import import encoder_for, gpu_reranker_info
+        sys.path.insert(0, str(ROOT / "evals"))
+        from precomputed_reranker import PrecomputedReranker
+        enc = encoder_for(a.gpu)
+        rr = PrecomputedReranker(gpu_reranker_info(), a.gpu / "rr-kaggle" / "pairs.jsonl", a.rerank_scores)
+        as_of = date.fromisoformat(a.as_of or json.loads((a.gpu / "config.json").read_text())["as_of"])
     from nizam.generation.contracts import GenerationRequest
     from nizam.generation.packet import from_grounding, to_record
     from nizam.generation.prompt import POLICY_VERSION, compile_prompt
@@ -107,10 +120,17 @@ def main() -> int:
                 stats["rejected"] += 1
                 continue
             juris = ("fed",) if s["place"] == "fed" else (s["place"], "fed")
-            ctx = G.retrieve(reply["situation_en"], Filters(as_of=date.today(), jurisdictions=juris))
+            ctx = G.retrieve(reply["situation_en"], Filters(as_of=as_of, jurisdictions=juris), encoder=enc,
+                             reranker=rr)
             if not isinstance(ctx, G.GroundingContext):
-                af.write(json.dumps(dict(seed_request=rid, code=ctx.code)) + "\n")
+                af.write(json.dumps(dict(seed_request=rid, code=ctx.code, profile="gpu" if a.gpu else "cpu")) + "\n")
                 stats["abstained"] += 1
+                continue
+            if a.gpu and (ctx.degraded or (ctx.trace.get("rerank") or {}).get("precision") != "nf4"):
+                # a missing vector or score falls back to a degraded mode with its own calibration: a served mode,
+                # but not the GPU path these packets are meant to come from (D-236)
+                af.write(json.dumps(dict(seed_request=rid, code="GPU_PATH_DEGRADED", degraded=ctx.degraded)) + "\n")
+                stats["degraded"] = stats.get("degraded", 0) + 1
                 continue
             packet = from_grounding(ctx)
             if not no_supreme_court_text(packet):
@@ -139,7 +159,7 @@ def main() -> int:
                 q = dict(qid=qid, question=reply[key].strip(), jurisdiction=s["place"], form="scenario", lang=lang,
                          seed_qid=s.get("seed_qid"), seed_request=rid, law=s["law"],
                          seed_provision=(s.get("need_units") or [None])[0] or seed_sections.get(s.get("seed_qid")),
-                         family=fam)
+                         family=fam, profile="gpu" if a.gpu else "cpu", as_of=as_of.isoformat())
                 qf.write(json.dumps(q, ensure_ascii=False) + "\n")
                 pf.write(json.dumps(dict(qid=qid, request_id=qid, question=q["question"], messages=list(pr.messages),
                                          json_schema=inline_refs(pr.json_schema), prompt_sha256=pr.sha256,

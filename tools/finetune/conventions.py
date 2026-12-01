@@ -63,6 +63,17 @@ def _bounded(source: str, which: re.Pattern) -> set[tuple[float, str | None]]:
     return {q for q in behind if q not in plain}
 
 
+# D-236 (legalcmp smoke-06, pilot3 tq-00901 and tq-00597): a number joined to its unit and followed by a word for the
+# rule ITSELF names that rule ("the twenty-five-year imprisonment option does not apply", "the six-month period"), it
+# does not state the term. "faces a ten-year sentence" still states one: "sentence" is not such a word.
+_NAMES_THE_RULE = re.compile(r"^-?\s*(?:year|month|week|day)s?\b(?:\s+\w+){0,2}?\s+(?:option|period|limit|rule|"
+                             r"provision|alternative|ceiling|cap|bar|requirement|condition)\b", re.I)
+
+
+def _names_the_rule(text: str, e: int) -> bool:
+    return bool(_NAMES_THE_RULE.match(text[e:e + 50]))
+
+
 def _near(text: str, s: int, e: int, rx: re.Pattern) -> bool:
     return bool(rx.search(text[max(0, s - 45):s]) or rx.search(text[e:e + 30]))
 
@@ -73,7 +84,7 @@ def claim_violations(text: str, sources: list[str], quotes: list[str]) -> list[s
     found = []
     ceil, floor = _bounded(src, _CEIL_SRC), _bounded(src, _FLOOR_SRC)
     for s, e, v, u in numbers(text):
-        if v == 1.0 and u is None:
+        if (v == 1.0 and u is None) or _names_the_rule(text, e):
             continue
         if any(v == cv and (u is None or cu is None or u == cu) for cv, cu in ceil) and not _near(text, s, e, _CEIL_CLAIM):
             found.append(f"ceiling: {text[s:e]} stated as fixed")

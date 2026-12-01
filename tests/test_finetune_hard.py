@@ -69,3 +69,11 @@ def test_law_words_questions_name_laws_as_people_do_and_skip_amending_sections()
         "the Balochistan Board of Intermediate & Secondary Education Act"
     assert AMENDING.search("Amendment in Act II of 1899") and not AMENDING.search("Leave to defend")
     assert AMENDING_LAW.search("The Punjab Finance Act, 2019") and not AMENDING_LAW.search("The Prisoners Act, 1900")
+
+
+def test_the_gpu_import_replays_the_served_nf4_reranker_and_scopes_as_retrieval_does():
+    """D-236: the replayed scores are keyed as the GPU host's 4-bit reranker, so the gate reads its `@nf4` calibration"""
+    from tools.finetune.gpu_import import gpu_reranker_info, juris
+    info = gpu_reranker_info()
+    assert info.device == "gpu" and info.precision == "nf4" and info.model == "Qwen/Qwen3-Reranker-8B"
+    assert juris("fed") == ("fed",) and juris("sindh") == ("sindh", "fed")
