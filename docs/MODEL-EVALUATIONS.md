@@ -19,7 +19,7 @@ Every role is decided (D-224). "Served precision" is what production runs; each 
 | Writer backup | Gemma-4-31B-it | 4-bit | — | 28/39; paired against ours 3 to 10 (D-222) | named, not served |
 | **Embedder, GPU** | Qwen3-Embedding-8B | 4-bit NF4 question encoder; index `bit(4096)` | GPU host | best permitted .770, Urdu .956 (D-224); hybrid r@50 test .951; NF4 = fp16 on served search (D-165, D-169) | **kept** |
 | **Embedder, CPU and offline** | BAAI/bge-m3 | int8 ONNX; index `bit(1024)` | CPU (laptop, server, offline pack) | best CPU-sized model, .555 on the CPU slate (D-224) | **kept** |
-| **Reranker, GPU** | Qwen3-Reranker-8B | fp16, or NF4 on a one-card host (keyed `@nf4`) | GPU host | test NDCG@10 .531 → .775; ours .832 vs bge-v2-gemma .822 (D-220); NF4 dev +0.5 [−1.4, +2.3] vs fp16 (D-182) | **kept** |
+| **Reranker, GPU** | Qwen3-Reranker-8B | **4-bit NF4, the default (D-232)**; its own gate calibration keyed `@nf4`; the fp16 bundle is kept for a host that chooses it | GPU host | test NDCG@10 .531 → .775; ours .832 vs bge-v2-gemma .822 (D-220); NF4 dev +0.5 [−1.4, +2.3] vs fp16 (D-182) | **kept** |
 | **Reranker, CPU** | mMiniLM distilled from the 8B | int8, 10 passages × 800 characters | CPU | test NDCG@10 +2.2 [+0.6, +3.8] over off-the-shelf (D-181) | **kept** |
 | Precedent paragraph chooser | Qwen3-Reranker-8B | as the GPU reranker | GPU host | test .654 → .769 (D-176) | **kept** |
 | Claim checker (T2) | — (mDeBERTa-v3 XNLI built, **off**) | — | — | rejected correct legal claims; int8 broken (D-201, D-211) | off; ModernBERT-large-zeroshot if it returns (C3) |

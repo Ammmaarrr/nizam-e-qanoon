@@ -197,7 +197,7 @@ question (English, Urdu, Roman Urdu)
        │    GPU host: Qwen3-Embedding-8B, 4-bit (NF4) question encoder, bit(4096) index
        │    CPU:      bge-m3 int8, bit(1024) index
        ├─ reciprocal rank fusion → rerank
-       │    GPU host: Qwen3-Reranker-8B (fp16, or NF4 on a one-card host), 50 passages × 800 characters
+       │    GPU host: Qwen3-Reranker-8B, 4-bit NF4 (default, D-232), 50 passages × 800 characters
        │    CPU:      mMiniLM distilled from the 8B, int8, 10 passages
        ├─ gate (calibrated per reranker, 0.95 answered precision) → GroundingContext | Abstention   (INV-2)
        └─ assembly: whole units + definitions + references + conflicts, as at the date              (INV-4, INV-5)
@@ -218,7 +218,7 @@ question (English, Urdu, Roman Urdu)
 | Writer | Qwen3.8-27B | 4-bit Q4_K_M (19.4 GB) | 35/39 verified, against Gemma-4-31B 28 and the legal LLMs 0–1 (D-222). 6- and 8-bit A/B running (`quantcmp`). |
 | Embedder, GPU | Qwen3-Embedding-8B | 4-bit NF4 question encoder | Served search unchanged against fp16 (D-165, D-169); best permitted embedder .770 (D-224) |
 | Embedder, CPU | bge-m3 | int8 ONNX | Best CPU-sized model (D-224) |
-| Reranker, GPU | Qwen3-Reranker-8B | fp16, or NF4 on one card | NF4 dev NDCG@10 +0.5 [−1.4, +2.3] against fp16 (D-182) |
+| Reranker, GPU | Qwen3-Reranker-8B | **4-bit NF4 (default, D-232)** | NF4 dev NDCG@10 +0.5 [−1.4, +2.3] against fp16; test once 167 passed at .934 against fp16's 168 at .941 (D-180, D-182) |
 | Reranker, CPU | mMiniLM, distilled | int8 | Test NDCG@10 +2.2 over off-the-shelf (D-181) |
 | T2 checker | none (mDeBERTa off) | — | Rejected correct claims (D-201, D-211) |
 | Urdu helper | none | — | The writer reads Urdu as well as English on the same evidence (D-216, D-219) |

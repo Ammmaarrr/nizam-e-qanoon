@@ -3,8 +3,12 @@ protocols the clients already speak and verify (nizam.inference.remote.RemoteEnc
 RemoteReranker). Built on the stack the numbers were measured with (transformers + bitsandbytes, D-099, D-101, D-165),
 so the served vectors and scores are the measured ones.
 
-    NIZAM_GPU_SERVICE_ENCODER_DIR=/srv/models/encoder-gpu-nf4 NIZAM_GPU_SERVICE_RERANKER_DIR=/srv/models/reranker-gpu \
+    NIZAM_GPU_SERVICE_ENCODER_DIR=/srv/models/encoder-gpu-nf4 NIZAM_GPU_SERVICE_RERANKER_DIR=/srv/models/reranker-gpu-nf4 \
       python -m nizam.inference.gpu_service --host 0.0.0.0 --port 8090
+
+Both 8B models are served in 4-bit NF4 by default (encoder D-169, reranker D-232): each ranks like fp16 on our data
+(D-165, D-182). The fp16 bundles (encoder-gpu, reranker-gpu) remain for a host that chooses them; the client checks
+the host's /health precision against its bundle, so a mismatch is refused, never served.
 
 Endpoints:
   POST /v1/embeddings  {"model", "input": [text, ...]} -> {"data": [{"index", "embedding": [...]}], "model"}

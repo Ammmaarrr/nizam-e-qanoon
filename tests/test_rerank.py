@@ -173,6 +173,25 @@ def test_a_service_ranking_the_reference_pairs_as_the_bake_off_did_is_accepted(t
     assert rr.score("q", ["a", "d"]) == [4.0, 1.0]
 
 
+def test_the_gpu_reranker_defaults_to_the_4bit_bundle(tmp_path, monkeypatch):
+    """D-232: NF4 ranks like fp16 on our data (D-182), so with no NIZAM_GPU_RERANKER_DIR the client reads the nf4
+    bundle, and so takes the gate's nf4 calibration (keyed @nf4)"""
+    import nizam.inference.reranker as R
+    monkeypatch.delenv("NIZAM_GPU_RERANKER_DIR", raising=False)
+    monkeypatch.setattr(R, "_root", lambda: tmp_path)
+    (tmp_path / "reranker-gpu-nf4").mkdir()
+    d = _bundle(tmp_path / "reranker-gpu-nf4", [9.0, 5.0, 1.0, -2.0])
+    cfg = json.loads((d / "reranker.json").read_text())
+    (d / "reranker.json").write_text(json.dumps(dict(cfg, precision="nf4")))
+
+    def post(path, payload):
+        order = {"a": 4.0, "b": 3.0, "c": 2.0, "d": 1.0}
+        return [{"index": i, "score": order[t.rsplit(": ", 1)[-1]]} for i, t in enumerate(payload["texts"])]
+    rr = RemoteReranker(url="http://gpu", post=post, get=lambda p: {"reranker": {"precision": "nf4"}})
+    assert rr.info.precision == "nf4"
+    assert R.reranker_key(rr.info.model, rr.info.revision, rr.info.precision).endswith("@nf4")
+
+
 def test_a_service_ranking_them_differently_is_refused(tmp_path):
     def post(path, payload):
         return [{"index": i, "score": float(i)} for i in range(len(payload["texts"]))]   # reversed ranking

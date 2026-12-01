@@ -1172,6 +1172,27 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-232 · 2026-12-01 · The GPU reranker is served in 4-bit (NF4) by default
+Area: L3 serving (D-101, D-180, D-182; owner) · Status: standing; supersedes D-182's "fp16 unless one card"
+- **Owner:** the reranker is 4-bit if it gives the same results as 16-bit.
+- **Evidence (D-182, D-180):**
+  - Qwen3-Reranker-8B in NF4 against fp16 at 800 × 50: dev NDCG@10 +0.5 [−1.4, +2.3], an interval that holds zero.
+  - Test, scored once with each mode's own gate calibration: NF4 passed 167 at answered precision .934; fp16 passed
+    168 at .941. One answer and .007 of precision, both inside the noise of 195 test cases.
+  - NF4 halves the weights' memory. It is not faster on a T4 (23.3 s per 50 at 1,600 characters, D-182).
+- **Decision:** NF4 is the served default. The question encoder is already NF4 (D-169), so both 8B retrieval models
+  now serve 4-bit. The fp16 bundle stays for a host that chooses it.
+- **Built:**
+  - `RemoteReranker` reads `models/reranker-gpu-nf4` when `NIZAM_GPU_RERANKER_DIR` is unset, so the gate takes the
+    `gpu-nf4` calibration (keyed `…@nf4`).
+  - The client still checks the host's `/health` precision and refuses a mismatch, as D-182 built.
+  - `gpu_service.py`'s start command names the nf4 bundles.
+  - `encoder-bundle.sh` gives the fp16 bundle its own variable (`NIZAM_GPU_RERANKER_FP16_DIR`) and checks each
+    bundle's precision before export, so a served-bundle path can never be exported under the wrong name.
+- **Test:** `test_the_gpu_reranker_defaults_to_the_4bit_bundle`. Reranker, GPU-service and gate tests: 50 pass.
+- Where: nizam/inference/reranker.py, nizam/inference/gpu_service.py, infra/scripts/encoder-bundle.sh;
+  tests/test_rerank.py; docs/MODEL-EVALUATIONS.md, docs/PRODUCTION-READINESS-PLAN.md §7.
+
 ### D-231 · 2026-12-01 · Model doc brought up to date; the training example measured after trimming; the build's readiness stated
 Area: models register, fine-tuning data (D-212, D-224, D-227–D-230) · Status: standing
 - **docs/MODEL-EVALUATIONS.md:**
@@ -3032,7 +3053,7 @@ Status: standing
   precedent_test.dart (fixture recorded from the API: a Lahore High Court judgment, no Supreme Court text, D-144).
 
 ### D-182 · 2026-11-27 · The 8B reranker in 4-bit (NF4): adopted for a one-card GPU host, beside fp16
-Area: L3 rerank, GPU profile (D-101, D-165, D-178) · Status: standing (provisional golden sets)
+Area: L3 rerank, GPU profile (D-101, D-165, D-178) · Status: standing (provisional golden sets); superseded in part by D-232 (NF4 is now the default)
 - **Decision:** the GPU host may serve Qwen3-Reranker-8B in NF4 (D-165's configuration: NF4, fp16 compute, double
   quantisation; the output head unquantised).
   - It has its own gate calibration, mode `gpu-nf4`, keyed `Qwen/Qwen3-Reranker-8B@77d193c7…@nf4`. An fp16 host keeps

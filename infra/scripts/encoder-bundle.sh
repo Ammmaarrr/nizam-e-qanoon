@@ -85,8 +85,11 @@ bundle_rerankers() {
         $(ls validation.json reference_pairs.jsonl scores-fp32-first256.npy 2>/dev/null) > SHA256SUMS )
     got="cpu"
   fi
-  src="${NIZAM_GPU_RERANKER_DIR:-${CORPUS_ROOT}/models/reranker-gpu}"
+  # D-232: NIZAM_GPU_RERANKER_DIR names the SERVED bundle (4-bit by default), so the fp16 bundle has its own variable
+  src="${NIZAM_GPU_RERANKER_FP16_DIR:-${CORPUS_ROOT}/models/reranker-gpu}"
   if [ -f "$src/reranker.json" ] && [ -f "$src/reference.json" ]; then
+    python3 -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1],encoding='utf-8')).get('precision','fp16')=='fp16' else 1)" \
+      "$src/reranker.json" || { echo "reranker: ${src} is not an fp16 bundle" >&2; return 1; }
     mkdir -p "$out/reranker-gpu"
     cp "$src/reranker.json" "$src/reference.json" "$out/reranker-gpu/"
     ( cd "$out/reranker-gpu" && sha256sum reranker.json reference.json > SHA256SUMS )
@@ -145,15 +148,15 @@ install_encoder() {
     echo "reranker installed at ${dst} ($(sed -n 's/^ *"model": *"\(.*\)",$/\1/p' "$dst/reranker.json"))"
   fi
   if [ -f "$1/reranker-gpu/SHA256SUMS" ]; then
-    dst="${NIZAM_GPU_RERANKER_DIR:-${CORPUS_ROOT}/models/reranker-gpu}"
+    dst="${NIZAM_GPU_RERANKER_FP16_DIR:-${CORPUS_ROOT}/models/reranker-gpu}"
     mkdir -p "$dst"
     cp "$1/reranker-gpu"/* "$dst/"
-    echo "GPU reranker bundle installed at ${dst} (served by the GPU host: set NIZAM_GPU_RERANKER_URL)"
+    echo "fp16 GPU reranker bundle installed at ${dst} (an fp16 host: set NIZAM_GPU_RERANKER_DIR=${dst})"
   fi
   if [ -f "$1/reranker-gpu-nf4/SHA256SUMS" ]; then
     dst="${NIZAM_GPU_RERANKER_NF4_DIR:-${CORPUS_ROOT}/models/reranker-gpu-nf4}"
     mkdir -p "$dst"
     cp "$1/reranker-gpu-nf4"/* "$dst/"
-    echo "4-bit GPU reranker bundle installed at ${dst} (a 4-bit host: set NIZAM_GPU_RERANKER_DIR=${dst})"
+    echo "4-bit GPU reranker bundle installed at ${dst} (the default served bundle, D-232; set NIZAM_GPU_RERANKER_URL)"
   fi
 }

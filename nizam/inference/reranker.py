@@ -15,7 +15,8 @@ Two runtimes, one per encoder device, as for the query encoder (D-099):
        Directory NIZAM_RERANKER_DIR (default <CORPUS_ROOT>/models/reranker): model.onnx, tokenizer.json, reranker.json
        {"model", "revision", "kind", "max_tokens", "instruction"?}.
   gpu  RemoteReranker: the pinned model served on the GPU host (TEI POST {url}/rerank or vLLM POST {url}/v1/rerank).
-       NIZAM_GPU_RERANKER_URL; NIZAM_GPU_RERANKER_DIR (default <CORPUS_ROOT>/models/reranker-gpu) holds reranker.json
+       NIZAM_GPU_RERANKER_URL; NIZAM_GPU_RERANKER_DIR (default <CORPUS_ROOT>/models/reranker-gpu-nf4: 4-bit is the
+       served default since D-232, as it ranks like fp16, D-182; models/reranker-gpu is the fp16 bundle) holds reranker.json
        and reference.json -- pairs the bake-off scored on Kaggle with their scores. On first use the service must rank
        those pairs as the bake-off did (Spearman >= 0.98 per question, every question): another model, revision or
        prompt template fails that and is refused (ValueError), so a server whose formatting differs can never rerank
@@ -145,7 +146,7 @@ class OnnxReranker:
 class RemoteReranker:
     def __init__(self, directory: Path | None = None, url: str | None = None, timeout: float = 5.0, post=None,
                  get=None):
-        d = Path(directory or os.environ.get("NIZAM_GPU_RERANKER_DIR") or _root() / "reranker-gpu")
+        d = Path(directory or os.environ.get("NIZAM_GPU_RERANKER_DIR") or _root() / "reranker-gpu-nf4")   # D-232
         self.info = _info(d, "gpu")
         cfg = json.loads((d / "reranker.json").read_text(encoding="utf-8"))
         self.served_model = cfg.get("served_model") or self.info.model
