@@ -1172,6 +1172,35 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-231 · 2026-12-01 · Model doc brought up to date; the training example measured after trimming; the build's readiness stated
+Area: models register, fine-tuning data (D-212, D-224, D-227–D-230) · Status: standing
+- **docs/MODEL-EVALUATIONS.md:**
+  - "At a glance" now lists every model in service with its pinned name, served precision, runtime, host, deciding
+    figure and status;
+  - the stale Urdu-helper row (Hy-MT3-7B "recommended") is replaced by C1's decision (none), and §5 is marked
+    superseded;
+  - register rows added: C12 (writer precision), C13 (coverage set), C14 (speculative decoding), C15 (claim judge),
+    C16 (second retrieval);
+  - C9 moved to "next, before the full run";
+  - the run log holds 1 Dec's jobs.
+- **Pilot3 trimmed** (`trim_examples.py`, 8,192 tokens) and re-graded under today's checks. 171 → 145 trained:
+  - 22 too long, 4 citing gold, 0 failing the re-grade;
+  - the policy is about 3,450 tokens, 42% of each example;
+  - evidence 8 items (p50), reply about 860 tokens and 6 claims, whole about 7,800 tokens.
+
+  FINETUNE-PLAN §3.5 has the table.
+- **Open, to decide before the full run:** the 13% too-long examples are the complex answers. Raise the ceiling to
+  12,288 tokens or shorten the policy (C9).
+- **Readiness to build the full training set:** not yet. Blocking:
+  1. the final prompt (`pol5ab` result; C9's prompt-side steps);
+  2. the coverage set's import and a native Urdu sample review;
+  3. the lawyer's first 50;
+  4. the training host (`tpusmoke2`), which sets the sequence ceiling.
+
+  Ready: the packets (2,540), the selection, trimming and grading tools, and the coverage pipeline.
+- Where: docs/MODEL-EVALUATIONS.md; docs/FINETUNE-PLAN.md §3.5; <CORPUS_ROOT>/finetune/pilot3/{train,heldout}.jsonl,
+  trim_report.json.
+
 ### D-230 · 2026-12-01 · Architectures studied; the chosen stack kept; GPU speed and memory measured and scaled; quantisation A/B; the coverage set's pipeline
 Area: L3–L4 architecture, serving, fine-tuning data (owner request; D-187, D-224, D-227, D-229) · Status: standing
   (the coverage set's prompts and the quantisation choice wait on their runs)

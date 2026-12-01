@@ -5,21 +5,38 @@ and the decision. Figures come from the decision log (the D-numbers) and `evals/
 the golden sets are: drafts, κ not yet measured. "Test" figures were scored once, after the configuration was frozen.
 Vendor figures are marked as such; everything else was measured here.
 
-Compiled 30 Nov 2026 (D-212). Do not edit a measured figure by hand: a new measurement gets a new decision entry and
-then a new line here.
+Compiled 30 Nov 2026 (D-212); brought up to date on 1 Dec 2026 (D-231). Do not edit a measured figure by hand: a new
+measurement gets a new decision entry and then a new line here.
 
-## At a glance
+## At a glance: the models in service (1 Dec 2026)
 
-| Role | Chosen | Also tested on our data | Considered, not tested | Deciding figure |
-|---|---|---|---|---|
-| Embeddings, GPU host | Qwen3-Embedding-8B (`bit(4096)`) | bge-m3, multilingual-e5-large-instruct, Qwen3-Embedding-0.6B | — | dev hybrid r50 .958 vs .764 (bge-m3); test .951 vs .743 |
-| Embeddings, CPU and offline | bge-m3 (`bit(1024)`) | as above | — | best CPU-sized model on the Urdu stratum |
-| Reranker, GPU | Qwen3-Reranker-8B (fp16, or NF4 on one card) | Qwen3-Reranker-0.6B and -4B, bge-reranker-v2-m3, gte-multilingual-reranker, mMiniLM | jina-reranker-v2 (CC-BY-NC, excluded) | test NDCG@10 .531 → .775 |
-| Reranker, CPU | mMiniLM distilled from the 8B (int8) | mMiniLM off the shelf, mMiniLM fine-tuned on court citations, weight-merge search | — | test NDCG@10 +2.2 over off-the-shelf; gate answers more |
-| Writer (27–32B, 4-bit) | Qwen3.8-27B, Q4_K_M, thinking off | Gemma-4-31B-it (backup), Qwen3.6-27B, Mistral-Small-3.2-24B; legal: gpt-oss-20B Indian-legal, Saul-7B, SaulLM-54B | — | same 39 prompts verified: ours 35, Gemma 28, Qwen3.6 14, Mistral 12; legal 1, 0, 0 (D-217–D-222) |
-| Claim checker (T2) | mDeBERTa-v3 XNLI, fp32, **off** | its int8 builds | Qwen3-14B, Gemma-4-12B-it, Ministral-3-14B | int8 broken; fp32 rejects correct legal claims (D-211) |
-| Urdu helper | Hy-MT3-7B (recommended) | — | Gemma-4-31B, Index-Translate-9B, Gemma-4-E4B, Hy-MT3-1.8B (CPU), Qalb-1.0-8B, Alif-1.0-8B | vendor legal-domain score 91.69 vs 88.18 for Qwen3.8-27B |
-| OCR | Google Document AI + Tesseract cross-read | Qwen3-VL-8B (as a check) | Surya (would not build on Kaggle) | release only where two engines agree |
+Every role is decided (D-224). "Served precision" is what production runs; each 4-bit choice was measured against
+16-bit on our data, except the writer's, which `quantcmp` is measuring now.
+
+| Role | Model (pinned) | Served precision, runtime | Where it runs | Deciding figure (our data) | Status |
+|---|---|---|---|---|---|
+| **Writer** (answers; also writes the coverage set's questions, D-230) | Qwen/Qwen3.8-27B, thinking off | 4-bit Q4_K_M GGUF (19.4 GB), llama.cpp, JSON-schema grammar | GPU host | 35/39 verified, 32 clean, against Gemma-4-31B 28, Qwen3.6-27B 14, Mistral-Small-24B 12; legal LLMs 1, 0, 0 (D-217–D-222, D-225) | **kept**; 6- and 8-bit A/B running (`quantcmp`, C12); fine-tuning planned |
+| Writer backup | Gemma-4-31B-it | 4-bit | — | 28/39; paired against ours 3 to 10 (D-222) | named, not served |
+| **Embedder, GPU** | Qwen3-Embedding-8B | 4-bit NF4 question encoder; index `bit(4096)` | GPU host | best permitted .770, Urdu .956 (D-224); hybrid r@50 test .951; NF4 = fp16 on served search (D-165, D-169) | **kept** |
+| **Embedder, CPU and offline** | BAAI/bge-m3 | int8 ONNX; index `bit(1024)` | CPU (laptop, server, offline pack) | best CPU-sized model, .555 on the CPU slate (D-224) | **kept** |
+| **Reranker, GPU** | Qwen3-Reranker-8B | fp16, or NF4 on a one-card host (keyed `@nf4`) | GPU host | test NDCG@10 .531 → .775; ours .832 vs bge-v2-gemma .822 (D-220); NF4 dev +0.5 [−1.4, +2.3] vs fp16 (D-182) | **kept** |
+| **Reranker, CPU** | mMiniLM distilled from the 8B | int8, 10 passages × 800 characters | CPU | test NDCG@10 +2.2 [+0.6, +3.8] over off-the-shelf (D-181) | **kept** |
+| Precedent paragraph chooser | Qwen3-Reranker-8B | as the GPU reranker | GPU host | test .654 → .769 (D-176) | **kept** |
+| Claim checker (T2) | — (mDeBERTa-v3 XNLI built, **off**) | — | — | rejected correct legal claims; int8 broken (D-201, D-211) | off; ModernBERT-large-zeroshot if it returns (C3) |
+| Urdu helper | **none** | — | — | asked in Urdu 9/12 verified against 10/12 for a faithful English translation, same evidence (D-216, D-219); no translator helped search (§8) | **none by default** (C1); Hy-MT3-7B ruled out (it misread *zamanat*) |
+| OCR | Google Document AI + Tesseract cross-read | — | cloud + CPU | a page is released only where the two agree (D-114) | kept |
+
+Tested and not chosen (details in §1–§8): bge-m3 and five others as GPU embedders; Qwen3-Reranker-0.6B/4B,
+bge-reranker-v2-m3/-gemma, gte-multilingual, mxbai; Gemma-4-31B, Qwen3.6-27B, Mistral-Small-3.2-24B; gpt-oss-20B
+Indian-legal, Saul-7B, SaulLM-54B; Hy-MT3-7B, GemmaX2, Gemma-4-E4B and Index-Translate as translators; mDeBERTa as T2.
+Excluded on licence: jina-reranker-v2 and Linq-Embed (non-commercial).
+
+**Serving cost, measured** (2× T4, the writer, D-230):
+- writing 11.0 tokens/s, reading about 475 tokens/s;
+- 117 s per median answer (69 s with its prompt cached);
+- 20.9 GB loaded at a 32k context.
+
+Estimates for other GPUs are in PRODUCTION-READINESS-PLAN §8.
 
 ## Changes to make (from the measurements; D-215)
 
@@ -36,13 +53,18 @@ Each row is a change the evidence calls for, kept here until it is applied. When
 | C8 | **The CPU gate answers almost no Urdu question as asked** | 30 Nov (`tools/kaggle/urdu_writer_export.py`): of the dev split's 31 Urdu questions, the CPU profile's gate passed **3** as asked, against **12** for their English meanings. Searching Urdu finds the law (r@50 .774) but the gate does not trust it | L3 gate calibration for Urdu (docs/04 §8; D-102, D-175); the GPU profile is to be measured the same way | **to investigate** |
 | C6 | Writer, 24–31B: keep or replace Qwen3.8-27B | `writercmp3` (§3, D-222), same 39 prompts: Qwen3.8-27B 35 verified, Gemma-4-31B 28, Qwen3.6-27B 14, Mistral-Small-24B 12; paired against Gemma 10 to 3 | Gemma-4-31B named the backup writer (FINETUNE-PLAN §5) | **decided: keep Qwen3.8-27B** |
 | C7 | Embeddings and rerankers: keep or replace Qwen3-Embedding-8B, bge-m3 and Qwen3-Reranker-8B | `slatecmp3` (§1, §2, D-220): **rerankers done**: ours .832, bge-reranker-v2-gemma .822 (2.5B; Roman Urdu .507 against .867; licence to check), Qwen3-4B .782, mxbai .685. **Embeddings** (`slatecmp4`, D-224): Qwen3-Embedding-8B .770 (Urdu .956, Roman Urdu .860), Linq .754 (non-commercial), e5-mistral .686, gte-Qwen2 .667, arctic .658, bge-m3 .647; CPU-sized on the CPU slate: bge-m3 .555 best | — | **decided: keep all three (Qwen3-Embedding-8B, bge-m3, Qwen3-Reranker-8B); bge-v2-gemma and arctic-l-v2 noted** |
-| C9 | **Cut the writer's tokens, in and out, without losing an answer** (owner, 30 Nov). Steps, each kept only if dev shows no loss (verified answers, necessary units kept, the gate unchanged), as D-180 did for the reranker: (1) cache the fixed policy and schema prefix on the serving host; (2) send a definition only when its term appears in a governing provision or the question; (3) a smaller evidence budget (50,000 → about 25,000 characters; `NIZAM_EVIDENCE_CHARS`), measured; (4) drop what the model cannot use from FINDINGS (the `omitted` and `continued_definitions` lists of provision ids); (5) a shorter output: shorter schema keys, no repeated scaffolding, and a fine-tuned writer trained to be brief. The full plan is in §10 | §10, measured on `legalcmp4`'s 39 prompts: median 18,905 tokens in (policy and schema about 3,000; evidence about 15,000), about 900 out. On 2× T4 reading took 40 s (34%), writing 81 s (66%). Verified answers cited a median 4% of the evidence characters, and 3 of 566 definitions. Of the ~3,000 characters of output JSON, about 1,100 are the answer (quotes and claim text) | nizam/retrieval/assembly.py (budget, definitions), nizam/generation/prompt.py (FINDINGS), nizam/generation/contracts.py (schema keys; a contract change, its own decision), the serving host's prefix cache (docs/09b), FINETUNE-PLAN §1 | **planned: after the models are final (C4, C6, C7)** |
+| C9 | **Cut the writer's tokens, in and out, without losing an answer** (owner, 30 Nov). Steps, each kept only if dev shows no loss (verified answers, necessary units kept, the gate unchanged), as D-180 did for the reranker: (1) cache the fixed policy and schema prefix on the serving host; (2) send a definition only when its term appears in a governing provision or the question; (3) a smaller evidence budget (50,000 → about 25,000 characters; `NIZAM_EVIDENCE_CHARS`), measured; (4) drop what the model cannot use from FINDINGS (the `omitted` and `continued_definitions` lists of provision ids); (5) a shorter output: shorter schema keys, no repeated scaffolding, and a fine-tuned writer trained to be brief. The full plan is in §10 | §10, measured on `legalcmp4`'s 39 prompts: median 18,905 tokens in (policy and schema about 3,000; evidence about 15,000), about 900 out. On 2× T4 reading took 40 s (34%), writing 81 s (66%). Verified answers cited a median 4% of the evidence characters, and 3 of 566 definitions. Of the ~3,000 characters of output JSON, about 1,100 are the answer (quotes and claim text) | nizam/retrieval/assembly.py (budget, definitions), nizam/generation/prompt.py (FINDINGS), nizam/generation/contracts.py (schema keys; a contract change, its own decision), the serving host's prefix cache (docs/09b), FINETUNE-PLAN §1 | **next (D-227): the models are final; it must land before the full training run, because the training data is written against the prompt and output format.** Step 1 is serving-only. |
 | C10 | **Saul-7B: a fair run inside its context** (owner, 30 Nov) | §7.3: Saul-7B wrote noise on prompts of 11k–27k tokens; its window is 4,096 tokens. The same 39 questions are re-assembled under a 4,000-character evidence budget (prompts median about 7,000 tokens), and Saul-7B (with and without the grammar) and the writer answer those same prompts (D-218) | tools/kaggle/small_packet_export.py; §7.5 | **closed (D-223): 0 of 39 with and without the grammar; it reads the evidence now but paraphrases instead of quoting and writes citations. Saul-7B is out** |
 | C11 | **The writer writes citations into claims** (4 of 39 replies refused at T0, §7.4) | a law's title with its year (2), "sub-section (8)" (1), the user's own "section 20" (1); 3 of the 4 where it had to name a law it could not cite by a handle | fine-tuning on clean answers (main fix); then, measured on dev, a yearless short name per law in the manifest and a line in rule 2 about citations in the question (policy /5); never a repair prompt (docs/05) | **fine-tuning planned; the prompt change to measure.** The pilot (D-225, 400 replies) gives it scale: 35 replies refused for a citation. 20 wrote a section, sub-section or Part number, 12 of them on lookup questions ("what does section N say"). 15 wrote a law's title with its year, spread over the open, citizen and professional forms. **Policy /5 built (D-228)** and being measured (`pol5ab`):
   - read one by one, 22 of the 35 repeat a number from the cited item's own words, 9 repeat the question's
     citation, and 4 name a law with its year;
   - /5 adds a LAWS list of yearless names ("the earlier/later" where two laws share a name) and rules for the
     first two cases. |
+| C12 | **The writer's precision: 4-bit, 6-bit or 8-bit** (owner, 1 Dec: "8-bit or 4-bit, whichever suits, if nothing is affected much") | Q4_K_M 19.4 GB, Q6_K 22.0 GB, Q8_0 28.6 GB; writing speed falls with size (decoding reads every weight once per token); the cache is only about 2 GB at 32k, because 16 of 64 layers have attention (D-230) | the serving build (FINETUNE-PLAN §4 quantises the tuned model to the same choice); PRODUCTION-READINESS §8 | **running: `quantcmp` (account 2), the 39 prompts. Rule: 4-bit stays unless 6- or 8-bit verifies clearly more** |
+| C13 | **Training-set coverage**: 0 Urdu or Roman Urdu questions, 0 situations, 0 judgment packets, GB 22 (D-229) | §5.2 of PRODUCTION-READINESS; LIMA and RAFT: the count teaches form, the coverage teaches the cases | `tools/finetune/rewrite_export.py`, `rewrite_import.py` (D-230) | **running: `rewrite1` (account 4), 600 seeds → situation, Urdu, Roman Urdu. Precedent examples wait for the precedent context in the packet** |
+| C14 | **Speculative decoding** | the official GGUF repository ships an MTP head (`mtp-…Q8_0`, 3.2 GB) and a draft model (`dflash-…`, 1.1–2.1 GB) | serving host (docs/09b) | **to measure:** does the pinned llama.cpp use them, and the speed gain with identical output |
+| C15 | **A judge for risk-tagged claims** (A2) | the leading vendors verify support separately (Shepard's Verify); T2's NLI failed on legal text | docs/05 §5 strict tier | **to build after the oracle set exists**; adopted only if its false rejects are ≤ 5% |
+| C16 | **One bounded second retrieval for what the evidence refers to** (A3) | 22 of 35 citation refusals were references to provisions not in the packet (D-228); IRCoT | L3 assembly / orchestrator; never a model tool (D-187) | **to build and measure on dev** |
 
 **Done:**
 - T0's quotation pattern no longer takes possessive apostrophes for quotation marks, and assembly timings no longer
@@ -321,7 +343,12 @@ claim-checking model for now (D-201); prevention first (D-202).
 
 ## 5. The Urdu helper (D-200)
 
-**Recommended: tencent/Hy-MT3-7B** (Apache-2.0, 7.5B, Urdu among its core languages). Not yet run on our data.
+> **Superseded (C1; D-216, D-219):** no Urdu helper by default. Measured on our data, the writer reads an Urdu
+> question about as well as its English meaning on the same evidence, and no translator improved search (§8).
+> Hy-MT3-7B ranked last there and misread *zamanat* (bail). The text below is the 30 Nov recommendation, kept as
+> it was.
+
+**Recommended (30 Nov): tencent/Hy-MT3-7B** (Apache-2.0, 7.5B, Urdu among its core languages). Not yet run on our data.
 
 Vendor figures (Tencent's paper; 33-language FLORES-200 averages, no Urdu-only figure):
 
@@ -645,6 +672,10 @@ retrieval, same cases):
 | 23:09–01:20 | `legalcmp5`: SaulLM-54B alone, schema in the prompt, no grammar (`"grammar": false`); a ```json fence is removed before grading | 2 | Valid: 0 of 39, every reply truncated at 2,000 tokens, prose not JSON (D-221). |
 | 1 Dec, to 02:38 | `pilot3`: Qwen3.8 on the 200 pilot prompts × 2 | 3 | Valid: 400 replies, all ended "stop"; 91 s median. Clean examples for 149 of 200 prompts, then **171 (85.5%)** once three checker defects were fixed (D-225, FINETUNE-PLAN §3.5). |
 | 1 Dec, 05:07–05:48 | `tpusmoke1`: TPU v5e-8, LoRA smoke test of Qwen3.8-27B | main | Ran: model loaded (download 39.5 min), LoRA attached; **failed moving weights to the chips** (`set_data` refused). No step trained. Fixed, re-queued as `tpusmoke2` (D-226). |
+| 1 Dec, from 13:50 | `pol5ab`: policy /5 on 214 prompts (the 39 + the 200 pilot, 25 shared), temperature 0 | 3 | running (D-228) |
+| 1 Dec, from 14:10 | `quantcmp`: Q6_K, Q8_0, UD-Q4_K_M on the 39 prompts | 2 | running (C12, D-230) |
+| 1 Dec, from 14:19 | `rewrite1`: 600 seeds → situation, Urdu, Roman Urdu questions | 4 | queued, then deleted and pushed again per the owner's queue rule; running (C13, D-230) |
+| 1 Dec | `tpusmoke2`: the TPU test with the weight-move fix | main | queued (D-226) |
 | evening | queued jobs on main, 3 and 4 | — | Several jobs sat queued for hours with quota available. Deleting and re-pushing freed some. Kaggle gives no reason for a queued job, and in practice only account 2 ran two GPU jobs at once. |
 
 **Pending (1 Dec):**
@@ -698,6 +729,9 @@ reported before and after, with the time per question on the serving host.
 ## 11. What is still open
 
 - ~~The writer bake-off on our data~~: done (§3, D-222). Qwen3.8-27B kept; Gemma-4-31B the backup.
-- Hy-MT3-7B's Urdu on legal text, with a native reviewer.
+- ~~Hy-MT3-7B's Urdu on legal text~~: no Urdu helper (C1).
+  - Still open: a native reader on the writer's own Urdu answers (C1 b), and on the coverage set's Urdu and Roman
+    Urdu questions (C13).
+- The writer's precision (C12, `quantcmp`); policy /5 (C11, `pol5ab`); the TPU for training (`tpusmoke2`).
 - The fine-tuned writer against its base, tuned 4-bit vs base 4-bit (FINETUNE-PLAN §5).
 - A lawyer-labelled oracle set, the only fair way to measure any claim checker.

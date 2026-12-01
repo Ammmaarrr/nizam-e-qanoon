@@ -144,6 +144,37 @@ packets. This is an estimate; the pilot measures it.
 
   Checker fixes can come later: the stored candidates are re-graded at no GPU cost.
 
+**Measured depth of a training example (pilot3 trimmed, 1 Dec, D-231).** 171 clean examples → **145 trained**:
+- 22 dropped as too long: the cited items, the policy and the reply exceed 8,192 tokens even with every distractor
+  removed;
+- 4 dropped as citing a gold unit;
+- 0 failed the re-grade under today's checks.
+
+Each example is three messages:
+
+| Part | What | Size (p50; p90; max) |
+|---|---|---|
+| system | policy /5 + output schema, identical in every example | 10,717 characters, about **3,450 tokens: 42% of the 8,192 budget** |
+| user | task and scope, manifest, LAWS, evidence items (cited + 30–50% distractors), findings, the question | 10,576 characters (about 3,400 tokens); **8 items** (11; 14), against about 30 in a served packet |
+| assistant | the clean JSON reply | about 860 tokens (1,240; 1,630); **6 claims** (8; 9); quotes 92 characters |
+| whole | — | about 7,800 tokens (8,120; 8,191) |
+
+The 145 replies hold:
+- by block: short_answer 145, rule 204, qualification 104, coverage_limit 54, procedure 31, conflict 10,
+  conditional_application 9;
+- 18 that ask a missing fact.
+
+Two consequences:
+- **C9 matters for training too.** Every token cut from the policy is room for evidence.
+- **The 13% too-long examples are the complex ones.** Dropping them biases the set toward simple answers. Choose:
+  - raise the ceiling to 12,288 tokens (memory, to be checked on the training host); or
+  - cut the policy (C9).
+
+  Decide before the full run.
+
+Note: trimming compiles the prompt with today's compiler (policy /5), while the pilot's replies were written under
+/4. They pass /5's checks, but the full run regenerates under the final policy.
+
 ### 3.6 Lawyer review (people)
 
 200 random examples plus 100 high-risk ones (liberty, deadline, custody, eviction). Acceptance: at least 97% of claims
