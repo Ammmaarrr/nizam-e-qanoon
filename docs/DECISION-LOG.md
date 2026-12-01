@@ -1172,6 +1172,66 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-225 · 2026-12-01 · The pilot: 171 of 200 prompts give a clean example (85.5%) after three checker defects are fixed; the writer's own errors are left to fine-tuning
+Area: L4 checks, fine-tuning (D-202, D-204, D-207, D-211, D-217, D-218; FINETUNE-PLAN decision point 2; register C11) · Status: standing
+- **`pilot3`** (Kaggle account 3, 2× T4, Qwen3.8-27B Q4_K_M, thinking off):
+  - 200 prompts × 2 candidates from `pilot-20261130`; all 400 replies ended with "stop";
+  - the Kaggle copy's messages are identical to the full build's for all 200 prompts;
+  - median 91 s per answer (p90 140 s), 10.2 GPU-hours in all;
+  - prompts median 17,370 tokens (max 27,161), replies median 824 (max 1,811).
+- **Graded by `select_examples.py` (production checks, T2 off):**
+  - 149 of 200 prompts gave a clean example (74.5%), with 70 preference pairs.
+  - Reading the rejections showed that the checks, not the writer, caused most of the loss. Three defects were
+    fixed.
+- **Defect 1, T1_NEGATION on coverage_limit (31 of 52 rejected claims):**
+  - Policy rule: "if those rules are not an item, say the detail is in rules that are not before you
+    (coverage_limit)". T1 rejected that very sentence, because no cited provision says "not".
+  - Fix: in a coverage_limit claim only, a negation of the evidence is set aside: "not before you/me", "not provided
+    in the evidence", "the items before you do not …".
+  - It never reaches across a comma, semicolon, sentence end or another negation. So "No appeal lies against the
+    order, and the items do not list the rules" still fails on its first "No".
+- **Defect 2, T1_PLACE on a place the cited law names:**
+  - Examples: "the High Court for the Islamabad Capital Territory has its principal seat at Islamabad" (Art. 198);
+    "the Chief Ministers of Punjab, Khyber Pakhtunkhwa, Sindh and Balochistan are members"; the Islamabad
+    Healthcare Regulation Act by its own title.
+  - The rule asked only whether the place was the sources' jurisdiction or the packet's territory. Every other T1
+    rule asks whether the source states the word.
+  - Fix: a place named in the cited items' words, labels or headings passes. Any other place is still refused.
+- **Defect 3, the quote locator (8 candidates), each case the law's own words:**
+  - a quote begun mid-sentence starts in lower case where the record's sentence or heading starts in capitals.
+    Fix: the first letter's case is free; every later character still counts;
+  - a soft hyphen (U+00AD) where the page printed "ex-officio". Fix: read as a hyphen;
+  - a word broken at a line's hyphen ("powers-of- attorney"). Fix: the space after a hyphen is dropped on both sides;
+  - the OCR's "l[" for an amendment marker's "1[" (PPC s.419 "l[seven] years"). Fix: ignored, but only where "l"
+    is not part of a word.
+- **Re-graded with the fixes:**
+  - **171 of 200 (85.5%)**, 69 pairs;
+  - by question form: citizen 37/44, lookup 39/44, open 33/44, professional 40/44, punishment 22/24;
+  - all 45 newly clean candidates' newly passing claims were read by the author, and all are correct;
+  - three borderline coverage wordings stay refused: "not stated here", "the provision does not specify",
+    and a coverage claim naming an authority its cited items do not.
+- **The writer's own errors, left to rejection sampling and fine-tuning (no repair prompt, docs/05):**
+  - A quote not in its item (41 candidates): paraphrased or joined (32 quotes), with an ellipsis (11), or under
+    the wrong handle (11).
+  - Citations in claims (35, INV-1, C11):
+    - section, sub-section or Part numbers: 20, of which 12 are on lookup questions;
+    - a law's title with its year: 15.
+  - No verified rule claim (17); a conflict not disclosed (3).
+- **What it means for the full run:**
+  - At 85% yield, the 1,542 packets give about 1,300 examples. The plan estimated 1,500–1,800 from about 2,000.
+  - At about 1.5 GPU-minutes per answer, two candidates per prompt cost about 77 T4-pair hours. That is
+    several accounts' weekly quota.
+  - The lawyer's first 50 (decision point 2) are still to come.
+- Earlier model comparisons are not re-graded. Every model was graded by the same checks, and the fixes only
+  admit correct claims.
+- Where:
+  - code: nizam/generation/t0.py (`_IGNORABLE`, `_view`, `locate`), nizam/generation/t1.py
+    (`_ABSENT_FROM_EVIDENCE`, `check(block_kind, names)`, `apply`);
+  - tests: tests/test_generation_p1.py, tests/test_generation_g1_t1.py;
+  - results: evals/results/pilot3-grade-2026-12-01.json;
+  - docs: docs/FINETUNE-PLAN.md §3.5 and §7, docs/MODEL-EVALUATIONS.md C11 and §9;
+  - data: <CORPUS_ROOT>/finetune/pilot3 (`sft.jsonl`, `dpo.jsonl`, `graded.json`).
+
 ### D-224 · 2026-12-01 · Embeddings: both kept -- Qwen3-Embedding-8B is the best permitted embedder (.770; Urdu .956); bge-m3 the best CPU-sized
 Area: models, retrieval (D-098, D-099, D-213, D-220; register C7) · Status: standing
 - **`slatecmp4`** (Kaggle 2× T4, account 4): the four last-token embedders, tokenised as their model cards do (no

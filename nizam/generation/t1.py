@@ -147,14 +147,32 @@ _NEGATION = re.compile(r"\b(?:not|no|never|nothing|neither|nor|without|cannot|no
 # how a statute excludes: a source's "other than legal remuneration" supports a claim's "is not punished if ..."
 _EXCLUSION = re.compile(r"\b(?:other than|except|excepting|unless|save|saving|exempt\w*|notwithstanding|otherwise than)\b",
                         re.I)
+# D-225 (pilot3: 31 of 52 rejected claims): a coverage_limit claim says what the EVIDENCE does not hold ("the rules
+# that prescribe this are not before you"; the policy asks for exactly that, prompt.py). That negation speaks of the
+# items, not of the law, so no source states it. Only such a negation is set aside, and only in a coverage_limit
+# claim: the clause from the negation to the evidence it names, never across another negation, comma or sentence end
+# ("the law does not allow an appeal, and the rules are not before you" keeps its first "not"), or the evidence as the
+# subject of the negation ("the items before you do not state ...").
+_EVIDENCE = (r"(?:before (?:you|me)|(?:in|among|from|by|within) (?:the |these |any )?(?:\w+ ){0,2}?"
+             r"(?:evidence|items?|material|provisions? (?:given|provided|before you)))")
+_ABSENT_FROM_EVIDENCE = re.compile(
+    r"\b(?:not|no|nothing|none)\b(?:(?!\b(?:not|no|nothing|none)\b)[^.;,]){0,60}?\b" + _EVIDENCE + r"(?!\w)"
+    r"|\b(?:the |these )?(?:\w+ ){0,2}?(?:evidence|items?)(?: (?:before (?:you|me)|provided|given))? (?:do|does|did) not\b",
+    re.I)
 _PLACES = [("punjab", r"punjab"), ("sindh", r"sindh?"), ("kp", r"khyber[\s-]+pakhtunkhwa|\bkpk?\b|n\.?w\.?f\.?p"),
            ("balochistan", r"balochistan|baluchistan"), ("ict", r"islamabad(?:\s+capital\s+territory)?|\bict\b"),
            ("ajk", r"azad\s+(?:jammu\s+(?:and|&)\s+)?kashmir|\bajk\b"), ("gb", r"gilgit[\s-]*baltistan|\bgb\b")]
 
 
-def check(text: str, sources: list[str], jurisdictions: set[str], territory: str | None) -> str | None:
-    """the first T1 reason a claim fails, or None. sources: the cited items' texts; jurisdictions: theirs."""
+def check(text: str, sources: list[str], jurisdictions: set[str], territory: str | None,
+          block_kind: str | None = None, names: str = "") -> str | None:
+    """the first T1 reason a claim fails, or None. sources: the cited items' texts; jurisdictions: theirs.
+    block_kind: a coverage_limit claim's negation of the evidence is not read as a negation of the law (D-225).
+    names: the cited items' record labels and headings. A place the sources' words or names state is theirs to state
+    (D-225, pilot3: "the High Court for the Islamabad Capital Territory has its principal seat at Islamabad", from the
+    Constitution, was refused as naming ICT; so was the Islamabad Healthcare Regulation Act by its own title)."""
     src = "\n".join(sources)
+    negated = _ABSENT_FROM_EVIDENCE.sub(" ", text) if block_kind == "coverage_limit" else text
     held = quantities(src)
     for q in sorted(quantities(text), key=lambda q: (q[0], q[1] or "")):
         if q == (1.0, None):         # "no one", "one of them": English, not a quantity
@@ -166,10 +184,11 @@ def check(text: str, sources: list[str], jurisdictions: set[str], territory: str
         return "T1_MODALITY: the claim states a duty its sources do not"
     if _PERMISSION.search(text) and not _PERMISSION.search(src):
         return "T1_MODALITY: the claim states a permission its sources do not"
-    if _NEGATION.search(text) and not (_NEGATION.search(src) or _EXCLUSION.search(src)):
+    if _NEGATION.search(negated) and not (_NEGATION.search(src) or _EXCLUSION.search(src)):
         return "T1_NEGATION: the claim negates what its sources do not"
     for code, pat in _PLACES:
-        if re.search(pat, text, re.I) and code != territory and code not in jurisdictions:
+        if re.search(pat, text, re.I) and code != territory and code not in jurisdictions \
+                and not re.search(pat, src + "\n" + names, re.I):
             return f"T1_PLACE: the claim names {code}, outside its sources and the packet's scope"
     return None
 
@@ -188,7 +207,8 @@ def apply(rendered: RenderedDraft, packet: EvidencePacket) -> RenderedDraft:
         sources = [packet.item(h).text for h in c.citations]
         why = check(c.text, sources,
                     {str(dict(i.facts).get("jurisdiction")) for i in items if dict(i.facts).get("jurisdiction")},
-                    packet.territory)
+                    packet.territory, c.block_kind,
+                    "\n".join(f"{i.label or ''} {i.heading or ''}" for i in items))
         verdicts.append((c.claim_id, "T1", "reject" if why else "pass", why))
         claims.append(replace(c, status="rejected", reason=why, quotes=()) if why else c)
     return replace(rendered, claims=tuple(claims), verdicts=tuple(verdicts))

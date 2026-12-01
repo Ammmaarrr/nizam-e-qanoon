@@ -1,0 +1,38 @@
+{
+ "run": "pilot3 (Kaggle account 3, 2x T4, llama.cpp f6d944f, Qwen3.8-27B Q4_K_M, thinking off)",
+ "prompts": "pilot-20261130: 200 prompts x 2 candidates (the full build's packets; messages identical to the Kaggle copy for all 200)",
+ "finish": {"stop": 400},
+ "seconds_per_answer": {"median": 90.9, "p90": 139.6, "total_hours": 10.24},
+ "tokens": {"prompt_median": 17370, "prompt_max": 27161, "completion_median": 824, "completion_max": 1811},
+ "graded_before_D225": {
+  "sft_examples": 149, "dpo_pairs": 70, "yield_rate": 0.745,
+  "outcomes": {"VERIFIED": 228, "T0 SUPPORT_INVALID": 56, "VERIFIED_WITH_REJECTED_CLAIM": 52,
+               "T0 FORBIDDEN_CONTENT": 35, "ANSWER_INCOMPLETE_AFTER_VERIFICATION": 28, "VERIFIED_SCOPE_NOT_NAMED": 1},
+  "yield_by_form": {"citizen": "33/44", "lookup": "36/44", "open": "25/44", "professional": "34/44", "punishment": "21/24"}
+ },
+ "graded_after_D225_locator_and_coverage_limit": {"sft_examples": 166, "yield_rate": 0.83},
+ "graded_after_D225": {
+  "sft_examples": 171, "dpo_pairs": 69, "yield_rate": 0.855,
+  "outcomes": {"VERIFIED": 273, "T0 SUPPORT_INVALID": 47, "T0 FORBIDDEN_CONTENT": 35,
+               "ANSWER_INCOMPLETE_AFTER_VERIFICATION": 25, "VERIFIED_WITH_REJECTED_CLAIM": 19, "VERIFIED_SCOPE_NOT_NAMED": 1},
+  "yield_by_form": {"citizen": "37/44", "lookup": "39/44", "open": "33/44", "professional": "40/44", "punishment": "22/24"},
+  "yield_by_jurisdiction": {"fed": "162/191", "punjab": "8/8", "sindh": "1/1"},
+  "newly_clean_candidates_read": "45, every newly passing claim read by the author: all correct"
+ },
+ "checker_defects_found": {
+  "T1_NEGATION on coverage_limit": "31 of 52 rejected claims: 'the rules are not before you', the policy's own instruction",
+  "T1_PLACE on a place the cited law names": "Art. 198's benches, ICT laws by their own titles (federal jurisdiction)",
+  "locator": "8 candidates: first letter's case (quote begun mid-sentence), soft hyphen printed as a hyphen, line-break hyphen, OCR 'l[' marker"
+ },
+ "model_errors_remaining": {
+  "quote not in its item": {"paraphrased or joined": 32, "ellipsis": 11, "wrong handle": 11, "candidates": 41},
+  "forbidden content": {"provision_reference": 20, "law_title_with_year": 15,
+                        "by_form": {"lookup": {"provision_reference": 12, "law_title_with_year": 1},
+                                    "professional": {"provision_reference": 3, "law_title_with_year": 4},
+                                    "punishment": {"provision_reference": 4},
+                                    "open": {"law_title_with_year": 5, "provision_reference": 1},
+                                    "citizen": {"law_title_with_year": 5}}},
+  "incomplete": {"no verified rule claim": 17, "conflict not disclosed": 3, "no verified short_answer": 2, "a qualification failed": 3}
+ },
+ "sft_assistant_chars_median": 3331
+}

@@ -91,12 +91,51 @@ def test_a_negation_needs_a_negation_in_the_source():
     assert t1.check("A person cannot be detained without being told why.", neg, {"fed"}, None) is None
 
 
+PRESCRIBED = ["89. The committee shall have such powers of control over the official assignee as may be prescribed."]
+
+
+@pytest.mark.parametrize("claim", [
+    # D-225: pilot3's coverage_limit claims, each the policy's own "rules that are not before you"
+    "The specific powers of control are detailed in rules that are not before you.",
+    "The details are prescribed by rules, which are not provided in the evidence.",
+    "The specific punishment for this offence is not stated in the provided evidence.",
+    "The items before you do not state the general powers of courts under the Code itself.",
+    "The evidence does not provide a single unified rule for all federal agencies.",
+])
+def test_a_coverage_limit_may_say_what_the_evidence_does_not_hold(claim):
+    assert t1.check(claim, PRESCRIBED, {"fed"}, None, "coverage_limit") is None
+    assert t1.check(claim, PRESCRIBED, {"fed"}, None, "rule").startswith("T1_NEGATION")   # only in coverage_limit
+
+
+@pytest.mark.parametrize("claim", [
+    "The official assignee is not bound by the committee, and the rules are not before you.",
+    "No appeal lies against the order; the rules are not in the evidence.",
+    "No appeal lies against the order, and the items do not list the rules.",
+])
+def test_a_coverage_limit_still_may_not_negate_the_law(claim):
+    # the law's own negation stays checked: across a comma, a semicolon, or a negation that is not of the evidence
+    assert t1.check(claim, PRESCRIBED, {"fed"}, None, "coverage_limit").startswith("T1_NEGATION")
+
+
 def test_a_place_the_sources_and_scope_do_not_hold_is_refused():
     src = ["The landlord shall not evict the tenant except by an order of the Rent Controller."]
     assert t1.check("In Sindh, the landlord cannot evict without an order.", src, {"punjab"}, "punjab") \
         .startswith("T1_PLACE")
     assert t1.check("In Punjab, the landlord cannot evict without an order.", src, {"punjab"}, "punjab") is None
     assert t1.check("In Punjab, the landlord cannot evict without an order.", src, {"fed"}, "punjab") is None
+
+
+def test_a_place_the_cited_law_itself_names_may_be_stated():
+    # D-225, pilot3: federal law that names a place is the place's to state
+    art = ["(1) The High Court for the Islamabad Capital Territory shall have its principal seat at Islamabad."]
+    assert t1.check("The High Court for the Islamabad Capital Territory sits at Islamabad.", art, {"fed"}, None) is None
+    act = ["The Authority shall maintain a register of all healthcare establishments."]
+    claim = "Under the Islamabad Healthcare Regulation Act, the Authority shall maintain a register."
+    assert t1.check(claim, act, {"fed"}, None).startswith("T1_PLACE")
+    assert t1.check(claim, act, {"fed"}, None, names="Islamabad Healthcare Regulation Act, 2018, s. 11") is None
+    # a place neither the words nor the names state is still refused
+    assert t1.check("In Sindh, the Authority shall maintain a register.", act, {"fed"}, None,
+                    names="Islamabad Healthcare Regulation Act, 2018, s. 11").startswith("T1_PLACE")
 
 
 def test_apply_rejects_only_the_failing_claim_and_records_every_verdict():

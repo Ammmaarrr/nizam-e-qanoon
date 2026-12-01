@@ -109,7 +109,10 @@ def forbidden(text: str, about_a_judgment: bool = False) -> str | None:
 
 # D-204: the printed record carries amendment markers ("sub-section 2[(3)]", "1[...]") and curly quotation marks around
 # defined terms; a model copying the law's words rightly leaves them out. They are ignored on both sides when locating.
-_IGNORABLE = re.compile(r"\d{1,2}\[|[\[\]*“”‘’\"']")
+# D-225 (pilot3): the OCR also reads a marker's "1[" as "l[" (PPC s.419 "may extend to l[seven] years"), and the
+# record keeps zero-width spaces, which no reader sees, and soft hyphens where the page printed a hyphen
+# ("the Chairman, ex­officio" is printed "ex-officio"): a soft hyphen reads as a hyphen.
+_IGNORABLE = re.compile(r"\d{1,2}\[|(?<!\w)l\[|[\[\]*“”‘’\"'​]")
 # D-217: the record prints a clause's lead-in dash as "___", "—" or "⸻" ("unless___\n (a) such nomination"); a model
 # copying the words writes "unless (a) such nomination". A dash run reads as a space on both sides.
 _DASH_RUN = re.compile(r"_{2,}|[—–⸻]+")
@@ -126,8 +129,11 @@ def _view(s: str) -> tuple[str, list[int]]:
             i = m.end()
             continue
         d = _DASH_RUN.match(s, i)
-        ch = " " if d else s[i]
+        ch = " " if d else "-" if s[i] == "­" else s[i]
         if ch.isspace():
+            if out and out[-1] == "-" and not d:        # D-225: a word broken at a line's hyphen ("powers-of- attorney")
+                i += 1
+                continue
             if out and out[-1] != " ":
                 out.append(" ")
                 pos.append(i)
@@ -142,13 +148,17 @@ def _view(s: str) -> tuple[str, list[int]]:
 def locate(quote: str, text: str) -> tuple[int, int] | None:
     """where the quoted words stand in the item's text: the same words, in order, any whitespace between them;
     amendment markers and quotation marks ignored on both sides (D-204). None when the item does not hold them.
-    Case and other punctuation count. The span returned is in the record's own text."""
+    Case and other punctuation count, except the quote's first letter: a quote begun mid-sentence starts in lower
+    case where the record's sentence or heading starts in capitals, and the reverse (D-225). The span returned is in
+    the record's own text."""
     q, _ = _view(quote or "")
     q = q.strip()
     if not q:
         return None
     t, pos = _view(text)
     i = t.find(q)
+    if i < 0 and q[0].isalpha():
+        i = t.find(q[0].swapcase() + q[1:])
     if i < 0:
         return None
     return pos[i], pos[i + len(q) - 1] + 1

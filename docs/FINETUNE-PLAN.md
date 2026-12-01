@@ -124,6 +124,18 @@ It stays opt-in (`--t2`); faithfulness rests on the checks above and the lawyer 
 **Expected yield:** the smoke runs verified 8 of 9 under policy /4, so about 1,500–1,800 examples from about 2,000
 packets. This is an estimate; the pilot measures it.
 
+**Measured (pilot3, D-225):** 200 prompts × 2 candidates.
+- Yield: **171 of 200 prompts (85.5%)** gave a clean example, with 69 preference pairs. Before three checker
+  defects were fixed it was 149 (74.5%).
+- By question form: citizen 37/44, lookup 39/44, open 33/44, professional 40/44, punishment 22/24.
+- The writer's own failures are left to selection and training:
+  - a quote not in its item (41 candidates);
+  - a citation written into a claim (35): section numbers mostly on lookup questions, and a law's title with its
+    year;
+  - no verified rule claim (17).
+- At this yield, the 1,542 packets give about 1,300 examples.
+- Cost: about 91 s per answer on 2× T4, so about 77 T4-pair hours for two candidates per prompt.
+
 ### 3.6 Lawyer review (people)
 
 200 random examples plus 100 high-risk ones (liberty, deadline, custody, eviction). Acceptance: at least 97% of claims
@@ -193,7 +205,8 @@ generating with plain PyTorch on XLA recompiles per length.
 1. **TPU smoke test (D-208):** loss finite and falling, and seconds per step. Pass: train on the TPU. Fail: 4-bit
    QLoRA on Colab Pro's A100 (D-210), after its measuring run gives the exact compute units.
 2. **Pilot:** 200 prompts → yield, failure classes, and the lawyer's first 50. Adjust the policy and checks before
-   scaling.
+   scaling. *As built (D-225):* yield and failure classes are measured (85.5% after three checker fixes, §3.5). The
+   lawyer's first 50 from `pilot3/sft.jsonl` are still to come.
 3. **Full data:** about 2,000 prompts → about 1,700 examples → lawyer review (§3.6).
 4. **Train → evaluate (§5) → ship or not.**
 5. **Optional DPO round** on the saved pairs, only if §5 shows the SFT model still makes a measurable class of

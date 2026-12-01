@@ -38,7 +38,7 @@ Each row is a change the evidence calls for, kept here until it is applied. When
 | C7 | Embeddings and rerankers: keep or replace Qwen3-Embedding-8B, bge-m3 and Qwen3-Reranker-8B | `slatecmp3` (§1, §2, D-220): **rerankers done**: ours .832, bge-reranker-v2-gemma .822 (2.5B; Roman Urdu .507 against .867; licence to check), Qwen3-4B .782, mxbai .685. **Embeddings** (`slatecmp4`, D-224): Qwen3-Embedding-8B .770 (Urdu .956, Roman Urdu .860), Linq .754 (non-commercial), e5-mistral .686, gte-Qwen2 .667, arctic .658, bge-m3 .647; CPU-sized on the CPU slate: bge-m3 .555 best | — | **decided: keep all three (Qwen3-Embedding-8B, bge-m3, Qwen3-Reranker-8B); bge-v2-gemma and arctic-l-v2 noted** |
 | C9 | **Cut the writer's tokens, in and out, without losing an answer** (owner, 30 Nov). Steps, each kept only if dev shows no loss (verified answers, necessary units kept, the gate unchanged), as D-180 did for the reranker: (1) cache the fixed policy and schema prefix on the serving host; (2) send a definition only when its term appears in a governing provision or the question; (3) a smaller evidence budget (50,000 → about 25,000 characters; `NIZAM_EVIDENCE_CHARS`), measured; (4) drop what the model cannot use from FINDINGS (the `omitted` and `continued_definitions` lists of provision ids); (5) a shorter output: shorter schema keys, no repeated scaffolding, and a fine-tuned writer trained to be brief. The full plan is in §10 | §10, measured on `legalcmp4`'s 39 prompts: median 18,905 tokens in (policy and schema about 3,000; evidence about 15,000), about 900 out. On 2× T4 reading took 40 s (34%), writing 81 s (66%). Verified answers cited a median 4% of the evidence characters, and 3 of 566 definitions. Of the ~3,000 characters of output JSON, about 1,100 are the answer (quotes and claim text) | nizam/retrieval/assembly.py (budget, definitions), nizam/generation/prompt.py (FINDINGS), nizam/generation/contracts.py (schema keys; a contract change, its own decision), the serving host's prefix cache (docs/09b), FINETUNE-PLAN §1 | **planned: after the models are final (C4, C6, C7)** |
 | C10 | **Saul-7B: a fair run inside its context** (owner, 30 Nov) | §7.3: Saul-7B wrote noise on prompts of 11k–27k tokens; its window is 4,096 tokens. The same 39 questions are re-assembled under a 4,000-character evidence budget (prompts median about 7,000 tokens), and Saul-7B (with and without the grammar) and the writer answer those same prompts (D-218) | tools/kaggle/small_packet_export.py; §7.5 | **closed (D-223): 0 of 39 with and without the grammar; it reads the evidence now but paraphrases instead of quoting and writes citations. Saul-7B is out** |
-| C11 | **The writer writes citations into claims** (4 of 39 replies refused at T0, §7.4) | a law's title with its year (2), "sub-section (8)" (1), the user's own "section 20" (1); 3 of the 4 where it had to name a law it could not cite by a handle | fine-tuning on clean answers (main fix); then, measured on dev, a yearless short name per law in the manifest and a line in rule 2 about citations in the question (policy /5); never a repair prompt (docs/05) | **fine-tuning planned; the prompt change to measure** |
+| C11 | **The writer writes citations into claims** (4 of 39 replies refused at T0, §7.4) | a law's title with its year (2), "sub-section (8)" (1), the user's own "section 20" (1); 3 of the 4 where it had to name a law it could not cite by a handle | fine-tuning on clean answers (main fix); then, measured on dev, a yearless short name per law in the manifest and a line in rule 2 about citations in the question (policy /5); never a repair prompt (docs/05) | **fine-tuning planned; the prompt change to measure.** The pilot (D-225, 400 replies) gives it scale: 35 replies refused for a citation. 20 wrote a section, sub-section or Part number, 12 of them on lookup questions ("what does section N say"). 15 wrote a law's title with its year, spread over the open, citizen and professional forms |
 
 **Done:**
 - T0's quotation pattern no longer takes possessive apostrophes for quotation marks, and assembly timings no longer
@@ -635,16 +635,14 @@ retrieval, same cases):
 | 23:00–00:15 | `urdutr`: the same 12 cases asked in a faithful English translation, same packets | main | Valid: 10 of 12 verified, 9 clean (§8.1, D-219). |
 | to 23:05 | `legalcmp4`: Qwen3.8, Saul-7B, SaulLM-54B on the 39 prompts | 2 | Valid for Qwen (33/39) and Saul-7B (0/39). SaulLM-54B: llama.cpp could not build the schema grammar for its GGUF ("token pieces do not match the text"), all 39 HTTP 400. |
 | 23:09–01:20 | `legalcmp5`: SaulLM-54B alone, schema in the prompt, no grammar (`"grammar": false`); a ```json fence is removed before grading | 2 | Valid: 0 of 39, every reply truncated at 2,000 tokens, prose not JSON (D-221). |
+| 1 Dec, to 02:38 | `pilot3`: Qwen3.8 on the 200 pilot prompts × 2 | 3 | Valid: 400 replies, all ended "stop"; 91 s median. Clean examples for 149 of 200 prompts, then **171 (85.5%)** once three checker defects were fixed (D-225, FINETUNE-PLAN §3.5). |
 | evening | queued jobs on main, 3 and 4 | — | Several jobs sat queued for hours with quota available. Deleting and re-pushing freed some. Kaggle gives no reason for a queued job, and in practice only account 2 ran two GPU jobs at once. |
 
-**Pending:**
-- `writercmp3`: Gemma-4-31B, Qwen3.6-27B, Mistral-24B on the 39 prompts;
-- `legalcmp4`: Qwen3.8, Saul-7B, SaulLM-54B on the 39 prompts;
-- `translatecmp2` (running);
-- `slatecmp2`: embeddings and rerankers;
-- `pilot2`;
-- the TPU test;
-- the claim-checker comparison (laptop).
+**Pending (1 Dec):**
+- the TPU test (`tpusmoke1`, main), still queued;
+- the lawyer's first 50 pilot examples.
+
+The pilot is `pilot3`. `pilot1` and `pilot2` were deleted while queued.
 
 ## 10. Token budget plan (C9, to do after the models are final)
 

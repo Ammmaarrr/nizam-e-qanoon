@@ -45,7 +45,22 @@ def test_a_quote_is_located_across_line_breaks_and_spacing_but_not_across_words(
     text = "shall be punished with\nimprisonment of either   description"
     assert t0.locate("punished with imprisonment of either description", text) == (9, len(text))
     assert t0.locate("punished with rigorous imprisonment", text) is None
-    assert t0.locate("Punished with", text) is None                          # case counts
+    assert t0.locate("punished With", text) is None                          # case counts after the first letter
+
+
+def test_the_first_letters_case_soft_hyphens_and_broken_words_do_not_hide_a_faithful_quote():
+    # D-225, from pilot3: each of these quotes is the law's words, refused by the locator alone
+    land = "75. Security for Payment of land-revenue (1) The land-revenue for the time being assessed"
+    a, z = t0.locate("the land-revenue for the time being assessed", land)
+    assert land[a:z] == "The land-revenue for the time being assessed"            # the record's own slice
+    assert t0.locate("Powers and functions of the Authority", "2B. powers and functions of the Authority") is not None
+    assert t0.locate("the Chairman, ex-officio", "the Chairman, ex­officio;") is not None
+    assert t0.locate("general powers-of-attorney from", "general powers-of- attorney from") is not None
+    ppc = "shall be punished with imprisonment of either description for a term which may extend to l[seven] years"
+    assert t0.locate("a term which may extend to seven years", ppc) is not None
+    assert t0.locate("a term which may extend to five years", ppc) is None       # the words still count
+    assert t0.locate("powers of attorney", "general powers-of- attorney") is None  # a hyphen is still a hyphen
+    assert t0.locate("fal powers", "fall[ powers") is None                       # "l[" only as a marker, never in a word
 
 
 def test_amendment_markers_and_quotation_marks_in_the_record_do_not_hide_a_faithful_quote():
