@@ -144,7 +144,49 @@ def test_the_policy_states_the_drafting_rules_and_quote_first():
     for rule in ("may extend to", "not less than", "Provided that", "notwithstanding", "includes", "shall be deemed",
                  "as may be prescribed", "previous sanction", "within N days", "Quote first", "not evidence"):
         assert rule in POLICY, rule
-    assert compile_prompt(_req()).policy_version == "nizam.policy/4"
+    assert compile_prompt(_req()).policy_version == "nizam.policy/5"
     for lesson in ("with its year", "ONLY for items of kind", "At most 8 claims",          # D-204, the smoke test's
-                   "under another's handle"):                                             # D-205
+                   "under another's handle",                                              # D-205
+                   "as LAWS names it", "citation the QUESTION gives", "an item's words give"):  # D-228
         assert lesson in POLICY, lesson
+
+
+@pytest.mark.parametrize("title, name", [
+    ("Patents Ordinance, 2000", "the Patents Ordinance"),
+    ("The Income-Tax Ordinance, 1979", "the Income-Tax Ordinance"),
+    ("Pakistan Penal Code (XLV of 1860)", "the Pakistan Penal Code"),
+    ("The SALES TAX RULES, 2006 Updated Upto", "the Sales Tax Rules"),
+    ("S.R.O. 296 (I)-2017 - The Public Offering Regulations, 2017", "the Public Offering Regulations"),
+    ("SRO 89 (I)/2017 (Insurance Rules, 2017)", "the Insurance Rules"),
+    ("Constitution of the Islamic Republic of Pakistan", "the Constitution of the Islamic Republic of Pakistan"),
+    # a title that still cites once its year is gone gives no name: the model writes "this law"
+    ("SRO 1300 (I)/2018-Notification under section 66 of the Companies Act, 2017 – Issue of securities", None),
+])
+def test_a_law_is_named_without_its_year_number_or_sro(title, name):
+    from nizam.generation.prompt import law_name
+    assert law_name(title) == name
+    assert name is None or t0.forbidden(name) is None
+
+
+def _law_item(key, title, year, iid):
+    return PacketItem(kind="provision", role="governing", key=key, label=f"{title}, s. 1", text="Some words of law.",
+                      unit_id="u" + key, version_ids=("v",), node_ids=(key,),
+                      facts=(("title", title), ("year", year), ("instrument_id", iid)))
+
+
+def test_laws_names_each_law_once_and_tells_two_of_one_name_apart():
+    from nizam.generation.prompt import laws_block
+    items = (_law_item("a", "The Income-Tax Ordinance, 1979", 1979, "i79"),
+             _law_item("b", "Income Tax Ordinance, 2001", 2001, "i01"),
+             _law_item("c", "The Income-Tax Ordinance, 1979", 1979, "i79"),
+             _law_item("d", "Finance Act, 2019", 2019, "f19"), _law_item("e", "Finance Act, 2021", 2021, "f21"),
+             _law_item("f", "Finance Act, 2024", 2024, "f24"), _law_item("g", "General Clauses Act, 1897", 1897, "g"))
+    p = EvidencePacket(question="q?", as_of=date(2026, 12, 1), territory=None, jurisdictions=("fed",), items=items)
+    lines = laws_block(p)
+    assert lines[0] == '"the earlier Income-Tax Ordinance": E1, E3'
+    assert lines[1] == '"the later Income Tax Ordinance": E2'
+    assert lines[2].startswith('"the Finance Act" (3 laws share this name') and lines[2].endswith(": E4; E5; E6")
+    assert lines[3] == '"the General Clauses Act": E7'
+    assert all(t0.forbidden(x.split('"')[1]) is None for x in lines)
+    user = compile_prompt(_req(p)).messages[1]["content"]
+    assert "LAWS (the only names a claim may give a law" in user and lines[0] in user

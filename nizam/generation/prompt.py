@@ -17,7 +17,8 @@ from dataclasses import dataclass, replace
 from nizam.generation.contracts import GenerationRequest, output_schema
 from nizam.generation.packet import EvidencePacket
 
-POLICY_VERSION = "nizam.policy/4"      # /2 D-202 quote first, rules, example; /3 D-204 and /4 D-205: smoke lessons
+POLICY_VERSION = "nizam.policy/5"      # /2 D-202 quote first, rules, example; /3 D-204 and /4 D-205: smoke lessons;
+#                                        /5 D-228: LAWS names, citations from the question and from an item's words
 
 POLICY = """You write legal information about Pakistani law from evidence you are given. You do not give legal advice.
 
@@ -34,8 +35,9 @@ Rules for every claim:
 1. Each claim is one short proposition, supported by the handles (E1..En) of the items that state it. Use only the
    handles you were given. A claim that no item supports must not be written.
 2. Never write a citation: no section, article, rule, clause or paragraph number; no Act, Ordinance or Code title with
-   its year; no case name or number; no law report reference; no URL; no date. Refer to the law in words ("this
-   provision", "the Penal Code") and let the handle carry the citation. The system renders citations from records.
+   its year; no case name or number; no law report reference; no URL; no date. Name a law only as LAWS names it,
+   exactly as written there, and a provision as "this provision" or by what it does; the handle carries the
+   citation. The system renders citations from records.
 3. Never quote. If the exact words matter, add a span {start, end} to the support, and the system will print those
    words from the record.
 4. Never call a judgment binding, persuasive, controlling, overruled, followed or good law. The system states a
@@ -57,9 +59,16 @@ copied character for character from that item, in order), and only then write th
 checks that the quoted words are in that item: a quote that is not there rejects your whole reply. Every number, every
 "shall" or "may", every "not" in your claim must be in the words you quoted.
 
-Four mistakes the system refuses (seen in testing):
-- Naming a law with its year in a claim ("the Sindh Hindus Marriage Act, 2016"). Write "this Act" or "the Act":
-  the system prints the law's name from its record. The whole reply is refused for one such claim.
+Mistakes the system refuses (seen in testing); one such claim refuses the whole reply:
+- Naming a law with its year ("the Sindh Hindus Marriage Act, 2016"). Use the name LAWS gives ("the Sindh Hindus
+  Marriage Act"), or "this Act". Where two laws share a name, LAWS calls them "the earlier" and "the later".
+- Repeating a citation the QUESTION gives ("What does section 20 of the Patents Ordinance, 2000 provide?"). Answer
+  with "this provision" and the LAWS name: "This provision of the Patents Ordinance states ...".
+- Repeating a number that an item's words give for another provision or law ("subject to sub-section (2)", "sections
+  123 and 124 of the Evidence Act, 1872", "Chapter XVI", "Schedule I", "the Companies Act, 2017"). Write "another
+  sub-section of this provision", "the provisions of the Evidence Act it names", "the chapter it names", "the
+  Companies Act", and put those words in the quote: the system prints the quote from the record, so the reader
+  still sees the numbers.
 - Using an interpretation block for a statute's own words. interpretation is ONLY for items of kind
   judgment_paragraph. A statutory definition ("means", "includes") is a rule claim with role "definition".
 - Writing too much. At most 8 claims in all, each one sentence. Keep within the token budget.
@@ -157,6 +166,72 @@ def _model_coverage(coverage: dict | None) -> dict:
             if isinstance(v, (str, int, float, bool, list)) and not k.endswith("_ms")}
 
 
+# D-228 (C11): in the pilot (D-225), 35 of 400 replies were refused for a citation in a claim, 15 of them a law's title
+# with its year. The model had only the record's labels ("Patents Ordinance, 2000, s. 76") to name a law by, and where
+# two laws share a name (the Income-Tax Ordinances of 1979 and 2001) only the year told them apart. LAWS gives each law
+# in the packet a name it may write: the title without its year, its number or a portal note; "the earlier" and "the
+# later" where two share a name; a shared name is said so when three or more do.
+_YEAR_TAIL = re.compile(r"[\s,]*\(?\b(?:1[6-9]|20)\d\d\b.*$")
+_NUMBER = re.compile(r"\(\s*(?:[IVXLC]+|\d+)\s+of\s+\d{4}\s*\)|\bNo\.?\s*[\w-]+\s+of\s+\d{4}\b", re.I)
+# a regulator's title opens with its SRO number ("S.R.O. 296 (I)-2017 - The Public Offering Regulations, 2017")
+_SRO_HEAD = re.compile(r"^\s*S\.?\s*R\.?\s*O\.?\s*\d+\s*\(\s*I\s*\)\s*[-/]?\s*(?:\d{4})?\s*[-–—.]*\s*"
+                       r"(?:Notification\s+(?:of|on|to|for)\s+)?\(?", re.I)
+
+
+def law_name(title: str) -> str | None:
+    """the law's title as a claim may write it ("Patents Ordinance, 2000" -> "the Patents Ordinance"), or None when
+    no such name is left or it would still break INV-1"""
+    from nizam.generation import t0                      # same layer; imported here to keep t0 free of prompt
+    t = " ".join(_NUMBER.sub(" ", _SRO_HEAD.sub("", clean(title or ""))).split())
+    t = re.sub(r"^(the\s+)+", "", t, flags=re.I)
+    t = _YEAR_TAIL.sub("", t).strip(" ,.;:-")
+    letters = [c for c in t if c.isalpha()]
+    if letters and sum(c.isupper() for c in letters) / len(letters) > 0.8:          # "SALES TAX RULES" -> title case
+        t = " ".join(w if re.fullmatch(r"\(?[IVXLC]+\)?|\([A-Z]{2,8}\)", w) else w.capitalize() for w in t.split())
+        t = re.sub(r"\b(Of|And|For|The|In|On|To|By)\b", lambda m: m.group(1).lower(), t)
+    if len(t) < 4 or not letters:
+        return None
+    t = "the " + t
+    return None if t0.forbidden(t) else t
+
+
+def _same(name: str) -> str:
+    return re.sub(r"[^a-z]", "", name.lower())
+
+
+def laws_block(packet: EvidencePacket) -> list[str]:
+    """one line per law in the packet: the name a claim may write, then the handles of its items"""
+    laws: dict[str, dict] = {}
+    for h, it in zip(packet.handles, packet.items):
+        f = dict(it.facts)
+        title = f.get("title")
+        if it.kind != "provision" or not title:
+            continue
+        key = str(f.get("instrument_id") or title)
+        laws.setdefault(key, dict(name=law_name(str(title)), year=f.get("year"), handles=[]))["handles"].append(h)
+    groups: dict[str, list[dict]] = {}
+    for law in laws.values():
+        if law["name"]:
+            groups.setdefault(_same(law["name"]), []).append(law)
+    lines = []
+    for group in groups.values():
+        years = [g["year"] for g in group]
+        if len(group) == 2 and all(isinstance(y, int) for y in years) and years[0] != years[1]:
+            for word, g in zip(("earlier", "later"), sorted(group, key=lambda g: g["year"])):
+                lines.append((g["handles"][0], f'"the {word} {g["name"][4:]}": ' + ", ".join(g["handles"])))
+        elif len(group) > 1:
+            group = sorted(group, key=lambda g: int(g["handles"][0][1:]))
+            lines.append((group[0]["handles"][0], f'"{group[0]["name"]}" ({len(group)} laws share this name, one per '
+                                                  'group of handles: name them together, or each by what it does): '
+                          + "; ".join(", ".join(g["handles"]) for g in group)))
+        else:
+            lines.append((group[0]["handles"][0], f'"{group[0]["name"]}": ' + ", ".join(group[0]["handles"])))
+    nameless = [h for law in laws.values() if not law["name"] for h in law["handles"]]
+    if nameless:
+        lines.append((nameless[0], '"this law" (no name to write): ' + ", ".join(nameless)))
+    return [line for _, line in sorted(lines, key=lambda x: int(x[0][1:]))]
+
+
 def _nonce(packet: EvidencePacket) -> str:
     # the packet's digest (INV-3) keeps everything it holds; the delimiter is derived from what the prompt shows
     return hashlib.sha256(("delimiter:" + replace(packet, coverage=_model_coverage(packet.coverage)).digest())
@@ -167,7 +242,8 @@ def compile_prompt(req: GenerationRequest) -> PromptArtifact:
     p = req.packet
     nonce = _nonce(p)
     open_, close = f"<<DATA {nonce}", f"<<END {nonce}"
-    every_text = [p.question] + [x for it in p.items for x in (it.text, it.label, it.heading or "", *it.notes)]
+    laws = laws_block(p)
+    every_text = [p.question, *laws] + [x for it in p.items for x in (it.text, it.label, it.heading or "", *it.notes)]
     if any(nonce in (t or "") for t in every_text):
         raise ValueError("packet text contains the prompt delimiter")
     scope = dict(as_of=p.as_of.isoformat(), territory=p.territory or "all places held",
@@ -191,6 +267,8 @@ def compile_prompt(req: GenerationRequest) -> PromptArtifact:
     user = "\n\n".join([
         f"TASK: {req.task}\nSCOPE: {json.dumps(scope, sort_keys=True, ensure_ascii=False)}",
         "EVIDENCE MANIFEST:\n" + "\n".join(manifest),
+        "LAWS (the only names a claim may give a law; never add a year or a number):\n" + "\n".join(
+            laws or ["(no law named)"]),
         "EVIDENCE:\n" + "\n\n".join(bodies),
         f"FINDINGS: {json.dumps(findings, sort_keys=True, ensure_ascii=False, default=str)}",
         f"QUESTION:\n{open_} QUESTION>>\n{clean(p.question)}\n{close} QUESTION>>",

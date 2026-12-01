@@ -1172,6 +1172,51 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-228 · 2026-12-01 · Policy /5: a LAWS list names each law without its year, and the policy covers citations from the question and from an item's own words (C11; measuring)
+Area: L4 prompt (docs/05 §4.1; D-202, D-205, D-225, D-227; register C11) · Status: proposed, A/B running
+- **The 35 pilot replies refused for a citation (D-225), read one by one:**
+  - **22 repeated a number that the cited item's own words give for another provision or law:** "sections 123
+    and 124 of the Evidence Act, 1872", "subject to sub-section (2)", "Chapter XVI", "Schedule I", "the Companies
+    Act, 2017".
+  - **9 repeated a citation the question gave:** "What does section 20 …", "the Stamp Act, 1899".
+  - **4 named a law from the evidence with its year.** In two of them two laws share a name (the Income-Tax
+    Ordinances of 1979 and 2001), so the year was the only way to tell them apart.
+
+  The policy said only "never write a citation". The model had the record's labels ("Patents Ordinance, 2000,
+  s. 76") and nothing else to name a law by.
+- **Policy /5** (`nizam/generation/prompt.py`):
+  - **LAWS block** after the manifest. Each law in the packet gets one line: the name a claim may write, then its
+    handles. The name (`law_name`) is the record's title without its year, its "(XLV of 1860)" number, a regulator's
+    leading SRO number or a portal note.
+    - An all-capital title is put in title case.
+    - Two laws of one name become "the earlier …" and "the later …".
+    - Three or more share one line, with an instruction to name them together or each by what it does.
+    - A name that would still break INV-1 is withheld, and the item's law is "this law".
+    - Over the 3,290 titles in the training packets, 23 get no name. All are SRO or notification titles that cite
+      inside themselves.
+  - **Rule 2:** a law is named only as LAWS names it.
+  - **Two new "mistakes the system refuses":**
+    - repeating a citation the question gives;
+    - repeating a number an item's words give. The claim says "the provisions of the Evidence Act it names" and
+      puts those words in its quote, which the renderer prints from the record, so the reader still sees them.
+  - The law names are covered by the delimiter check like every other data run.
+- **INV-1 is unchanged.** The names are data from records, and each is checked against T0's rules before it is
+  shown. T0 still refuses any citation the model writes.
+- **Measurement (A/B, `pol5ab`, account 3, running):**
+  - prompts: the 39 comparison prompts plus the 200 pilot prompts, 214 distinct;
+  - recompiled by `tools/kaggle/policy_ab_export.py`, which proves each user message differs from the stored one
+    only by the LAWS block. Two other differences are set aside: the delimiter nonce, and the assembly timings,
+    which D-216 removed after these prompts were built;
+  - one reply per prompt at temperature 0, against the /4 replies at temperature 0.
+  - **Baseline /4, graded with today's checks:** 39 set 35 verified, 32 clean, 4 citation refusals; pilot k=0 from
+    `pilot3/graded.json`.
+  - **Adopt if** citation refusals fall, verified and clean do not fall, and no other refusal class grows.
+    Otherwise /4 returns.
+- **Found on the way:** every built training prompt (`finetune/v1`, built on 30 Nov) still carries the assembly
+  timings in FINDINGS. The full run recompiles every prompt, so they go then.
+- Where: nizam/generation/prompt.py (`law_name`, `laws_block`, POLICY); tests/test_generation_p1.py;
+  tools/kaggle/policy_ab_export.py; Kaggle dataset nizam-pol5-20261201 (private, account 3).
+
 ### D-227 · 2026-12-01 · The full training run takes all 2,540 packets × 2, after the prompt is final; D-225's projection corrected
 Area: L4 fine-tuning (D-207, D-209, D-211, D-225; register C9, C11) · Status: standing
 - **Correction to D-225:** its projection used 1,542 packets, a count taken while the build was still running
