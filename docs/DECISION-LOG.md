@@ -1172,6 +1172,64 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-242 · 2026-12-02 · Hand-read repairs: the lane, margin notes as headings, faded words marked, missing pages declared; the corpus frozen while a test runs
+Area: L1 corpus (released-law repair; D-076, D-080, D-240, D-241) · Status: standing
+- **The lane** (`tools/evidence/ocr-garble-2026-12-02/`):
+  1. Read every page from its render. Write the whole law as `read-DOC.unpinned.txt` (every printed line; furniture
+     in the page note).
+  2. `pinread` (lines pinned to blocks by word alignment) → `pagewrite` → `specover` → `blockfix`.
+  3. `proto.py`: the worker's own dry run with the readings in memory. It must build the printed sections, with S7 0.
+  4. `repair_doc.sh`:
+     - hold;
+     - retire the law's older patches (`retire_before.py`: the reading re-states every page and its set-asides, and an
+       older patch on a re-read block makes the replay fail "matched 0 blocks");
+     - record and replay with an approved release change naming the owner ruling;
+     - adjudicate;
+     - run the verifier chain;
+     - for a law the text-quality verifier does not read, a guarded lift row, as
+       `hold-6548-7585-2026-11-12.sql`.
+
+     It stops loudly if the law is not released at the end (owner: keep them released).
+  5. `after_repair.sh`, once per batch: post-replay sequence, links, judgment relink and privacy, facets and heading
+     census, golden rebuild, GPU top-up, audit.
+- **Margin notes are read as the heading of their section, word for word** ("1. Short title, extent and
+  commencement.—(1) …"), the form the Pakistan Code consolidated texts print them in.
+  - Each page note says so.
+  - A margin note that repeats a defined term beside a definition is set aside, and so is a margin citation
+    ("West Pakistan Ordinance I of 1955").
+  - D-080's reviewed margin rules need per-section data and an owner citation, which does not scale to dozens of
+    Gazette laws. They remain for laws whose notes must stay marginal.
+- **The Gazette issue's own "PART I / Acts, Ordinances, President's Orders and Regulations" is set aside** as the
+  Gazette's division, not the law's (as D-076). In 5286 it had opened a Part I over the whole Ordinance.
+- **Unnumbered group headings that a block shares with a section's text** ("POWERS AND FUNCTIONARIES",
+  "MISCELLANEOUS") are set aside and named in the page note, so they never run on as a section's last words. They
+  are not citable units.
+- **Faded or lost words are marked `[…]` and never guessed** (owner, 2 Dec: "read it yourself; if not, record it
+  like that"). Sindh Child Marriages Restraint Rules: rr.19(5), 20(1) and 40(e). Each gap is listed in
+  `docs/text-quality/repair-status.csv`.
+- **A page missing from the source is declared, not bridged.**
+  - The West Pakistan General Clauses Act 1956 copy lacks Gazette page 561: ss.3–4 and the head of s.5.
+  - The last lines of s.5 on p.562 are set aside so that they do not join s.2(70).
+  - A dated refetch and a `source_incompleteness` declaration follow, as for document 1121.
+- **Done:**
+
+  | Doc | Law | Sections before → after |
+  |---|---|---|
+  | 4611 | Sindh Child Marriages Restraint Rules 2016 | 31 → 44 (page 5 a mirrored scan) |
+  | 5286 | Removal from Service (Special Powers) Ordinance 2000 | 12 → 16 |
+  | 7811 | West Pakistan Board of Revenue Act 1957 | 5 → 11 |
+  | 8538 | West Pakistan General Clauses Act 1956 | 13 → 26 (3 lost with the missing page) |
+
+  Each is released again and verified (character-perfect where an independent extractor applies; no leaks).
+- **The corpus is frozen while a test is measured.**
+  - The D-238 test run found 2,118 new pairs in its third round, because these replays changed passages under it.
+    It was stopped.
+  - It is rerun on one settled corpus after `after_repair` finishes, including the GPU top-up.
+  - From now on no replay runs while a retrieval measurement is open. Readings and prototypes, which are read-only,
+    continue.
+- Where: tools/evidence/ocr-garble-2026-12-02/{repair_doc.sh,after_repair.sh,retire_before.py,census.py,proto.py};
+  docs/text-quality/repair-status.csv; .artifacts/recrawl-queue/specs/read-{5286,7811,8538}.unpinned.txt.
+
 ### D-241 · 2026-12-02 · Owner: the fine-tuned writer first, the garbled-text repair second; misreads measured on scans only; 11 more twins; TPU run 2 out of memory
 Area: owner ruling, L1 corpus (D-029, D-240), fine-tune (D-208, D-210) · Status: standing
 - **Owner, 2 Dec:** "keep all released; you read by hand the top-priority ones and give the easy ones to the VLM so it
