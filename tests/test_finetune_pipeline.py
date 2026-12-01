@@ -257,3 +257,12 @@ def test_two_clean_replies_far_apart_in_the_laws_terms_make_a_language_pair(monk
     sft, dpo, _ = S.select(prompts, cands, FakeReader())
     assert {r["qid"]: r["messages"][-1]["content"] for r in sft} == {"tq-a": "keeps", "tq-b": "keeps"}
     assert [(p["qid"], p["chosen"], p["rejected"], p["kind"]) for p in dpo] == [("tq-a", "keeps", "swaps", "language")]
+
+
+def test_the_policy_ab_compares_findings_without_the_counts_policy_6_changed():
+    """D-235: /6 turned FINDINGS' omitted units into counts; every other finding must still match word for word"""
+    from tools.kaggle.policy_ab_export import _findings
+    old = 'x\nFINDINGS: {"omitted": [{"provision": "5d63"}], "continued_definitions": [], "conflicts": 2, "assembly_ms": 5}\ny'
+    new = 'x\nFINDINGS: {"omitted": {"governing: budget": 1}, "continued_definitions": 0, "conflicts": 2}\ny'
+    assert _findings(old) == _findings(new) == {"conflicts": 2}
+    assert _findings(new.replace('"conflicts": 2', '"conflicts": 3')) != _findings(old)

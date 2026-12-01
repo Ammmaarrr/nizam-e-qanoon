@@ -32,6 +32,24 @@ NONCE = re.compile(r"<<(DATA|END) [0-9a-f]{16}")
 TIMINGS = re.compile(r'"\w+_ms": (?:-?[\d.]+|\{[^{}]*\}), ')
 
 
+FINDINGS = re.compile(r"FINDINGS: [^\n]*")
+COUNTED = ("omitted", "continued_definitions")          # D-233: counts now, provision ids before
+
+
+def _findings(user: str) -> dict:
+    """the FINDINGS line's object without the keys policy /6 turned into counts, nor any timing"""
+    m = FINDINGS.search(user)
+    if not m:
+        return {}
+    d = json.loads(m.group(0)[len("FINDINGS: "):])
+
+    def strip(x):
+        if isinstance(x, dict):
+            return {k: strip(v) for k, v in x.items() if k not in COUNTED and not k.endswith("_ms")}
+        return x
+    return strip(d)
+
+
 def rows_of(path: Path) -> list[dict]:
     if path.suffix == ".json":
         return json.loads(path.read_text(encoding="utf-8"))
@@ -45,8 +63,14 @@ def recompile(row: dict) -> dict:
     new_user, old_user = pr.messages[1]["content"], row["messages"][1]["content"]
     # D-216 changed two things after these prompts were built: the delimiter's nonce is derived differently, and the
     # assembly timings left FINDINGS. Neither is a change of policy, so both are left out of the comparison.
-    if NONCE.sub("<<\\1>>", LAWS.sub("", new_user)) != NONCE.sub("<<\\1>>", TIMINGS.sub("", old_user)):
-        raise SystemExit(f"{rid}: the user message changed beyond the LAWS block")
+    # D-233 (policy /6) gave the model FINDINGS' omitted units and continued definitions as counts, not provision ids:
+    # that line is compared with those two keys set aside, every other finding word for word
+    new_f, old_f = _findings(new_user), _findings(TIMINGS.sub("", old_user))
+    if new_f != old_f:
+        raise SystemExit(f"{rid}: FINDINGS changed beyond the omitted counts")
+    if NONCE.sub("<<\\1>>", FINDINGS.sub("", LAWS.sub("", new_user))) != \
+            NONCE.sub("<<\\1>>", FINDINGS.sub("", TIMINGS.sub("", old_user))):
+        raise SystemExit(f"{rid}: the user message changed beyond the LAWS block and FINDINGS' counts")
     return dict(request_id=rid, question=row.get("question") or packet.question, messages=list(pr.messages),
                 json_schema=inline_refs(pr.json_schema), prompt_sha256=pr.sha256, packet=row["packet"])
 
