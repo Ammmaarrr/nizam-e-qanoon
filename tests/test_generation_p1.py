@@ -144,12 +144,15 @@ def test_the_policy_states_the_drafting_rules_and_quote_first():
     for rule in ("may extend to", "not less than", "Provided that", "notwithstanding", "includes", "shall be deemed",
                  "as may be prescribed", "previous sanction", "within N days", "Quote first", "not evidence"):
         assert rule in POLICY, rule
-    assert compile_prompt(_req()).policy_version == "nizam.policy/6"
+    assert compile_prompt(_req()).policy_version == "nizam.policy/7"
     assert "the law's own language" in POLICY and "gratification (a bribe)" in POLICY                # D-233
     for lesson in ("with its year", "ONLY for items of kind", "At most 8 claims",          # D-204, the smoke test's
                    "under another's handle",                                              # D-205
-                   "as LAWS names it", "citation the QUESTION gives", "an item's words give"):  # D-228
+                   "as LAWS names it", "citation the QUESTION gives", "an item's words give",  # D-228
+                   "ONE unbroken run", 'Never join two places with "..."', "a short_answer alone is refused",  # D-234
+                   "only after giving three days' notice", "write \"both\" or \"each\"", "anywhere but a coverage_limit claim"):
         assert lesson in POLICY, lesson
+    assert "Never quote." not in POLICY      # D-234: rule 3 no longer contradicts "Quote first"
 
 
 @pytest.mark.parametrize("title, name", [

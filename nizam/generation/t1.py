@@ -42,6 +42,13 @@ _WORDNUM = re.compile(rf"\b{_NUMWORD}(?:[\s-]+(?:and\s+)?{_NUMWORD})*\b", re.I)
 _DIGITS = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{2,3})+|\d+(?:\.\d+)?)(?![\w])")
 _FRACTION = re.compile(r"\b(" + "|".join(re.escape(f) for f in sorted(_FRACTIONS, key=len, reverse=True)) + r")\b",
                        re.I)
+# D-234 (pilot3: "two- thirds" broken at a line's hyphen, "two third" in the singular): a fraction with its numerator
+# in words, any spacing or hyphen between, either number of the denominator. A bare "third" or "fourth" ("a third
+# party", "the Fourth Schedule") is an ordinal, never a fraction; only "half" and "quarter" stand alone (_FRACTIONS).
+_DENOMINATORS = {"half": 2, "halves": 2, "third": 3, "thirds": 3, "fourth": 4, "fourths": 4, "quarter": 4,
+                 "quarters": 4, "fifth": 5, "fifths": 5, "sixth": 6, "sixths": 6, "eighth": 8, "eighths": 8}
+_NUMERATORS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "seven": 7}
+_SPELT_FRACTION = re.compile(r"\b(" + "|".join(_NUMERATORS) + r")[\s-]+(" + "|".join(_DENOMINATORS) + r")\b", re.I)
 
 
 def _words_value(s: str) -> int | None:
@@ -115,7 +122,14 @@ def quantities(text: str) -> set[tuple]:
     """{(value, unit or None)} a text states: digits, number words, fractions"""
     out: set[tuple] = set()
     taken: list[tuple[int, int]] = []
+    for m in _SPELT_FRACTION.finditer(text):
+        n, d = _NUMERATORS[m.group(1).lower()], _DENOMINATORS[m.group(2).lower()]
+        if n < d:
+            out.add((round(n / d, 4), "fraction"))
+            taken.append(m.span())
     for m in _FRACTION.finditer(text):
+        if any(a <= m.start() < b for a, b in taken):
+            continue
         out.add((round(_FRACTIONS[m.group(1).lower()], 4), "fraction"))
         taken.append(m.span())
     for m in _DIGITS.finditer(text):
@@ -142,6 +156,17 @@ _OBLIGATION = re.compile(r"\b(?:shall|must|is required to|are required to|has to
                          r"is obliged to|obligatory|mandatory)\b(?!\s+not\b)", re.I)
 _PERMISSION = re.compile(r"\b(?:may|can|is entitled to|are entitled to|entitled|lawful|is allowed to|are allowed to|"
                          r"empowered|power to)\b(?!\s+not\b)", re.I)
+# D-234 (pilot3): what a SOURCE says that grants a power without the word "may". "with power, subject to the provisions
+# of this Ordinance, to acquire and hold property" grants the power its claim "has the power to acquire" states; a
+# person "who shall be competent to act" may act. Read in the source only: a claim still needs its own permission word.
+_PERMISSION_IN_SOURCE = re.compile(r"\b(?:with|has|have|having)\s+(?:the\s+|full\s+|all\s+)?powers?\b|\bcompetent to\b",
+                                   re.I)
+# "may extend to" / "may extend up to" is a ceiling on a punishment or a term, not a permission: a claim "the fine may
+# extend up to one hundred rupees" from "fine not exceeding one hundred rupees" states the source's ceiling. It is set
+# aside before the permission check only when the source states a ceiling.
+_CEILING_CLAIM = re.compile(r"\b(?:may|can)\s+(?:extend|go)\s+(?:up\s+)?to\b", re.I)
+_CEILING_SOURCE = re.compile(r"\bnot\s+exceeding\b|\bnot\s+more\s+than\b|\bmay\s+extend\s+to\b|\bup\s+to\b|"
+                             r"\bmaximum\b|\bnot\s+to\s+exceed\b", re.I)
 _NEGATION = re.compile(r"\b(?:not|no|never|nothing|neither|nor|without|cannot|none|prohibit\w*|forbid\w*|bar(?:s|red)?)"
                        r"\b|n't\b", re.I)
 # how a statute excludes: a source's "other than legal remuneration" supports a claim's "is not punished if ..."
@@ -182,7 +207,8 @@ def check(text: str, sources: list[str], jurisdictions: set[str], territory: str
             return f"T1_QUANTITY: {v}{' ' + q[1] if q[1] else ''} is in no cited text"
     if _OBLIGATION.search(text) and not _OBLIGATION.search(src):
         return "T1_MODALITY: the claim states a duty its sources do not"
-    if _PERMISSION.search(text) and not _PERMISSION.search(src):
+    permitted = _CEILING_CLAIM.sub(" ", text) if _CEILING_SOURCE.search(src) else text
+    if _PERMISSION.search(permitted) and not (_PERMISSION.search(src) or _PERMISSION_IN_SOURCE.search(src)):
         return "T1_MODALITY: the claim states a permission its sources do not"
     if _NEGATION.search(negated) and not (_NEGATION.search(src) or _EXCLUSION.search(src)):
         return "T1_NEGATION: the claim negates what its sources do not"

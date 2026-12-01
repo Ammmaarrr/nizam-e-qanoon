@@ -116,11 +116,40 @@ _IGNORABLE = re.compile(r"\d{1,2}\[|(?<!\w)l\[|[\[\]*“”‘’\"'​]")
 # D-217: the record prints a clause's lead-in dash as "___", "—" or "⸻" ("unless___\n (a) such nomination"); a model
 # copying the words writes "unless (a) such nomination". A dash run reads as a space on both sides.
 _DASH_RUN = re.compile(r"_{2,}|[—–⸻]+")
+# D-234 (pilot3: 12 of 59 refused quotes were the law's own words): the record prints a hyphen as U+2010/U+2011 (the
+# non-breaking hyphen of "bye‑law", "house‑breaking"), U+2012 or U+2212, and a model copies "-"; they read as "-".
+# A list item's label ("(i) consider the annual report", "; or (ii) come to an agreement") is layout, not words: a
+# model quoting across or after it leaves it out. So does a law's number after its title ("the Insurance Act, 1938
+# (IV of 1938)"): it identifies the law the words already name. A quote holding NEITHER is located a second time
+# against the record with them left out; a quote that keeps a label keeps the record's label ("unless (b) such
+# nomination" never matches "(a)", D-217). Only a label opening an item is left out: one after a word, a bracket or a
+# reference word ("5(a)", "sub-section (3)", "clauses (a) and (b)") is a number the words give and always counts.
+# The span returned is still the record's own text, so the reader sees the label and the number printed.
+_HYPHENS = "‐‑‒−"
+_ACT_NUMBER = re.compile(r"\((?:[IVXLC]+|\d{1,4})\s+of\s+\d{4}\)")
+_ITEM_LABEL = re.compile(r"\((?:[a-z]{1,2}|[ivxlc]{1,6}|\d{1,3}[A-Za-z]{0,2})\)(?=\s|$)", re.I)
+_REFERENCE_BEFORE = re.compile(
+    r"\b(?:clauses?|sub-?clauses?|sub-?sections?|sections?|paragraphs?|sub-?paragraphs?|items?|rules?|sub-?rules?|"
+    r"articles?|regulations?|entry|entries|schedules?)\s*(?:\([^()]{1,6}\)\s*(?:,|and|or|to)?\s*)*$", re.I)
 
 
-def _view(s: str) -> tuple[str, list[int]]:
+def _skip_at(s: str, i: int) -> int | None:
+    """the end of an ignorable bracket at i (a law's number, or a label opening a list item), or None"""
+    m = _ACT_NUMBER.match(s, i)
+    if m:
+        return m.end()
+    if i > 0 and (s[i - 1].isalnum() or s[i - 1] in ")]"):
+        return None
+    m = _ITEM_LABEL.match(s, i)
+    before = s[max(0, i - 60):i]
+    if m and not _REFERENCE_BEFORE.search(before) and not re.search(r"\d\w*\s*$", before):   # "section 282B (2)"
+        return m.end()
+    return None
+
+
+def _view(s: str, lenient: bool = False) -> tuple[str, list[int]]:
     """s without ignorable marks, with dash runs read as spaces and whitespace runs collapsed, and the index in s of
-    every kept character"""
+    every kept character. lenient: also without item labels and laws' numbers (D-234)"""
     out, pos = [], []
     i = 0
     while i < len(s):
@@ -128,8 +157,13 @@ def _view(s: str) -> tuple[str, list[int]]:
         if m:
             i = m.end()
             continue
+        if lenient and s[i] == "(":
+            end = _skip_at(s, i)
+            if end is not None:
+                i = end
+                continue
         d = _DASH_RUN.match(s, i)
-        ch = " " if d else "-" if s[i] == "­" else s[i]
+        ch = " " if d else "-" if s[i] == "­" or s[i] in _HYPHENS else s[i]
         if ch.isspace():
             if out and out[-1] == "-" and not d:        # D-225: a word broken at a line's hyphen ("powers-of- attorney")
                 i += 1
@@ -155,13 +189,17 @@ def locate(quote: str, text: str) -> tuple[int, int] | None:
     q = q.strip()
     if not q:
         return None
-    t, pos = _view(text)
-    i = t.find(q)
-    if i < 0 and q[0].isalpha():
-        i = t.find(q[0].swapcase() + q[1:])
-    if i < 0:
-        return None
-    return pos[i], pos[i + len(q) - 1] + 1
+    passes = [False]
+    if _view(quote, lenient=True)[0].strip() == q:      # the quote holds no item label and no law's number (D-234)
+        passes.append(True)
+    for lenient in passes:
+        t, pos = _view(text, lenient)
+        i = t.find(q)
+        if i < 0 and q[0].isalpha():
+            i = t.find(q[0].swapcase() + q[1:])
+        if i >= 0:
+            return pos[i], pos[i + len(q) - 1] + 1
+    return None
 
 
 def support_errors(draft: dict, packet: EvidencePacket) -> list[str]:

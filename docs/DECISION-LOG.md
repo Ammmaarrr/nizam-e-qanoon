@@ -1172,6 +1172,49 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-234 · 2026-12-01 · Why replies are not clean: checker bugs fixed, policy /7 for the writer's errors, a plan for hard questions
+Area: L4 checks (T0, T1), prompt, fine-tuning data (owner; D-204, D-217, D-225, D-228, D-233) · Status: standing (checks); /7 awaits its A/B; hard families planned
+- **Owner:** look into why so many replies are not clean, and plan many more difficult questions. There are far too
+  few.
+- **Measured:** pilot3's 127 unclean replies of 400 were each read and classed (FINETUNE-PLAN §3.5b). About one in
+  eight was the checker's fault.
+- **T0 locator** (`t0._view`, `locate`):
+  - U+2010, U+2011, U+2012 and U+2212 read as "-".
+  - A quote holding no item label and no law's number is located a second time against the record with those left
+    out. Two exceptions:
+    - a label that is a reference still counts ("sub-section (3)", "5(a)", "section 282B (2)", "clauses (a) and
+      (b)");
+    - a quote that keeps a label must keep the record's label (D-217's "unless (b)" is still refused).
+  - The span returned is the record's own text.
+  - Effect: 10 of the 59 refused quotes are the law's words and now pass.
+- **T1:**
+  - Spelt fractions in any spacing or number ("two- thirds", "two third"). Ordinals are never fractions.
+  - A power granted without "may" counts as the source's permission ("with power … to", "competent to").
+  - A claim's "may extend (up) to" is a ceiling, not a permission, when the source states a ceiling.
+  - The opposite errors are still refused: "shall" never becomes "may", and an added permission is refused.
+- **Result:** the same 400 replies re-graded give **273 → 284 clean** (68% → 71%), rejected claims 19 → 12. The
+  hard tier is unchanged at 50%: what remains is the writer's.
+- **Policy /7** (contains /6):
+  - rule 3 no longer says "Never quote" against "Quote first";
+  - a quote is one unbroken run: no "...", and two places means two supports;
+  - no added or changed word; only a list label or a law's number may be left out;
+  - every answer has a quoted rule claim;
+  - "shall/may" only from the quote, and a condition stays a condition;
+  - no counting of items;
+  - coverage notes only in coverage_limit.
+
+  It is A/B'd against the /5 winner on the same 214 prompts before the full export.
+- **Hard questions** (FINETUNE-PLAN §3.5c):
+  - v1 has 106 hard prompts of 2,540 (4%), and only 90 seeds touch a conflict, against 3,934 resolved conflict
+    links in the corpus.
+  - Planned: seven families built to be hard (conflict, exception, missing fact, place, earlier date, chain,
+    partial answer) plus Urdu twins, each kept only if its packet holds what makes it hard.
+  - Phase 1 is 1,500 prompts plus about 450 twins. The structural hard share rises from 4% to about 40%.
+  - Cost: about 170 session-hours, partly paid by generating only about 1,000 of v1's easy prompts. That is about
+    +1.2 weeks, or +0.6 at half size.
+- Where: nizam/generation/t0.py, t1.py, prompt.py; tests/test_generation_d234_checks.py, test_generation_p1.py;
+  docs/FINETUNE-PLAN.md §3.5b–c.
+
 ### D-233 · 2026-12-01 · What was left before the training set is built: legal language, difficulty, the full export; definition pruning measured and refused
 Area: L4 prompt, fine-tuning data (owner; D-207, D-211, D-225–D-231; C9) · Status: standing (policy /6 awaits its A/B)
 - **Owner:** build what is left before the training set. Training must include difficult examples, must actually

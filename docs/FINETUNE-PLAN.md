@@ -249,8 +249,8 @@ with the everyday word.
 
 **How it is built** (each step's tool; ✅ built):
 1. ✅ Final prompt.
-   - policy /6 (D-233);
-   - its A/B against /5 on the same 214 prompts once `pol5ab` has decided /5.
+   - policy /6 (D-233), then **/7** (D-234, §3.5b: pilot3's refusals). /7 contains /6;
+   - /7's A/B against /5 on the same 214 prompts once `pol5ab` has decided /5.
 2. ✅ `rewrite_export.py` → Kaggle `rewrite1` → ✅ `rewrite_import.py`. The v3 questions and prompts go through the
    real `retrieve()`.
 3. People:
@@ -284,6 +284,116 @@ with the everyday word.
   - selection and trimming: minutes per chunk.
 - The people steps (Urdu sample, lawyer's 50) run in parallel with generation and must finish before training.
 - Training itself is short: about 600 steps at batch 8 for 2,400 examples × 2 epochs, timed by `tpusmoke2`.
+
+### 3.5b Why so many replies are not clean (D-234, measured 1 Dec on pilot3's 400 replies)
+
+Only 273 of 400 replies (68%) were clean. Each of the 127 failures was read and classed (scratchpad scripts
+`notclean.py`, `quotefail.py`, `quotediff.py`, `t1fail.py`). About one failure in eight was **the checker's
+fault**, not the writer's. Those checker bugs are fixed and tested (`tests/test_generation_d234_checks.py`). The rest
+are writer errors, which policy /5 and /7 target and which fine-tuning teaches.
+
+| Failure (pilot3, of 400) | Whose | What happened | Fix |
+|---|---|---|---|
+| Quote not in its item: 59 quotes, 40 replies | checker 10 | The record printed a non-breaking hyphen ("bye‑law") (4). A list label opened an item ("(ii) come to an agreement") (5). A law's number followed its title ("(IV of 1938)") (3). | **T0 locator (D-234):** these are now read as the same words. Labels that are references ("sub-section (3)", "5(a)") still count. The span is the record's, so the reader still sees them. |
+| | writer 49 | Two places joined with "..." (13). A quote from another item (11). Lead-in words added or changed ("such", "the", "to", "which" → "the") (~16). Others paraphrased (~9). | **/7:** a quote is one unbroken run. Two places means two supports. Never add or change a word. |
+| Citation written: 35 | writer | A section number repeated from the question or an item ("section 2") (20). A law's year ("Act, 1925") (15). | **/5 LAWS block** (D-228), measured by `pol5ab` |
+| No rule claim: 17 (+2 without a short answer) | writer | A short_answer only. Mostly the second, shorter try on "open" questions. | **/7:** every answer has a short_answer and at least one quoted rule claim |
+| A rejected claim: 19 | checker 7 | "two- thirds" (line-break hyphen) and "two third" weren't read as 2/3. "with power, subject to …, to acquire" wasn't read as a power. "may extend up to" against "not exceeding" was read as a permission. | **T1 (D-234):** spelt fractions in any spacing; a power granted with "with/has/having power" or "competent to"; "may extend to" is a ceiling when the source states one. The opposite errors are still refused (tests). |
+| | writer 12 | "may" where the law says "shall" ("may sue"). "must give notice" for a condition. Counting items ("the two provisions"). Years used to tell two laws apart ("the 1979 Ordinance"). A coverage note inside a qualification. | **/7:** modal words from the quote; a condition stays a condition; "both"/"each", not a count; coverage only in coverage_limit. **/5:** "the earlier/later". |
+| Conflict not disclosed: 3 | writer | Both units cited; no conflict block | taught by examples (hard family H1, §3.5c) |
+| interpretation without a judgment: 4 | writer | A statute's words in an interpretation block | already in the policy; taught by examples |
+
+**After the checker fixes (same 400 replies, re-graded):**
+- clean **273 → 284 (68% → 71%)**;
+- rejected claims 19 → 12;
+- prompts with no clean reply 29 → 26;
+- by tier: easy 79%, medium 64%, hard 50%.
+
+The hard tier did not move: what is left there is the writer's own error. Re-graded copy:
+`/mnt/e/nizam-data/finetune/pilot3-d234/` (the original `pilot3/` is untouched).
+
+**What is left, and what removes it:**
+- **/5:** about 40 replies (the 35 citations, plus the year-named laws among the rejections).
+- **/7:** about 60 (quotes, no rule claim, modal words, counting).
+- **Fine-tuning:** the rest. These are exactly the errors rejection-sampled examples and the DPO pairs show the
+  writer how not to make.
+
+If /5 and /7 each remove even half of their classes, a single reply is clean about 80% of the time before any
+training.
+
+**Order:**
+1. `pol5ab` decides /5.
+2. The A/B of /7 (it contains /6) on the same 214 prompts, under today's checks.
+3. The full export under the winner.
+
+### 3.5c More difficult questions (D-234, plan)
+
+**The problem:**
+- v1 has **106 hard prompts of 2,540 (4%)**. Only 9 of the 1,039 citizen questions are hard, and only 90 seeds
+  touch a conflict.
+- Yet the corpus holds **3,934 resolved conflict links** (2,910 "subject to", 1,024 "notwithstanding", across about
+  1,500 laws; `provision_reference`).
+- The template questions (`build_questions.py`) ask about one section at a time. Hardness comes from situations that
+  need several provisions, an exception, a missing fact, a place or a date. The templates never ask for those.
+
+**The fix: question families built to be hard.** Each family:
+- picks seeds deterministically from the database;
+- has the question written by the rewriting model on Kaggle (as `rewrite1`, no citation, year or quote in the
+  question);
+- sends the question through the real `retrieve()`;
+- **keeps a question only if its packet holds what makes it hard.** For example, H1 needs both conflicting units in
+  the packet, and H2 needs the proviso.
+
+A question that the gate abstains on, or that drifts to another law, is dropped. It is never forced.
+
+| Family | What makes it hard | Seeds in the corpus (1 Dec) | Phase 1 prompts | Packet must hold |
+|---|---|---|---|---|
+| **H1 Conflict** | Two provisions, one prevails ("notwithstanding") or yields ("subject to"). The answer needs a conflict block. | 3,934 resolved links, ~1,500 laws (397 + 149 across laws) | 400 | both units |
+| **H2 Exception decides** | A situation the proviso or "except" clause decides, not the main rule | proviso on 614 v1 seeds; many more in the corpus | 250 | the proviso's unit, and the claim must keep it |
+| **H3 Missing fact** | The answer turns on a fact the question does not give: age, religion or community, province, employment, date. It needs conditional_application plus missing_facts. | 277 family/personal laws, 35 laws limited to one community, 748 quantity seeds | 300 | the unit whose condition is the missing fact |
+| **H4 Place** | The same subject differs by province or territory: rent, tenancy, land revenue, pre-emption, court fee, stamp, limitation | 292 laws on these subjects | 150 | the place's own law, not another province's |
+| **H5 Earlier date** (INV-5) | `as_of` before an amendment: what the law was then | 6,398 laws servable before capture (CLAUDE.md) | 100 | the version in force at `as_of` |
+| **H6 Chain** | Offence in one section, punishment or definition in another, or a definition from the General Clauses Act or the parent Act | 79,503 resolved references (14,391 across laws) | 200 | both ends of the reference |
+| **H7 Partial answer** | The detail is "as may be prescribed" in rules that are not held. The answer gives the rule plus a coverage_limit. | 532 "prescribed" v1 seeds | 100 | the prescribing unit; the rules absent |
+| **H8 Long and schedule units** | Over 3,000 characters, or a schedule row (Limitation Act's 185 Articles, D-185) | 178 long v1 seeds; the schedules | — (from v1) | the unit |
+| **H9 Urdu / Roman Urdu** | H1–H4 asked as people write them | the `rewrite1` pipeline | 30% of H1–H4 | as its English twin |
+
+**Phase 1: 1,500 English prompts plus about 450 Urdu/Roman Urdu twins.**
+- Prompts hard by structure (conflict, exception, missing fact, place, date, chain, partial; H1–H7 plus v1's 106)
+  rise from **4% to about 40%** of a set of about 5,300 (v1 with about 1,000 easy, v3, phase 1).
+- v3's Urdu prompts are tiered hard on language alone (provisional weight), so the hard tier as `difficulty.py`
+  counts it would be more than half. The structural share is the one that matters: those are the classes the writer
+  fails on in English too.
+- The tiers are re-read after generation. A family the base writer passes ≥80% of the time is not hard, and is
+  down-weighted in the quota.
+
+**Cost, and what it displaces:**
+- At v1's measured 106 s per candidate and k = 3 on average (hard 4, a family's easier cases 2), phase 1 is about
+  1,950 × 3 × 106 s ≈ **170 session-hours**.
+- To keep the schedule, v1's easy prompts are generated for about 1,000 of their 1,756. The quota would have dropped
+  most of them anyway (`dropped_easy`), which saves about 22 hours.
+- Net: about **+1.2 weeks** on four accounts. Generation becomes about 3 weeks in all, or about 2.5 with C9's
+  shorter output.
+- A cheaper option is phase 1 at half size (750 prompts, +0.6 week), then the learning curve (PRODUCTION-READINESS
+  §5.3) decides phase 2.
+
+**Measures, fixed before training:**
+- the base writer's clean rate per family on held-out laws (10% by law, as everywhere);
+- the tuned writer must rise most on H1–H3;
+- no family may fall;
+- the lawyer's sample (§3.6) takes at least 10 per family, because a hard question is also where a wrong-but-clean
+  answer hides.
+
+**To build** (in this order, each finished before the next):
+1. `tools/finetune/hard_seeds.py`: picks H1–H7 seeds from `provision_reference`, `operative_provision` and the
+   instrument titles, one per law per family, held-out laws excluded. Each seed carries a family brief (the units'
+   words and what the question must turn on).
+2. The rewriting kernel's prompt gets one brief per family, written like `rewrite_export.py` (`hard_export.py`).
+3. `rewrite_import.py` gains the family's packet check, on top of the gate, the SC-text check and the drift check.
+4. `difficulty.py` gains the family as a feature: weight 3 for H1–H3 until the base clean rates re-fit it.
+
+This starts after `rewrite1`'s import. Its drift and abstention rates say how many seeds a family needs for 1,500 to
+survive.
 
 ### 3.6 Lawyer review (people)
 
