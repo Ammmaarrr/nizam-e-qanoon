@@ -139,6 +139,8 @@ def row(d, r, mode, ms, cur):
                         "rank": c.rank, "rerank": c.rerank_score, "ranks": c.generator_ranks,
                         "cited": c.via_citation} for c in r.candidates[:G.BUNDLE]],
             "degraded": r.degraded, "ms": round(ms),
+            "within_law": {k: v for k, v in (r.trace.get("within_law") or {}).items()
+                           if k in ("laws", "added", "skipped", "ms")} or None,
             "dense_generation": r.trace.get("dense_generation"),
             "reranker": (lambda x: reranker_key(x.get("model"), x.get("revision"), x.get("precision")) if x else None)(
                 r.trace.get("rerank"))}
@@ -153,8 +155,22 @@ def main() -> int:
                     help="where GPU pairs with no replayed score are written (a Kaggle dataset: pairs only, no gold)")
     ap.add_argument("--cpu-input", help="CHARS,DEPTH for the CPU reranker instead of rerank.RERANK_INPUT['cpu'] "
                                         "(an evaluation sweep, D-175: depth beyond the bundle lets the reranker choose it)")
+    ap.add_argument("--gpu-precision", choices=("fp16", "nf4"), default="fp16",
+                    help="the precision the GPU scores were made at (D-182); it keys the replayed reranker")
+    ap.add_argument("--gpu-scores", action="append", default=[],
+                    help="PAIRS_JSONL:SCORES_NPY, repeatable: replaces the fp16 score files (e.g. the nf4 x 800 set)")
+    ap.add_argument("--gpu-questions", action="append", default=[],
+                    help="DIR:VECTORS.npy:QUESTIONS.json, repeatable: more replayed question vectors (DIR holds the "
+                         "GPU space's encoder.json), e.g. the glossed encoder texts of NIZAM_DENSE_GLOSS=on (D-238)")
+    ap.add_argument("--within", action="store_true",
+                    help="run the within-law pass's plan under test on the GPU slate (D-238, within_law.CANDIDATE_PLAN)")
     a = ap.parse_args()
     modes = a.modes.split(",")
+    from dataclasses import replace as _replace
+    from nizam.retrieval.within_law import CANDIDATE_PLAN
+    gpu_info = _replace(GPU_RERANKER, precision=a.gpu_precision)
+    gpu_scores = [tuple(Path(x) for x in s.split(":", 1)) for s in a.gpu_scores] or GPU_SCORES
+    within = CANDIDATE_PLAN if a.within else False
     if a.cpu_input:
         import nizam.retrieval.rerank as RR
         chars, depth = (int(x) for x in a.cpu_input.split(","))
@@ -164,8 +180,9 @@ def main() -> int:
     prior = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {"cases": {}}
     os.environ["NIZAM_DENSE_PROFILE"] = "cpu"
     os.environ["NIZAM_RERANK_PROFILE"] = "cpu"
-    enc = MultiEncoder(GPU_QUESTIONS) if "gpu" in modes else None
-    rr_gpu = MultiReranker(GPU_RERANKER, GPU_SCORES) if "gpu" in modes else None
+    extra_q = [(Path(d), v, q) for d, v, q in (s.split(":") for s in a.gpu_questions)]
+    enc = MultiEncoder(GPU_QUESTIONS + extra_q) if "gpu" in modes else None
+    rr_gpu = MultiReranker(gpu_info, gpu_scores) if "gpu" in modes else None
     pending, out = [], prior["cases"]
     from nizam.storage.db import connect
     t_all = time.time()
@@ -204,9 +221,20 @@ def main() -> int:
                 if rg.degraded or rg.trace.get("dense_generation") != 2:
                     sys.exit(f"{cid}: gpu slate degraded ({rg.degraded}, generation {rg.trace.get('dense_generation')})")
                 try:
-                    rg = rerank(rg, reranker=rr_gpu)
+                    rg = rerank(rg, reranker=rr_gpu, within=within)
                 except ValueError:
                     rg = None
+                wl = (rg.trace.get("within_law") or {}) if rg is not None and not rg.degraded else {}
+                if wl.get("unscored_units"):          # the slate replayed; the pass's new units wait for Kaggle
+                    import nizam.retrieval.rerank as RR
+                    with unit_search.session(rg.filters) as s:
+                        texts = s.unit_passages([tuple(x) for x in wl["unscored_units"]],
+                                                max_chars=RR.RERANK_INPUT["gpu"][0])
+                    for uid, _v in wl["unscored_units"]:
+                        pending.append({"q": q, "p": texts[uid]})
+                    rec["modes"]["gpu"] = {"pending": True}
+                    print(f"  {cid} within-law: {len(wl['unscored_units'])} pairs pending", flush=True)
+                    continue
                 if rg is None or rg.degraded:
                     r_again = candidates(spec, f, 50, encoder=enc, windows=SLATE_WINDOWS["gpu"])
                     import nizam.retrieval.rerank as RR      # the cut the GPU reranker reads (D-180: was fixed 1600)

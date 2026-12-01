@@ -1172,6 +1172,61 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-238 · 2026-12-01 · Policy /5 graded; the GPU gate's wrong-law answers read; a within-law pass and glossed GPU queries built, off until measured
+Area: L4 prompt (D-226, D-234), L3 GPU retrieval (D-099, D-101, D-189, D-232) · Status: standing; /5's decision waits for `pol7ab`; both retrieval changes are off until their rules are met
+- **Policy /5 (`pol5ab`, 214 prompts, one reply each at temperature 0, against /4's k=0 under today's checks):**
+
+  | | /4 | /5 |
+  |---|---|---|
+  | verified | 175 | 178 |
+  | clean | 165 | 169 |
+  | T0 FORBIDDEN_CONTENT (citations) | 17 | 5 |
+  | T0 SUPPORT_INVALID (quotes) | 17 | 26 |
+  | T0 TRUNCATED | 0 | 2 |
+  | ANSWER_INCOMPLETE | 5 | 3 |
+
+  - D-226's rule ("no other refusal class grows") is **not met**: the quote refusals and truncations grew.
+  - Read: most visible quote refusals join two places with "..." (/7's target). Three quote a law's name from the
+    LAWS block as if it were the law's words (tq-00077, tq-00236, tq-00305): /5's own cost, a rule for /8.
+  - 27 replies became clean and 23 stopped being clean. A one-reply A/B moves a lot by chance.
+  - **Decision:** /5 is not adopted alone. /7 holds /5's block, so `pol7ab` is judged by the same rule against /4.
+    If /7 passes, the LAWS block stays inside it.
+- **Wrong-law answers** (`evals/results/wrong-law-dev-gpu-2026-12-01.json`; dev only, the served `gpu-nf4`
+  calibration in-sample: 260 passed, 11 without a necessary unit; test untouched):
+  - everyday words the GPU path never connects (zamin → surety, ECL, "take back permission" → licence, "swap" →
+    exchange, "call a witness" → summon): 5;
+  - right law, wrong section (TPA ss.111 and 118, Negotiable Instruments Act s.31): 3;
+  - right section ranked 15th: 1;
+  - questions no law answers (a "best" hospital, a custody prediction): 2.
+- **Found:** on the GPU profile the alias (D-105) and lay (D-189) glosses reach nothing. The GPU slate is dense
+  alone (SLATE_WINDOWS gpu = False), and the encoder reads the question as asked. All 31 Urdu dev questions carry a
+  gloss. D-237's marriage-age probe measured the CPU profile.
+- **Built: the within-law pass** (`nizam/retrieval/within_law.py`, owner's fix 2):
+  - It reads the first 2 laws of the reranked bundle.
+  - Inside each, it runs an exact dense scan of the law's chunks with the question's own vector, plus a search of the
+    law's own headings and marginal notes, never a Part or Chapter. The two are fused by RRF.
+  - Up to 4 new operative units per law are scored by the same reranker and merged by score.
+  - It never removes a slate unit. Cited questions are left alone. A scoring failure leaves the slate as reranked,
+    marked in the trace.
+  - Probe: the plot swap finds TPA s.118 first inside the law, and the bounced cheque finds Negotiable Instruments
+    Act s.31 first. Elections Act and defamation are not helped: their law is not in the top two.
+  - **Off on both devices** (`WITHIN_LAW`). The gate was calibrated without these units.
+  - Rule written before any score: `evals/results/within-law-rule-2026-12-01.json`.
+- **Built: glossed GPU queries** (`candidates.dense_text`, `NIZAM_DENSE_GLOSS=on`, owner's fix 3, first step):
+  - A glossed question is encoded as "question (law words)". The reranker still reads the question as asked.
+  - Off until `evals/results/dense-gloss-rule-2026-12-01.json` is met.
+  - The bulk vocabulary (more lay and Roman Urdu rows) is built only if glosses help the GPU at all.
+- **Harness:**
+  - `evals/gate_features.py` gains `--gpu-precision`, `--gpu-scores`, `--gpu-questions` and `--within`. Units the
+    pass adds that lack a replayed score become pending Kaggle pairs.
+  - `evals/features_paired.py` compares two runs case by case: NDCG@10, recall@10, recall@50 and sufficient, with
+    paired bootstrap.
+- **Tests:** `tests/test_within_law.py` (adds only; merged by score; cited first; a cited question untouched; a
+  failure unchanged and marked; off in serving; heading search never returns a chapter; the in-law dense scan reads
+  one law). Retrieval tests: 128 pass.
+- Where: nizam/retrieval/{within_law,rerank,candidates,lexical}.py, nizam/storage/unit_search.py
+  (`generation`, `law_dense_hits`, `law_heading_hits`); evals/gate_features.py, evals/features_paired.py.
+
 ### D-237 · 2026-12-01 · The baseline's 4 failures and 3 unclean replies read; the GPU-profile import built; "age of marriage" finds the child-marriage laws
 Area: L3 lay terms (D-189), fine-tuning checks and data (D-235, D-236) · Status: standing; the community-scope prompt rule waits for policy /8
 - **Owner:** build the GPU import, and look into the 4 failures and 3 unclean replies (Q4_K_M on the 39 comparison

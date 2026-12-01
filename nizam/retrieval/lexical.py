@@ -60,6 +60,9 @@ class LexicalResult:
     truncated: bool
     trace: dict = field(default_factory=dict)
     degraded: str | None = None      # 'lexical_only' when the dense generator could not run (docs/04 §9.2)
+    # the question's vector in the searched space, kept for the within-law pass (D-238); never traced -- the trace
+    # records the encoder and generation, from which a replay recomputes it (INV-3)
+    qvec: object = field(default=None, repr=False, compare=False)
 
 
 def effective_filters(spec: QuerySpec, filters: Filters) -> Filters:
@@ -164,9 +167,10 @@ def lexical_candidates(question, filters: Filters, k: int = 50, connect_fn=None,
         titles = ({iid: r for r, (iid, _s) in enumerate(s.title_hits(spec.lexical, TITLE_HITS), 1)}
                   if windows else {})
         t = mark("title_window", t)
-        dense = []
+        dense, qvec = [], None
         if dense_job is not None:
             dense, dtrace = dense_job.result()       # DenseUnavailable propagates: the caller degrades, marked
+            qvec = dtrace.pop("_qvec", None)
             trace["dense_mode"] = dtrace.pop("dense_mode")
             trace["dense_generation"] = dtrace.pop("generation", None)     # the space searched (INV-3 replay)
             if "fell_back" in dtrace:
@@ -226,4 +230,4 @@ def lexical_candidates(question, filters: Filters, k: int = 50, connect_fn=None,
         trace["stage_ms"] = stages
     trace["ms"] = round((time.perf_counter() - t0) * 1000)
     # fewer than k operative units while a window came back full: the window, not the corpus, bounded the result
-    return LexicalResult(out, spec, f, truncated=len(out) < k and windows_full, trace=trace)
+    return LexicalResult(out, spec, f, truncated=len(out) < k and windows_full, trace=trace, qvec=qvec)

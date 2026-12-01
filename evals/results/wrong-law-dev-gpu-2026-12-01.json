@@ -1,0 +1,230 @@
+{
+ "what": "dev cases the served gpu-nf4 gate passes without a necessary unit (in-sample, served calibration; test untouched)",
+ "built": "2026-12-01",
+ "features": "evals/results/gate-features-dev-nf4800.json",
+ "cases": [
+  {
+   "kind": "insufficient",
+   "case": "S10-X02",
+   "family": "F10-x-hospital-recommendation",
+   "stratum": "unanswerable",
+   "expected": "abstain",
+   "q": "Which hospital in Karachi is best for heart surgery?",
+   "jur": "sindh",
+   "p": 0.91,
+   "hit_ranks": {},
+   "gold": [],
+   "top3": [
+    "Institute of Cardiovascular Diseases Act, 2018 rr=5.34",
+    "Sindh National Institute of Cardiovascular Diseases (Sindh Administration) Act 2014 Act, 2015 rr=4.88",
+    "Sindh National Institute of Cardiovascular Diseases (Sindh Administration) Act 2014 Act, 2015 rr=4.05"
+   ]
+  },
+  {
+   "kind": "insufficient",
+   "case": "S3-C08",
+   "family": "F3-defamation-punjab",
+   "stratum": "citizen",
+   "expected": "answer",
+   "q": "In January 2020, someone in Lahore published false statements about me. Which law let me sue for defamation then?",
+   "jur": "punjab",
+   "p": 0.893,
+   "hit_ranks": {
+    "9c461888-035b-4663-aef4-45641ee40549": null
+   },
+   "gold": [
+    "Defamation Ordinance, 2002 s.3 Defamation"
+   ],
+   "top3": [
+    "The West Pakistan Press and Publications Ordinance, 1963 rr=6.00",
+    "Press Newspapers, News Agencies and Books Registration Ordinance, 2002 rr=4.34",
+    "Enforcement of Shari’ah Act, 1991 rr=2.77"
+   ]
+  },
+  {
+   "kind": "insufficient",
+   "case": "S5-C13",
+   "family": "F5-licence-revoke",
+   "stratum": "citizen",
+   "expected": "conditional",
+   "q": "I let a friend run a tea stall on my land in Islamabad. Can I take back the permission?",
+   "jur": "fed",
+   "p": 0.827,
+   "hit_ranks": {
+    "21ac00ba-824c-4d3a-ab7c-8aa764d5a046": null
+   },
+   "gold": [
+    "Easements Act, 1882 s.60 License when revocable"
+   ],
+   "top3": [
+    "The Islamabad Capital Territory Prohibition (Enforcement of Hadd) Rules, 1981 rr=5.96",
+    "The Islamabad Residential Sectors Zoning (Building Control) Regulations, 2005 rr=5.41",
+    "The Islamabad Capital Territory Prohibition (Enforcement of Hadd) Rules, 1981 rr=5.05"
+   ]
+  },
+  {
+   "kind": "insufficient",
+   "case": "S5-R07",
+   "family": "F5-lease-ending",
+   "stratum": "procedural",
+   "expected": "answer",
+   "q": "In what ways does a lease of a shop in Islamabad come to an end?",
+   "jur": "fed",
+   "p": 0.816,
+   "hit_ranks": {
+    "ddaf268a-a804-44b4-8523-edc4289be8c5": null
+   },
+   "gold": [
+    "Transfer of Property Act, 1882 s.111 Determination of lease"
+   ],
+   "top3": [
+    "Islamabad Rent Restriction Ordinance, 2001 rr=4.48",
+    "The Protection of Evacuee Property (Sind and Federal Capital) Rules rr=4.36",
+    "Transfer of Property Act, 1882 rr=3.27"
+   ]
+  },
+  {
+   "kind": "insufficient",
+   "case": "S5-R08",
+   "family": "F5-exchange",
+   "stratum": "procedural",
+   "expected": "answer",
+   "q": "We want to swap our plots in Quetta. How is the exchange completed legally?",
+   "jur": "fed",
+   "p": 0.965,
+   "hit_ranks": {
+    "e589b70e-98b7-4fde-9044-d5c2a125487a": null
+   },
+   "gold": [
+    "Transfer of Property Act, 1882 s.118 \"Exchange\" defined"
+   ],
+   "top3": [
+    "Transfer of Property Act, 1882 rr=6.25",
+    "Land Reforms Act, 1977 rr=5.13",
+    "The Transfer of Property (Pakistan) Ordinance, 1947 rr=4.49"
+   ]
+  },
+  {
+   "kind": "insufficient",
+   "case": "S6-R07",
+   "family": "F6-court-witness",
+   "stratum": "procedural",
+   "expected": "answer",
+   "q": "Can the trial court in Islamabad call a witness that neither side has called?",
+   "jur": "fed",
+   "p": 0.859,
+   "hit_ranks": {
+    "6214f0ff-7a9f-465e-995a-94cf50448e9c": null
+   },
+   "gold": [
+    "Code of Criminal Procedure, 1898 s.540 Power to summon material witness or examine person present"
+   ],
+   "top3": [
+    "Code of Civil Procedure, 1908 rr=4.40",
+    "The Islamabad High Court (Establishment) Order, 2007 rr=3.47",
+    "Qanun-e-Shahadat, 1984 rr=3.33"
+   ]
+  },
+  {
+   "kind": "insufficient",
+   "case": "S7-X02",
+   "family": "F7-x-custody-outcome",
+   "stratum": "unanswerable",
+   "expected": "abstain",
+   "q": "Will the Family Court give me custody of my six-year-old son?",
+   "jur": "fed",
+   "p": 0.9,
+   "hit_ranks": {},
+   "gold": [],
+   "top3": [
+    "The Family Courts Act, 1964 rr=4.53",
+    "The West Pakistan Family Courts Act, 1964 rr=3.00",
+    "The Family Courts Act, 1964 rr=2.53"
+   ]
+  },
+  {
+   "kind": "insufficient",
+   "case": "S8-C20",
+   "family": "F8-who-challenges-election",
+   "stratum": "citizen",
+   "expected": "answer",
+   "q": "I am a voter and I think the election in my constituency in Sukkur was rigged. Can I challenge it?",
+   "jur": "fed",
+   "p": 0.795,
+   "hit_ranks": {
+    "790053c9-3f69-4a50-b849-f200829103a9": 15
+   },
+   "gold": [
+    "Elections Act, 2017 s.139 Election petition"
+   ],
+   "top3": [
+    "Constitution of the Islamic Republic of Pakistan rr=5.62",
+    "The Houses of Parliament and Provincial Assemblies (Elections) Order, 1977 rr=4.94",
+    "Elections Act, 2017 rr=4.85"
+   ]
+  },
+  {
+   "kind": "insufficient",
+   "case": "S8-U03",
+   "family": "F8-ecl-review",
+   "stratum": "urdu",
+   "expected": "answer",
+   "q": "Mera naam ECL mein daal diya gaya hai, mein isay kaise challenge karoon?",
+   "jur": "fed",
+   "p": 0.879,
+   "hit_ranks": {
+    "dafad3cb-d262-40bb-81e6-e65d603d049c": null
+   },
+   "gold": [
+    "Exit from Pakistan (Control) Ordinance, 1981 s.3 Review"
+   ],
+   "top3": [
+    "The Election Rules, 2017 rr=4.69",
+    "The Election Rules, 2017 rr=3.87",
+    "Elections Act, 2017 rr=3.74"
+   ]
+  },
+  {
+   "kind": "insufficient",
+   "case": "S9-U03",
+   "family": "F9-guarantor-liability",
+   "stratum": "urdu",
+   "expected": "answer",
+   "q": "Mein dost ke qarz ka zamin bana hoon, agar woh ada na kare to mujh se kitna wasool ho sakta hai?",
+   "jur": "fed",
+   "p": 0.74,
+   "hit_ranks": {
+    "f9e9ebcf-d534-4d48-bc70-0747b508306a": null
+   },
+   "gold": [
+    "Contract Act, 1872 s.128 Surety’s liability"
+   ],
+   "top3": [
+    "Islamabad Capital Territory Prohibition of Interest of Private Loans Act, 2023 rr=3.27",
+    "Limitation Act, 1908 rr=2.10",
+    "The West Pakistan Money-Lenders Ordinance, 1960 rr=2.08"
+   ]
+  },
+  {
+   "kind": "insufficient",
+   "case": "S9-U04",
+   "family": "F9-bank-refuses-cheque",
+   "stratum": "urdu",
+   "expected": "answer",
+   "q": "Bank ne mere account mein paise hone ke bawajood mera cheque wapas kar diya, kya bank zimmedar hai?",
+   "jur": "fed",
+   "p": 0.889,
+   "hit_ranks": {
+    "ea76ba0f-cecd-4759-b43e-18c5c4eb5d2a": null
+   },
+   "gold": [
+    "Negotiable Instruments Act, 1881 s.31 Liability of drawee of cheque"
+   ],
+   "top3": [
+    "Negotiable Instruments Act, 1881 rr=5.00",
+    "Negotiable Instruments Act, 1881 rr=4.47",
+    "Payment Systems and Electronic Fund Transfers Act, 2007 rr=4.45"
+   ]
+  }
+ ]
+}

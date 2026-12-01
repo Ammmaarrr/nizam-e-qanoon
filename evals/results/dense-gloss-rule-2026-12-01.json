@@ -1,0 +1,16 @@
+{
+ "written": "2026-12-01, before any glossed question was encoded",
+ "decision": "D-238",
+ "change": "nizam/retrieval/candidates.dense_text: with NIZAM_DENSE_GLOSS=on a question the alias and lay tables glossed is encoded as 'question (law word, law word, ...)' (QuerySpec.gloss, in table order). The reranker still reads the question as asked.",
+ "why": "On the GPU profile the slate is dense alone (SLATE_WINDOWS gpu = False), so the alias (D-105) and lay (D-189) glosses reach no GPU candidate. Every Urdu dev question (31 of 31) carries a gloss; no English dev question does today.",
+ "profile": "GPU served (Qwen3-Embedding-8B nf4 vectors encoded on Kaggle; Qwen3-Reranker-8B nf4 at 800 x 50), with and without the within-law pass as that rule decides",
+ "split": "law dev; the changed cases are those with a gloss (the Urdu stratum today); test read once only after dev passes",
+ "adopt_if": [
+  "dev NDCG@10 paired difference over all dev cases >= 0, 95% lower bound >= -1 point",
+  "on the glossed cases, recall@50 does not fall",
+  "dev sufficient count does not fall",
+  "the refitted dev gate's coverage at 0.95 is not more than 1 point below the base on the same features"
+ ],
+ "then": "the bulk vocabulary (more lay and Roman Urdu rows) is built only if this passes: a gloss the GPU cannot use is not worth growing",
+ "otherwise": "NIZAM_DENSE_GLOSS stays off; the glosses keep serving the CPU profile's BM25 windows"
+}

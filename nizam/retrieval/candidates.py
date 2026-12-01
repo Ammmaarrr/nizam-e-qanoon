@@ -39,6 +39,18 @@ from nizam.retrieval.query import QuerySpec, parse
 from nizam.storage.lexical import Filters
 
 log = logging.getLogger(__name__)
+
+
+def dense_text(spec: QuerySpec) -> str:
+    """what the encoder reads. By default the question as asked (D-098). With NIZAM_DENSE_GLOSS=on (D-238, under
+    measurement: evals/results/dense-gloss-rule-2026-12-01.json) a question the alias and lay tables glossed (D-105,
+    D-189) also carries the statute's words, in brackets after it: on the GPU profile the slate is dense alone
+    (SLATE_WINDOWS), so without this the glosses never reach it. The question's own words are never changed."""
+    if spec.gloss and os.environ.get("NIZAM_DENSE_GLOSS", "off") == "on":
+        return f"{spec.text} ({', '.join(spec.gloss)})"
+    return spec.text
+
+
 # dense jobs of concurrent requests; each holds one database connection while it runs (~0.3 s)
 _POOL = ThreadPoolExecutor(max_workers=4, thread_name_prefix="nizam-dense")
 
@@ -88,7 +100,8 @@ def _run_dense(text: str, filters: Filters, enc, connect_fn):
         raise DenseUnavailable(f"{type(exc).__name__}: {exc}") from exc
     encode_ms = round((time.perf_counter() - t) * 1000)
     units, tr = dense_units(qvec, filters, enc.info, connect_fn)
-    return units, tr | {"encode": encode_ms, "encoder": {"model": enc.info.model, "revision": enc.info.revision}}
+    return units, tr | {"encode": encode_ms, "encoder": {"model": enc.info.model, "revision": enc.info.revision},
+                        "_qvec": qvec}
 
 
 def _dense_job(text: str, filters: Filters, enc, connect_fn, fallback=None):
@@ -117,7 +130,7 @@ def _with_dense(spec: QuerySpec, filters: Filters, k: int, connect_fn, lexical: 
                 fell_back, enc, fallback = str(exc), _load_encoder("cpu"), None
         else:
             enc, fallback = _load_encoder("cpu"), None
-        job = _POOL.submit(_dense_job, spec.text, effective_filters(spec, filters), enc, connect_fn, fallback)
+        job = _POOL.submit(_dense_job, dense_text(spec), effective_filters(spec, filters), enc, connect_fn, fallback)
         r = lexical_candidates(spec, filters, k, connect_fn, dense_job=job, lexical=lexical, windows=windows)
     except DenseUnavailable as exc:                    # no model files / no runtime / not the active space
         if not lexical:

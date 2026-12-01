@@ -32,6 +32,7 @@ from dataclasses import replace
 from nizam.retrieval.candidates import candidates, profile as dense_profile
 from nizam.retrieval.lexical import LexicalResult
 from nizam.retrieval.query import QuerySpec, parse
+from nizam.retrieval.within_law import WITHIN_LAW, law_candidates
 from nizam.storage import unit_search
 from nizam.storage.lexical import Filters
 
@@ -75,8 +76,9 @@ def _mark(r: LexicalResult, mode: str, reason: str) -> None:
     r.trace.setdefault("degraded_stages", []).append({"mode": mode, "reason": reason})
 
 
-def rerank(r: LexicalResult, reranker=None, connect_fn=None) -> LexicalResult:
-    """`r` reordered by the reranker (injected, or the profile's), marked if it could not run"""
+def rerank(r: LexicalResult, reranker=None, connect_fn=None, within=None) -> LexicalResult:
+    """`r` reordered by the reranker (injected, or the profile's), marked if it could not run. `within` overrides
+    the device's within-law plan (WITHIN_LAW, D-238): False turns it off, (laws, per_law) sets it."""
     if not r.candidates:
         return r
     t0 = time.perf_counter()
@@ -121,14 +123,45 @@ def rerank(r: LexicalResult, reranker=None, connect_fn=None) -> LexicalResult:
                          "passage_chars": chars, "depth": depth, "scored": len(head),
                          "passages_ms": round((t1 - t0) * 1000), "score_ms": round((t2 - t1) * 1000),
                          "scores": {c.unit_id: c.rerank_score for c in scored}}
+    plan = WITHIN_LAW.get(info.device) if within is None else (within or None)
+    if plan:
+        _within_law(r, rr, plan, chars, connect_fn, kwargs)
     if fell_back:
         _mark(r, "rerank_cpu", fell_back)
     return r
 
 
+def _within_law(r: LexicalResult, rr, plan: tuple, chars: int, connect_fn, kwargs: dict) -> None:
+    """D-238: the leading laws searched inside, their new units scored by the same reranker and merged by score.
+    A failure to score them leaves the slate as reranked, marked in the trace (the pass only ever adds)."""
+    t0 = time.perf_counter()
+    extra, tr = law_candidates(r, plan[0], plan[1], connect_fn=connect_fn)
+    r.trace["within_law"] = tr
+    if not extra:
+        return
+    with unit_search.session(r.filters, **kwargs) as s:
+        texts = s.unit_passages([(c.unit_id, c.version_id) for c in extra], max_chars=chars)
+    try:
+        scores = rr.score(r.spec.text, [texts[c.unit_id] for c in extra])
+    except (OSError, ValueError) as exc:
+        tr["unscored"] = f"{type(exc).__name__}: {exc}"
+        tr["unscored_units"] = [[c.unit_id, c.version_id] for c in extra]
+        return
+    added = [replace(c, rerank_score=round(float(s), 6)) for c, s in zip(extra, scores)]
+    scored = [c for c in r.candidates if c.rerank_score is not None] + added
+    tail = [c for c in r.candidates if c.rerank_score is None]
+    cited = [c for c in scored if c.via_citation]
+    rest = sorted((c for c in scored if not c.via_citation), key=lambda c: (-c.rerank_score, c.rank or 10**6))
+    r.candidates = [replace(c, rank=i) for i, c in enumerate(cited + rest + tail, 1)]
+    r.trace["rerank"]["scores"].update({c.unit_id: c.rerank_score for c in added})
+    tr["scores"] = {c.unit_id: c.rerank_score for c in added}
+    tr["ms"] = round((time.perf_counter() - t0) * 1000)
+
+
 def ranked(question, filters: Filters, k: int = 50, connect_fn=None, encoder=None, reranker=None,
-           windows: bool | None = None) -> LexicalResult:
-    """L3's candidates, reranked: the slate the profile's bake-off chose (SLATE_WINDOWS), then the cross-encoder.
+           windows: bool | None = None, within=None) -> LexicalResult:
+    """L3's candidates, reranked: the slate the profile's bake-off chose (SLATE_WINDOWS), then the cross-encoder,
+    then the within-law pass where the device runs one (`within` overrides it, D-238).
     `encoder` / `reranker` inject replayed GPU outputs for evaluation (evals/precomputed_encoder.py,
     evals/precomputed_reranker.py); `windows` overrides the slate (the bake-off measures both)."""
     spec = question if isinstance(question, QuerySpec) else parse(question)
@@ -140,4 +173,4 @@ def ranked(question, filters: Filters, k: int = 50, connect_fn=None, encoder=Non
         reason = r.trace.get("degraded")
         r = candidates(spec, filters, k, connect_fn=connect_fn, windows=SLATE_WINDOWS["cpu"])
         r.degraded, r.trace["degraded"] = "dense_cpu", reason
-    return rerank(r, reranker=reranker, connect_fn=connect_fn)
+    return rerank(r, reranker=reranker, connect_fn=connect_fn, within=within)

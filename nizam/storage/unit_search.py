@@ -204,6 +204,70 @@ class Session:
         hits.sort(key=lambda h: (-h.score, h.provision_id))
         return hits[:n]
 
+    # --- the within-law pass (D-238): the same two signals, inside named laws only -------------------------------
+    def generation(self, gen_id: int) -> dict | None:
+        self.cur.execute("""SELECT id, model, revision, pooling, query_template, dims, storage, rescore_dims
+                              FROM embedding_generation WHERE id = %s AND active""", (gen_id,))
+        r = self.cur.fetchone()
+        keys = ("id", "model", "revision", "pooling", "query_template", "dims", "storage", "rescore_dims")
+        return dict(zip(keys, r)) if r else None
+
+    def law_dense_hits(self, qvec, gen: dict, instrument_ids: list[str], n: int) -> list[Hit]:
+        """the nearest chunks to the question INSIDE the named laws, scanned exactly (a law holds hundreds to a few
+        thousand chunks), best provision per chunk, active, best first. The score is the sign-vector cosine,
+        1 - distance/(dims/2), as dense_hits gives without a rescore."""
+        if not instrument_ids:
+            return []
+        width = int(gen["dims"])
+        q = "".join("1" if x > 0 else "0" for x in qvec[:width])
+        if gen["storage"] == "chunk_embedding_gpu":
+            vec_join = "JOIN chunk_embedding_gpu e ON e.chunk_id = c.id AND e.generation_id = %(g)s"
+            col = "e.bits"
+        else:
+            vec_join, col = "", "c.embedding"
+        self.cur.execute(f"""
+            WITH v AS MATERIALIZED (
+              SELECT pv.id FROM provision p JOIN provision_version pv ON pv.provision_id = p.id
+               WHERE p.instrument_id = ANY(%(i)s::uuid[]) AND p.is_active),
+            s AS MATERIALIZED (
+              SELECT c.version_id, bit_count({col} # %(q)s::bit({width}))::float AS d
+                FROM chunk c JOIN v ON v.id = c.version_id {vec_join}
+               WHERE {col} IS NOT NULL
+               ORDER BY d, c.id LIMIT %(w)s)
+            SELECT s.version_id, (1 - s.d / {width / 2.0})::float, p.id::text, p.path::text, p.instrument_id::text
+              FROM s JOIN provision_version pv ON pv.id = s.version_id
+              JOIN provision p ON p.id = pv.provision_id""",
+                         dict(i=instrument_ids, q=q, g=gen["id"], w=n * DENSE_OVERFETCH))
+        per: dict = {}
+        for _vid, sim, pid, path, inst in self.cur.fetchall():
+            if pid not in per or sim > per[pid][0]:
+                per[pid] = (sim, path, inst)
+        hits = [Hit(pid, path, inst, sim) for pid, (sim, path, inst) in per.items()]
+        hits.sort(key=lambda h: (-h.score, h.provision_id))
+        return hits[:n]
+
+    def law_heading_hits(self, words: list[str], instrument_ids: list[str], n: int) -> list[Hit]:
+        """legal units (sections, articles, orders, schedules -- never a Part or Chapter, which would bring a whole
+        chapter as one unit) of the named laws whose printed heading or marginal note shares the question's words (stemmed
+        English, any word), best first by ts_rank_cd. Exact over the laws' own headings: no BM25 window, so a law's
+        heading is never crowded out by other laws' (the reason this pass exists)."""
+        toks = sorted({w.lower() for w in words if w and w.isalnum() and len(w) > 2})
+        if not instrument_ids or not toks:
+            return []
+        self.cur.execute("""
+            WITH q AS (SELECT to_tsquery('english', %(q)s) AS tq)
+            SELECT p.id::text, p.path::text, p.instrument_id::text,
+                   ts_rank_cd(to_tsvector('english', coalesce(p.heading, '') || ' ' || coalesce(p.marginal_note, '')),
+                              q.tq)::float AS s
+              FROM provision p, q
+             WHERE p.instrument_id = ANY(%(i)s::uuid[]) AND p.is_active
+               AND p.kind::text = ANY(%(k)s)
+               AND (p.heading IS NOT NULL OR p.marginal_note IS NOT NULL)
+               AND to_tsvector('english', coalesce(p.heading, '') || ' ' || coalesce(p.marginal_note, '')) @@ q.tq
+             ORDER BY s DESC, p.id LIMIT %(n)s""",
+                         dict(q=" | ".join(toks), i=instrument_ids, n=n, k=list(UNIT_KINDS + OUTER_KINDS)))
+        return [Hit(*r) for r in self.cur.fetchall()]
+
     def eligible_chunks(self, gen: dict) -> int:
         """chunks with a vector of generation `gen` in the session's jurisdictions (all, when unscoped); counted
         once per generation and process"""

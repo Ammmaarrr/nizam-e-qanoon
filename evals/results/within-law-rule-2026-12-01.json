@@ -1,0 +1,21 @@
+{
+ "written": "2026-12-01, before any within-law score existed",
+ "decision": "D-238",
+ "change": "nizam/retrieval/within_law.py: after the GPU reranker, the first 2 distinct laws of the reranked bundle are searched inside (exact dense over the law's chunks + its headings, RRF), up to 4 new operative units per law, scored by the same reranker and merged by score. Plan (2, 4) is fixed here and not tuned.",
+ "profile": "GPU served: Qwen3-Embedding-8B gen 2 (nf4 encoder vectors replayed), Qwen3-Reranker-8B nf4 at 800 chars x 50 (D-180, D-232); slate citations then dense (SLATE_WINDOWS gpu)",
+ "split": "law dev (golden sets 1-10, split v1), the cases gate_features scores; test is read once only after dev passes",
+ "baseline": "the same harness with within=False on the same replayed vectors and scores",
+ "metrics": {
+  "ndcg10": "binary gains from hit_ranks (evals/rerank_eval.case_metrics' definition: each gold unit credited once at its first rank, ideal over min(|gold|,10))",
+  "sufficient": "gate_features' label: every proposition has a necessary unit in the bundle (top 10)",
+  "gate": "gate refitted on dev with within-law features (gate_fit --reach), mode gpu-nf4: coverage of sufficient at out-of-fold precision 0.95"
+ },
+ "adopt_if": [
+  "dev NDCG@10 paired difference (within - base) >= 0 with the 95% paired-bootstrap lower bound >= -1 point (ADR-1d's line)",
+  "dev sufficient count does not fall",
+  "the refitted dev gate's coverage of sufficient at 0.95 out-of-fold precision is not more than 1 point below the base refit on the same features file",
+  "then test, read once with the refitted calibration: passes >= 165 and the answered-precision CI overlaps .934 (D-182's nf4 row)"
+ ],
+ "otherwise": "WITHIN_LAW stays off on both devices; the code stays for the CPU measurement and the vocabulary fix (fix 3) to build on",
+ "latency": "reported, not a criterion: the pass adds up to 8 reranked passages (+16% of the 8B's 50)"
+}
