@@ -133,8 +133,16 @@ packets. This is an estimate; the pilot measures it.
   - a citation written into a claim (35): section numbers mostly on lookup questions, and a law's title with its
     year;
   - no verified rule claim (17).
-- At this yield, the 1,542 packets give about 1,300 examples.
-- Cost: about 91 s per answer on 2× T4, so about 77 T4-pair hours for two candidates per prompt.
+- *Corrected (D-227):* the finished build has **2,540 packets** (2,965 questions, 425 abstained), not the 1,542
+  counted mid-build. At this yield that is **about 2,170 clean examples** before the law cap and the gold rule.
+- Cost: about 91 s per answer on 2× T4, so **about 128 T4-pair hours** for two candidates on every packet (118 if
+  the pilot's 200 are kept).
+- **Every packet is used (owner, D-227).** The full run comes after the prompt is final:
+  1. policy /5 (C11);
+  2. C9's token cuts;
+  3. the lawyer's first 50.
+
+  Checker fixes can come later: the stored candidates are re-graded at no GPU cost.
 
 ### 3.6 Lawyer review (people)
 

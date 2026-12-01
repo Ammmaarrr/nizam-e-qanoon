@@ -1172,6 +1172,39 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-227 · 2026-12-01 · The full training run takes all 2,540 packets × 2, after the prompt is final; D-225's projection corrected
+Area: L4 fine-tuning (D-207, D-209, D-211, D-225; register C9, C11) · Status: standing
+- **Correction to D-225:** its projection used 1,542 packets, a count taken while the build was still running
+  (D-210). The finished build (`finetune/v1`) has **2,965 questions → 2,540 packets, 425 abstained**:
+  - by form: citizen 1,039, professional 1,002, lookup 272, open 169, punishment 58;
+  - by place: fed 1,070, Punjab 373, Sindh 373, KP 305, Balochistan 206, AJK 101, ICT 90, GB 22.
+
+  At the pilot's 85.5% that is **about 2,170 clean examples** before the 12-per-law cap and the gold rule (D-211),
+  not 1,300. Two candidates per packet at 91 s cost **about 128 T4-pair hours** (2,540 × 2), or 118 hours if the
+  pilot's 200 are kept.
+- **Owner: every packet is used** ("full training examples all"). The 425 abstentions cannot become examples: the
+  writer is never called when the gate abstains (INV-2), so nothing could teach it to answer them.
+- **Order: the prompt is fixed before the full run.** An example is the reply to a prompt, so anything that changes
+  what the writer sees or writes makes data already generated stale. Before the full run:
+  1. **C11, policy /5:** each law gets a yearless short name in the manifest, and a rule covers a citation the
+     question itself gives. Measured on dev: verified answers, and refusals for citations.
+  2. **C9 steps 2–5:**
+     - definitions are sent only when used;
+     - the evidence budget is measured at about 25,000 characters;
+     - FINDINGS drops its id lists;
+     - shorter output keys (a contract change, its own decision).
+     Each step is kept only if dev shows no loss. Steps 1 (prefix cache) and the host's settings are serving-only
+     and do not touch the data.
+  3. **The lawyer's first 50 pilot examples.** A class of wrong-but-passing answer found there gets a check before
+     2,500 more prompts are generated.
+
+  Not blocking:
+  - **Checker improvements** ("not stated here", "the provision does not specify"; a coverage claim naming the
+    Islamabad authority). The candidates are stored, so they are re-graded at no GPU cost, as D-225 did.
+  - **Question wording**, unchanged.
+- If policy /5 or C9 changes the prompt, the pilot's 200 are generated again with the rest.
+- Where: docs/FINETUNE-PLAN.md §3.5 and §7.
+
 ### D-226 · 2026-12-01 · The TPU test ran: the 27B loads and takes LoRA on Kaggle's v5e-8 host, then failed moving its weights to the chips; fixed and queued again
 Area: L4 fine-tuning hardware (D-206, D-208) · Status: standing
 - **`tpusmoke1`** (main account, TPU v5e-8) left the queue on 1 Dec and ran for 41 minutes before failing.
