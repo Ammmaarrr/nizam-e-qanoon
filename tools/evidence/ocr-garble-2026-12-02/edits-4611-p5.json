@@ -1,0 +1,25 @@
+{
+ "drop": [964791, 964792, 964793],
+ "notes": {
+  "5": "the scan of this page is mirrored left to right (body and running head alike); Tesseract read the mirrored glyphs, so every block's text was reversed gibberish. Read from the page flipped back (tools/evidence/ocr-garble-2026-12-02/mirror.py 4611 5). Set aside: the running head 'PART-I THE SINDH GOVT. GAZETTE EXT. APR. 11, 2016 121' (blocks 964791-964793)."
+ },
+ "para": {
+  "964794": "(2) Where the child victim is of another faith than her or his spouse,",
+  "964795": "intended bridegroom or bride, she or he shall be given temporary custody in a child",
+  "964796": "protection institution during the pendency of the trial for the best interests of the\nchild.",
+  "964797": "(3) While providing temporary custody as per sub-rule (2), the court may\nuse its discretion and in the best interests of the child and in the interest of security,",
+  "964798": "withhold the information of the location of the child from any person with the",
+  "964799": "exception of necessary official personnel.",
+  "964800": "(4) Any person who discloses the location of the child victim shall be\nliable to penalties as contempt of court as under the Contempt of Court Act 1976 (Act\nNo. LXIV OF 1976) and any other penalties deem fit by the Court.",
+  "964801": "(5) The child may be allowed to meet her or his parents, guardians,\nhusband, intended bridegroom or in laws only upon her or his informed voluntary\nwritten consent in the best interests of the child.",
+  "964802": "Provided that any such meeting shall be supervised by a police officer, senior\nemployee of the child protection institution or any other person authorized by\nthe court.",
+  "964803": "Provided further that any such meeting may be given police protection at the\ndiscretion of the court.",
+  "964804": "11. Court may direct production of child by parent or guardian.- The Court\nto which a report is made under the first proviso of rule 8, may -",
+  "964805": "(i) call upon such parent or guardian to produce the child before it and\nshow cause why the said child should not, during the pendency of the\nproceedings, be removed from their custody; and may order the child\nto be admitted in a child protection institution or on suitable surety\nbeing offered for the safety of such child and for her or him being\nbrought before it, permit the child to remain in the custody of her or",
+  "964806": "his parent or guardian; or",
+  "964807": "(ii) if it appears to the Court that the child is likely to be removed from the\njurisdiction of the Court or is concealed, may issue a search warrant\nfor the production of the child, and order her or his immediate",
+  "964808": "admission to a child protection institution.",
+  "964809": "12. Examination of person producing or reporting.- (1) The Court before\nwhich a child is brought under rule 8 or is produced under rule 11 shall examine on\noath the person who has brought the child or made the report and record the substance\nof such examination and may order the admission of the child to a child protection",
+  "964810": "institution pending any further inquiry, if any in the best interests of the child."
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "thresholds": {
+  "min_laws_known": 3,
+  "min_words": 8,
+  "garbled": 0.15,
+  "mirrored": 0.6
+ },
+ "known_words": 45562,
+ "provisions": 1139792,
+ "scored": 892796,
+ "garbled_provisions": 10496,
+ "mirrored_provisions": 940,
+ "running_head_provisions": 16095,
+ "laws_with_garbled": 1358,
+ "served_laws_with_garbled": 1333,
+ "laws_with_garbled_by_lane": {
+  "E2": 722,
+  "E4": 609,
+  "E3": 27
+ },
+ "laws_with_running_head_units": 1465,
+ "top_20": [
+  {
+   "document_id": 5509,
+   "title": "The Finance Act, 1999",
+   "lane": "E2",
+   "garbled": 1552,
+   "scored": 2000,
+   "laws_citing": 2,
+   "judgment_refs": 1,
+   "served": true
+  },
+  {
+   "document_id": 5371,
+   "title": "Finance Act, 2020",
+   "lane": "E2",
+   "garbled": 337,
+   "scored": 830,
+   "laws_citing": 2,
+   "judgment_refs": 1,
+   "served": true
+  },
+  {
+   "document_id": 7505,
+   "title": "The Finance Act, 2025",
+   "lane": "E2",
+   "garbled": 179,
+   "scored": 995,
+   "laws_citing": 5,
+   "judgment_refs": 0,
+   "served": true
+  },
+  {
+   "document_id": 5433,
+   "title": "The Competition Ordinance, 2007",
+   "lane": "E2",
+   "garbled": 118,
+   "scored": 288,
+   "laws_citing": 9,
+   "judgment_refs": 2,
+   "served": true
+  },
+  {
+   "document_id": 8585,
+   "title": "The Companies Ordinance, 2016",
+   "lane": "E2",
+   "garbled": 142,
+   "scored": 3288,
+   "laws_citing": 3,
+   "judgment_refs": 0,
+   "served": true
+  },
+  {
+   "document_id": 5468,
+   "title": "The Finance Act, 1998",
+   "lane": "E2",
+   "garbled": 172,
+   "scored": 347,
+   "laws_citing": 1,
+   "judgment_refs": 0,
+   "served": true
+  },
+  {
+   "document_id": 8485,
+   "title": "The Competition Ordinance, 2010",
+   "lane": "E2",
+   "garbled": 102,
+   "scored": 273,
+   "laws_citing": 0,
+   "judgment_refs": 3,
+   "served": true
+  },
+  {
+   "document_id": 5431,
+   "title": "Finance Act, 2006",
+   "lane": "E2",
+   "garbled": 80,
+   "scored": 1604,
+   "laws_citing": 4,
+   "judgment_refs": 2,
+   "served": true
+  },
+  {
+   "document_id": 9717,
+   "title": "The Air Force Act, 1932",
+   "lane": "E4",
+   "garbled": 43,
+   "scored": 213,
+   "laws_citing": 70,
+   "judgment_refs": 0,
+   "served": true
+  },
+  {
+   "document_id": 7355,
+   "title": "The Customs Rules, 2001",
+   "lane": "E2",
+   "garbled": 65,
+   "scored": 5752,
+   "laws_citing": 9,
+   "judgment_refs": 0,
+   "served": true
+  },
+  {
+   "document_id": 7523,
+   "title": "The Finance Ordinance, 1980",
+   "lane": "E2",
+   "garbled": 123,
+   "scored": 1551,
+   "laws_citing": 1,
+   "judgment_refs": 0,
+   "served": true
+  },
+  {
+   "document_id": 4491,
+   "title": "Institute of Ophthalmology and Visual Sciences Employees (Terms and Conditions of Service) Rules, 2021",
+   "lane": "E2",
+   "garbled": 79,
+   "scored": 485,
+   "laws_citing": 3,
+   "judgment_refs": 0,
+   "served": true
+  },
+  {
+   "document_id": 5476,
+   "title": "The Finance Act, 1974",
+   "lane": "E2",
+   "garbled": 98,
+   "scored": 987,
+   "laws_citing": 1,
+   "judgment_refs": 0,
+   "served": true
+  },
+  {
+   "document_id": 9335,
+   "title": "Sindh Institute of Physical Medicine and Rehabilitation Act, 2019",
+   "lane": "E2",
+   "garbled": 76,
+   "scored": 89,
+   "laws_citing": 2,
+   "judgment_refs": 0,
+   "served": true
+  },
+  {
+   "document_id": 8637,
+   "title": "The Federal Laws (Revision and Declaration) Ordinance, 1981",
+   "lane": "E4",
+   "garbled": 26,
+   "scored": 1077,
+   "laws_citing": 120,
+   "judgment_refs": 5,
+   "served": true
+  },
+  {
+   "document_id": 5463,
+   "title": "The Finance Act, 2015",
+   "lane": "E2",
+   "garbled": 56,
+   "scored": 967,
+   "laws_citing": 4,
+   "judgment_refs": 0,
+   "served": true
+  },
+  {
+   "document_id": 7387,
+   "title": "The Pakistan Medical and Dental Council Ordinance, 2019",
+   "lane": "E2",
+   "garbled": 35,
+   "scored": 226,
+   "laws_citing": 2,
+   "judgment_refs": 18,
+   "served": true
+  },
+  {
+   "document_id": 5495,
+   "title": "The Finance Act, 1975",
+   "lane": "E2",
+   "garbled": 83,
+   "scored": 1591,
+   "laws_citing": 1,
+   "judgment_refs": 0,
+   "served": true
+  },
+  {
+   "document_id": 9256,
+   "title": "The Aligarh Muslim University Act, 1920",
+   "lane": "E4",
+   "garbled": 64,
+   "scored": 175,
+   "laws_citing": 2,
+   "judgment_refs": 0,
+   "served": true
+  },
+  {
+   "document_id": 9838,
+   "title": "The Insurance Act, 1938",
+   "lane": "E4",
+   "garbled": 23,
+   "scored": 541,
+   "laws_citing": 71,
+   "judgment_refs": 31,
+   "served": true
+  }
+ ]
+}

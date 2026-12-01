@@ -1172,6 +1172,69 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-240 · 2026-12-02 · The three end-to-end refusals read; the as-made University Act served through its twin; the Sindh Child Marriages Restraint Rules read page by page; a garbled-text score for the corpus
+Area: L1 corpus (released-law repair, D-029, D-076), L4 checks (T0, D-225) · Status: twin link and score standing; the Sindh Rules' replay waits for three page-edge passages; the T0 change waits for `pol7ab`'s grade
+- **The three refusals of D-239 read** (`evals/results/gpu-e2e39-failures-2026-12-02.json`). None was the writer
+  inventing law:
+  - **smoke-04:** the record of the Sindh Child Marriages Restraint Rules 2016, r.3, is a Tesseract reading ("must
+    cnsure … arée aged 1&8").
+  - **tq-00013:** the University of Islamabad Act 1973, s.11, as made, is a Gazette scan's own poor text layer
+    ("Pro-Chancelior … pestonie"), with a running head inside sub-section (1).
+  - **tq-00012:** the General Clauses Act 1897, s.24, has an extraction space before a word's hyphen ("re -enacted").
+    2,714 active units in 900 laws carry it.
+- **Not done, and why:**
+  - No fuzzy quote matching: it would pass "1&8" for "18".
+  - No rule telling the writer to copy misspellings: that would print garbled law as a quotation.
+- **T0 (pending):** `locate()` will read a space before an in-word hyphen as nothing, as D-225 does for the space after
+  a line-end hyphen. What is printed is still the record's own span. The change is made after `pol7ab` is graded, so
+  /7 and /4 are judged by one checker; then both are regraded.
+- **The University of Islamabad Act 1973 (doc 7248, Act No. XXVIII of 1973, as made) is linked to the Quaid-e-Azam
+  University Act 1973 (doc 4258, the Pakistan Code consolidated text of the same Act)** under D-029.
+  - Both texts print "ACT NO. XXVIII OF 1973" with the same long title, and the consolidated text records the rename.
+    The stored numbers are missing on both, so the automatic match never paired them.
+  - `tools/record_consolidated_twins.py` gains `REVIEWED_PRINTED_NUMBERS` (basis `same_number_year_title_reviewed`,
+    with the printed lines as evidence) and `--only DOC`. `--only` records one pair: the WAPDA pair (9841 → 2437)
+    that the tool also finds was listed, not recorded.
+  - `refresh_serving.py`: 10,757 laws served, 8,694 current. `operative_provision` now serves 4258 only. The garbled
+    as-made text stays citable and is no longer served. It also ends the two copies tq-00013's packet held.
+- **The Sindh Child Marriages Restraint Rules 2016 (doc 4611) are read page by page** against 130–260 dpi renders
+  (`tools/evidence/ocr-garble-2026-12-02/edits-4611-*.json`; tools `render.py`, `crop.py`, `mirror.py`,
+  `merge_edits.py`, `proto.py`, `tree_dump.py`).
+  - **Page 5 is a mirrored scan.** Rules 10(2) to 12 were served as reversed gibberish ("sevoge zifl 10 19d …").
+    It is read from the page flipped back.
+  - **The served tree was broken:** 31 rules of the 44 printed. Garbled punctuation ("9," and "Police. (1)") kept rules
+    from opening; chapters were "V1" and "il"; one rule 7 was rule 17; the Gazette's "PART-I" head opened a second
+    Part.
+  - **Prototype** (the worker's own dry run with the readings in memory, never written): all 44 printed rules (1–45;
+    the Gazette prints no rule 30), Chapters I, II, III, VI, IV and IV as printed, S7 0.
+    - Reviewed overrides: chapter openers for "Chapter I" and "Chapter-IV" (p9), and a printed rule opener for "32"
+      (no stop after the number).
+    - As printed and kept: duplicate items "(iii)" and "(vi)", and the second "Chapter – IV".
+  - **Waits:** the scan cuts the right edge of rules 19(5), 20(1) and 40(e), in blocks 964850, 964851 and 964987. No
+    word there is guessed.
+    - The only other copy found is on the Sindh Judicial Academy site behind a bot check. The automated download was
+      refused and was not worked around. The owner is asked to read it in a browser.
+    - A search excerpt, "(1) In the case of … is not within the", is a lead, not a reading.
+  - Then: hold, record (`txgo`), replay, verifiers, `post_replay_sequence`, chunks re-cut and embedded in both spaces,
+    links, and golden rebuild.
+- **A garbled-text score for the corpus** (`tools/text_quality.py`, `docs/text-quality/`):
+  - **The method:**
+    - A word is known when 3 clean (E2, printable ≥ 0.999) released laws use it: 45,562 words.
+    - A provision of 8 or more words is flagged at 15% unknown, and "mirrored" at 60%.
+    - Laws are ranked by garbled provisions × (1 + ln(1 + citing laws + judgment references)).
+  - **The results:**
+    - 10,496 of 892,796 scored provisions are flagged (1.2%), 940 of them mirrored or reversed.
+    - 16,095 provisions carry a Gazette running head.
+    - 1,358 laws are affected, 1,333 of them served: lane E2 722, E4 609, E3 27.
+  - **Read:** 23 of 25 flags drawn at random are misread text (.92). The 2 misses are correct rare words (timber
+    species, "Sunni Majlis-e-Awkaf").
+  - **First in rank:** Finance Act 1999 (1,552 of 2,000 flagged), Finance Act 2020, Finance Act 2025, Competition
+    Ordinance 2007, Companies Ordinance 2016.
+  - **Repair order** (README): first a consolidated twin where one exists, then page readings, with running heads
+    as their own batch.
+- Where: tools/text_quality.py; docs/text-quality/; tools/record_consolidated_twins.py; tools/evidence/ocr-garble-2026-12-02/;
+  evals/results/gpu-e2e39-failures-2026-12-02.json.
+
 ### D-239 · 2026-12-02 · The 39 comparison questions end to end on the GPU profile; the CPU-refused situations through the GPU gate; the within-law measurement's second round
 Area: L3 GPU retrieval (D-099, D-180, D-182), L4 writer and checks (D-187, D-202), fine-tune data (D-236) · Status: measured; the GPU-vs-CPU-packet accuracy comparison under the same policy waits for `pol7ab`; D-238's rules not yet applied
 - **The 39 end to end on the GPU profile** (`tools/kaggle/gpu_e2e.py`; report `evals/results/gpu-e2e39-2026-12-02.json`).

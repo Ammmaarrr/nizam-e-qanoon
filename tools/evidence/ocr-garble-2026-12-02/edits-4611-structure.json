@@ -1,0 +1,15 @@
+{
+ "notes": {
+  "1": "The block lines are read in printed order with each heading its own block: the notification's preamble runs on in block 964728, 'Chapter I / PRELIMINARY' stands alone in block 964729, and rule 1 opens block 964730."
+ },
+ "overrides": {
+  "1": {"source_chapter_opener_blocks": [964729]},
+  "9": {"source_chapter_opener_blocks": [964867]},
+  "11": {"source_printed_rule_openers": [{"source_block_id": 964927, "label": "32", "source_prefix": "32 Functioning of the Provincial"}]}
+ },
+ "overrides_fix": {
+  "1": "reviewed_chapter_opener: page 1 prints 'Chapter I / PRELIMINARY', centred, above rule 1",
+  "9": "reviewed_chapter_opener: page 9 prints 'Chapter-IV / Provincial Monitoring Committee on Child Marriage', centred, above rule 24 (the hyphen kept the chapter grammar from reading it)",
+  "11": "reviewed_printed_rule_opener: page 11 prints rule 32 as '32  Functioning of the Provincial Committee - (1) ...' with no stop after the number; it opens rule 32, which had been read into rule 31"
+ }
+}

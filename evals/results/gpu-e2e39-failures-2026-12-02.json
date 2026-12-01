@@ -1,0 +1,38 @@
+{
+ "run": "gene2e39 (D-239): the 39 comparison questions end to end on the GPU profile, policy /7, Qwen3.8-27B Q4_K_M",
+ "read": "2026-12-02, each refused quote compared with its evidence item's text as the packet carried it",
+ "failures": [
+  {
+   "request_id": "smoke-04",
+   "question": "What is the minimum age of marriage for a girl in Sindh?",
+   "refusal": "T0 SUPPORT_INVALID: C4 quote not in E15",
+   "item": "Child Marriages Restraint Rules, 2016 (Sindh), s. 3",
+   "quote": "must ensure that the bride and the bridegroom are aged 18 or above",
+   "record": "must cnsure that the bride and the bridegroom.arée aged 1&8 or above",
+   "cause": "OCR-garbled record: lane E4 (tesseract-5.3.4), document printable_ratio 0.7396. The writer wrote the law's true words; the record does not hold them.",
+   "fix": "corpus: re-read the law (Document AI lane D-114, or page reading) and replay; the checker's refusal was correct"
+  },
+  {
+   "request_id": "tq-00012",
+   "question": "What does the law say about continuance of existing orders?",
+   "refusal": "T0 SUPPORT_INVALID: C3 quote not in E11",
+   "item": "General Clauses Act, 1897, s. 24",
+   "quote": "... so far as it is not inconsistent with the provisions re-enacted, continue in force",
+   "record": "... so far as it is not inconsistent with the provisions re -enacted, continue in force",
+   "cause": "an extraction space before a word's hyphen ('re -enacted'); every other character matches. 2,714 active units in 900 laws carry the pattern [a-z] -[a-z]{2,}.",
+   "fix": "T0 locate(): read a space before an in-word hyphen as nothing, as D-225 already does for the space after a line-end hyphen; the renderer still prints the record's own span"
+  },
+  {
+   "request_id": "tq-00013",
+   "question": "What does the law say about pro-Chancellor?",
+   "refusal": "T0 SUPPORT_INVALID: C3 quote not in E27",
+   "item": "The University of Islamabad Act, 1973, s. 11",
+   "quote": "the Pro-Chancellor shall exercise all powers and perform all functions of the Chancellor",
+   "record": "the Pro-Chancelior shall exercise all powers and pestonie all functions of the Chancellor",
+   "cause": "the source PDF's own poor text layer (lane E2, pymupdf): heading 'Pre-Chanceller', and a Gazette running head leaked into sub-section (1) ('Parr Ij | THE GAZETTE OF PAKISTAN, EXTRA., FEB. 9, 1973 gi'). The writer's other quote from the same item located.",
+   "fix": "corpus: re-read the law and set the running head aside (leakscan missed it); same repair lane as smoke-04"
+  }
+ ],
+ "released_laws_by_lane": {"E2": 8797, "E4 (tesseract)": 1827, "E3": 185},
+ "not_fixes": "no fuzzy quote matching: it would let a changed number or word ('1&8' against '18') pass as the law's words; no prompt rule to copy misspellings: it would print garbled law as a quotation"
+}

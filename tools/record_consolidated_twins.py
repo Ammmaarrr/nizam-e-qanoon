@@ -43,6 +43,18 @@ REVIEWED_TITLES = {
 }
 
 
+# Pairs a person reviewed whose stored numbers are both missing, where each text PRINTS the same number and the titles
+# are shown to be one law (D-240). Recorded with basis same_number_year_title_reviewed; the printed lines are the
+# evidence. (as-made doc, consolidated doc) -> (printed number, the evidence).
+REVIEWED_PRINTED_NUMBERS = {
+    (7248, 4258): ("XXVIII",
+                   "as made (Gazette of Pakistan Extra., 9 Feb 1973, p.75) prints 'ACT No. XXVIII OF 1973 / An Act to "
+                   "reconstitute and reorganize the University of Islamabad'; the consolidated text prints 'ACT NO. "
+                   "XXVIII OF 1973' with the same long title and preamble, and its own note 4 to s.2(u) records the "
+                   "University renamed the Quaid-e-Azam University. Stored numbers are missing on both."),
+}
+
+
 def title_words(t: str) -> set[str]:
     t = re.sub(r",?\s*\(?\d{4}\)?.*$", "", t or "")            # drop the year and anything after it
     return {w for w in re.findall(r"[a-z]+", t.lower()) if w not in STOP and len(w) > 1}
@@ -55,6 +67,8 @@ def overlap(a: set[str], b: set[str]) -> float:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--only", type=int, metavar="AS_MADE_DOC",
+                    help="record only this as-made document's pair (the others are listed, never written)")
     args = ap.parse_args()
     from nizam.storage.db import connect
     with connect() as conn, conn.cursor() as cur:
@@ -96,6 +110,8 @@ def main() -> int:
                     found.append((c, "same_number_year_title_overlap", ov))
                 elif same_number and (a[3], c[3]) in REVIEWED_TITLES:
                     found.append((c, "same_number_year_title_reviewed", ov))
+                elif not a[7] and not c[7] and (a[3], c[3]) in REVIEWED_PRINTED_NUMBERS:
+                    found.append((c, "same_number_year_title_reviewed", ov))
                 elif same_number:
                     near.append((a, c, ov))
             if len(found) == 1:
@@ -120,13 +136,20 @@ def main() -> int:
                 counts["withdrawn_kept"] += 1; continue
             if prior and prior[2] == "recorded" and (prior[3], prior[4]) == (c[1], c[2]):
                 counts["unchanged"] += 1; continue
+            if args.only is not None and a[3] != args.only:
+                print(f"  (not recorded: --only {args.only})")
+                counts["skipped_only"] = counts.get("skipped_only", 0) + 1
+                continue
             evidence = dict(reviewer_type="tool+claude review of the printed list", owner_decision=DECISION,
                             as_made_document=a[3], consolidated_document=c[3], title_word_overlap=round(ov, 3),
                             numbers=[a[7], c[7]], provisions=[a[11], c[11]],
                             as_made_source="drs.molaw.gov.pk (Gazette as made)",
                             consolidated_source="pakistancode.gov.pk (consolidated)",
                             **({"title_review": REVIEWED_TITLES[(a[3], c[3])]}
-                               if basis == "same_number_year_title_reviewed" else {}))
+                               if (a[3], c[3]) in REVIEWED_TITLES else {}),
+                            **({"printed_number": REVIEWED_PRINTED_NUMBERS[(a[3], c[3])][0],
+                                "printed_number_review": REVIEWED_PRINTED_NUMBERS[(a[3], c[3])][1]}
+                               if (a[3], c[3]) in REVIEWED_PRINTED_NUMBERS else {}))
             cur.execute("""INSERT INTO consolidated_twin
                              (as_made_observation_id, as_made_expression_ordinal, consolidated_observation_id,
                               consolidated_expression_ordinal, as_made_title, consolidated_title, basis, assertion,

@@ -1,0 +1,39 @@
+{
+ "version": "gate-v2-2026-11-20",
+ "rule": "evals/results/gate-rule-2026-11-20.json",
+ "addenda": [
+  "evals/results/gate-rule-addendum-agree-2026-11-20.json",
+  "evals/results/gate-rule-addendum-scope-2026-11-20.json",
+  "evals/results/gate-rule-addendum-reach-2026-11-27.json"
+ ],
+ "provisional": "fitted on draft golden sets 1-10 (D-095, D-104); refit when the reviewed split exists",
+ "bundle": 10,
+ "modes": {
+  "gpu": {
+   "features": [
+    "top",
+    "margin"
+   ],
+   "mean": [
+    6.82793898,
+    1.72619036
+   ],
+   "scale": [
+    1.65903112,
+    1.71893553
+   ],
+   "coef": [
+    1.2535845,
+    1.10197869
+   ],
+   "intercept": 3.82385281,
+   "tau": 0.663215,
+   "target_precision": 0.95,
+   "dense_generation": 2,
+   "fitted_on": "dev, split-v1, 283 scored cases",
+   "oof_answered_precision": 0.9517,
+   "oof_coverage_of_sufficient": 0.9697,
+   "reranker": "Qwen/Qwen3-Reranker-8B@77d193c791ed757ca307ee72715aa132723da912@nf4"
+  }
+ }
+}
