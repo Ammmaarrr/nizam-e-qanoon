@@ -175,6 +175,116 @@ Two consequences:
 Note: trimming compiles the prompt with today's compiler (policy /5), while the pilot's replies were written under
 /4. They pass /5's checks, but the full run regenerates under the final policy.
 
+### 3.5a The training set to build (D-233)
+
+**Aim (owner, 1 Dec):** a writer that **actually improves**, including on **difficult questions**, and that writes in
+**Pakistan's legal language**. Each aim has a measure, fixed before training:
+
+| Aim | Measure | Base today (pilot3) | Tuned must |
+|---|---|---|---|
+| Correct, checked answers | clean rate on held-out laws and golden dev | 85.5% of prompts in 2 tries; 69% of single replies | rise, with no failure class worse (§5) |
+| Difficult questions | clean rate on the **hard** tier | 50% of replies (easy 76%, medium 62%) | rise most here |
+| No citations written | T0 citation refusals | 35 of 400 | fall |
+| Pakistan's legal language | term retention (`legal_terms.py`): the law's terms in a claim's quote that the claim keeps | 90% on clean replies (1,284 / 1,434) | not fall; "prescribed", "offence", "court martial", "notified" were the misses |
+| Urdu and Roman Urdu | clean rate on the coverage set's Urdu prompts | not measured yet (no Urdu in v1) | measured, and not below English |
+
+**Difficulty** (`tools/finetune/difficulty.py`). The score is read from the seed section and the question, weighted
+by what made the base writer fail in the pilot:
+
+| Feature | Weight | Clean when present vs absent |
+|---|---|---|
+| conflict ("notwithstanding" / "subject to" on the seed unit) | 2 | 46% vs 70% |
+| open (names no law; a situation) | 2 | 53% vs 72% |
+| long unit (over 3,000 characters) | 1 | 56% vs 69% |
+| "as may be prescribed" / notified | 1 | 64% vs 70% |
+| Urdu or Roman Urdu | 1 | provisional: not yet measured |
+| proviso | 0 | 67% vs 69% (no harder) |
+| quantity (terms, fines, days) | 0 | 74% vs 63% (easier) |
+
+- Tiers: easy 0, medium 1–2, hard 3+.
+  - Pilot: 76% / 62% / 50% clean.
+  - The 2,540 built packets: 1,756 / 678 / 106. The template questions are mostly easy, which is why the coverage
+    set (situations, Urdu) matters.
+- Once graded, the base writer's own verdict decides: a prompt it failed even once is hard for it. In the pilot
+  that was 98 of 200 (69 one-of-two, 29 neither).
+
+**How difficulty enters the set:**
+1. **More tries where clean is rarer:** easy 1, medium 2, hard 4 candidates (`full_export.py`, per-prompt `k`).
+   Without this, rejection sampling keeps mostly easy prompts.
+2. **A second pass:** a prompt with no clean reply after its tries gets 2 more at temperature 0.7. The 29 "neither"
+   prompts are where this pays.
+3. **A quota at selection:**
+   - at least 40% of the examples come from prompts the base writer failed at least once;
+   - at least 35% from the medium and hard tiers.
+
+   Easy examples are down-sampled if needed, never hard ones padded.
+4. **Preference pairs (DPO, round 2):** each prompt with a clean and a failed reply gives a pair, about one prompt in
+   three. These are by construction the hard-but-solvable cases.
+5. **Too-long examples are the complex ones** (22 of 171 in the pilot). The sequence ceiling is set from the
+   training host (`tpusmoke2`): 12,288 tokens if it fits, so they are kept.
+
+**Legal language:**
+- policy /6 tells the writer to keep the law's terms and gloss an everyday word in brackets ("gratification (a
+  bribe)");
+- selection prefers, among clean replies, the one with higher term retention;
+- the comparison reports it.
+
+The Urdu and Roman Urdu questions are written as people write them, so the answers learn to pair the statute's term
+with the everyday word.
+
+**What the full set is:**
+
+| Source | Prompts | Held out (laws never trained) | Candidates | Expected clean examples |
+|---|---|---|---|---|
+| v1, template questions (built) | 2,540 | 289 | 3,161 for 2,251 prompts | ~1,650 after trimming, the gold rule and the law cap |
+| v3 coverage: situation (English) | ≤600 | ~10% | 2 each (open, medium) | — |
+| v3 coverage: Urdu script | ≤600 | ~10% | 4 each (open + Urdu, hard) | — |
+| v3 coverage: Roman Urdu | ≤600 | ~10% | 4 each | — |
+| v3 subtotal | ~1,200–1,800 (gate and drift filter the 600 seeds) | — | ~3,000–4,500 | ~750–1,150 |
+| **Total** | **~3,700–4,300** | **~400** | **~6,200–7,700** (+~10% second pass) | **~2,400–2,800 SFT examples, ~1,200 preference pairs** |
+
+- Held out for evaluation: about 400 production prompts by law, with a hard subset.
+- The precedent examples are a later round: they need the precedent context in the packet (ANSWER-COMPOSITION S3+).
+- Whether more is needed is decided by the learning curve (PRODUCTION-READINESS §5.3).
+
+**How it is built** (each step's tool; ✅ built):
+1. ✅ Final prompt.
+   - policy /6 (D-233);
+   - its A/B against /5 on the same 214 prompts once `pol5ab` has decided /5.
+2. ✅ `rewrite_export.py` → Kaggle `rewrite1` → ✅ `rewrite_import.py`. The v3 questions and prompts go through the
+   real `retrieve()`.
+3. People:
+   - a native Urdu reader checks 60 of the v3 Urdu and Roman Urdu questions;
+   - the lawyer reads the pilot's first 50.
+4. ✅ `difficulty.py` (tiers) → ✅ `full_export.py`:
+   - every prompt recompiled under the final policy;
+   - held-out laws set aside;
+   - k by tier;
+   - chunks of at most 10 session-hours.
+5. Kaggle:
+   - one chunk per account at a time (the owner's queue rule, `kg.sh embeddelete` for a stuck one);
+   - 4 accounts.
+6. ✅ `select_examples.py` (clean, quota, term retention, DPO pairs) on each chunk as it lands, then the second pass.
+7. ✅ `trim_examples.py` (distractors, the ceiling, gold, law cap, held-out) → lawyer's 5% sample → train.
+
+**What takes a week** (candidate generation is the long pole):
+- **Cost:**
+  - v1 is 92.7 estimated session-hours (10 chunks, dry run 1 Dec);
+  - v3 about 90–110;
+  - the second pass about 15–20;
+  - **about 200–220 hours in all.**
+- **Supply:** Kaggle gives about 30 GPU-hours a week per account (third-party reports; 12-hour sessions; check each
+  account's quota page). Four accounts give about 120 hours a week.
+- **So the generation takes about 1.7–1.9 weeks on the free accounts.** It is about 1.4 weeks if C9's shorter
+  output (half the writing time) is adopted first.
+- Everything else is hours, not days:
+  - the A/B runs: about 5 hours each, on Kaggle;
+  - the import: about 2 hours on the laptop;
+  - the recompile and export: under a minute per 2,500 prompts;
+  - selection and trimming: minutes per chunk.
+- The people steps (Urdu sample, lawyer's 50) run in parallel with generation and must finish before training.
+- Training itself is short: about 600 steps at batch 8 for 2,400 examples × 2 epochs, timed by `tpusmoke2`.
+
 ### 3.6 Lawyer review (people)
 
 200 random examples plus 100 high-risk ones (liberty, deadline, custody, eviction). Acceptance: at least 97% of claims

@@ -23,6 +23,7 @@ from nizam.generation.contracts import Draft, GenerationRequest, ProviderComplet
 from nizam.generation.draft import propose  # noqa: E402
 from nizam.generation.providers.fake import ScriptedProvider  # noqa: E402
 from nizam.generation.render import render  # noqa: E402
+from tools.finetune.legal_terms import retention  # noqa: E402
 
 
 @dataclass(frozen=True)
@@ -40,6 +41,13 @@ class Grade:
     asks_facts: bool = False         # missing facts asked, or a conditional branch given
     t2: bool = False                 # the claim-faithfulness check (T2) was applied
     scope_missing: tuple = ()        # communities a cited law is limited to that the answer never names
+    terms_kept: int = 0              # D-233: legal terms in a claim's quote that its text keeps (legal_terms.py)
+    terms_seen: int = 0              # ... of those seen in the quotes
+
+    @property
+    def term_retention(self) -> float:
+        """the share of the law's own terms the claims keep; 1.0 when the quotes hold none"""
+        return self.terms_kept / self.terms_seen if self.terms_seen else 1.0
 
     @property
     def clean(self) -> bool:
@@ -92,7 +100,9 @@ def grade(packet, request_id: str, text: str, finish: str, reader, nli=None, t2_
     rule = any(packet.item(s.handle).role in RULE_ROLES for b in out.blocks for c in b.claims for s in c.support)
     asks = bool(out.missing_facts) or any(b.kind == "conditional_application" for b in out.blocks)
     ok = isinstance(final, t4.VerifiedAnswer)
+    kept, seen = retention(out, packet)
     return Grade(ok, "VERIFIED" if ok else final.code, "" if ok else "; ".join(final.reasons)[:300],
                  claims=len(rendered.claims), rendered=sum(c.status == "rendered" for c in rendered.claims),
                  quotes=quotes, qualifications=quals, chars=len(text or ""), rejected=rej, cites_rule=rule,
-                 asks_facts=asks, t2=nli is not None, scope_missing=scope_missing(packet, out))
+                 asks_facts=asks, t2=nli is not None, scope_missing=scope_missing(packet, out),
+                 terms_kept=kept, terms_seen=seen)

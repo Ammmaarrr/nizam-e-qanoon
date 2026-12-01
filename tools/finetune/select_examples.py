@@ -52,14 +52,18 @@ def select(prompts: dict, candidates: list[dict], reader, nli=None, t2_calibrati
                     "VERIFIED_SCOPE_NOT_NAMED" if g.scope_missing else "VERIFIED_NO_RULE_CITED"] += 1
             scored.append((g, c))
         open_q = forms.get(qid) == "open"
+        # D-233: among clean replies, the one that keeps the law's own terms (legal_terms.py), to a tenth, before
+        # the count of verified claims and quotes: the tuned writer should speak the statute book's language
         good = sorted((x for x in scored if x[0].clean),
-                      key=lambda x: ((x[0].asks_facts if open_q else 0),) + x[0].score, reverse=True)
+                      key=lambda x: ((x[0].asks_facts if open_q else 0), round(x[0].term_retention, 1))
+                      + x[0].score, reverse=True)
         bad = [x for x in scored if not x[0].clean and (x[1].get("text") or "").strip()]
         if not good:
             continue
         best = good[0][1]
         messages = list(p["messages"]) + [{"role": "assistant", "content": best["text"]}]
-        sft.append(dict(qid=qid, messages=messages))
+        # base_failed: the base writer failed this prompt at least once -- where training can teach (D-233)
+        sft.append(dict(qid=qid, messages=messages, base_failed=bool(bad) or len(good) < len(scored)))
         if bad:
             g, c = bad[0]
             why = g.reason or ("; ".join(f"{cid}: {r}" for cid, r in g.rejected) if g.rejected else "no rule cited")
@@ -71,10 +75,37 @@ def select(prompts: dict, candidates: list[dict], reader, nli=None, t2_calibrati
     return sft, dpo, report
 
 
+def apply_quota(sft: list[dict], tiers: dict, failed_share: float = 0.40, hard_share: float = 0.35,
+                seed: int = 0) -> tuple[list[dict], dict]:
+    """D-233: the set must not drift toward easy prompts. If prompts the base writer failed are under failed_share of
+    the examples, or medium-and-hard tiers under hard_share, examples that are easy on BOTH counts (all candidates
+    clean, easy tier) are dropped at random until both shares hold or none is left. Hard examples are never invented
+    or duplicated: a short stratum is reported, and filled by generating more, not by padding."""
+    import random
+    rng = random.Random(seed)
+    def shares(rows):
+        n = max(1, len(rows))
+        return (sum(r["base_failed"] for r in rows) / n,
+                sum(tiers.get(r["qid"], "easy") != "easy" for r in rows) / n)
+    rows = list(sft)
+    easy = [r for r in rows if not r["base_failed"] and tiers.get(r["qid"], "easy") == "easy"]
+    rng.shuffle(easy)
+    dropped = 0
+    while easy and any(s < t for s, t in zip(shares(rows), (failed_share, hard_share))):
+        rows.remove(easy.pop())
+        dropped += 1
+    f, h = shares(rows)
+    return rows, dict(examples=len(rows), dropped_easy=dropped, base_failed_share=round(f, 3),
+                      medium_hard_share=round(h, 3), met=f >= failed_share and h >= hard_share)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("dir", type=Path)
     ap.add_argument("--t2", action="store_true", help="also run T2 (mDeBERTa NLI); off: it misreads legal exceptions (D-211)")
+    ap.add_argument("--quota", action="store_true",
+                    help="D-233: keep >=40%% of examples from prompts the base failed and >=35%% medium/hard "
+                         "(DIR/difficulty.jsonl), by dropping examples that are easy on both counts")
     a = ap.parse_args()
     from nizam.generation import t2
     from nizam.generation.render import DatabaseReader
@@ -86,6 +117,10 @@ def main() -> int:
         from nizam.inference.nli import nli as load_nli
         nli = load_nli()
     sft, dpo, report = select(prompts, cands, DatabaseReader(), nli, t2.calibration() if nli else None, forms)
+    if a.quota:
+        diff = a.dir / "difficulty.jsonl"
+        tiers = {json.loads(x)["qid"]: json.loads(x)["tier"] for x in open(diff, encoding="utf-8")} if diff.exists() else {}
+        sft, report["quota"] = apply_quota(sft, tiers)
     for name, rows in (("sft.jsonl", sft), ("dpo.jsonl", dpo)):
         with open(a.dir / name, "w", encoding="utf-8") as f:
             for r in rows:

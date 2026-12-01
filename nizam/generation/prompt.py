@@ -17,8 +17,9 @@ from dataclasses import dataclass, replace
 from nizam.generation.contracts import GenerationRequest, output_schema
 from nizam.generation.packet import EvidencePacket
 
-POLICY_VERSION = "nizam.policy/5"      # /2 D-202 quote first, rules, example; /3 D-204 and /4 D-205: smoke lessons;
-#                                        /5 D-228: LAWS names, citations from the question and from an item's words
+POLICY_VERSION = "nizam.policy/6"      # /2 D-202 quote first, rules, example; /3 D-204 and /4 D-205: smoke lessons;
+#                                        /5 D-228: LAWS names, citations from the question and from an item's words;
+#                                        /6 D-233: the law's own terms; FINDINGS counts instead of id lists
 
 POLICY = """You write legal information about Pakistani law from evidence you are given. You do not give legal advice.
 
@@ -93,6 +94,11 @@ How Pakistani statutes are written, and what that means for your claims:
 - "with the previous sanction of" / "with the consent of": a permission is required first; state it.
 - "within N days / months": a time limit. Keep it exact, and tag the claim "deadline".
 
+Write in the law's own language. Keep the terms the provision uses ("prescribed", "notified", "offence",
+"cognizable", "gratification", "public servant", "court martial", "khula", "mutation"); never swap one for a looser
+everyday word. Where the question used an everyday word, write the law's term and give the everyday word once in
+brackets: "gratification (a bribe)".
+
 An EXAMPLE of the form (the law in it is an example only, never your evidence):
 """
 
@@ -162,8 +168,23 @@ def model_facts(facts: tuple) -> str:
 def _model_coverage(coverage: dict | None) -> dict:
     """the coverage findings the model reads. D-216: wall-clock timings (assembly_ms, timings_ms) say nothing about
     the law and differ on every run of the same evidence, so they reach neither the prompt nor its delimiter"""
-    return {k: v for k, v in (coverage or {}).items()
-            if isinstance(v, (str, int, float, bool, list)) and not k.endswith("_ms")}
+    out = {k: v for k, v in (coverage or {}).items()
+           if isinstance(v, (str, int, float, bool, list)) and not k.endswith("_ms")}
+    # D-233 (C9 step 4): `omitted` and `continued_definitions` list provision ids the model cannot cite or use (the
+    # median FINDINGS was 1,197 characters, most of it these ids; p90 3,099). What the model can use is how much was
+    # left out and why ("2 governing units for budget" is a coverage_limit to state), so it reads counts; the packet
+    # record keeps the ids (INV-3).
+    if isinstance(out.get("omitted"), list):
+        counts: dict[str, int] = {}
+        for o in out["omitted"]:
+            if isinstance(o, dict):
+                reason = str(o.get("reason") or "?").split(" ")[0]
+                k = f"{o.get('role') or '?'}: {reason}"
+                counts[k] = counts.get(k, 0) + 1
+        out["omitted"] = dict(sorted(counts.items()))
+    if isinstance(out.get("continued_definitions"), list):
+        out["continued_definitions"] = len(out["continued_definitions"])
+    return out
 
 
 # D-228 (C11): in the pilot (D-225), 35 of 400 replies were refused for a citation in a claim, 15 of them a law's title

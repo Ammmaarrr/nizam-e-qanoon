@@ -1172,6 +1172,73 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-233 · 2026-12-01 · What was left before the training set is built: legal language, difficulty, the full export; definition pruning measured and refused
+Area: L4 prompt, fine-tuning data (owner; D-207, D-211, D-225–D-231; C9) · Status: standing (policy /6 awaits its A/B)
+- **Owner:** build what is left before the training set. Training must include difficult examples, must actually
+  improve the writer, and must teach Pakistan's legal language. Then state the full set, how it is built, and what
+  takes a week.
+- **C9 step 2, definitions only when used: measured and NOT adopted.**
+  - A rule keeping a definition only when its term appears in the question or the other evidence, iterated, kept
+    92% of the pilot's 4,358 definitions. It cut evidence by about 4% (33,562 → 32,091 characters, median).
+  - It would have dropped 2 definitions that replies cited, one in a clean reply.
+  - Assembly already admits only in-scope definitions. Reverted.
+- **C9 step 4, FINDINGS: adopted.** `omitted` and `continued_definitions` reach the model as counts. `omitted` is
+  counted by role and reason ("governing: budget": 2), which is what a coverage_limit needs. The provision ids stay
+  in the packet record.
+  - The median FINDINGS was 1,197 characters, mostly these ids (p90 3,099).
+- **Legal language:**
+  - **Policy /6** adds: keep the law's own terms ("prescribed", "notified", "offence", "cognizable",
+    "gratification", "public servant", "court martial", "khula", "mutation"), and gloss an everyday word in
+    brackets ("gratification (a bribe)").
+  - **Measure:** `tools/finetune/legal_terms.py` counts term retention, the law's terms in a claim's quote that the
+    claim keeps.
+    - The terms are each packet's own defined terms (everyday words such as "person" or "Government" excluded) plus
+      a lexicon of Pakistani legal practice.
+    - Inflections count as kept ("imprisoned" keeps "imprisonment").
+    - Base writer, pilot3 clean replies: **90%** (1,284 of 1,434). The misses that matter are "prescribed",
+      "offence", "court martial", "notified".
+  - `grading.Grade` carries `terms_kept`/`terms_seen`. Selection prefers higher retention among clean replies.
+- **Difficulty** (`tools/finetune/difficulty.py`):
+  - **Packet-wide features failed:** 190 of 200 pilot prompts came out "hard".
+  - The score is now read from the seed unit and the question, weighted by the pilot's clean rates:
+    - conflict 2 (46% vs 70%);
+    - open 2 (53% vs 72%);
+    - long unit 1;
+    - prescribed 1;
+    - Urdu 1 (provisional);
+    - proviso and quantity 0: no harder, quantity even easier.
+  - **Tiers:** easy 76%, medium 62%, hard 50% clean in the pilot. These weights were fitted on the pilot, so the
+    coverage set's grades re-check them.
+  - **The base writer's own failure overrides once graded:** 98 of 200 pilot prompts failed at least once.
+- **Difficulty enters the set** (FINETUNE-PLAN §3.5a):
+  - k by tier (1/2/4);
+  - a second pass of 2 more tries for prompts with no clean reply;
+  - a selection quota: ≥40% of examples from prompts the base failed, ≥35% medium and hard;
+  - DPO pairs from the mixed prompts;
+  - a sequence ceiling of 12,288 tokens if the training host allows, so the long, complex examples stay.
+- **Built for the full run:**
+  - `gen_smoke_kernel.py` reads a per-prompt `k`;
+  - `tools/finetune/full_export.py` recompiles every prompt under the policy in code, sets held-out laws aside,
+    gives each prompt its tier's k, and packs session-sized chunks.
+  - **Dry run on v1:** 2,251 prompts to generate, 289 held out, 3,161 candidates, 92.7 estimated session-hours,
+    10 chunks.
+- **The full set:**
+  - about 3,700–4,300 prompts (v1 2,540 plus v3 about 1,200–1,800);
+  - about 400 held out;
+  - about 6,200–7,700 candidates;
+  - **about 2,400–2,800 SFT examples and about 1,200 preference pairs.**
+- **What takes a week:** generation, about 200–220 T4-pair hours against about 120 a week from four free accounts
+  (Kaggle's quota is about 30 GPU-hours a week each, third-party reports). So **about 1.7–1.9 weeks**, or about 1.4
+  with shorter output. Everything else is hours, plus the people steps in parallel.
+- **Quota built:** `select_examples.py --quota` (`apply_quota`) drops only examples that are easy on both counts
+  (all candidates clean, easy tier) until the shares hold. It never pads a short stratum.
+  - Re-selected pilot3 with it and with term retention: 171 examples, 69 pairs, base-failed share .404,
+    medium-and-hard .409. The quota is met with nothing dropped. Earlier outputs are kept in `pilot3/before-d233/`.
+- **Tests:** `tests/test_finetune_terms.py` (counts not ids; defined terms; retention; generic words; the quota).
+  Generation and fine-tuning tests: 211 pass.
+- Where: nizam/generation/prompt.py (policy /6, `_model_coverage`); tools/finetune/{legal_terms,difficulty,
+  full_export}.py, grading.py, select_examples.py; tools/kaggle/gen_smoke_kernel.py; docs/FINETUNE-PLAN.md §3.5a.
+
 ### D-232 · 2026-12-01 · The GPU reranker is served in 4-bit (NF4) by default
 Area: L3 serving (D-101, D-180, D-182; owner) · Status: standing; supersedes D-182's "fp16 unless one card"
 - **Owner:** the reranker is 4-bit if it gives the same results as 16-bit.

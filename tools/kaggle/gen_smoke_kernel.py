@@ -181,7 +181,7 @@ def run_prompts(m, cfg):
             res["stopped"] = f"time budget reached after {len({r['request_id'] for r in res['replies']})} prompts"
             say(res["stopped"])
             break
-        for j in range(k):
+        for j in range(int(p.get("k") or k)):          # D-233: a prompt may carry its own count (difficulty tier)
             body = {"model": m["alias"], "messages": as_messages(p["messages"], m.get("merge_system")),
                     "max_tokens": 2000,
                     "temperature": 0.0 if j == 0 else temp, "seed": j,
