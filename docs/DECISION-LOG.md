@@ -1172,6 +1172,57 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-241 · 2026-12-02 · Owner: the fine-tuned writer first, the garbled-text repair second; misreads measured on scans only; 11 more twins; TPU run 2 out of memory
+Area: owner ruling, L1 corpus (D-029, D-240), fine-tune (D-208, D-210) · Status: standing
+- **Owner, 2 Dec:** "keep all released; you read by hand the top-priority ones and give the easy ones to the VLM so it
+  can do others; divide this task; this is 2nd priority, main is have model ready after finetune."
+  - The fine-tune track comes first.
+  - The repair runs in gaps and on idle Kaggle quota.
+  - No law is left held: it is held only for the moment of its own replay and released again in the same session.
+  - Earlier the same day the owner rejected a blanket re-OCR ("you would have to do most yourself").
+- **The score, method /2** (`tools/text_quality.py`):
+  - **Why /1 was replaced.** Read against the laws the courts rely on most, /1's unknown-word share flagged correct
+    rare words ("labia majora", "promisors", "plebiscite", drug names).
+  - **What /2 counts instead: misreads.**
+    - A word clean laws never use that is one edit (up to 5 letters) or two edits (longer) from a clean word used
+      100+ times ("cnsure" → ensure, "sholl" → shall).
+    - A word split by a space when both halves are non-words ("univer sity").
+    - A first draft also counted "shall be" as a split "shallbe"; that was fixed before any figure was used.
+  - **Flags:** a provision is flagged at 2+ misreads making up 6%+ of its words, or at 60% unknown words (a mirrored
+    page).
+  - **Checks:** the PPC, CrPC, CPC, Limitation Act and Contract Act get 0 flags.
+  - **Corpus:** 12,434 provisions, 299 of them mirrored, in 1,505 laws (939 current and served), on 6,768 pages.
+- **Scans only** (`tools/evidence/ocr-garble-2026-12-02/scan_pages.py`):
+  - 6,397 flagged pages are scans: lane E4, or a page image under an OCR text layer.
+  - 371 are born-digital vector text. A "misread" there is the publisher's own misprint ("District Public Safetry
+    Commossion" in the Police Act, "Gilgil-Bultistan" in the DRAP Act), and as printed it stays.
+  - The repair queue is 1,289 laws (783 current) and 5,954 scanned pages, 4,022 of them in current laws.
+- **11 more as-made texts served through their consolidated twins (D-029).** Pairs read from the printed number,
+  long title and the consolidated text's own substitution notes (`twin_candidates.py`, `REVIEWED_PRINTED_NUMBERS`):
+  - CPC 1908 (9642 → 4463) and CrPC 1898 (9321 → 4501);
+  - Tolls (Army) Act 1901 and Petroleum Products Ordinance 1961;
+  - Transgender Persons Act 2018 and HBFC (Repeal) Act 2018;
+  - Public Debt Act 1944 and Minimum Wages Ordinance 1969;
+  - Family Courts Act 1964, Weights and Measures Act 1967, and Cost and Management Accountants Act 1966.
+
+  Results:
+  - 9513 → 2950 was refused: its as-made long title is another law's.
+  - Serving after `refresh_serving.py`: 10,746 laws, 8,687 current.
+- **The split** (owner):
+  - **The first VLM batch:** 144 easy current laws (6 pages or fewer, cited by fewer than 10 laws and judgments),
+    449 pages, `vlmeasy1` on Kaggle account 3 with Qwen3-VL-8B (`vlm3_kernel.py`, two crops at 200 dpi).
+  - **Every draft is checked before it is recorded.** Where the draft agrees with the current text it is accepted;
+    each disagreement is read against the page image. Then the dry-run tree, re-scoring and the release lane follow.
+  - **Hand-read:** the laws relied on most (reliance 10 or more first).
+- **TPU (D-208):** `tpusmoke2` placed the 27B model on 8 chips (402 sharded and 1,441 replicated parameters). It then
+  failed in the first forward pass at 4,096 tokens: one chip had 2.82 GB free and the DeltaNet fallback's
+  `solve_triangular` program wanted 3.52 GB.
+  - `tpusmoke3` measures instead of guessing: per-chip memory after placing the weights, then 1,024, 2,048 and 4,096
+    tokens, each with an eval loss and 3 training steps, stopping at the first length that fails.
+  - If the plan's 8,192 tokens cannot fit, training moves to a rented GPU (D-210's fallback).
+- Where: tools/text_quality.py (/2); tools/evidence/ocr-garble-2026-12-02/{scan_pages,twin_candidates}.py;
+  tools/record_consolidated_twins.py; tools/kaggle/tpu_smoke_kernel.py; tools/kaggle/kg.sh (`ocrdelete`).
+
 ### D-240 · 2026-12-02 · The three end-to-end refusals read; the as-made University Act served through its twin; the Sindh Child Marriages Restraint Rules read page by page; a garbled-text score for the corpus
 Area: L1 corpus (released-law repair, D-029, D-076), L4 checks (T0, D-225) · Status: twin link and score standing; the Sindh Rules' replay waits for three page-edge passages; the T0 change waits for `pol7ab`'s grade
 - **The three refusals of D-239 read** (`evals/results/gpu-e2e39-failures-2026-12-02.json`). None was the writer

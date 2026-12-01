@@ -27,7 +27,13 @@ LOG = open(os.path.join(OUT, "run.log"), "a")
 MODEL, REV = "Qwen/Qwen3.8-27B", "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
 SEQ, KEEP = 4096, 1280          # tokens per example; the reply window the loss reads (replies were 453-1,139 tokens)
 STEPS = 10
-res = {"stages": {}, "seq": SEQ, "keep": KEEP}
+# tpusmoke2 (2 Dec) failed in the FIRST forward at SEQ 4096: one chip had 2.82 GB free and the DeltaNet fallback's
+# solve_triangular program wanted 3.52 GB. tpusmoke3 measures the ceiling instead of guessing it: per-chip memory after
+# the weights are placed, then each length in turn (eval loss, then STEPS_LADDER training steps), stopping at the first
+# that does not fit. Training data are only real when a length the plan needs (8,192) fits, or the plan changes.
+LADDER = [int(x) for x in os.environ.get("NZ_TPU_SEQS", "1024,2048,4096").split(",")]
+STEPS_LADDER = 3
+res = {"stages": {}, "seq": SEQ, "keep": KEEP, "ladder": LADDER}
 
 
 def say(*a):
@@ -172,7 +178,10 @@ def to_tpu(model, n):
     return mesh, dev
 
 
-def examples(tok, n):
+def examples(tok, n, seq=None, keep=None):
+    global SEQ, KEEP
+    if seq:
+        SEQ, KEEP = seq, keep
     import torch
     rows = [json.loads(x) for x in open(glob.glob("/kaggle/input/**/train_examples.jsonl", recursive=True)[0],
                                         encoding="utf-8")]
@@ -250,12 +259,47 @@ def run(model, mesh, dev, X, M):
     say("loss after", res["loss_after"])
 
 
+def memory(dev, label):
+    import torch_xla.core.xla_model as xm
+    try:
+        info = xm.get_memory_info(dev)
+    except Exception as e:                                         # noqa: BLE001
+        info = repr(e)[:200]
+    res.setdefault("memory", {})[label] = info
+    say("memory", label, info)
+
+
+def ladder(model, mesh, dev, tok, n):
+    """each length: eval loss + STEPS_LADDER steps; the first that fails ends the ladder (longer ones cannot fit)"""
+    global STEPS
+    STEPS = STEPS_LADDER
+    res["ladder_results"] = []
+    for seq in LADDER:
+        keep = min(1280, seq // 2)
+        entry = {"seq": seq, "keep": keep}
+        res["ladder_results"].append(entry)
+        try:
+            X, M = examples(tok, n, seq, keep)
+            for k in ("loss_before", "loss_after", "steps", "eval_seconds_incl_compile"):
+                res.pop(k, None)
+            run(model, mesh, dev, X, M)
+            entry.update(ok=True, loss_before=res.get("loss_before"), loss_after=res.get("loss_after"),
+                         steps=res.get("steps"), eval_seconds=res.get("eval_seconds_incl_compile"))
+            memory(dev, f"after_seq_{seq}")
+        except Exception as e:                                     # noqa: BLE001
+            entry.update(ok=False, error=repr(e)[:600])
+            say("ladder stops at", seq, repr(e)[:300])
+            save()
+            break
+        save()
+
+
 stage("env", env)
 stage("install", install)
 n = stage("devices", devices)
 model, tok = stage("load", load)
-X, M = stage("examples", lambda: examples(tok, n))
 mesh, dev = stage("to_tpu", lambda: to_tpu(model, n))
-stage("train", lambda: run(model, mesh, dev, X, M))
+memory(dev, "after_to_tpu")
+stage("ladder", lambda: ladder(model, mesh, dev, tok, n))
 save()
-say("done", res.get("loss_before"), "->", res.get("loss_after"))
+say("done", [(e["seq"], e.get("ok"), e.get("loss_before"), e.get("loss_after")) for e in res["ladder_results"]])

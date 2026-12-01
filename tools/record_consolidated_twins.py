@@ -52,6 +52,28 @@ REVIEWED_PRINTED_NUMBERS = {
                    "reconstitute and reorganize the University of Islamabad'; the consolidated text prints 'ACT NO. "
                    "XXVIII OF 1973' with the same long title and preamble, and its own note 4 to s.2(u) records the "
                    "University renamed the Quaid-e-Azam University. Stored numbers are missing on both."),
+    # D-240 batch 2: garbled as-made texts (docs/text-quality) whose consolidated text is the same law
+    (9642, 4463): ("V", "as made prints 'Act No. V of 1908'; the long titles are word for word the same ('An Act to "
+                        "consolidate and amend the laws relating to the Procedure of the Courts of Civil Judicature')"),
+    (9321, 4501): ("V", "as made prints 'Act No. V of 1898', 'The Code of Criminal Procedure'; the consolidated text is "
+                        "the Code of Criminal Procedure, 1898, of the same title and year"),
+    (8425, 2371): ("II", "the consolidated text prints 'ACT No. II of 1901' and the as-made long title word for word; its "
+                         "title gains 'and Air Force' by amendment"),
+    (8979, 2327): ("XXV", "both print 'ORDINANCE No. XXV OF 1961'; the consolidated long title substitutes 'Petroleum "
+                          "Levy' for the development surcharge by its own note"),
+    (4942, 4199): ("XIII", "the same Act of 2018 for transgender persons' rights; the consolidated catalogue title reads "
+                           "'Protection and Rights' for the printed 'Protection of Rights'; it prints Act No. XIII of 2018"),
+    (4708, 4094): ("XXV", "the same title word for word; the consolidated text prints Act No. XXV of 2018"),
+    (9189, 4134): ("XVIII", "the Public Debt Act 1944 (ACT NO. XVIII OF 1944); '(Central Government)' left the title by "
+                            "adaptation, as the consolidated text's own omission marks show"),
+    (8622, 1932): ("XX", "as made prints 'ORDINANCE No. XX of 1969', West Pakistan; the consolidated text is the same "
+                         "Ordinance without 'West Pakistan' in its title"),
+    (8478, 2944): ("XXXV", "the West Pakistan Family Courts Act 1964; the consolidated text is the same Act without "
+                           "'West Pakistan' in its title, amended by the Acts it prints (I of 1969, X of 1996)"),
+    (7197, 3706): ("V", "the consolidated text prints Act No. V of 1967 and substitutes '[International]' in its long "
+                        "title and name for the as-made 'Metric System'"),
+    (5375, 3286): ("XIV", "the consolidated text prints ACT NO. XIV OF 1966 and substitutes '[management]' for the "
+                          "as-made 'Industrial' in its title"),
 }
 
 
@@ -67,7 +89,7 @@ def overlap(a: set[str], b: set[str]) -> float:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
-    ap.add_argument("--only", type=int, metavar="AS_MADE_DOC",
+    ap.add_argument("--only", type=lambda s: {int(x) for x in s.split(",")}, metavar="AS_MADE_DOC[,DOC]",
                     help="record only this as-made document's pair (the others are listed, never written)")
     args = ap.parse_args()
     from nizam.storage.db import connect
@@ -110,7 +132,7 @@ def main() -> int:
                     found.append((c, "same_number_year_title_overlap", ov))
                 elif same_number and (a[3], c[3]) in REVIEWED_TITLES:
                     found.append((c, "same_number_year_title_reviewed", ov))
-                elif not a[7] and not c[7] and (a[3], c[3]) in REVIEWED_PRINTED_NUMBERS:
+                elif (a[3], c[3]) in REVIEWED_PRINTED_NUMBERS:     # numbers that disagree were refused above
                     found.append((c, "same_number_year_title_reviewed", ov))
                 elif same_number:
                     near.append((a, c, ov))
@@ -136,7 +158,7 @@ def main() -> int:
                 counts["withdrawn_kept"] += 1; continue
             if prior and prior[2] == "recorded" and (prior[3], prior[4]) == (c[1], c[2]):
                 counts["unchanged"] += 1; continue
-            if args.only is not None and a[3] != args.only:
+            if args.only is not None and a[3] not in args.only:
                 print(f"  (not recorded: --only {args.only})")
                 counts["skipped_only"] = counts.get("skipped_only", 0) + 1
                 continue

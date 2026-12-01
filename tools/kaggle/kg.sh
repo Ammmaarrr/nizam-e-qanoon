@@ -291,6 +291,10 @@ embeddelete)
   # after a minute is deleted and pushed again). Only for a job that is QUEUED; a running or finished one is refused.
   S=$(timeout 120 $KG kernels status $USER/nizam-embed-run-$2 2>&1 | tail -1)
   case "$S" in *QUEUED*) timeout 120 $KG kernels delete -y $USER/nizam-embed-run-$2 ;; *) echo "refused: $S"; exit 1 ;; esac ;;
+ocrdelete)
+  # kg.sh ocrdelete NAME : delete vision/OCR kernel nizam-ocr-run-NAME while it is QUEUED (the owner's queue rule)
+  S=$(timeout 120 $KG kernels status $USER/nizam-ocr-run-$2 2>&1 | tail -1)
+  case "$S" in *QUEUED*) timeout 120 $KG kernels delete -y $USER/nizam-ocr-run-$2 ;; *) echo "refused: $S"; exit 1 ;; esac ;;
 rrdelete)
   # kg.sh rrdelete NAME : delete rerank kernel nizam-rerank-run-NAME while it is QUEUED (the owner's queue rule, as
   # embeddelete; 1 Dec 2026: a scoring job queued on one account is moved to an account with a free GPU)
