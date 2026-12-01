@@ -1172,6 +1172,44 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-236 · 2026-12-01 · The writer stays 4-bit; the CPU gate refuses most situations, so the situation and hard-family imports move to the GPU profile
+Area: L4 writer precision (C12), fine-tuning data (D-230, D-235) · Status: 4-bit standing; GPU-profile import to be built
+- **`quantcmp`** (the 39 comparison prompts, policy /4, graded under today's checks):
+
+  | File | Verified | Clean | Median seconds |
+  |---|---|---|---|
+  | Q4_K_M (baseline) | 35 | 32 | 123 |
+  | Q6_K | 32 | 32 | 137 |
+  | Q8_0 | 33 | 32 | 165 |
+  | UD-Q4_K_M | 33 | 30 | 114 |
+
+  None is better, and the 6- and 8-bit files are slower. **The writer stays Q4_K_M** (C12 decided; D-230's rule
+  was 4-bit unless the others are clearly better). The KV cache stays 16-bit.
+- **`rewrite1` import:**
+  - 600 rewrites: 594 pass the language and citation checks.
+  - **383 abstain (INSUFFICIENT_EVIDENCE)**, 7 drift to another law, 6 are rejected.
+  - **204 kept**, giving 612 prompts (en, ur, roman; tiers 129 medium, 483 hard).
+  - **Not a bug:** neither importer sets the GPU service addresses, so both ran the CPU profile (bge-m3 and the int8
+    reranker), as `build_prompts` does. Abstentions are spread evenly through the run.
+  - **By origin form:** citizen 72/211, professional 98/278, lookup 25/76, open 8/18, punishment 1/17. Everyday
+    situations are what the CPU gate passes least: it was fitted for 0.95 answered precision and passes 55 test
+    questions, against the GPU profile's 170 (D-175, D-181).
+- **Decision:**
+  - The situation and hard-family imports (v3, `hard1`) are retrieved on the **GPU profile**: Qwen3-Embedding-8B
+    question vectors, the NF4 8B reranker and the `gpu-nf4` gate calibration, as the writer's production host serves
+    them (D-178, D-232).
+    - Reasons: the writer only ever runs on the GPU host, so its training packets should come from that host's
+      path, and the CPU gate would refuse most of the hard families too.
+    - Batch, without a live host: question vectors encoded on Kaggle, candidates built here, the reranker's scores
+      computed on Kaggle, then the real `retrieve()` and gate here with both replayed. This is the path the GPU
+      figures were measured on (`evals/precomputed_encoder.py`, `precomputed_reranker.py`, `gate_features.py`).
+    - The gate's threshold is never lowered for training data (INV-2): a question the GPU gate refuses is not
+      trained.
+  - The CPU-profile v3 prompts (612) are kept. v1 and the law words stay CPU-profile: their template questions pass
+    there, and packets differ between profiles only in which units rank in.
+- Where: docs/MODEL-EVALUATIONS.md (writer row, run log); /mnt/e/nizam-data/finetune/v3 (questions, prompts,
+  abstained); FINETUNE-PLAN §0.6 (to update when built).
+
 ### D-235 · 2026-12-01 · The complete fine-tune plan: answering and the law's words; hard families built; pipeline bugs fixed
 Area: fine-tuning data and plan (owner; D-207, D-209, D-211, D-233, D-234) · Status: standing; R1 waits on pol5ab, the /7 A/B, rewrite1 and tpusmoke2
 - **Owner:**

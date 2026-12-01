@@ -15,7 +15,7 @@ Every role is decided (D-224). "Served precision" is what production runs; each 
 
 | Role | Model (pinned) | Served precision, runtime | Where it runs | Deciding figure (our data) | Status |
 |---|---|---|---|---|---|
-| **Writer** (answers; also writes the coverage set's questions, D-230) | Qwen/Qwen3.8-27B, thinking off | 4-bit Q4_K_M GGUF (19.4 GB), llama.cpp, JSON-schema grammar | GPU host | 35/39 verified, 32 clean, against Gemma-4-31B 28, Qwen3.6-27B 14, Mistral-Small-24B 12; legal LLMs 1, 0, 0 (D-217–D-222, D-225) | **kept**; 6- and 8-bit A/B running (`quantcmp`, C12); fine-tuning planned |
+| **Writer** (answers; also writes the coverage set's questions, D-230) | Qwen/Qwen3.8-27B, thinking off | 4-bit Q4_K_M GGUF (19.4 GB), llama.cpp, JSON-schema grammar | GPU host | 35/39 verified, 32 clean, against Gemma-4-31B 28, Qwen3.6-27B 14, Mistral-Small-24B 12; legal LLMs 1, 0, 0 (D-217–D-222, D-225) | **kept**, 4-bit confirmed by `quantcmp` (D-236: Q6_K 32 verified, Q8_0 33, UD-Q4_K_M 33/30 clean, all no better and the 6/8-bit slower); fine-tuning planned |
 | Writer backup | Gemma-4-31B-it | 4-bit | — | 28/39; paired against ours 3 to 10 (D-222) | named, not served |
 | **Embedder, GPU** | Qwen3-Embedding-8B | 4-bit NF4 question encoder; index `bit(4096)` | GPU host | best permitted .770, Urdu .956 (D-224); hybrid r@50 test .951; NF4 = fp16 on served search (D-165, D-169) | **kept** |
 | **Embedder, CPU and offline** | BAAI/bge-m3 | int8 ONNX; index `bit(1024)` | CPU (laptop, server, offline pack) | best CPU-sized model, .555 on the CPU slate (D-224) | **kept** |
@@ -673,7 +673,7 @@ retrieval, same cases):
 | 1 Dec, to 02:38 | `pilot3`: Qwen3.8 on the 200 pilot prompts × 2 | 3 | Valid: 400 replies, all ended "stop"; 91 s median. Clean examples for 149 of 200 prompts, then **171 (85.5%)** once three checker defects were fixed (D-225, FINETUNE-PLAN §3.5). |
 | 1 Dec, 05:07–05:48 | `tpusmoke1`: TPU v5e-8, LoRA smoke test of Qwen3.8-27B | main | Ran: model loaded (download 39.5 min), LoRA attached; **failed moving weights to the chips** (`set_data` refused). No step trained. Fixed, re-queued as `tpusmoke2` (D-226). |
 | 1 Dec, from 13:50 | `pol5ab`: policy /5 on 214 prompts (the 39 + the 200 pilot, 25 shared), temperature 0 | 3 | running (D-228) |
-| 1 Dec, from 14:10 | `quantcmp`: Q6_K, Q8_0, UD-Q4_K_M on the 39 prompts | 2 | running (C12, D-230) |
+| 1 Dec, from 14:10 | `quantcmp`: Q6_K, Q8_0, UD-Q4_K_M on the 39 prompts | 2 | done: Q4_K_M 35/32 (baseline) · Q6_K 32/32, 137 s · Q8_0 33/32, 165 s · UD-Q4_K_M 33/30, 114 s; 4-bit stays (C12, D-236) |
 | 1 Dec, from 14:19 | `rewrite1`: 600 seeds → situation, Urdu, Roman Urdu questions | 4 | queued, then deleted and pushed again per the owner's queue rule; running (C13, D-230) |
 | 1 Dec | `tpusmoke2`: the TPU test with the weight-move fix | main | queued (D-226) |
 | evening | queued jobs on main, 3 and 4 | — | Several jobs sat queued for hours with quota available. Deleting and re-pushing freed some. Kaggle gives no reason for a queued job, and in practice only account 2 ran two GPU jobs at once. |
