@@ -1172,6 +1172,27 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-226 · 2026-12-01 · The TPU test ran: the 27B loads and takes LoRA on Kaggle's v5e-8 host, then failed moving its weights to the chips; fixed and queued again
+Area: L4 fine-tuning hardware (D-206, D-208) · Status: standing
+- **`tpusmoke1`** (main account, TPU v5e-8) left the queue on 1 Dec and ran for 41 minutes before failing.
+  - **It worked up to the move to the chips:**
+    - the host has 8 TPU devices and 377.8 GiB RAM (torch 2.8.0, torch_xla 2.8.0, libtpu 0.0.17);
+    - Qwen3.8-27B (pinned revision) loaded in bf16 as `Qwen3_5ForCausalLM`; most of the 40 minutes was the
+      18-file download from Hugging Face (39.5 min), and reading the weights took under a second;
+    - LoRA r=16 went on every text linear layer, the Gated DeltaNet projections included: 116.7M trainable of 27.0B;
+    - the 8 training examples were built at 4,096 tokens, with replies of 453–1,139 tokens.
+  - **It failed in `to_tpu`** on `p.data = p.data.to(dev)`: "Attempted to call `variable.set_data(tensor)`, but
+    `variable` and `tensor` have incompatible tensor type". Torch 2.8 does not let a CPU parameter's data be swapped
+    for an XLA tensor in place. No TPU step ran, so whether the DeltaNet fallback compiles on XLA is still unknown.
+- **Fix:** `to_tpu` replaces each parameter with a new `Parameter` made on the device. It moves them one at a
+  time and shards each one at once, so the host never holds a second copy, and a tied weight moves only once.
+  Buffers are replaced the same way.
+- **Re-queued as `tpusmoke2`** (main). Same dataset (`tpusmoke-20261130`), same pass rule: a finite loss that falls
+  over 10 steps.
+- **Open:** the 40-minute download comes back on every run. If the TPU passes, the weights should be attached as a
+  private Kaggle input so they are not downloaded each time.
+- Where: tools/kaggle/tpu_smoke_kernel.py (`to_tpu`); docs/MODEL-EVALUATIONS.md §3 and §9; docs/FINETUNE-PLAN.md.
+
 ### D-225 · 2026-12-01 · The pilot: 171 of 200 prompts give a clean example (85.5%) after three checker defects are fixed; the writer's own errors are left to fine-tuning
 Area: L4 checks, fine-tuning (D-202, D-204, D-207, D-211, D-217, D-218; FINETUNE-PLAN decision point 2; register C11) · Status: standing
 - **`pilot3`** (Kaggle account 3, 2× T4, Qwen3.8-27B Q4_K_M, thinking off):

@@ -139,23 +139,34 @@ def load():
 
 def to_tpu(model, n):
     import numpy as np
+    import torch
     import torch_xla.core.xla_model as xm
     import torch_xla.distributed.spmd as xs
     mesh = xs.Mesh(np.arange(n), (n, 1), ("fsdp", "model"))
     dev = xm.xla_device()
+    # tpusmoke1 (1 Dec) failed here on `p.data = p.data.to(dev)`: torch 2.8 refuses set_data between a CPU tensor
+    # and an XLA tensor ("incompatible tensor type"). So each parameter is replaced by a new Parameter made on the
+    # device, one at a time and sharded at once, so the host never holds a second copy; a tied weight is moved once.
     sharded = replicated = 0
-    for _, p in model.named_parameters():
-        p.data = p.data.to(dev)
-        dim = next((d for d in range(p.dim()) if p.dim() >= 2 and p.shape[d] % n == 0), None)
-        if dim is not None and p.numel() >= 1_000_000:
-            spec = tuple("fsdp" if d == dim else None for d in range(p.dim()))
-            xs.mark_sharding(p, mesh, spec)
-            sharded += 1
-        else:
-            replicated += 1
-        xm.mark_step()
-    for _, b in model.named_buffers():
-        b.data = b.data.to(dev)
+    moved = {}
+    for mod in model.modules():
+        for name, p in list(mod._parameters.items()):
+            if p is None:
+                continue
+            if id(p) not in moved:
+                q = torch.nn.Parameter(p.detach().to(dev), requires_grad=p.requires_grad)
+                dim = next((d for d in range(q.dim()) if q.dim() >= 2 and q.shape[d] % n == 0), None)
+                if dim is not None and q.numel() >= 1_000_000:
+                    xs.mark_sharding(q, mesh, tuple("fsdp" if d == dim else None for d in range(q.dim())))
+                    sharded += 1
+                else:
+                    replicated += 1
+                moved[id(p)] = q
+                xm.mark_step()
+            mod._parameters[name] = moved[id(p)]
+        for name, b in list(mod._buffers.items()):
+            if b is not None:
+                mod._buffers[name] = b.to(dev)
     xm.mark_step()
     res["params_sharded"], res["params_replicated"] = sharded, replicated
     return mesh, dev

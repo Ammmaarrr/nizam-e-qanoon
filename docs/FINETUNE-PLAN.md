@@ -204,6 +204,9 @@ generating with plain PyTorch on XLA recompiles per length.
 
 1. **TPU smoke test (D-208):** loss finite and falling, and seconds per step. Pass: train on the TPU. Fail: 4-bit
    QLoRA on Colab Pro's A100 (D-210), after its measuring run gives the exact compute units.
+   *As built (D-226):* the first run (`tpusmoke1`) loaded the model and attached LoRA, then failed moving the weights
+   to the chips. That was a defect in our script, not a limit of the TPU. It has been fixed and re-run as
+   `tpusmoke2`; the decision waits on that run.
 2. **Pilot:** 200 prompts → yield, failure classes, and the lawyer's first 50. Adjust the policy and checks before
    scaling. *As built (D-225):* yield and failure classes are measured (85.5% after three checker fixes, §3.5). The
    lawyer's first 50 from `pilot3/sft.jsonl` are still to come.

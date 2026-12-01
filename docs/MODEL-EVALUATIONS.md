@@ -265,6 +265,10 @@ Results: `evals/results/modelcmp-writercmp3-2026-12-01.json`.
 - The Unsloth 4-bit build would not split across Kaggle's two T4s.
 - Transformers NF4 gave NaN loss on 6 of 8 examples: fp16 overflow, since the model is bf16 and the T4 has no bf16.
 - Training therefore runs on Colab's A100 or the TPU (D-208, D-210).
+- **TPU v5e-8, `tpusmoke1` (D-226):** the 27B loaded in bf16 on the 377.8 GiB host and took LoRA r=16
+  (116.7M trainable of 27.0B, DeltaNet projections included). It then failed moving the weights to the chips (torch
+  2.8 refuses an in-place `p.data` swap to XLA). Fixed and re-queued as `tpusmoke2`. Whether the model trains on the
+  TPU is still untested.
 
 ## 4. The claim checker, T2 (L4)
 
@@ -636,10 +640,11 @@ retrieval, same cases):
 | to 23:05 | `legalcmp4`: Qwen3.8, Saul-7B, SaulLM-54B on the 39 prompts | 2 | Valid for Qwen (33/39) and Saul-7B (0/39). SaulLM-54B: llama.cpp could not build the schema grammar for its GGUF ("token pieces do not match the text"), all 39 HTTP 400. |
 | 23:09–01:20 | `legalcmp5`: SaulLM-54B alone, schema in the prompt, no grammar (`"grammar": false`); a ```json fence is removed before grading | 2 | Valid: 0 of 39, every reply truncated at 2,000 tokens, prose not JSON (D-221). |
 | 1 Dec, to 02:38 | `pilot3`: Qwen3.8 on the 200 pilot prompts × 2 | 3 | Valid: 400 replies, all ended "stop"; 91 s median. Clean examples for 149 of 200 prompts, then **171 (85.5%)** once three checker defects were fixed (D-225, FINETUNE-PLAN §3.5). |
+| 1 Dec, 05:07–05:48 | `tpusmoke1`: TPU v5e-8, LoRA smoke test of Qwen3.8-27B | main | Ran: model loaded (download 39.5 min), LoRA attached; **failed moving weights to the chips** (`set_data` refused). No step trained. Fixed, re-queued as `tpusmoke2` (D-226). |
 | evening | queued jobs on main, 3 and 4 | — | Several jobs sat queued for hours with quota available. Deleting and re-pushing freed some. Kaggle gives no reason for a queued job, and in practice only account 2 ran two GPU jobs at once. |
 
 **Pending (1 Dec):**
-- the TPU test (`tpusmoke1`, main), still queued;
+- the TPU test, `tpusmoke2` (main), queued: the fixed rerun of `tpusmoke1` (D-226);
 - the lawyer's first 50 pilot examples.
 
 The pilot is `pilot3`. `pilot1` and `pilot2` were deleted while queued.
