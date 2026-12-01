@@ -1172,6 +1172,53 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-229 · 2026-12-01 · Production-readiness plan: accuracy first, measured against lawyers; the training set needs coverage, not count
+Area: L4–L6 planning, fine-tuning (owner request; D-187, D-211, D-225, D-227, D-228) · Status: proposed (plan)
+- **Owner request:** study how today's specialised legal assistants achieve accuracy, then plan the model, the
+  system and production with evidence. Priority: accuracy and correctness, then time, then memory.
+- **Evidence:**
+  - The independent Stanford study (JELS 2025) found the leading commercial legal RAG tools gave false or
+    misgrounded answers 17–33% of the time.
+  - The vendors' answers are verification against records (Shepard's Verify, KeyCite) and evaluation against
+    lawyer-written ideal answers.
+  - IRCoT (iterative retrieval), Lost in the Middle (evidence position), RAFT (distractor training), Gekhman (new
+    knowledge raises hallucination), LIMA (about 1,000 examples teach form) and LoRA forgetting each map to one
+    item in the plan.
+- **Plan** (`docs/PRODUCTION-READINESS-PLAN.md`):
+  - **Accuracy:**
+    - A1, a lawyer-labelled oracle set (the biggest gap; nothing else measures a checked-but-wrong claim);
+    - A2, a strict judge on risk-tagged claims, adopted only if it beats its false rejects;
+    - A3, one bounded, orchestrator-run second retrieval for what the governing units refer to (22 of the 35
+      citation refusals were such references), never a loop and never a lower threshold;
+    - A4, policy /5;
+    - A5, the personal-law ranking (C5);
+    - A6, the Urdu gate (C8);
+    - A7, stored-answer invalidation.
+  - **Time:** prefix cache, shorter output, smaller packet, speculative decoding, and the serving GPU, which is the
+    decisive one: 91 s on T4s is not interactive.
+  - **Memory:** a q8_0 KV cache, NF4 reranker, smaller packets.
+  - **Production:** the answer route, failure shapes, monitoring from the INV-3 record, red-team and golden set in CI.
+- **Training data, measured on 1 Dec:**
+  - 0 of 2,965 questions are in Urdu or Roman Urdu;
+  - none describes a situation (1,618 begin "What does the law say about");
+  - 0 of 2,540 packets hold a judgment;
+  - GB 22, ICT 90.
+
+  The count (about 2,170 clean) is enough for form, per LIMA and RAFT. The coverage is not. Proposed additions:
+  about 400 Urdu and Roman Urdu questions, 500 scenarios, 300 High Court precedent examples (no SC text, no
+  withheld names), and GB and ICT raised to 60. Each goes through `retrieve()` as asked, and an abstention is not
+  trained.
+- **Is more data needed?** A learning curve (25/50/100%) decides, not a guess.
+- **Re-checking the examples:**
+  - re-graded under the checks current at training time;
+  - a 5% lawyer sample, with a stop if more than 2% are wrong;
+  - a stratum check.
+- **Owner decisions asked:**
+  1. coverage set before the full run (recommended);
+  2. the A2 judge's time cost;
+  3. which serving host to measure first.
+- Where: docs/PRODUCTION-READINESS-PLAN.md; CLAUDE.md (documents table).
+
 ### D-228 · 2026-12-01 · Policy /5: a LAWS list names each law without its year, and the policy covers citations from the question and from an item's own words (C11; measuring)
 Area: L4 prompt (docs/05 §4.1; D-202, D-205, D-225, D-227; register C11) · Status: proposed, A/B running
 - **The 35 pilot replies refused for a citation (D-225), read one by one:**
