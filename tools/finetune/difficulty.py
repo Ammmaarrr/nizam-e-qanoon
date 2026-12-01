@@ -44,7 +44,10 @@ _ROMAN = re.compile(r"\b(?:kya|hai|hain|kaise|kyun|mera|meri|mere|qanoon|kanoon|
 # conflict 46% vs 70%, open 53% vs 72%, long_unit 56% vs 69%, prescribed 64% vs 70%; proviso 67% vs 69% and quantity
 # 74% vs 63% do not make a prompt harder (they stay as features, for coverage, with weight 0). urdu is provisional
 # (the pilot had no Urdu question): weight 1 until the coverage set's grades measure it.
-WEIGHTS = {"conflict": 2, "open": 2, "long_unit": 1, "prescribed": 1, "urdu": 1, "proviso": 0, "quantity": 0}
+# D-235: a hard family question (hard_export.py) H1-H3 starts hard on its family alone; the base grades re-fit it
+WEIGHTS = {"conflict": 2, "open": 2, "long_unit": 1, "prescribed": 1, "urdu": 1, "proviso": 0, "quantity": 0,
+           "hard_family": 3, "family": 1}
+HARD_FAMILIES = {"H1", "H2", "H3"}
 TIERS = ((3, "hard"), (1, "medium"), (0, "easy"))
 CANDIDATES = {"easy": 1, "medium": 2, "hard": 4}
 
@@ -57,7 +60,7 @@ def empirical(clean: list[bool]) -> str | None:
     return "easy" if all(clean) else "hard"
 
 
-def features(row: dict, form: str | None = None, seed: str | None = None) -> dict:
+def features(row: dict, form: str | None = None, seed: str | None = None, family: str | None = None) -> dict:
     """what the SEED section asks of the writer (a packet carries ~20 units of several laws, so packet-wide features
     fire on everything: measured on pilot3, 190 of 200 came out hard), plus the question's own form and script"""
     p = row["packet"]
@@ -74,7 +77,9 @@ def features(row: dict, form: str | None = None, seed: str | None = None) -> dic
         prescribed=bool(_PRESCRIBED.search(text)),
         long_unit=len(text) > 3000,
         open=form in ("open", "scenario"),
-        urdu=bool(_URDU.search(q) or _ROMAN.search(q)))
+        urdu=bool(_URDU.search(q) or _ROMAN.search(q)),
+        hard_family=family in HARD_FAMILIES,
+        family=bool(family) and family not in HARD_FAMILIES)
 
 
 def tier(score: int) -> str:
@@ -95,7 +100,7 @@ def main() -> int:
         for x in open(a.dir / "prompts.jsonl", encoding="utf-8"):
             r = json.loads(x)
             q = qs.get(r["qid"], {})
-            f = features(r, q.get("form"), q.get("seed_provision"))
+            f = features(r, q.get("form"), q.get("seed_provision"), q.get("family"))
             s = sum(WEIGHTS[k] for k, v in f.items() if v)
             rows.append(dict(qid=r["qid"], score=s, tier=tier(s), features=[k for k, v in f.items() if v]))
             out.write(json.dumps(rows[-1]) + "\n")

@@ -52,6 +52,16 @@ def check(reply: dict) -> str | None:
     return None
 
 
+# the hard families asked in Urdu and Roman Urdu as well (FINETUNE-PLAN §3.5c, H9); H6 and H7 stay English
+TWINNED = {"H1", "H2", "H3", "H4"}
+
+
+def needs_missing(seed: dict, packet) -> list[str]:
+    """the seed's need_units (hard_export.py) that the packet does not hold, by unit id"""
+    have = {i.unit_id for i in packet.items if i.unit_id}
+    return [u for u in seed.get("need_units") or () if u not in have]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("rewrite_dir", type=Path)
@@ -67,6 +77,10 @@ def main() -> int:
     from nizam.storage.lexical import Filters
     from tools.finetune.build_prompts import no_supreme_court_text
     seeds = {json.loads(x)["request_id"]: json.loads(x) for x in open(a.rewrite_dir / "seeds.jsonl", encoding="utf-8")}
+    # D-235: a coverage question records its v1 seed section, so difficulty.py and trim_examples.py read the right unit
+    v1q = Path("/mnt/e/nizam-data/finetune/v1/questions.jsonl")
+    seed_sections = ({json.loads(x)["qid"]: json.loads(x).get("seed_provision") for x in open(v1q, encoding="utf-8")}
+                     if v1q.exists() else {})
     replies = json.loads(a.results.read_text(encoding="utf-8")).get("replies", [])
     a.out.mkdir(parents=True, exist_ok=True)
     done = set()
@@ -106,13 +120,26 @@ def main() -> int:
                 af.write(json.dumps(dict(seed_request=rid, code="SEED_LAW_NOT_RETRIEVED")) + "\n")
                 stats["drifted"] += 1
                 continue
-            n = rid.split("-")[1]
-            for lang, key, qid in (("en", "situation_en", f"sc-{n}"), ("ur", "urdu", f"ur-{n}"),
-                                   ("roman", "roman_urdu", f"ro-{n}")):
+            # D-235, the hard families: the question is hard only if its packet holds what makes it so (both
+            # conflicting units, the section with its proviso, the offence and its penalty ...)
+            missing = needs_missing(s, packet)
+            if missing:
+                af.write(json.dumps(dict(seed_request=rid, code="NEED_UNIT_NOT_RETRIEVED", missing=missing)) + "\n")
+                stats["drifted"] += 1
+                continue
+            fam = s.get("family")
+            n = rid.split("-", 1)[1]
+            langs = (("en", "situation_en", "sc"), ("ur", "urdu", "ur"), ("roman", "roman_urdu", "ro"))
+            if fam and fam not in TWINNED:
+                langs = langs[:1]
+            for lang, key, prefix in langs:
+                qid = f"{prefix}-{n}"
                 pk = packet if lang == "en" else replace(packet, question=reply[key].strip())
                 pr = compile_prompt(GenerationRequest(request_id=qid, task="legal_answer", packet=pk))
                 q = dict(qid=qid, question=reply[key].strip(), jurisdiction=s["place"], form="scenario", lang=lang,
-                         seed_qid=s["seed_qid"], seed_request=rid, law=s["law"])
+                         seed_qid=s.get("seed_qid"), seed_request=rid, law=s["law"],
+                         seed_provision=(s.get("need_units") or [None])[0] or seed_sections.get(s.get("seed_qid")),
+                         family=fam)
                 qf.write(json.dumps(q, ensure_ascii=False) + "\n")
                 pf.write(json.dumps(dict(qid=qid, request_id=qid, question=q["question"], messages=list(pr.messages),
                                          json_schema=inline_refs(pr.json_schema), prompt_sha256=pr.sha256,

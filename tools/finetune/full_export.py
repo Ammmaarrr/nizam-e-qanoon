@@ -60,7 +60,7 @@ def main() -> int:
                 q = qs.get(r["qid"], {})
                 pr = compile_prompt(GenerationRequest(request_id=r["qid"], task="legal_answer",
                                                       packet=from_record(r["packet"])))
-                f = features(r, q.get("form"), q.get("seed_provision"))
+                f = features(r, q.get("form"), q.get("seed_provision"), q.get("family"))
                 t = tier(sum(WEIGHTS[k] for k, v in f.items() if v))
                 row = dict(qid=r["qid"], request_id=r["qid"], messages=list(pr.messages),
                            json_schema=inline_refs(pr.json_schema), k=CANDIDATES[t])

@@ -23,6 +23,7 @@ from nizam.generation.contracts import Draft, GenerationRequest, ProviderComplet
 from nizam.generation.draft import propose  # noqa: E402
 from nizam.generation.providers.fake import ScriptedProvider  # noqa: E402
 from nizam.generation.render import render  # noqa: E402
+from tools.finetune import conventions  # noqa: E402
 from tools.finetune.legal_terms import retention  # noqa: E402
 
 
@@ -43,6 +44,7 @@ class Grade:
     scope_missing: tuple = ()        # communities a cited law is limited to that the answer never names
     terms_kept: int = 0              # D-233: legal terms in a claim's quote that its text keeps (legal_terms.py)
     terms_seen: int = 0              # ... of those seen in the quotes
+    conventions: tuple = ()          # D-235: drafting conventions broken (conventions.py): a ceiling stated as fixed, ...
 
     @property
     def term_retention(self) -> float:
@@ -53,8 +55,11 @@ class Grade:
     def clean(self) -> bool:
         """fit to train on (D-211): verified, and EVERY claim passed. A served answer may drop a rejected claim and
         still verify, but the training target is the raw reply: a rejected claim in it would be taught. And the
-        answer names the community a cited personal law is limited to"""
-        return self.verified and not self.rejected and self.cites_rule and not self.scope_missing
+        answer names the community a cited personal law is limited to, and reads the drafting conventions right
+        (D-235: no ceiling stated as a fixed term, no floor dropped, no inclusive definition called exhaustive, no
+        fiction stated as fact)"""
+        return self.verified and not self.rejected and self.cites_rule and not self.scope_missing \
+            and not self.conventions
 
     @property
     def score(self) -> tuple:
@@ -101,8 +106,9 @@ def grade(packet, request_id: str, text: str, finish: str, reader, nli=None, t2_
     asks = bool(out.missing_facts) or any(b.kind == "conditional_application" for b in out.blocks)
     ok = isinstance(final, t4.VerifiedAnswer)
     kept, seen = retention(out, packet)
+    broken = tuple(conventions.violations(out, packet))
     return Grade(ok, "VERIFIED" if ok else final.code, "" if ok else "; ".join(final.reasons)[:300],
                  claims=len(rendered.claims), rendered=sum(c.status == "rendered" for c in rendered.claims),
                  quotes=quotes, qualifications=quals, chars=len(text or ""), rejected=rej, cites_rule=rule,
                  asks_facts=asks, t2=nli is not None, scope_missing=scope_missing(packet, out),
-                 terms_kept=kept, terms_seen=seen)
+                 terms_kept=kept, terms_seen=seen, conventions=broken)

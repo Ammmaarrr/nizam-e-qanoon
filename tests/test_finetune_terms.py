@@ -3,6 +3,8 @@ keeps the law's own terms (tools/finetune/legal_terms.py)."""
 from __future__ import annotations
 
 import json
+
+import pytest
 from datetime import date
 
 from nizam.generation.contracts import Draft, GenerationRequest, ProviderCompletion
@@ -82,6 +84,41 @@ def test_the_quota_drops_only_examples_that_are_easy_on_both_counts():
     # with nothing easy left to drop, the shortfall is reported, never padded
     rows, rep = apply_quota([dict(qid="e", base_failed=False)], {}, 0.4, 0.35)
     assert len(rows) == 0 or not rep["met"]
+
+
+@pytest.mark.parametrize("claim,broken", [
+    # D-235: the drafting conventions a legal writer must read right
+    ("The punishment is imprisonment for three years.", "ceiling"),
+    ("The punishment is imprisonment for up to three years.", None),
+    ("The imprisonment may extend to three years.", None),
+    ("The court may fine between ten thousand and one hundred thousand rupees.", None),
+])
+def test_a_ceiling_is_never_stated_as_a_fixed_term(claim, broken):
+    from tools.finetune.conventions import claim_violations
+    src = ["shall be punished with imprisonment which may extend to three years, or with fine which may extend to "
+           "one hundred thousand rupees but shall not be less than ten thousand rupees"]
+    got = claim_violations(claim, src, [])
+    assert (got == []) if broken is None else any(v.startswith(broken) for v in got), got
+
+
+def test_a_floor_an_inclusive_definition_and_a_fiction_are_read_as_the_law_writes_them():
+    from tools.finetune.conventions import claim_violations
+    floor = ["the time specified shall not be less than thirty days"]
+    assert claim_violations("The notice gives thirty days.", floor, [])[0].startswith("minimum")
+    assert claim_violations("The time shall not be less than thirty days.", floor, []) == []
+    inc = ['"vehicle" includes a motor cycle and a rickshaw']
+    assert claim_violations("The definition of vehicle includes only motor cycles and rickshaws.", inc, []) \
+        == ["includes: an inclusive definition called exhaustive"]
+    assert claim_violations("The definition of vehicle includes motor cycles and rickshaws.", inc, []) == []
+    fic = "the first Statutes specified in the Schedule shall be deemed to be the Statutes made under this Act"
+    assert claim_violations("The Schedule's statutes are the statutes under this Act.", [fic], [fic])[0] \
+        .startswith("deemed")
+    assert claim_violations("The Schedule's statutes are treated as made under this Act.", [fic], [fic]) == []
+    # a judgment ("as deemed appropriate") and a saving clause ("Nothing ... shall be deemed to affect") are no fiction
+    assert claim_violations("The Authority may form committees as it thinks fit.", ["x"],
+                            ["such committees as deemed appropriate by the Authority"]) == []
+    assert claim_violations("This section does not affect the Evidence Act.", ["x"],
+                            ["Nothing in this section shall be deemed to affect the Evidence Act"]) == []
 
 
 def test_a_definition_brings_its_own_term_and_generic_words_do_not_count():

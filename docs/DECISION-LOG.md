@@ -1172,6 +1172,60 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-235 · 2026-12-01 · The complete fine-tune plan: answering and the law's words; hard families built; pipeline bugs fixed
+Area: fine-tuning data and plan (owner; D-207, D-209, D-211, D-233, D-234) · Status: standing; R1 waits on pol5ab, the /7 A/B, rewrite1 and tpusmoke2
+- **Owner:**
+  - research, review the code, fix every problem so the model improves;
+  - further fine-tune updates may be done;
+  - the hard-question plan is approved;
+  - give a complete plan for both the law's words and answering, from our database.
+- **Research** (FINETUNE-PLAN §0.2), each finding with its consequence:
+  - Raw-text continued training hurts answering, and reading tasks keep it (AdaptLLM, ICLR 2024).
+  - Our ~70M tokens are far below continued-pretraining scale (SaulLM-7B: 30B).
+  - LoRA lags full fine-tuning most in continued pretraining.
+  - Repetitive synthetic data harmed SaulLM-54B/141B.
+  - RAFT's distractors.
+
+  So the law's words are taught as grounded reading tasks in the answer format, never raw text.
+- **Pipeline bugs found in review, fixed:**
+  - **DPO pairs were never trimmed:** 12–23k-token prompts, unfit for the training sequence. They were also never
+    re-graded or filtered for held-out laws and gold. `trim_pair` now:
+    - cuts both replies to one packet holding both replies' evidence;
+    - rewrites both replies' handles;
+    - requires the chosen reply still clean and the rejected one still failing.
+    - On pilot3, 47 of 64 pairs survive at 8,192 tokens.
+  - **The per-law cap kept a law's first 12 examples:** it now keeps base-failed, then hard, then medium
+    (`cap_order`).
+  - **`trim_examples` read `seed_provision` from every question:** v3 rows have none, so every coverage example
+    would have crashed it. It now reads the named law. `rewrite_import` now writes the seed section and family.
+- **Law's words:**
+  - **`conventions.py` checks:** a ceiling stated as fixed, a dropped floor, an inclusive definition called
+    exhaustive, and a fiction stated as fact. They are part of `Grade.clean`.
+    - Read on pilot3's 284 clean replies: first 16 hits, of which the check's own false readings were fixed ("not
+      be less than", "as deemed appropriate", a saving clause, "within", a range). That left 3: 1 true, 2
+      debatable.
+    - The base writer already reads conventions right about 99% of the time. Its gap is term retention.
+  - **`law_words_questions.py`:** W1 is 400 definitions, half "includes"; a term must be defined in ≥2 laws, which
+    drops OCR misprints. W2 is 319 convention sections. Template-built, through the real `retrieve()`.
+  - **Language pairs:** two clean replies, term retention gap ≥ 0.3. Pilot3 gives 13, and 6 keep the gap after
+    trimming.
+- **Hard families, built:**
+  - `hard_export.py` gives H1–H4, H6 and H7: 1,399 seeds, briefs read and four bad seed classes fixed. H5 (date)
+    is left.
+  - `rewrite_import` keeps a question only if the packet holds every need unit, with twins for H1–H4.
+  - `difficulty.py` has family features.
+- **The plan** (FINETUNE-PLAN §0):
+  - five sources (v1, v3, hard families, law words, second pass): about 13,000 candidates, about 3,500–4,000 SFT
+    examples, about 2,100 preference pairs;
+  - rounds R1 (SFT) → R2 (SFT + DPO) → R3 (targeted, generated for whatever class remains);
+  - measures per aim, family, language and place; ship only if tuned 4-bit beats base 4-bit with no class worse;
+  - about 3 weeks of generation on four free accounts (about 2 with C9's shorter output); R1 can start at about
+    week 1.5.
+- **Tests:** `tests/test_finetune_hard.py` (new), `test_finetune_pipeline.py` (pairs, cap order, language pairs) and
+  `test_finetune_terms.py` (conventions). Generation and fine-tuning tests all pass.
+- Where: tools/finetune/{conventions,hard_export,law_words_questions}.py (new), grading.py, select_examples.py,
+  trim_examples.py, rewrite_import.py, difficulty.py, full_export.py; docs/FINETUNE-PLAN.md §0, §1, §3.5c–d, §7.
+
 ### D-234 · 2026-12-01 · Why replies are not clean: checker bugs fixed, policy /7 for the writer's errors, a plan for hard questions
 Area: L4 checks (T0, T1), prompt, fine-tuning data (owner; D-204, D-217, D-225, D-228, D-233) · Status: standing (checks); /7 awaits its A/B; hard families planned
 - **Owner:** look into why so many replies are not clean, and plan many more difficult questions. There are far too

@@ -27,6 +27,9 @@ from nizam.generation.packet import from_record  # noqa: E402
 from tools.finetune.grading import grade  # noqa: E402
 
 
+LANGUAGE_GAP = 0.3       # D-235: a language pair needs the chosen reply to keep this much more of the law's terms
+
+
 def select(prompts: dict, candidates: list[dict], reader, nli=None, t2_calibration=None, forms: dict | None = None
            ) -> tuple[list, list, dict]:
     """Per prompt, the best CLEAN candidate (grading.Grade.clean: verified with every claim passing, resting on a
@@ -49,7 +52,8 @@ def select(prompts: dict, candidates: list[dict], reader, nli=None, t2_calibrati
             graded += 1
             reasons[g.outcome if not g.verified or g.clean else
                     "VERIFIED_WITH_REJECTED_CLAIM" if g.rejected else
-                    "VERIFIED_SCOPE_NOT_NAMED" if g.scope_missing else "VERIFIED_NO_RULE_CITED"] += 1
+                    "VERIFIED_SCOPE_NOT_NAMED" if g.scope_missing else
+                    "VERIFIED_CONVENTION_BROKEN" if g.conventions else "VERIFIED_NO_RULE_CITED"] += 1
             scored.append((g, c))
         open_q = forms.get(qid) == "open"
         # D-233: among clean replies, the one that keeps the law's own terms (legal_terms.py), to a tenth, before
@@ -68,7 +72,16 @@ def select(prompts: dict, candidates: list[dict], reader, nli=None, t2_calibrati
             g, c = bad[0]
             why = g.reason or ("; ".join(f"{cid}: {r}" for cid, r in g.rejected) if g.rejected else "no rule cited")
             dpo.append(dict(qid=qid, prompt=list(p["messages"]), chosen=best["text"], rejected=c["text"],
-                            rejected_reason=f"{g.outcome}: {why}"[:300]))
+                            rejected_reason=f"{g.outcome}: {why}"[:300], kind="failure"))
+        elif len(good) >= 2:
+            # D-235, a language pair: both replies are clean, but one keeps the law's own terms and the other swaps
+            # them for looser words. The preference teaches the statute book's language where SFT alone cannot
+            hi = good[0][0]
+            lo_g, lo_c = min(good[1:], key=lambda x: x[0].term_retention)
+            if hi.term_retention - lo_g.term_retention >= LANGUAGE_GAP:
+                dpo.append(dict(qid=qid, prompt=list(p["messages"]), chosen=best["text"], rejected=lo_c["text"],
+                                rejected_reason=f"LANGUAGE: term retention {hi.term_retention:.2f} vs "
+                                                f"{lo_g.term_retention:.2f}", kind="language"))
     report = dict(prompts_with_candidates=len(by_q), candidates_graded=graded, sft_examples=len(sft),
                   dpo_pairs=len(dpo), yield_rate=round(len(sft) / max(1, len(by_q)), 3), outcomes=dict(reasons),
                   t2=nli is not None)

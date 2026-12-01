@@ -191,6 +191,32 @@ def test_trimming_drops_distractors_to_fit_and_gives_no_example_when_the_cited_i
     assert trim(big, json.dumps(big_reply), "tq-1", rng, max_chars=500) is None
 
 
+def test_a_preference_pair_is_cut_to_one_packet_holding_both_replies_evidence():
+    """D-235: the rejected reply's wrong evidence must survive the cut, both replies renumbered alike"""
+    import random
+    from tools.finetune.trim_examples import rewrite, trim_pair
+    big, reply, big_reply, _ = _padded()
+    wrong = rewrite(reply, {"E1": "E5", "E2": "E9", "E3": "E7"})          # cites distractor E9 (key d5)
+    got = trim_pair(big, json.dumps(big_reply), json.dumps(wrong), "tq-1", random.Random(0), 10 ** 6)
+    small, messages, c_text, r_text = got
+    back = {f"E{i}": it.key for i, it in enumerate(small.items, 1)}
+    assert {"p161", "p171e", "para1", "d5"} <= set(back.values())
+    c, r = json.loads(c_text), json.loads(r_text)
+    assert [back[s["handle"]] for s in c["blocks"][0]["claims"][0]["support"]] == ["p161", "p171e"]
+    assert [back[s["handle"]] for s in r["blocks"][0]["claims"][0]["support"]] == ["p161", "d5"]
+    # a rejected reply that is not JSON is kept verbatim; one citing a handle the packet lacks is too
+    assert trim_pair(big, json.dumps(big_reply), "not json", "tq-1", random.Random(0), 10 ** 6)[3] == "not json"
+    stray = json.dumps(rewrite(reply, {"E1": "E5", "E2": "E99", "E3": "E7"}))
+    assert trim_pair(big, json.dumps(big_reply), stray, "tq-1", random.Random(0), 10 ** 6)[3] == stray
+
+
+def test_the_law_cap_keeps_failed_and_hard_examples_first():
+    from tools.finetune.trim_examples import cap_order
+    rows = [dict(qid="e", base_failed=False), dict(qid="h", base_failed=False), dict(qid="f", base_failed=True),
+            dict(qid="m", base_failed=False)]
+    assert [r["qid"] for r in cap_order(rows, {"h": "hard", "m": "medium"})] == ["f", "h", "m", "e"]
+
+
 def test_held_out_laws_are_a_fixed_tenth():
     from tools.finetune.trim_examples import held_out
     ids = [f"00000000-0000-0000-0000-{i:012d}" for i in range(2000)]
@@ -216,3 +242,18 @@ def test_a_packet_with_supreme_court_text_is_refused_for_training():
     sc = replace(p.items[2], facts=(("court", "SC"),))
     assert no_supreme_court_text(p)
     assert not no_supreme_court_text(replace(p, items=p.items[:2] + (sc,)))
+
+
+def test_two_clean_replies_far_apart_in_the_laws_terms_make_a_language_pair(monkeypatch):
+    """D-235: a preference for the statute book's words, where both replies pass every check"""
+    import tools.finetune.select_examples as S
+    from tools.finetune.grading import Grade
+    kept = {"keeps": (4, 4), "swaps": (1, 4), "close": (3, 4)}
+    monkeypatch.setattr(S, "grade", lambda packet, qid, text, *a, **k: Grade(
+        True, "VERIFIED", cites_rule=True, rendered=2, terms_kept=kept[text][0], terms_seen=kept[text][1]))
+    prompts = {q: dict(qid=q, messages=[], packet=to_record(_packet())) for q in ("tq-a", "tq-b")}
+    cands = [dict(qid="tq-a", k=0, text="keeps"), dict(qid="tq-a", k=1, text="swaps"),
+             dict(qid="tq-b", k=0, text="keeps"), dict(qid="tq-b", k=1, text="close")]
+    sft, dpo, _ = S.select(prompts, cands, FakeReader())
+    assert {r["qid"]: r["messages"][-1]["content"] for r in sft} == {"tq-a": "keeps", "tq-b": "keeps"}
+    assert [(p["qid"], p["chosen"], p["rejected"], p["kind"]) for p in dpo] == [("tq-a", "keeps", "swaps", "language")]

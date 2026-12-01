@@ -3,6 +3,139 @@
 Status: proposed 30 Nov 2026 (D-208). The model is `Qwen/Qwen3.8-27B` (D-199, D-201), served in 4-bit, thinking off.
 This plan uses only what has been measured; each figure says where it came from.
 
+## 0. The complete plan (D-235, 1 Dec 2026)
+
+This section is the whole plan in one place. §1–§9 hold the detail and the history of each decision.
+
+### 0.1 Aims, and the measure each one is held to
+
+Owner: a top fine-tune that improves both the **answering** and the **law's words**, built from our own database.
+
+| Aim | Measure (fixed before training) | Base writer today | Tuned writer must |
+|---|---|---|---|
+| Correct, checked answers | clean rate per reply, held-out laws (§5) | 71% (pilot3, D-234 checks) | rise; no failure class worse |
+| Difficult questions | clean rate per hard family H1–H7 | hard tier 50% | rise most here |
+| No written citation | T0 citation refusals per 100 | 9 (35 of 400) | fall towards 0 |
+| Quotes copied exactly | support refusals per 100 replies | 10 (41 of 400, after D-234) | fall |
+| The law's words | term retention (`legal_terms.py`) | 90% | ≥ 95% |
+| Drafting conventions | ceilings, floors, "includes", fictions read right (`conventions.py`) | ~1% of clean replies break one | 0 on held-out |
+| Definitions | W1: an "includes" definition never called exhaustive; the term's own words kept | not measured yet (W1 new) | measured; no break |
+| Urdu and Roman Urdu | clean rate on Urdu twins vs their English questions | not measured yet | within 5 points of English |
+| Faithful in a lawyer's reading | lawyer sample, claims faithful | — | ≥ 97% (§3.6) |
+
+### 0.2 What the evidence says, and what we take from it
+
+- **Raw legal text is the wrong way to teach the law's words.** Continued training on raw domain text adds knowledge
+  but "drastically hurts" the model's ability to answer. Turning the same text into reading tasks keeps that ability
+  ([AdaptLLM, ICLR 2024](https://arxiv.org/abs/2309.09530); law was one of its three domains).
+  - Our statute book is about 270M characters, roughly 70M tokens. SaulLM-7B's continued pretraining used 30B
+    ([SaulLM](https://arxiv.org/abs/2403.03883)).
+  - LoRA lags full fine-tuning most in continued pretraining ([LoRA Learns Less and Forgets
+    Less](https://arxiv.org/abs/2405.09673)).
+  - So: **no raw-text training.** The law's words are taught as grounded reading tasks in the writer's own answer
+    format, checked like every answer (W1, W2, §3.5d).
+- **Repetitive synthetic instruction data harmed SaulLM-54B/141B** ([2407.19584](https://arxiv.org/abs/2407.19584)).
+  Hence:
+  - one seed per law per family;
+  - at most 12 examples a law, and 3 questions a defined term;
+  - family briefs, not one template.
+- **Train with distractors** ([RAFT](https://arxiv.org/abs/2403.10131)): one gold document among distractors makes a
+  model ignore what does not help. Our trimmed packets keep every cited item plus 30–50% of the rest (§3.3).
+- **Rejection sampling on the production checks** (arXiv 2402.04315; §2) produces the SFT data. Preference pairs
+  then teach what a clean reply does that a failed one does not.
+
+### 0.3 The data: five sources, one format
+
+Every example is the production task: a packet in, the claim graph out, graded by `grading.py`:
+- T0;
+- the renderer against the database;
+- T1;
+- T4;
+- the drafting conventions (D-235);
+- term retention.
+
+| Source | Tool | Prompts | Candidates (k) | Expected SFT examples | Teaches |
+|---|---|---|---|---|---|
+| A. Template questions, v1 | built (`build_questions`, `build_prompts`) | ~1,700 of 2,251 (easy cut to ~1,000) | ~2,600 (1/2/4 by tier) | ~1,400 | the format on every kind of law |
+| B. Situations, v3 | `rewrite_export` → `rewrite1` → `rewrite_import` | ~1,200–1,500 (en, ur, roman) | ~3,000 (en 2, twins 2) | ~800–1,100 | how people ask; Urdu and Roman Urdu |
+| C. Hard families H1–H7 | `hard_export` (1,399 seeds) → Kaggle → `rewrite_import` (need-unit check) | ~850 English + ~1,300 twins | ~5,100 (3 English, 2 twin) | ~1,200 | conflicts, exceptions, missing facts, place, chains, partial answers |
+| D. Law words W1–W2 | `law_words_questions` (719) → `build_prompts` | 719 | ~1,450 (2) | ~500 | definitions, means vs includes, ceilings, floors, fictions, Explanations |
+| E. Second pass | the kernel, temperature 0.7 | prompts with no clean reply | ~1,000 | ~250 | the hardest solvable prompts |
+| **Total** | | **~5,800–6,100** | **~13,000** | **~3,500–4,000** (after cap, quota, trim) | |
+
+**Preference pairs (DPO):**
+- **failure pairs** (a clean reply against a failed one), about one prompt in three, so about 1,800;
+- **language pairs** (two clean replies whose term retention differs by ≥ 0.3), about 6% of prompts, so about 300.
+
+Both are cut to one packet holding both replies' evidence and graded again (`trim_examples.trim_pair`). The chosen
+reply must still be clean, and the rejected one still failing or still behind on the law's words.
+
+**Held out, never trained:**
+- every law with md5 % 10 == 0;
+- golden gold units, never even as distractors;
+- Supreme Court text, never (ai-train=no).
+
+The hard families and law words also leave out held-out laws at the seed. Each family has a held-out subset for
+§0.5.
+
+### 0.4 Training: rounds, so problems can be fixed after each
+
+| Round | What | Data | Gate to the next round |
+|---|---|---|---|
+| **R1 SFT** | bf16 LoRA r 32 on all linear layers incl. Gated DeltaNet; lr 1e-4 cosine; 2 epochs; loss on reply tokens; ceiling 8,192 (12,288 if `tpusmoke2` allows) | A + D + C's English families, as soon as each lands (~2,400 examples) | held-out clean rate rises, no class worse (§5) |
+| **R2 SFT + DPO** | R1's data plus B, C's twins and E; then DPO on the failure and language pairs from the R2 SFT model | ~3,500–4,000 examples; ~2,100 pairs | as R1, plus term retention ≥ 95%, conventions 0 |
+| **R3 targeted (optional)** | The tuned writer answers the prompts the base model failed and any family still under target; its clean replies become new examples (rejection sampling again, now from the better model) | from R2's evaluation | only if a measured class is still short |
+
+This is the "fix and update after" path: each round's evaluation names the failure classes left (by code, family
+and place). The next round's data is generated for those classes: more seeds in that family, or a policy fix plus
+a fresh A/B. Data is never re-weighted by hand.
+
+**Steps:** about 3,800 × 2 / 8 ≈ **950 steps** for R2's SFT. Seconds per step come from `tpusmoke2` (TPU) or the
+A100 measuring run (§4).
+
+### 0.5 Evaluation and the ship rule
+
+- **What is compared:** base 4-bit against tuned 4-bit, on the same server:
+  - held-out laws (choosing the checkpoint);
+  - golden dev (deciding);
+  - golden test once (reporting).
+- **Every metric is reported per source** (A–E), per family (H1–H7, W1–W2), per language and per place.
+- **Ship:** only if verified answers rise and no failure class is worse (§5).
+- **Before training:** the lawyer's 97% sample (§3.6) gates the data.
+- **After R2:** the lawyer also reads 10 per hard family, because a hard question is where a wrong-but-clean answer
+  hides.
+
+### 0.6 What is built (1 Dec) and what is left
+
+**Built:**
+- **Grading:** T0, T1, T4, the conventions (`conventions.py`) and term retention.
+- **Data builders:** template questions; packets; `rewrite_export`/`rewrite_import` (need-unit check, families,
+  twins); `hard_export` (H1–H7 seeds, 1,399); `law_words_questions` (W1–W2, 719).
+- **Selection and trimming:**
+  - selection with the quota, failure pairs and language pairs;
+  - trimming SFT and DPO with held-out, gold and law-cap rules (the cap keeps base-failed and hard examples first);
+  - difficulty with family features.
+- **Export and generation:** `full_export` (per-prompt k, chunks); the Kaggle kernel.
+
+**Left:**
+1. `pol5ab` (running), then the /7 A/B, to fix the prompt.
+2. The `rewrite1` import (running), which sets the families' expected survival.
+3. Push `hard_export` and run `build_prompts` on the law-words questions (laptop, about 2 hours for 719).
+4. `tpusmoke2` (queued), which sets the training host and the ceiling.
+5. People, in parallel:
+   - the lawyer's first 50, then the full sample;
+   - 60 Urdu/Roman Urdu questions read by a native reader.
+6. H5 (earlier date) needs an `as_of` in the import; it is built after R1.
+
+### 0.7 How long
+
+- **Candidates:** about 13,000 at the measured ~106 s each (pilot3 incl. cached second tries) is about 380
+  session-hours. Four free accounts give about 120 a week, so **about 3 weeks**.
+- **About 2 weeks** if C9's shorter output (median 894 tokens) is adopted first.
+- **R1 can start at about week 1.5** (A + D + the English families), and R2 at the end. Everything else is hours.
+- A rented GPU would compress generation, priced only after `vendor-verifier` checks current rates. The L40S
+  estimate is ≤ 43 s per answer (PRODUCTION-READINESS §8).
+
 ## 1. What fine-tuning is for
 
 The writer already answers well on the system's own checks. Base Qwen3.8-27B at Q4_K_M under policy /4 verified 8 of 9
@@ -19,7 +152,9 @@ showed, plus the behaviours the prompt can only request:
 | Ask for the deciding fact; branch on it | the bribery case (D-189/D-190) | `missing_facts` on ambiguous questions |
 | Say what the evidence does not cover | policy rule "own knowledge is not evidence" | `coverage_limit` use where the packet is partial |
 
-Not targets: teaching the model law (the corpus is the evidence, and memorised law goes stale, INV-5), and Urdu (the
+Not targets: teaching the model law (the corpus is the evidence, and memorised law goes stale, INV-5). The law's
+WORDS are a target (D-235, §3.5d): its terms and drafting conventions, taught as grounded reading tasks. Also not a
+target: Urdu (the
 writer works in English; the Urdu helper renders Urdu: GemmaX2-28-9B or Gemma-4-E4B, D-215, which withdrew Hy-MT3-7B).
 
 ## 2. Rules the data and the training keep
@@ -384,16 +519,70 @@ A question that the gate abstains on, or that drifts to another law, is dropped.
 - the lawyer's sample (§3.6) takes at least 10 per family, because a hard question is also where a wrong-but-clean
   answer hides.
 
-**To build** (in this order, each finished before the next):
-1. `tools/finetune/hard_seeds.py`: picks H1–H7 seeds from `provision_reference`, `operative_provision` and the
-   instrument titles, one per law per family, held-out laws excluded. Each seed carries a family brief (the units'
-   words and what the question must turn on).
-2. The rewriting kernel's prompt gets one brief per family, written like `rewrite_export.py` (`hard_export.py`).
-3. `rewrite_import.py` gains the family's packet check, on top of the gate, the SC-text check and the drift check.
-4. `difficulty.py` gains the family as a feature: weight 3 for H1–H3 until the base clean rates re-fit it.
+**Built (D-235, owner approved the plan):**
+1. `tools/finetune/hard_export.py` picks H1–H4, H6 and H7 seeds:
+   - **sources:** `provision_reference` (conflicts, chains), provisos, the personal-fact words, the citizen-facing
+     provincial laws' shared headings, and the prescribed fees and forms;
+   - **rules:** one per law per family (H3 eight, H4 two; small places two); held-out laws and gold excluded;
+     every heading askable;
+   - **brief:** each seed carries a family brief with the units' words.
+   - **Dry run:** 1,399 seeds (H1 400, H2 250, H3 300, H4 149, H6 200, H7 100) in 18 s.
+   - **Read, and fixed before the count:**
+     - an unheaded schedule-like order;
+     - "Christian" matched inside a law's name;
+     - an office's "Leave" heading;
+     - an audit section. H7 now needs a fee, form, application, period or amount.
+2. `rewrite_import.py` checks `need_units` against the packet's units (`needs_missing`). It writes the family and
+   the seed section, and the Urdu and Roman Urdu twins for H1–H4 only.
+3. `difficulty.py`: `hard_family` (H1–H3) weight 3, any other family 1, re-fitted from the base grades.
+4. **Left:** H5, the earlier date. It needs the import to retrieve at a past `as_of`.
 
 This starts after `rewrite1`'s import. Its drift and abstention rates say how many seeds a family needs for 1,500 to
 survive.
+
+### 3.5d The law's words (D-235)
+
+**What "law words" means here:**
+- the statute book's terms kept, not swapped for looser words ("gratification", "prescribed", "cognizable",
+  "public servant");
+- its drafting conventions read right: a ceiling is a ceiling ("may extend to three years" is "up to"), a floor is a
+  floor, "includes" is not exhaustive, "shall be deemed" is a fiction;
+- a definition answered from its own words.
+
+It is not memorising law. The corpus stays the evidence (INV-5).
+
+**How it is taught** (§0.2: reading tasks, not raw text):
+- **W1, definitions (400):** "What does "<term>" mean in <law>?", from `provision_definition`.
+  - Half the definitions "include" and half "mean".
+  - A term must be defined in at least two laws, so an OCR misprint ("disirict") is never a question.
+  - At most 3 questions a term and one a law.
+- **W2, conventions (319):** sections carrying a ceiling (100), a floor (100), a fiction (100) or an Explanation
+  (19). They are asked as "What is the punishment for …" or "What does <law> say about …". Amending sections and
+  amending or Finance Acts are excluded.
+- **Everyday to legal words:** the situations of B and C are written in everyday words by design. Term retention
+  measures whether the answer gives the law's term (with the everyday word in brackets, policy /6).
+- **Language pairs** (DPO): two clean replies, the one that keeps the law's terms preferred (gap ≥ 0.3).
+
+**Checks** (`tools/finetune/conventions.py`, in `Grade.clean`):
+
+| Convention | Refused when |
+|---|---|
+| ceiling | the source gives N only behind "may extend to", "not exceeding", "not more than" or "up to", and the claim states N with no ceiling word near it |
+| minimum | the source gives N only behind "not less than" or "at least", and the claim drops the floor |
+| includes | the cited definition includes and does not mean, and the claim calls it exhaustive |
+| deemed | the quote states a fiction, and the claim states it as plain fact (a judgment "as deemed appropriate" and a saving "Nothing … shall be deemed to …" are not fictions) |
+
+Read on pilot3's 284 clean replies, 3 hits:
+- 1 true: a fiction stated as fact;
+- 2 debatable: another clause's number named in passing.
+
+The base writer already reads the conventions right about 99% of the time. Its language gap is term retention (90%),
+which W1, the situations and the language pairs target.
+
+**Not done, and why:**
+- **Continued pretraining on the statute text:** too small to matter, and it hurts answering (§0.2).
+- **A lay-word lexicon:** only "gratification ← bribe" is curated (D-189). The situations carry everyday words
+  naturally, and retention measures the answer.
 
 ### 3.6 Lawyer review (people)
 
@@ -472,7 +661,8 @@ generating with plain PyTorch on XLA recompiles per length.
 3. **Full data:** about 2,000 prompts → about 1,700 examples → lawyer review (§3.6).
 4. **Train → evaluate (§5) → ship or not.**
 5. **Optional DPO round** on the saved pairs, only if §5 shows the SFT model still makes a measurable class of
-   errors.
+   errors. *Superseded in part by D-235 (§0.4):* DPO is part of round R2 on the failure and language pairs. R3 is a
+   targeted round, generated for whatever class R2's evaluation names.
 
 ## 8. Risks
 
