@@ -1172,6 +1172,24 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-244 · 2026-12-02 · The fine-tune export leaves out questions whose own provision is misread
+Area: fine-tune data (D-227, D-233, D-240) · Status: standing
+- `tools/finetune/full_export.py` reads `docs/text-quality/garble-units.csv` (method /2) and leaves out a prompt when
+  its seed provision (the unit the question was built from) is misread, at the unit or at any node under it. The
+  export refuses without the scores unless `--allow-unscored` is given.
+- **Measured** (prompts left out under three rules):
+
+  | Rule | v1 (of 2,540) | v3 (of 612) | v3gpu (of 1,050) |
+  |---|---|---|---|
+  | any item | 80 | 18 | 111 |
+  | any node of a governing item | 255 | 54 | 192 |
+  | **seed only** | **4** | **6** | **3** |
+
+  The seed-only rule is chosen. Elsewhere in a packet a misread item is a distractor at worst. Only verified replies
+  become examples, and T0 locates every quote in the record, so it is the check that keeps garbled words out of
+  quotes, not this filter.
+- Where: tools/finetune/full_export.py.
+
 ### D-243 · 2026-12-02 · Policy /7 adopted; T0 reads a space before a word's hyphen as nothing; GPU packets confirmed under /7
 Area: L4 prompt and checks (D-226, D-234, D-238, D-239, D-240) · Status: standing
 - **`pol7ab`** (214 prompts, one reply each at temperature 0, against /4's k=0 under the same checks):
