@@ -27,6 +27,25 @@ class FeedbackItem {
   final String improvement;
 }
 
+class RubricItem {
+  const RubricItem({
+    required this.criterion,
+    required this.score,
+    required this.explanation,
+    required this.nextStep,
+  });
+  final String criterion;
+  final int score;
+  final String explanation;
+  final String nextStep;
+}
+
+class ScorecardResult {
+  const ScorecardResult({required this.items, required this.rubric});
+  final List<FeedbackItem> items;
+  final List<RubricItem> rubric;
+}
+
 class RoundSpec {
   const RoundSpec(this.id, this.title, this.instruction);
   final String id;

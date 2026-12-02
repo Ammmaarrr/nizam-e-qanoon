@@ -1,5 +1,5 @@
 case_id: ahmed_appeal
-version: 1.0.0-draft-review
+version: 1.0.2-draft-review
 standing_burden:
   bearer: State
   rule: The prosecution's legal burden to prove guilt beyond reasonable doubt does not shift merely because a fact is said to be especially within the accused's knowledge.

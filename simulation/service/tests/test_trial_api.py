@@ -7,7 +7,7 @@ from service.app.config import Settings
 from service.app.case_rag import CaseRag
 from service.app.llm import LLMClient, LLMResult, LLMUnavailable
 from service.app.main import create_app
-from service.app.models import ConsistencyCheckData, WitnessReplyData
+from service.app.models import ConsistencyCheckData, RecordSupportCheckData, WitnessReplyData
 from service.app.packet import CasePacket
 
 
@@ -172,13 +172,16 @@ class _FixedWitnessClient(LLMClient):
     mode = "live"
     provider = "google"
 
-    def __init__(self, answer: str, record_refs=("record.cdr",), answerable: bool = True) -> None:
+    def __init__(self, answer: str, record_refs=("record.cdr",), answerable: bool = True, record_supported: bool = True) -> None:
         self._reply = WitnessReplyData(answer=answer, answerable=answerable, record_refs=list(record_refs))
+        self._record_supported = record_supported
 
     async def ready(self):
         return True, "fixed", "ready"
 
     async def generate(self, system, payload, schema):
+        if schema is RecordSupportCheckData:
+            return LLMResult(data=RecordSupportCheckData(supported=self._record_supported, explanation="unsupported procedural detail" if not self._record_supported else ""), model="fixed", digest="fixed")
         return LLMResult(data=self._reply, model="fixed", digest="fixed")
 
 
@@ -238,9 +241,9 @@ def test_genuinely_verbose_witness_answer_is_still_rejected_without_state_change
     assert "SCRIPTED" not in json.dumps(after)
 
 
-def test_ungrounded_term_signal_is_recorded_and_does_not_block_faithful_paraphrase(tmp_path):
-    # Concern 1: a lexical novelty count is emitted for review on every witness reply, but it is
-    # NOT a validation gate (calibration showed it cannot separate paraphrase from fabrication).
+def test_high_novelty_witness_answer_requires_record_support_before_display(tmp_path):
+    # Novelty is only a trigger: the support checker permits a faithful paraphrase and rejects
+    # fabricated procedural provenance. Both outcomes remain deterministic in this unit test.
     import json as _json
 
     q = "Could you identify the man's face in the poor lighting?"
@@ -250,12 +253,12 @@ def test_ungrounded_term_signal_is_recorded_and_does_not_block_faithful_paraphra
         "told the investigating inspector that poor lighting stopped me identifying his face."
     )
     monitor_dir = tmp_path / "mon"
-    for answer, expect_more in ((paraphrase, False), (fabrication, True)):
+    for answer, record_supported, expected_status in ((paraphrase, True, 200), (fabrication, False, 503)):
         settings = Settings(llm_mode="scripted", voice_enabled=False, trial_runtime_dir=tmp_path, monitor_dir=monitor_dir)
-        with TestClient(create_app(settings, _FixedWitnessClient(answer, record_refs=("record.identification",)))) as client:
+        with TestClient(create_app(settings, _FixedWitnessClient(answer, record_refs=("record.identification",), record_supported=record_supported))) as client:
             session_id = client.post("/sessions").json()["session_id"]
             response = _ask(client, session_id, q)
-        assert response.status_code == 200, answer  # neither answer is blocked
+        assert response.status_code == expected_status, answer
     events = [
         _json.loads(line)
         for path in monitor_dir.glob("*.jsonl")
@@ -265,7 +268,8 @@ def test_ungrounded_term_signal_is_recorded_and_does_not_block_faithful_paraphra
     assert validated and all("ungrounded_term_count" in e for e in validated)
     counts = sorted(e["ungrounded_term_count"] for e in validated)
     assert counts[0] <= 2  # faithful paraphrase
-    assert counts[-1] >= 4  # fabricated procedural detail flagged for review, not blocked
+    support_checks = [e for e in events if e["event"] == "trial.witness.record_support.completed"]
+    assert support_checks and any(e["supported"] is False for e in support_checks)
 
 
 def test_evidence_points_are_awarded_once_per_item_and_action_after_restart(tmp_path):
@@ -510,6 +514,8 @@ class _ScriptableConsistencyClient(LLMClient):
     async def generate(self, system, payload, schema):
         if schema is ConsistencyCheckData:
             return LLMResult(data=self._consistency, model="fixed", digest="fixed")
+        if schema is RecordSupportCheckData:
+            return LLMResult(data=RecordSupportCheckData(supported=True, explanation=""), model="fixed", digest="fixed")
         return LLMResult(data=WitnessReplyData(answer=self._answer, answerable=True, record_refs=["record.cdr"]), model="fixed", digest="fixed")
 
 

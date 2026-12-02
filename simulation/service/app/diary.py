@@ -10,7 +10,7 @@ from __future__ import annotations
 import asyncio
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Awaitable, Callable, Literal
 from uuid import uuid4
@@ -47,6 +47,21 @@ class DiaryTurn(BaseModel):
     hearing: int
     at: str
     citations: list[str] = []
+    speaker_name: str | None = None
+
+
+class CounselAssignment(BaseModel):
+    """Named practice-team slot. Identity is supplied by the client, not treated as authentication."""
+    name: str = Field(min_length=2, max_length=80)
+    side: Side
+    role: Literal["lead", "second"] = "lead"
+
+    @field_validator("name")
+    @classmethod
+    def clean_name(cls, value: str) -> str:
+        value = " ".join(value.split())
+        if not value: raise ValueError("counsel name cannot be blank")
+        return value
 
 
 class Hearing(BaseModel):
@@ -70,6 +85,9 @@ class CaseDiary(BaseModel):
     issues: list[IssueState] = []
     bench_questions: list[BenchQuestion] = []
     verdict: Verdict | None = None
+    team: list[CounselAssignment] = []
+    turn_seconds: int = Field(default=300, ge=30, le=1800)
+    turn_deadline: str | None = None
     created_at: str
     updated_at: str
 
@@ -88,17 +106,25 @@ class DiarySummary(BaseModel):
 class CreateDiaryRequest(BaseModel):
     user_side: Side = "appellant"
     case_id: str = Field(default="ahmed_appeal", pattern=r"^[a-z0-9_]{3,40}$")
+    team: list[CounselAssignment] = Field(default=[], max_length=4)
+    turn_seconds: int = Field(default=300, ge=30, le=1800)
 
 
 class SubmitTurnRequest(BaseModel):
     text: str = Field(min_length=1, max_length=4000)
     advance: bool = True  # False keeps the exchange going within the current round
+    speaker_name: str | None = Field(default=None, max_length=80)
 
     @field_validator("text")
     @classmethod
     def no_blank_text(cls, value: str) -> str:
         if not value.strip(): raise ValueError("text cannot be blank")
         return value.strip()
+
+    @field_validator("speaker_name")
+    @classmethod
+    def clean_speaker_name(cls, value: str | None) -> str | None:
+        return " ".join(value.split()) if value and value.strip() else None
 
 
 class AdjournRequest(BaseModel):
@@ -177,9 +203,20 @@ class DiaryStore:
                                         hearing_count=len(diary.hearings), turn_count=len(diary.turns), updated_at=diary.updated_at))
         return sorted(diaries, key=lambda item: item.updated_at, reverse=True)
 
-    def create(self, user_side: Side, case_id: str = "ahmed_appeal") -> CaseDiary:
+    @staticmethod
+    def _deadline(seconds: int) -> str:
+        return (datetime.now(timezone.utc) + timedelta(seconds=seconds)).isoformat(timespec="seconds")
+
+    def create(self, user_side: Side, case_id: str = "ahmed_appeal", team: list[CounselAssignment] | None = None,
+               turn_seconds: int = 300) -> CaseDiary:
         engine = self.engines(case_id); now = _now()
-        diary = CaseDiary(diary_id=uuid4().hex, case_id=case_id, user_side=user_side, hearings=[Hearing(number=1, opened_at=now)], created_at=now, updated_at=now)
+        team = team or [CounselAssignment(name=f"Lead {user_side} counsel", side=user_side, role="lead"),
+                        CounselAssignment(name=f"Second {user_side} counsel", side=user_side, role="second")]
+        names = [member.name.casefold() for member in team]
+        if len(names) != len(set(names)): raise ValueError("each practice-team counsel needs a distinct name")
+        if not any(member.side == user_side for member in team): raise ValueError("the practice team must include counsel for the selected side")
+        diary = CaseDiary(diary_id=uuid4().hex, case_id=case_id, user_side=user_side, hearings=[Hearing(number=1, opened_at=now)],
+                          team=team, turn_seconds=turn_seconds, turn_deadline=self._deadline(turn_seconds), created_at=now, updated_at=now)
         engine.assessor.ensure_issues(diary); self._save(diary)
         self.monitor.record("diary.created", diary_id=diary.diary_id, case_id=case_id, user_side=user_side)
         return diary
@@ -193,8 +230,10 @@ class DiaryStore:
             if diary.case_id == case_id: path.unlink(); self.pending.pop(diary.diary_id, None); removed += 1
         return removed
 
-    def _turn(self, diary: CaseDiary, speaker: Speaker, kind: str, text: str, citations: list[str] | None = None) -> DiaryTurn:
-        return DiaryTurn(speaker=speaker, kind=kind, text=text, round=diary.round, hearing=diary.hearings[-1].number, at=_now(), citations=citations or [])
+    def _turn(self, diary: CaseDiary, speaker: Speaker, kind: str, text: str, citations: list[str] | None = None,
+              speaker_name: str | None = None) -> DiaryTurn:
+        return DiaryTurn(speaker=speaker, kind=kind, text=text, round=diary.round, hearing=diary.hearings[-1].number, at=_now(),
+                         citations=citations or [], speaker_name=speaker_name)
 
     async def _ask(self, diary: CaseDiary, prompt_version: str) -> DiaryTurn:
         window = [TranscriptTurn(speaker=turn.speaker, text=turn.text) for turn in diary.turns[-MODEL_WINDOW:]]
@@ -220,7 +259,9 @@ class DiaryStore:
         engine = self.engines(diary.case_id)
         arguments, _ = await engine.register.index_turn(diary, turn_index)
         engine.assessor.mark_answered(diary, arguments)
-        await engine.assessor.assess(diary, arguments, turn_index)
+        # The opponent's packet reply can answer an argument, but must not itself rewrite a judicial issue finding.
+        # Assessment follows the student's supported submission and remains constrained by the packet record.
+        if diary.turns[turn_index].speaker == "student": await engine.assessor.assess(diary, arguments, turn_index)
         diary.indexed_turns.append(turn_index)
 
     async def settle(self, diary_id: str) -> CaseDiary:
@@ -256,21 +297,27 @@ class DiaryStore:
             diary = self.get(diary_id)
             if diary.status == "adjourned": raise ValueError("the case is adjourned; resume it before submitting")
             if diary.status in ("arguments_closed", "decided"): raise ValueError("arguments are closed in this case")
+            if diary.turn_deadline and datetime.now(timezone.utc) > datetime.fromisoformat(diary.turn_deadline):
+                raise ValueError("the oral-submission time limit has expired; adjourn or begin a new practice hearing")
+            permitted = [member.name for member in diary.team if member.side == diary.user_side]
+            prior_submissions = sum(turn.speaker == "student" for turn in diary.turns)
+            speaker_name = request.speaker_name or permitted[prior_submissions % len(permitted)]
+            if speaker_name not in permitted: raise ValueError("speaker_name is not assigned to the selected practice side")
             # Work on the loaded copy; nothing is saved unless every judge / State-counsel call succeeds.
             start, arguments_before, concessions_before = len(diary.turns), len(diary.arguments), len(diary.concessions)
-            diary.turns.append(self._turn(diary, "student", "submission", request.text))
-            submission = len(diary.turns) - 1
+            diary.turns.append(self._turn(diary, "student", "submission", request.text, speaker_name=speaker_name))
+            # An appellant should face an actual opposing advocate in every round, including closing submissions.
+            # state_v1 selects only a packet-authored State argument; it cannot invent facts or authorities.
+            if diary.user_side == "appellant":
+                diary.turns.append(await self._ask(diary, "state_v1"))
             diary.turns.append(await self._ask(diary, "judge_v1"))
             self.engines(diary.case_id).assessor.record_question(diary, len(diary.turns) - 1)
             if request.advance:
                 if diary.round == ROUNDS[-1]: diary.status = "arguments_closed"
                 else:
                     diary.round = ROUNDS[ROUNDS.index(diary.round) + 1]
-                    # Mirrors the clients: State counsel opens the response round only when the user appears for the appellant.
-                    if diary.round == "response_rebuttal" and diary.user_side == "appellant":
-                        await self._index(diary, submission)  # State counsel must see counsel's points on the register
-                        diary.turns.append(await self._ask(diary, "state_v1"))
-                        await self._index(diary, len(diary.turns) - 1)
+            # Model latency is not student speaking time. Start the next clock only after the Court has replied.
+            diary.turn_deadline = None if diary.status == "arguments_closed" else self._deadline(diary.turn_seconds)
             self._save(diary)
             background = bool(self._unindexed(diary))
             self.monitor.record("diary.turn", diary_id=diary_id, round=diary.round, status=diary.status, new_turns=len(diary.turns) - start,
@@ -295,6 +342,7 @@ class DiaryStore:
             if diary.status != "adjourned": raise ValueError("only an adjourned case can be resumed")
             previous = diary.hearings[-1]
             diary.hearings.append(Hearing(number=previous.number + 1, opened_at=_now())); diary.status = "in_hearing"
+            diary.turn_deadline = self._deadline(diary.turn_seconds)
             start = len(diary.turns); diary.turns.append(self._turn(diary, "judge", "recap", recap(diary, previous)))
             self._save(diary); self.monitor.record("diary.resumed", diary_id=diary_id, hearing=diary.hearings[-1].number)
             return DiaryUpdate(diary=diary, new_turns=diary.turns[start:])
@@ -326,7 +374,7 @@ def create_diary_router(store: DiaryStore) -> APIRouter:
 
     @router.post("", response_model=CaseDiary)
     async def create(body: CreateDiaryRequest) -> CaseDiary:
-        async def make() -> CaseDiary: return store.create(body.user_side, body.case_id)
+        async def make() -> CaseDiary: return store.create(body.user_side, body.case_id, body.team, body.turn_seconds)
         return await guarded(make)
 
     @router.get("", response_model=list[DiarySummary])

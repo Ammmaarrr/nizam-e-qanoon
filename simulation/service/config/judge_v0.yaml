@@ -4,4 +4,4 @@ model_digest: 359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7
 temperature: 0.0
 seed: 2472026
 token_limit: 500
-packet_version: 1.0.0-draft-review
+packet_version: 1.0.2-draft-review

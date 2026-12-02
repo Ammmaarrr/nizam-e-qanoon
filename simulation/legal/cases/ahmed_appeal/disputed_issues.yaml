@@ -1,5 +1,5 @@
 case_id: ahmed_appeal
-version: 1.0.0-draft-review
+version: 1.0.2-draft-review
 issues:
   - id: chain
     question: Does the circumstantial evidence form a complete chain inconsistent with a reasonable hypothesis of innocence?
@@ -47,3 +47,11 @@ state_arguments:
     when_to_use: The appellant argues that no circumstances may be assessed cumulatively.
     text: The State submits that established circumstances may be assessed cumulatively, but accepts that every material link must first be proved. The shared recovery, unidentified blood, broad-area CDR, unidentified sedan, and limited identification retain their fixed limits and cannot mutually convert an unproved link into proof. [SC-NAVEED-2021]
     authority_refs: [SC-NAVEED-2021]
+  - id: recovery_limited_weight
+    when_to_use: The appellant argues that the shared storeroom recovery must be ignored or treated as uniquely identifying Ahmed.
+    text: The State submits that the recovery is a circumstance whose limited weight must be assessed on the record as a whole. It accepts that the storeroom was shared, the blood was not identified as Bilal's, and no usable fingerprints were recovered; it does not ask the Court to treat the recovery as uniquely connecting Ahmed to the offence. [SC-NAVEED-2021]
+    authority_refs: [SC-NAVEED-2021]
+  - id: appellate_disposition
+    when_to_use: The appellant seeks appellate relief without first connecting that relief to the Court's findings on the fixed issues.
+    text: The State submits that the appellate disposition must follow the Court's findings on the material issues and remain within the listed powers of section 423(1) CrPC. If a material link is not proved on the fixed record, it accepts that the Court must select a lawful listed disposition and does not assert an automatic outcome beyond those powers; if every material link is proved, it asks that the appeal be dismissed. [CRPC-423] [SC-NAVEED-2021]
+    authority_refs: [CRPC-423, SC-NAVEED-2021]

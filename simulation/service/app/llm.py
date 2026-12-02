@@ -9,7 +9,7 @@ from typing import Any
 import httpx
 from pydantic import BaseModel, ValidationError
 
-from .models import AgentReplyData, ConsistencyCheckData, ScoreItem, ScorecardData, StateReplyData, WitnessReplyData
+from .models import AgentReplyData, ConsistencyCheckData, RecordSupportCheckData, RubricItem, ScoreItem, ScorecardData, StateReplyData, WitnessReplyData
 
 
 class LLMUnavailable(RuntimeError):
@@ -110,6 +110,25 @@ class ScriptedClient(LLMClient):
     async def ready(self) -> tuple[bool, str | None, str]:
         return True, "scripted-demo", self.banner
 
+    @staticmethod
+    def _judge_text(payload: dict[str, Any]) -> str:
+        """Make the deterministic judge explain the packet issue it is testing."""
+        words = lambda text: set(re.findall(r"[a-z]{4,}", text.casefold()))
+        submission = words(payload.get("latest_student_submission", ""))
+        issues = payload.get("issues", [])
+        issue = max(issues, key=lambda item: len(submission & words(
+            " ".join([item.get("question", ""), *item.get("evidentiary_limits", [])])
+        )), default={})
+        question = issue.get("question", "the material issue before the Court")
+        limit = (issue.get("evidentiary_limits") or [question])[0]
+        authorities = payload.get("allowed_authorities", [])
+        marker = f" [{authorities[0]['id']}]" if authorities else ""
+        if payload.get("round") == "closing_order":
+            return (f"Counsel, closing submissions are complete. The Court will decide whether {question.casefold()} "
+                    f"on the fixed record, including this stated limit: {limit} The burden remains with the State.{marker}")
+        return (f"Counsel, identify how your submission bears on this issue: {question} The fixed packet records this limit: {limit} "
+                f"Explain precisely how that fact leaves the State unable to prove the issue beyond reasonable doubt.{marker}")
+
     async def generate(self, system: str, payload: dict[str, Any], schema: type[BaseModel]) -> LLMResult:
         del system
         if schema is ScorecardData:
@@ -121,9 +140,15 @@ class ScriptedClient(LLMClient):
                 explanation="The court must test the claimed evidentiary link against the fixed record and standing burden.",
                 reference_id="SC-NAVEED-2021",
                 improvement="Name the missing link, quote the relevant record fact, and state the precise appellate relief requested.",
-            )])
+            )], rubric=[RubricItem(criterion="clarity", score=3, explanation="The submission states a position but should identify its decisive issue sooner.", next_step="Lead with the issue and relief."),
+                        RubricItem(criterion="authorities", score=3, explanation="The packet authority is available but should be applied expressly.", next_step="State the authority proposition and connect it to one record fact."),
+                        RubricItem(criterion="rebuttal", score=3, explanation="A response should meet the opposing link directly.", next_step="Name the opposing point before answering it."),
+                        RubricItem(criterion="courtroom_manner", score=4, explanation="The practice submission is professional and concise.", next_step="Use a respectful transition before replying to the bench."),
+                        RubricItem(criterion="structure", score=3, explanation="The submission needs a clearer issue-rule-application-relief sequence.", next_step="Close each point with the order sought.")])
         elif schema is StateReplyData:
-            data = StateReplyData(speaker="state_counsel", argument_id="cumulative_subject_to_links")
+            allowed = [item["id"] for item in payload.get("allowed_state_arguments", [])]
+            chosen = "cumulative_subject_to_links" if "cumulative_subject_to_links" in allowed else allowed[0]
+            data = StateReplyData(speaker="state_counsel", argument_id=chosen)
         elif schema.__name__ == "CaseStateReplyData":
             # User-built case: the case's own State argument whose when_to_use shares most words with the submission.
             words = lambda text: set(re.findall(r"[a-z]{4,}", text.casefold()))
@@ -163,18 +188,15 @@ class ScriptedClient(LLMClient):
         elif schema is ConsistencyCheckData:
             # Scripted mode is a deterministic demo, not a live consistency check - never flags.
             data = ConsistencyCheckData(contradicts=False, explanation="")
+        elif schema is RecordSupportCheckData:
+            # The scripted witness answer is authored from the fixed record.
+            data = RecordSupportCheckData(supported=True, explanation="")
         else:
             actor = "state_counsel" if payload["prompt_version"] == "state_v1" else "judge"
             if actor == "state_counsel":
                 text = "The State relies on the circumstances cumulatively, but accepts that motive and opportunity cannot replace a missing link in identification. Address why the recovery and CDR do not corroborate one another. [SC-NAVEED-2021]"
-            elif payload["round"] == "closing_order":
-                text = "The Court reserves its order. Counsel must identify whether the record proves every link beyond reasonable doubt and request only relief available on a conviction appeal. [SC-NAVEED-2021] [CRPC-423]"
             else:
-                text = "Counsel, identify the precise record fact that completes—or fails to complete—the circumstantial chain. Confidence is not evidence, and the legal burden remains with the State. [SC-NAVEED-2021] [SC-RAJA-KHURRAM-2020]"
-            allowed = [item["id"] for item in payload.get("allowed_authorities", [])]
-            if allowed and any(marker not in allowed for marker in re.findall(r"\[([A-Z][A-Z0-9-]+)\]", text)):
-                # A user-built case without the Ahmed authorities: the same bench, citing only what this case allows.
-                text = re.sub(r"\s*\[[A-Z][A-Z0-9-]+\]", "", text).replace("the circumstantial chain", "the State's case") + f" [{allowed[0]}]"
+                text = self._judge_text(payload)
             data = AgentReplyData(speaker=actor, text=text)
         return LLMResult(data=data, model="scripted-demo", digest="scripted-demo")
 
@@ -251,3 +273,50 @@ class GoogleClient(LLMClient):
             return LLMResult(schema.model_validate_json(text), self.model, f"google:{version}")
         except (httpx.HTTPError, KeyError, IndexError, ValueError, ValidationError) as exc:
             raise LLMUnavailable(f"Google response failed validation: {type(exc).__name__}: {exc}") from exc
+
+
+class KaggleTunnelClient(LLMClient):
+    """Talk to the short-lived, token-protected Qwen server started in a Kaggle GPU notebook.
+
+    This is deliberately an inference transport only.  Packet validation, citations, and all
+    courtroom endpoints remain in the local FastAPI service, so a tunnel cannot bypass them.
+    """
+
+    mode = "live"
+    provider = "kaggle"
+
+    def __init__(self, base_url: str, token: str, model: str, timeout: float) -> None:
+        self.base_url = base_url.rstrip("/")
+        self.token = token
+        self.model = model
+        self.timeout = timeout
+
+    @property
+    def _headers(self) -> dict[str, str]:
+        return {"Authorization": f"Bearer {self.token}"}
+
+    async def ready(self) -> tuple[bool, str | None, str]:
+        try:
+            async with httpx.AsyncClient(timeout=5) as client:
+                response = await client.get(f"{self.base_url}/ready", headers=self._headers)
+                response.raise_for_status()
+            body = response.json()
+            if not body.get("ready"):
+                return False, body.get("digest"), body.get("detail", "Kaggle model is not ready")
+            return True, body.get("digest"), body.get("detail", "Kaggle GPU model is ready")
+        except (httpx.HTTPError, ValueError) as exc:
+            return False, None, f"Kaggle live session is unavailable: {type(exc).__name__}: {exc}"
+
+    async def generate(self, system: str, payload: dict[str, Any], schema: type[BaseModel]) -> LLMResult:
+        try:
+            async with httpx.AsyncClient(timeout=self.timeout) as client:
+                response = await client.post(
+                    f"{self.base_url}/v1/generate",
+                    headers=self._headers,
+                    json={"system": system, "payload": payload, "schema": schema.model_json_schema()},
+                )
+                response.raise_for_status()
+            body = response.json()
+            return LLMResult(schema.model_validate_json(body["content"]), body["model"], body["digest"])
+        except (httpx.HTTPError, KeyError, ValueError, ValidationError) as exc:
+            raise LLMUnavailable(f"Kaggle response failed validation: {type(exc).__name__}: {exc}") from exc

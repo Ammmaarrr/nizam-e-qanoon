@@ -4,6 +4,22 @@ Educational research prototype for the fictional appeal **Ahmed Khan v. The Stat
 
 This software is not legal advice and is not a validated institutional examination tool. Case facts are fictional. Legal propositions available to the model are limited to the curated packet in `legal/cases/ahmed_appeal/`; formal Pakistani legal review is still pending.
 
+## Runtime versus Kaggle
+
+Kaggle is normally an **offline workshop**, used for corpus/index preparation,
+model experiments, fine-tuning, and retained evaluation. The supported
+runtime remains the local service and courtroom app with packet-only State
+counsel by default; if the optional law corpus is unavailable, it fails closed
+rather than silently searching the web or starting a Kaggle job.
+
+For a supervised presentation there is also an experimental `kaggle_tunnel`
+mode: an already-running Kaggle GPU notebook can serve Qwen inference through
+a token-protected, temporary outbound tunnel while the local FastAPI service
+continues to enforce packet, citation, record, and audit controls. It is not
+always-on hosting: Kaggle sessions expire and the temporary URL changes at
+restart. Setup, readiness checks, and rollback are in
+[`live_backend/README.md`](../ml/courtroom_corpus/kaggle/live_backend/README.md).
+
 ## Run
 
 ```powershell
@@ -12,6 +28,24 @@ python -m uvicorn service.app.main:app --host 127.0.0.1 --port 8100
 
 cd D:\fyp\simulation\courtroom_app
 flutter run -d windows --dart-define=NQ_BASE_URL=http://127.0.0.1:8100 --dart-define=NQ_RESPONSE_TIMEOUT_SECONDS=700
+```
+
+## Runtime monitoring
+
+Every service run writes an append-only JSONL timeline to `service/runtime/monitor/`. It records lifecycle, HTTP result, appellate round, scorecard, trial action/state transition, and voice listening/speaking events. Each event has a timestamp, run ID, sequence number, duration where applicable, and failure detail when a step fails.
+
+Every Unity Play click also starts a separate JSONL session log before the courtroom scene loads. It captures every Unity Console message (including rendering, backend, and exception output) and each dispatched courtroom event. The Unity Console prints its exact path at startup; on Windows it is normally under `%USERPROFILE%\AppData\LocalLow\<CompanyName>\<ProductName>\courtroom-monitor\`.
+
+Voice logs include audio size, recognizer configuration, transcript length, and outcome. They deliberately exclude transcribed words by default. Set `NQ_MONITOR_INCLUDE_VOICE_TEXT=true` only for a controlled local debugging session when retaining spoken text is appropriate. Set `NQ_MONITOR_ENABLED=false` to disable runtime log creation.
+
+For tamper-evident audit logs, inject `NQ_MONITOR_HMAC_KEY` from your deployment secret store before starting the service. Never commit that key. Signed logs require the same key when verified, and cannot be rewritten with valid signatures by someone who only has the log files.
+
+```powershell
+Get-ChildItem service\runtime\monitor | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+Get-Content service\runtime\monitor\courtroom-*.jsonl
+python show_monitor.py --latest --verify
+# Signed audit: set NQ_MONITOR_HMAC_KEY in this shell, then require the signature.
+python show_monitor.py --latest --verify --require-signature
 ```
 
 The checked-in default is live Ollama and it never falls back to scripted text. A local ignored `service/.env` can temporarily select Google AI Studio for development:

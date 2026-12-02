@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'models.dart';
 import 'services/agent_service.dart';
@@ -235,6 +236,14 @@ class _SessionScreenState extends State<SessionScreen> {
     await session.submit(value);
   }
 
+  Future<void> _copyHearingRecord() async {
+    await Clipboard.setData(ClipboardData(text: session.hearingRecord()));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Educational hearing record copied to clipboard.')),
+    );
+  }
+
   @override
   void dispose() {
     session.removeListener(_changed);
@@ -271,7 +280,12 @@ class _SessionScreenState extends State<SessionScreen> {
           _RoundStrip(index: session.roundIndex, side: widget.side),
         Expanded(
           child: session.finished && session.scorecard != null
-              ? _ScorecardView(items: session.scorecard!, controller: _scroll)
+              ? _ScorecardView(
+                  items: session.scorecard!.items,
+                  rubric: session.scorecard!.rubric,
+                  controller: _scroll,
+                  onCopyRecord: _copyHearingRecord,
+                )
               : _CourtroomBody(session: session, controller: _scroll),
         ),
         if (session.scoreLoading) const LinearProgressIndicator(),
@@ -580,9 +594,16 @@ class _SubmissionBox extends StatelessWidget {
 }
 
 class _ScorecardView extends StatelessWidget {
-  const _ScorecardView({required this.items, required this.controller});
+  const _ScorecardView({
+    required this.items,
+    required this.rubric,
+    required this.controller,
+    required this.onCopyRecord,
+  });
   final List<FeedbackItem> items;
+  final List<RubricItem> rubric;
   final ScrollController controller;
+  final VoidCallback onCopyRecord;
 
   @override
   Widget build(BuildContext context) => ListView(
@@ -615,6 +636,23 @@ class _ScorecardView extends StatelessWidget {
         ],
       ),
       const SizedBox(height: 12),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: OutlinedButton.icon(
+          onPressed: onCopyRecord,
+          icon: const Icon(Icons.content_copy),
+          label: const Text('Copy educational hearing record'),
+        ),
+      ),
+      const SizedBox(height: 4),
+      const Text('Advocacy rubric', style: TextStyle(fontWeight: FontWeight.bold)),
+      for (final item in rubric)
+        Card(
+          child: ListTile(
+            title: Text('${item.criterion.replaceAll('_', ' ')}  ${item.score}/5'),
+            subtitle: Text('${item.explanation}\nNext: ${item.nextStep}'),
+          ),
+        ),
       for (final item in items)
         Card(
           child: Padding(

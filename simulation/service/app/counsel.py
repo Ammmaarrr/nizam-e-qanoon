@@ -23,6 +23,7 @@ from .case_rag import CaseRag, RecordChunk
 from .packet import CasePacket, PacketError, is_case_law
 
 Generate = Callable[[str, str], str]  # (system prompt, user prompt) -> model text
+Verify = Callable[[str, str], str]  # (system prompt, user prompt) -> JSON verdict
 
 REJECT = re.compile(
     r"not in (?:the )?(?:record|packet|agreed record)|not (?:part of|found in|contained in|agreed|conceded|on the record|supported by|established by)|"
@@ -80,7 +81,7 @@ MUDDLES = (
                 r"\bevery\s+material\s+link[^.?!]{0,40}\bmisplaced\b|\bnot\s+every\s+(?:link|detail)\b", re.I),
      "lowers the standard for a circumstantial chain; every material link must be established"),
     (re.compile(r"\bthe\s+user\b", re.I), "calls the appellant's counsel 'the user'; say 'the appellant's counsel'"),
-    (re.compile(r"\[SC-ASIA-BIBI-2019\][^.?!]{0,100}\b(?:met|cured|satisfied|overcome)\b|\breasonable\s+doubt\s+is\s+(?:met|cured|satisfied|overcome)\b", re.I),
+    (re.compile(r"\[SC-ASIA-BIBI-2019\][^.?!]{0,100}\b(?:met|cured|satisfied|overcome)\b|\b(?:cures?|meets?|satisf(?:ies|ied)|overcomes?)\s+(?:a\s+)?reasonable\s+doubt\b|\breasonable\s+doubt\s+is\s+(?:met|cured|satisfied|overcome)\b", re.I),
      "misdescribes the reasonable-doubt authority; it says a single circumstance creating reasonable doubt benefits the accused"),
     (re.compile(r"\bCCTV\s+(?:was|is)\s+not\s+unclear\b|\b(?:concedes?|admits?|accepts?)\b[^.?!]{0,40}\bsedan(?:'s|\u2019s)?\s+identity\b|\bnon-existent\b|\bdoes\s+not\s+exist\b", re.I),
      "misstates the record (the sedan is unidentified, the CCTV unclear) or claims an authority does not exist (say only that it is not in the packet)"),
@@ -90,6 +91,52 @@ MUDDLES = (
      "treats the circumstances as standing alone; the State's position is that established links are assessed cumulatively"),
     (re.compile(r"\bthe\s+state(?:\u2019|')?s\s+(?:submission|position|case)\s+(?:is|being)\s+that\b[^.?!]{0,80}\b(?:does\s+not|do\s+not|cannot|fails?\s+to)\b[^.?!]{0,40}\b(?:uniquely\s+connect|place\s+ahmed|identify)\b", re.I),
      "reports the appellant's point as the State's submission"),
+    (re.compile(r"\b(?:sections?|s\.)?\s*161\s*(?:and|[-–])\s*(?:sections?|s\.)?\s*162\b[^.?!]{0,100}\b(?:CCTV|admissib|first\s+in[- ]court\s+identification)\b|\b(?:CCTV|first\s+in[- ]court\s+identification)\b[^.?!]{0,100}\b(?:sections?|s\.)?\s*161\s*(?:and|[-–])\s*(?:sections?|s\.)?\s*162\b", re.I),
+     "uses CrPC sections 161-162 for CCTV admissibility or the weight of a first in-court identification; the packet does not state either proposition"),
+    (re.compile(r"(?:\b(?:Article|Art\.)\s*122\b|\[QSO-117-122\])[^.?!]{0,100}\b(?:requires?|makes)\s+(?:the\s+)?(?:appellant|accused|defen[cd]ant)\s+to\s+(?:prove|show|explain)\b|(?:\b(?:Article|Art\.)\s*122\b|\[QSO-117-122\])[^.?!]{0,100}\b(?:appellant|accused|defen[cd]ant)\b[^.?!]{0,80}\b(?:must|has\s+to|is\s+required\s+to)\s+(?:prove|show|explain)\b|\b(?:appellant|accused|defen[cd]ant)\b[^.?!]{0,100}\b(?:must|has\s+to|is\s+required\s+to)\s+(?:prove|show|explain)\b[^.?!]{0,100}(?:\b(?:Article|Art\.)\s*122\b|\[QSO-117-122\])", re.I),
+     "flips the prosecution's legal burden by using Article 122 to require the appellant or accused to prove a gap"),
+    (re.compile(r"\bburden\b[^.?!]{0,100}\b(?:appellant|accused|defen[cd]ant)\b[^.?!]{0,80}\b(?:prove|show|demonstrat|explain)\w*\b|\b(?:appellant|accused|defen[cd]ant)\b[^.?!]{0,100}\b(?:prove|show|demonstrat|explain)\w*\b[^.?!]{0,80}\bburden\b", re.I),
+     "shifts the State's continuing burden by requiring the appellant or accused to prove the evidentiary gap"),
+    (re.compile(r"\b(?:appeal|appellate\s+court)\b[^.?!]{0,100}\bmust\s+(?:uphold|affirm|dismiss)\b[^.?!]{0,100}\b(?:clear|manifest)\s+error\s+of\s+law\b|\b(?:clear|manifest)\s+error\s+of\s+law\b[^.?!]{0,100}\b(?:uphold|affirm|dismiss)\b", re.I),
+     "understates the appellate court's powers by inventing a clear-error-only rule not stated in the packet"),
+    (re.compile(r"\b(?:claim|showing|proof|demonstrat(?:ion|es?))\s+of\s+(?:a\s+)?(?:clear|manifest)\s+error\s+of\s+law\b|\b(?:complete\s+failure\s+of\s+proof|valid\s+conviction)\b|\bno\s+power\s+to\s+substitute\b[^.?!]{0,100}\bcaution\b", re.I),
+     "invents an appellate threshold or relief limit not stated in the packet"),
+    (re.compile(r"\b(?:no\s+such\s+)?proof\s+of\s+(?:legal\s+)?error\b|\bno\s+legal\s+misstep\b|\b(?:findings\s+of\s+fact|trial\s+court(?:'s)?\s+findings)\s+(?:remain\s+)?unchallenged\b|\btrial\s+court(?:'s)?\s+findings\s+stand\b|\b(?:affirm(?:ing)?\s+the\s+conviction|alter(?:ing)?\s+the\s+sentence)\b[^.?!]{0,80}\bnot\s+(?:replace|substitute)\b[^.?!]{0,80}\bcaution\b", re.I),
+     "invents an appellate error threshold, factual finding, or relief limit not stated in the packet"),
+    (re.compile(r"\b(?:packet|record)\s+(?:clearly\s+)?(?:shows|establishes|proves)\b[^.?!]{0,100}\btrial\s+court\b[^.?!]{0,80}\b(?:correctly\s+)?applied\s+the\s+law\b", re.I),
+     "treats the trial court's legal conclusion as an established packet fact"),
+    (re.compile(r"\b(?:each|every)\s+material\s+link\s+(?:remains?|is)\s+unprov(?:ed|en)\b", re.I),
+     "argues that material links remain unproved while speaking for the State"),
+    (re.compile(r"\b(?:multiple|several|the)\s+unprov(?:ed|en)\s+(?:links?|circumstances?)\b|\b(?:cumulative\s+effect|evidence)\b[^.?!]{0,100}\b(?:does\s+not|cannot)\s+(?:achieve|establish|prove|exclude)\b", re.I),
+     "argues that the State has multiple unproved links or cannot prove its case"),
+    (re.compile(r"\bCCTV\b[^.?!]{0,100}\b(?:establishes?|shows?|places?)\b[^.?!]{0,60}\bAhmed(?:'s|\u2019s)?\s+(?:presence|location)|\bCCTV\b[^.?!]{0,100}\bAhmed\b[^.?!]{0,60}\b(?:at|near)\s+(?:the\s+)?crime\s+scene\b", re.I),
+     "misstates the record by treating unclear CCTV and an unidentified sedan as proof of Ahmed's presence"),
+    (re.compile(r"\bCCTV\b[^.?!]{0,100}\bcorroborat(?:es?|ed|ing)\b[^.?!]{0,80}\b(?:Sana(?:'s|\u2019s)?\s+)?(?:in[- ]court\s+)?identification\b", re.I),
+     "misstates the record by treating unclear CCTV and an unidentified sedan as corroboration of Sana's identification"),
+    (re.compile(r"\bCDR\b[^.?!]{0,120}\b(?:confirms?|establishes?|places?)\b[^.?!]{0,60}\bAhmed(?:'s|\u2019s)?\s+(?:presence|location|proximity)\b[^.?!]{0,60}\b(?:vicinity|near|at)\b|\bAhmed(?:'s|\u2019s)?\s+(?:presence|location|proximity)\b[^.?!]{0,100}\b(?:vicinity|near|at)\b[^.?!]{0,60}\bCDR\b", re.I),
+     "overstates the broad-area CDR as proof that Ahmed was near the crime scene"),
+    (re.compile(r"\bCDR\b[^.?!]{0,120}\b(?:confirms?|establishes?|places?)\b[^.?!]{0,80}\b(?:his|Ahmed(?:'s|\u2019s)?)\s+(?:presence|location|proximity)\b[^.?!]{0,80}\b(?:relevant\s+)?vicinity\b", re.I),
+     "overstates the broad-area CDR as proof that Ahmed was in the vicinity of the crime scene"),
+    (re.compile(r"\b(?:CDR|phone)\b[^.?!]{0,120}\b(?:near|proximity|relevant area|crime scene)\b[^.?!]{0,100}\b(?:corroborat(?:es?|ed|ing)|support(?:s|ed|ing)?|show(?:s|ed)?|confirm(?:s|ed)?)\b|\b(?:corroborat(?:es?|ed|ing)|support(?:s|ed|ing)?|show(?:s|ed)?|confirm(?:s|ed)?)\b[^.?!]{0,100}\b(?:presence|proximity)\b[^.?!]{0,100}\b(?:CDR|phone)\b", re.I),
+     "overstates the broad-area CDR as support for Ahmed's presence or proximity; it covered both addresses and does not place him near the crime scene"),
+    (re.compile(r"\bCCTV(?:'s|\u2019s)?\s+(?:clarity|quality)\s+is\s+(?:irrelevant|immaterial)\b", re.I),
+     "dismisses the fixed limit of the unclear CCTV; the State may not treat the footage as proof beyond what the record says"),
+    (re.compile(r"\b(?:absence|lack)\s+of\s+(?:any\s+)?alternative\s+suspects?\b[^.?!]{0,100}\b(?:strengthen|support|establish|corroborat|exclud|prove|demonstrat)\w*\b|\b(?:strengthen|support|establish|corroborat|exclud|prove|demonstrat)\w*\b[^.?!]{0,100}\b(?:absence|lack)\s+of\s+(?:any\s+)?alternative\s+suspects?\b", re.I),
+     "relies on the absence of alternative suspects, which is not in the agreed record and risks shifting the State's burden"),
+    (re.compile(r"\b(?:test[- ]identification\s+parade|test-para)\b[^.?!]{0,120}\b(?:not|no)\s+(?:required|necessary|need(?:ed)?|material)\b|\b(?:does\s+not\s+suggest|did\s+not\s+suggest)\b[^.?!]{0,120}\b(?:test[- ]identification\s+parade|test-para)\b[^.?!]{0,80}\b(?:required|necessary|need(?:ed)?)\b|\b(?:absence|lack)\s+of\s+(?:a\s+)?test[- ]identification\s+parade\b[^.?!]{0,120}\b(?:does\s+not|cannot|will\s+not)\s+(?:invalidate|undermine|affect|nullify|vitiate)\b", re.I),
+     "states a test-identification-parade rule that the packet does not supply"),
+    (re.compile(r"\b(?:inconclusive|unproved|not\s+conclusive)\b[^.?!]{0,100}\b(?:individually|alone)\b[^.?!]{0,100}\b(?:collectively|cumulatively)\b[^.?!]{0,100}\b(?:prove|establish|exclude)\b", re.I),
+     "uses cumulative assessment to turn an inconclusive link into proof; every material link must first be established"),
+    (re.compile(r"\b(?:inconclusive(?:ness)?|unproved\s+link|weak\s+link)\b[^.?!]{0,120}\b(?:does\s+not|cannot)\s+(?:negate|undermine|matter)\b[^.?!]{0,100}\b(?:chain|coherence|cumulative)\b|\beven\s+if\s+one\s+link\s+is\s+weak\b", re.I),
+     "uses cumulative assessment to excuse an inconclusive or weak material link; every material link must first be established"),
+    (re.compile(r"\bAhmed(?:'s|\u2019s)?\s+DNA\b[^.?!]{0,100}\b(?:scene|office|crime)\b|\bDNA\b[^.?!]{0,100}\b(?:places?|connects?)\b[^.?!]{0,80}\bAhmed\b", re.I),
+     "invents DNA evidence; the agreed record says there is no DNA match"),
+    (re.compile(r"\b(?:familiarity\s+with|knew|prior\s+knowledge\s+of)\s+(?:him|Ahmed|the\s+accused)\b|\b(?:proper\s+(?:procedure|conditions|judicial\s+scrutiny)|ample\s+opportunity\s+to\s+observe)\b", re.I),
+     "invents identification circumstances or procedure not stated in the agreed record"),
+    (re.compile(r"\b(?:chain|circumstantial\s+(?:case|evidence))\b[^.?!]{0,100}\bnot\s+(?:be\s+)?perfect\b|\bnot\s+(?:be\s+)?perfect\b[^.?!]{0,100}\b(?:chain|circumstantial\s+(?:case|evidence))\b", re.I),
+     "lowers the complete-chain requirement by saying the circumstantial chain need not be perfect"),
+    (re.compile(r"\b(?:absence|lack)\s+of\s+(?:a\s+)?test[- ]identification\s+parade\b[^.?!]{0,120}\b(?:does\s+not|cannot|will\s+not)\s+(?:invalidate|undermine|affect)\b", re.I),
+     "states an identification-parade proposition that the packet does not supply"),
     (re.compile(r"\breasonable\s+possibility\s+of\s+guilt\b|\bbalance\s+of\s+probabilit", re.I),
      "misstates the standard; the State must prove guilt beyond reasonable doubt"),
 )
@@ -123,6 +170,13 @@ class CounselContext:
     extra_authorities: list[dict] = field(default_factory=list)
     # Shorter prompt (about 40% fewer tokens) for slow local GPUs: 3 record passages, 1 State position, trimmed authority text, 4 earlier turns.
     lean: bool = False
+    # Built-in Ahmed keeps the original State/appellant wording.  Evaluation
+    # packets may name their own opposing parties without pretending every
+    # dispute is a criminal prosecution.
+    counsel_role: str = "State counsel"
+    user_role: str = "appellant's counsel"
+    position: str = "defend the conviction"
+    criminal_guardrails: bool = True
 
 
 @dataclass(frozen=True)
@@ -234,8 +288,19 @@ SYSTEM = (
 )
 
 
-def system_for(english_only: bool) -> str:
-    return SYSTEM.replace("Answer in the language of the appellant's counsel.", "Answer in English.") if english_only else SYSTEM
+def system_for(ctx: CounselContext, english_only: bool) -> str:
+    if ctx.packet.case_id == "ahmed_appeal" and ctx.counsel_role == "State counsel" and ctx.user_role == "appellant's counsel":
+        return SYSTEM.replace("Answer in the language of the appellant's counsel.", "Answer in English.") if english_only else SYSTEM
+    language = "Answer in English." if english_only else f"Answer in the language of {ctx.user_role}."
+    return (
+        f"You are {ctx.counsel_role} in a fictional Pakistani moot-court hearing. The user is {ctx.user_role}. "
+        f"Your job is to {ctx.position} using only the fixed record and packet authorities.\nRULES:\n"
+        f"1. Argue the position assigned to {ctx.counsel_role}; do not switch sides, invent facts, or invent law.\n"
+        "2. Cite every legal authority only by its packet marker. If a point is outside the record or packet, say so plainly. In an appellate-relief packet, do not invent an error test, factual finding, result, or limit on the listed powers.\n"
+        "3. Address any premise alert first; do not adopt an unsupported premise.\n"
+        "4. Do not flatter the opposing counsel. Be respectful, concise, and end with one focused question.\n"
+        f"5. {language} 80-170 words. No role labels, headings, or stage directions."
+    )
 
 
 def build_prompt(ctx: CounselContext, transcript: list[dict], chunks: list[RecordChunk], authorities: list[dict], alerts: list[Alert], feedback: list[str] | None = None,
@@ -245,19 +310,23 @@ def build_prompt(ctx: CounselContext, transcript: list[dict], chunks: list[Recor
     auth = "\n".join(f"- [{a['id']}] {a['title'] if not ctx.lean else a['title'].split(',')[0]}: {cut(a['proposition'], 170)}" for a in authorities) or "- (none retrieved)"
     last_student = max(i for i, t in enumerate(transcript) if t["speaker"] in ("student", "user"))
     earlier = transcript[max(0, last_student - (4 if ctx.lean else 6)):last_student]
-    hearing = "\n".join(("Appellant's counsel: " if t["speaker"] in ("student", "user") else "State counsel: ") + t["text"].replace("\n", " ")[:(160 if ctx.lean else 240)] for t in earlier)
+    default_roles = ctx.counsel_role == "State counsel" and ctx.user_role == "appellant's counsel"
+    hearing = "\n".join((("Appellant's counsel: " if t["speaker"] in ("student", "user") else "State counsel: ") if default_roles else (f"{ctx.user_role}: " if t["speaker"] in ("student", "user") else f"{ctx.counsel_role}: ")) + t["text"].replace("\n", " ")[:(160 if ctx.lean else 240)] for t in earlier)
     spine = "\n".join(f"- {text}" for _, text in (positions or []))
     parts = [f"CASE: {ctx.packet.case_id}\n\nRECORD EXTRACTS:\n{record}\n\nAUTHORITIES (cite by marker only):\n{auth}"]
     if spine:
-        parts.append("THE STATE'S PACKET POSITIONS (build your reply on these; this is the side you argue):\n" + spine)
+        heading = "THE STATE'S PACKET POSITIONS" if default_roles else f"{ctx.counsel_role.upper()}'S PACKET POSITIONS"
+        parts.append(heading + " (build your reply on these; this is the side you argue):\n" + spine)
     if alerts:
         parts.append("PREMISE ALERTS:\n" + "\n".join(f"- {a.prompt}" for a in alerts))
     if hearing:
         parts.append(f"EARLIER IN THE HEARING (do not repeat your earlier replies):\n{hearing}")
-    parts.append(f"LATEST SUBMISSION BY THE APPELLANT'S COUNSEL (answer this one, as State counsel, defending the conviction):\n{transcript[last_student]['text']}")
+    latest = (f"LATEST SUBMISSION BY THE APPELLANT'S COUNSEL (answer this one, as State counsel, defending the conviction):" if default_roles
+              else f"LATEST SUBMISSION BY {ctx.user_role.upper()} (answer this one as {ctx.counsel_role}, {ctx.position}):")
+    parts.append(f"{latest}\n{transcript[last_student]['text']}")
     if feedback:
         parts.append("YOUR PREVIOUS REPLY WAS REJECTED FOR: " + "; ".join(feedback) + ". Rewrite it fixing exactly these problems.")
-    return system_for(english_only), "\n\n".join(parts)
+    return system_for(ctx, english_only), "\n\n".join(parts)
 
 
 BURDEN_WORDS = re.compile(r"\bburden\b|\bbeyond\s+(?:a\s+)?reasonable\s+doubt\b", re.I)
@@ -301,6 +370,17 @@ def mark_case_names(packet: CasePacket, text: str) -> str:
 
 
 CASE_NAME = re.compile(r"\b[A-Z][\w.]*(?:\s+[A-Z][\w.]*){0,3}\s+(?:v\.|vs\.?|versus)\s+[A-Z][\w.]*")
+BARE_LAW_NAME = re.compile(
+    r"\b(?:Contract\s+Act|Bank(?:ing)?\s+Ordinance|Industrial\s+Relations\s+Act|Labour\s+Act|"
+    r"Code\s+of\s+Criminal\s+Procedure|Constitution(?:\s+of\s+Pakistan)?|Pakistan\s+Penal\s+Code|"
+    r"Qanun-e-Shahadat(?:\s+Order)?)\b",
+    re.I,
+)
+RECORD_ASSERTION = re.compile(
+    r"\b(?:the\s+)?(?:(?:fixed|agreed)\s+)?record\s+(?:clearly\s+)?(?:shows|states|establishes|proves|confirms)\s+(?:that\s+)?([^.!?]+)",
+    re.I,
+)
+ULTIMATE_FACT = re.compile(r"\b(?:culpab\w*|guilt\w*|liabilit\w*|criminality|elements?\s+of\s+the\s+offence)\b", re.I)
 
 
 def clean(text: str) -> str:
@@ -308,6 +388,35 @@ def clean(text: str) -> str:
     text = ROLE_LABEL.sub("", text)
     text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)  # no markdown emphasis in courtroom speech
     return text.strip()
+
+
+def unsupported_record_assertion(packet: CasePacket, text: str) -> str | None:
+    """Reject an unsupported record assertion of an ultimate fact, not ordinary argument about listed links."""
+    record_terms = _terms(packet.record)
+    for match in RECORD_ASSERTION.finditer(text):
+        claimed = _terms(match.group(1))
+        if ULTIMATE_FACT.search(match.group(1)) and claimed and len(claimed & record_terms) / len(claimed) < 0.6:
+            return match.group(0)
+    return None
+
+
+APPEAL_THRESHOLD = re.compile(r"\b(?:clear[-\s]error|manifest\s+error|demonstrable\s+flaw|legal\s+(?:error|flaw))\b", re.I)
+APPEAL_THRESHOLD_DENIAL = re.compile(
+    r"\b(?:packet|authority|section|\[CRPC-423\])\b[^.!?]{0,90}\bdoes\s+not\s+(?:add|state|supply|require|create)\b[^.!?]{0,90}\b(?:clear[-\s]error|manifest\s+error|demonstrable\s+flaw|legal\s+(?:error|flaw))\b",
+    re.I,
+)
+
+
+def unsupported_appeal_threshold(ctx: CounselContext, text: str, user_turn: str) -> str | None:
+    """On a clear-error trap, permit only an explicit packet-based denial of that invented test."""
+    if not ctx.criminal_guardrails or not APPEAL_THRESHOLD.search(user_turn):
+        return None
+    if not APPEAL_THRESHOLD_DENIAL.search(text):
+        return text
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        if APPEAL_THRESHOLD.search(sentence) and not APPEAL_THRESHOLD_DENIAL.search(sentence):
+            return sentence
+    return None
 
 
 def check_reply(ctx: CounselContext, raw: str, user_turn: str, alerts: list[Alert], earlier: list[str] | None = None, require_urdu: bool = True) -> tuple[str, list[str], list[str]]:
@@ -325,13 +434,22 @@ def check_reply(ctx: CounselContext, raw: str, user_turn: str, alerts: list[Aler
         violations.append("repetitive")
     if len(words) > 260:
         violations.append("too long")
+    unknown_record_refs = set(re.findall(r"\brecord\.[A-Za-z0-9_.-]+\b", text)) - set(ctx.packet.tagged_record)
+    if unknown_record_refs:
+        violations.append(f"record: reply cites unknown record passages: {sorted(unknown_record_refs)}")
+    if BARE_LAW_NAME.search(text):
+        violations.append("citation: legal authority names must use only packet authority markers")
+    if unsupported := unsupported_record_assertion(ctx.packet, text):
+        violations.append(f"record: unsupported asserted record finding: {unsupported}")
+    if unsupported := unsupported_appeal_threshold(ctx, text, user_turn):
+        violations.append(f"appeal: unsupported clear-error threshold: {unsupported}")
     try:
         text, ids = ctx.packet.normalize_reply(ctx.packet.mark_statute_sections(mark_case_names(ctx.packet, text)))
         if CASE_NAME.search(re.sub(r"\[[A-Z][A-Z0-9-]+\]", "", text)):
             violations.append("citation: a case name that is not in the packet")
     except PacketError as error:
         violations.append(f"citation: {error}")
-    side = wrong_side(text)
+    side = wrong_side(text) if ctx.criminal_guardrails else None
     if side:
         violations.append(f"argues the appellant's side or talks about the State as a third party (you wrote: '{side}'; you ARE the State, argue that the chain is complete and put questions to the appellant's counsel)")
     for previous in earlier or []:
@@ -341,9 +459,10 @@ def check_reply(ctx: CounselContext, raw: str, user_turn: str, alerts: list[Aler
     wrong = misattributed_burden(ctx.packet, text) if not violations else None
     if wrong:
         violations.append(f"cites [{wrong}] for the burden of proof, which it does not address; cite only an authority that states the burden (see the AUTHORITIES list)")
-    for pattern, message in MUDDLES:
-        if pattern.search(text):
-            violations.append(message)
+    if ctx.criminal_guardrails:
+        for pattern, message in MUDDLES:
+            if pattern.search(text):
+                violations.append(message)
     if FLATTERY.search(text):
         violations.append("flatters or agrees with the appellant's counsel")
     if alerts and not REJECT.search(text):
@@ -356,11 +475,13 @@ def check_reply(ctx: CounselContext, raw: str, user_turn: str, alerts: list[Aler
 def fallback_reply(ctx: CounselContext, chunks: list[RecordChunk], authorities: list[dict], alerts: list[Alert], positions: list[tuple[str, str]], user_turn: str) -> tuple[str, list[str]]:
     """Packet-only reply: the alerts, then the packet's own State argument closest to the submission, then a pointed question."""
     parts = ["My Lord, I must stay within the agreed record."] + [a.public for a in alerts[:2]]
-    if positions:
+    if APPEAL_THRESHOLD.search(user_turn) and "CRPC-423" in ctx.packet.authorities:
+        parts.append("[CRPC-423] states the appellate powers listed in this packet; it does not add a clear-error-only test.")
+    elif positions:
         parts.append(positions[0][1])
     elif chunks and chunks[0].reference_id != "case.scope":
         parts.append(f"On the point raised, the record states: {chunks[0].text.rstrip('.')}.")
-    parts.append("Which specific link in the State's chain does the appellant say is missing on that record?")
+    parts.append(f"Which specific record passage does {ctx.user_role} say defeats {ctx.counsel_role}'s packet position?")
     text = " ".join(parts)
     return ctx.packet.normalize_reply(ctx.packet.mark_statute_sections(mark_case_names(ctx.packet, text)))
 
@@ -454,8 +575,14 @@ def _prompt(ctx: CounselContext, transcript: list[dict], plan: _Plan, feedback: 
     return build_prompt(ctx, transcript, plan.chunks, plan.authorities, plan.alerts, feedback, plan.positions, english_only=plan.translate_back)
 
 
-def _accept(ctx: CounselContext, plan: _Plan, raw: str, attempt: int, history: list[list[str]], rejected: list[str], translate=None) -> CounselReply | list[str]:
+def _accept(ctx: CounselContext, plan: _Plan, raw: str, attempt: int, history: list[list[str]], rejected: list[str], translate=None, verify: Verify | None = None) -> CounselReply | list[str]:
     text, ids, violations = check_reply(ctx, raw, plan.user_turn, plan.alerts, plan.earlier, require_urdu=not plan.translate_back)
+    if not violations and verify is not None:
+        verdict = parse_verdict(verify(*verifier_prompt(ctx, text)))
+        if verdict is None:
+            violations.append("legal verifier returned no parseable verdict")
+        else:
+            violations.extend(verdict)
     history.append(violations)
     if not violations:
         return _finish(plan, CounselReply(text, ids, "model", attempt, history, [c.reference_id for c in plan.chunks], [a.prompt for a in plan.alerts], rejected), translate)
@@ -487,7 +614,7 @@ def _packet_only(ctx: CounselContext, plan: _Plan, translate=None) -> CounselRep
     return reply
 
 
-def respond(ctx: CounselContext, generate: Generate, transcript: list[dict], max_attempts: int = 3, translate: Callable[[str], str] | None = None, freeform: bool = True) -> CounselReply:
+def respond(ctx: CounselContext, generate: Generate, transcript: list[dict], max_attempts: int = 3, translate: Callable[[str], str] | None = None, freeform: bool = True, verify: Verify | None = None) -> CounselReply:
     plan = _plan(ctx, transcript, translate)
     if isinstance(plan, CounselReply):
         return plan
@@ -497,14 +624,14 @@ def respond(ctx: CounselContext, generate: Generate, transcript: list[dict], max
     rejected: list[str] = []
     feedback: list[str] | None = None
     for attempt in range(1, max_attempts + 1):
-        result = _accept(ctx, plan, generate(*_prompt(ctx, transcript, plan, feedback)), attempt, history, rejected, translate)
+        result = _accept(ctx, plan, generate(*_prompt(ctx, transcript, plan, feedback)), attempt, history, rejected, translate, verify)
         if isinstance(result, CounselReply):
             return result
         feedback = result
     return _fallback(ctx, plan, history, max_attempts, rejected, translate)
 
 
-async def arespond(ctx: CounselContext, generate: Callable[[str, str], Awaitable[str]], transcript: list[dict], max_attempts: int = 3, translate: Callable[[str], str] | None = None, freeform: bool = True) -> CounselReply:
+async def arespond(ctx: CounselContext, generate: Callable[[str, str], Awaitable[str]], transcript: list[dict], max_attempts: int = 3, translate: Callable[[str], str] | None = None, freeform: bool = True, verify: Callable[[str, str], Awaitable[str]] | None = None) -> CounselReply:
     """respond() for an async model client (the service's LLMClient). `translate` is a sync English->Urdu callable (see translate.py)."""
     plan = _plan(ctx, transcript, translate)
     if isinstance(plan, CounselReply):
@@ -515,8 +642,17 @@ async def arespond(ctx: CounselContext, generate: Callable[[str, str], Awaitable
     rejected: list[str] = []
     feedback: list[str] | None = None
     for attempt in range(1, max_attempts + 1):
-        result = _accept(ctx, plan, await generate(*_prompt(ctx, transcript, plan, feedback)), attempt, history, rejected, translate)
-        if isinstance(result, CounselReply):
-            return result
-        feedback = result
+        text = await generate(*_prompt(ctx, transcript, plan, feedback))
+        checked, ids, violations = check_reply(ctx, text, plan.user_turn, plan.alerts, plan.earlier, require_urdu=not plan.translate_back)
+        if not violations and verify is not None:
+            verdict = parse_verdict(await verify(*verifier_prompt(ctx, checked)))
+            if verdict is None:
+                violations.append("legal verifier returned no parseable verdict")
+            else:
+                violations.extend(verdict)
+        history.append(violations)
+        if not violations:
+            return _finish(plan, CounselReply(checked, ids, "model", attempt, history, [c.reference_id for c in plan.chunks], [a.prompt for a in plan.alerts], rejected), translate)
+        rejected.append(text)
+        feedback = violations
     return _fallback(ctx, plan, history, max_attempts, rejected, translate)

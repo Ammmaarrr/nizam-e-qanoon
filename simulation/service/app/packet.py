@@ -212,7 +212,7 @@ class CasePacket:
         authority_ids = list(dict.fromkeys(re.findall(r"\[([A-Z][A-Z0-9-]+)\]", text)))
         self.citations(authority_ids)
         cleaned = re.sub(r"\[[A-Z][A-Z0-9-]+\]", "", text)
-        if re.search(r"\b(?:PLD\s+\d{4}|\d{4}\s+SCMR|section\s+\d+|Article\s+\d+)\b", cleaned, re.I):
+        if re.search(r"\b(?:PLD\s+\d{4}|\d{4}\s+SCMR|section\s+\d+[A-Za-z]?|Article\s+\d+[A-Za-z]?)\b", cleaned, re.I):
             raise PacketError("legal citations must use only packet authority markers")
         return text, authority_ids
 
@@ -227,7 +227,7 @@ class CasePacket:
             for number in re.findall(r"\d+", authority_id):
                 owners.setdefault(number, set()).add(authority_id)
         statute = r"(?:\s+(?:of\s+the\s+)?(?:CrPC|Cr\.\s?P\.\s?C\.?|PPC|P\.\s?P\.\s?C\.?|QSO|Qanun-e-Shahadat(?:\s+Order)?|Code\s+of\s+Criminal\s+Procedure|Pakistan\s+Penal\s+Code))?"
-        pattern = rf"\b(?:sections?|ss?\.|articles?|arts?\.)\s*(\d+)(?:\(\w+\))*(?:\s*(?:,|and|-|to)\s*\d+(?:\(\w+\))*)*{statute}"
+        pattern = rf"\b(?:sections?|ss?\.|articles?|arts?\.)\s*(\d+)[A-Za-z]?(?:\(\w+\))*(?:\s*(?:,|and|-|to)\s*\d+(?:\(\w+\))*)*{statute}"
 
         def replace(match: re.Match[str]) -> str:
             candidates = owners.get(match.group(1), set())
@@ -243,4 +243,13 @@ class CasePacket:
     @staticmethod
     def reviewer_approved(directory: Path) -> bool:
         text = (directory / "reviewer_signoff.md").read_text(encoding="utf-8")
-        return bool(re.search(r"^\s*-?\s*Approved for baseline measurement:\s*Yes\s*$", text, re.M | re.I))
+        reviewed = re.search(r"^\s*-?\s*Packet version reviewed:\s*`?([^`\r\n]+?)`?\s*$", text, re.M | re.I)
+        try:
+            current = yaml.safe_load((directory / "disputed_issues.yaml").read_text(encoding="utf-8"))["version"]
+        except (KeyError, TypeError, yaml.YAMLError):
+            return False
+        return bool(
+            reviewed
+            and reviewed.group(1).strip() == current
+            and re.search(r"^\s*-?\s*Approved for baseline measurement:\s*Yes\s*$", text, re.M | re.I)
+        )

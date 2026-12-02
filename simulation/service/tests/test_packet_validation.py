@@ -1,5 +1,6 @@
 import subprocess
 import sys
+from shutil import copytree
 
 import pytest
 
@@ -85,3 +86,22 @@ def test_held_out_runner_rejects_the_blank_reviewer_template(tmp_path):
     )
     assert result.returncode != 0
     assert "Legal reviewer sign-off is required" in result.stderr
+
+
+def test_reviewer_approval_must_name_the_current_packet_version(tmp_path):
+    source = SIMULATION_ROOT / "legal" / "cases" / "ahmed_appeal"
+    copied = tmp_path / "ahmed_appeal"
+    copytree(source, copied)
+    signoff = copied / "reviewer_signoff.md"
+    signoff.write_text(
+        "- Packet version reviewed: `1.0.0-draft-review`\n"
+        "- Approved for baseline measurement: Yes\n",
+        encoding="utf-8",
+    )
+    assert CasePacket.reviewer_approved(copied) is False
+    signoff.write_text(
+        "- Packet version reviewed: `1.0.2-draft-review`\n"
+        "- Approved for baseline measurement: Yes\n",
+        encoding="utf-8",
+    )
+    assert CasePacket.reviewer_approved(copied) is True

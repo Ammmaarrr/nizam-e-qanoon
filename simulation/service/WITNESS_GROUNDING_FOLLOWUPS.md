@@ -97,12 +97,27 @@ faithful answer; a budget of 6 let the fabrication through. The gate was removed
    `ungrounded_terms`. Non-blocking — for offline review and drift detection, and
    for a legal rater to spot-check flagged answers.
 
-### Still open — needs a real fix
+### Shipped follow-up — bounded record-support check
+
+Answers with four or more ungrounded significant terms now receive one
+same-provider `RecordSupportCheckData` pass against the retrieved passages
+only. A negative response becomes a validator failure, so the existing bounded
+retry asks the witness model to correct itself once; a second unsupported answer
+is withheld with the existing visible retry error. Unit tests cover a faithful
+answer passing and fabricated procedural provenance being withheld.
+
+This is a conservative mitigation, not a proof of truth: the same model can be
+wrong in both generation and checking. It must be calibrated against a
+reviewer-labelled adversarial set before it is used as a formal legal-quality
+gate.
+
+### Still open — needs independent validation
 
 Reliable detection requires **sentence-level entailment** of each answer clause
-against the retrieved passages (an NLI model, or an LLM-as-checker with the
-passages as the only allowed evidence). That is a modelling task, not a validator
-tweak; scope it with the packet reviewer, who must in any case check
+against the retrieved passages and calibration against independently labelled
+answers. The shipped checker is an LLM-as-checker with the passages as the only
+allowed evidence; it is a modelling component, not an independently validated
+oracle. Scope calibration with the packet reviewer, who must in any case check
 witness-answer accuracy before this module is called done.
 
 ---

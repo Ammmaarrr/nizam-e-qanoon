@@ -29,7 +29,7 @@ abstract class AgentGateway {
     String prompt,
     List<Turn> transcript,
   );
-  Future<List<FeedbackItem>> scorecard(String side, List<Turn> transcript);
+  Future<ScorecardResult> scorecard(String side, List<Turn> transcript);
 }
 
 class AgentService implements AgentGateway {
@@ -118,7 +118,7 @@ class AgentService implements AgentGateway {
   }
 
   @override
-  Future<List<FeedbackItem>> scorecard(
+  Future<ScorecardResult> scorecard(
     String side,
     List<Turn> transcript,
   ) async {
@@ -128,7 +128,7 @@ class AgentService implements AgentGateway {
         '/session/scorecard',
         _body(side, 'closing_order', 'judge_v1', transcript),
       );
-      return (data['items'] as List<dynamic>)
+      final items = (data['items'] as List<dynamic>)
           .cast<Map<String, dynamic>>()
           .map(
             (item) => FeedbackItem(
@@ -140,6 +140,16 @@ class AgentService implements AgentGateway {
             ),
           )
           .toList();
+      final rubric = (data['rubric'] as List<dynamic>)
+          .cast<Map<String, dynamic>>()
+          .map((item) => RubricItem(
+                criterion: item['criterion'] as String,
+                score: item['score'] as int,
+                explanation: item['explanation'] as String,
+                nextStep: item['next_step'] as String,
+              ))
+          .toList();
+      return ScorecardResult(items: items, rubric: rubric);
     } on AgentException {
       rethrow;
     } on Object catch (error) {

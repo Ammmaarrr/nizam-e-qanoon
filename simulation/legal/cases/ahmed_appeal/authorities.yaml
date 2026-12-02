@@ -1,5 +1,5 @@
 case_id: ahmed_appeal
-version: 1.0.0-draft-review
+version: 1.0.2-draft-review
 access_date: '2026-08-16'
 authorities:
   - id: CRPC-423
@@ -19,7 +19,7 @@ authorities:
       - sections 161-162 CrPC
       - sections 161 and 162 CrPC
     source_url: https://pakistancode.gov.pk/pdffiles/administrator7db1e56f0f1d39a6e67573ec6b0944e2.pdf
-    proposition: Police may examine persons acquainted with the case; written police statements are not signed and their evidentiary use at inquiry or trial is restricted as section 162 provides.
+    proposition: Police may examine persons acquainted with the case; a written police statement is unsigned and cannot be used as substantive evidence at the inquiry or trial. Under the section 162 proviso, after due proof the accused may use part of a prosecution witness's statement to contradict that witness under section 145 of the Evidence Act; re-examination may explain a matter raised in cross-examination.
   - id: PPC-302
     title: Pakistan Penal Code, 1860, section 302
     court: Parliament / Pakistan Code, Ministry of Law and Justice
@@ -43,7 +43,8 @@ authorities:
     court: Supreme Court of Pakistan
     citation: PLD 2021 SC 600; Jail Petition No. 147 of 2016, decided 7 December 2020
     source_url: https://www.supremecourt.gov.pk/downloads_judgements/j.p._147_2016.pdf
-    proposition: Circumstantial evidence in a murder case must form a complete, well-knit chain; a missing link makes conviction unsafe. The judgment also addresses unreliable identification, recoveries, and limits on using section 161 statements.
+    pinpoint: pp. 9 (circumstantial chain); 12 and 28 (identification and test-identification failure); 14, 18 and 22 (recovery defects); 30 (missing links and acquittal on that record).
+    proposition: Circumstantial evidence in a murder case must form a complete, well-knit chain; a missing link makes conviction unsafe (p. 9). On its own record, the judgment treats a material in-court improvement and failure to hold the necessary test-identification proceedings as reliability defects (pp. 12, 28), and explains why deficient recoveries did not complete a link (pp. 14, 18, 22).
   - id: SC-ASIA-BIBI-2019
     title: Mst. Asia Bibi v. The State and others
     court: Supreme Court of Pakistan

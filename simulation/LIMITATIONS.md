@@ -8,3 +8,4 @@
 - The source moot-court study concerns a different jurisdiction, court, model scale, task, and evaluation design.
 - Human legal review and held-out rating are external dependencies and must not be simulated by developers or an LLM.
 - The application does not provide legal advice, predict real outcomes, replace counsel or judges, or grade a cohort.
+- Witness answers in the interactive hearing are grounded only by citation-ID and format checks; content-level grounding and a reliable off-topic guard are open engineering items (`service/WITNESS_GROUNDING_FOLLOWUPS.md`). Live-AI hearing quality is not yet verified complete.

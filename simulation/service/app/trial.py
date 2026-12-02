@@ -9,7 +9,7 @@ from fastapi import APIRouter, Body, HTTPException
 
 from .case_rag import CaseRag
 from .llm import LLMClient, LLMUnavailable
-from .models import ActionOption, ConsistencyCheckData, CreateSessionRequest, CustomExhibit, Difficulty, EvidenceItem, Objective, PerformanceMetric, PlayerAction, TrialEvent, TrialState, WitnessReplyData
+from .models import ActionOption, ConsistencyCheckData, CreateSessionRequest, CustomExhibit, Difficulty, EvidenceItem, Objective, PerformanceMetric, PlayerAction, RecordSupportCheckData, TrialEvent, TrialState, WitnessReplyData
 from .monitoring import ExecutionMonitor
 from .packet import CasePacket, PacketError
 
@@ -134,10 +134,19 @@ class TrialStore:
         payload = {"case_id": state.case_id, "question": question, "retrieved_passages": [{"reference_id": passage.reference_id, "section": passage.section, "text": passage.text} for passage in passages], "retrieval_relevant": relevant, "generation": {"temperature": 0, "num_predict": 220}}
         self.monitor.record("trial.witness.retrieval.completed", session_id=state.session_id, case_id=state.case_id, question=question, relevant=relevant, record_refs=sorted(references), passage_count=len(passages))
         system = "You are Sana Tariq, a witness in a fictional educational courtroom. Answer only from retrieved_passages. Do not make legal conclusions, decide guilt, or name facts outside those passages. Do not describe how, where, or to whom you gave a statement, and do not name police procedures, ranks, documents, or dates that are not quoted in retrieved_passages. Return concise neutral testimony and cite only record_refs supplied in retrieved_passages. When retrieval_relevant is false, answer exactly that the agreed record does not establish the requested fact and set answerable false."
-        try:
-            result = await self.llm.generate(system, payload, WitnessReplyData)
+        async def generate_checked(instruction: str):
+            result = await self.llm.generate(instruction, payload, WitnessReplyData)
             reply = WitnessReplyData.model_validate(result.data)
             self._validate_witness_reply(reply, references, relevant)
+            ungrounded = self._ungrounded_terms(reply, passages, question)
+            if len(ungrounded) >= 4 and reply.answerable:
+                support = await self._check_record_support(state, reply.answer, passages)
+                if not support.supported:
+                    raise PacketError("witness answer contains details not supported by the retrieved record: " + support.explanation)
+            return result, reply, ungrounded
+
+        try:
+            result, reply, ungrounded = await generate_checked(system)
         except PacketError as exc:
             # A validator rejection is often a small-model citation/format slip, not an unusable
             # answer. Re-prompt once with the specific violation named; only a repeat failure (of
@@ -145,9 +154,7 @@ class TrialStore:
             self.monitor.record("trial.witness.generation.retrying", session_id=state.session_id, case_id=state.case_id, violation=str(exc))
             retry_system = system + f" Your previous answer was rejected for this reason: {exc}. Correct only that specific problem and answer again."
             try:
-                result = await self.llm.generate(retry_system, payload, WitnessReplyData)
-                reply = WitnessReplyData.model_validate(result.data)
-                self._validate_witness_reply(reply, references, relevant)
+                result, reply, ungrounded = await generate_checked(retry_system)
             except (LLMUnavailable, PacketError, ValueError, TypeError) as retry_exc:
                 self.monitor.record("trial.witness.generation.failed", session_id=state.session_id, case_id=state.case_id, error=f"{type(retry_exc).__name__}: {retry_exc}", retried=True)
                 raise WitnessResponseUnavailable("Witness response is unavailable. Your question is still saved in the draft; please retry.") from retry_exc
@@ -158,7 +165,6 @@ class TrialStore:
             # off-topic question: the model only has to decline (answerable=False, checked above);
             # the backend owns the wording so a small local model's phrasing variance is not a 503.
             reply = reply.model_copy(update={"answer": UNSUPPORTED_WITNESS_ANSWER})
-        ungrounded = self._ungrounded_terms(reply, passages, question)
         self.monitor.record("trial.witness.generation.validated", session_id=state.session_id, case_id=state.case_id, model=result.model, model_digest=result.digest, answerable=reply.answerable, record_refs=reply.record_refs, answer_characters=len(reply.answer), ungrounded_term_count=len(ungrounded), ungrounded_terms=ungrounded)
         contradiction: ConsistencyCheckData | None = None
         if reply.answerable:
@@ -167,6 +173,27 @@ class TrialStore:
             state.witness_answer_log.append(reply.answer)
             if len(state.witness_answer_log) > 50: state.witness_answer_log = state.witness_answer_log[-50:]
         return reply, references, contradiction
+
+    async def _check_record_support(self, state: TrialState, answer: str, passages: list) -> RecordSupportCheckData:
+        """Ask the configured provider to compare a high-novelty answer against only its retrieved passages.
+
+        This is intentionally bounded to answers that the existing novelty signal marks as high-risk.
+        A negative result is a validation failure and is retried once by `_witness_reply`; it is not a
+        substitute for packet review or a general legal correctness decision.
+        """
+        system = ("You are a strict factual-grounding checker for a fictional educational courtroom. "
+                  "Decide whether every factual detail in ANSWER is supported by RETRIEVED_PASSAGES alone. "
+                  "Do not use general knowledge or infer missing police procedure, people, places, dates, or events. "
+                  "Set supported false if any factual detail lacks support, and name the first unsupported detail briefly.")
+        payload = {
+            "answer": answer,
+            "retrieved_passages": [{"reference_id": passage.reference_id, "text": passage.text} for passage in passages],
+            "generation": {"temperature": 0, "num_predict": 120},
+        }
+        result = await self.llm.generate(system, payload, RecordSupportCheckData)
+        check = RecordSupportCheckData.model_validate(result.data)
+        self.monitor.record("trial.witness.record_support.completed", session_id=state.session_id, supported=check.supported, explanation=check.explanation, model=result.model, model_digest=result.digest)
+        return check
 
     async def _check_consistency(self, state: TrialState, new_answer: str, passages: list) -> ConsistencyCheckData | None:
         """One extra same-provider LLM call comparing a new witness answer against everything she has

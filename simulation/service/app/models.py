@@ -9,7 +9,7 @@ RoundId = Literal["opening", "grounds", "bench", "response_rebuttal", "closing_o
 Side = Literal["appellant", "state"]
 Difficulty = Literal["low", "medium", "hard"]
 Speaker = Literal["student", "judge", "state_counsel"]
-StateArgumentId = Literal["motive_and_timing", "identification_weight", "cumulative_subject_to_links"]
+StateArgumentId = Literal["motive_and_timing", "identification_weight", "cumulative_subject_to_links", "recovery_limited_weight", "appellate_disposition"]
 
 
 class TranscriptTurn(BaseModel):
@@ -74,6 +74,21 @@ class ConsistencyCheckData(BaseModel):
     explanation: str = Field(default="", max_length=300)
 
 
+class RecordSupportCheckData(BaseModel):
+    """Whether a proposed witness answer is supported by the supplied record passages only."""
+    supported: bool
+    explanation: str = Field(default="", max_length=300)
+
+
+class LegalVerifierProblem(BaseModel):
+    kind: Literal["SIDE", "AUTHORITY", "RECORD", "STANDARD"]
+    quote: str = Field(min_length=1, max_length=400)
+
+
+class LegalVerifierData(BaseModel):
+    problems: list[LegalVerifierProblem] = Field(default_factory=list, max_length=12)
+
+
 class AgentReplyData(BaseModel):
     speaker: Literal["judge", "state_counsel"]
     text: str = Field(
@@ -114,7 +129,7 @@ class AgentReply(BaseModel):
     packet_version: str
     model: str
     model_digest: str
-    provider: Literal["ollama", "google", "scripted"]
+    provider: Literal["ollama", "google", "kaggle", "scripted"]
     mode: Literal["live", "scripted"]
     banner: str | None = None
 
@@ -127,19 +142,31 @@ class ScoreItem(BaseModel):
     improvement: str = Field(min_length=1, max_length=1200)
 
 
+RubricCriterion = Literal["clarity", "authorities", "rebuttal", "courtroom_manner", "structure"]
+
+
+class RubricItem(BaseModel):
+    criterion: RubricCriterion
+    score: int = Field(ge=1, le=5)
+    explanation: str = Field(min_length=1, max_length=700)
+    next_step: str = Field(min_length=1, max_length=500)
+
+
 class ScorecardData(BaseModel):
     items: list[ScoreItem] = Field(min_length=1, max_length=6)
+    rubric: list[RubricItem] = Field(min_length=5, max_length=5)
 
 
 class Scorecard(BaseModel):
     model_config = ConfigDict(protected_namespaces=())
 
     items: list[ScoreItem]
+    rubric: list[RubricItem]
     prompt_version: str
     packet_version: str
     model: str
     model_digest: str
-    provider: Literal["ollama", "google", "scripted"]
+    provider: Literal["ollama", "google", "kaggle", "scripted"]
     mode: Literal["live", "scripted"]
     banner: str | None = None
 
@@ -151,7 +178,7 @@ class Readiness(BaseModel):
     mode: str
     model: str
     model_digest: str | None = None
-    provider: Literal["ollama", "google", "scripted"]
+    provider: Literal["ollama", "google", "kaggle", "scripted"]
     detail: str
 
 
@@ -253,7 +280,7 @@ class CounselResponse(BaseModel):
     retrieved_refs: list[str]
     alerts: list[str]
     english: str | None = None  # checked English original when `text` is an Urdu translation
-    provider: Literal["ollama", "google", "scripted"]
+    provider: Literal["ollama", "google", "kaggle", "scripted"]
     mode: Literal["live", "scripted"]
     banner: str | None = None
     notice: str = COUNSEL_NOTICE

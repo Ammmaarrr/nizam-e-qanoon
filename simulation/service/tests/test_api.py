@@ -7,9 +7,9 @@ from fastapi.testclient import TestClient
 from show_monitor import verify
 
 from service.app.config import SIMULATION_ROOT, Settings
-from service.app.llm import LLMClient, LLMUnavailable, _google_schema
+from service.app.llm import KaggleTunnelClient, LLMClient, LLMUnavailable, _google_schema
 from service.app.main import SCRIPTED_BANNER, _prompt_payload, create_app
-from service.app.models import SessionRequest
+from service.app.models import AgentReplyData, SessionRequest
 from service.app.packet import CasePacket
 from service.app.voice import LocalVoiceService
 
@@ -38,6 +38,21 @@ class BrokenClient(LLMClient):
 
     async def generate(self, system, payload, schema):
         raise LLMUnavailable("model missing")
+
+
+def test_judge_does_not_seek_a_new_question_once_every_material_issue_is_resolved():
+    packet = CasePacket.load(SIMULATION_ROOT / "legal" / "cases" / "ahmed_appeal")
+    body = SessionRequest.model_validate({
+        **REQUEST,
+        "case_memory": {"issues": [
+            {"issue_id": "identification", "status": "not_established"},
+            {"issue_id": "recovery", "status": "established"},
+        ]},
+    })
+    _, payload = _prompt_payload(packet, body, Settings(llm_mode="scripted"))
+    assert "Do not end with a question" in payload["mandatory_action"]
+    assert "never describe it as unresolved" in payload["mandatory_action"]
+    assert "aim your closing question" not in payload["mandatory_action"]
 
 
 def test_health_is_distinct_from_readiness():
@@ -146,6 +161,16 @@ def test_scripted_mode_is_prominently_labelled():
     assert response.json()["banner"] == SCRIPTED_BANNER
 
 
+def test_scripted_judge_explains_the_packet_limit_relevant_to_the_submission():
+    """The demo courtroom must teach from its packet instead of repeating a stock question."""
+    with TestClient(create_app(settings=Settings(llm_mode="scripted"))) as client:
+        response = client.post("/session/respond", json=REQUEST)
+    assert response.status_code == 200
+    text = response.json()["text"]
+    assert "Broad-area CDR coverage does not identify Ahmed's exact location" in text
+    assert "Explain precisely how that fact" in text
+
+
 def test_scorecard_quotes_transcript_and_uses_packet_reference():
     settings = Settings(llm_mode="scripted")
     with TestClient(create_app(settings=settings)) as client:
@@ -176,6 +201,36 @@ def test_google_schema_preserves_named_properties():
     assert schema["properties"]["speaker"] == {"type": "string"}
 
 
+def test_kaggle_tunnel_requires_a_url_and_secret():
+    with pytest.raises(ValueError, match="NQ_KAGGLE_TUNNEL_URL"):
+        Settings(llm_mode="kaggle_tunnel")
+
+
+@pytest.mark.asyncio
+async def test_kaggle_tunnel_validates_json_before_it_reaches_courtroom_code(monkeypatch):
+    calls = []
+
+    class Response:
+        def raise_for_status(self): pass
+        def json(self): return {"content": '{"speaker":"judge","text":"Counsel, proceed."}', "model": "Qwen/Qwen3-14B", "digest": "kaggle:test"}
+
+    class Client:
+        def __init__(self, **kwargs): pass
+        async def __aenter__(self): return self
+        async def __aexit__(self, *args): pass
+        async def post(self, url, headers, json):
+            calls.append((url, headers, json))
+            return Response()
+
+    monkeypatch.setattr("service.app.llm.httpx.AsyncClient", Client)
+    result = await KaggleTunnelClient("https://demo.trycloudflare.com", "x" * 32, "Qwen/Qwen3-14B", 10).generate(
+        "system", {"generation": {"num_predict": 20}}, AgentReplyData
+    )
+    assert result.data.speaker == "judge"
+    assert calls[0][0] == "https://demo.trycloudflare.com/v1/generate"
+    assert calls[0][1]["Authorization"] == "Bearer " + "x" * 32
+
+
 def test_packet_exposes_closed_record_reference_set():
     packet = CasePacket.load(SIMULATION_ROOT / "legal" / "cases" / "ahmed_appeal")
     assert "record.recovery" in packet.record_references
@@ -195,6 +250,8 @@ def test_state_selector_uses_minimal_closed_context():
         "motive_and_timing",
         "identification_weight",
         "cumulative_subject_to_links",
+        "recovery_limited_weight",
+        "appellate_disposition",
     }
     assert "record_excerpt" not in payload
     assert "transcript" not in payload

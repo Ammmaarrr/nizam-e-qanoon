@@ -16,12 +16,13 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
 from .config import Settings
-from .llm import GoogleClient, LLMClient, LLMUnavailable, LocalOnlyGuard, OllamaClient, ScriptedClient
-from .models import AgentReply, AgentReplyData, Authority, CounselRequest, CounselResponse, Readiness, Scorecard, ScorecardData, SessionRequest, StateReplyData
+from .llm import GoogleClient, KaggleTunnelClient, LLMClient, LLMUnavailable, LocalOnlyGuard, OllamaClient, ScriptedClient
+from .models import AgentReply, AgentReplyData, Authority, CounselRequest, CounselResponse, LegalVerifierData, Readiness, Scorecard, ScorecardData, SessionRequest, StateReplyData
 from .monitoring import ExecutionMonitor
 from .packet import CasePacket, PacketError
 from .case_rag import CaseRag
 from .counsel import CounselContext, arespond
+from .law_library import LawLibraryRag, LawLibraryUnavailable
 from .translate import nllb_translator
 from .cases import CaseBuildError, CaseEngine, CaseForm, CaseLibrary, CaseNotFound, load_catalogue
 from .diary import DiaryStore, create_diary_router
@@ -97,12 +98,29 @@ def _prompt_payload(
         payload["mandatory_action"] += (" Use case_memory: engage with arguments still marked unanswered and never contradict a "
                                         "recorded concession; refer to arguments by their claim, not by id.")
         if "issues" in body.case_memory:
-            payload["mandatory_action"] += (" Do not repeat a question listed in open_bench_questions; aim your closing question at the "
-                                            "most important issue whose status is still open.")
+            has_open_issue = any(issue.get("status") == "open" for issue in body.case_memory["issues"])
+            payload["mandatory_action"] += (
+                " Do not repeat a question listed in open_bench_questions; aim your closing question at the "
+                "most important issue whose status is still open."
+                if has_open_issue else
+                " Every material issue already has a recorded status. Do not end with a question; give a concise "
+                "judicial direction that accurately states what remains for the final decision. Treat each recorded "
+                "status as settled for this exchange; never describe it as unresolved or ask the parties to relitigate it."
+            )
+        if is_state_counsel:
+            payload["mandatory_action"] += (" Prefer an unused State argument when it directly answers the latest "
+                                            "submission; do not repeat an earlier State argument unless it is the only packet answer.")
     if is_state_counsel:
+        # The State reply is rendered verbatim from the packet. Excluding already spoken entries until the
+        # repertoire is exhausted makes a five-round exchange varied without ever asking the model to invent law.
+        rendered = {argument_id: packet.render_state_reply(argument_id)[0] for argument_id in packet.state_arguments}
+        previously_used = {argument_id for argument_id, text in rendered.items()
+                           if any(turn.speaker == "state_counsel" and turn.text == text for turn in body.transcript)}
+        choices = [item for item in packet.state_arguments.values() if item["id"] not in previously_used]
+        if not choices: choices = list(packet.state_arguments.values())
         payload["allowed_state_arguments"] = [
             {"id": item["id"], "when_to_use": item["when_to_use"]}
-            for item in packet.state_arguments.values()
+            for item in choices
         ]
         payload = {
             key: payload[key]
@@ -142,6 +160,8 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
         client = ScriptedClient()
     elif settings.llm_mode == "google":
         client = GoogleClient(settings.google_api_key, settings.google_model, settings.request_timeout_seconds)
+    elif settings.llm_mode == "kaggle_tunnel":
+        client = KaggleTunnelClient(settings.kaggle_tunnel_url, settings.kaggle_tunnel_token, settings.kaggle_model, settings.request_timeout_seconds)
     else:
         client = OllamaClient(settings.ollama_url, settings.model, settings.request_timeout_seconds, expected_digest)
 
@@ -185,7 +205,7 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
     async def ready(request: Request) -> Readiness:
         active: LLMClient = request.app.state.llm_client
         is_ready, digest, detail = await active.ready()
-        model = active.model if isinstance(active, (OllamaClient, GoogleClient)) else "scripted-demo"
+        model = active.model if isinstance(active, (OllamaClient, GoogleClient, KaggleTunnelClient)) else "scripted-demo"
         monitor.record("readiness.checked", ready=is_ready, provider=active.provider, mode=active.mode, model=model, model_digest=digest, detail=detail)
         return Readiness(ready=is_ready, mode=active.mode, model=model, model_digest=digest, provider=active.provider, detail=detail)
 
@@ -219,7 +239,7 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
                     real_case: bool = False) -> CaseEngine:
         """The register, assessor and verdict writer for one case packet (the built-in appeal or a user-built case). A case
         holding a real client's facts never reaches a cloud model: its calls go to a guard that refuses them."""
-        case_client: LLMClient = LocalOnlyGuard(client) if real_case and client.provider == "google" else client
+        case_client: LLMClient = LocalOnlyGuard(client) if real_case and client.provider != "ollama" else client
         register = ArgumentRegister(case_packet, case_client, monitor, (settings.prompt_dir / "register_v1.txt").read_text(encoding="utf-8"))
         assessor = IssueAssessor(case_packet, case_client, monitor, register, (settings.prompt_dir / "issues_v1.txt").read_text(encoding="utf-8"),
                                  rules.material_issues if rules else None)
@@ -231,6 +251,25 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
                                  "Fictional teaching case; packet draft pending legal review.")
     library = CaseLibrary(settings.trial_runtime_dir / "user_cases", builtin_engine, load_catalogue(settings.authority_catalogue),
                           settings.decision_rules_dir, make_engine, DecisionRules.for_case)
+    # Fictional multi-track packets are real selectable diary cases too.  Their
+    # one merits issue uses a deliberately generic educational outcome rule;
+    # it is not presented as a statement of substantive law.
+    from evaluation.multicase_suite import CASES as BENCHMARK_CASES, materialize as materialize_benchmarks
+    benchmark_folders = materialize_benchmarks(settings.trial_runtime_dir / "benchmark_cases")
+    for benchmark in BENCHMARK_CASES:
+        if benchmark["case_id"] == packet.case_id:
+            continue
+        case_packet = CasePacket.load(benchmark_folders[benchmark["case_id"]], study=False)
+        authority_id = next(iter(case_packet.authorities))
+        rules = DecisionRules(id="benchmark_merits", title="Educational packet merits rule", version="1.0.0-candidate",
+                              review_status="Fictional benchmark outcome; not legal advice.", authority_refs=[authority_id],
+                              standard="The party advancing relief must establish its packet proposition on the fixed record.", material_issues=["merits"],
+                              outcomes={"allowed": {"order": "The requested educational relief is allowed.", "provision": "packet merits rule"},
+                                        "dismissed": {"order": "The requested educational relief is dismissed.", "provision": "packet merits rule"}},
+                              rules=[{"when": "any_material_not_established", "outcome": "allowed", "explanation": "The fixed record did not establish a material proposition."},
+                                     {"when": "otherwise", "outcome": "dismissed", "explanation": "No material proposition was shown unestablished."}])
+        library.register_benchmark(benchmark_folders[benchmark["case_id"]], f"{benchmark['track'].title()} benchmark: {benchmark['case_id'].replace('_', ' ').title()}", rules,
+                                   "Fictional educational benchmark; packet-only practice, not legal advice.")
 
     async def generate_reply(body: SessionRequest, engine: CaseEngine | None = None) -> AgentReply:
         """One judge / State-counsel turn; shared by the stateless study endpoint (built-in packet, unchanged) and the case diary."""
@@ -296,9 +335,14 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
                                            {"task": prompt, "generation": {"temperature": 0.7, "top_p": 0.9, "num_predict": 400, "seed": 7}}, AgentReplyData)
             return result.data.text
 
+        async def verify(system: str, prompt: str) -> str:
+            result = await active.generate(system, {"task": prompt, "generation": {"temperature": 0, "num_predict": 260, "seed": 7}}, LegalVerifierData)
+            return json.dumps(result.data.model_dump())
+
         monitor.record("counsel.turn.received", case_id=body.case_id, transcript_turns=len(body.transcript))
         try:
-            reply = await arespond(ctx, generate, [turn.model_dump() for turn in body.transcript], translate=urdu_translator, freeform=os.getenv("NQ_COUNSEL_FREEFORM", "1") != "0")
+            reply = await arespond(ctx, generate, [turn.model_dump() for turn in body.transcript], translate=urdu_translator, freeform=settings.counsel_freeform,
+                                   verify=verify if settings.counsel_freeform else None)
         except LLMUnavailable as exc:
             monitor.record("counsel.turn.failed", error=str(exc))
             raise HTTPException(503, str(exc)) from exc
@@ -306,6 +350,16 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
         return CounselResponse(text=reply.text, citations=engine.packet.citations(reply.authority_ids), source=reply.source, attempts=reply.attempts,
                                retrieved_refs=reply.retrieved_refs, alerts=reply.alerts, english=reply.english, provider=active.provider, mode=active.mode,
                                banner=SCRIPTED_BANNER if active.mode == "scripted" else None)
+
+    @application.get("/legal-rag/search")
+    async def legal_rag_search(q: str, limit: int = 4) -> dict[str, Any]:
+        """Return exact passages from the configured Nizam corpus; never generates legal advice."""
+        try:
+            sources = await LawLibraryRag(settings.law_library_url).search(q, limit)
+        except (LawLibraryUnavailable, ValueError) as exc:
+            raise HTTPException(503, str(exc)) from exc
+        return {"query": q, "sources": [source.__dict__ for source in sources],
+                "generation_policy": "Retrieved text is research-only. A human reviewer must add it to the case packet before courtroom counsel may cite it."}
 
     diaries = DiaryStore(settings.trial_runtime_dir / "diaries", generate_reply, monitor, library.engine)
     application.include_router(create_diary_router(diaries))
@@ -372,6 +426,9 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
             result = await active.generate(system, payload, ScorecardData)
             monitor.record("appellate.scorecard.generation.completed", provider=active.provider, model=result.model, model_digest=result.digest)
             data = ScorecardData.model_validate(result.data)
+            expected_rubric = {"clarity", "authorities", "rebuttal", "courtroom_manner", "structure"}
+            if {item.criterion for item in data.rubric} != expected_rubric:
+                raise PacketError("scorecard rubric must assess each required advocacy criterion exactly once")
             for item in data.items:
                 if item.reference_id not in packet.authorities and item.reference_id not in packet.record_references:
                     raise PacketError(f"unsupported scorecard reference: {item.reference_id}")
@@ -380,6 +437,7 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
             monitor.record("appellate.scorecard.validated", item_count=len(data.items), reference_ids=[item.reference_id for item in data.items])
             response = Scorecard(
                 items=data.items,
+                rubric=data.rubric,
                 prompt_version=body.prompt_version,
                 packet_version=packet.version,
                 model=result.model,

@@ -29,10 +29,10 @@ class FakeAgent implements AgentGateway {
   }
 
   @override
-  Future<List<FeedbackItem>> scorecard(
+  Future<ScorecardResult> scorecard(
     String side,
     List<Turn> transcript,
-  ) async => [
+  ) async => ScorecardResult(items: [
     FeedbackItem(
       quote: transcript.first.text,
       issue: 'Issue',
@@ -40,7 +40,13 @@ class FakeAgent implements AgentGateway {
       reference: 'SC-NAVEED-2021',
       improvement: 'Improve',
     ),
-  ];
+  ], rubric: const [
+    RubricItem(criterion: 'clarity', score: 3, explanation: 'Developing.', nextStep: 'Practise.'),
+    RubricItem(criterion: 'authorities', score: 3, explanation: 'Developing.', nextStep: 'Practise.'),
+    RubricItem(criterion: 'rebuttal', score: 3, explanation: 'Developing.', nextStep: 'Practise.'),
+    RubricItem(criterion: 'courtroom_manner', score: 3, explanation: 'Developing.', nextStep: 'Practise.'),
+    RubricItem(criterion: 'structure', score: 3, explanation: 'Developing.', nextStep: 'Practise.'),
+  ]);
 }
 
 class PartialFailureAgent extends FakeAgent {
@@ -102,7 +108,7 @@ void main() {
   });
 
   test(
-    'five appellate rounds finish and appellant receives State response only in round four',
+    'five appellate rounds give the appellant a State reply before every bench reply',
     () async {
       final agent = FakeAgent();
       final session = SessionController(side: 'appellant', agent: agent);
@@ -110,19 +116,20 @@ void main() {
         await session.submit('Student submission ${round + 1}');
       }
       expect(session.finished, isTrue);
-      expect(agent.stateCalls, 1);
+      expect(agent.stateCalls, 5);
       expect(
         session.transcript.where((turn) => turn.speaker == 'student'),
         hasLength(5),
       );
-      expect(session.scorecard, hasLength(1));
-      final stateIndex = session.transcript.indexWhere(
-        (turn) => turn.speaker == 'state_counsel',
-      );
-      final rebuttalIndex = session.transcript.indexWhere(
-        (turn) => turn.text == 'Student submission 4',
-      );
-      expect(stateIndex, lessThan(rebuttalIndex));
+      expect(session.scorecard!.items, hasLength(1));
+      expect(session.scorecard!.rubric, hasLength(5));
+      for (var round = 0; round < rounds.length; round++) {
+        final first = round * 3;
+        expect(
+          [session.transcript[first].speaker, session.transcript[first + 1].speaker, session.transcript[first + 2].speaker],
+          ['student', 'state_counsel', 'judge'],
+        );
+      }
     },
   );
 
@@ -136,25 +143,36 @@ void main() {
       }
       expect(session.finished, isTrue);
       expect(agent.stateCalls, 0);
-      expect(session.scorecard, hasLength(1));
+      expect(session.scorecard!.items, hasLength(1));
     },
   );
 
+  test('hearing record preserves the transcript and labels its educational scope', () async {
+    final session = SessionController(side: 'appellant', agent: FakeAgent());
+    await session.submit('May it please the Court, the CDR is broad-area only.');
+    final record = session.hearingRecord();
+    expect(record, contains('FICTIONAL EDUCATIONAL HEARING RECORD'));
+    expect(record, contains('not an official court record'));
+    expect(record, contains('COUNSEL'));
+    expect(record, contains('THE COURT'));
+    expect(record, contains('the CDR is broad-area only'));
+  });
+
   test(
-    'failed pre-rebuttal State opening is retryable before student input',
+    'failed State reply is retryable before the judge responds',
     () async {
       final agent = StateOpeningFailureAgent();
       final session = SessionController(side: 'appellant', agent: agent);
       for (var round = 0; round < 3; round++) {
         await session.submit('Student submission ${round + 1}');
       }
-      expect(session.roundIndex, 3);
+      expect(session.roundIndex, 0);
       expect(session.error, 'state unavailable');
       expect(agent.stateCalls, 1);
-      await session.submit('Premature rebuttal');
+      await session.submit('Premature second submission');
       expect(
         session.transcript.where((turn) => turn.speaker == 'student'),
-        hasLength(3),
+        hasLength(1),
       );
       await session.retryFailure();
       expect(session.error, isNull);
@@ -176,12 +194,12 @@ void main() {
       }
       await session.submit('Rebuttal');
       expect(session.error, 'judge unavailable');
-      expect(agent.stateCalls, 1);
+      expect(agent.stateCalls, 4);
       await session.retry();
-      expect(agent.stateCalls, 1);
+      expect(agent.stateCalls, 4);
       expect(
         session.transcript.where((turn) => turn.speaker == 'state_counsel'),
-        hasLength(1),
+        hasLength(4),
       );
       expect(session.roundIndex, 4);
     },

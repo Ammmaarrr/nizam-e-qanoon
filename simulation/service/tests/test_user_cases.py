@@ -68,9 +68,12 @@ def test_a_form_becomes_an_unreviewed_practice_case(tmp_path):
         assert meta["material_issues"] == ["identification", "recovery"]
         listed = client.get("/cases").json()
         assert listed[0]["case_id"] == "ahmed_appeal" and listed[0]["builtin"]
-        assert [item["case_id"] for item in listed[1:]] == [meta["case_id"]] and "Unreviewed practice case" in listed[1]["review_status"]
+        user_cases = [item for item in listed if item["case_id"].startswith("user_")]
+        assert [item["case_id"] for item in user_cases] == [meta["case_id"]]
+        assert "Unreviewed practice case" in user_cases[0]["review_status"]
         summary = client.get(f"/cases/{meta['case_id']}").json()
         assert summary["reviewer_approved"] is False and not summary["builtin"]
+        assert any("fewer than five approved submissions" in warning for warning in summary["practice_warnings"])
         assert "[record.photograph]" in summary["record"] and "Unreviewed practice case" in summary["overview"]
         # The case type's authorities are always present; the user's pick is added; nothing else.
         assert {item["id"] for item in summary["authorities"]} == {"CRPC-423", "QSO-117-122", "SC-RAJA-KHURRAM-2020", "SC-ASIA-BIBI-2019"}
@@ -96,7 +99,8 @@ def test_the_form_is_checked_and_every_problem_reported(tmp_path):
         errors = " | ".join(response.json()["detail"]["errors"])
         assert "confession" in errors and "SC-INVENTED-2024" in errors and "State argument 2" in errors
         assert "confirm that you checked it" in errors and "official host" in errors
-        assert client.get("/cases").json()[1:] == []  # nothing half-built is left behind
+        assert not [item for item in client.get("/cases").json() if item["case_id"].startswith("user_")]
+        # Nothing half-built is left behind; fictional benchmark packets remain available.
         assert not [path for path in (tmp_path / "user_cases").iterdir()]
 
 
@@ -132,9 +136,10 @@ def test_a_user_case_is_argued_remembered_and_decided_by_the_rules(tmp_path):
         _submit(client, diary_id, "The appellant seeks acquittal because the parade identification and the recovery cannot sustain the conviction.")
         first = _submit(client, diary_id, "The complainant was shown the appellant's photograph at the police station before the identification parade, "
                                           "so his choice at the parade proves nothing.")
-        assert first["new_turns"][1]["speaker"] == "judge" and "[SC-NAVEED-2021]" not in first["new_turns"][1]["text"]
+        assert first["new_turns"][1]["speaker"] == "state_counsel"
+        assert first["new_turns"][2]["speaker"] == "judge" and "[SC-NAVEED-2021]" not in first["new_turns"][2]["text"]
         response = _submit(client, diary_id, "Nothing connects the recovered phone to the complainant's phone.")
-        state = response["new_turns"][-1]
+        state = response["new_turns"][1]
         assert state["speaker"] == "state_counsel" and state["text"].startswith("The State submits")
         _submit(client, diary_id, "The State has not answered the photograph point.")
         closed = _submit(client, diary_id, "The appeal should be allowed and the appellant acquitted.")
@@ -228,7 +233,7 @@ def test_an_uploaded_case_file_is_drafted_into_the_form_from_its_own_words(tmp_p
         assert "section 392 PPC" in form["trial_finding"] and "corroborates" in form["state_position"]
         assert len(form["issues"]) == 2 and all(issue["record_keys"] for issue in form["issues"])
         # Nothing is stored by drafting: the user must still confirm the form.
-        assert client.get("/cases").json()[1:] == []
+        assert not [item for item in client.get("/cases").json() if item["case_id"].startswith("user_")]
         assert _upload(client, filename="case.exe").status_code == 422
         assert _upload(client, text="one line only").status_code == 422
 

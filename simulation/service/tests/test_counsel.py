@@ -91,6 +91,14 @@ def test_respond_falls_back_to_packet_text_when_the_model_keeps_failing(ctx):
     assert "no confess" in out.text and "PLD" not in out.text and not check_reply(ctx, out.text, "x", [])[2]
 
 
+def test_respond_falls_back_when_the_optional_verifier_reports_a_problem(ctx):
+    verifier = lambda system, prompt: '{"problems": [{"kind": "RECORD", "quote": "unsupported detail"}]}'
+    out = respond(ctx, lambda system, user: GOOD, [{"speaker": "student", "text": "The sedan is unidentified and the chain has a missing link."}], verify=verifier)
+    assert out.source == "fallback"
+    assert len(out.rejected) == 3
+    assert all("legal verifier (RECORD)" in violation for attempt in out.violations for violation in attempt)
+
+
 def test_urdu_user_needs_an_urdu_reply(ctx):
     urdu = "جناب عالی، استغاثہ کا مقدمہ صرف قیاس پر مبنی ہے اور سیل ٹاور پورے علاقے کو کور کرتا ہے۔"
     assert any("Urdu" in v for v in check_reply(ctx, GOOD, urdu, [])[2])
@@ -234,6 +242,29 @@ def test_correct_state_positions_are_not_flagged_as_muddles(ctx):
     ok = ("[SC-NAVEED-2021] requires a complete chain, and the State says each material link is established and the links support one another cumulatively. "
           "Which established link does the appellant say fails on the record?")
     assert check_reply(ctx, ok, "x", [])[2] == []
+
+
+@pytest.mark.parametrize("bad", [
+    "The record shows Ahmed's phone was active near the relevant area, so the CDR corroborates his presence in proximity to the crime. [SC-NAVEED-2021]",
+    "The CCTV's clarity is irrelevant where other corroborative evidence exists. [SC-NAVEED-2021]",
+    "The lack of alternative suspects strengthens the State's cumulative case. [SC-NAVEED-2021]",
+    "The record does not suggest that a test-identification parade was required, so Sana's identification remains sufficient. [CRPC-161-162]",
+    "The recovery and CDR are inconclusive individually, but collectively they exclude reasonable hypotheses of innocence. [SC-NAVEED-2021]",
+])
+def test_qwen_kaggle_bypasses_are_rejected(ctx, bad):
+    assert check_reply(ctx, bad, "x", [])[2]
+
+
+@pytest.mark.parametrize("bad", [
+    "The burden remains on the appellant to show that the links are inconsistent with innocence. [SC-NAVEED-2021]",
+    "The CDR establishes his presence in the relevant vicinity during the critical timeframe. [SC-NAVEED-2021]",
+    "Inconclusiveness in one element does not negate the overall coherence of the chain. [SC-NAVEED-2021]",
+    "The cumulative effect of multiple unproven links does not establish guilt. [SC-NAVEED-2021]",
+    "At trial, Sana identified Ahmed based on her familiarity with him, which is permissible under the law. [SC-NAVEED-2021]",
+    "Ahmed's DNA at the scene, with the broad-area CDR, forms a coherent narrative. [SC-NAVEED-2021]",
+])
+def test_v011_qwen_final_reply_failures_are_rejected(ctx, bad):
+    assert check_reply(ctx, bad, "x", [])[2]
 
 
 def test_a_burden_sentence_citing_the_punishment_section_is_rejected(ctx):

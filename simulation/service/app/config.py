@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 
@@ -30,6 +30,9 @@ class Settings:
     llm_mode: str = os.getenv("NQ_LLM_MODE", "ollama")
     google_api_key: str = os.getenv("GOOGLE_API_KEY", "")
     google_model: str = os.getenv("NQ_GOOGLE_MODEL", "gemini-3.6-flash")
+    kaggle_tunnel_url: str = os.getenv("NQ_KAGGLE_TUNNEL_URL", "")
+    kaggle_tunnel_token: str = os.getenv("NQ_KAGGLE_TUNNEL_TOKEN", "")
+    kaggle_model: str = os.getenv("NQ_KAGGLE_MODEL", "Qwen/Qwen3-14B")
     request_timeout_seconds: float = float(os.getenv("NQ_LLM_TIMEOUT", "650"))
     voice_enabled: bool = os.getenv("NQ_VOICE_ENABLED", "true").lower() == "true"
     voice_stt_model: str = os.getenv("NQ_VOICE_STT_MODEL", "base")
@@ -54,11 +57,19 @@ class Settings:
     authority_catalogue: Path = SIMULATION_ROOT / "legal" / "authority_catalogue.yaml"
     prompt_dir: Path = SIMULATION_ROOT / "service" / "prompts"
     config_dir: Path = SIMULATION_ROOT / "service" / "config"
+    # Free-form counsel was materially wrong in the 2026-11-24 Qwen3-14B review.
+    # Keep the demonstrable, packet-authored path as the default until a lawyer-signed
+    # evaluation says otherwise.  This is read when Settings is constructed so a local
+    # .env or test can opt in without changing code.
+    counsel_freeform: bool = field(default_factory=lambda: os.getenv("NQ_COUNSEL_FREEFORM", "0") == "1")
+    law_library_url: str = field(default_factory=lambda: os.getenv("NQ_LAW_LIBRARY_URL", "http://127.0.0.1:8080"))
 
     def __post_init__(self) -> None:
-        if self.llm_mode not in {"ollama", "google", "scripted"}:
-            raise ValueError("NQ_LLM_MODE must be 'ollama', 'google', or 'scripted'")
+        if self.llm_mode not in {"ollama", "google", "kaggle_tunnel", "scripted"}:
+            raise ValueError("NQ_LLM_MODE must be 'ollama', 'google', 'kaggle_tunnel', or 'scripted'")
         if self.llm_mode == "google" and not self.google_api_key:
             raise ValueError("GOOGLE_API_KEY is required when NQ_LLM_MODE=google")
+        if self.llm_mode == "kaggle_tunnel" and (not self.kaggle_tunnel_url or not self.kaggle_tunnel_token):
+            raise ValueError("NQ_KAGGLE_TUNNEL_URL and NQ_KAGGLE_TUNNEL_TOKEN are required when NQ_LLM_MODE=kaggle_tunnel")
         if self.voice_max_audio_bytes <= 0:
             raise ValueError("NQ_VOICE_MAX_AUDIO_BYTES must be positive")

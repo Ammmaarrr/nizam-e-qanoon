@@ -19,15 +19,15 @@ def test_diary_runs_the_rounds_and_remembers_every_turn(tmp_path):
     with TestClient(_app(tmp_path)) as client:
         diary = client.post("/diaries", json={"user_side": "appellant"}).json()
         first = _submit(client, diary["diary_id"], "The appellant seeks acquittal: the circumstantial chain is incomplete.")
-        assert [turn["speaker"] for turn in first["new_turns"]] == ["student", "judge"]
+        assert [turn["speaker"] for turn in first["new_turns"]] == ["student", "state_counsel", "judge"]
         assert first["new_turns"][0]["round"] == "opening" and first["diary"]["round"] == "grounds"
         _submit(client, diary["diary_id"], "Ground one: the first in-court identification is unsafe.")
         third = _submit(client, diary["diary_id"], "The recovery was from a shared storeroom.")
-        # Entering the response round, State counsel speaks for an appellant's case.
-        assert [turn["speaker"] for turn in third["new_turns"]] == ["student", "judge", "state_counsel"]
+        # The packet-bound opponent answers every appellant submission, not only one mid-hearing turn.
+        assert [turn["speaker"] for turn in third["new_turns"]] == ["student", "state_counsel", "judge"]
         assert third["diary"]["round"] == "response_rebuttal"
         stored = client.get(f"/diaries/{diary['diary_id']}").json()
-        assert len(stored["turns"]) == 7 and all(turn["hearing"] == 1 for turn in stored["turns"])
+        assert len(stored["turns"]) == 9 and all(turn["hearing"] == 1 for turn in stored["turns"])
 
 
 def test_counsel_can_keep_arguing_within_a_round(tmp_path):
@@ -35,7 +35,7 @@ def test_counsel_can_keep_arguing_within_a_round(tmp_path):
         diary_id = client.post("/diaries", json={}).json()["diary_id"]
         _submit(client, diary_id, "Opening point one.", advance=False)
         update = _submit(client, diary_id, "Opening point two.", advance=False)
-        assert update["diary"]["round"] == "opening" and len(update["diary"]["turns"]) == 4
+        assert update["diary"]["round"] == "opening" and len(update["diary"]["turns"]) == 6
 
 
 def test_adjourned_case_resumes_after_restart_with_a_recap_from_the_record(tmp_path):
@@ -66,6 +66,54 @@ def test_closing_submission_closes_arguments(tmp_path):
         assert update["diary"]["status"] == "arguments_closed"
         assert all(turn["speaker"] != "state_counsel" for turn in update["diary"]["turns"])  # user is the State
         assert client.post(f"/diaries/{diary_id}/turns", json={"text": "One more."}).status_code == 409
+
+
+def test_appellant_hearing_has_a_state_closing_before_the_judge(tmp_path):
+    with TestClient(_app(tmp_path)) as client:
+        diary_id = client.post("/diaries", json={"user_side": "appellant"}).json()["diary_id"]
+        for text in ("Opening.", "Grounds.", "Bench answer.", "Rebuttal.", "Closing."):
+            update = _submit(client, diary_id, text)
+        assert update["diary"]["status"] == "arguments_closed"
+        assert [turn["speaker"] for turn in update["new_turns"]] == ["student", "state_counsel", "judge"]
+        turns = update["diary"]["turns"]
+        assert [turn["speaker"] for turn in turns].count("state_counsel") == 5
+        assert turns[-2]["round"] == "closing_order" and turns[-2]["speaker"] == "state_counsel"
+
+
+def test_diary_tracks_named_team_counsel_and_restarts_the_oral_clock(tmp_path):
+    with TestClient(_app(tmp_path)) as client:
+        diary = client.post("/diaries", json={
+            "user_side": "appellant", "turn_seconds": 90,
+            "team": [{"name": "Ayesha Khan", "side": "appellant", "role": "lead"},
+                     {"name": "Bilal Ahmed", "side": "appellant", "role": "second"}],
+        }).json()
+        assert diary["turn_seconds"] == 90 and diary["turn_deadline"]
+        update = client.post(f"/diaries/{diary['diary_id']}/turns", json={
+            "text": "May it please the Court.", "speaker_name": "Bilal Ahmed",
+        }).json()
+        assert update["new_turns"][0]["speaker_name"] == "Bilal Ahmed"
+        assert update["diary"]["turn_deadline"]  # fresh clock, started only after the Court's answer
+        rejected = client.post(f"/diaries/{diary['diary_id']}/turns", json={
+            "text": "I am not on this team.", "speaker_name": "State counsel",
+        })
+        assert rejected.status_code == 409
+
+
+def test_default_team_rotates_lead_and_second_counsel(tmp_path):
+    with TestClient(_app(tmp_path)) as client:
+        diary_id = client.post("/diaries", json={}).json()["diary_id"]
+        first = _submit(client, diary_id, "Opening.")
+        second = _submit(client, diary_id, "Grounds.")
+        assert first["new_turns"][0]["speaker_name"] == "Lead appellant counsel"
+        assert second["new_turns"][0]["speaker_name"] == "Second appellant counsel"
+
+
+def test_packet_opponent_uses_each_approved_submission_before_repeating(tmp_path):
+    with TestClient(_app(tmp_path)) as client:
+        diary_id = client.post("/diaries", json={}).json()["diary_id"]
+        first = _submit(client, diary_id, "Opening.")["new_turns"][1]["text"]
+        second = _submit(client, diary_id, "Grounds.")["new_turns"][1]["text"]
+        assert first != second
 
 
 def test_failed_model_call_leaves_the_diary_unchanged(tmp_path):

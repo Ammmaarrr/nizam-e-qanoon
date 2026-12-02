@@ -59,7 +59,8 @@ def test_packet_state_arguments_map_to_their_issues():
     register = _register(ScriptedClient())
     issues = {argument_id: register.issue_for(PACKET.render_state_reply(argument_id)[0], PACKET.state_arguments[argument_id]["authority_refs"])
               for argument_id in PACKET.state_arguments}
-    assert issues == {"motive_and_timing": "chain", "identification_weight": "identification", "cumulative_subject_to_links": "chain"}
+    assert issues == {"motive_and_timing": "chain", "identification_weight": "identification", "cumulative_subject_to_links": "chain",
+                      "recovery_limited_weight": "recovery", "appellate_disposition": "relief"}
 
 
 @pytest.mark.parametrize("text, issue", [
@@ -146,7 +147,7 @@ def test_case_memory_reaches_the_judge_but_not_the_frozen_study_payload(tmp_path
         update = http.post(f"/diaries/{diary_id}/turns", json={"text": SUBMISSION + " We concede that the debt dispute is documented."}).json()
         assert update["indexing_pending"] is True and update["new_arguments"] == []   # the judge's reply is not held up
         stored = http.get(f"/diaries/{diary_id}?wait=true").json()                   # settles the background indexing
-        assert [entry["id"] for entry in stored["arguments"]] == ["A-1", "A-2"] and stored["indexed_turns"] == [0]
+        assert [entry["id"] for entry in stored["arguments"]][:2] == ["A-1", "A-2"] and stored["indexed_turns"] == [0, 1]
         assert stored["arguments"][0]["quote"] == first_sentence and stored["arguments"][1]["issue_id"] == "recovery"
         assert stored["concessions"][0]["side"] == "appellant"
         http.post(f"/diaries/{diary_id}/turns", json={"text": "The recovery memo does not name the deceased's blood group at all."})
@@ -170,8 +171,8 @@ def test_scripted_hearing_builds_the_register_and_state_answers_open_points(tmp_
             update = http.post(f"/diaries/{diary_id}/turns", json={"text": text}).json()
         diary = update["diary"]
         state = [entry for entry in diary["arguments"] if entry["side"] == "state"]
-        assert len(state) == 1 and state[0]["method"] == "packet"
-        assert all(entry["status"] == "answered" for entry in diary["arguments"] if entry["side"] == "appellant" and entry["issue_id"] == state[0]["issue_id"])
+        assert len(state) == 2 and all(entry["method"] == "packet" for entry in state)
+        assert all(entry["status"] == "answered" for entry in diary["arguments"] if entry["side"] == "appellant" and entry["issue_id"] in {item["issue_id"] for item in state})
         assert any(item["side"] == "state" for item in diary["concessions"])          # State's packet admissions are on record
         http.post(f"/diaries/{diary_id}/adjourn", json={})
         recap = http.post(f"/diaries/{diary_id}/resume").json()["new_turns"][0]["text"]
@@ -230,7 +231,7 @@ def test_turns_left_unindexed_by_a_crash_are_caught_up_after_restart(tmp_path):
     with TestClient(create_app(settings)) as http:
         assert http.get(f"/diaries/{diary_id}").json()["arguments"] == []
         adjourned = http.post(f"/diaries/{diary_id}/adjourn", json={}).json()          # settles before adjourning
-        assert adjourned["indexed_turns"] == [0] and adjourned["arguments"][0]["id"] == "A-1"
+        assert adjourned["indexed_turns"] == [0, 1] and adjourned["arguments"][0]["id"] == "A-1"
 
 
 def test_a_register_fault_does_not_block_the_hearing(tmp_path, monkeypatch):
@@ -242,10 +243,10 @@ def test_a_register_fault_does_not_block_the_hearing(tmp_path, monkeypatch):
         assert http.post(f"/diaries/{diary_id}/turns", json={"text": SUBMISSION}).status_code == 200
         assert http.post(f"/diaries/{diary_id}/turns", json={"text": "A second submission on the recovery evidence."}).status_code == 200
         diary = http.get(f"/diaries/{diary_id}?wait=true").json()
-        assert len(diary["turns"]) == 4 and diary["indexed_turns"] == []            # hearing continued; turns await a retry
+        assert len(diary["turns"]) == 6 and diary["indexed_turns"] == []            # hearing continued; turns await a retry
     monkeypatch.undo()
     with TestClient(create_app(settings)) as http:                                   # once fixed, the backlog is indexed
-        assert http.get(f"/diaries/{diary_id}?wait=true").json()["indexed_turns"] == [0, 2]
+        assert http.get(f"/diaries/{diary_id}?wait=true").json()["indexed_turns"] == [0, 1, 3, 4]
 
 
 def test_diaries_saved_before_the_register_still_load(tmp_path):

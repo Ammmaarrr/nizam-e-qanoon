@@ -1,6 +1,6 @@
 # Completion audit
 
-Audit date: 2026-08-18
+Audit date: 2026-08-28
 
 This audit compares the current worktree with the complete Aim 10 objective. A passing local test is not treated as evidence for a human-review or native-build requirement.
 
@@ -8,9 +8,9 @@ This audit compares the current worktree with the complete Aim 10 objective. A p
 
 | Requirement | Status | Current evidence | Missing evidence |
 |---|---|---|---|
-| Windows application completes the appeal end to end | **Verified locally** | `courtroom_app/test/widget_test.dart` completes both user-side five-round paths, calls State counsel only for an appellant user, orders it before the appellant's round-four rebuttal, obtains a scorecard, and passes. `flutter analyze` is clean. The native runner was configured and built with installed MSVC+CMake/Ninja, bundled with Flutter assets, and remained alive during a five-second launch check. | Flutter CLI still rejects the cancelled Visual Studio registration, so the normal `flutter build windows` command remains unavailable; this does not invalidate the direct native build evidence. |
+| Windows application completes the appeal end to end | **Verified locally** | `courtroom_app/test/widget_test.dart` completes both user-side five-round paths, and the service test suite verifies that an appellant user receives a State reply before the judge in every round, including closing. `flutter analyze` is clean. The native runner was configured and built with installed MSVC+CMake/Ninja, bundled with Flutter assets, and remained alive during a five-second launch check. | Flutter CLI still rejects the cancelled Visual Studio registration, so the normal `flutter build windows` command remains unavailable; this does not invalidate the direct native build evidence. |
 | Every displayed authority traces to the approved packet | **Gate pending** | `service/app/packet.py` rejects unknown markers and free-form citations, canonicalizes only approved reporter citations and packet-owned aliases, and derives response citations from the packet. Packet-boundary tests pass. | `reviewer_signoff.md` still says `PENDING`; the packet is not yet legally approved. |
-| Opposing counsel never cross-examines the student as a witness | **Verified locally** | The UI has five appellate rounds without objections or witness examination. The live model selects an enum-constrained packet argument and the server renders a submission containing no question. The full-flow Flutter test records one State submission before the appellant's round-four rebuttal only. |
+| Opposing counsel never cross-examines the student as a witness | **Verified locally** | The UI has five appellate rounds without objections or witness examination. For an appellant user, State counsel selects an enum-constrained packet argument and the server renders it before each judge reply; the full-flow service test requires five State submissions, including a closing response. |
 | Model failure is visible and never silently substituted | **Verified locally** | `test_live_failure_is_visible_and_never_scripted` proves an Ollama failure returns HTTP 503 without scripted text. Flutter preserves the transcript and exposes an error/Retry path; its partial-round retry test passes without duplicating State counsel. |
 | `judge_v0` and `judge_v1` are frozen and reproducible | **Verified locally** | `evaluation/FREEZE_MANIFEST.json` pins prompt, config, packet, model, and digest hashes. Each final JSONL contains five successful identical requests. Both versions retained one cold variant followed by four byte-identical warmed responses. `verify.py` checks the manifest and retained artifacts. |
 | Held-out responses blindly reviewed by two legal raters | **Incomplete hard gate** | The 16 held-out probes, blind exporter, frozen rubric, rating template, and analysis script exist. The runner enforces legal approval. | No held-out run, two completed independent rating sheets, or adjudication record exists. Held-out execution is intentionally prohibited until legal approval. |
@@ -52,7 +52,7 @@ This audit compares the current worktree with the complete Aim 10 objective. A p
 ## Refreshed commands
 
 ```text
-python -m pytest service/tests -q        23 passed
+python -m pytest service/tests -q        28 passed
 python verify.py                         passed
 flutter analyze                          no issues
 flutter test                             11 passed
@@ -73,3 +73,21 @@ The Android build is not part of the Windows definition of done. The malformed p
 5. Optionally repair the cancelled Visual Studio installation from an elevated Administrator PowerShell using the exact command in `README.md`; the installer rejected this non-elevated session with exit code 5007. The direct MSVC+CMake/Ninja build already verifies the Windows runner, but repair restores the normal Flutter CLI workflow.
 
 No held-out labels, legal approval, participant observations, or native-build success may be invented or inferred from the passing local tests.
+
+## Step 7 audit (2026-08-28)
+
+The advanced courtroom layer is implemented on the active `ahmed_appeal` packet. `simulation/service/app/trial.py` owns action validation, case/evidence/witness state, event sequencing, scoring, feedback, and atomic local persistence. Unity submits `TrialAction` values through `CourtroomTrialController` and renders only the returned `available_actions`; it contains no legal ruling logic.
+
+Backend evidence: `python -m pytest simulation/service/tests -q` passes **31 tests**, including Unity-compatible empty optional fields, evidence feedback, witness events, `OBJECTION`/ruling, full verdict flow, migration of pre-metrics sessions, restart recovery, and bounded local-session retention. A live HTTP run reached `complete` with score `11` and retrieved the same session afterward. `/openapi.json` exposes the session and action resources.
+
+Unity/source evidence: the latest editor-log tail has no C# compiler errors; Unity suites pass EditMode **5/5** and PlayMode **8/8**. The layer includes physical `IInteractable` evidence/witness points, a backend-fed evidence viewer, objectives/performance display, witness-state indicator, queued TTS, objection reactions, first-time controls tutorial, subtitle-size/audio controls, text fallback, and a backend session ID used for reconnect.
+
+Manual acceptance remains required in the user-controlled Unity editor: run `TRIAL_TEST_SET.md` once after a fresh Play-mode reload. The case packet has no video/audio media, so the viewer intentionally presents supplied document/image summaries and metadata rather than fabricating media. No excluded multiplayer, autonomous NPC, VR, or advanced facial-animation work was added.
+
+Post-audit hardening: evidence metadata is now exposed as a backend DTO field for Unity display; physical bench/table/entrance interaction points use `IInteractable`; and Unity refreshes the authoritative session after application resume or a failed action request.
+
+Local-storage hardening: the JSON store retains the twelve most recent sessions, preventing unbounded growth while keeping a small single-player recovery window.
+
+UI readability hardening: the Unity canvas now has a dedicated right action surface, reserved objective area, and translucent reading panel so white dialogue and status text remain legible over the 3D scene.
+
+The required handoff summary is recorded in [`STEP7_REPORT.md`](../STEP7_REPORT.md), including remaining verification limits and the recommended Step 8.

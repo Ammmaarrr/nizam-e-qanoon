@@ -126,16 +126,21 @@ void main() {
             'improvement': 'Connect that limitation to the missing-link test.',
           },
         ],
+        'rubric': [
+          for (final criterion in ['clarity', 'authorities', 'rebuttal', 'courtroom_manner', 'structure'])
+            {'criterion': criterion, 'score': 3, 'explanation': 'Developing.', 'next_step': 'Practise.'},
+        ],
       }),
       (baseUrl) => AgentService(baseUrl: baseUrl).scorecard('appellant', const [
         Turn('student', 'The CDR is broad-area only.'),
       ]),
     );
-    expect(items, hasLength(1));
-    expect(items.single.quote, 'The CDR is broad-area only.');
-    expect(items.single.reference, 'record.cdr');
+    expect(items.items, hasLength(1));
+    expect(items.items.single.quote, 'The CDR is broad-area only.');
+    expect(items.items.single.reference, 'record.cdr');
+    expect(items.rubric, hasLength(5));
     expect(
-      items.single.improvement,
+      items.items.single.improvement,
       'Connect that limitation to the missing-link test.',
     );
   });

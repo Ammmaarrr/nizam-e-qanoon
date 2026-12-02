@@ -161,6 +161,7 @@ class CaseMeta(BaseModel):
     source: str = "form"
     created_at: str
     form: CaseForm
+    practice_warnings: list[str] = Field(default_factory=list)
 
 
 class CaseListing(BaseModel):
@@ -301,6 +302,20 @@ def build_packet_files(form: CaseForm, catalogue: dict[str, dict], case_id: str)
     return files, material
 
 
+def practice_warnings(form: CaseForm) -> list[str]:
+    """Teaching-quality checks, deliberately warnings rather than legal validation or a fake approval gate."""
+    warnings = []
+    if len(form.state_arguments) < 5:
+        warnings.append("The opposing side has fewer than five approved submissions; a five-round hearing may repeat an argument.")
+    if len(form.facts) < 5:
+        warnings.append("The agreed record has fewer than five facts; add both helpful and harmful facts for each side.")
+    if len(form.issues) < 2:
+        warnings.append("Only one disputed issue is supplied; add a second genuinely contested issue for a fuller moot.")
+    if len(form.authority_ids) + len(form.custom_authorities) < 2:
+        warnings.append("Use at least two packet authorities so students can practise authority selection and distinction.")
+    return warnings
+
+
 # ---- per-case engines and the library ---------------------------------------------------------------------------------
 def state_reply_schema(packet: CasePacket) -> type[BaseModel]:
     """State counsel picks one of this case's own arguments; the server renders its text (as in the study)."""
@@ -335,6 +350,16 @@ class CaseLibrary:
         self.directory = directory; self.directory.mkdir(parents=True, exist_ok=True)
         self.builtin = builtin; self.catalogue = catalogue; self.rules_dir = rules_dir; self.make_engine = make_engine; self.load_rules = load_rules
         self.engines: dict[str, CaseEngine] = {builtin.case_id: builtin}
+        self.benchmarks: dict[str, CaseListing] = {}
+
+    def register_benchmark(self, folder: Path, title: str, rules: object, review_status: str) -> None:
+        """Register a fictional benchmark packet as a selectable diary case; never treat it as a user case."""
+        packet = CasePacket.load(folder, study=False)
+        engine = self.make_engine(packet, rules, title, False, review_status, False)
+        engine.state_schema = state_reply_schema(packet); engine.directory = folder
+        self.engines[packet.case_id] = engine
+        self.benchmarks[packet.case_id] = CaseListing(case_id=packet.case_id, title=title, builtin=False,
+                                                       case_type="benchmark", review_status=review_status)
 
     def _folder(self, case_id: str) -> Path:
         if not re.fullmatch(r"user_[0-9a-f]{12}", case_id): raise CaseNotFound(case_id)
@@ -364,13 +389,14 @@ class CaseLibrary:
             except ValueError: continue
             user.append(CaseListing(case_id=meta.case_id, title=meta.title, builtin=False, case_type=meta.case_type, review_status=meta.review_status,
                                     created_at=meta.created_at))
-        return listings + sorted(user, key=lambda item: item.created_at or "", reverse=True)
+        return listings + [self.benchmarks[key] for key in sorted(self.benchmarks)] + sorted(user, key=lambda item: item.created_at or "", reverse=True)
 
     def create(self, form: CaseForm) -> CaseMeta:
         case_id = f"user_{uuid4().hex[:12]}"
         files, material = build_packet_files(form, self.catalogue, case_id)
         meta = CaseMeta(case_id=case_id, title=form.title, case_type=form.case_type, rules_id=CASE_TYPES[form.case_type]["rules"],
-                        material_issues=material, real_case=form.real_case, source=form.source, created_at=_now(), form=form)
+                        material_issues=material, real_case=form.real_case, source=form.source, created_at=_now(), form=form,
+                        practice_warnings=practice_warnings(form))
         staging = self.directory / f".{case_id}.tmp"; staging.mkdir()
         try:
             for name, text in files.items(): (staging / name).write_text(text, encoding="utf-8")
@@ -394,7 +420,8 @@ class CaseLibrary:
         return {"case_id": packet.case_id, "title": engine.title, "packet_version": packet.version, "overview": packet.overview, "record": packet.record,
                 "issues": list(packet.issues.values()), "authorities": list(packet.authorities.values()),
                 "reviewer_approved": bool(reviewer_approved), "builtin": engine.builtin, "review_status": engine.review_status,
-                "material_issues": list(engine.rules.material_issues) if engine.rules else []}
+                "material_issues": list(engine.rules.material_issues) if engine.rules else [],
+                "practice_warnings": getattr(engine.meta, "practice_warnings", [])}
 
     def public_catalogue(self) -> dict:
         return {"case_types": [{"id": key, "title": value["title"], "required_authorities": value["required_authorities"]} for key, value in CASE_TYPES.items()],

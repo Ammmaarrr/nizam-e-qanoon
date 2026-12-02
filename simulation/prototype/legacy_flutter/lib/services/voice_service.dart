@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
@@ -31,7 +30,8 @@ class VoiceService {
     final dir = await getTemporaryDirectory();
     _tempPath = '${dir.path}/nq_recording.wav';
     await _recorder.start(
-      const RecordConfig(encoder: AudioEncoder.wav, numChannels: 1, sampleRate: 16000),
+      const RecordConfig(
+          encoder: AudioEncoder.wav, numChannels: 1, sampleRate: 16000),
       path: _tempPath!,
     );
     _recording = true;
