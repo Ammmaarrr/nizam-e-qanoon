@@ -1172,6 +1172,48 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-245 · 2026-12-02 · TPU run 3 out of memory at 1,024 tokens; one diagnostic run, then a rented GPU; rental prices read; A26 fixed by a full judgment relink
+Area: fine-tune host (D-208, D-210, D-241), L1 serving (D-242) · Status: standing; the host decision waits for `tpusmoke4` and the owner
+- **`tpusmoke3`** (Kaggle TPU v5e-8):
+  - It loaded the 27B in bf16 and placed it on 8 chips.
+  - The memory read after placing failed under SPMD ("device != spmd_device_str"), so the figure was not taken.
+  - The ladder stopped at its first and smallest length, 1,024 tokens: "Attempting to allocate 192.00M … 50.80M free".
+  - So the weights as placed fill a chip before any activation. The 1,441 tensors left replicated (a whole copy on
+    every chip) are the likely cause.
+- **`tpusmoke4`**, one diagnostic run:
+  - It lists every replicated tensor over 1M elements, the bytes replicated, and the sharded bytes per chip.
+  - It skips the ladder when the weights alone need more than 13.5 GiB of a chip's 16.
+  - If one fix (sharding what was replicated) fits, the ladder runs once more. Otherwise training moves to a rented
+    GPU (D-210's fallback). No further TPU hours go to guessing.
+- **Rented-GPU prices, read 2 Dec 2026 by `vendor-verifier`:**
+
+  | Provider | GPU | $/hour | Billing |
+  |---|---|---|---|
+  | RunPod Community | H100 PCIe 80 GB | 1.99 | per second |
+  | RunPod Community | H100 SXM | 2.69 | per second |
+  | RunPod Community | A100 80 GB | 1.19–1.39 | per second |
+  | RunPod Secure | H100 SXM | 4.39 | per second |
+  | Lambda | H100 PCIe | 3.79 | one-minute increments |
+  | Lambda | H100 SXM | 4.89 | one-minute increments |
+
+  - RunPod is prepaid from $10 and needs one hour of credit to start a pod.
+  - Vast.ai and Colab prices could not be read (marketplace console; HTTP 403). Kaggle sells no GPU tier (third-party
+    sources only).
+  - The plan's 6–15 GPU-hours cost about $12–30 on a RunPod Community H100 PCIe.
+  - The spend is an owner decision.
+- **A26 failed after the D-242 batch:** 863 judgment links pointed at provisions the replays retired.
+  - `after_repair.sh` ran the judgment linker incrementally ("judgments to link: 0"). It now runs `--rebuild`, as A26
+    needs one linker over the release (about 1h45m).
+  - The four queued readings (8624, 6841, 5688, 9345) are recorded before it, so one rebuild covers all of them.
+  - The other chain steps passed:
+    - links;
+    - privacy (1,980 redacted);
+    - facets;
+    - heading census;
+    - golden 10/10 with 0 problems;
+    - GPU top-up of 15,555 chunks.
+- Where: tools/kaggle/tpu_smoke_kernel.py; tools/evidence/ocr-garble-2026-12-02/after_repair.sh.
+
 ### D-244 · 2026-12-02 · The fine-tune export leaves out questions whose own provision is misread
 Area: fine-tune data (D-227, D-233, D-240) · Status: standing
 - `tools/finetune/full_export.py` reads `docs/text-quality/garble-units.csv` (method /2) and leaves out a prompt when

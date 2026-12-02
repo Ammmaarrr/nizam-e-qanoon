@@ -146,6 +146,7 @@ def load():
 def to_tpu(model, n):
     import numpy as np
     import torch
+    import torch_xla
     import torch_xla.core.xla_model as xm
     import torch_xla.distributed.spmd as xs
     mesh = xs.Mesh(np.arange(n), (n, 1), ("fsdp", "model"))
@@ -175,6 +176,29 @@ def to_tpu(model, n):
                 mod._buffers[name] = b.to(dev)
     xm.mark_step()
     res["params_sharded"], res["params_replicated"] = sharded, replicated
+    # tpusmoke3 (2 Dec): even at 1,024 tokens one chip had 50 MB free before the first step, so the weights are not
+    # what sharding meant them to be. List every replicated tensor over 1M elements (a whole copy on each chip) and the
+    # bytes replicated in all; tpusmoke4 stops here if they cannot fit beside one chip's share of the sharded weights.
+    rep_list, rep_bytes, shard_bytes = [], 0, 0
+    for name, p in model.named_parameters():
+        nb = p.numel() * p.element_size()
+        try:
+            spec = torch_xla._XLAC._get_xla_sharding_spec(p)   # '' when replicated
+        except Exception:                                        # noqa: BLE001
+            spec = "?"
+        if spec in ("", "{replicated}") or "replicated" in str(spec):
+            rep_bytes += nb
+            if p.numel() >= 1_000_000:
+                rep_list.append((name, list(p.shape), round(nb / 2**20, 1)))
+        else:
+            shard_bytes += nb
+    res["replicated_gib"] = round(rep_bytes / 2**30, 2)
+    res["sharded_gib_total"] = round(shard_bytes / 2**30, 2)
+    res["sharded_gib_per_chip"] = round(shard_bytes / n / 2**30, 2)
+    res["replicated_large"] = sorted(rep_list, key=lambda x: -x[2])[:60]
+    say("replicated GiB", res["replicated_gib"], "sharded GiB per chip", res["sharded_gib_per_chip"],
+        "largest replicated", res["replicated_large"][:8])
+    save()
     return mesh, dev
 
 
@@ -300,6 +324,12 @@ n = stage("devices", devices)
 model, tok = stage("load", load)
 mesh, dev = stage("to_tpu", lambda: to_tpu(model, n))
 memory(dev, "after_to_tpu")
-stage("ladder", lambda: ladder(model, mesh, dev, tok, n))
+_need = res.get("replicated_gib", 0) + res.get("sharded_gib_per_chip", 0)
+if _need > 13.5:      # v5e: 16 GB HBM per chip; leave room for activations, else the ladder only re-proves the OOM
+    res["ladder_skipped"] = f"weights alone need {_need:.1f} GiB per chip (replicated {res.get('replicated_gib')})"
+    say("ladder skipped:", res["ladder_skipped"])
+    save()
+else:
+    stage("ladder", lambda: ladder(model, mesh, dev, tok, n))
 save()
 say("done", [(e["seq"], e.get("ok"), e.get("loss_before"), e.get("loss_after")) for e in res["ladder_results"]])

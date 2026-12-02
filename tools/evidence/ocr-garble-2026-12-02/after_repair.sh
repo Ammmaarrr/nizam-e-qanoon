@@ -24,7 +24,7 @@ log "2 law links"
 $PY -m nizam.workers.links --apply 2>&1 | grep -v DataFusion | tail -3 || exit 1
 if [ $NOJ = 0 ]; then
   log "3 judgment links (whole relink) + privacy"
-  $PY -m nizam.workers.judgment_links --apply 2>&1 | grep -v DataFusion | tail -3 || exit 1
+  $PY -m nizam.workers.judgment_links --rebuild --apply 2>&1 | grep -v DataFusion | tail -3 || exit 1
   $PY -m nizam.workers.judgment_privacy --apply 2>&1 | grep -v DataFusion | tail -3 || exit 1
 fi
 log "4 facets + heading census"
