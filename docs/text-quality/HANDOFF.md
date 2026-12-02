@@ -134,7 +134,10 @@ p.1; 9038 sections 3 → 9; 5774 last page's signatures dropped; 8872 two instru
    863 links pointing at retired provisions.
 4. **A replay re-materialises multi-instrument documents** (4497, the National Accountability Ordinance), giving their
    provisions new ids: any packet or training prompt built before is stale (CITATION_DRIFT). Build training packets only
-   after the corpus settles.
+   after the corpus settles. Measured 2 Dec: step 2 of `post_replay_sequence.sh` re-materialises 29 documents on every run,
+   and 151 of the 4,837 training prompts built so far (3.1%: v1 62, v3gpu 57, v3 21, lw1 11) cite one of them, so each
+   batch would make about 3% of the packets fail grading. Grade a generation chunk right after it is fetched, and do not
+   replay between fetching a chunk and grading it.
 5. **Structural keys must also be nested under `evidence.structural_overrides`** in a patch (`proto.py` does it;
    `record_curation_patch.py` does it when recording). Without them a set-aside silently does nothing.
 6. **An older curation patch on a re-read block makes the replay fail "matched 0 blocks"**: `retire_before.py` retires the
