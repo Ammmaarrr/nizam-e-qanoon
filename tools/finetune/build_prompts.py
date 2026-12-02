@@ -41,6 +41,9 @@ def main() -> int:
                                              "rewrite_import.py --gpu does for rewrites); DIR is then the NEW dir")
     ap.add_argument("--src", type=Path, help="with --gpu: the dir whose questions.jsonl is retrieved again")
     ap.add_argument("--rerank-scores", type=Path, help="with --gpu: the Kaggle scores for OUT/rr-kaggle/pairs.jsonl")
+    ap.add_argument("--need-seed-unit", action="store_true",
+                    help="lw1's rule: a law-word question is kept only if its packet holds the provision that defines "
+                         "the word (its seed_provision); else SEED_UNIT_NOT_RETRIEVED")
     a = ap.parse_args()
     enc = rr = None
     as_of = date.today()
@@ -87,10 +90,18 @@ def main() -> int:
             if not no_supreme_court_text(packet):
                 ab.write(json.dumps(dict(qid=q["qid"], code="SUPREME_COURT_TEXT")) + "\n")
                 continue
+            record = to_record(packet)
+            # the seed must be an item's own unit (a mention inside another item's text does not count): this is the
+            # rule lw1 was built with, and it agrees with lw1's seed_not_retrieved.jsonl on all 671 packets
+            if a.need_seed_unit and q.get("seed_provision") and \
+                    not any(i.unit_id == q["seed_provision"] for i in packet.items):
+                ab.write(json.dumps(dict(qid=q["qid"], code="SEED_UNIT_NOT_RETRIEVED")) + "\n")
+                abst += 1
+                continue
             pr = compile_prompt(GenerationRequest(request_id=q["qid"], task="legal_answer", packet=packet))
             out.write(json.dumps(dict(qid=q["qid"], request_id=q["qid"], question=q["question"],
                                       messages=list(pr.messages), json_schema=inline_refs(pr.json_schema),
-                                      prompt_sha256=pr.sha256, policy=POLICY_VERSION, packet=to_record(packet)),
+                                      prompt_sha256=pr.sha256, policy=POLICY_VERSION, packet=record),
                                  ensure_ascii=False) + "\n")
             out.flush()
             kept += 1

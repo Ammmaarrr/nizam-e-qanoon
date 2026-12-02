@@ -23,7 +23,9 @@ while true; do
   log "shard $sh"
   KG_ACCOUNT=$ACC $KG dsup rr-$N $W/shards/$sh 2>&1 | tail -1
   push="KG_ACCOUNT=$ACC KG_QUANT=nf4 $KG rrpush $N rr-$N qwen3-8b"
-  eval "$push" 2>&1 | tail -1
+  out=$(eval "$push" 2>&1); echo "$out" | tail -1
+  if grep -qi "quota" <<< "$out"; then          # the account's weekly GPU hours are spent: leave the shard to others
+    log "quota reached: releasing $sh"; rmdir $W/claims/$sh; exit 3; fi
   ok=""
   for i in $(seq 1 120); do
     sleep 60; s=$(rst $N); log "$N=$s"
