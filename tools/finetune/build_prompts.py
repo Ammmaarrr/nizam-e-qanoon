@@ -36,7 +36,25 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("dir", type=Path)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--gpu", type=Path, help="D-248: a gpu_import.py template OUT dir: retrieve on the GPU profile with "
+                                             "its 8B question vectors and NF4 reranker scores replayed (as "
+                                             "rewrite_import.py --gpu does for rewrites); DIR is then the NEW dir")
+    ap.add_argument("--src", type=Path, help="with --gpu: the dir whose questions.jsonl is retrieved again")
+    ap.add_argument("--rerank-scores", type=Path, help="with --gpu: the Kaggle scores for OUT/rr-kaggle/pairs.jsonl")
     a = ap.parse_args()
+    enc = rr = None
+    as_of = date.today()
+    if a.gpu:
+        from tools.finetune.gpu_import import encoder_for, gpu_reranker_info
+        sys.path.insert(0, str(ROOT / "evals"))
+        from precomputed_reranker import PrecomputedReranker
+        enc = encoder_for(a.gpu)
+        rr = PrecomputedReranker(gpu_reranker_info(), a.gpu / "rr-kaggle" / "pairs.jsonl", a.rerank_scores)
+        as_of = date.fromisoformat(json.loads((a.gpu / "config.json").read_text())["as_of"])
+        a.dir.mkdir(parents=True, exist_ok=True)
+        src_q = (a.src or a.dir) / "questions.jsonl"
+        if not (a.dir / "questions.jsonl").exists():
+            (a.dir / "questions.jsonl").write_text(src_q.read_text(encoding="utf-8"), encoding="utf-8")
     done = set()
     for name in ("prompts.jsonl", "abstained.jsonl"):
         p = a.dir / name
@@ -49,9 +67,15 @@ def main() -> int:
             open(a.dir / "abstained.jsonl", "a", encoding="utf-8") as ab:
         for q in todo:
             juris = ("fed",) if q["jurisdiction"] == "fed" else (q["jurisdiction"], "fed")
-            ctx = G.retrieve(q["question"], Filters(as_of=date.today(), jurisdictions=juris))
+            ctx = G.retrieve(" ".join(q["question"].split()), Filters(as_of=as_of, jurisdictions=juris),
+                             encoder=enc, reranker=rr)
             if not isinstance(ctx, G.GroundingContext):
                 ab.write(json.dumps(dict(qid=q["qid"], code=ctx.code)) + "\n")
+                abst += 1
+                continue
+            if a.gpu and (ctx.degraded or (ctx.trace.get("rerank") or {}).get("precision") != "nf4"):
+                # a missing vector or score is a degraded mode with its own calibration, not the GPU path (D-236)
+                ab.write(json.dumps(dict(qid=q["qid"], code="GPU_PATH_DEGRADED", degraded=ctx.degraded)) + "\n")
                 abst += 1
                 continue
             try:

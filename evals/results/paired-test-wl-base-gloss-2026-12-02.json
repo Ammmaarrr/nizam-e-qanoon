@@ -1,0 +1,160 @@
+{
+ "base": "gate-features-test-wl-base.json",
+ "arm": "gate-features-test-wl-gloss.json",
+ "mode": "gpu",
+ "cases": 174,
+ "bundle_changed": 16,
+ "only_in_base": 0,
+ "only_in_arm": 0,
+ "all": {
+  "ndcg10": {
+   "base": 0.7948,
+   "arm": 0.7951,
+   "diff": {
+    "n": 174,
+    "mean": 0.0004,
+    "ci95": [
+     -0.0064,
+     0.0082
+    ],
+    "worse": 2,
+    "better": 1
+   }
+  },
+  "r10": {
+   "base": 0.9253,
+   "arm": 0.931,
+   "diff": {
+    "n": 174,
+    "mean": 0.0057,
+    "ci95": [
+     0.0,
+     0.0172
+    ],
+    "worse": 0,
+    "better": 1
+   }
+  },
+  "r50": {
+   "base": 0.9511,
+   "arm": 0.9569,
+   "diff": {
+    "n": 174,
+    "mean": 0.0057,
+    "ci95": [
+     0.0,
+     0.0172
+    ],
+    "worse": 0,
+    "better": 1
+   }
+  },
+  "sufficient": {
+   "base": 0.9368,
+   "arm": 0.9425,
+   "diff": {
+    "n": 174,
+    "mean": 0.0057,
+    "ci95": [
+     0.0,
+     0.0172
+    ],
+    "worse": 0,
+    "better": 1
+   }
+  }
+ },
+ "changed": {
+  "ndcg10": {
+   "base": 0.7741,
+   "arm": 0.778,
+   "diff": {
+    "n": 16,
+    "mean": 0.0039,
+    "ci95": [
+     -0.0692,
+     0.0894
+    ],
+    "worse": 2,
+    "better": 1
+   }
+  },
+  "r10": {
+   "base": 0.875,
+   "arm": 0.9375,
+   "diff": {
+    "n": 16,
+    "mean": 0.0625,
+    "ci95": [
+     0.0,
+     0.1875
+    ],
+    "worse": 0,
+    "better": 1
+   }
+  },
+  "r50": {
+   "base": 0.875,
+   "arm": 0.9375,
+   "diff": {
+    "n": 16,
+    "mean": 0.0625,
+    "ci95": [
+     0.0,
+     0.1875
+    ],
+    "worse": 0,
+    "better": 1
+   }
+  },
+  "sufficient": {
+   "base": 0.875,
+   "arm": 0.9375,
+   "diff": {
+    "n": 16,
+    "mean": 0.0625,
+    "ci95": [
+     0.0,
+     0.1875
+    ],
+    "worse": 0,
+    "better": 1
+   }
+  }
+ },
+ "moved": [
+  {
+   "case": "S5-U03",
+   "sufficient": [
+    1.0,
+    1.0
+   ],
+   "ndcg10": [
+    1.0,
+    0.631
+   ]
+  },
+  {
+   "case": "S6-U02",
+   "sufficient": [
+    1.0,
+    1.0
+   ],
+   "ndcg10": [
+    0.5,
+    0.431
+   ]
+  },
+  {
+   "case": "S9-U05",
+   "sufficient": [
+    0.0,
+    1.0
+   ],
+   "ndcg10": [
+    0.0,
+    0.5
+   ]
+  }
+ ]
+}

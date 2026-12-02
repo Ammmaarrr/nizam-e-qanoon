@@ -1,0 +1,208 @@
+{
+ "provisional": "golden sets 1-10 are drafts; kappa not measured (D-095, D-104)",
+ "split": "test",
+ "calibration": "gate-v2-2026-11-20",
+ "features_file": "gate-features-test-wl-base.json",
+ "note": "test: scored once after the calibration gate-v2-2026-11-20 was frozen (D-102, D-106)",
+ "modes": {
+  "gpu": {
+   "cases": 195,
+   "passed": 175,
+   "answered_precision": {
+    "k": 163,
+    "n": 175,
+    "rate": 0.9314,
+    "wilson95": [
+     0.884,
+     0.9603
+    ]
+   },
+   "coverage_of_sufficient": {
+    "k": 163,
+    "n": 163,
+    "rate": 1.0,
+    "wilson95": [
+     0.977,
+     1.0
+    ]
+   },
+   "coverage_of_answerable": {
+    "k": 172,
+    "n": 174,
+    "rate": 0.9885,
+    "wilson95": [
+     0.9591,
+     0.9968
+    ]
+   },
+   "wrong_answers": {
+    "passed_insufficient": 12,
+    "passed_expected_abstain": 3,
+    "cases": [
+     "S2-C06",
+     "S4-C08",
+     "S4-X02",
+     "S4-X05",
+     "S5-C15",
+     "S6-C17",
+     "S6-R01",
+     "S7-C10",
+     "S8-C03",
+     "S8-U04",
+     "S9-R06",
+     "S9-X02"
+    ]
+   },
+   "unanswerable": {
+    "recall_all": {
+     "k": 18,
+     "n": 21,
+     "rate": 0.8571,
+     "wilson95": [
+      0.6536,
+      0.9502
+     ]
+    },
+    "recall_l3_scope": {
+     "k": 17,
+     "n": 19,
+     "rate": 0.8947,
+     "wilson95": [
+      0.6861,
+      0.9706
+     ]
+    },
+    "recall_l6_professional_review": {
+     "k": 1,
+     "n": 2,
+     "rate": 0.5,
+     "wilson95": [
+      0.0945,
+      0.9055
+     ]
+    },
+    "precision_strict": {
+     "k": 18,
+     "n": 20,
+     "rate": 0.9,
+     "wilson95": [
+      0.699,
+      0.9721
+     ]
+    },
+    "precision_vs_sufficiency": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "wilson95": [
+      0.8389,
+      1.0
+     ]
+    },
+    "missed": [
+     "S4-X02",
+     "S4-X05",
+     "S9-X02"
+    ]
+   },
+   "abstained_by": {
+    "classifier": 7,
+    "veto:place": 2,
+    "veto:records": 2,
+    "veto:time": 3,
+    "veto:statistics": 2,
+    "veto:source": 4
+   },
+   "by_script": {
+    "arabic": {
+     "cases": 5,
+     "passed": 5,
+     "answered_precision": {
+      "k": 5,
+      "n": 5,
+      "rate": 1.0,
+      "wilson95": [
+       0.5655,
+       1.0
+      ]
+     },
+     "coverage_of_sufficient": {
+      "k": 5,
+      "n": 5,
+      "rate": 1.0,
+      "wilson95": [
+       0.5655,
+       1.0
+      ]
+     }
+    },
+    "latin": {
+     "cases": 176,
+     "passed": 157,
+     "answered_precision": {
+      "k": 146,
+      "n": 157,
+      "rate": 0.9299,
+      "wilson95": [
+       0.8789,
+       0.9604
+      ]
+     },
+     "coverage_of_sufficient": {
+      "k": 146,
+      "n": 146,
+      "rate": 1.0,
+      "wilson95": [
+       0.9744,
+       1.0
+      ]
+     }
+    },
+    "roman_urdu": {
+     "cases": 14,
+     "passed": 13,
+     "answered_precision": {
+      "k": 12,
+      "n": 13,
+      "rate": 0.9231,
+      "wilson95": [
+       0.6669,
+       0.9863
+      ]
+     },
+     "coverage_of_sufficient": {
+      "k": 12,
+      "n": 12,
+      "rate": 1.0,
+      "wilson95": [
+       0.7575,
+       1.0
+      ]
+     }
+    }
+   },
+   "ece": 0.0486,
+   "classifier_alone": {
+    "unanswerable_recall": {
+     "k": 10,
+     "n": 21,
+     "rate": 0.4762,
+     "wilson95": [
+      0.2834,
+      0.6763
+     ]
+    },
+    "answered_precision": {
+     "k": 163,
+     "n": 183,
+     "rate": 0.8907,
+     "wilson95": [
+      0.8372,
+      0.9281
+     ]
+    }
+   },
+   "vetoes_on_answerable": []
+  }
+ }
+}

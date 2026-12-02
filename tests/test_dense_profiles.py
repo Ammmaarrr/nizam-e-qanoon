@@ -125,3 +125,21 @@ def test_generation_for_matches_the_encoders_space():
     assert s.generation_for(GPU)["id"] == 2 and s.generation_for(CPU)["id"] == 1
     assert s.generation_for(EncoderInfo(GPU.model, "other", GPU.pooling, GPU.query_template, 512, 4096)) is None
     assert s.generation_for(EncoderInfo(CPU.model, CPU.revision, CPU.pooling, "query: {q}", 512, 1024)) is None
+
+
+def test_a_glossed_question_carries_its_gloss_where_the_slate_is_dense_alone(monkeypatch):
+    """D-248: the GPU slate (windows False) encodes 'question (law words)'; the CPU slate and an unglossed question
+    keep the question as asked; NIZAM_DENSE_GLOSS forces either way"""
+    from nizam.retrieval.query import parse
+    spec = parse("Kya sood par qarz dena jurm hai?")
+    assert spec.gloss
+    monkeypatch.delenv("NIZAM_DENSE_GLOSS", raising=False)
+    assert C.dense_text(spec, windows=False).startswith(spec.text + " (")
+    assert C.dense_text(spec, windows=True) == spec.text and C.dense_text(spec) == spec.text
+    monkeypatch.setenv("NIZAM_DENSE_GLOSS", "off")
+    assert C.dense_text(spec, windows=False) == spec.text
+    monkeypatch.setenv("NIZAM_DENSE_GLOSS", "on")
+    assert C.dense_text(spec, windows=True).startswith(spec.text + " (")
+    plain = parse("What is the punishment for theft?")
+    monkeypatch.delenv("NIZAM_DENSE_GLOSS", raising=False)
+    assert not plain.gloss and C.dense_text(plain, windows=False) == plain.text

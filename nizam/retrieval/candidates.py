@@ -41,12 +41,15 @@ from nizam.storage.lexical import Filters
 log = logging.getLogger(__name__)
 
 
-def dense_text(spec: QuerySpec) -> str:
-    """what the encoder reads. By default the question as asked (D-098). With NIZAM_DENSE_GLOSS=on (D-238, under
-    measurement: evals/results/dense-gloss-rule-2026-12-01.json) a question the alias and lay tables glossed (D-105,
-    D-189) also carries the statute's words, in brackets after it: on the GPU profile the slate is dense alone
-    (SLATE_WINDOWS), so without this the glosses never reach it. The question's own words are never changed."""
-    if spec.gloss and os.environ.get("NIZAM_DENSE_GLOSS", "off") == "on":
+def dense_text(spec: QuerySpec, windows: bool | None = None) -> str:
+    """what the encoder reads. A question the alias and lay tables glossed (D-105, D-189) also carries the statute's
+    words, in brackets after it, where the slate is dense alone (the GPU profile, `windows` False, SLATE_WINDOWS): there
+    the glosses reach no other generator. Adopted D-248 after the test was read once (evals/results/
+    dense-gloss-rule-2026-12-01.json): glossed dev cases' recall@50 .852 -> .963, test sufficient +1, passes unchanged.
+    Elsewhere (the CPU's BM25 windows already read the glosses) the question as asked (D-098). NIZAM_DENSE_GLOSS=on or
+    off forces either way, as the measurement's arms did. The question's own words are never changed."""
+    mode = os.environ.get("NIZAM_DENSE_GLOSS", "auto").strip().lower()
+    if spec.gloss and (mode == "on" or (mode == "auto" and windows is False)):
         return f"{spec.text} ({', '.join(spec.gloss)})"
     return spec.text
 
@@ -130,7 +133,7 @@ def _with_dense(spec: QuerySpec, filters: Filters, k: int, connect_fn, lexical: 
                 fell_back, enc, fallback = str(exc), _load_encoder("cpu"), None
         else:
             enc, fallback = _load_encoder("cpu"), None
-        job = _POOL.submit(_dense_job, dense_text(spec), effective_filters(spec, filters), enc, connect_fn, fallback)
+        job = _POOL.submit(_dense_job, dense_text(spec, windows), effective_filters(spec, filters), enc, connect_fn, fallback)
         r = lexical_candidates(spec, filters, k, connect_fn, dense_job=job, lexical=lexical, windows=windows)
     except DenseUnavailable as exc:                    # no model files / no runtime / not the active space
         if not lexical:

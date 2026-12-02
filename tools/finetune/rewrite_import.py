@@ -72,7 +72,11 @@ def main() -> int:
                                              "question vectors (OUT/q) and NF4 reranker scores replayed")
     ap.add_argument("--rerank-scores", type=Path, help="with --gpu: the Kaggle scores for OUT/rr-kaggle/pairs.jsonl")
     ap.add_argument("--as-of", help="the date retrieved at (with --gpu: OUT/config.json's, the slates' date)")
+    ap.add_argument("--only-kept", type=Path, help="only the rewrites this finished import dir kept (D-248: rewrite1's "
+                                                   "CPU-built situations, retrieved again on the GPU profile)")
     a = ap.parse_args()
+    only_kept = ({json.loads(x)["seed_request"] for x in open(a.only_kept / "questions.jsonl", encoding="utf-8")}
+                 if a.only_kept else None)
     enc = rr = None
     as_of = date.fromisoformat(a.as_of) if a.as_of else date.today()
     if a.gpu:
@@ -108,7 +112,7 @@ def main() -> int:
         for r in replies[: a.limit or None]:
             rid = r["request_id"]
             s = seeds.get(rid)
-            if s is None or rid in done:
+            if s is None or rid in done or (only_kept is not None and rid not in only_kept):
                 continue
             try:
                 reply = json.loads(r.get("text") or "")

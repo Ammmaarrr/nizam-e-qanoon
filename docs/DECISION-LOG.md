@@ -1172,6 +1172,44 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-248 · 2026-12-02 · D-238's test read once: glossed GPU queries adopted, the within-law pass not; the GPU rebuild of the template and CPU-built questions
+Area: L3 serving (D-238, D-180, D-182) and fine-tuning data (D-236, D-239; owner: get the corpus, search and training questions settled) · Status: standing
+- **Test, read once** (195 cases; calibrations frozen on dev before any test score, `gate-cal-wl-{arm}-2026-12-02.json`; rules
+  `within-law-rule-2026-12-01.json` and `dense-gloss-rule-2026-12-01.json`; evidence `evals/results/gate-eval-test-wl-*`,
+  `paired-test-wl-*`):
+
+  | arm | passed | answered precision | unanswerable recall | strict abstention precision | paired vs base (174 cases) |
+  |---|---|---|---|---|---|
+  | base | 175 | .9314 [.884, .9603] | .857 | .900 | — |
+  | within | 178 | .9213 [.8723, .9526] | .762 | .941 | NDCG@10 +.0008 [−.0075, .0109]; r50 +.0115 [0, .0259] (3 better, 0 worse); NDCG 3 better, 9 worse |
+  | gloss | 175 | .9314 [.884, .9603] | .857 | .900 | NDCG@10 +.0004 [−.0064, .0082]; sufficient +1 case (S9-U05 0 → 1) |
+  | gloss + within | 179 | .9162 [.8664, .9486] | .714 | .938 | NDCG@10 0.0 [−.0076, .0086]; r50 +.0115 |
+- **Glossed GPU queries: adopted.** Every dev rule held (all-cases NDCG@10 +.0016 [−.0040, .0079]; glossed cases' recall@50
+  .852 → .963; sufficient +2 cases; refit gate coverage .9697 vs .9733) and the test moved nothing for the worse
+  (passes and precision unchanged, one more sufficient bundle). Built: `candidates.dense_text(spec, windows)` encodes
+  "question (law words)" where the slate is dense alone (`windows` False, the GPU profile); `NIZAM_DENSE_GLOSS=on|off`
+  still forces either way, as the measurement's arms did. The CPU profile is unchanged (its BM25 windows read the glosses).
+  The `gpu-nf4` gate calibration is now the glossed refit (features top, margin; tau .663215; dev coverage .9697, out-of-fold
+  precision .9517); the fp16 `gpu` entry and the CPU entries are untouched (the fp16 host gets the glossed text under the
+  old calibration, an Urdu-only change not measured, and flagged here). Test: `test_a_glossed_question_carries_its_gloss_…`.
+  Harnesses that replay a base arm without gloss must set `NIZAM_DENSE_GLOSS=off` from now on.
+- **Within-law pass: not adopted, against the letter of its rule.** Its dev and test conditions were met (dev NDCG@10 +.0050
+  [−.0056, .0181], sufficient not down, refit coverage .9848; test 178 ≥ 165 passed, precision CI overlapping .934). But the rule did
+  not count the other standing line: docs/10's unanswerable recall ≥ .85 held at .857 without it and falls to .762 with it
+  (two to three more of 21 unanswerable questions answered), answered precision falls .931 → .921, and the gain is +3
+  passes and +1.2 points of recall@50 for up to 8 more reranked passages (+16% of the 8B's work). Wrong answers to
+  unanswerable questions are the failure this product weighs most (INV-2), so the pass stays off (`WITHIN_LAW` None on both
+  devices) and the code stays. This is a conservative reading the owner may reverse: the arm's calibration and test files are kept.
+- **GPU rebuild of the template and CPU-built questions** (D-236's reason: only ~22.6% of provisions in a CPU packet appear in the
+  GPU packet): `gpu_import.py template` (questions that are not rewrites: v1 2,965, lw1 719, v3's 204 CPU-built situations;
+  each listed as asked and with its gloss), `gpu_import.py questions --only-kept`, `build_prompts.py --gpu` and
+  `rewrite_import.py --only-kept`. One Kaggle encoding (account 2), then the NF4 reranker's pairs in shards of about 35,000 across
+  the free accounts (`rb_chain.sh`, `rb_worker.sh`, one job per account, a shard claimed by `mkdir`). Scores are keyed by
+  text, so a later corpus change needs only a small top-up. hard1's import (slates built before this change) ran without the
+  gloss; English situations are almost never glossed.
+- Where: nizam/retrieval/candidates.py, nizam/retrieval/gate_calibration.json, tests/test_dense_profiles.py,
+  tools/finetune/{gpu_import,build_prompts,rewrite_import}.py, evals/results/{gate-eval,paired}-test-wl-*.
+
 ### D-247 · 2026-12-02 · Owner: my hand readings are final; VLM-drafted laws are corrected page by page against the scan; the work is handed over in writing
 Area: owner ruling, L1 corpus (D-241, D-242, D-246) · Status: standing
 - **Owner, 2 Dec:** "your reading is correct and considered final": a law read by hand is recorded and released on that
