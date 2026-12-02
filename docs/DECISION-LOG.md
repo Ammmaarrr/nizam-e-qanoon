@@ -1172,6 +1172,44 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-247 · 2026-12-02 · Owner: my hand readings are final; VLM-drafted laws are corrected page by page against the scan; the work is handed over in writing
+Area: owner ruling, L1 corpus (D-241, D-242, D-246) · Status: standing
+- **Owner, 2 Dec:** "your reading is correct and considered final": a law read by hand is recorded and released on that
+  one reading, with no second reader (no VLM cross-check of the hand readings). The VLM drafts of batch 1 are checked
+  and corrected by the reader, page by page, against the scan; each is then recorded and released.
+- **What a draft needs.** Nine laws were corrected. Every one needed real fixes, so no draft is recorded unread:
+  - numbering read as "(r)", "I.", "II." for "(1)", "1.", "11.";
+  - sub-items duplicated or scrambled (s.7(a)(iii) of the Control of Shipping Ordinance, s.4(2) of the Requisitioned Land
+    Ordinance);
+  - the page's own text labelled a side note;
+  - the end of another instrument mixed in (a Gazette issue prints several);
+  - the last page's signatures dropped;
+  - one invented line (a Sind Act of 1937: "Reported by M. P. Patel (16th June, 1937)", on a page that carries a
+    handwritten note instead).
+- **Handwriting on a scan is not law.** Struck-through words, a margin amendment and a "Repealed by" line (Sind Special
+  Tribunal Act 1948 and others) are not read into the text. The printed words are read as printed, and the law is listed
+  for a verified status or amendment check (`queue/status-checks.txt`).
+- **Counts at the handover** (`docs/text-quality/HANDOFF.md`):
+
+  | | Laws |
+  |---|---:|
+  | Fixed and released by a hand reading | 8 |
+  | Fixed by a link to the consolidated twin | 12 |
+  | Read and checked, waiting to be recorded | 9 |
+  | Left to read | 1,271 (42 hand-priority, 135 of VLM batch 1, 588 other current, 506 not current) |
+
+  The 42 correct my earlier "41": the Sindh Child Marriages Rules, though read by hand, were never on the most-cited list.
+- **The handover.**
+  - `docs/text-quality/HANDOFF.md` (the lane, the reading conventions, the traps, the running jobs, what must not be
+    committed, what is not verified);
+  - the scripts with repo paths in `tools/evidence/ocr-garble-2026-12-02/` (`readproto.sh`, `vprep.sh`, `record_queue.sh`,
+    `protosec.py`, `leakchk.py`, `footnotes_out.py`) and the queue in `queue/`;
+  - `evals/wl_test_d238.sh`, a restart-safe copy of the D-238 test: the running copy stops without re-running the arms
+    if round 5 still has pending pairs, and this one loops until a run has none.
+- **Recorded in batches, not one by one.** A batch costs one downstream refresh (a full judgment relink, about 1h50m), so
+  the nine are recorded together once the D-238 test has finished.
+- Where: docs/text-quality/HANDOFF.md; tools/evidence/ocr-garble-2026-12-02/; evals/wl_test_d238.sh.
+
 ### D-246 · 2026-12-02 · VLM batch 1 drafted; its drafts are a better base, not a reading; every page is still checked against its image
 Area: L1 corpus (D-076, D-241) · Status: standing
 - **`vlmeasy1`** (Qwen3-VL-8B, `vlm3_kernel.py`, two crops at 200 dpi, Kaggle account 3) drafted all 144 easy laws:
