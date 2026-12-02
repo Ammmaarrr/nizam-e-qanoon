@@ -1172,6 +1172,27 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-246 · 2026-12-02 · VLM batch 1 drafted; its drafts are a better base, not a reading; every page is still checked against its image
+Area: L1 corpus (D-076, D-241) · Status: standing
+- **`vlmeasy1`** (Qwen3-VL-8B, `vlm3_kernel.py`, two crops at 200 dpi, Kaggle account 3) drafted all 144 easy laws:
+  449 pages, a median 68 s a page, 10 hours.
+- **The drafts compared with the current text** (`tools/evidence/ocr-garble-2026-12-02/vlm_diff.py`, word-aligned per
+  page):
+  - Median agreement .854 (quartiles .768 and .908).
+  - 10,113 disagreements, about 22 a page.
+  - Read on a sample of 40:
+    - most are the draft repairing a garble ("ihe" → the, "anvthmg" → anything, "gorrcrr urrcnt undcr" →
+      "government under");
+    - but the draft also drops printed lines ("13 except as provided in rule", "fines", "by the");
+    - and it sometimes reads a different word.
+  - No page can take the draft unread.
+- **Rule** (as D-076): the draft is the starting text of a page reading. Each page is read against its render, the
+  draft is corrected, and the reading goes through the lane of D-242 (pin, prototype, record, verify). The VLM saves
+  typing, not reading.
+- **The classifier's "both" class (7,432) is too coarse.** It counts short tokens as words. It gives the order of
+  work only and decides nothing.
+- Where: tools/evidence/ocr-garble-2026-12-02/vlm_diff.py; /mnt/e/nizam-data/ocr/kaggle/out-vlmeasy1/out/<doc>/vlm.json.
+
 ### D-245 · 2026-12-02 · TPU run 3 out of memory at 1,024 tokens; one diagnostic run, then a rented GPU; rental prices read; A26 fixed by a full judgment relink
 Area: fine-tune host (D-208, D-210, D-241), L1 serving (D-242) · Status: standing; the host decision waits for `tpusmoke4` and the owner
 - **`tpusmoke3`** (Kaggle TPU v5e-8):
