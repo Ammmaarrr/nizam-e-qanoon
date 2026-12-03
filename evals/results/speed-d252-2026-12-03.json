@@ -1,0 +1,1008 @@
+{
+ "source": "/mnt/e/nizam-data/embed/out-speed1/out/results.json",
+ "builds": {
+  "master": {
+   "commit": "ee4671584cbb7da8a281e7ee846c61083fb63f58",
+   "exe": "/kaggle/tmp/llama-master/build/bin/llama-server"
+  },
+  "pinned": {
+   "commit": "f6d944f6d5d3fd08e21414811d592a68d1f2c558",
+   "exe": "/kaggle/tmp/llama-pinned/build/bin/llama-server"
+  }
+ },
+ "baseline": "base_pinned",
+ "configs": {
+  "base_pinned": {
+   "answers": 16,
+   "wall_s": 2054.2,
+   "answers_per_hour": 28.1,
+   "speedup": 1.0,
+   "tokens_written": 16957,
+   "tokens_per_hour": 29717,
+   "read_tok_s": 464.0,
+   "write_tok_s": 11.25,
+   "median_seconds": 135.4,
+   "gpu_loaded": [
+    "0, 10133 MiB, 15360 MiB",
+    "1, 10801 MiB, 15360 MiB"
+   ],
+   "identical_to_base": 16,
+   "cut_off": 0,
+   "verified": 12,
+   "clean": 11,
+   "claims": 85,
+   "grades": {
+    "hard1-import:sc-H1-0040": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": true,
+     "reason": "C4: the quoted words are not in E26; C4: a qualification claim must first quote the words it rests on"
+    },
+    "hard1-import:ur-H3-0669": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H6-1254": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H1-0334": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": true,
+     "reason": "the cited units E13 and E12 conflict (subject_to) and no verified conflict block discloses it"
+    },
+    "hard1-import:sc-H2-0451": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H3-0761": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:ur-H2-0641": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H4-0998": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:ro-0576": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:ro-0312": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:sc-0028": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:sc-0134": {
+     "outcome": "VERIFIED",
+     "clean": false,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:sc-0314": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:sc-0577": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:ur-0109": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": true,
+     "reason": "C4: the quoted words are not in E14; C4: a qualification claim must first quote the words it rests on"
+    },
+    "v3gpu:sc-0334": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": true,
+     "reason": "C2: the quoted words are not in E9; C2: a rule claim must first quote the words it rests on"
+    }
+   },
+   "clean_lost": [],
+   "clean_gained": []
+  },
+  "base_master": {
+   "answers": 16,
+   "wall_s": 2058.7,
+   "answers_per_hour": 28.0,
+   "speedup": 1.0,
+   "tokens_written": 16957,
+   "tokens_per_hour": 29652,
+   "read_tok_s": 464.0,
+   "write_tok_s": 11.24,
+   "median_seconds": 135.60000000000002,
+   "gpu_loaded": [
+    "0, 10133 MiB, 15360 MiB",
+    "1, 10801 MiB, 15360 MiB"
+   ],
+   "identical_to_base": 16,
+   "cut_off": 0,
+   "verified": 12,
+   "clean": 11,
+   "claims": 85,
+   "grades": {
+    "hard1-import:sc-H1-0040": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": true,
+     "reason": "C4: the quoted words are not in E26; C4: a qualification claim must first quote the words it rests on"
+    },
+    "hard1-import:ur-H3-0669": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H6-1254": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H1-0334": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": true,
+     "reason": "the cited units E13 and E12 conflict (subject_to) and no verified conflict block discloses it"
+    },
+    "hard1-import:sc-H2-0451": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H3-0761": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:ur-H2-0641": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H4-0998": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:ro-0576": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:ro-0312": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:sc-0028": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:sc-0134": {
+     "outcome": "VERIFIED",
+     "clean": false,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:sc-0314": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:sc-0577": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:ur-0109": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": true,
+     "reason": "C4: the quoted words are not in E14; C4: a qualification claim must first quote the words it rests on"
+    },
+    "v3gpu:sc-0334": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": true,
+     "reason": "C2: the quoted words are not in E9; C2: a rule claim must first quote the words it rests on"
+    }
+   },
+   "clean_lost": [],
+   "clean_gained": []
+  },
+  "ubatch2048": {
+   "answers": 16,
+   "wall_s": 2222.7,
+   "answers_per_hour": 25.9,
+   "speedup": 0.92,
+   "tokens_written": 17020,
+   "tokens_per_hour": 27566,
+   "read_tok_s": 354.0,
+   "write_tok_s": 11.24,
+   "median_seconds": 149.0,
+   "gpu_loaded": [
+    "0, 11275 MiB, 15360 MiB",
+    "1, 11673 MiB, 15360 MiB"
+   ],
+   "identical_to_base": 3,
+   "cut_off": 0,
+   "verified": 10,
+   "clean": 9,
+   "claims": 85,
+   "grades": {
+    "hard1-import:sc-H1-0040": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": true,
+     "reason": "C4: the quoted words are not in E26; C4: a qualification claim must first quote the words it rests on"
+    },
+    "hard1-import:ur-H3-0669": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H6-1254": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H1-0334": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": true,
+     "reason": "the cited units E13 and E12 conflict (subject_to) and no verified conflict block discloses it"
+    },
+    "hard1-import:sc-H2-0451": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H3-0761": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:ur-H2-0641": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H4-0998": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ro-0576": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ro-0312": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": false,
+     "reason": "no verified short_answer claim"
+    },
+    "v3gpu:sc-0028": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:sc-0134": {
+     "outcome": "VERIFIED",
+     "clean": false,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:sc-0314": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": false,
+     "reason": "the cited units E13 and E14 conflict (subject_to) and no verified conflict block discloses it"
+    },
+    "v3gpu:sc-0577": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:ur-0109": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C4: the quoted words are not in E14; C4: a conditional_application claim must first quote the words it rests on"
+    },
+    "v3gpu:sc-0334": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C2: the quoted words are not in E9; C2: a rule claim must first quote the words it rests on"
+    }
+   },
+   "clean_lost": [
+    "v3gpu:ro-0312",
+    "v3gpu:sc-0314"
+   ],
+   "clean_gained": []
+  },
+  "row": {
+   "failed_to_start": true,
+   "why": [
+    "0.00.973.715 E llama_model_load: error loading model: device CUDA0 does not support split buffers",
+    "0.00.973.809 E llama_model_load_from_file_impl: failed to load model"
+   ]
+  },
+  "tensor": {
+   "answers": 16,
+   "wall_s": 1738.9,
+   "answers_per_hour": 33.2,
+   "speedup": 1.18,
+   "tokens_written": 16308,
+   "tokens_per_hour": 33762,
+   "read_tok_s": 450.0,
+   "write_tok_s": 13.98,
+   "median_seconds": 111.05000000000001,
+   "gpu_loaded": [
+    "0, 10397 MiB, 15360 MiB",
+    "1, 10397 MiB, 15360 MiB"
+   ],
+   "identical_to_base": 2,
+   "cut_off": 0,
+   "verified": 10,
+   "clean": 9,
+   "claims": 85,
+   "grades": {
+    "hard1-import:sc-H1-0040": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C4: the quoted words are not in E26; C4: a qualification claim must first quote the words it rests on"
+    },
+    "hard1-import:ur-H3-0669": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H6-1254": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H1-0334": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": true,
+     "reason": "the cited units E13 and E12 conflict (subject_to) and no verified conflict block discloses it"
+    },
+    "hard1-import:sc-H2-0451": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H3-0761": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:ur-H2-0641": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H4-0998": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ro-0576": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ro-0312": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": false,
+     "reason": "no verified short_answer claim"
+    },
+    "v3gpu:sc-0028": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:sc-0134": {
+     "outcome": "VERIFIED",
+     "clean": false,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:sc-0314": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": false,
+     "reason": "the cited units E13 and E14 conflict (subject_to) and no verified conflict block discloses it"
+    },
+    "v3gpu:sc-0577": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ur-0109": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C4: the quoted words are not in E14; C4: a qualification claim must first quote the words it rests on"
+    },
+    "v3gpu:sc-0334": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": true,
+     "reason": "C2: the quoted words are not in E9; C2: a rule claim must first quote the words it rests on"
+    }
+   },
+   "clean_lost": [
+    "v3gpu:ro-0312",
+    "v3gpu:sc-0314"
+   ],
+   "clean_gained": []
+  },
+  "np4": {
+   "answers": 16,
+   "wall_s": 1500.2,
+   "answers_per_hour": 38.4,
+   "speedup": 1.37,
+   "tokens_written": 17164,
+   "tokens_per_hour": 41188,
+   "read_tok_s": 377.0,
+   "write_tok_s": 3.35,
+   "median_seconds": 391.55,
+   "gpu_loaded": [
+    "0, 13439 MiB, 15360 MiB",
+    "1, 14089 MiB, 15360 MiB"
+   ],
+   "identical_to_base": 6,
+   "cut_off": 0,
+   "verified": 11,
+   "clean": 11,
+   "claims": 77,
+   "grades": {
+    "hard1-import:sc-H1-0334": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": true,
+     "reason": "the cited units E13 and E12 conflict (subject_to) and no verified conflict block discloses it"
+    },
+    "hard1-import:sc-H6-1254": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:ur-H3-0669": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H2-0451": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H1-0040": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C4: the quoted words are not in E26; C4: a qualification claim must first quote the words it rests on"
+    },
+    "hard1-import:ur-H2-0641": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H3-0761": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H4-0998": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ro-0576": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:sc-0134": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ro-0312": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:sc-0028": {
+     "outcome": "T0 FORBIDDEN_CONTENT",
+     "clean": false,
+     "same": false,
+     "reason": "C5: provision_reference: 'sub-section (1'"
+    },
+    "v3gpu:sc-0314": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:sc-0334": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C2: the quoted words are not in E9; C2: a rule claim must first quote the words it rests on"
+    },
+    "v3gpu:sc-0577": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ur-0109": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C4: the quoted words are not in E14; C4: a conditional_application claim must first quote the words it rests on"
+    }
+   },
+   "clean_lost": [
+    "v3gpu:sc-0028"
+   ],
+   "clean_gained": [
+    "v3gpu:sc-0134"
+   ]
+  },
+  "ngram_simple": {
+   "answers": 16,
+   "wall_s": 1839.8,
+   "answers_per_hour": 31.3,
+   "speedup": 1.12,
+   "tokens_written": 16795,
+   "tokens_per_hour": 32863,
+   "read_tok_s": 462.0,
+   "write_tok_s": 12.95,
+   "median_seconds": 120.5,
+   "gpu_loaded": [
+    "0, 10133 MiB, 15360 MiB",
+    "1, 10801 MiB, 15360 MiB"
+   ],
+   "identical_to_base": 5,
+   "cut_off": 0,
+   "verified": 10,
+   "clean": 9,
+   "claims": 79,
+   "grades": {
+    "hard1-import:sc-H1-0040": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C4: the quoted words are not in E26; C4: a conditional_application claim must first quote the words it rests on"
+    },
+    "hard1-import:ur-H3-0669": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H6-1254": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H1-0334": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": true,
+     "reason": "the cited units E13 and E12 conflict (subject_to) and no verified conflict block discloses it"
+    },
+    "hard1-import:sc-H2-0451": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H3-0761": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:ur-H2-0641": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H4-0998": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C5: the quoted words are not in E3; C5: a rule claim must first quote the words it rests on"
+    },
+    "v3gpu:ro-0576": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ro-0312": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": false,
+     "reason": "no verified short_answer claim"
+    },
+    "v3gpu:sc-0028": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:sc-0134": {
+     "outcome": "VERIFIED",
+     "clean": false,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:sc-0314": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:sc-0577": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:ur-0109": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C4: the quoted words are not in E14; C4: a qualification claim must first quote the words it rests on"
+    },
+    "v3gpu:sc-0334": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": true,
+     "reason": "C2: the quoted words are not in E9; C2: a rule claim must first quote the words it rests on"
+    }
+   },
+   "clean_lost": [
+    "hard1-import:sc-H4-0998",
+    "v3gpu:ro-0312"
+   ],
+   "clean_gained": []
+  },
+  "ngram_mod": {
+   "answers": 16,
+   "wall_s": 1907.0,
+   "answers_per_hour": 30.2,
+   "speedup": 1.08,
+   "tokens_written": 17152,
+   "tokens_per_hour": 32379,
+   "read_tok_s": 463.0,
+   "write_tok_s": 12.58,
+   "median_seconds": 127.6,
+   "gpu_loaded": [
+    "0, 10133 MiB, 15360 MiB",
+    "1, 10801 MiB, 15360 MiB"
+   ],
+   "identical_to_base": 4,
+   "cut_off": 0,
+   "verified": 12,
+   "clean": 12,
+   "claims": 87,
+   "grades": {
+    "hard1-import:sc-H1-0040": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C4: the quoted words are not in E26; C4: a qualification claim must first quote the words it rests on"
+    },
+    "hard1-import:ur-H3-0669": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H6-1254": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H1-0334": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": false,
+     "reason": "the cited units E13 and E12 conflict (subject_to) and no verified conflict block discloses it"
+    },
+    "hard1-import:sc-H2-0451": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H3-0761": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:ur-H2-0641": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H4-0998": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ro-0576": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ro-0312": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:sc-0028": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:sc-0134": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:sc-0314": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:sc-0577": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ur-0109": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C2: the quoted words are not in E14; C2: a rule claim must first quote the words it rests on; C3: the quoted words are not in E11; C3: a rule claim must first q"
+    },
+    "v3gpu:sc-0334": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": true,
+     "reason": "C2: the quoted words are not in E9; C2: a rule claim must first quote the words it rests on"
+    }
+   },
+   "clean_lost": [],
+   "clean_gained": [
+    "v3gpu:sc-0134"
+   ]
+  },
+  "mtp": {
+   "failed_to_start": true,
+   "why": [
+    "0.34.042.977 E common_speculative_init_result: failed to create MTP context",
+    "0.34.042.982 E srv    load_model: failed to create MTP context"
+   ]
+  },
+  "np4_ngram": {
+   "answers": 16,
+   "wall_s": 1450.6,
+   "answers_per_hour": 39.7,
+   "speedup": 1.42,
+   "tokens_written": 16784,
+   "tokens_per_hour": 41653,
+   "read_tok_s": 373.0,
+   "write_tok_s": 3.46,
+   "median_seconds": 372.29999999999995,
+   "gpu_loaded": [
+    "0, 13439 MiB, 15360 MiB",
+    "1, 14179 MiB, 15360 MiB"
+   ],
+   "identical_to_base": 3,
+   "cut_off": 0,
+   "verified": 10,
+   "clean": 9,
+   "claims": 77,
+   "grades": {
+    "hard1-import:sc-H1-0334": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": true,
+     "reason": "the cited units E13 and E12 conflict (subject_to) and no verified conflict block discloses it"
+    },
+    "hard1-import:sc-H6-1254": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H2-0451": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:ur-H3-0669": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H1-0040": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C4: the quoted words are not in E26; C4: a conditional_application claim must first quote the words it rests on"
+    },
+    "hard1-import:ur-H2-0641": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "hard1-import:sc-H3-0761": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "hard1-import:sc-H4-0998": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ro-0576": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:ro-0312": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": true,
+     "reason": ""
+    },
+    "v3gpu:sc-0134": {
+     "outcome": "VERIFIED",
+     "clean": false,
+     "same": false,
+     "reason": ""
+    },
+    "v3gpu:sc-0028": {
+     "outcome": "T0 FORBIDDEN_CONTENT",
+     "clean": false,
+     "same": false,
+     "reason": "C5: provision_reference: 'sub-section (1'"
+    },
+    "v3gpu:sc-0314": {
+     "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+     "clean": false,
+     "same": false,
+     "reason": "the cited units E13 and E14 conflict (subject_to) and no verified conflict block discloses it"
+    },
+    "v3gpu:ur-0109": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C4: the quoted words are not in E14; C4: a qualification claim must first quote the words it rests on"
+    },
+    "v3gpu:sc-0334": {
+     "outcome": "T0 SUPPORT_INVALID",
+     "clean": false,
+     "same": false,
+     "reason": "C2: the quoted words are not in E9; C2: a rule claim must first quote the words it rests on"
+    },
+    "v3gpu:sc-0577": {
+     "outcome": "VERIFIED",
+     "clean": true,
+     "same": false,
+     "reason": ""
+    }
+   },
+   "clean_lost": [
+    "v3gpu:sc-0028",
+    "v3gpu:sc-0314"
+   ],
+   "clean_gained": []
+  }
+ }
+}

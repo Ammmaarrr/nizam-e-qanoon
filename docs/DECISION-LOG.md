@@ -1172,6 +1172,38 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-254 · 2026-12-03 · The speed test read: at best 1.4x, and not word for word the same; the answer count is 22,662, not 13,000
+Area: fine-tuning data generation (D-252, D-253; owner: no trimming, no loss of quality) · Status: measured; no configuration adopted
+- **Result** (16 untrimmed prompts, one greedy reply each, 2x T4, llama.cpp; `evals/results/speed-d252-2026-12-03.json`,
+  `tools/kaggle/speed_grade.py`; pinned build f6d944f6, master ee467158):
+
+  | configuration | answers/h | speed | identical replies | verified | clean | memory per card |
+  |---|---|---|---|---|---|---|
+  | base_pinned (today) | 28.1 | 1.00 | 16 of 16 | 12 | 11 | 10.1 / 10.8 GB of 15.4 |
+  | base_master | 28.0 | 1.00 | 16 | 12 | 11 | same |
+  | ubatch2048 | 25.9 | 0.92 | 3 | 10 | 9 | |
+  | tensor split | 33.2 | 1.18 | 2 | 10 | 9 | 10.4 / 10.4 GB |
+  | ngram_simple | 31.3 | 1.12 | 5 | 10 | 9 | |
+  | ngram_mod | 30.2 | 1.08 | 4 | 12 | 12 | |
+  | np4 (four at once) | 38.4 | 1.37 | 6 | 11 | 11 | 13.4 / 14.1 GB |
+  | np4 + ngram_simple | 39.7 | 1.42 | 3 | 10 | 9 | 13.4 / 14.2 GB |
+  | row split | did not start ("device CUDA0 does not support split buffers") | | | | | |
+  | mtp | did not start (the GGUF holds no MTP layers) | | | | | |
+- **Two statements of mine were wrong.** The 4-10x estimate given before the test: the best measured is 1.42x. And D-252's
+  "lossless by design": everything that changes batching, the split or the drafting changed most greedy replies (only the
+  newer build alone kept all 16), because floating-point order moves close choices. Same weights, different text.
+- **What the grades can and cannot say.** 16 prompts cannot separate 9 clean from 11; a two-case difference is noise here,
+  and so is np4's one lost, one gained. There is no evidence np4 hurts, and no proof that it does not.
+- **Speculation helps little:** ngram_simple's drafts were accepted about 21-24% of the time in the last requests logged.
+- **The workload recounted** from the landed sets' difficulty tiers (easy 1, medium 2, hard 4): 8,070 prompts, of them
+  4,366 hard, make 22,662 answers, about 540 session-hours at pilot3's 117 s / 69 s; a flat 2 makes 16,140 and about
+  420 hours. The plan's ~13,000 and ~380 hours assumed fewer hard prompts. np4 would bring 540 to about 395 hours if its
+  gain also held for repeated tries of one prompt, which this test did not measure.
+- **Open, for the owner:** whether to spend a larger comparison (about 100 prompts) on np4 before using it, and whether to
+  cut the number of answers (a cap on the hard families, or a flat 2) or rent.
+- **Accounts:** the owner has not yet confirmed that the holders of accounts 5 and 6 agreed; no further job runs on either
+  until then.
+
 ### D-253 · 2026-12-03 · The GPU rebuild landed: 8,070 prompts; two corrections; a freshness pass before the export
 Area: fine-tuning data (D-236, D-239, D-248) · Status: standing; the freshness pass waits for the corpus to be still
 - **Landed** (all policy /7, every question id in one set only; `rb_finish.sh`, 05:08):
