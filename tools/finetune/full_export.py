@@ -85,6 +85,7 @@ def main() -> int:
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--garbled", type=Path, default=ROOT / "docs/text-quality/garble-units.csv")
     ap.add_argument("--hard-cap", type=int, default=3000, help="hard prompts generated at most (owner, D-257)")
+    ap.add_argument("--last", nargs="*", default=[], help="directory names whose prompts go into the last chunks")
     ap.add_argument("--allow-unscored", action="store_true", help="export although the garble scores are missing")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
@@ -133,9 +134,10 @@ def main() -> int:
         stats[f"{i['source']}:{i['tier']}"] += 1
     hard_by = collections.Counter(i["stratum"] for i in rows if i["tier"] == "hard")
     rows = [(i["row"], i["tier"], i["source"]) for i in rows]
-    # hard prompts first in every chunk's order is not needed; spread tiers evenly across chunks instead, so each
-    # session's yield is typical and an early stop loses no stratum
-    rows.sort(key=lambda x: (x[0]["qid"]))
+    # a fixed shuffle (a hash of the qid), so every chunk holds every kind of question: each session's yield is typical
+    # and an early stop loses no stratum (ordering by qid put one kind in each chunk). The sets named in --last follow
+    # in the last chunks: they can still be dropped when the first chunks have been read
+    rows.sort(key=lambda x: (x[2] in a.last, hashlib.sha256(x[0]["qid"].encode()).hexdigest()))
     chunks, cur, cur_s = [], [], 0.0
     for row, t, src in rows:
         est = FIRST_S + MORE_S * (row["k"] - 1)

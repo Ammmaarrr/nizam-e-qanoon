@@ -1204,6 +1204,26 @@ Area: fine-tuning data generation (D-251, D-254, D-258) · Status: test running
   verified each within 3 of base, and at least 20 answers an hour. Otherwise the TPU writes no training answers.
 - Where: tools/kaggle/tpu_writer_kernel.py, tools/finetune/chains/tpu_writer.sh, docs/FINETUNE-PLAN.md (the corrected note).
 
+### D-259 · 2026-12-03 · The clean-up pass over every training set: 8,807 prompts, none on a replaced unit; the first full export, 14,178 answers
+Area: fine-tuning data (D-253, D-257, D-261) · Status: standing; generation started 3 Dec
+- **The pass** (`tools/finetune/chains/fresh_pass.sh`, 17:35–21:08): on a still corpus (its chunk fingerprint checked between
+  steps), every set's slates were rebuilt, the 3,590 question and passage pairs no earlier run had scored were scored in one
+  NF4 job on Kaggle, and every import was run again through the real `retrieve()`. The old sets are kept.
+- **Result:** 8,807 prompts (template 2,817, law words 646, the 800 new definition questions 715, situations 591 and 1,047,
+  hard 2,991). 42,208 cited units, all released today (169 prompts of the old sets cited a replaced one); no qid in two sets.
+- **Refused, and dropped, not patched:** 148, 73, 85, 7, 34 and 258 in that order, most of them by the gate
+  (INSUFFICIENT_EVIDENCE) or because the law or the named section was not among what search returned. 128 hard prompts
+  fell because a section they must see was not retrieved.
+- **Known limit:** five situations that today's gloss would change keep the vectors they were encoded with.
+- **The export** (`/mnt/e/nizam-data/finetune/full1`): policy /7; the misread-text list regenerated on today's corpus
+  (12,345 provisions); 36 prompts built on a misread section left out; 305 of held-out laws kept for choosing the
+  checkpoint; hard prompts capped at 3,000 (1,377 left out, listed). **7,089 prompts, two answers each, 14,178 answers, 22
+  chunks, about 219 GPU hours** at D-261's measured speed.
+- **Order:** the export sorted by qid, which put one kind of question in each chunk. It now uses a fixed shuffle, and
+  `--last` puts the 800 new questions in the last chunks: the first two chunks hold 68 of the older law-word questions, and
+  if the untrained writer already keeps the law's terms on them, the new ones can be dropped before they are generated.
+- Where: tools/finetune/chains/{fresh_pass,gen_chain}.sh, tools/finetune/full_export.py.
+
 ### D-258 · 2026-12-03 · np4 is tested on 100 prompts under a rule written first
 Area: fine-tuning data generation (D-252, D-254, D-257; owner: no loss of quality or accuracy) · Status: test running
 - **Question:** may training answers be generated four at once (llama-server `-np 4`)? On 16 prompts it was 1.37x faster; 6
