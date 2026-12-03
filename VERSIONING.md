@@ -8,7 +8,8 @@ This repository uses semantic versions: `MAJOR.MINOR.PATCH`.
 | `v0.2.0`, `v0.3.0` | Never cut | Intentionally absent; never backfill tags |
 | `v0.4.0` to `v0.9.0` | Recorded historical releases | Existing local tags |
 | `v0.10.0` to `v0.14.2` | Development candidates | Historical changelog entries, not releases |
-| `v0.14.3-candidate` | Current legal-review packet snapshot | Pre-release tag; external legal sign-off remains pending |
+| `v0.14.3-candidate` | Earlier packet snapshot (`1.0.2-draft-review`) | Pre-release tag; superseded |
+| `v0.14.4-candidate` | Current packet snapshot (`1.0.3-draft-review`), AI-drafted corrections | Pre-release tag; external legal sign-off remains pending |
 
 ## Rules
 

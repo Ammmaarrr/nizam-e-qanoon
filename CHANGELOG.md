@@ -6,6 +6,19 @@ To cut a release: update this file, commit, then `git tag -a vX.Y.Z -m "..." <co
 
 ## Unreleased
 
+### 0.14.4-candidate — AI-drafted legal corrections (not reviewed by a lawyer)
+
+- Packet and appellate decision rule bumped to `1.0.3-draft-review`; sign-off
+  remains PENDING.
+- The State no longer relies on the knife, which has no blood match to the
+  deceased (*Naveed Asghar*, para 30). The agreed record now says Sana Tariq was
+  confronted with her section 161 statement (a new fictional fact).
+- Corrected the section 162, Article 122 and pinpoint wording; added a counsel
+  guard for the knife and candidate set `v0.12` (17 cases).
+- Fixed off-topic retrieval: a word shared only with the case overview no longer
+  marks a witness question on-topic. 317 service tests pass; Unity, Flutter and
+  a live hearing were not run.
+
 ### 0.14.3-candidate — refreshed legal-review packet
 
 - Bumped the live Ahmed packet and its appellate decision rule to
