@@ -13,11 +13,11 @@ What it does, each step skipped when already done:
   - unpacks the kit: the code at <drive>:\Nizam_e_Qanoon, the database copy under <drive>:\nizam-data;
   - installs Docker Engine and Python tooling inside Ubuntu;
   - starts Postgres, restores the exact database copy, checks it matches the sender's record counts,
-    runs the 41-criterion corpus audit, and starts the library API.
+    runs the corpus audit, and starts the library API.
 
 Options (all optional):
   -Zip <path>        the kit zip, if it is not next to this file
-  -Root <D:\>        the drive or folder to install into (default: E:\, else D:\, else C:\, needing 20 GB free)
+  -Root <D:\>        the drive or folder to install into (default: E:\, else D:\, else C:\, needing 35 GB free)
   -Distro <name>     use an existing WSL distribution instead of Ubuntu-24.04 (must be Ubuntu 24.04)
   -DistroFile <f>    install Ubuntu from a local .wsl file instead of downloading it
   -SkipUserEnv       do not record the distribution name in the user environment
@@ -35,7 +35,7 @@ param(
 $ErrorActionPreference = 'Continue'
 $env:WSL_UTF8 = '1'          # wsl.exe's own messages in UTF-8, not UTF-16
 $Here = $PSScriptRoot
-$NeedGB = 20
+$NeedGB = 35        # the cluster is about 16 GB on disk (3 Dec 2026), the two copies stay beside it
 
 function Say([string]$m) { Write-Host ''; Write-Host "== $m" -ForegroundColor Cyan }
 function Note([string]$m) { Write-Host "   $m" }
@@ -181,7 +181,7 @@ PY
     say "restoring the exact copy $phys"
     vol=$(docker inspect nizam-postgres --format '{{range .Mounts}}{{if eq .Destination "/var/lib/postgresql/data"}}{{.Name}}{{end}}{{end}}')
     if ! NIZAM_RESTORE_CONFIRM="$vol" ./nz restore --physical "exports/$phys"; then
-      echo "  the exact copy could not be used here (reason above); restoring the dump $dump instead (about 6 minutes)"
+      echo "  the exact copy could not be used here (reason above); restoring the dump $dump instead (an hour or more: the vector indexes are rebuilt)"
       NIZAM_RESTORE_CONFIRM="$POSTGRES_DB" ./nz restore "exports/$dump/$dump.dump" \
         || die "both restores failed; send the output above to the sender"
     fi
@@ -191,7 +191,7 @@ PY
   ./nz up >/tmp/nz-up.log 2>&1 || { tail -30 /tmp/nz-up.log; die "./nz up failed"; }
   ./nz api status || ./nz api restart
 
-  say "corpus audit (41 criteria)"
+  say "corpus audit (every criterion; about 15 minutes)"
   ./nz audit >/tmp/nz-audit.log 2>&1 || true
   pass=$(grep -cw PASS /tmp/nz-audit.log || true); fail=$(grep -cw FAIL /tmp/nz-audit.log || true)
   echo "  $pass PASS, $fail FAIL"

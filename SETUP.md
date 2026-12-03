@@ -32,7 +32,7 @@ note). Only the person rebuilding the corpus needs the PDFs.
 ## Prerequisites (both paths)
 
 - **Windows 11**, virtualisation enabled in BIOS
-- **~20 GB free** on a drive that is not `C:` if you can manage it (this guide
+- **~50 GB free** on a drive that is not `C:` if you can manage it (this guide
   uses `E:`)
 - **16 GB RAM** is comfortable; 8 GB works for client-side work
 
@@ -184,7 +184,7 @@ before touching anything. It then stops Postgres and pgAdmin, swaps in the copy,
 starts them, and sets the login password back to the one in *your*
 `infra/.env` (the copy carries the sender's). Last, it compares the signature.
 
-Either way, `./nz audit` afterwards should report all 41 criteria passing.
+Either way, `./nz audit` afterwards should report every criterion passing (59 on 3 Dec 2026).
 
 Done. You have the corpus without parsing a single PDF. The source PDFs (23 GB
 under `E:\nizam-data\raw`) are only needed for re-extraction and for the page

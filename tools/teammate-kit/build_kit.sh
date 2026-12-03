@@ -52,7 +52,7 @@ PY
 cat > "$WORK/README.txt" <<EOF
 Nizam-e-Qanoon teammate kit, built $(date -u '+%d %b %Y'), commit ${COMMIT:0:12}.
 
-On the new laptop (Windows 10/11, 20 GB free on one drive, internet for the Ubuntu, Docker and Python downloads):
+On the new laptop (Windows 10/11, 35 GB free on one drive, plus the size of this zip, internet for the Ubuntu, Docker and Python downloads):
   1. Put SETUP-NIZAM.ps1 and this zip in the same folder. Do not unzip it.
   2. Open PowerShell in that folder (normal, not administrator) and run:
        powershell -ExecutionPolicy Bypass -File .\SETUP-NIZAM.ps1
@@ -69,13 +69,25 @@ entries = [(f"{work}/SETUP-NIZAM.ps1", "SETUP-NIZAM.ps1"), (f"{work}/README.txt"
            (f"{work}/kit.json", "payload/kit.json"), (f"{work}/repo.bundle", "payload/repo.bundle"),
            (obs, "payload/observations.csv")]
 for name in (phys, dump):
-    for f in sorted(os.listdir(f"{ex}/{name}")):
-        entries.append((f"{ex}/{name}/{f}", f"payload/exports/{name}/{f}"))
+    # every file, also inside encoder*/ and reranker*/ (D-262: a flat listing packed those folders empty)
+    root = f"{ex}/{name}"
+    for d, dirs, files in os.walk(root):
+        dirs.sort()
+        for f in sorted(files):
+            rel = os.path.relpath(f"{d}/{f}", root).replace(os.sep, "/")
+            entries.append((f"{d}/{f}", f"payload/exports/{name}/{rel}"))
 tmp = zpath + ".part"
 with zipfile.ZipFile(tmp, "w", zipfile.ZIP_STORED, allowZip64=True) as z:
     for src, arc in entries:
         z.write(src, arc)
 with zipfile.ZipFile(tmp) as z:
+    packed = {i.filename: i.file_size for i in z.infolist()}
+    short = [arc for src, arc in entries if packed.get(arc) != os.path.getsize(src)]
+    if short: sys.exit(f"build_kit: not packed whole: {short[:5]}")
+    for name in (phys, dump):        # the models the restore needs travel with both copies
+        for need in ("encoder/model.onnx", "reranker/model.onnx"):
+            if os.path.exists(f"{ex}/{name}/{need.split('/')[0]}") and f"payload/exports/{name}/{need}" not in packed:
+                sys.exit(f"build_kit: {name}/{need} is missing from the zip")
     bad = z.testzip()
     if bad: sys.exit(f"build_kit: CRC check failed on {bad}")
     print(f"  {len(z.infolist())} entries, CRC checked")

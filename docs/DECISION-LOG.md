@@ -1172,6 +1172,21 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-262 · 2026-12-03 · The transfer kit carries the models again; its space check follows the real database; the database read healthy
+Area: process/deploy (extends D-087; D-098, D-099, D-101) · Status: standing
+- **Fixed in `build_kit.sh`:** it listed only the files at the top of each export. The query encoder, its GPU bundle and the
+  rerankers have lived in folders since 19–20 Nov, so a kit built after that would have carried them empty, and the new
+  laptop could have served lexical search only. It now walks the folders, checks every file's size inside the zip, and refuses
+  a zip whose encoder or reranker is missing. No kit was built between, so no teammate received a faulty one.
+- **Fixed in `SETUP-NIZAM.ps1`:** it asked for 20 GB free, from a 5 GB database. The cluster is about 16 GB now and the two
+  copies stay beside it: 35 GB plus the size of the zip. The audit's count is no longer written into it.
+- **Parser:** the repair lane's change to `nizam/corpus/segment.py`, on which laws 8955 and 7156 stand, was uncommitted. The
+  kit ships committed code only, so it was reviewed, tested with the whole suite, and committed on its own.
+- **Database, read 3 Dec 21:17–21:23** (`/mnt/e/nizam-data/status-2026-12-03/`): audit 59 of 59; 10,809 released laws; 740
+  indexes, none invalid; no unchecked constraint; all 1,160,408 law chunks and 770,840 judgment chunks with their vectors;
+  every source file read, no page gap. 15 GB. Five tables held 7–11% dead rows from the repairs and are vacuumed before the export.
+- Where: tools/teammate-kit/{build_kit.sh, SETUP-NIZAM.ps1}, SETUP.md.
+
 ### D-261 · 2026-12-03 · The np4 check passed its rule: training answers are generated four at once
 Area: fine-tuning data generation (D-254, D-257, D-258) · Status: standing
 - **Result** (`evals/results/np4-check-2026-12-03.json`; 100 prompts, one citing a replaced unit dropped from both arms):
