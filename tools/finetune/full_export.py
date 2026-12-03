@@ -11,8 +11,9 @@ FINETUNE-PLAN §3.4; D-227 (every packet, after the prompt is final). For each D
   - at most --hard-cap hard prompts (owner: 3,000, D-257), see cap_hard(); the ones left out are listed in
     OUT/over-cap.jsonl, so the cap can be raised without building anything again;
   - prompts are packed into chunks whose estimated time fits one Kaggle session (12 h; --session-s leaves room for
-    the build and the model download). Estimate: 120 s for a prompt's first reply (pilot3 uncached median 117 s),
-    70 s for each further one (its prompt is cached: 69 s).
+    the build and the model download). The writer answers four prompts at once (D-258's rule passed, D-261). Estimate,
+    of the session's time: 70 s for a prompt's first reply and 41 s for each further one (np4 check, 3 Dec: 51.6
+    answers an hour at one reply each, 65.0 at two; one at a time it was 33.8 and 38.9).
 OUT/chunk-NN/{prompts.jsonl, config.json} are private Kaggle datasets for gen_smoke_kernel.py, one per session; OUT/
 manifest.json has the policy, counts by tier and source, the chunks and their estimated hours.
   - a prompt whose packet holds a MISREAD provision (tools/text_quality.py, docs/text-quality/garble-units.csv: its
@@ -40,7 +41,8 @@ from nizam.generation.providers.openai_compat import inline_refs  # noqa: E402
 from tools.finetune.difficulty import CANDIDATES, WEIGHTS, features, tier  # noqa: E402
 from tools.finetune.trim_examples import held_out  # noqa: E402
 
-FIRST_S, MORE_S = 120, 70
+FIRST_S, MORE_S = 70, 41
+PARALLEL, LLAMA_CPP = 4, "ee4671584cbb7da8a281e7ee846c61083fb63f58"     # what the np4 check served, and nothing else
 
 
 def cap_hard(items: list[dict], cap: int) -> tuple[list[dict], list[dict]]:
@@ -150,7 +152,8 @@ def main() -> int:
         with open(c / "prompts.jsonl", "w", encoding="utf-8") as f:
             for r in rs:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
-        (c / "config.json").write_text(json.dumps(dict(k=1, temperature=a.temperature, time_budget_s=a.session_s)))
+        (c / "config.json").write_text(json.dumps(dict(k=1, temperature=a.temperature, time_budget_s=a.session_s,
+                                                     parallel=PARALLEL, llama_cpp=LLAMA_CPP)))
     rev = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     total_s = sum(e for _, e in chunks)
     manifest = dict(policy=POLICY_VERSION, revision=rev, hard_cap=a.hard_cap, hard_by_stratum=dict(sorted(hard_by.items())),

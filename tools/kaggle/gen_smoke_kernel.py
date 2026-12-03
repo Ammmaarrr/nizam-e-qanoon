@@ -8,10 +8,12 @@
 #      response_format, temperature 0, chat_template_kwargs {enable_thinking: false}; no tools;
 #   4. write out/results.json: per prompt the raw reply, finish reason, token counts, seconds, tokens/s; the served
 #      model id, peak GPU memory, the llama.cpp commit. Grading is done locally, through the real T0, renderer and T1.
+import concurrent.futures as cf
 import glob
 import json
 import os
 import subprocess
+import threading
 import time
 import traceback
 import urllib.request
@@ -65,7 +67,7 @@ LLAMA_CPP = "f6d944f6d5d3fd08e21414811d592a68d1f2c558"   # run 2 built this comm
 
 def build():
     r = sh("git clone https://github.com/ggml-org/llama.cpp /kaggle/tmp/llama.cpp && "
-           f"git -C /kaggle/tmp/llama.cpp checkout -q {LLAMA_CPP}")
+           f"git -C /kaggle/tmp/llama.cpp checkout -q {CFG.get('llama_cpp') or LLAMA_CPP}")
     assert r.returncode == 0, r.stderr[-2000:]
     res["llama_cpp_commit"] = sh("git -C /kaggle/tmp/llama.cpp rev-parse HEAD").stdout.strip()
     say(sh("which nvcc; nvcc --version | tail -n 2; ls /usr/local/cuda/lib64/stubs 2>&1 | head").stdout)
@@ -109,8 +111,9 @@ def stop(proc):
 def serve(path, m):
     PORT["n"] += 1                                         # a fresh port per model: nothing stale can answer
     port = PORT["n"]
+    n_par = int(CFG.get("parallel", 1))                    # D-261: each slot keeps the whole context, nothing is trimmed
     base = (f"exec /kaggle/tmp/llama.cpp/build/bin/llama-server -m {path} --alias {m['alias']} -ngl 999 "
-            f"--split-mode layer -c {m['ctx']} -np 1 --host 127.0.0.1 --port {port} --jinja {m.get('flags') or ''}")
+            f"--split-mode layer -c {m['ctx'] * n_par} -np {n_par} --host 127.0.0.1 --port {port} --jinja {m.get('flags') or ''}")
     for extra in (" --chat-template-kwargs '{\"enable_thinking\": false}'", ""):
         proc = subprocess.Popen(base + extra, shell=True, stdout=open(OUT + "/server.log", "a"),
                                 stderr=subprocess.STDOUT, start_new_session=True)
@@ -176,46 +179,65 @@ def run_prompts(m, cfg):
     res.setdefault("replies", [])
     start = time.time()
     cands = open(os.path.join(OUT, "candidates.jsonl"), "a", encoding="utf-8")
-    for p in prompts:
-        if time.time() - start > budget:
-            res["stopped"] = f"time budget reached after {len({r['request_id'] for r in res['replies']})} prompts"
-            say(res["stopped"])
-            break
-        for j in range(int(p.get("k") or k)):          # D-233: a prompt may carry its own count (difficulty tier)
-            body = {"model": m["alias"], "messages": as_messages(p["messages"], m.get("merge_system")),
-                    "max_tokens": 2000,
-                    "temperature": 0.0 if j == 0 else temp, "seed": j,
-                    "chat_template_kwargs": {"enable_thinking": False}}
-            # "grammar": false (legalcmp4: SaulLM-54B's GGUF could not build the schema's grammar, every request 400):
-            # the schema stays in the system prompt, unenforced; the reply is graded by the same checks
-            if m.get("grammar", True):
-                body["response_format"] = {"type": "json_schema",
-                                           "json_schema": {"name": "draft", "schema": p["json_schema"], "strict": True}}
-            t = time.time()
-            try:
-                d = post(body, port=m.get("port"))
-                if d.get("model") not in (None, m["alias"]):   # a reply from another model is never recorded as this one's
-                    raise RuntimeError(f"reply from {d.get('model')}, not {m['alias']}")
-                ch = d["choices"][0]
-                usage = d.get("usage") or {}
-                secs = round(time.time() - t, 1)
-                row = dict(request_id=p["request_id"], k=j, alias=m["alias"], seconds=secs, finish=ch.get("finish_reason"),
-                           model=d.get("model"), usage=usage, timings=d.get("timings"),
-                           text=(ch.get("message") or {}).get("content") or "",
-                           reasoning=(ch.get("message") or {}).get("reasoning_content"))
-                say(m["alias"], p["request_id"], j, secs, "s", usage, ch.get("finish_reason"))
-            except Exception as e:                                 # noqa: BLE001
-                row = dict(request_id=p["request_id"], k=j, alias=m["alias"], error=repr(e), seconds=round(time.time() - t, 1),
-                           text="", finish=None)
-                say(p["request_id"], j, "ERROR", repr(e))
+    lock = threading.Lock()
+
+    def ask(p, j):
+        body = {"model": m["alias"], "messages": as_messages(p["messages"], m.get("merge_system")),
+                "max_tokens": 2000,
+                "temperature": 0.0 if j == 0 else temp, "seed": j,
+                "chat_template_kwargs": {"enable_thinking": False}}
+        # "grammar": false (legalcmp4: SaulLM-54B's GGUF could not build the schema's grammar, every request 400):
+        # the schema stays in the system prompt, unenforced; the reply is graded by the same checks
+        if m.get("grammar", True):
+            body["response_format"] = {"type": "json_schema",
+                                       "json_schema": {"name": "draft", "schema": p["json_schema"], "strict": True}}
+        t = time.time()
+        try:
+            d = post(body, port=m.get("port"))
+            if d.get("model") not in (None, m["alias"]):   # a reply from another model is never recorded as this one's
+                raise RuntimeError(f"reply from {d.get('model')}, not {m['alias']}")
+            ch = d["choices"][0]
+            usage = d.get("usage") or {}
+            secs = round(time.time() - t, 1)
+            row = dict(request_id=p["request_id"], k=j, alias=m["alias"], seconds=secs, finish=ch.get("finish_reason"),
+                       model=d.get("model"), usage=usage, timings=d.get("timings"),
+                       text=(ch.get("message") or {}).get("content") or "",
+                       reasoning=(ch.get("message") or {}).get("reasoning_content"))
+            say(m["alias"], p["request_id"], j, secs, "s", usage, ch.get("finish_reason"))
+        except Exception as e:                                 # noqa: BLE001
+            row = dict(request_id=p["request_id"], k=j, alias=m["alias"], error=repr(e), seconds=round(time.time() - t, 1),
+                       text="", finish=None)
+            say(p["request_id"], j, "ERROR", repr(e))
+        with lock:
             res["replies"].append(row)
             # the format tools/finetune/select_examples.py reads (as generate_candidates.py writes it)
             cands.write(json.dumps(dict(qid=p.get("qid", p["request_id"]), k=j, text=row["text"],
                                         finish=row["finish"], model=row.get("model"), usage=row.get("usage") or {},
                                         failure=row.get("error"), seconds=row["seconds"]), ensure_ascii=False) + "\n")
             cands.flush()
-        res["gpu_after"] = gpu_mem()
-        save()
+
+    late = []
+
+    def one(p):
+        """all replies of one prompt, in order, on one worker: the second reply reuses the first one's cached prompt"""
+        if time.time() - start > budget:
+            late.append(p["request_id"])
+            return
+        for j in range(int(p.get("k") or k)):          # D-233: a prompt may carry its own count (difficulty tier)
+            ask(p, j)
+        with lock:
+            save()
+
+    # config "parallel" (D-258, D-261): that many prompts at once, one per server slot; 1 = one at a time, as before
+    with cf.ThreadPoolExecutor(max_workers=int(CFG.get("parallel", 1))) as ex:
+        for f in [ex.submit(one, p) for p in prompts]:
+            f.result()
+    if late:
+        res["stopped"], res["not_started"] = f"time budget reached: {len(late)} prompts not started", late
+        say(res["stopped"])
+    res["wall_s"] = round(time.time() - start, 1)
+    res["gpu_after"] = gpu_mem()
+    save()
 
 
 res["gpus"] = gpu_mem()

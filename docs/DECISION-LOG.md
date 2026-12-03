@@ -37,6 +37,23 @@ Dates are the day the decision was recorded in the repository. "Owner" means the
 The architecture decision records are in `docs/01-master-architecture.html` (ADR index). They are summarised here so
 the log starts complete; the full reasoning stays in doc 01.
 
+### D-261 · 2026-12-03 · The np4 check passed its rule: training answers are generated four at once
+Area: fine-tuning data generation (D-254, D-257, D-258) · Status: standing
+- **Result** (`evals/results/np4-check-2026-12-03.json`; 100 prompts, one citing a replaced unit dropped from both arms):
+  every np4 request replied; verified 75 one at a time, 73 at four; clean 71 and 68. The rule allowed a drop of 3 on
+  each, so it passes, **on clean exactly at its limit**.
+- **What was lost:** three clean replies, none gained. The two arms wrote 46 of 99 replies word for word the same. The three
+  took another wording part way and the checks refused each: a claim naming "Chapter V", a quote located in no such words,
+  a conflict left undisclosed. Three against none is also what chance gives one time in four, so this neither shows a real
+  loss nor rules out a small one.
+- **What it can cost:** a refused reply never becomes an example, so four at once can lower the yield by a few prompts in a
+  hundred, not let a worse answer into training. This is generation of training answers only: it says nothing about serving.
+- **Speed:** 51.6 answers an hour against 33.8 (1.53x); with two replies a prompt 65.0 against 38.9 (1.67x, 24 prompts).
+- **Built:** `gen_smoke_kernel.py` takes `parallel` and `llama_cpp` from config.json (a worker per slot, each slot keeping the
+  whole 32,768 tokens, a prompt's two replies in order on one worker, the prompts not started in time listed). The export
+  sets four and the tested commit ee467158, and estimates 70 s and 41 s of session time for a first and a further reply.
+- Where: tools/kaggle/gen_smoke_kernel.py, tools/finetune/full_export.py, tools/kaggle/np4_grade.py.
+
 ### D-001 · 2026-08-28 · Seven layers and five invariants
 Area: architecture · Status: standing
 - Decision: Seven layers (L1 corpus to L7 clients), each calling only the layer below it plus the shared inference

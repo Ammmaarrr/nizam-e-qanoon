@@ -1,0 +1,1266 @@
+{
+ "base": {
+  "verified": 75,
+  "clean": 71,
+  "claims": 465
+ },
+ "np4": {
+  "verified": 73,
+  "clean": 68,
+  "claims": 450
+ },
+ "identical": 46,
+ "clean_lost": [
+  "v1gpu:tq-02752",
+  "hard1-import:ro-H3-0881",
+  "hard1-import:ur-H1-0114"
+ ],
+ "clean_gained": [],
+ "hours": {
+  "base": {
+   "replies": 100,
+   "ok": 100,
+   "wall_s": 10641.9,
+   "per_hour": 33.8,
+   "tokens": 89239,
+   "error": ""
+  },
+  "np4": {
+   "replies": 100,
+   "ok": 100,
+   "wall_s": 6974.7,
+   "per_hour": 51.6,
+   "tokens": 87623,
+   "error": ""
+  },
+  "base_k2": {
+   "replies": 48,
+   "ok": 48,
+   "wall_s": 4443.1,
+   "per_hour": 38.9,
+   "tokens": 43370,
+   "error": ""
+  },
+  "np4_k2": {
+   "replies": 48,
+   "ok": 48,
+   "wall_s": 2659.6,
+   "per_hour": 65.0,
+   "tokens": 42982,
+   "error": ""
+  }
+ },
+ "dropped_stale": [
+  "lw1gpu:lw-00625"
+ ],
+ "np4_errors": 0,
+ "verdict": {
+  "prompts": 99,
+  "checks": {
+   "every_request_replied": true,
+   "clean": true,
+   "verified": true
+  },
+  "adopt": true
+ },
+ "builds": {
+  "fixed": {
+   "commit": "ee4671584cbb7da8a281e7ee846c61083fb63f58",
+   "exe": "/kaggle/tmp/llama-fixed/build/bin/llama-server"
+  }
+ },
+ "grades": {
+  "base": {
+   "v1gpu:tq-02553": {
+    "outcome": "T0 FORBIDDEN_CONTENT",
+    "clean": false,
+    "verified": false,
+    "reason": "C1: provision_reference: 'Section 9'"
+   },
+   "hard1-import:ro-H4-0997": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H4-0979": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01490": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00631": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E4 and E5 conflict (subject_to) and no verified conflict block discloses it"
+   },
+   "hard1-import:ur-H1-0079": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C2: the quoted words are not in E21; C3: the quoted words are not in E22; C3: a rule claim must first quote the words it rests on; C7: the quoted words are not "
+   },
+   "hard1-import:sc-H3-0802": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02684": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H2-0538": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02015": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H1-0017": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E4 and E3 conflict (subject_to) and no verified conflict block discloses it; the cited units E5 and E3 conflict (subject_to) and no verified con"
+   },
+   "v1gpu:tq-00210": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00698": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H1-0352": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E8 and E10 conflict (subject_to) and no verified conflict block discloses it; the cited units E9 and E10 conflict (subject_to) and no verified c"
+   },
+   "v1gpu:tq-01952": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00106": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu:sc-0067": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H7-1398": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "no verified short_answer claim"
+   },
+   "hard1-import:sc-H6-1281": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01570": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H7-1335": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H1-0302": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu2:sc-0262": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H2-0551": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H4-1046": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu:ro-0575": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H4-1064": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H1-0278": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E31 and E30 conflict (subject_to) and no verified conflict block discloses it"
+   },
+   "v1gpu:tq-01806": {
+    "outcome": "VERIFIED",
+    "clean": false,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00650": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C2: the quoted words are not in E1; C2: a rule claim must first quote the words it rests on; C5: the quoted words are not in E1; C5: a procedure claim must firs"
+   },
+   "v1gpu:tq-01651": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H3-0694": {
+    "outcome": "VERIFIED",
+    "clean": false,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu:sc-0280": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02221": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H1-0284": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C4: the quoted words are not in E12; C4: a rule claim must first quote the words it rests on; C6: the quoted words are not in E13; C6: a qualification claim mus"
+   },
+   "v1gpu:tq-01565": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu:sc-0117": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00052": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00097": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01564": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02320": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00295": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H1-0274": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00710": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "qualification C4 failed verification: T1_MODALITY: the claim states a duty its sources do not"
+   },
+   "v1gpu:tq-02617": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02045": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02752": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00515": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00564": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01759": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H2-0444": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C1: the quoted words are not in E8; C5: the quoted words are not in E8; C5: a qualification claim must first quote the words it rests on; C6: the quoted words a"
+   },
+   "v1gpu:tq-01023": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "no verified short_answer claim"
+   },
+   "v1gpu:tq-01172": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00069": {
+    "outcome": "T0 FORBIDDEN_CONTENT",
+    "clean": false,
+    "verified": false,
+    "reason": "C1: law_title_with_year: 'Ordinance, 2001'"
+   },
+   "hard1-import:ur-H1-0083": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E12 and E11 conflict (notwithstanding) and no verified conflict block discloses it"
+   },
+   "lw1gpu:lw-00537": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H4-1024": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01933": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00562": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02681": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H3-0783": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "no verified short_answer claim"
+   },
+   "v1gpu:tq-02871": {
+    "outcome": "T0 FORBIDDEN_CONTENT",
+    "clean": false,
+    "verified": false,
+    "reason": "C1: law_title_with_year: 'Act, 1970'"
+   },
+   "v1gpu:tq-02197": {
+    "outcome": "VERIFIED",
+    "clean": false,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00608": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00533": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00600": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00872": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu:sc-0389": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01394": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H3-0844": {
+    "outcome": "VERIFIED",
+    "clean": false,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01404": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C5: the quoted words are not in E5; C5: a procedure claim must first quote the words it rests on"
+   },
+   "v1gpu:tq-01099": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H3-0888": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C4: the quoted words are not in E37; C7: the quoted words are not in E37; C7: a conditional_application claim must first quote the words it rests on"
+   },
+   "lw1gpu:lw-00604": {
+    "outcome": "T0 FORBIDDEN_CONTENT",
+    "clean": false,
+    "verified": false,
+    "reason": "C1: law_title_with_year: 'Act, 1891'"
+   },
+   "v1gpu:tq-02432": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H3-0719": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H1-0391": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu:sc-0397": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H3-0881": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H4-0967": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H1-0208": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E28 and E29 conflict (subject_to) and no verified conflict block discloses it"
+   },
+   "v1gpu:tq-02071": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H1-0315": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00116": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H4-0987": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H4-1002": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H4-0973": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H1-0300": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E12 and E13 conflict (subject_to) and no verified conflict block discloses it"
+   },
+   "hard1-import:sc-H2-0565": {
+    "outcome": "T0 FORBIDDEN_CONTENT",
+    "clean": false,
+    "verified": false,
+    "reason": "C4: date: 'year 2018'"
+   },
+   "v1gpu:tq-01624": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H1-0114": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02360": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00799": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C2: the quoted words are not in E4; C2: a rule claim must first quote the words it rests on; C3: the quoted words are not in E2; C3: a rule claim must first quo"
+   },
+   "v1gpu:tq-01783": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02585": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00062": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H4-1086": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C1: the quoted words are not in E3; C2: the quoted words are not in E3; C2: a rule claim must first quote the words it rests on"
+   },
+   "hard1-import:sc-H3-0806": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H2-0428": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   }
+  },
+  "np4": {
+   "v1gpu:tq-02553": {
+    "outcome": "T0 FORBIDDEN_CONTENT",
+    "clean": false,
+    "verified": false,
+    "reason": "C1: provision_reference: 'Section 9'"
+   },
+   "hard1-import:ro-H4-0997": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H4-0979": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01490": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00631": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E4 and E5 conflict (subject_to) and no verified conflict block discloses it"
+   },
+   "hard1-import:ur-H1-0079": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C2: the quoted words are not in E21; C3: the quoted words are not in E22; C3: a rule claim must first quote the words it rests on; C4: the quoted words are not "
+   },
+   "hard1-import:sc-H3-0802": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02684": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H2-0538": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02015": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H1-0017": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E4 and E3 conflict (subject_to) and no verified conflict block discloses it; the cited units E5 and E3 conflict (subject_to) and no verified con"
+   },
+   "v1gpu:tq-00210": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00698": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H1-0352": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E8 and E10 conflict (subject_to) and no verified conflict block discloses it; the cited units E9 and E10 conflict (subject_to) and no verified c"
+   },
+   "v1gpu:tq-01952": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00106": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu:sc-0067": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H7-1398": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "no verified short_answer claim"
+   },
+   "hard1-import:sc-H6-1281": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01570": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H7-1335": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H1-0302": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu2:sc-0262": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H2-0551": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H4-1046": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu:ro-0575": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H4-1064": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H1-0278": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E31 and E30 conflict (subject_to) and no verified conflict block discloses it"
+   },
+   "v1gpu:tq-01806": {
+    "outcome": "VERIFIED",
+    "clean": false,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00650": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C2: the quoted words are not in E1; C2: a rule claim must first quote the words it rests on; C5: the quoted words are not in E1; C5: a procedure claim must firs"
+   },
+   "v1gpu:tq-01651": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H3-0694": {
+    "outcome": "VERIFIED",
+    "clean": false,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu:sc-0280": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02221": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H1-0284": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C4: the quoted words are not in E12; C4: a procedure claim must first quote the words it rests on; C6: the quoted words are not in E13; C6: a qualification clai"
+   },
+   "v1gpu:tq-01565": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu:sc-0117": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00052": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00097": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01564": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02320": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00295": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H1-0274": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00710": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "qualification C4 failed verification: T1_MODALITY: the claim states a duty its sources do not"
+   },
+   "v1gpu:tq-02617": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02045": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02752": {
+    "outcome": "T0 FORBIDDEN_CONTENT",
+    "clean": false,
+    "verified": false,
+    "reason": "C3: provision_reference: 'Chapter V'"
+   },
+   "lw1gpu:lw-00515": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00564": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01759": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H2-0444": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C1: the quoted words are not in E8; C5: the quoted words are not in E8; C5: a qualification claim must first quote the words it rests on"
+   },
+   "v1gpu:tq-01023": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "no verified short_answer claim"
+   },
+   "v1gpu:tq-01172": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00069": {
+    "outcome": "T0 FORBIDDEN_CONTENT",
+    "clean": false,
+    "verified": false,
+    "reason": "C2: law_title_with_year: 'Ordinance, 2001'"
+   },
+   "hard1-import:ur-H1-0083": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E12 and E11 conflict (notwithstanding) and no verified conflict block discloses it"
+   },
+   "lw1gpu:lw-00537": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H4-1024": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01933": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00562": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02681": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H3-0783": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "no verified short_answer claim"
+   },
+   "v1gpu:tq-02871": {
+    "outcome": "T0 FORBIDDEN_CONTENT",
+    "clean": false,
+    "verified": false,
+    "reason": "C1: law_title_with_year: 'Act, 1970'"
+   },
+   "v1gpu:tq-02197": {
+    "outcome": "VERIFIED",
+    "clean": false,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00608": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00533": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00600": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00872": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu:sc-0389": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01394": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H3-0844": {
+    "outcome": "VERIFIED",
+    "clean": false,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-01404": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C5: the quoted words are not in E5; C5: a procedure claim must first quote the words it rests on"
+   },
+   "v1gpu:tq-01099": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H3-0888": {
+    "outcome": "VERIFIED",
+    "clean": false,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00604": {
+    "outcome": "T0 FORBIDDEN_CONTENT",
+    "clean": false,
+    "verified": false,
+    "reason": "C1: law_title_with_year: 'Act, 1891'"
+   },
+   "v1gpu:tq-02432": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H3-0719": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H1-0391": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v3gpu:sc-0397": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H3-0881": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C3: the quoted words are not in E17; C3: a rule claim must first quote the words it rests on"
+   },
+   "hard1-import:ro-H4-0967": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H1-0208": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E28 and E29 conflict (subject_to) and no verified conflict block discloses it"
+   },
+   "v1gpu:tq-02071": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H1-0315": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00116": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H4-0987": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H4-1002": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H4-0973": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:sc-H1-0300": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E12 and E13 conflict (subject_to) and no verified conflict block discloses it"
+   },
+   "hard1-import:sc-H2-0565": {
+    "outcome": "T0 FORBIDDEN_CONTENT",
+    "clean": false,
+    "verified": false,
+    "reason": "C4: date: 'year 2018'"
+   },
+   "v1gpu:tq-01624": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H1-0114": {
+    "outcome": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+    "clean": false,
+    "verified": false,
+    "reason": "the cited units E12 and E10 conflict (subject_to) and no verified conflict block discloses it"
+   },
+   "v1gpu:tq-02360": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-00799": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C2: the quoted words are not in E4; C2: a rule claim must first quote the words it rests on; C3: the quoted words are not in E2; C3: a rule claim must first quo"
+   },
+   "v1gpu:tq-01783": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "v1gpu:tq-02585": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "lw1gpu:lw-00062": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ur-H4-1086": {
+    "outcome": "T0 SUPPORT_INVALID",
+    "clean": false,
+    "verified": false,
+    "reason": "C1: the quoted words are not in E3"
+   },
+   "hard1-import:sc-H3-0806": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   },
+   "hard1-import:ro-H2-0428": {
+    "outcome": "VERIFIED",
+    "clean": true,
+    "verified": true,
+    "reason": ""
+   }
+  }
+ }
+}
