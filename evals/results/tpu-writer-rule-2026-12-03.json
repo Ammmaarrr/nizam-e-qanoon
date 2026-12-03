@@ -1,0 +1,15 @@
+{
+ "written": "2026-12-03, before any reply of this test existed",
+ "decision": "D-260 (owner: \"yes do it on any account\"; standing: \"don't trim stuff input or output and don't hurt any quality or accuracy\")",
+ "question": "may part of the training answers be written on Kaggle's free TPU v5e-8 (vLLM TorchTPU, the writer in bf16) beside the GPUs (llama.cpp, Q4_K_M)?",
+ "same": "the 100 untrimmed prompts of the np4 check (D-258) with their json_schema, temperature 0, thinking off, max_tokens 2000, Qwen/Qwen3.8-27B at one revision; not the same: bf16 weights instead of the 4-bit GGUF, vLLM with xgrammar instead of llama.cpp",
+ "compared_with": "the np4 check's `base` replies (one at a time on 2x T4), graded on the same snapshot packets by tools/finetune/grading.py; a prompt whose packet cites a unit the release no longer serves is dropped from both arms first",
+ "usable_if": [
+  "every request returned a reply, and",
+  "clean(tpu) >= clean(base) - 3 over the same prompts, and",
+  "verified(tpu) >= verified(base) - 3 over the same prompts, and",
+  "at least 20 answers an hour over the 100 prompts (start-up and compiling left out, reported apart)"
+ ],
+ "otherwise": "the TPU writes no training answers",
+ "limits": "100 prompts see only a drop of several points"
+}

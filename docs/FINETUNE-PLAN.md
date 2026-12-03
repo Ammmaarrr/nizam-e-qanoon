@@ -648,6 +648,11 @@ LoRA is not shipped, and the reason is recorded.
 Candidate generation stays on GPUs. The fast serving engines lack TPU kernels for Gated DeltaNet (vLLM forum), and
 generating with plain PyTorch on XLA recompiles per length.
 
+*Read again, 3 Dec 2026:* the kernel half of that is out of date. vLLM TorchTPU (20 Oct 2026) has Gated DeltaNet kernels and
+JSON-schema output on TPU. But TPU v5e is "experimental, not covered by CI", no 27B dense hybrid is validated on it, and no page
+gives its speed or memory for one. It cannot serve our Q4_K_M GGUF, so the writer would run in bf16 and its replies need their
+own check. Untested by us. Sources: vllm.ai/blog/2026-10-20-vllm-torchtpu; docs.vllm.ai/projects/vllm-torchtpu (supported models).
+
 ## 7. Decision points
 
 1. **TPU smoke test (D-208):** loss finite and falling, and seconds per step. Pass: train on the TPU. Fail: 4-bit

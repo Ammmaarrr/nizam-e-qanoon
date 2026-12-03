@@ -1172,6 +1172,21 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-260 · 2026-12-03 · Owner: the writer is tried on Kaggle's free TPU for part of the training answers, under a rule written first
+Area: fine-tuning data generation (D-251, D-254, D-258) · Status: test running
+- **Why now:** the plan said the fast serving engines have no TPU kernel for the writer's Gated DeltaNet layers. Read again on
+  3 Dec, that is out of date: vLLM TorchTPU (announced 20 Oct 2026; 0.33.0 on PyPI) has them, and JSON-schema output on TPU.
+- **What its documents do not say:** TPU v5e, the Kaggle type, is "experimental", with no nightly matrix; no 27B dense hybrid
+  is listed as validated (Qwen3.5-27B: manual v7x runs only); no memory or speed figure for one on v5e.
+- **D-251 stands:** this is generation only. Training on the free TPU stays closed.
+- **Test** (`tools/kaggle/tpu_writer_kernel.py`): Qwen/Qwen3.8-27B in bf16, 8 chips, 32,768 tokens of context, nothing
+  trimmed, no fp8 cache; three settings that differ only in how much work shares the chips at once, the first that answers
+  the longest prompt is kept; then the np4 check's 100 prompts. The replies cannot be today's word for word (bf16, not the
+  4-bit GGUF), so they are graded against the np4 check's `base` replies.
+- **Rule** (`evals/results/tpu-writer-rule-2026-12-03.json`, before any reply): usable if every request replied, clean and
+  verified each within 3 of base, and at least 20 answers an hour. Otherwise the TPU writes no training answers.
+- Where: tools/kaggle/tpu_writer_kernel.py, tools/finetune/chains/tpu_writer.sh, docs/FINETUNE-PLAN.md (the corrected note).
+
 ### D-258 · 2026-12-03 · np4 is tested on 100 prompts under a rule written first
 Area: fine-tuning data generation (D-252, D-254, D-257; owner: no loss of quality or accuracy) · Status: test running
 - **Question:** may training answers be generated four at once (llama-server `-np 4`)? On 16 prompts it was 1.37x faster; 6
