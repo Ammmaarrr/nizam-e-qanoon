@@ -623,6 +623,8 @@ _SOURCE_COMPOUND_TOC_HEADING = {
 }
 
 _SOURCE_PREAMBLE_INTRO_SHA256 = {
+    # Doc 8955, folio 420: the Order's proclamation recital has no WHEREAS.
+    (2356336, 1): "0bf2bed3b56b08b5472050b77dc9f17381c3d7a896c91da47f9584e02aef58f8",
     # Document 3 p.1 packs AN ACT, WHEREAS, the enacting formula and section 1
     # into one extracted block. The printed marginal label is separately
     # classified as heading; the source's opening prose still is a preamble.
@@ -11835,7 +11837,9 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
         # an amendment marker '1[' may stand before the number
         # (doc 2366: '1[3].Whenever' -- the substituted number inside the marker's bracket; '12,  [Condition ...' with a
         # comma for the stop)
-        if re.fullmatch(r"[a-z]{1,2}", label) or (kind == "clause" and re.fullmatch(r"[A-Z]", label)):
+        if (re.fullmatch(r"[a-z]{1,2}", label)
+                or (kind == "clause" and (re.fullmatch(r"[A-Z]", label)
+                                          or _LONG_ROMANETTE.fullmatch(f"({label})")))):
             # a clause '(f)' (doc 2366 s.2(f): '(f) / 8[* *] the expression ...', its text opening behind a note marker)
             # agJG: optional note marker before; or the substituted label closed in its own bracket, '7[(c)]' (E28
             # p871 s.18(c)), whose ']' is part of the printed label, not of the clause's text
@@ -11865,13 +11869,14 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
                 and set(_ro_e) - {"kind"} == {"source_block_id", "label", "source_prefix"}
                 and _ro_kind in ("section", "subsection", "clause", "part", "explanation", "article")
                 and type(_ro_e["source_block_id"]) is int and isinstance(_ro_e["label"], str)
-                and re.fullmatch(r"[a-z]{1,2}|[A-Z]" if _ro_kind == "clause"
+                and ((_ro_kind == "clause" and _LONG_ROMANETTE.fullmatch(f"({_ro_e['label']})"))
+                     or re.fullmatch(r"[a-z]{1,2}|[A-Z]" if _ro_kind == "clause"
                                  else r"[A-Z]|[IVXL]{1,6}" if _ro_kind == "part"
                                  else r"Explanation|Exception" if _ro_kind == "explanation"
                                  else r"I|II|III|IV|V|VI|VII" if _ro_kind == "article"
                                  # D-110 `reviewed_lettered_insertion_subsection`: '(8ab)', '(43ai)', '(34a1)'
                                  else r"\d{1,3}(?:[A-Z]{0,2}|-[A-Z])|[IVX]{1,4}|[A-Z]|\d{1,3}[a-z]{1,3}\d?" if _ro_kind == "subsection"
-                                 else r"\d{1,3}(?:[A-Z]{0,2}|-[A-Z])|[IVX]{1,4}|" + _SERIES_LABEL.pattern, _ro_e["label"])
+                                 else r"\d{1,3}(?:[A-Z]{0,2}|-[A-Z])|[IVX]{1,4}|" + _SERIES_LABEL.pattern, _ro_e["label"]))
                 and isinstance(_ro_e["source_prefix"], str)
                 and (len(_ro_e["source_prefix"].strip()) >= 8
                      # agent K2 (doc 4431 p99): a label-only block 'I.' -- the prefix is the whole block; (doc 4489
@@ -11898,6 +11903,10 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
                      # D-110: a definition sub-section opens on its quoted term, '(8) “British possession.”'
                      or (_ro_e.get("kind") == "subsection"
                          and re.match(r"\s*\*?(?:\d{1,3}\s*\[?\s*)?\(" + re.escape(_ro_e["label"]) + r"\)\s+[“\"][A-Z]",
+                                      _ro_e["source_prefix"]))
+                     # A reviewed inserted definition can introduce a lowercase quoted term.
+                     or (_ro_kind == "subsection" and re.fullmatch(r"\d{1,3}-[A-Z]", _ro_e["label"])
+                         and re.match(r"\s*\(" + re.escape(_ro_e["label"]) + r"\)\s+[“\"][a-z]",
                                       _ro_e["source_prefix"]))
                      or (re.fullmatch(r"\d{1,3}(?:[A-Z]{2}|-[A-Z])", _ro_e["label"])
                          and re.match(r"\s*(?:\d{1,3}\s*\[\s*)?\(?" + re.escape(_ro_e["label"]) + r"\)?\s+(?=[A-Z(])",
@@ -12840,6 +12849,8 @@ def _segment(blocks: list[dict], curation_patches: list[dict] | None = None,
         if (_PREAMBLE.match(text)
                 or (b.get("id") in source_preamble_intro_blocks
                     and (re.match(r"\s*AN\s+ORDER\b", text, re.I)
+                         or (b.get("id") == 2356336
+                             and re.match(r"\s*In pursuance of the Proclamation\b", text))
                          or re.match(r"\s*No\.\s*—\s*In\s+exercise\b", text, re.I)
                          # Doc7968: only the exact source-bound formula may
                          # open here; ordinary unreviewed prose stays inert.
