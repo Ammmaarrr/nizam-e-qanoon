@@ -1,6 +1,8 @@
 """topup.py : reranker scores are keyed by (question, passage) text, so a corpus change after a slate was scored needs
 only the pairs whose passage text changed (D-248). A replayed import that meets a pair without a score falls back to
-the unreranked mode, which has no GPU calibration, and the gate refuses it as RETRIEVAL_DEGRADED.
+the unreranked mode, which has no GPU calibration, and the gate refuses it as RETRIEVAL_DEGRADED. Changed text is not the
+only way to get there: of hard1's 248 such refusals 202 had the SAME slate once the corpus was at rest (D-253), so an
+import must not run while a replay or its refresh is running.
 
   topup.py need  WORK SRC_PAIRS:SRC_SCORES ...   WORK/rr-kaggle/pairs.jsonl (the slates rebuilt now) minus every pair the
                                                  sources score -> WORK/topup/pairs.jsonl (pids 0..n-1, the Kaggle

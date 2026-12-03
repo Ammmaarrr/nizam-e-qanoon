@@ -1172,6 +1172,73 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-253 · 2026-12-03 · The GPU rebuild landed: 8,070 prompts; two corrections; a freshness pass before the export
+Area: fine-tuning data (D-236, D-239, D-248) · Status: standing; the freshness pass waits for the corpus to be still
+- **Landed** (all policy /7, every question id in one set only; `rb_finish.sh`, 05:08):
+
+  | set | prompts | easy / medium / hard | refused |
+  |---|---|---|---|
+  | v1gpu (2,965 template questions) | 2,816 | 1,867 / 799 / 150 | 149 gate |
+  | lw1gpu (719 law-word questions) | 646 | 343 / 291 / 12 | 62 gate, 11 seed unit not in the packet |
+  | v3gpu2 (204 situations, 3 languages) | 591 | 0 / 129 / 462 | 7 seed law not retrieved |
+  | v3gpu (350 situations, 1 Dec) | 1,050 | not re-tiered here | see D-239 |
+  | hard1-import | 2,967 | 0 / 0 / 2,967 | 243 |
+
+  The top-up was small: 145 new pairs of 181,619 for the rebuild, 98 of 68,546 for hard1.
+- **Correction 1 (D-248's follow-up and commit 62bde08 gave the wrong cause).** hard1's 248 RETRIEVAL_DEGRADED refusals were
+  put down to repaired passages. Measured afterwards: only 46 of the 248 questions need a new pair, and 202 have exactly
+  the slate they had first. 218 of the 248 passed on the second import. The likely cause is that the first import ran
+  (14:16-14:57) while the other lane's recording and refresh were changing chunks and vectors, so retrieval built
+  passing slates; that timing is an inference, not a proof. Rule from now on: no import while a replay or its
+  refresh runs.
+- **Correction 2 (mixed gate calibration).** The gate caches its calibration per process. v3gpu (1 Dec) and hard1's first 915
+  situations were judged by the gpu-nf4 calibration D-248 replaced (tau .714491); the rest by the new one (.663215). The
+  packets do not record it. How many verdicts differ is not measured.
+- **Stale citations.** Of 38,162 cited units 53 are no longer released (replays renumber 29 multi-instrument laws, D-247), and
+  81 prompts cite one: 72 in v3gpu, 9 in hard1-import. They must not be trained on as they stand.
+- **Decision:** one freshness pass immediately before `full_export`, with no replay running: rebuild slates, top up, and
+  re-import v3gpu and hard1 whole (the current calibration, the current units), then refuse any prompt whose packet
+  cites a unit the release does not serve. It needs local hours and a small Kaggle job, no new question encoding
+  except for glossed texts. It is not run yet, because the garble lane is still recording.
+- Where: tools/finetune/{topup,build_prompts,rewrite_import}.py, tools/finetune/chains/rb_finish.sh.
+
+### D-252 · 2026-12-03 · Making the writer faster without changing what it writes: support read, a lossless speed test
+Area: fine-tuning data generation, serving (D-203, D-251; owner, 3 Dec: "don't trim input or output, don't hurt any
+quality or accuracy") · Status: test running; nothing adopted until its replies are compared
+- **Measured today (pilot3, 2× T4, llama.cpp, Q4_K_M):** a median answer reads 16,951 tokens at ~475 tokens/s (36 s) and
+  writes 894 at 11.0 tokens/s (81 s): 117 s, or 69 s when the prompt was just read. ~13,000 candidates ≈ 380 GPU-hours.
+- **Support, read 3 Dec (sources: GitHub issues and the llama.cpp docs, not release notes):**
+  - vLLM on a T4 is out for this model: Qwen3.5's Gated DeltaNet Triton kernel does not compile for sm_75 in bf16
+    (strands-labs/strands-decider #113) and vLLM 0.17 hangs on Qwen3.5-27B on T4s (vllm-project/vllm #36589). Staying on
+    llama.cpp also keeps the very same GGUF weights.
+  - llama.cpp (docs/speculative.md, tools/server/README.md): `--split-mode {none,layer,row,tensor}` (row and tensor
+    use both cards on every layer; tensor is experimental); `-np` slots with continuous batching (default on);
+    `--ctx-checkpoints` (default 32 per slot) for prompt reuse on hybrid models; `--spec-type` ngram-simple / ngram-mod
+    (drafts copied from the prompt and the reply so far) and draft-mtp (the model's own MTP head).
+  - Reported hybrid-model problems, so nothing is assumed: draft-model speculation 2.2–2.4× slower on Qwen3.5
+    (llama.cpp #32776), crashes under parallel load (#20222), slot-local checkpoints (#22942), rollback fixed by
+    recurrent-state checkpoints (#20075).
+- **Lossless by design:** the same GGUF and revision, the same 16 untrimmed training prompts (8 hard1, 8 v3gpu, seed 252),
+  the same request (json_schema, temperature 0, thinking off, max_tokens 2000). Speculative drafts are checked by the
+  model itself; split mode, batch sizes and slots change only how the same arithmetic is scheduled. Replies are compared
+  word for word with the baseline's; any that differ (floating-point order can change a greedy choice) are graded by
+  the production checks before a configuration is adopted. No input or output is trimmed.
+- **Configurations:** base_pinned (today's), base_master, ubatch2048, row, tensor, np4, ngram_simple, ngram_mod, mtp,
+  np4_ngram; 35 minutes each at most (`tools/kaggle/speed_kernel.py`, `speed_export.py`; account 5, Kaggle 2× T4).
+- Accounts 5 and 6 added (owner's tokens, 3 Dec; files only, kg.sh `KG_ACCOUNT=5|6`).
+
+### D-251 · 2026-12-02 · The free TPU is closed for the writer's fine-tune; training waits for a rented GPU
+Area: fine-tuning host (D-245) · Status: standing; the spend is the owner's decision
+- **tpusmoke4** (the diagnostic D-245 allowed, Kaggle TPU v5e-8, torch_xla 2.8): the weights now shard as meant
+  (6.26 GiB per chip sharded, 0.48 GiB replicated, none of the 1,441 tensors left whole), yet the first training
+  step at 1,024 tokens still runs out of memory (192 MB asked, 50.8 MB free of a chip's 16 GiB). About 10 GiB per chip
+  goes to training state and compiled buffers, not to the weights; making it fit would mean writing the trainer's
+  sharding by hand, not changing a setting. The memory report itself also failed (an SPMD device check).
+- **Decision (D-245's plan):** no further TPU runs. Round 1 trains on a rented GPU in bf16 (docs/FINETUNE-PLAN.md),
+  at the prices vendor-verifier read on 2 Dec (RunPod Community A100 80GB $1.19–1.39/h, H100 PCIe $1.99/h, per second,
+  prepaid from $10; about 6–15 GPU-hours, $12–30). Renting is the owner's spend to approve.
+- Evidence: /mnt/e/nizam-data/embed/out-tpusmoke4/out/run.log; tools/kaggle/tpu_smoke_kernel.py.
+
 ### D-248 · 2026-12-02 · D-238's test read once: glossed GPU queries adopted, the within-law pass not; the GPU rebuild of the template and CPU-built questions
 Area: L3 serving (D-238, D-180, D-182) and fine-tuning data (D-236, D-239; owner: get the corpus, search and training questions settled) · Status: standing
 - **Test, read once** (195 cases; calibrations frozen on dev before any test score, `gate-cal-wl-{arm}-2026-12-02.json`; rules
