@@ -49,7 +49,7 @@ WEIGHTS = {"conflict": 2, "open": 2, "long_unit": 1, "prescribed": 1, "urdu": 1,
            "hard_family": 3, "family": 1}
 HARD_FAMILIES = {"H1", "H2", "H3"}
 TIERS = ((3, "hard"), (1, "medium"), (0, "easy"))
-CANDIDATES = {"easy": 1, "medium": 2, "hard": 4}
+CANDIDATES = {"easy": 2, "medium": 2, "hard": 2}      # owner, 3 Dec (D-257): two each; was 1 / 2 / 4 (D-233)
 
 
 def empirical(clean: list[bool]) -> str | None:

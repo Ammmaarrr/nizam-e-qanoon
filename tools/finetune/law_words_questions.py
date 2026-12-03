@@ -12,6 +12,9 @@ term retention).
   W2 convention   "What is the punishment for ..." / "What does the <law> say about ...", from sections whose words
                   carry a drafting convention the checks read: a ceiling ("may extend to"), a floor ("not less than"),
                   a fiction ("shall be deemed"), an Explanation. Balanced across the four.
+  --more-means N --exclude DIR   (D-257) N further "means" definitions and nothing else: laws no question of DIR asks
+                  about, terms DIR does not ask about first, no misread unit (docs/text-quality/garble-units.csv), no
+                  amending law. The "includes" definitions are nearly used up (241 in all, 200 asked).
 Questions go through build_prompts.py (the real retrieve(), as v1). Same rules as build_questions.py: released,
 current, English laws; never a golden gold unit; never a held-out law. Writes OUT/questions.jsonl.
 """
@@ -79,6 +82,26 @@ def definition_questions(cur, laws: dict, gold: set, want: int) -> list[dict]:
     return out
 
 
+def more_means(cur, laws: dict, gold: set, want: int, prior: list[dict], misread: set) -> list[dict]:
+    """`want` further "means" definitions under definition_questions' rules, from laws `prior` does not ask about; terms new
+    to the set first, then terms asked fewer than three times in all"""
+    used = {q["law"] for q in prior if q["form"] == "definition"}
+    asked = collections.Counter(m.group(1).lower() for q in prior if (m := re.search("“(.+?)”", q["question"])))
+    pool = [q for q in definition_questions(cur, {k: v for k, v in laws.items() if k not in used
+                                                  and not AMENDING_LAW.search(v[0] or "")}, gold, 10 ** 6)
+            if q["patterns"] == ["means"] and q["seed_provision"] not in misread]
+    out, term = [], lambda q: re.search("“(.+?)”", q["question"]).group(1).lower()
+    for fresh in (True, False):
+        for q in pool:
+            if len(out) >= want:
+                return out
+            t = term(q)
+            if q not in out and (asked[t] == 0 if fresh else asked[t] < 3):
+                asked[t] += 1
+                out.append(q)
+    return out
+
+
 def convention_questions(cur, laws: dict, gold: set, want: int) -> list[dict]:
     out, per_law = [], set()
     for conv, rx in CONVENTIONS.items():
@@ -114,16 +137,28 @@ def main() -> int:
     ap.add_argument("out", type=Path)
     ap.add_argument("--definitions", type=int, default=400)
     ap.add_argument("--conventions", type=int, default=400)
+    ap.add_argument("--more-means", type=int, default=0)
+    ap.add_argument("--exclude", type=Path, help="with --more-means: the dir whose questions are already asked")
     a = ap.parse_args()
+    if a.more_means and not a.exclude:
+        ap.error("--more-means needs --exclude")
     from nizam.storage.db import connect
     gold = gold_paths()
     with connect() as c, c.cursor() as cur:
         laws = serving_laws(cur)
-        rows = definition_questions(cur, laws, gold, a.definitions) + convention_questions(cur, laws, gold,
-                                                                                          a.conventions)
+        first = 1
+        if a.more_means:
+            import csv
+            prior = [json.loads(x) for x in open(a.exclude / "questions.jsonl", encoding="utf-8")]
+            units = csv.DictReader(open(ROOT / "docs/text-quality/garble-units.csv", encoding="utf-8"))
+            rows = more_means(cur, laws, gold, a.more_means, prior, {u["provision_id"] for u in units})
+            first = 1 + max(int(q["qid"].split("-")[1]) for q in prior)        # qids go on from the earlier set's
+        else:
+            rows = definition_questions(cur, laws, gold, a.definitions) + convention_questions(cur, laws, gold,
+                                                                                              a.conventions)
     a.out.mkdir(parents=True, exist_ok=True)
     with open(a.out / "questions.jsonl", "w", encoding="utf-8") as f:
-        for i, r in enumerate(rows, 1):
+        for i, r in enumerate(rows, first):
             f.write(json.dumps(dict(qid=f"lw-{i:05d}", **r), ensure_ascii=False) + "\n")
     print(json.dumps(dict(questions=len(rows), forms=collections.Counter(r["form"] for r in rows),
                           patterns=collections.Counter(p for r in rows for p in r["patterns"]),

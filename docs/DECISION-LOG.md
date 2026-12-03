@@ -1172,6 +1172,30 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-257 · 2026-12-03 · Owner: two answers for every question, 800 more definition questions, hard prompts capped at 3,000
+Area: fine-tuning data (D-233, D-235, D-254; owner, 3 Dec) · Status: standing; the 800 questions wait for a quiet corpus
+- **Two answers each** for easy, medium and hard (`difficulty.CANDIDATES`, was 1 / 2 / 4). No extra tries for hard ones: some
+  hard questions will have no clean reply and drop out; the loss is reported per family after generation.
+- **At most 3,000 hard prompts** at export (`full_export.py --hard-cap 3000`, `cap_hard`). A situation's English, Urdu and
+  Roman Urdu prompts stay or go together; places are shared equally between the strata (each hard family, the
+  situations, v1, lw1), so small families are kept whole; the choice is a hash, the same on every run. The prompts left
+  out are listed in OUT/over-cap.jsonl. On today's sets, before the freshness pass and the held-out laws:
+
+  | stratum | H1 | H2 | H3 | H4 | H6 | H7 | situations | v1 | lw1 | all |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | hard now | 930 | 636 | 789 | 396 | 142 | 74 | 1,237 | 150 | 12 | 4,366 |
+  | kept | 558 | 558 | 555 | 396 | 142 | 74 | 555 | 150 | 12 | 3,000 |
+
+  8,070 prompts become 6,704; at two each, 13,408 answers, about 346 session-hours at pilot3's 117 s / 69 s.
+- **800 more "means" definitions** (`law_words_questions.py --more-means 800 --exclude .../lw1` -> `finetune/lw2`): laws lw1's
+  definition questions do not ask about, new terms first, no misread unit, no amending law. "includes" definitions are
+  nearly used up (241 under the same rules, 200 asked) and the base writer already reads the drafting conventions right
+  about 99% of the time; its language gap is keeping the law's own terms (about 90%, one pilot, other question types).
+- **Check before the set is generated in full:** the first answers are generated for law-word questions; if the untrained
+  writer already keeps the terms there, the 800 are not worth their hours and are dropped.
+- **Accounts:** the owner confirms that the holders of accounts 5 and 6 agreed (3 Dec). Closes D-254's open line.
+- Where: tools/finetune/{difficulty,full_export,law_words_questions}.py; tests/test_finetune_cap.py.
+
 ### D-254 · 2026-12-03 · The speed test read: at best 1.4x, and not word for word the same; the answer count is 22,662, not 13,000
 Area: fine-tuning data generation (D-252, D-253; owner: no trimming, no loss of quality) · Status: measured; no configuration adopted
 - **Result** (16 untrimmed prompts, one greedy reply each, 2x T4, llama.cpp; `evals/results/speed-d252-2026-12-03.json`,

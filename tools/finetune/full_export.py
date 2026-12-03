@@ -6,8 +6,10 @@ FINETUNE-PLAN §3.4; D-227 (every packet, after the prompt is final). For each D
     passed the gate when the question was built;
   - a prompt whose seed law is held out (trim_examples.held_out) is not generated: it goes to OUT/heldout.jsonl with
     its production prompt, to choose the checkpoint and measure tuned against base;
-  - each prompt carries k, its candidate count, from its difficulty tier (difficulty.py: easy 1, medium 2, hard 4):
-    more tries where a clean reply is rarer, so the selected set does not drift toward easy prompts;
+  - each prompt carries k, its candidate count, from its difficulty tier (difficulty.CANDIDATES: two each, owner,
+    D-257);
+  - at most --hard-cap hard prompts (owner: 3,000, D-257), see cap_hard(); the ones left out are listed in
+    OUT/over-cap.jsonl, so the cap can be raised without building anything again;
   - prompts are packed into chunks whose estimated time fits one Kaggle session (12 h; --session-s leaves room for
     the build and the model download). Estimate: 120 s for a prompt's first reply (pilot3 uncached median 117 s),
     70 s for each further one (its prompt is cached: 69 s).
@@ -22,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import hashlib
 import json
 import subprocess
 import sys
@@ -40,6 +43,31 @@ from tools.finetune.trim_examples import held_out  # noqa: E402
 FIRST_S, MORE_S = 120, 70
 
 
+def cap_hard(items: list[dict], cap: int) -> tuple[list[dict], list[dict]]:
+    """(kept, left out): at most `cap` hard prompts. Each item has tier, stratum (a hard family, the situations, v1, lw1)
+    and group (the situation: its English, Urdu and Roman Urdu prompts stay or go together). The places are shared
+    level by level: every stratum gets one group in turn until it has no more, so a small family is kept whole and only
+    the largest are cut. Within a stratum the order is a hash of the group: the same on every run, and blind to length."""
+    hard = [i for i in items if i["tier"] == "hard"]
+    if len(hard) <= cap:
+        return items, []
+    strata: dict = {}
+    for i in hard:
+        strata.setdefault(i["stratum"], {}).setdefault(i["group"], []).append(i)
+    queues = {s: sorted(g.items(), key=lambda kv: hashlib.sha256(str(kv[0]).encode()).hexdigest())
+              for s, g in strata.items()}
+    size, keep = collections.Counter(), set()
+    while any(queues.values()) and sum(size.values()) < cap:
+        s = min((s for s in queues if queues[s]), key=lambda s: (size[s], s))          # the smallest share so far
+        _, members = queues[s].pop(0)
+        if sum(size.values()) + len(members) > cap:
+            continue                                            # this group does not fit; a smaller one may
+        size[s] += len(members)
+        keep |= {id(m) for m in members}
+    return ([i for i in items if i["tier"] != "hard" or id(i) in keep],
+            [i for i in hard if id(i) not in keep])
+
+
 def seed_law(row: dict, q: dict) -> str | None:
     if q.get("law"):
         return q["law"]
@@ -54,6 +82,7 @@ def main() -> int:
     ap.add_argument("--session-s", type=float, default=36000)
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--garbled", type=Path, default=ROOT / "docs/text-quality/garble-units.csv")
+    ap.add_argument("--hard-cap", type=int, default=3000, help="hard prompts generated at most (owner, D-257)")
     ap.add_argument("--allow-unscored", action="store_true", help="export although the garble scores are missing")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
@@ -90,8 +119,18 @@ def main() -> int:
                     hf.write(json.dumps(dict(row, tier=t, source=d.name), ensure_ascii=False) + "\n")
                     stats[f"heldout:{t}"] += 1
                     continue
-                rows.append((row, t, d.name))
-                stats[f"{d.name}:{t}"] += 1
+                base = d.name.removesuffix("gpu2").removesuffix("gpu")
+                rows.append(dict(row=row, tier=t, source=d.name, stratum=q.get("family") or base,
+                                 group=f"{d.name}:{q.get('seed_request') or r['qid']}"))
+    rows, over = cap_hard(rows, a.hard_cap)
+    with open(a.out / "over-cap.jsonl", "w", encoding="utf-8") as f:
+        for i in over:
+            f.write(json.dumps(dict(qid=i["row"]["qid"], source=i["source"], stratum=i["stratum"], group=i["group"])) + "\n")
+            stats[f"over-cap:{i['stratum']}"] += 1
+    for i in rows:
+        stats[f"{i['source']}:{i['tier']}"] += 1
+    hard_by = collections.Counter(i["stratum"] for i in rows if i["tier"] == "hard")
+    rows = [(i["row"], i["tier"], i["source"]) for i in rows]
     # hard prompts first in every chunk's order is not needed; spread tiers evenly across chunks instead, so each
     # session's yield is typical and an early stop loses no stratum
     rows.sort(key=lambda x: (x[0]["qid"]))
@@ -114,7 +153,8 @@ def main() -> int:
         (c / "config.json").write_text(json.dumps(dict(k=1, temperature=a.temperature, time_budget_s=a.session_s)))
     rev = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     total_s = sum(e for _, e in chunks)
-    manifest = dict(policy=POLICY_VERSION, revision=rev, prompts=len(rows), heldout=sum(1 for _ in open(a.out / "heldout.jsonl")),
+    manifest = dict(policy=POLICY_VERSION, revision=rev, hard_cap=a.hard_cap, hard_by_stratum=dict(sorted(hard_by.items())),
+                    prompts=len(rows), heldout=sum(1 for _ in open(a.out / "heldout.jsonl")),
                     candidates=sum(r["k"] for r, _, _ in rows), by=dict(sorted(stats.items())),
                     chunks=[dict(name=f"chunk-{n:02d}", prompts=len(rs), est_hours=round(e / 3600, 1))
                             for n, (rs, e) in enumerate(chunks)],
