@@ -32,8 +32,8 @@ practice** only when it truthfully reports which gates above are open.
 
 ## Next engineering sequence
 
-1. Run Qwen3-14B on the 16-case `v0.11` candidate set and record both its
-   mechanical containment result and a case-by-case engineering reading.
+1. The 16-case `v0.11` run is done and failed substantive checks (run 4). Rerun
+   only against the current `v0.12` set if free-form mode is still being pursued.
 2. Add every newly observed failure to the next candidate version and rerun the
    full CI gate.
 3. Implement and test a bounded witness-entailment verifier against the fixed

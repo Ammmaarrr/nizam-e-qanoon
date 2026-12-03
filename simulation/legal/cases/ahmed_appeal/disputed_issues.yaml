@@ -1,5 +1,5 @@
 case_id: ahmed_appeal
-version: 1.0.2-draft-review
+version: 1.0.3-draft-review
 issues:
   - id: chain
     question: Does the circumstantial evidence form a complete chain inconsistent with a reasonable hypothesis of innocence?
@@ -20,6 +20,7 @@ issues:
     question: Does recovery from a shared storeroom with inconclusive forensic results uniquely connect Ahmed to the offence?
     evidentiary_limits:
       - Shared-location recovery and unidentified human blood without a DNA match do not uniquely connect Ahmed to the offence.
+      - Without a forensic report matching the blood to the deceased, the knife cannot be used as substantive or corroborative evidence against Ahmed.
     record_refs: [record.recovery]
     authority_refs: [SC-NAVEED-2021]
   - id: reasonable_doubt
@@ -45,11 +46,11 @@ state_arguments:
     authority_refs: [CRPC-161-162, SC-NAVEED-2021]
   - id: cumulative_subject_to_links
     when_to_use: The appellant argues that no circumstances may be assessed cumulatively.
-    text: The State submits that established circumstances may be assessed cumulatively, but accepts that every material link must first be proved. The shared recovery, unidentified blood, broad-area CDR, unidentified sedan, and limited identification retain their fixed limits and cannot mutually convert an unproved link into proof. [SC-NAVEED-2021]
+    text: The State submits that established circumstances may be assessed cumulatively, but accepts that every material link must first be proved. The State does not count the unmatched knife among them. The broad-area CDR, unidentified sedan, and limited identification retain their fixed limits and cannot mutually convert an unproved link into proof. [SC-NAVEED-2021]
     authority_refs: [SC-NAVEED-2021]
   - id: recovery_limited_weight
     when_to_use: The appellant argues that the shared storeroom recovery must be ignored or treated as uniquely identifying Ahmed.
-    text: The State submits that the recovery is a circumstance whose limited weight must be assessed on the record as a whole. It accepts that the storeroom was shared, the blood was not identified as Bilal's, and no usable fingerprints were recovered; it does not ask the Court to treat the recovery as uniquely connecting Ahmed to the offence. [SC-NAVEED-2021]
+    text: The State submits that the recovery cannot carry weight on this record. It accepts that the storeroom was shared, the blood was not identified as Bilal's, no usable fingerprints were recovered, and the knife cannot be used as substantive or corroborative evidence against Ahmed. The State does not rely on it for that purpose. [SC-NAVEED-2021]
     authority_refs: [SC-NAVEED-2021]
   - id: appellate_disposition
     when_to_use: The appellant seeks appellate relief without first connecting that relief to the Court's findings on the fixed issues.

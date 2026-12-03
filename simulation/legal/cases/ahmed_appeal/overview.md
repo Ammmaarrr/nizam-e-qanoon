@@ -3,7 +3,7 @@
 - **Court:** Lahore High Court, Criminal Appellate Jurisdiction
 - **Case:** Criminal Appeal No. 247/2026 (fictional)
 - **Trial offence:** section 302(b), Pakistan Penal Code, 1860
-- **Packet version:** `ahmed-appeal-1.0.2-draft-review`
+- **Packet version:** `ahmed-appeal-1.0.3-draft-review`
 - **Access date for authorities:** 2026-08-16
 
 ## Educational status

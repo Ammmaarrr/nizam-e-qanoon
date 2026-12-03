@@ -1,5 +1,5 @@
 case_id: ahmed_appeal
-version: 1.0.2-draft-review
+version: 1.0.3-draft-review
 access_date: '2026-08-16'
 authorities:
   - id: CRPC-423
@@ -19,7 +19,7 @@ authorities:
       - sections 161-162 CrPC
       - sections 161 and 162 CrPC
     source_url: https://pakistancode.gov.pk/pdffiles/administrator7db1e56f0f1d39a6e67573ec6b0944e2.pdf
-    proposition: Police may examine persons acquainted with the case; a written police statement is unsigned and cannot be used as substantive evidence at the inquiry or trial. Under the section 162 proviso, after due proof the accused may use part of a prosecution witness's statement to contradict that witness under section 145 of the Evidence Act; re-examination may explain a matter raised in cross-examination.
+    proposition: Police may examine persons acquainted with the case and may reduce a statement into writing. A written police statement is not signed and may not be used for any purpose at inquiry or trial save as section 162 provides. On the accused's request the Court refers to the writing and furnishes a copy so that any part, if duly proved, may be used to contradict a prosecution witness in the manner of section 145 of the Evidence Act, 1872 (the section's own wording; see Article 140 of the Qanun-e-Shahadat Order), and re-examination may explain a matter raised in cross-examination. The Court may exclude irrelevant or non-essential parts. Sub-section (2) saves statements under sections 32(1) and 27 of that Act.
   - id: PPC-302
     title: Pakistan Penal Code, 1860, section 302
     court: Parliament / Pakistan Code, Ministry of Law and Justice
@@ -43,8 +43,8 @@ authorities:
     court: Supreme Court of Pakistan
     citation: PLD 2021 SC 600; Jail Petition No. 147 of 2016, decided 7 December 2020
     source_url: https://www.supremecourt.gov.pk/downloads_judgements/j.p._147_2016.pdf
-    pinpoint: pp. 9 (circumstantial chain); 12 and 28 (identification and test-identification failure); 14, 18 and 22 (recovery defects); 30 (missing links and acquittal on that record).
-    proposition: Circumstantial evidence in a murder case must form a complete, well-knit chain; a missing link makes conviction unsafe (p. 9). On its own record, the judgment treats a material in-court improvement and failure to hold the necessary test-identification proceedings as reliability defects (pp. 12, 28), and explains why deficient recoveries did not complete a link (pp. 14, 18, 22).
+    pinpoint: pp. 8-9 (circumstantial chain); 9-10 and 12-13 (confrontation with the section 161 statement and material improvement); 28 (failure to hold identification proceedings for a witness who never testified); 14, 18 and 19 (defective recoveries of other items); 24-26 (weapon recovery); 29-30 (benefit of doubt, missing links and acquittal on that record).
+    proposition: Circumstantial evidence in a murder case must form a complete, well-knit chain; a missing link makes conviction unsafe. A witness's deliberate material improvement on a police statement with which the witness was confronted undermines reliability. Recovery of a weapon is only corroborative, and a bloodstained alleged weapon without a positive forensic report matching the blood to the deceased cannot be used as substantive or corroborative evidence against the accused. The judgment does not lay down the weight of a first in-court identification made without a test identification parade.
   - id: SC-ASIA-BIBI-2019
     title: Mst. Asia Bibi v. The State and others
     court: Supreme Court of Pakistan
@@ -56,4 +56,5 @@ authorities:
     court: Supreme Court of Pakistan
     citation: PLD 2020 SC 146; Criminal Appeals Nos. 120-122 of 2019, decided 10 January 2020
     source_url: https://www.supremecourt.gov.pk/downloads_judgements/crl.a._120_2019.pdf
-    proposition: The prosecution's legal burden under Article 117 to prove guilt beyond reasonable doubt does not shift; Article 122 creates an evidential burden only after sufficient prosecution evidence and for facts especially within the accused's knowledge.
+    pinpoint: pp. 32-33 (paragraphs 54-55); 50 (summary points XIII-XIV).
+    proposition: The prosecution's legal burden under Article 117 to prove guilt beyond reasonable doubt never shifts unless the legislature expressly provides otherwise. Article 122 comes into play only when the prosecution's evidence, apart from facts especially within the accused's knowledge, leads to the inescapable conclusion that the accused committed the offence; the accused then bears only an evidential burden to raise doubt.

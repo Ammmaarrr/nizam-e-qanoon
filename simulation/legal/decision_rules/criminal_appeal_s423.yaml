@@ -4,7 +4,7 @@
 # development (same gate as each case packet's reviewer_signoff.md). Not legal advice.
 id: criminal_appeal_s423
 title: Appeal against conviction under section 423(1) CrPC
-version: 1.0.2-draft-review
+version: 1.0.3-draft-review
 review_status: Draft pending legal review; practice outcome only, not legal advice or a prediction.
 authority_refs: [CRPC-423]
 standard: >-

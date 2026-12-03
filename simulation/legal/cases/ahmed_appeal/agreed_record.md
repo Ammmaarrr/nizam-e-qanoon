@@ -9,7 +9,7 @@ All facts below are fictional and fixed for this exercise.
 - Ahmed's mobile phone connected to a tower serving a broad area that included both his residence and Bilal's office between 7:58 p.m. and 8:42 p.m.
 - CCTV shows a dark sedan entering the street at 8:06 p.m. and leaving at 8:39 p.m.; neither its registration nor driver is visible.
 - A knife recovered two days later from a shared storeroom in Ahmed's apartment building bore human blood, but the serology report did not identify the deceased and no usable fingerprints were recovered.
-- A neighbour, Sana Tariq, first told police that she saw a man of Ahmed's general build leaving the building. Her section 161 CrPC statement recorded that poor lighting prevented facial identification. At trial she identified Ahmed for the first time.
+- A neighbour, Sana Tariq, first told police that she saw a man of Ahmed's general build leaving the building. Her section 161 CrPC statement recorded that poor lighting prevented facial identification. At trial she identified Ahmed for the first time. In cross-examination she was confronted with that part of her section 161 statement, and it was duly proved.
 - There is no confession, eyewitness to the stabbing, DNA match, or uniquely identifying recovery.
 
 ## Trial finding
@@ -25,4 +25,4 @@ The trial court treated motive, tower location, CCTV, Sana's identification, and
 
 ## State position
 
-The State submits that the circumstances should be assessed cumulatively; that the debt supplies motive; that the CDR and CCTV narrow opportunity; and that the identification and recovery corroborate one another. The State accepts that it bears the legal burden and that confidence alone cannot cure a missing evidentiary link.
+The State submits that the circumstances should be assessed cumulatively; that the debt supplies motive; that the CDR and CCTV narrow opportunity; and and that the identification supports them. The State does not rely on the knife recovery to connect Ahmed, because the blood was not matched to the deceased. The State accepts that it bears the legal burden and that confidence alone cannot cure a missing evidentiary link.

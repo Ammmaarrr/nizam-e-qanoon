@@ -107,9 +107,11 @@ class CaseRag:
         # Require a returned passage to share a real content word, or a synonym-expansion hit.
         content_terms = {term for term in query_terms if len(term) >= 3 and term not in self._generic_terms}
         synonym_terms = expanded - query_terms
+        # The overview describes the case and is never a source of facts, so a word shared only with it is not on topic.
+        facts = [chunk for chunk in top if chunk.reference_id != "case.scope"]
         on_topic = any(
             (content_terms & self._terms(chunk.text)) or (synonym_terms & self._terms(chunk.text))
-            for chunk in top
+            for chunk in facts
         )
         # A question naming a real record entity but asking for an unrecorded attribute
         # ("how tall is the building?") still matches on the entity word alone. If every match

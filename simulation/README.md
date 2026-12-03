@@ -71,7 +71,7 @@ python evaluation\run_live_smoke.py --output evaluation\runs\live_ollama_full_se
 
 On this measured local hardware, use a backend `NQ_LLM_TIMEOUT=650` and the Flutter `NQ_RESPONSE_TIMEOUT_SECONDS=700` define. These limits preserve slow live Ollama responses as live inference; failures still remain visible and retryable.
 
-The State turn is live but closed: Ollama selects one packet argument ID, and the service renders its curated packet text and citations, still pending formal legal review. It never displays free-form State factual propositions.
+The State turn is live but closed: Ollama selects one packet argument ID, and the service renders its curated packet text and citations, still pending formal legal review. By default it never displays free-form State factual propositions (`NQ_COUNSEL_FREEFORM=1` is an experimental opt-in).
 
 See `METHODOLOGY.md`, `RESULTS.md`, `DEMO.md`, `VERIFICATION.md`, and `COMPLETION_AUDIT.md` for evaluation, demonstration, and current gate status.
 

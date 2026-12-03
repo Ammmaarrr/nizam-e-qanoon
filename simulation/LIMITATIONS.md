@@ -1,5 +1,8 @@
 # Limitations
 
+- No qualified lawyer has reviewed the packet, and none is currently available. An AI-assisted pre-review (`evaluation/PRE_REVIEW_AI_2026-12-03.md`) is not a substitute.
+- The packet has no direct authority on the weight of a first in-court identification without a test identification parade. The PLD report citations are unverified.
+- Free-form Qwen3-14B counsel failed substantive checks; in the four-turn rally none of 12 drafts was accepted and checked replies took about 58 to 128 seconds each.
 - The case and trial record are fictional and cover only one Pakistani criminal conviction appeal.
 - The authority packet is deliberately small; absence from the packet is not a statement about the full law.
 - Pakistan Code labels some source material as under review and advises consulting Gazette notifications if doubt remains.

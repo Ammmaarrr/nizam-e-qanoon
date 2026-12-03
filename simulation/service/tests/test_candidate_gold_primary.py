@@ -17,7 +17,7 @@ from service.app.packet import CasePacket
 from evaluation.candidate_gold import summarize
 
 
-DATASET = SIMULATION_ROOT / "evaluation" / "candidate_gold" / "ahmed_primary_v0_11.json"
+DATASET = SIMULATION_ROOT / "evaluation" / "candidate_gold" / "ahmed_primary_v0_12.json"
 ITEMS = json.loads(DATASET.read_text(encoding="utf-8"))["items"]
 
 

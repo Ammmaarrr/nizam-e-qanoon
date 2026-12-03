@@ -100,7 +100,7 @@ def test_reviewer_approval_must_name_the_current_packet_version(tmp_path):
     )
     assert CasePacket.reviewer_approved(copied) is False
     signoff.write_text(
-        "- Packet version reviewed: `1.0.2-draft-review`\n"
+        "- Packet version reviewed: `1.0.3-draft-review`\n"
         "- Approved for baseline measurement: Yes\n",
         encoding="utf-8",
     )

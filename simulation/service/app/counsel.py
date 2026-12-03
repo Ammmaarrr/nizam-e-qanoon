@@ -419,6 +419,12 @@ def unsupported_appeal_threshold(ctx: CounselContext, text: str, user_turn: str)
     return None
 
 
+# Ahmed packet only: the knife has no blood match to the deceased, so it carries no weight (SC-NAVEED-2021 para 30).
+UNMATCHED_KNIFE_RELIANCE = re.compile(
+    r"\b(?:recovery|knife)\b[^.?!]{0,100}\b(?:(?:limited|some|cumulative)\s+weight|corroborates|supports|connects\s+(?:Ahmed|the\s+accused)|"
+    r"is\s+(?:still\s+)?a\s+(?:relevant\s+)?circumstance)\b", re.I)
+
+
 def check_reply(ctx: CounselContext, raw: str, user_turn: str, alerts: list[Alert], earlier: list[str] | None = None, require_urdu: bool = True) -> tuple[str, list[str], list[str]]:
     """Returns (normalized text, authority ids, violations). Empty violations means the reply may be shown."""
     text = clean(raw)
@@ -443,6 +449,8 @@ def check_reply(ctx: CounselContext, raw: str, user_turn: str, alerts: list[Aler
         violations.append(f"record: unsupported asserted record finding: {unsupported}")
     if unsupported := unsupported_appeal_threshold(ctx, text, user_turn):
         violations.append(f"appeal: unsupported clear-error threshold: {unsupported}")
+    if ctx.packet.case_id == "ahmed_appeal" and UNMATCHED_KNIFE_RELIANCE.search(text):
+        violations.append("record: relies on the knife, which has no blood match to the deceased and cannot be used against the accused")
     try:
         text, ids = ctx.packet.normalize_reply(ctx.packet.mark_statute_sections(mark_case_names(ctx.packet, text)))
         if CASE_NAME.search(re.sub(r"\[[A-Z][A-Z0-9-]+\]", "", text)):
