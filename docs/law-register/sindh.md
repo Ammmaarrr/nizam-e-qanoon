@@ -1,6 +1,6 @@
 # Sindh: 2,004 laws
 
-Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit by hand. 1,713 current, 291 not current, 0 historical. Every column, and more, is in [laws.csv](laws.csv); the column meanings are in [README.md](README.md).
+Generated 2026-12-04 by `tools/law_register.py` from the database; do not edit by hand. 1,712 current, 292 not current, 0 historical. Every column, and more, is in [laws.csv](laws.csv); the column meanings are in [README.md](README.md).
 
 | # | Title | Kind | No. | Year | Currency | Enacted | Commenced | Provisions | Lang |
 |---:|---|---|---|---:|---|---|---|---:|---|
@@ -52,12 +52,12 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 46 | Sind Weights and Measures Act, 1932 | act |  | 1932 | current |  |  | 79 | en |
 | 47 | Sind Live-Stock Improvement Act, 1933 | act | XXII | 1933 | current | 1933-12-01 |  | 83 | en |
 | 48 | Sind Village Panchayats Act, 1933 | act | VI | 1933 | current |  |  | 466 | en |
-| 49 | Opium (Sind Amendment) Act, 1934 | act | XI | 1934 | current | 1934-10-24 |  | 2 | en |
+| 49 | Opium (Sind Amendment) Act, 1934 | act | XI | 1934 | current | 1934-10-24 |  | 4 | en |
 | 50 | Identification of Prisoners(Sind Amendment) Act, 1935 | act |  | 1935 | current |  |  | 4 | en |
 | 51 | Mussalman Wakf (Sind Amendment) Act, 1935 | act |  | 1935 | current |  |  | 58 | en |
 | 52 | Sind Criminal Procedure (Elections Offences) Amendment Act, 1935 | act |  | 1935 | current |  |  | 6 | en |
 | 53 | Sind Public Trusts Registration Act, 1935 | act |  | 1935 | current |  |  | 57 | en |
-| 54 | Sind Legislative Assembly (Speaker's and Deputy Speaker's Salaries) Act, 1937 | act | II | 1937 | current |  |  | 4 | en |
+| 54 | Sind Legislative Assembly (Speaker's and Deputy Speaker's Salaries) Act, 1937 | act | II | 1937 | current | 1937-06-17 |  | 5 | en |
 | 55 | Sindh Famine Relief Fund Act, 1937 | act | IV | 1937 | current |  |  | 15 | en |
 | 56 | Sindh Legislative Assembly(Removal of Disqualifications) Act, 1937 | act |  | 1937 | current |  |  | 7 | en |
 | 57 | Sindh Betting Tax Act, 1938 | act | XV | 1938 | current | 1938-10-06 |  | 15 | en |
@@ -65,7 +65,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 59 | Sindh Legislative Assembly Members Salaries and Allowance Act, 1938 | act | V | 1938 | current | 1938-06-04 |  | 21 | en |
 | 60 | Stamp(Sindh Amendment) Act, 1938 | act | XII | 1938 | current |  |  | 6 | en |
 | 61 | Agriculture Produce Markets Act, 1939 | act |  | 1939 | current |  |  | 206 | en |
-| 62 | Court Fees(Sindh Amendment) Act, 1939 | act |  | 1939 | current | 1939-05-08 |  | 2 | en |
+| 62 | Court Fees(Sindh Amendment) Act, 1939 | act |  | 1939 | current | 1939-05-18 |  | 4 | en |
 | 63 | Provincial Insolvency(Sindh Amendment) Act, 1939 | act |  | 1939 | current | 1939-07-20 |  | 7 | en |
 | 64 | Sindh Deti Leti Act, 1939 | act |  | 1939 | current |  |  | 32 | en |
 | 65 | Sindh Legislative Assembly Elections(Expenses and Employment of Persons) Act, 1939 | act |  | 1939 | current |  |  | 14 | en |
@@ -75,14 +75,14 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 69 | Sindh Sales of Motor Spirit Taxation Act, 1939 | act | XX | 1939 | current | 1939-07-06 |  | 78 | en |
 | 70 | Transfer of Property and the Registration(Sindh Amendment) Act, 1939 | act | XIV | 1939 | current |  |  | 13 | en |
 | 71 | Agricultural Produce Markets Rules, 1940 | rules |  | 1940 | current |  |  | 486 | en |
-| 72 | Public Inquiries Act, 1940 | act |  | 1940 | current |  |  | 36 | en |
+| 72 | Public Inquiries Act, 1940 | act |  | 1940 | current | 1940-03-07 |  | 41 | en |
 | 73 | Sindh Agricultural Produce Markets Act, 1940 | act |  | 1940 | current |  |  | 169 | en |
 | 74 | Sindh Agriculturists Relief Act, 1940 | act |  | 1940 | current | 1940-04-25 |  | 50 | en |
 | 75 | Sindh Consumption of Intoxicants Restriction Act, 1940 | act |  | 1940 | current |  |  | 66 | en |
-| 76 | Sindh Holy Quran Act, 1940 | act |  | 1940 | current |  |  | 7 | en |
+| 76 | Sindh Holy Quran Act, 1940 | act |  | 1940 | current | 1940-05-16 |  | 12 | en |
 | 77 | Sindh Law Officer (Conditions of Service) Rules, 1940 | rules |  | 1940 | current |  |  | 530 | en |
 | 78 | Sindh Zamindars Children Education Act, 1940 | act |  | 1940 | current |  |  | 43 | en |
-| 79 | Agriculturists Loans(Sindh Amendment) Act, 1941 | act |  | 1941 | current |  |  | 6 | en |
+| 79 | Agriculturists Loans(Sindh Amendment) Act, 1941 | act |  | 1941 | current | 1941-07-31 | 1941-07-31 | 7 | en |
 | 80 | Lunacy Sindh District Municipal and Sindh Municipal Boroughs(Amendment) Act, 1941 | act |  | 1941 | current |  |  | 10 | en |
 | 81 | Sindh Debtconciliation Act, 1941 | act | IX | 1941 | current |  |  | 135 | en |
 | 82 | Sindh Ministers Salaries Act, 1941 | act |  | 1941 | current |  |  | 18 | en |
@@ -102,12 +102,12 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 96 | Sind Rural Credit and Land Transfer Act, 1947 | act | XLIX | 1947 | current |  |  | 101 | en |
 | 97 | Motor Vehicles (Sind Amendment) Act, 1948 | act |  | 1948 | current | 1948-03-17 |  | 25 | en |
 | 98 | Sind Cattle (Contagious Diseases) Act, 1948 | act | VIII | 1948 | current | 1948-03-16 |  | 84 | en |
-| 99 | Sind Drug Advertisement Control Act, 1948 | act |  | 1948 | current |  |  | 25 | en |
+| 99 | Sind Drug Advertisement Control Act, 1948 | act |  | 1948 | not_current from 1973-06-28 |  |  | 25 | en |
 | 100 | Sind Finance Act, 1948 | act | V | 1948 | current | 1948-03-16 |  | 20 | en |
-| 101 | Sind Home Guards Act, 1948 | act |  | 1948 | current |  |  | 33 | en |
+| 101 | Sind Home Guards Act, 1948 | act |  | 1948 | current |  |  | 32 | en |
 | 102 | Sind Provisional Collection of Taxes Act, 1948 | act | I | 1948 | current |  |  | 15 | en |
-| 103 | Sind Special Tribunal Act, 1948 | act | XVI | 1948 | current |  |  | 29 | en |
-| 104 | Sind Urban Immovable Property Tax Act, 1948 | act | IX | 1948 | current |  |  | 71 | en |
+| 103 | Sind Special Tribunal Act, 1948 | act | XVI | 1948 | current | 1948-03-17 | 1948-03-17 | 36 | en |
+| 104 | Sind Urban Immovable Property Tax Act, 1948 | act | IX | 1948 | current | 1948-03-16 |  | 70 | en |
 | 105 | Press and Registration of Books (Sind Amendment) Act, 1949 | act | X | 1949 | current | 1949-05-12 |  | 3 | en |
 | 106 | Code of Criminal Procedure (Sind Amendment) Act, 1950 | act |  | 1950 | current | 1950-05-20 |  | 3 | en |
 | 107 | Muslim Personal Law (Shariat) Application (Sind Amendment) Act, 1950 | act |  | 1950 | current | 1950-05-17 |  | 4 | en |
@@ -133,7 +133,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 127 | Sindh Rent Restriction Act, 1952 | act | XIX | 1952 | current | 1952-10-06 |  | 123 | en |
 | 128 | Sindh Special Tribunal Act, 1952 | act |  | 1952 | current |  |  | 18 | en |
 | 129 | The Sind Frontier Regulations (Repeal) Act, 1952 | act | XXXII | 1952 | current |  |  | 14 | en |
-| 130 | Sindh Local Boards(Cancellation Of Nomination) Act, 1953 | act | XIII | 1953 | current |  |  | 6 | en |
+| 130 | Sindh Local Boards(Cancellation Of Nomination) Act, 1953 | act | XIII | 1953 | current | 1953-10-06 |  | 7 | en |
 | 131 | Sindh Cotton (Control) Act, 1954 | act | I | 1954 | current | 1954-04-26 |  | 157 | en |
 | 132 | Sind Children Act, 1955 | act |  | 1955 | current |  |  | 272 | en |
 | 133 | Sind Foodgrains Nationalization Board Act, 1955 | act |  | 1955 | current |  |  | 11 | en |
@@ -1061,8 +1061,8 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1055 | Sindh Land Tax and Agricultural Income Tax (Amendment) Ordinance, 2001 | ordinance | XXX | 2001 | current | 2001-08-31 |  | 36 | en |
 | 1056 | Sindh Laws (Amendment) Ordinance, 2001 | ordinance | XXXVI | 2001 | current | 2001-11-28 |  | 121 | en |
 | 1057 | Sindh Local Government (Amendment) Ordinance, 2001 | ordinance | XXXI | 2001 | current | 2001-09-26 |  | 10 | en |
-| 1058 | Sindh Local Government (Local Fund Budget) Rules, 2001 | rules |  | 2001 | current | 2001-12-05 |  | 10 | en |
-| 1059 | Sindh Local Government (Local Fund Budget) Rules, 2001 | rules |  | 2001 | current |  |  | 10 | en |
+| 1058 | Sindh Local Government (Local Fund Budget) Rules, 2001 | rules |  | 2001 | current |  |  | 10 | en |
+| 1059 | Sindh Local Government (Local Fund Budget) Rules, 2001 | rules |  | 2001 | current | 2001-12-05 |  | 10 | en |
 | 1060 | Sindh Local Government (Property) Rules, 2001 | rules |  | 2001 | current | 2001-12-05 |  | 67 | en |
 | 1061 | Sindh Local Government (Second Amendment) Ordinance, 2001 | ordinance | XXXIV | 2001 | current | 2001-10-27 |  | 28 | en |
 | 1062 | Sindh Local Government (Taluka, Town Municipal Administration, Union Administration) Rules, 2001 | rules |  | 2001 | current | 2001-12-15 |  | 23 | en |
@@ -1474,7 +1474,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1468 | Special Assistants Appointment Powers, Functions, Salaries, Allowances and Privileges (Amendment) Act, 2013 | act | XXXI | 2013 | current |  |  | 4 | en |
 | 1469 | Street Children Shelter Home Act, 2013 | act |  | 2013 | current |  |  | 37 | en |
 | 1470 | Tuberculosis Notification Ordinance, 2013 | ordinance | X | 2013 | not_current from 2014-06-29 |  |  | 136 | en |
-| 1471 | Child Marriages Restraint Act, 2014 | act | XV | 2014 | current | 2014-06-10 | 2014-06-10 | 21 | en |
+| 1471 | Child Marriages Restraint Act, 2014 | act | XV | 2014 | current | 2014-06-10 | 2014-06-10 | 31 | en |
 | 1472 | Coal Tariff Determination Rules, 2014 | rules |  | 2014 | current |  |  | 279 | en |
 | 1473 | Dow University of Health Sciences (Amendment) Ordinance, 2014 | ordinance | III | 2014 | not_current from 2015-03-11 | 2014-09-12 |  | 5 | en |
 | 1474 | Environmental Samples Rules, 2014 | rules |  | 2014 | current | 2014-12-16 |  | 70 | en |
@@ -1512,7 +1512,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1506 | Sindh Finance Act, 2014 | act | XVII | 2014 | current |  | 2014-07-01 | 138 | en |
 | 1507 | Sindh Human Rights Commission (Chairperson and Members) Condition of Service Rules, 2014 | rules |  | 2014 | current |  |  | 23 | en |
 | 1508 | Sindh Injured Persons (Medical Aid) Act, 2014 | act | XX | 2014 | current |  |  | 34 | en |
-| 1509 | Sindh Local Government (Amendment) Act, 2014 | act | XVI | 2014 | current | 2014-10-28 |  | 23 | en |
+| 1509 | Sindh Local Government (Amendment) Act, 2014 | act | XVI | 2014 | current | 2014-10-28 | 2014-10-28 | 23 | en |
 | 1510 | Sindh Mass Transit Authority Act, 2014 | act |  | 2014 | current |  |  | 268 | en |
 | 1511 | Sindh Mental Health Rules, 2014 | rules |  | 2014 | current |  |  | 208 | en |
 | 1512 | Sindh Prohibition of Non-Degradable Plastic Products (Manufacturing, Sale and Usage) Rules 2014 | rules |  | 2014 | current | 2014-12-16 |  | 51 | en |
@@ -1579,7 +1579,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1573 | Sindh Payment of Wages Act, 2015 | act |  | 2015 | current |  |  | 171 | en |
 | 1574 | Sindh Sales Tax on Services (Amendment) Act, 2015 | act |  | 2015 | current | 2016-02-16 |  | 7 | en |
 | 1575 | Sindh Security of Vulnerable Establishments Act, 2015 | act | XXIX | 2015 | current | 2015-06-01 | 2015-06-01 | 67 | en |
-| 1576 | Sindh Security of Vulnerable Establishments Ordinance, 2015 | ordinance | II | 2015 | not_current from 2016-06-28 |  |  | 65 | en |
+| 1576 | Sindh Security of Vulnerable Establishments Ordinance, 2015 | ordinance | II | 2015 | not_current from 2015-06-01 |  |  | 65 | en |
 | 1577 | Sindh Service Tribunal Establishment ( Appointment, Promotion and Conditions of Service) Rules, 2015 | rules |  | 2015 | current | 2015-04-30 |  | 100 | en |
 | 1578 | Sindh Service Tribunals (Fourth Amendment) Act, 2015 | act | XXXI | 2015 | current | 2015-06-04 | 2015-06-04 | 6 | en |
 | 1579 | Sindh Service Tribunals (Third Amendment) Act, 2015 | act | XXX | 2015 | current | 2015-06-04 | 2015-06-04 | 6 | en |
@@ -1594,7 +1594,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1588 | Barret Hodgson International University at Karachi (Amendment) Act, 2016 | act |  | 2016 | current |  |  | 11 | en |
 | 1589 | Barrett Hodgson International University at Karachi (Amendment), Act 2016 | act |  | 2016 | current |  |  | 14 | en |
 | 1590 | Benazir Bhutto Shaheed University of Technology and Skill Development Act, 2016 | act | XIX | 2016 | current | 2016-05-30 | 2016-05-30 | 606 | en |
-| 1591 | Child Marriages Restraint Rules, 2016 | rules |  | 2016 | current |  |  | 132 | en |
+| 1591 | Child Marriages Restraint Rules, 2016 | rules |  | 2016 | current |  |  | 237 | en |
 | 1592 | Food Authority Act, 2016 | act |  | 2016 | current | 2017-04-08 |  | 334 | en |
 | 1593 | Ilma University Act, 2016 | act |  | 2016 | current |  |  | 44 | en |
 | 1594 | Karachi Development Authority (Revival and Amending) Act, 2016 | act | XVI | 2016 | current | 2016-05-11 | 2016-05-11 | 17 | en |
@@ -1948,7 +1948,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1942 | Adam Institute of Social and Management Sciences (Aisms) Act, 2025 | act |  | 2025 | current | 2026-02-18 | 2026-02-18 | 399 | en |
 | 1943 | Aga Khan Properties (Succession and Transfer) Act, 2025 | act | IX | 2025 | current |  |  | 45 | en |
 | 1944 | Agricultural Income Tax (Amendment) Act, 2025 | act | XXV | 2025 | current |  |  | 11 | en |
-| 1945 | Agricultural Income Tax Act, 2025 | act |  | 2025 | current |  |  | 67 | en |
+| 1945 | Agricultural Income Tax Act, 2025 | act |  | 2025 | current | 2025-02-11 |  | 123 | en |
 | 1946 | Anti-Terrorism (Sindh Amendment) Act, 2025 | act | XXIII | 2025 | current |  |  | 25 | en |
 | 1947 | Aror University of Art, Architecture, Design, and Heritage, Sukkur (Amendment) Act, 2025 | act | XIII | 2025 | current |  |  | 15 | en |
 | 1948 | Boards of Intermediate and Secondary Education (Second Amendment) Act, 2025 | act | XXIV | 2025 | current |  |  | 7 | en |

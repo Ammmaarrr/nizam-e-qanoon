@@ -1172,6 +1172,31 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-263 · 2026-12-04 · The database's state is a generated document; the stale schema and state docs brought to 4 Dec
+Area: process/docs (extends D-262; docs/03 §11, SCHEMA.md) · Status: standing
+- **New, generated:** `docs/DATABASE-STATE.md`, by `tools/db_state_report.py`, read-only from the live catalogue. It holds the
+  overview (size, Postgres, collation, extensions, settings, WAL, migrations checked against git both ways), exact corpus
+  counts, the space of every table and materialized view (table data, indexes, long values, rows, dead rows, last vacuum),
+  health (invalid indexes, unchecked constraints, large never-scanned indexes, RLS, roles), every migration with its sha256,
+  and the full schema: every column, constraint, index, trigger, policy, view definition, function, enum and sequence. Never
+  edited by hand. It is what is *there*; SCHEMA.md stays what each table *means*, and where they differ on a column the
+  generated file is right.
+- **Why:** SCHEMA.md described the database of 17 Nov (53 tables, 103 migrations, 4.8 GB). 42 tables and views were
+  unnamed in it, among them everything from 0139 to 0148, and its enum list lacked `division` and three types. A hand-kept
+  count goes stale within a day (the tripwire lesson in CLAUDE.md); a generated one does not.
+- **Brought to 4 Dec:** SCHEMA.md (header; `operative_provision` gains 0146's verified-invalidation filter; the smaller
+  evidence tables named; `source_not_law`; the citator, facets and judgment-prune tables 0139–0149; the views to query;
+  enums from the catalogue; migrations). CLAUDE.md's measured facts (10,809 laws, 1,200,068 provisions, 64,273 judgments,
+  14.6 GB) and repo layout. Regenerated from the database: AGENT-CONTEXT.md, PENDING-REGISTER.md (1,643 laws to work on),
+  law-register/.
+- **Database, 4 Dec 00:09–00:40:** 14.6 GB (table data 8.2, indexes 6.0); 153 migrations, none missing; 740 indexes, none
+  invalid; no unchecked constraint; no dead-row backlog; WAL 1.7 GB. The chunk fingerprint equals the 3 Dec clean-up pass's
+  (`1160408:-1235045991521`): nothing recorded since.
+- **Found, not changed:** `law_citation_count` (0107, the library's order) was measured on 17 Nov; the 467 laws released
+  since have no row. Rebuilding it is `tools/measure_law_citations.py`, a corpus-derived job left for a quiet corpus. Only the
+  owner role `nizam` exists, so the six RLS-forced generation tables have no policies yet (an application role is L6 work).
+- **Where:** `tools/db_state_report.py`, `docs/DATABASE-STATE.md`, `docs/SCHEMA.md`, `CLAUDE.md`.
+
 ### D-262 · 2026-12-03 · The transfer kit carries the models again; its space check follows the real database; the database read healthy
 Area: process/deploy (extends D-087; D-098, D-099, D-101) · Status: standing
 - **Fixed in `build_kit.sh`:** it listed only the files at the top of each export. The query encoder, its GPU bundle and the

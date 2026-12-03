@@ -1,6 +1,6 @@
 # Punjab: 1,366 laws
 
-Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit by hand. 1,346 current, 16 not current, 4 historical. Every column, and more, is in [laws.csv](laws.csv); the column meanings are in [README.md](README.md).
+Generated 2026-12-04 by `tools/law_register.py` from the database; do not edit by hand. 1,345 current, 17 not current, 4 historical. Every column, and more, is in [laws.csv](laws.csv); the column meanings are in [README.md](README.md).
 
 | # | Title | Kind | No. | Year | Currency | Enacted | Commenced | Provisions | Lang |
 |---:|---|---|---|---:|---|---|---|---:|---|
@@ -63,7 +63,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 57 | Punjab Minor Canals Act, 1905 | act | III | 1905 | current |  |  | 227 | en |
 | 58 | Code of Civil Procedure Act, 1908 | act | V | 1908 | current |  |  | 3,182 | en |
 | 59 | Explosive Substances Act, 1908 | act | VI | 1908 | current | 1908-06-08 |  | 12 | en |
-| 60 | Limitation Act, 1908 | act | IX | 1908 | current | 1908-08-07 |  | 317 | en |
+| 60 | Limitation Act, 1908 | act | IX | 1908 | current | 1908-08-07 |  | 311 | en |
 | 61 | Registration Act, 1908 | act | XVI | 1908 | current |  |  | 351 | en |
 | 62 | Colonization of Government Lands (Punjab) Act, 1912 | act | V | 1912 | current | 1912-06-21 |  | 117 | en |
 | 63 | Administrator General’s Act, 1913 | act | III | 1913 | current | 1913-03-07 |  | 168 | en |
@@ -479,7 +479,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 473 | The Punjab Professions and Trades Tax Rules, 1977 | rules | XV | 1977 | current |  |  | 29 | en |
 | 474 | Foodstuffs and Fertilizers (Cancellation of Authorizations and Dealerships) Ordinance, 1978 | ordinance | XXI | 1978 | current | 1978-10-22 | 1978-10-22 | 12 | en |
 | 475 | Murree Kahuta Hilly Areas Development Authority (Repeal) Ordinance, 1978 | ordinance | XV | 1978 | current | 1978-08-01 | 1978-08-01 | 10 | en |
-| 476 | Punjab Agricultural Produce Markets Ordinance, 1978 | ordinance | XXIII | 1978 | current | 1978-12-18 | 1978-12-18 | 251 | en |
+| 476 | Punjab Agricultural Produce Markets Ordinance, 1978 | ordinance | XXIII | 1978 | not_current from 2018-05-24 | 1978-12-18 | 1978-12-18 | 251 | en |
 | 477 | Punjab Buildings Department Draftsman and Tracers Service Rules, 1978 | rules |  | 1978 | current |  |  | 10 | en |
 | 478 | Punjab Contributory Provident Fund Rules, 1978 | rules |  | 1978 | current |  |  | 382 | en |
 | 479 | Punjab Corporation Employees (Special Powers) Ordinance, 1978 | ordinance | VIII | 1978 | current | 1978-04-19 | 1978-04-19 | 9 | en |

@@ -1,6 +1,6 @@
 # Balochistan: 1,030 laws
 
-Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit by hand. 1,020 current, 9 not current, 1 historical. Every column, and more, is in [laws.csv](laws.csv); the column meanings are in [README.md](README.md).
+Generated 2026-12-04 by `tools/law_register.py` from the database; do not edit by hand. 1,019 current, 10 not current, 1 historical. Every column, and more, is in [laws.csv](laws.csv); the column meanings are in [README.md](README.md).
 
 | # | Title | Kind | No. | Year | Currency | Enacted | Commenced | Provisions | Lang |
 |---:|---|---|---|---:|---|---|---|---:|---|
@@ -43,7 +43,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 37 | The Prisons (West Pakistan Amendment) Act, 1958 | act | XLI | 1958 | current |  |  | 5 | en |
 | 38 | The West Pakistan Agricultural Development Finance Corporation (Recovery of Arrears) Act, 1958 | act | XVIII | 1958 | current |  |  | 8 | en |
 | 39 | The West Pakistan Epidemic Diseases Act, 1958 | act | XXXVI | 1958 | current |  |  | 15 | en |
-| 40 | The West Pakistan Maternity Benefit Ordinance, 1958 | ordinance |  | 1958 | current |  |  | 71 | en |
+| 40 | The West Pakistan Maternity Benefit Ordinance, 1958 | ordinance |  | 1958 | not_current from 2022-04-27 |  |  | 71 | en |
 | 41 | The West Pakistan Mineral Development Corporation Act, 1958 | act | XXVI | 1958 | current | 1958-04-24 |  | 87 | en |
 | 42 | The Balochistan Juvenile Smoking Ordinance, 1959 | ordinance |  | 1959 | current |  |  | 19 | en |
 | 43 | The Balochistan Undesirable Companies Ordinance, 1959 | ordinance |  | 1959 | current |  |  | 41 | en |
@@ -123,7 +123,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 117 | Balochistan Mining Concessions (Acquisition) Act, 1973 | act | VIII | 1973 | current |  |  | 37 | en |
 | 118 | The Abolition of Shishak Act, 1973 | act | X | 1973 | current |  |  | 12 | en |
 | 119 | The Balochistan Control On Possession and Consumption of Drugs Act, 1973 | act | V | 1973 | current |  |  | 32 | en |
-| 120 | The Balochistan Development Fund Cess Act, 1973 | act | IV | 1973 | current | 1973-01-19 |  | 21 | en |
+| 120 | The Balochistan Development Fund Cess Act, 1973 | act | IV | 1973 | current | 1973-01-19 | 1973-01-19 | 21 | en |
 | 121 | The Balochistan Land Reforms Regulation Amendment Act, 1973 | act | VI | 1973 | current |  |  | 38 | en |
 | 122 | The Balochistan Prohibition of Public Meetings on Public Thoroughfares Act, 1973 | act | XI | 1973 | current |  |  | 16 | en |
 | 123 | The Motor Vehicles Taxation Act Extension To The Tribal Areas of Balochistan Regulation, 1973 | regulation | II | 1973 | current |  |  | 5 | en |

@@ -1,6 +1,6 @@
-# Federal (incl. Islamabad Capital Territory): 3,562 laws
+# Federal (incl. Islamabad Capital Territory): 4,026 laws
 
-Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit by hand. 2,452 current, 439 not current, 671 historical. Every column, and more, is in [laws.csv](laws.csv); the column meanings are in [README.md](README.md).
+Generated 2026-12-04 by `tools/law_register.py` from the database; do not edit by hand. 2,900 current, 459 not current, 667 historical. Every column, and more, is in [laws.csv](laws.csv); the column meanings are in [README.md](README.md).
 
 | # | Title | Kind | No. | Year | Currency | Enacted | Commenced | Provisions | Lang |
 |---:|---|---|---|---:|---|---|---|---:|---|
@@ -165,7 +165,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 159 | Married Women’s Property Act, 1874 | act |  | 1874 | current | 1874-02-24 |  | 15 | en |
 | 160 | The Administrator General's Act, 1874 | act |  | 1874 | historical from 1947-08-15 |  |  | 126 | en |
 | 161 | The British Burma Municipal Act, 1874 | act | VII | 1874 | historical from 1947-08-15 | 1874-03-24 |  | 76 | en |
-| 162 | The European British Minors Act, 1874 | act | XIII | 1874 | historical from 1947-08-15 | 1874-12-08 |  | 62 | en |
+| 162 | The European British Minors Act, 1874 | act | XIII | 1874 | historical from 1947-08-15 | 1874-12-08 | 1874-12-08 | 62 | en |
 | 163 | The European Vagrancy Act, 1874 | act | IX | 1874 | historical from 1947-08-15 | 1874-04-07 |  | 59 | en |
 | 164 | The Foreign Recruiting Act, 1874 | act | IV | 1874 | historical from 1947-08-15 | 1874-02-24 |  | 10 | en |
 | 165 | The Kullu Appeals Act, 1874 | act | V | 1874 | historical from 1947-08-15 | 1874-03-10 |  | 3 | en |
@@ -188,7 +188,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 182 | Sindh Revenue Jurisdiction Act, 1876 | act |  | 1876 | current | 1876-03-28 |  | 42 | en |
 | 183 | The Bhaunagar Act, 1876 | act | XX | 1876 | historical from 1947-08-15 |  |  | 5 | en |
 | 184 | The Bombay Municipal Debentures Act, 1876 | act |  | 1876 | historical from 1947-08-15 |  |  | 4 | en |
-| 185 | The British Burma Labour Law, 1876 | act | III | 1876 | historical from 1947-08-15 | 1876-01-25 |  | 148 | en |
+| 185 | The British Burma Labour Law, 1876 | act | III | 1876 | historical from 1947-08-15 | 1876-01-25 | 1876-01-25 | 148 | en |
 | 186 | The Burma Land and Revenue Act, 1876 | act | II | 1876 | historical from 1947-08-15 | 1876-01-18 |  | 149 | en |
 | 187 | The Chutia Nagpur Encumbered Estates Act, 1876 | act | VI | 1876 | historical from 1947-08-15 | 1876-03-14 |  | 17 | en |
 | 188 | The Museum Act, 1876 | act | XXII | 1876 | historical from 1947-08-15 |  |  | 20 | en |
@@ -237,7 +237,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 231 | The Transport of Salt Act, 1879 | act | XVI | 1879 | historical from 1947-08-15 |  |  | 10 | en |
 | 232 | Kazis Act, 1880 | act |  | 1880 | current | 1880-07-09 |  | 8 | en |
 | 233 | Religious Societies Act, 1880 | act |  | 1880 | current |  |  | 11 | en |
-| 234 | The Burma Boundaries Act, 1880 | act | V | 1880 | historical from 1947-08-15 | 1880-02-20 |  | 46 | en |
+| 234 | The Burma Boundaries Act, 1880 | act | V | 1880 | historical from 1947-08-15 | 1880-02-20 | 1880-02-20 | 46 | en |
 | 235 | The Burma District Cesses and Rural Police Act, 1880 | act | II | 1880 | historical from 1947-08-15 |  |  | 47 | en |
 | 236 | The Census Act, 1880 | act |  | 1880 | historical from 1947-08-15 | 1880-11-03 |  | 18 | en |
 | 237 | The Courts Act, 1880 | act | XI | 1880 | historical from 1947-08-15 |  |  | 5 | en |
@@ -263,7 +263,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 257 | The Burma Steam-boilers and Prime-movers Act, 1882 | act | XVIII | 1882 | historical from 1947-08-15 | 1882-08-18 |  | 15 | en |
 | 258 | The Companies Act, 1882 | act |  | 1882 | historical from 1947-08-15 |  |  | 453 | en |
 | 259 | The Indian Salt Act, 1882 | act |  | 1882 | historical from 1947-08-15 |  |  | 47 | en |
-| 260 | The Inland Emigration Act, 1882 | act | I | 1882 | historical from 1947-08-15 | 1882-01-06 |  | 261 | en |
+| 260 | The Inland Emigration Act, 1882 | act | I | 1882 | historical from 1947-08-15 | 1882-01-06 | 1882-01-06 | 261 | en |
 | 261 | The Paper Currency Act, 1882 | act | XX | 1882 | historical from 1947-08-15 | 1882-10-26 |  | 88 | en |
 | 262 | The Presidency Small Cause Courts Act, 1882 | act | XV | 1882 | historical from 1947-08-15 | 1882-03-17 |  | 141 | en |
 | 263 | The Punjab University Act | act | XIX | 1882 | historical from 1947-08-15 | 1882-10-05 | 1882-10-05 | 79 | en |
@@ -304,7 +304,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 298 | The Glanders and Farcy Act, 1886 | act |  | 1886 | historical from 1947-08-15 |  |  | 1 | en |
 | 299 | The Indian Income Tax Act, 1886 | act |  | 1886 | historical from 1947-08-15 |  |  | 6 | en |
 | 300 | The Jhansi and Morar Act, 1886 | act | XVII | 1886 | historical from 1947-08-15 |  |  | 11 | en |
-| 301 | The Lahore Tramways Act, 1886 | act | I | 1886 | historical from 1947-08-15 | 1886-01-06 |  | 65 | en |
+| 301 | The Lahore Tramways Act, 1886 | act | I | 1886 | historical from 1947-08-15 | 1886-01-06 | 1886-01-06 | 65 | en |
 | 302 | The License-tax Act, 1886 | act | II | 1886 | historical from 1947-08-15 | 1886-01-29 |  | 185 | en |
 | 303 | The Lieutenant-Governor's (N.W.P) Functions Act, 1886 | act |  | 1886 | historical from 1947-08-15 | 1886-09-24 |  | 3 | en |
 | 304 | The Lower Burma Gaols Delivery Act, 1886 | act | XVI | 1886 | historical from 1947-08-15 | 1886-07-16 |  | 22 | en |
@@ -384,7 +384,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 378 | The Tributary Mahals of Orissa Act, 1893 | act | XI | 1893 | historical from 1947-08-15 |  |  | 15 | en |
 | 379 | Land Acquisition Act, 1894 | act |  | 1894 | current | 1894-02-02 |  | 197 | en |
 | 380 | Prisons Act, 1894 | act |  | 1894 | current |  |  | 213 | en |
-| 381 | The Cotton Duties Act, 1894 | act | XVII | 1894 | not_current from 1896-02-03 | 1894-12-27 |  | 118 | en |
+| 381 | The Cotton Duties Act, 1894 | act | XVII | 1894 | not_current from 1896-02-03 | 1894-12-27 | 1894-12-27 | 118 | en |
 | 382 | The Indian Tariff Act, 1894 | act |  | 1894 | historical from 1947-08-15 |  |  | 1 | en |
 | 383 | The Repealing and Amending Act, 1894 | act | IV | 1894 | historical from 1947-08-15 |  |  | 13 | en |
 | 384 | Government Grants Act, 1895 | act |  | 1895 | current | 1895-10-10 |  | 5 | en |
@@ -398,13 +398,13 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 392 | The Validation of Marriages (Bangalore) Act, 1895 | act | XVII | 1895 | historical from 1947-08-15 |  |  | 3 | en |
 | 393 | Act No. I of 1896 — An Act to amend the Indian Emigration Act, 1883 | act | I | 1896 | historical from 1947-08-15 |  |  | 2 | en |
 | 394 | Sindh Incumbered Estates Act, 1896 | act |  | 1896 | current | 1896-10-16 | 1896-10-16 | 101 | en |
-| 395 | The Cotton Duties Act, 1896 | act | II | 1896 | historical from 1947-08-15 | 1896-02-03 |  | 142 | en |
+| 395 | The Cotton Duties Act, 1896 | act | II | 1896 | historical from 1947-08-15 | 1896-02-03 | 1896-02-03 | 142 | en |
 | 396 | The Inland Bonded Warehouses Act, 1896 | act |  | 1896 | historical from 1947-08-15 |  |  | 9 | en |
 | 397 | Act No. I of 1897 | act |  | 1897 | historical from 1947-08-15 |  |  | 2 | en |
 | 398 | Epidemic Diseases Act, 1897 | act |  | 1897 | not_current from 2026-06-19 | 1897-02-04 |  | 10 | en |
 | 399 | Epidemic Diseases Act, 1897 | act |  | 1897 | not_current from 2026-06-19 (as made; served via its consolidated text) |  |  | 3 | en |
 | 400 | Fisheries Act, 1897 | act |  | 1897 | current | 1897-02-04 |  | 26 | en |
-| 401 | General Clauses Act, 1897 | act |  | 1897 | current | 1897-03-11 |  | 144 | en |
+| 401 | General Clauses Act, 1897 | act |  | 1897 | current | 1897-03-11 |  | 159 | en |
 | 402 | Provident Funds (Amendment) Act, 1903 | act |  | 1897 | historical from 1947-08-15 |  |  | 3 | en |
 | 403 | Reformatory Schools Act, 1897 | act |  | 1897 | current | 1897-03-11 |  | 102 | en |
 | 404 | The Bhopal Coinage Act, 1897 | act | XI | 1897 | historical from 1947-08-15 | 1897-03-19 | 1897-03-19 | 4 | en |
@@ -412,12 +412,12 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 406 | The Local Authorities (Emergency) Loans Act, 1897 | act |  | 1897 | historical from 1947-08-15 |  |  | 2 | en |
 | 407 | The Repealing and Amending Act, 1897 | act | V | 1897 | historical from 1947-08-15 |  |  | 9 | en |
 | 408 | The Short Titles Act, 1897 | act | XIV | 1897 | historical from 1947-08-15 |  |  | 6 | en |
-| 409 | Code of Criminal Procedure, 1898 | act |  | 1898 | current |  |  | 1,749 | en |
+| 409 | Code of Criminal Procedure, 1898 | act |  | 1898 | current |  |  | 1,748 | en |
 | 410 | Lepers Act, 1898 | act |  | 1898 | current | 1898-02-04 |  | 50 | en |
 | 411 | Post Office Act, 1898 | act |  | 1898 | current |  |  | 262 | en |
 | 412 | The Burma Laws Act, 1898 | act |  | 1898 | historical from 1947-08-15 |  |  | 67 | en |
 | 413 | The Central Provinces Tenancy Act, 1898 | act | 11 | 1898 | historical from 1947-08-15 |  |  | 351 | en |
-| 414 | The Code of Criminal Procedure Act, 1898 | act | V | 1898 | historical from 1947-08-15 | 1898-03-22 |  | 1,989 | en |
+| 414 | The Code of Criminal Procedure Act, 1898 | act | V | 1898 | current (as made; served via its consolidated text) | 1898-03-22 |  | 1,989 | en |
 | 415 | The Indian Insolvency Rules Act, 1898 | act |  | 1898 | historical from 1947-08-15 | 1898-09-02 | 1898-09-02 | 5 | en |
 | 416 | The Live-stock Importation Act, 1898 | act | IX | 1898 | historical from 1947-08-15 | 1898-08-12 | 1898-08-12 | 12 | en |
 | 417 | The Paper Currency Act, 1898 | act | II | 1898 | historical from 1947-08-15 |  |  | 8 | en |
@@ -436,7 +436,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 430 | The Lower Burma Courts Act, 1900 | act | VI | 1900 | historical from 1947-08-15 | 1900-03-22 |  | 194 | en |
 | 431 | The Assam Labour and Emigration Act, 1901 | act |  | 1901 | historical from 1947-08-15 |  |  | 5 | en |
 | 432 | The Sind District Municipal Act, 1901 | act |  | 1901 | historical from 1947-08-15 |  |  | 2 | en |
-| 433 | The Tolls (Army) Act, 1901 | act |  | 1901 | historical from 1947-08-15 |  |  | 60 | en |
+| 433 | The Tolls (Army) Act, 1901 | act |  | 1901 | current (as made; served via its consolidated text) |  |  | 60 | en |
 | 434 | Tolls (Army and Air Force) Act, 1901 | act |  | 1901 | current | 1901-02-22 |  | 52 | en |
 | 435 | ACT VI of 1902 | act | VI | 1902 | historical from 1947-08-15 |  |  | 1 | en |
 | 436 | The Administrators General and Official Trustees Act, 1902 | act | V | 1902 | historical from 1947-08-15 | 1902-02-14 |  | 22 | en |
@@ -474,10 +474,10 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 468 | Code of Civil Procedure, 1908 | act |  | 1908 | current |  |  | 2,721 | en |
 | 469 | Criminal Law Amendment Act, 1908 | act |  | 1908 | current | 1908-12-11 |  | 46 | en |
 | 470 | Explosive Substances Act, 1908 | act |  | 1908 | current | 1908-06-08 |  | 13 | en |
-| 471 | Limitation Act, 1908 | act |  | 1908 | current | 1908-08-07 |  | 310 | en |
+| 471 | Limitation Act, 1908 | act |  | 1908 | current | 1908-08-07 |  | 316 | en |
 | 472 | Ports Act, 1908 | act |  | 1908 | current |  |  | 269 | en |
 | 473 | Registration Act, 1908 | act |  | 1908 | current | 1908-12-18 |  | 352 | en |
-| 474 | The Code of Civil Procedure Act, 1908 | act | V | 1908 | historical from 1947-08-15 | 1908-03-21 |  | 2,675 | en |
+| 474 | The Code of Civil Procedure Act, 1908 | act | V | 1908 | current (as made; served via its consolidated text) | 1908-03-21 |  | 2,675 | en |
 | 475 | The Indian Emigration Act, 1908 | act |  | 1908 | historical from 1947-08-15 |  |  | 303 | en |
 | 476 | The Indian Salt-duties Act, 1908 | act | X | 1908 | historical from 1947-08-15 | 1908-09-11 |  | 3 | en |
 | 477 | The Newspapers (Incitements to Offences) Act, 1908 | act | VII | 1908 | historical from 1947-08-15 | 1908-06-08 |  | 23 | en |
@@ -570,7 +570,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 564 | The Calcutta High Court (Jurisdictional Limits) Act, 1919 | act | XV | 1919 | historical from 1947-08-15 | 1919-09-17 | 1919-09-17 | 9 | en |
 | 565 | The Excess Profits Duty Act, 1919 | act | X | 1919 | historical from 1947-08-15 | 1919-03-20 | 1919-04-01 | 44 | en |
 | 566 | The Indemnity Act, 1919 | act | XXVII | 1919 | historical from 1947-08-15 |  |  | 6 | en |
-| 567 | The Indian Companies Restriction Repealing Act, 1919 | act | XXIV | 1919 | historical from 1947-08-15 | 1919-09-24 |  | 3 | en |
+| 567 | The Indian Companies Restriction Repealing Act, 1919 | act | XXIV | 1919 | historical from 1947-08-15 | 1919-09-24 | 1919-09-24 | 3 | en |
 | 568 | The Martial Law (Further Extension) Ordinance, 1919 | ordinance | IV | 1919 | historical from 1947-08-15 |  |  | 2 | en |
 | 569 | The Martial Law (Sentences) Ordinance, 1919 | ordinance |  | 1919 | historical from 1947-08-15 |  |  | 5 | en |
 | 570 | The Martial Law (Trials Continuance) Ordinance, 1919 | ordinance |  | 1919 | historical from 1947-08-15 |  |  | 6 | en |
@@ -641,7 +641,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 635 | The Indian (Specified Instruments) Stamp Act, 1924 | act |  | 1924 | historical from 1947-08-15 |  |  | 11 | en |
 | 636 | The Indian Finance Act, 1924 | act |  | 1924 | historical from 1947-08-15 |  |  | 28 | en |
 | 637 | The Land Customs Act, 1924 | act |  | 1924 | historical from 1947-08-15 | 1924-09-30 |  | 20 | en |
-| 638 | The Repealing and Amending Act, 1924 | act | VII | 1924 | historical from 1947-08-15 | 1924-03-15 |  | 7 | en |
+| 638 | The Repealing and Amending Act, 1924 | act | VII | 1924 | historical from 1947-08-15 | 1924-03-15 | 1924-03-15 | 7 | en |
 | 639 | The Steel Industry (Protection) Act, 1924 | act |  | 1924 | historical from 1947-08-15 |  |  | 30 | en |
 | 640 | Carriage of Goods by Sea Act, 1925 | act | XXVI | 1925 | current | 1925-09-21 |  | 58 | en |
 | 641 | Cotton Ginning and Pressing Factories Act, 1925 | act | XII | 1925 | current | 1925-03-18 |  | 72 | en |
@@ -732,13 +732,13 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 726 | The Wire and Wire Nail Industry (Protection) Act, 1932 | act | V | 1932 | historical from 1947-08-15 |  |  | 6 | en |
 | 727 | Children (Pledging of Labour) Act, 1933 | act |  | 1933 | current | 1933-02-24 |  | 9 | en |
 | 728 | The City of Karachi Municipal Act, 1933 | act | XVII | 1933 | historical from 1947-08-15 |  |  | 19 | en |
-| 729 | The Indian Arbitration (Amendment) Act, 1933 | act | XXI | 1933 | historical from 1947-08-15 | 1933-09-21 |  | 3 | en |
+| 729 | The Indian Arbitration (Amendment) Act, 1933 | act | XXI | 1933 | historical from 1947-08-15 | 1933-09-21 | 1933-09-21 | 3 | en |
 | 730 | The Indian Finance Act, 1933 | act |  | 1933 | historical from 1947-08-15 |  |  | 32 | en |
 | 731 | The Indian Medical Council Act, 1933 | act | XXVII | 1933 | historical from 1947-08-15 | 1933-09-23 |  | 101 | en |
 | 732 | The Indian Tea Control Act, 1933 | act |  | 1933 | historical from 1947-08-15 |  |  | 95 | en |
 | 733 | The Murshidabad Estate Administration Act, 1933 | act | XXIII | 1933 | historical from 1947-08-15 | 1933-09-21 |  | 84 | en |
 | 734 | The Safeguarding of Industries Act, 1933 | act |  | 1933 | historical from 1947-08-15 |  |  | 3 | en |
-| 735 | The Salt Additional Import Duty (Extending) Act, 1933 | act | VI | 1933 | historical from 1947-08-15 | 1933-03-30 |  | 4 | en |
+| 735 | The Salt Additional Import Duty (Extending) Act, 1933 | act | VI | 1933 | historical from 1947-08-15 | 1933-03-30 | 1933-03-30 | 4 | en |
 | 736 | Wheat Import Duty (Extending) Act, 1933 | act | V | 1933 | historical from 1947-08-15 |  |  | 4 | en |
 | 737 | Wireless Telegraphy Act, 1933 | act |  | 1933 | current | 1933-09-11 |  | 28 | en |
 | 738 | Dock Labourers Act, 1934 | act | XIX | 1934 | current | 1934-08-19 |  | 60 | en |
@@ -872,7 +872,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 866 | Public Health (Emergency Provisions) Ordinance, 1944 | ordinance | XXI | 1944 | current | 1944-05-20 | 1944-05-20 | 50 | en |
 | 867 | Railway Stores (Unlawful Possession) Ordinance, 1944 | ordinance | XIX | 1944 | current | 1944-05-13 | 1944-05-13 | 5 | en |
 | 868 | The Factories (Amendment) Act, 1944 | act | XIV | 1944 | historical from 1947-08-15 |  |  | 8 | en |
-| 869 | The Public Debt (Central Government) Act, 1944 | act |  | 1944 | historical from 1947-08-15 |  |  | 37 | en |
+| 869 | The Public Debt (Central Government) Act, 1944 | act |  | 1944 | current (as made; served via its consolidated text) |  |  | 37 | en |
 | 870 | The Restriction and Detention Ordinance, 1944 | ordinance |  | 1944 | historical from 1947-08-15 |  |  | 11 | en |
 | 871 | Amendments in the Census of Manufacturing Industries Rules, 1945 | rules |  | 1945 | current |  |  | 32 | en |
 | 872 | The British Balochistan Rent Control Regulation, 1945 | regulation | II | 1945 | current |  |  | 5 | en |
@@ -945,7 +945,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 939 | The Pakistan General Sales Tax Act, 1948 | act |  | 1948 | current |  | 1948-04-01 | 95 | en |
 | 940 | The Pakistan General Sales Tax Rules, 1948 | rules | V | 1948 | current |  |  | 167 | en |
 | 941 | The Pakistan Indian Independence (Legal Proceedings) Order, 1948 | order |  | 1948 | current | 1948-11-13 |  | 4 | en |
-| 942 | The Pakistan Refugees Rehabilitation Finance Corporation Ordinance, 1948 | ordinance | XV | 1948 | current |  |  | 35 | en |
+| 942 | The Pakistan Refugees Rehabilitation Finance Corporation Ordinance, 1948 | ordinance | XV | 1948 | current |  |  | 52 | en |
 | 943 | The Pakistan Special Police Establishment Ordinance, 1948 | ordinance | VILI | 1948 | current |  |  | 8 | en |
 | 944 | The Riot and Civil Commotion Risks Insurance (Repealing) Ordinance, 1948 | ordinance | XXII | 1948 | current |  |  | 3 | en |
 | 945 | The Salt Duty (Pakistan) Ordinance, 1948 | ordinance | I | 1948 | current |  |  | 8 | en |
@@ -1004,7 +1004,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 998 | The Balochistan (Rehabilitation) Regulation, 1950 | regulation | I | 1950 | current |  |  | 90 | en |
 | 999 | The Balochistan Opium Smoking Regulation, 1950 | regulation | IV | 1950 | current | 1950-09-29 |  | 75 | en |
 | 1000 | The Chalna Anchorage Rules, 1950 | rules |  | 1950 | current | 1950-12-05 |  | 153 | en |
-| 1001 | The Continuance of Legal Proceedings Act, 1950 | act | XI | 1950 | current |  |  | 11 | en |
+| 1001 | The Continuance of Legal Proceedings Act, 1950 | act | XI | 1950 | current |  |  | 12 | en |
 | 1002 | The Cotton Contracts (Extension of Time) Ordinance, 1950 | ordinance |  | 1950 | current |  |  | 7 | en |
 | 1003 | The Cotton Ordinance, 1950 | ordinance | IX | 1950 | not_current from 1951-01-01 |  |  | 39 | en |
 | 1004 | The East Bengal (Smuggling of Foodgrains) Act, 1950 | act | LXXVI | 1950 | historical from 1947-08-15 | 1950-12-07 | 1950-12-07 | 53 | en |
@@ -1027,7 +1027,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1021 | The Pakistan Industrial Development Corporation Act, 1950 | act | XLIV | 1950 | current |  |  | 80 | en |
 | 1022 | The Pakistan Industrial Finance Corporation Rules, 1950 | rules |  | 1950 | current |  |  | 7 | en |
 | 1023 | The Pakistan Inscribed Notes and India Coin Withdrawal Act, 1950 | act |  | 1950 | current |  |  | 8 | en |
-| 1024 | The Pakistan National Guard Act, 1950 | act |  | 1950 | current |  |  | 54 | en |
+| 1024 | The Pakistan National Guard Act, 1950 | act |  | 1950 | current |  |  | 72 | en |
 | 1025 | The Pakistan Tea Act, 1950 | act | XXII | 1950 | current |  |  | 102 | en |
 | 1026 | The Postponement of Obligations Act, 1950 | act | XXVII | 1950 | current |  |  | 6 | en |
 | 1027 | The Protective Duties Act, 1950 | act | LXI | 1950 | current |  |  | 15 | en |
@@ -1048,7 +1048,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1042 | The Bahawalpur State Municipal (Executive Officers) Act, 1951 | act |  | 1951 | current |  |  | 3 | en |
 | 1043 | The Balochistan (Rehabilitation) Rules, 1951 | rules |  | 1951 | current |  |  | 14 | en |
 | 1044 | The Boiler Regulation, 1951 | regulation |  | 1951 | current | 1951-12-27 |  | 1,138 | en |
-| 1045 | The Civil Defence (Special Powers) Ordinance, 1951 | ordinance | VI | 1951 | current | 1951-07-26 | 1951-07-26 | 38 | en |
+| 1045 | The Civil Defence (Special Powers) Ordinance, 1951 | ordinance | VI | 1951 | current | 1951-07-26 | 1951-07-26 | 45 | en |
 | 1046 | The Civil Defence Ordinance, 1951 | ordinance |  | 1951 | not_current from 1952-04-29 |  |  | 46 | en |
 | 1047 | The Cotton Act, 1951 | act | VIII | 1951 | current |  |  | 39 | en |
 | 1048 | The Court-fees (Amendment) Act, 1951 | act | XIII | 1951 | current |  |  | 3 | en |
@@ -1059,7 +1059,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1053 | The Federal Court Rules, 1951 | rules |  | 1951 | current | 1951-07-12 |  | 1 | en |
 | 1054 | The Federal Laws (Revision and Declaration) Act, 1951 | act | XXVI | 1951 | current |  |  | 115 | en |
 | 1055 | The Finance Act, 1951 | act | I | 1951 | current | 1951-03-31 |  | 96 | en |
-| 1056 | The Fruit Products Control Order, 1951 | order |  | 1951 | current | 1951-03-07 |  | 162 | en |
+| 1056 | The Fruit Products Control Order, 1951 | order |  | 1951 | current | 1951-03-07 | 1951-03-07 | 162 | en |
 | 1057 | The Import and Export Licences Finance (Supplementary) Act, 1950 Rules, 1951 | rules |  | 1951 | current | 1951-02-03 |  | 12 | en |
 | 1058 | The Iqbal Academy Act, 1951 | act |  | 1951 | current |  |  | 51 | en |
 | 1059 | The Karachi Indecent Advertisement Prohibition Act, 1951 | act | XXXVI | 1951 | current |  |  | 12 | en |
@@ -1072,11 +1072,11 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1066 | The Railway Air Raid Precautions Services Rules, 1951 | rules |  | 1951 | current | 1951-10-02 |  | 41 | en |
 | 1067 | The Rawalpindi Conspiracy (Special Tribunal) Act, 1951 | act |  | 1951 | current |  |  | 35 | en |
 | 1068 | The Salaries and Allowances of Ministers of State Act, 1951 | act | XIV | 1951 | current |  |  | 9 | en |
-| 1069 | The Sales Tax Act, 1951 | act | III | 1951 | current | 1951-04-20 |  | 175 | en |
+| 1069 | The Sales Tax Act, 1951 | act | III | 1951 | current | 1951-04-20 |  | 251 | en |
 | 1070 | The Sales Tax Rules, 1951 | rules | IIL | 1951 | current | 1951-06-20 |  | 135 | en |
 | 1071 | The Territorial Constituencies (North-West Frontier Province) Order, 1951 | order |  | 1951 | current | 1951-08-22 |  | 4 | en |
 | 1072 | The University of Karachi (Amendment) Act, 1951 | act | V | 1951 | current |  |  | 7 | en |
-| 1073 | The Vagrancy (Capital of the Federation) Rules, 1951 | rules |  | 1951 | current | 1951-02-08 |  | 6 | en |
+| 1073 | The Vagrancy (Capital of the Federation) Rules, 1951 | rules |  | 1951 | current | 1951-02-08 |  | 4 | en |
 | 1074 | Bahawalpur (Extension of Laws) Order, 1952 | order | 2 | 1952 | current | 1952-03-29 |  | 31 | en |
 | 1075 | Civil Defence Act, 1952 | act |  | 1952 | current | 1952-04-29 | 1952-04-29 | 63 | en |
 | 1076 | Finance Act, 1952 | act | IV | 1952 | current |  |  | 270 | en |
@@ -1201,7 +1201,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1195 | The Pakistan Military Lands and Cantonments Service (Class I) Recruitment Rules, 1955 | rules |  | 1955 | current | 1955-07-28 |  | 99 | en |
 | 1196 | The Questioned Provincial Acts Confirmation Ordinance, 1955 | ordinance | XIV | 1955 | current |  |  | 4 | en |
 | 1197 | The Registration of Claims (Displaced Persons) Ordinance, 1955 | ordinance | II | 1955 | not_current from 1956-01-01 |  |  | 48 | en |
-| 1198 | The Requisitioned Land (Continuance of Powers) Ordinance, 1955 | ordinance |  | 1955 | current |  |  | 31 | en |
+| 1198 | The Requisitioned Land (Continuance of Powers) Ordinance, 1955 | ordinance |  | 1955 | current |  |  | 34 | en |
 | 1199 | The Small Industries Corporation Ordinance, 1955 | ordinance |  | 1955 | not_current from 1956-04-18 |  |  | 204 | en |
 | 1200 | The Small Industries Corporation Rules, 1955 | rules | V | 1955 | current | 1955-04-13 |  | 9 | en |
 | 1201 | The State Bank of Pakistan Ordinance, 1955 | ordinance | XVIII | 1955 | not_current from 1956-04-18 |  |  | 215 | en |
@@ -1223,7 +1223,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1217 | The Criminal Tribes (Repeal) Act, 1956 | act | XXIV | 1956 | current | 1956-04-18 | 1956-04-18 | 3 | en |
 | 1218 | The East Pakistan Provincial Assembly (Removal of Disqualification) Act, 1956 | act | XXXVII | 1956 | historical from 1947-08-15 | 1956-11-12 | 1956-11-12 | 19 | en |
 | 1219 | The East Pakistan Provincial Assembly (Removal of Disqualifications) Ordinance, 1956 | ordinance | VII | 1956 | historical from 1947-08-15 |  |  | 18 | en |
-| 1220 | The Electorate Act, 1956 | act | XXXVI | 1956 | current | 1956-10-30 |  | 8 | en |
+| 1220 | The Electorate Act, 1956 | act | XXXVI | 1956 | current | 1956-10-30 | 1956-10-30 | 11 | en |
 | 1221 | The Essential Services Maintenance (Adaptation) Order, 1956 | order | 13 | 1956 | current | 1956-09-22 | 1956-09-22 | 16 | en |
 | 1222 | The Essential Supplies Ordinance, 1956 | ordinance | XVIII | 1956 | not_current from 1957-03-06 |  |  | 59 | en |
 | 1223 | The Evacuee Property (Multiple and Irregular Allotments) Ordinance, 1956 | ordinance | XXIV | 1956 | current |  |  | 9 | en |
@@ -1262,13 +1262,13 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1256 | The West Pakistan Assembly (Offices) Second Ordinance, 1956 | ordinance | XVII | 1956 | current |  |  | 9 | en |
 | 1257 | The West Pakistan Board of Revenue Ordinance, 1956 | ordinance | XII | 1956 | not_current from 1957-01-01 |  |  | 20 | en |
 | 1258 | The West Pakistan Conservation (Restriction on Slaughter) of Useful Animals Act, 1956 | act | VIII | 1956 | current | 1956-06-30 |  | 22 | en |
-| 1259 | The West Pakistan Deputy Ministers (Salaries and Allowances) Ordinance, 1956 | ordinance |  | 1956 | not_current from 1957-02-28 |  |  | 10 | en |
+| 1259 | The West Pakistan Deputy Ministers (Salaries and Allowances) Ordinance, 1956 | ordinance |  | 1956 | not_current from 1957-01-01 |  |  | 10 | en |
 | 1260 | The West Pakistan Essential Services (Maintenance) Ordinance, 1956 | ordinance | XXVII | 1956 | not_current from 1958-01-01 |  |  | 23 | en |
 | 1261 | The West Pakistan Essential Supplies Ordinance, 1956 | ordinance |  | 1956 | current |  |  | 35 | en |
 | 1262 | The West Pakistan Excluded Areas (Application of Laws) Regulation, 1956 | regulation |  | 1956 | current |  |  | 3 | en |
 | 1263 | The West Pakistan Foodstuffs (Continuance of Control) Ordinance, 1956 | ordinance | XVI | 1956 | current |  |  | 54 | en |
 | 1264 | The West Pakistan Foodstuffs (Control) Ordinance, 1956 | ordinance |  | 1956 | not_current from 1958-01-01 |  |  | 29 | en |
-| 1265 | The West Pakistan General Clauses Act, 1956 | act | VI | 1956 | current | 1956-06-30 | 1956-06-30 | 55 | en |
+| 1265 | The West Pakistan General Clauses Act, 1956 | act | VI | 1956 | current | 1956-06-30 | 1956-06-30 | 105 | en |
 | 1266 | The West Pakistan High Court (Special Jurisdiction) Ordinance, 1956 | ordinance |  | 1956 | not_current from 1957-01-01 |  |  | 8 | en |
 | 1267 | The West Pakistan High Court (Special Jurisdiction) Second Ordinance, 1956 | ordinance |  | 1956 | current |  |  | 11 | en |
 | 1268 | The West Pakistan Interim Legislative Assembly (Removal of Disqualifications) Ordinance, 1956 | ordinance | I | 1956 | current |  |  | 6 | en |
@@ -1302,7 +1302,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1296 | The Cotton Ordinance, 1957 | ordinance | VI | 1957 | not_current from 1957-09-10 |  |  | 36 | en |
 | 1297 | The Electoral Rolls (Preparation) Rules, 1957 | rules |  | 1957 | current | 1957-05-25 |  | 88 | en |
 | 1298 | The Electoral Rolls Act, 1957 | act | XXI | 1957 | current | 1957-04-30 | 1957-04-30 | 33 | en |
-| 1299 | The Essential Supplies Act, 1957 | act | III | 1957 | current | 1957-03-06 | 1957-03-06 | 44 | en |
+| 1299 | The Essential Supplies Act, 1957 | act | III | 1957 | current | 1957-03-06 | 1957-03-06 | 69 | en |
 | 1300 | The Evacuee Property (Multiple Allotments) Act, 1957 | act |  | 1957 | current | 1957-03-15 |  | 12 | en |
 | 1301 | The Finance Act, 1957 | act | I | 1957 | current | 1957-03-04 |  | 216 | en |
 | 1302 | The High Courts (Bengal) (Adaptation) Order, 1957 | order |  | 1957 | historical from 1947-08-15 | 1957-01-01 |  | 11 | en |
@@ -1321,9 +1321,9 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1315 | The West Pakistan (Adaptation and Repeal of Laws) Act, 1957 | act | XVI | 1957 | current |  |  | 134 | en |
 | 1316 | The West Pakistan Agricultural Development Finance Corporation (Recovery of Arrears) Ordinance, 1957 | ordinance |  | 1957 | not_current from 1958-01-01 |  |  | 6 | en |
 | 1317 | The West Pakistan Appropriation Act, 1957 | act | XVII | 1957 | current |  |  | 4 | en |
-| 1318 | The West Pakistan Board of Revenue Act, 1957 | act | XI | 1957 | current |  |  | 23 | en |
+| 1318 | The West Pakistan Board of Revenue Act, 1957 | act | XI | 1957 | current |  |  | 38 | en |
 | 1319 | The West Pakistan Continuance of Supplementary Taxes Ordinance, 1957 | ordinance |  | 1957 | not_current from 1958-01-01 |  |  | 30 | en |
-| 1320 | The West Pakistan Deputy Ministers (Salaries and Allowances) Act, 1957 | act |  | 1957 | current | 1957-02-28 | 1957-02-28 | 12 | en |
+| 1320 | The West Pakistan Deputy Ministers (Salaries and Allowances) Act, 1957 | act |  | 1957 | current |  | 1957-02-28 | 14 | en |
 | 1321 | The West Pakistan Development Fund Cess Act, 1957 | act | XV | 1957 | current | 1957-07-20 |  | 10 | en |
 | 1322 | The West Pakistan Development Fund Cess Ordinance, 1957 | ordinance |  | 1957 | not_current from 1957-07-20 |  |  | 15 | en |
 | 1323 | The West Pakistan Entertainments Duty Act, 1957 | act | I | 1957 | current | 1957-07-04 | 1957-07-04 | 61 | en |
@@ -1366,7 +1366,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1360 | The Passengers Baggage (Imports) Rules, 1958 | rules |  | 1958 | historical from 1947-08-15 | 1958-07-18 |  | 37 | en |
 | 1361 | The Prevention of Corruption Act (West Pakistan Extension) Ordinance, 1958 | ordinance |  | 1958 | current |  |  | 3 | en |
 | 1362 | The Punjab Village Panchayat (West Pakistan Extension and Amendment) Act, 1958 | act |  | 1958 | current |  |  | 22 | en |
-| 1363 | The Registration of Private Schools (Federal Capital) Ordinance, 1958 | ordinance | III | 1958 | current |  |  | 18 | en |
+| 1363 | The Registration of Private Schools (Federal Capital) Ordinance, 1958 | ordinance | III | 1958 | current |  |  | 31 | en |
 | 1364 | The Removal of Difficulties (Adaptation) Order, 1958 | order | 3 | 1958 | current | 1958-03-19 | 1958-03-19 | 4 | en |
 | 1365 | The Removal of Difficulties (Chairman of the Federal Public Service Commission) (Resignation) Order, 1958 | order | 2 | 1958 | current | 1958-03-14 |  | 3 | en |
 | 1366 | The Representation of the People (Conduct of Elections and Election Petitions) Rules, 1958 | rules |  | 1958 | current | 1958-06-14 |  | 228 | en |
@@ -1381,7 +1381,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1375 | The West Pakistan Border Police Force Ordinance, 1958 | ordinance |  | 1958 | not_current from 1958-01-01 |  |  | 88 | en |
 | 1376 | The West Pakistan Control of Orphanages Act, 1958 | act | XXVIII | 1958 | current | 1958-04-24 |  | 44 | en |
 | 1377 | The West Pakistan Discontinuance of (Sind) Land Revenue Equalization Fund Ordinance, 1958 | ordinance |  | 1958 | current |  |  | 4 | en |
-| 1378 | The West Pakistan Drugs (Extension) Act, 1958 | act |  | 1958 | current |  |  | 2 | en |
+| 1378 | The West Pakistan Drugs (Extension) Act, 1958 | act |  | 1958 | current |  |  | 4 | en |
 | 1379 | The West Pakistan Entertainments Duty Act, 1958 | act | X | 1958 | current |  |  | 84 | en |
 | 1380 | The West Pakistan Entertainments Duty Ordinance, 1958 | ordinance |  | 1958 | not_current from 1958-01-01 |  |  | 56 | en |
 | 1381 | The West Pakistan Essential Articles (Control) Act, 1958 | act | XL | 1958 | current |  |  | 40 | en |
@@ -1434,7 +1434,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1428 | The Capital of the Federation Order, 1959 | order |  | 1959 | current |  |  | 6 | en |
 | 1429 | The Census Ordinance, 1959 | ordinance | X | 1959 | not_current from 2011-05-28 (as made; served via its consolidated text) |  |  | 51 | en |
 | 1430 | The Census Ordinance, 1959)) | ordinance |  | 1959 | not_current from 2011-05-28 | 1959-03-21 | 1959-03-21 | 59 | en |
-| 1431 | The Control of Shipping Ordinance, 1959 | ordinance | XII | 1959 | current |  |  | 44 | en |
+| 1431 | The Control of Shipping Ordinance, 1959 | ordinance | XII | 1959 | current |  |  | 54 | en |
 | 1432 | The Displaced Persons (Application for Compensation) Rules, 1959 | rules |  | 1959 | current | 1959-02-12 |  | 47 | en |
 | 1433 | The Displaced Persons (Land Settlement) Rules, 1959 | rules |  | 1959 | current | 1959-08-17 |  | 34 | en |
 | 1434 | The Displaced Persons (Scale of Compensation) Rules, 1959 | rules |  | 1959 | current |  |  | 4 | en |
@@ -1456,7 +1456,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1450 | The Public Conduct (Public Statutory Corporations) (Scrutiny) Ordinance, 1959 | ordinance | XLI | 1959 | current |  |  | 5 | en |
 | 1451 | The Public Conduct (Scrutiny) Ordinance, 1959 | ordinance | III | 1959 | current |  |  | 24 | en |
 | 1452 | The Public Conduct (Scrutiny) Rules, 1959 | rules |  | 1959 | current | 1959-01-24 |  | 15 | en |
-| 1453 | The Public Offices (Disqualification) Order, 1959 | order | 3 | 1959 | current | 1959-03-25 | 1959-03-25 | 23 | en |
+| 1453 | The Public Offices (Disqualification) Order, 1959 | order | 3 | 1959 | current | 1959-03-25 | 1959-03-25 | 35 | en |
 | 1454 | The Public Offices (Disqualification) Rules, 1959 | rules |  | 1959 | current | 1959-05-18 |  | 30 | en |
 | 1455 | The Punjab Land Preservation (West Pakistan Extension to Dera Ghazi Khan Excluded Area) Regulation, 1959 | regulation | I | 1959 | current | 1959-09-12 | 1959-09-12 | 4 | en |
 | 1456 | The Railway Board Ordinance, 1959 | ordinance | XLVIII | 1959 | current |  |  | 8 | en |
@@ -1496,7 +1496,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1490 | Cooperative Societies (Repayment of Loans) Ordinance, 1960 | ordinance | XXXIV | 1960 | current | 1960-08-15 | 1960-08-15 | 34 | en |
 | 1491 | Eye Surgery (Restriction) Ordinance, 1960 | ordinance | LI | 1960 | current | 1960-12-21 | 1960-12-21 | 15 | en |
 | 1492 | Gwadur (Application of Central Laws) Ordinance, 1960 | ordinance | XXXVII | 1960 | current | 1960-08-31 |  | 10 | en |
-| 1493 | International Development Association Ordinance, 1960 | ordinance |  | 1960 | current | 1960-06-02 |  | 33 | en |
+| 1493 | International Development Association Ordinance, 1960 | ordinance |  | 1960 | current | 1960-06-02 |  | 32 | en |
 | 1494 | Karachi Tahsil Councils (Appointment of Official Members) Rules, 1960 | rules |  | 1960 | current | 1960-11-05 |  | 2 | en |
 | 1495 | Medical Qualifications (Information) Ordinance, 1960 | ordinance | IV | 1960 | current | 1960-02-23 | 1960-02-23 | 47 | en |
 | 1496 | Pakistan Girl Guides Association Ordinance, 1960 | ordinance | XLIV | 1960 | current | 1960-11-02 |  | 9 | en |
@@ -1558,7 +1558,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1552 | West Pakistan Prohibition of Opium Smoking Ordinance, 1960 | ordinance | II | 1960 | current |  |  | 34 | en |
 | 1553 | West Pakistan Relief of Indebtedness Ordinance, 1960 | ordinance |  | 1960 | current | 1960-04-27 |  | 36 | en |
 | 1554 | Acceding State (Property) Order, 1961 | order |  | 1961 | current | 1961-08-22 | 1961-08-22 | 11 | en |
-| 1555 | Associated Press of Pakistan (Taking Over) Ordinance, 1961 | ordinance | XX | 1961 | current | 1961-06-15 | 1961-06-15 | 30 | en |
+| 1555 | Associated Press of Pakistan (Taking Over) Ordinance, 1961 | ordinance | XX | 1961 | not_current from 2026-06-19 | 1961-06-15 | 1961-06-15 | 30 | en |
 | 1556 | Chartered Accountant Ordinance, 1961 | ordinance | X | 1961 | current | 1961-03-10 |  | 286 | en |
 | 1557 | Conciliation Courts Ordinance, 1961 | ordinance |  | 1961 | current | 1961-11-28 |  | 109 | en |
 | 1558 | Industrial Development Bank of Pakistan Ordinance, 1961 | ordinance |  | 1961 | not_current from 2011-05-14 | 1961-07-29 |  | 271 | en |
@@ -1577,7 +1577,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1571 | The Appropriation (Railways) Ordinance, 1961 | ordinance | XXII | 1961 | current | 1961-06-27 |  | 14 | en |
 | 1572 | The Appropriation (Supplementary) Ordinance, 1961 | ordinance | XXVII | 1961 | current | 1961-06-30 |  | 10 | en |
 | 1573 | The Appropriation Ordinance, 1961 | ordinance | XXVI | 1961 | current |  |  | 12 | en |
-| 1574 | The Associated Press of Pakistan (Taking Over) Ordinance, 1961 | ordinance | XX | 1961 | current (as made; served via its consolidated text) |  |  | 30 | en |
+| 1574 | The Associated Press of Pakistan (Taking Over) Ordinance, 1961 | ordinance | XX | 1961 | not_current from 2026-06-19 (as made; served via its consolidated text) |  |  | 30 | en |
 | 1575 | The Cement (Surcharge) Ordinance, 1961 | ordinance | XLVII | 1961 | current |  |  | 19 | en |
 | 1576 | The Censorship of Films Rules, 1961 | rules |  | 1961 | historical from 1947-08-15 |  |  | 110 | en |
 | 1577 | The Central Trade Union Regulations, 1961 | regulation |  | 1961 | historical from 1947-08-15 | 1961-07-25 |  | 158 | en |
@@ -1593,7 +1593,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1587 | The Pakistan Navy Rules, 1961 | rules | XXXV | 1961 | current |  |  | 1,193 | en |
 | 1588 | The Pakistan Standard Institution (Certification Marks) Ordinance, 1961 | ordinance | XLVIII | 1961 | current |  |  | 69 | en |
 | 1589 | The Permanent Transfer (Houses and Shops) Rules, 1961 | rules |  | 1961 | current | 1961-05-30 |  | 38 | en |
-| 1590 | The Petroleum Products (Development Surcharge) Ordinance, 1961 | ordinance | XXV | 1961 | current |  |  | 37 | en |
+| 1590 | The Petroleum Products (Development Surcharge) Ordinance, 1961 | ordinance | XXV | 1961 | current (as made; served via its consolidated text) |  |  | 37 | en |
 | 1591 | The Petroleum Products (Development Surcharge) Rules, 1961 | rules |  | 1961 | current | 1961-07-02 |  | 46 | en |
 | 1592 | The Port Hajj Committees Act (Repeal) Ordinance, 1961 | ordinance | XXXVIII | 1961 | current |  |  | 5 | en |
 | 1593 | The Repealing and Amending Order, 1961 | order | 2 | 1961 | current |  |  | 7 | en |
@@ -1614,7 +1614,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1608 | The West Pakistan Finance Ordinance, 1961 | ordinance |  | 1961 | current |  |  | 30 | en |
 | 1609 | The West Pakistan General Clauses (Extension to Special Areas), Regulation, 1961 | regulation |  | 1961 | current |  |  | 6 | en |
 | 1610 | The West Pakistan Hill Tract Improvement Ordinance, 1961 | ordinance |  | 1961 | current |  |  | 358 | en |
-| 1611 | The West Pakistan Prevention of Gambling Ordinance, 1961 | ordinance |  | 1961 | current |  |  | 25 | en |
+| 1611 | The West Pakistan Prevention of Gambling Ordinance, 1961 | ordinance |  | 1961 | current |  |  | 38 | en |
 | 1612 | The West Pakistan Supplementary Appropriation Ordinance, 1961 | ordinance | XIII | 1961 | current |  |  | 5 | en |
 | 1613 | The West Pakistan Suppression of Prostitution Ordinance, 1961 | ordinance | II | 1961 | current |  |  | 50 | en |
 | 1614 | The West Pakistan University of Engineering and Technology Ordinance, 1961 | ordinance |  | 1961 | current |  |  | 268 | en |
@@ -1731,7 +1731,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1725 | The Finance Act, 1964 | act |  | 1964 | current | 1964-06-30 |  | 312 | en |
 | 1726 | The Inter-Provincial Trade Ordinance, 1964 | ordinance | IV | 1964 | current |  |  | 21 | en |
 | 1727 | The Kalri Lake Development (Repeal) Act, 1964 | act |  | 1964 | current | 1964-04-07 |  | 9 | en |
-| 1728 | The Land Control (Capital of the Federation) (Repeal) Ordinance, 1964 | ordinance | XII | 1964 | current |  |  | 2 | en |
+| 1728 | The Land Control (Capital of the Federation) (Repeal) Ordinance, 1964 | ordinance | XII | 1964 | current |  |  | 3 | en |
 | 1729 | The Legal Practice (Disqualifications) Ordinance, 1964 | ordinance | II | 1964 | current | 1964-01-29 | 1964-01-29 | 12 | en |
 | 1730 | The National and Provincial Assemblies (Elections) Act, 1964 | act | VII | 1964 | current | 1964-08-19 |  | 508 | en |
 | 1731 | The Pakistan Memorial Cess (West Pakistan) Act, 1964 | act |  | 1964 | current |  |  | 9 | en |
@@ -1739,7 +1739,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1733 | The Provincial Assembly of West Pakistan Privileges Act, 1964 | act |  | 1964 | current |  |  | 37 | en |
 | 1734 | The Referendum Act, 1964 | act | IV | 1964 | current |  |  | 78 | en |
 | 1735 | The West Pakistan Canal and Drainage (Extension) Act, 1964 | act | XXIV | 1964 | current |  |  | 5 | en |
-| 1736 | The West Pakistan Family Courts Act, 1964 | act |  | 1964 | current | 1964-07-14 |  | 65 | en |
+| 1736 | The West Pakistan Family Courts Act, 1964 | act |  | 1964 | current (as made; served via its consolidated text) | 1964-07-14 |  | 65 | en |
 | 1737 | The West Pakistan Finance Act, 1964 | act |  | 1964 | current | 1964-06-29 |  | 97 | en |
 | 1738 | The West Pakistan Firewood and Charcoal (Restriction) Act, 1964 | act |  | 1964 | current | 1964-03-17 |  | 20 | en |
 | 1739 | The West Pakistan Ghulam Muhammd Barrage Betterment Tax Ordinance, 1964 | ordinance |  | 1964 | current |  |  | 14 | en |
@@ -1770,17 +1770,17 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1764 | The Defence of Pakistan Ordinance, 1965 | ordinance |  | 1965 | current | 1965-09-06 |  | 136 | en |
 | 1765 | The Detention of Enemy Ships, Aircraft and Goods Ordinance, 1965 | ordinance | XXX | 1965 | current |  |  | 10 | en |
 | 1766 | The Exit from Pakistan (Control) Ordinance, 1965 | ordinance |  | 1965 | current |  |  | 16 | en |
-| 1767 | The Finance (Supplementary) Act, 1965 | act |  | 1965 | current |  |  | 21 | en |
+| 1767 | The Finance (Supplementary) Act, 1965 | act |  | 1965 | current | 1965-12-03 |  | 15 | en |
 | 1768 | The Finance Act, 1965 | act | V | 1965 | current | 1965-06-30 |  | 329 | en |
-| 1769 | The High Court Judges (Travelling Allowances) Order, 1965 | order | 4 | 1965 | current | 1965-08-11 |  | 39 | en |
+| 1769 | The High Court Judges (Travelling Allowances) Order, 1965 | order | 4 | 1965 | current | 1965-08-11 | 1965-08-11 | 39 | en |
 | 1770 | The Leader of the Opposition (Privileges) Act, 1965 | act |  | 1965 | current |  | 1965-08-15 | 5 | en |
 | 1771 | The Legal Practitioners and Bar Councils Act, 1965 | act |  | 1965 | current |  |  | 182 | en |
 | 1772 | The Pakistan Army (Inter-arm Transfer) Ordinance, 1965 | ordinance | XXV | 1965 | current |  |  | 8 | en |
 | 1773 | The Pakistan Mujahid Force Ordinance, 1965 | ordinance |  | 1965 | current | 1965-06-07 |  | 46 | en |
 | 1774 | The Repealing and Amending Ordinance, 1965 | ordinance |  | 1965 | current |  |  | 144 | en |
 | 1775 | The War Risks Insurance Ordinance, 1965 | ordinance | XXVI | 1965 | current |  |  | 123 | en |
-| 1776 | The West Pakistan (Board of Intermediate and Secondary Education, Hyderabad)(Validating) Act, 1965 | act |  | 1965 | current | 1965-08-10 |  | 10 | en |
-| 1777 | The West Pakistan (Board of Intermediate and Secondary Education, Peshawar)(Validating) Act, 1965 | act |  | 1965 | current | 1965-08-10 |  | 13 | en |
+| 1776 | The West Pakistan (Board of Intermediate and Secondary Education, Hyderabad)(Validating) Act, 1965 | act |  | 1965 | current | 1965-08-10 |  | 12 | en |
+| 1777 | The West Pakistan (Board of Intermediate and Secondary Education, Peshawar)(Validating) Act, 1965 | act |  | 1965 | current | 1965-08-10 | 1965-08-10 | 15 | en |
 | 1778 | The West Pakistan Karachi Development Authority (Abatement of Arbitration Proceedings) Ordinance, 1965 | ordinance |  | 1965 | current |  |  | 24 | en |
 | 1779 | The West Pakistan Land Utilization (Repeal) Ordinance, 1965 | ordinance |  | 1965 | current |  |  | 7 | en |
 | 1780 | The West Pakistan Motor Vehicles (Validation of Fees) Ordinance, 1965 | ordinance |  | 1965 | current | 1965-06-05 | 1965-06-05 | 4 | en |
@@ -1797,13 +1797,13 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1791 | Cantonments Pure Food Act, 1966 | act | XVI | 1966 | current | 1966-07-19 | 1966-07-19 | 220 | en |
 | 1792 | Cost and Management Accountants Act, 1966 | act |  | 1966 | current | 1966-07-19 |  | 244 | en |
 | 1793 | Dormant Funds (Administration) Act, 1966 | act | XX | 1966 | current | 1966-12-19 | 1966-12-19 | 13 | en |
-| 1794 | Ex-Government Servants (Employment with Foreign Governments) (Prohibition) Act, 1966 | act | XII | 1966 | current |  |  | 11 | en |
-| 1795 | Ex-Government Servants (Employment with Foreign Governments) (Prohibition) Act, 1966 | act |  | 1966 | current | 1966-07-07 | 1966-07-07 | 10 | en |
+| 1794 | Ex-Government Servants (Employment with Foreign Governments) (Prohibition) Act, 1966 | act |  | 1966 | current | 1966-07-07 | 1966-07-07 | 10 | en |
+| 1795 | Ex-Government Servants (Employment with Foreign Governments) (Prohibition) Act, 1966 | act | XII | 1966 | current |  |  | 11 | en |
 | 1796 | Government Servants (Applications for Services and Posts) Rules, 1966 | rules |  | 1966 | current |  |  | 23 | en |
 | 1797 | Investment Corporation of Pakistan Ordinance, 1966 | ordinance |  | 1966 | current | 1966-02-19 | 1966-02-19 | 202 | en |
 | 1798 | Islamabad (Preservation of Landscape) Ordinance, 1966 | ordinance | III | 1966 | current | 1966-01-25 | 1966-01-25 | 26 | en |
 | 1799 | The Carriage by Air (International Convention) Act, 1966 | act |  | 1966 | current |  |  | 111 | en |
-| 1800 | The Cost and Industrial Accountants Act, 1966 | act |  | 1966 | current |  |  | 169 | en |
+| 1800 | The Cost and Industrial Accountants Act, 1966 | act |  | 1966 | current (as made; served via its consolidated text) |  |  | 169 | en |
 | 1801 | The Deputy Speakers (Remuneration and Privileges) Act, 1966 | act |  | 1966 | current | 1966-06-15 |  | 59 | en |
 | 1802 | The Finance Act, 1966 | act |  | 1966 | current | 1966-06-30 |  | 382 | en |
 | 1803 | The Medical Diplomas (Repeal) Act, 1966 | act |  | 1966 | current | 1966-12-17 |  | 2 | en |
@@ -1817,7 +1817,7 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1811 | The Islamabad (Preservation of Landscape) Rules, 1967 | rules |  | 1967 | current |  |  | 21 | en |
 | 1812 | The Listed Posts (Substantive Appointments) Act, 1967 | act |  | 1967 | current | 1967-12-14 | 1967-12-14 | 8 | en |
 | 1813 | The University of Islamabad Act, 1967 | act | XIV | 1967 | not_current from 1973-01-01 | 1967-07-12 | 1967-07-12 | 142 | en |
-| 1814 | The Weights and Measures (Metric System) Act, 1967 | act |  | 1967 | current |  |  | 137 | en |
+| 1814 | The Weights and Measures (Metric System) Act, 1967 | act |  | 1967 | current (as made; served via its consolidated text) |  |  | 137 | en |
 | 1815 | Weights and Measures (International System) Act, 1967 | act |  | 1967 | current | 1967-06-10 |  | 150 | en |
 | 1816 | West Pakistan Land-Revenue Act, 1967 | act |  | 1967 | current |  |  | 765 | en |
 | 1817 | Companies Profits (Workers Participation) Act, 1968 | act |  | 1968 | current | 1968-07-05 | 1968-07-05 | 102 | en |
@@ -1829,1740 +1829,2204 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 1823 | The Finance Act, 1968 | act | XI | 1968 | current | 1968-06-30 |  | 458 | en |
 | 1824 | The Supreme Court Judges (Leave, Pension and Privileges) Order, 1968 | order |  | 1968 | current |  |  | 30 | en |
 | 1825 | The West Pakistan Industrial and Commercial Employment (Standing Orders) Ordinance, 1968 | ordinance |  | 1968 | current |  |  | 52 | en |
-| 1826 | Customs Act, 1969 | act | IV | 1969 | current |  |  | 1,670 | en |
-| 1827 | Defence Services (Inquiry) (Special Provisions) Ordinance, 1969 | ordinance |  | 1969 | current | 1969-07-18 |  | 28 | en |
-| 1828 | Enemy Property (Continuance of Emergency Provisions) Ordinance, 1969 | ordinance | I | 1969 | current | 1969-02-16 |  | 57 | en |
-| 1829 | Federal Employees Benevolent Fund and Group Insurance Act, 1969 | act |  | 1969 | current | 1969-02-03 |  | 177 | en |
-| 1830 | Minimum Wages for Unskilled Workers Ordinance, 1969 | ordinance |  | 1969 | current | 1969-07-01 |  | 34 | en |
-| 1831 | Requisitioned Land (Continuance of Powers) Ordinance, 1969 | ordinance | II | 1969 | current | 1969-02-16 |  | 46 | en |
-| 1832 | Securities and Exchange Ordinance, 1969 | ordinance | XVII | 1969 | current |  |  | 295 | en |
-| 1833 | The British Statutes (Application to Pakistan) Repeal Ordinance, 1969 | ordinance | XIII | 1969 | current |  |  | 37 | en |
-| 1834 | The Customs Act, 1969 | act |  | 1969 | current (as made; served via its consolidated text) |  |  | 750 | en |
-| 1835 | The Finance Ordinance, 1969 | ordinance | XVI | 1969 | current |  |  | 697 | en |
-| 1836 | The Improper Acquisition of Property (Special Committee) Ordinance, 1969 | ordinance | IX | 1969 | current |  |  | 31 | en |
-| 1837 | The Industrial Relations Ordinance, 1969 | ordinance | XXIII | 1969 | current |  |  | 274 | en |
-| 1838 | The Second Capital of the Republic ( Determination of Area) Act, 1969 | act | I | 1969 | current |  |  | 5 | en |
-| 1839 | The Securities and Exchange Ordinance, 1969 | ordinance | XVII | 1969 | current (as made; served via its consolidated text) |  |  | 168 | en |
-| 1840 | The War Risks Insurance Continuance Ordinance, 1969 | ordinance | V | 1969 | current |  |  | 8 | en |
-| 1841 | The West Pakistan Minimum Wages for Unskilled Workers Ordinance, 1969 | ordinance | XX | 1969 | current |  |  | 20 | en |
-| 1842 | West Pakistan Shops and Establishments Ordinance, 1969 | ordinance | VIII | 1969 | current | 1969-06-03 |  | 182 | en |
-| 1843 | Central Law Officers Ordinance, 1970 | ordinance |  | 1970 | current | 1970-03-28 | 1970-03-28 | 17 | en |
-| 1844 | Pakistan National Service Ordinance, 1970 | ordinance | XXII | 1970 | current | 1970-11-07 |  | 92 | en |
-| 1845 | Sugar Export Subsidy Fund Ordinance, 1970 | ordinance | XX | 1970 | current | 1970-10-26 | 1970-10-26 | 34 | en |
-| 1846 | The Associated Cement (Vesting) Order, 1970 | order |  | 1970 | current |  |  | 23 | en |
-| 1847 | The Delimitation of Constituencies Order, 1970 | order | 3 | 1970 | current |  |  | 33 | en |
-| 1848 | The Election to Assemblies (Qualifications) (Supplementary Provisions) Order, 1970 | order | 6 | 1970 | current |  |  | 5 | en |
-| 1849 | The Equity Participation Fund Ordinance, 1970 | ordinance | I | 1970 | not_current from 2016-05-09 |  |  | 77 | en |
-| 1850 | The Finance Ordinance, 1970 | ordinance | XI | 1970 | current | 1970-06-29 |  | 955 | en |
-| 1851 | The High Court Judges (Leave, Pension and Privileges) Order, 1970 | order | 9 | 1970 | current | 1970-06-15 | 1970-06-15 | 59 | en |
-| 1852 | The High Courts (Establishment) Order, 1970 | order |  | 1970 | current |  |  | 50 | en |
-| 1853 | The Judges (Compulsory Leave) Order, 1970 | order | 27 | 1970 | current | 1970-12-19 | 1970-12-19 | 4 | en |
-| 1854 | The Legal Frame Work Order, 1970 | order |  | 1970 | current |  |  | 167 | en |
-| 1855 | The Monopolies and Restrictive Trade Practices (Control and Prevention) Ordinance, 1970 | ordinance | V | 1970 | current |  |  | 140 | en |
-| 1856 | The National and Provincial Assemblies (Elections) Ordinance, 1970 | ordinance | XIII | 1970 | current | 1970-07-09 | 1970-07-09 | 381 | en |
-| 1857 | The Preparation of Electoral Rolls (Centrally Administered Tribal Areas) Order, 1970 | order | 13 | 1970 | current | 1970-07-15 | 1970-07-15 | 14 | en |
-| 1858 | The Province of West Pakistan (Dissolution) Order, 1970 | order |  | 1970 | current | 1970-03-30 |  | 101 | en |
-| 1859 | The Removal of Difficulties (Oath of Chief Justice of Sind and Balochistan High Court) Order, 1970 | order | 12 | 1970 | current | 1970-06-19 | 1970-06-19 | 2 | en |
-| 1860 | The Supreme Judicial Council Composition Order, 1970 | order |  | 1970 | current |  |  | 12 | en |
-| 1861 | The West Pakistan (Dissolution) (Removal of Difficulties) Order, 1970 | order | 7 | 1970 | current | 1970-06-15 | 1970-06-15 | 2 | en |
-| 1862 | West Pakistan Private Colleges (Management and Control) Ordinance, 1970 | ordinance | XX | 1970 | current | 1970-06-25 | 1970-06-25 | 115 | en |
-| 1863 | West Pakistan Requisitioning of Stage Carriages (Temporary) Ordinance, 1970 | ordinance | XIII | 1970 | current | 1970-04-30 | 1970-04-30 | 36 | en |
-| 1864 | Agricultural Pesticides Ordinance, 1971 | ordinance |  | 1971 | current | 1971-01-25 | 1971-01-25 | 134 | en |
-| 1865 | Asian Development Bank Ordinance, 1971 | ordinance | IX | 1971 | current | 1971-04-16 |  | 49 | en |
-| 1866 | Compulsory Service in the Armed Forces Ordinance, 1971 | ordinance | XXXI | 1971 | current | 1971-12-03 | 1971-12-03 | 67 | en |
-| 1867 | Newsprint Control Ordinance, 1971 | ordinance | XI | 1971 | current | 1971-04-26 | 1971-04-26 | 32 | en |
-| 1868 | Pakistan Western Railway (Budgetary Arrangements and Investments) Order, 1971 | order | 8 | 1971 | current |  |  | 11 | en |
-| 1869 | Quaid-i-Azam’s Mazar (Protection and Maintenance) Ordinance, 1971 | ordinance | XXVII | 1971 | current | 1971-10-14 | 1971-10-14 | 19 | en |
-| 1870 | The Civil Commotion Compensation Fund Ordinance, 1971 | ordinance |  | 1971 | not_current from 1972-09-10 |  |  | 41 | en |
-| 1871 | The Commander-in-Chief (Delegation of Powers) Ordinance, 1971 | ordinance | VI | 1971 | current | 1971-03-03 | 1971-03-03 | 9 | en |
-| 1872 | The Defence of Pakistan Ordinance, 1971 | ordinance | XXX | 1971 | current | 1971-11-23 | 1971-11-23 | 212 | en |
-| 1873 | The Delegation of Powers (Revocation) Order, 1971 | order | 20 | 1971 | current |  |  | 3 | en |
-| 1874 | The Detention of Enemy Ships, Aircraft and Goods Ordinance, 1971 | ordinance |  | 1971 | current | 1971-12-08 |  | 12 | en |
-| 1875 | The Dissolution of West Pakistan Province (Rights, Properties, Assets and Liabilities) Order, 1971 | order | 2 | 1971 | current | 1971-03-12 |  | 66 | en |
-| 1876 | The Finance (Supplementary Provisions) Ordinance, 1971 | ordinance |  | 1971 | current |  |  | 12 | en |
-| 1877 | The Finance Ordinance, 1971 | ordinance | XIV | 1971 | current | 1971-06-26 |  | 418 | en |
-| 1878 | The National and Provincial Assemblies Bye-elections (Annulment) Order, 1971 | order | 18 | 1971 | current |  |  | 13 | en |
-| 1879 | The Presidential Cabinet Order, 1971 | order |  | 1971 | current | 1971-12-09 | 1971-12-09 | 14 | en |
-| 1880 | The Price Equalization Surcharge (Validation) Ordinance, 1971 | ordinance | X | 1971 | current |  |  | 3 | en |
-| 1881 | The Railway Surcharge (Pakistan Western Railway) Ordinance, 1971 | ordinance | XV | 1971 | current |  |  | 13 | en |
-| 1882 | The West Pakistan Rangers (Reconstitution) Order, 1971 | order | 14 | 1971 | current |  |  | 24 | en |
-| 1883 | The West Pakistan Statutory Corporations (Financing) Order, 1971 | order | 6 | 1971 | current | 1971-06-22 |  | 9 | en |
-| 1884 | The West Pakistan Water and Power Development Authority (Financing) Order, 1971 | order |  | 1971 | current | 1971-06-22 |  | 13 | en |
-| 1885 | War Risks Insurance Ordinance, 1971 | ordinance | XXXII | 1971 | current | 1971-12-05 |  | 100 | en |
-| 1886 | Workers’ Welfare Fund Ordinance, 1971 | ordinance | XXXVI | 1971 | current | 1971-12-09 | 1971-12-09 | 134 | en |
-| 1887 | Civil Commotion Compensation Fund (Repeal) Act, 1972 | act | XXXII | 1972 | current | 1972-09-10 |  | 9 | en |
-| 1888 | Companies (Appointment of Trustees) Act, 1972 | act |  | 1972 | current | 1972-09-24 | 1972-09-24 | 32 | en |
-| 1889 | Detention of Enemy Ships, Aircraft and Goods (Repeal) Ordinance, 1972 | ordinance | I | 1972 | current | 1972-01-19 |  | 3 | en |
-| 1890 | Diplomatic and Consular Privileges Act, 1972 | act | XV | 1972 | current | 1972-09-10 | 1972-09-10 | 238 | en |
-| 1891 | Discontinuance of Medical Reimbursement Act, 1972 | act | XXV | 1972 | current | 1972-09-25 |  | 9 | en |
-| 1892 | Extradition Act, 1972 | act | XXI | 1972 | current | 1972-09-25 |  | 106 | en |
-| 1893 | Foreign Exchange (Prevention of Payments) Act, 1972 | act |  | 1972 | current | 1972-09-24 |  | 21 | en |
-| 1894 | Interim Constitution Order | order |  | 1972 | current | 1972-04-29 |  | 3 | en |
-| 1895 | Law Reforms Ordinance, 1972 | ordinance | XII | 1972 | current | 1972-04-14 |  | 510 | en |
-| 1896 | Life Insurance (Nationalisation) Order, 1972 | order | 10 | 1972 | current | 1972-03-18 | 1972-03-18 | 222 | en |
-| 1897 | National Book Foundation Act, 1972 | act | XIX | 1972 | current | 1972-09-25 | 1972-09-25 | 36 | en |
-| 1898 | National Press Trust (Appointment of Chairman) Act, 1972 | act | XIV | 1972 | current | 1972-09-20 | 1972-09-20 | 12 | en |
-| 1899 | President Order | order |  | 1972 | current |  |  | 1 | en |
-| 1900 | Presidential Order No. 33 | order |  | 1972 | current | 1972-01-28 |  | 1 | en |
-| 1901 | Rulers of Acceding States (Abolition of Privy Purses and Privileges) Order, 1972 | order | 15 | 1972 | current | 1972-04-16 |  | 19 | en |
-| 1902 | Settlement Commissioners (Validation of Orders) Act, 1972 | act | VI | 1972 | current | 1972-09-07 |  | 6 | en |
-| 1903 | The Advisers (Appointment) Order, 1972 | order | 4 | 1972 | current | 1972-02-03 |  | 7 | en |
-| 1904 | The Agricultural Development Bank of Pakistan (Amendment) Ordinance, 1972 | ordinance | LX | 1972 | current |  |  | 6 | en |
-| 1905 | The Chairman of the Federal Public Service Commission (Terms and Conditions) Order, 1972 | order |  | 1972 | current |  |  | 9 | en |
-| 1906 | The Co-operative Societies (Reforms) Order, 1972 | order |  | 1972 | current | 1972-03-11 | 1972-03-11 | 45 | en |
-| 1907 | The Companies (Managing Agency and Election of Directors) Order, 1972 | order |  | 1972 | current | 1972-01-14 |  | 45 | en |
-| 1908 | The Companies (Shifting of Registered Office) Ordinance, 1972 | ordinance | V | 1972 | current | 1972-02-05 | 1972-02-05 | 11 | en |
-| 1909 | The Development of Industries (Federal Control) Act, 1972 | act | XXXVI | 1972 | current | 1972-09-24 | 1972-09-24 | 56 | en |
-| 1910 | The Development of Industries (Federal Control) Ordinance, 1972 | ordinance | XXXVII | 1972 | not_current from 1972-09-24 | 1972-08-11 | 1972-08-13 | 58 | en |
-| 1911 | The Drugs (Generic Names) Act, 1972 | act |  | 1972 | current | 1972-09-25 |  | 63 | en |
-| 1912 | The Drugs (Generic Names) Ordinance, 1972 | ordinance | XIV | 1972 | not_current from 1972-09-25 |  |  | 39 | en |
-| 1913 | The Economic Reforms Order, 1972 | order |  | 1972 | current |  |  | 46 | en |
-| 1914 | The Finance (Second Supplementary) Ordinance, 1972 | ordinance | XLVI | 1972 | current | 1972-11-01 |  | 24 | en |
-| 1915 | The Finance (Supplementary) Ordinance, 1972 | ordinance | XVII | 1972 | current | 1972-05-14 |  | 63 | en |
-| 1916 | The Finance (Third Supplementary) Ordinance, 1972 | ordinance | LXII | 1972 | current | 1972-12-28 |  | 11 | en |
-| 1917 | The Finance Ordinance, 1972 | ordinance | XXI | 1972 | current | 1972-06-17 |  | 285 | en |
-| 1918 | The Industrial Sanctions and Licenses (Cancellation) Order, 1972 | order | 16 | 1972 | current |  |  | 11 | en |
-| 1919 | The Law Reforms (Second Amendment) Ordinance, 1972 | ordinance | LXIII | 1972 | current |  |  | 5 | en |
-| 1920 | The Martial Law (Pending Proceedings) Order, 1972 | order | 14 | 1972 | current | 1972-04-16 | 1972-04-16 | 13 | en |
-| 1921 | The Members of the Assemblies (Allowances and Privileges) Order, 1972 | order |  | 1972 | current | 1972-03-07 | 1972-03-07 | 9 | en |
-| 1922 | The National and Provincial Assemblies (Qualification for Membership) Ordinance, 1972 | ordinance | XVI | 1972 | current | 1972-05-09 |  | 11 | en |
-| 1923 | The National and Provincial Assemblies (Qualifications for Membership) Act, 1972 | act | XVI | 1972 | current |  |  | 12 | en |
-| 1924 | The National and Provincial Assemblies (Removal of Disqualification) Order, 1972 | order |  | 1972 | current | 1972-02-12 |  | 9 | en |
-| 1925 | The National Assembly (Short Session) Order, 1972 | order | 11 | 1972 | current | 1972-03-23 | 1972-03-23 | 54 | en |
-| 1926 | The National Book Foundation Ordinance, 1972 | ordinance | XXVI | 1972 | not_current from 1972-09-25 | 1972-07-04 | 1972-07-04 | 10 | en |
-| 1927 | The National Development Finance Corporation Ordinance, 1972 | ordinance | LVIII | 1972 | not_current from 1973-01-01 | 1972-12-23 | 1972-12-23 | 96 | en |
-| 1928 | The National Sport Trust Ordinance, 1972 | ordinance | XXVII | 1972 | not_current from 1972-01-01 | 1972-07-04 | 1972-07-04 | 12 | en |
-| 1929 | The National Sports Trust Act, 1972 | act | XVIII | 1972 | current |  |  | 39 | en |
-| 1930 | The Pakistan Broadcasting Corporation Ordinance, 1972 | ordinance | LXVI | 1972 | not_current from 1973-02-09 |  |  | 87 | en |
-| 1931 | The Pakistan Citizenship (Amendment) Ordinance, 1972 | ordinance | XXV | 1972 | current | 1972-06-30 | 1972-06-30 | 7 | en |
-| 1932 | The Pakistan Coast Guards Ordinance, 1972 | ordinance | XLIII | 1972 | not_current from 1973-02-04 | 1972-10-23 |  | 81 | en |
-| 1933 | The Pakistan Science Foundation Ordinance, 1972 | ordinance | LII | 1972 | not_current from 1973-01-31 | 1972-11-22 | 1972-11-22 | 54 | en |
-| 1934 | The Pay-As-You-Earn Scheme Ordinance, 1972 | ordinance | LIX | 1972 | not_current from 1973-02-09 |  |  | 12 | en |
-| 1935 | The Peoples Finance Corporation Act, 1972 | act |  | 1972 | current | 1972-10-13 |  | 121 | en |
-| 1936 | The Presidential Cabinet Order, 1972 | order |  | 1972 | current |  |  | 11 | en |
-| 1937 | The Provincial Assemblies (Summons and Powers) Order, 1972 | order |  | 1972 | current |  |  | 3 | en |
-| 1938 | The Short Titles Ordinance, 1972 | ordinance | LXV | 1972 | not_current from 1973-01-01 | 1972-12-28 | 1972-12-28 | 35 | en |
-| 1939 | The Standing Power Rates Advisory Board Order, 1972 | order |  | 1972 | current |  |  | 17 | en |
-| 1940 | The University of Islamabad Ordinance, 1972 | ordinance | XXXIX | 1972 | not_current from 1973-01-01 | 1972-10-03 | 1972-10-03 | 445 | en |
-| 1941 | The West Pakistan Agricultural Development Corporation (Dissolution) Order, 1972 | order | 5 | 1972 | current |  |  | 20 | en |
-| 1942 | The West Pakistan Rangers (Administration and Control) Order, 1972 | order | 20 | 1972 | current | 1972-04-20 | 1972-04-20 | 15 | en |
-| 1943 | The West Pakistan Rangers (Administration and Control) Order, 1972 (President's Order No. 19 of 1972) | order | 19 | 1972 | current | 1972-04-20 | 1972-04-20 | 6 | en |
-| 1944 | Transfer of Evacuee Land (Katchi Abadi) Act, 1972 | act |  | 1972 | current | 1972-09-17 |  | 31 | en |
-| 1945 | West Pakistan Small Industries Corporation (Dissolution) Act, 1972 | act | III | 1972 | current | 1972-09-04 |  | 17 | en |
-| 1946 | Workers’ Children (Education) Ordinance, 1972 | ordinance | XI | 1972 | current | 1972-04-13 | 1972-04-13 | 20 | en |
-| 1947 | Chemical Fertilizers (Development Surcharge) Act, 1973 | act | XLI | 1973 | current | 1973-06-27 | 1973-06-27 | 21 | en |
-| 1948 | Civil Servants (Appointment, Promotion and Transfer) Rules, 1973 | rules | LXXI | 1973 | current |  |  | 83 | en |
-| 1949 | Civil Servants Act, 1973 | act | LXXI | 1973 | current | 1973-09-26 | 1973-09-26 | 131 | en |
-| 1950 | Civil Servants Act, 1973 | act | LXXI | 1973 | current |  |  | 107 | en |
-| 1951 | Constitution of the Islamic Republic of Pakistan | constitution |  | 1973 | current |  |  | 1,929 | en |
-| 1952 | Funds Vesting in the President (Transfer) Act, 1973 | act | LX | 1973 | current | 1973-08-11 | 1973-08-11 | 9 | en |
-| 1953 | High Treason (Punishment) Act, 1973 | act | LXVIII | 1973 | current | 1973-09-26 | 1973-09-26 | 7 | en |
-| 1954 | Hydrogenated Vegetable Oil Industry (Control and Development) Act, 1973 | act |  | 1973 | current | 1973-09-15 |  | 150 | en |
-| 1955 | Legal Practitioners and Bar Councils Act, 1973 | act |  | 1973 | current |  |  | 476 | en |
-| 1956 | Loans for Agricultural, Commercial and Industrial Purposes Act, 1973 | act | XLII | 1973 | current | 1973-06-27 | 1973-06-27 | 28 | en |
-| 1957 | National Guards Act, 1973 | act |  | 1973 | current | 1973-08-12 |  | 139 | en |
-| 1958 | Newspaper Employees (Conditions of Service) Act, 1973 | act | LVIII | 1973 | current | 1973-08-11 | 1973-08-11 | 113 | en |
-| 1959 | Pakistan Broadcasting Corporation Act, 1973 | act | XXXII | 1973 | current | 1973-02-09 |  | 108 | en |
-| 1960 | Pakistan Coast Guards Act, 1973 | act | XVIII | 1973 | current | 1973-02-04 | 1973-02-04 | 58 | en |
-| 1961 | Pakistan Council of Scientific and Industrial Research Act, 1973 | act |  | 1973 | current | 1973-02-09 | 1973-02-09 | 83 | en |
-| 1962 | Pakistan National Council of the Arts Act, 1973 | act |  | 1973 | current | 1973-08-11 |  | 56 | en |
-| 1963 | Pakistan Nursing Council Act, 1973 | act |  | 1973 | current | 1973-02-09 | 1973-02-09 | 213 | en |
-| 1964 | Pakistan Science Foundation Act, 1973 | act |  | 1973 | current | 1973-01-31 | 1973-01-31 | 59 | en |
-| 1965 | Pay-As-You-Earn Scheme Act, 1973 | act | XXXI | 1973 | current | 1973-02-09 | 1973-02-09 | 13 | en |
-| 1966 | Port Qasim Authority Act, 1973 | act |  | 1973 | current | 1973-06-27 | 1973-06-27 | 292 | en |
-| 1967 | Private Military Organizations (Abolition and Prohibition) Act, 1973 | act |  | 1973 | current | 1973-12-24 | 1973-12-24 | 14 | en |
-| 1968 | Publication of the Holy Quran (Elimination of Printing Errors) Act, 1973 | act | LIV | 1973 | current | 1973-07-28 | 1973-07-28 | 50 | en |
-| 1969 | Quaid-e-Azam University Act, 1973 | act |  | 1973 | current | 1973-02-09 | 1973-02-09 | 449 | en |
-| 1970 | Removal of Accused Persons Act, 1973 | act | LXIII | 1973 | current | 1973-09-15 | 1973-09-15 | 5 | en |
-| 1971 | Rules of Business | rules |  | 1973 | current |  |  | 1,570 | en |
-| 1972 | Service Tribunals Act, 1973 | act | LXX | 1973 | current | 1973-09-26 | 1973-09-26 | 67 | en |
-| 1973 | Service Tribunals Act, 1973 | act | LXX | 1973 | current |  |  | 52 | en |
-| 1974 | Short Titles Act, 1973 | act | XXI | 1973 | current |  |  | 35 | en |
-| 1975 | Supreme Court and High Court (Extension of Jurisdiction to Certain Tribal Areas) Act, 1973 | act | XXVII | 1973 | current | 1973-02-09 | 1973-02-09 | 5 | en |
-| 1976 | The Assistant Settlement Commissioners (Validation of Orders) Act, 1973 | act | XLIV | 1973 | current |  |  | 10 | en |
-| 1977 | The Banks (Transfer of Assets and Liabilities) Ordinance, 1973 | ordinance | XXX | 1973 | not_current from 1974-03-01 | 1973-11-16 |  | 33 | en |
-| 1978 | The Chairman and Deputy Chairman of Senate (Salaries, Allowances and Privileges) Order, 1973 | order | 17 | 1973 | current | 1973-07-28 | 1973-07-28 | 10 | en |
-| 1979 | The Civil Servants Ordinance, 1973 | ordinance | XIV | 1973 | not_current from 1973-01-01 |  |  | 83 | en |
-| 1980 | The Constitution of the Islamic Republic of Pakistan | constitution |  | 1973 | current | 1973-04-12 |  | 1,662 | en |
-| 1981 | The Dock Workers (Regulation of Employment) Ordinance, 1973 | ordinance |  | 1973 | not_current from 1974-03-01 | 1973-10-27 | 1973-10-27 | 25 | en |
-| 1982 | The Federal Public Service Commission Act, 1973 | act | LXVI | 1973 | current | 1973-09-17 | 1973-09-17 | 23 | en |
-| 1983 | The Federal Public Service Commission Ordinance, 1973 | ordinance | XVI | 1973 | not_current from 1973-09-17 |  |  | 20 | en |
-| 1984 | The Federal Security Force Act, 1973 | act | XL | 1973 | current |  |  | 146 | en |
-| 1985 | The Federal Security Force Ordinance, 1973 | ordinance |  | 1973 | not_current from 1973-01-01 | 1973-05-09 | 1973-05-09 | 123 | en |
-| 1986 | The Finance (Supplementary) Act, 1973 | act | L | 1973 | current |  |  | 29 | en |
-| 1987 | The Finance (Supplementary) Ordinance, 1973 | ordinance | L | 1973 | current | 1973-09-15 | 1973-09-15 | 33 | en |
-| 1988 | The Finance Act, 1973 | act | L | 1973 | current |  |  | 223 | en |
-| 1989 | The Loans for Agricultural Purposes Act, 1973 | act | VI | 1973 | current |  |  | 40 | en |
-| 1990 | The Loans for Agricultural Purposes Ordinance, 1973 | ordinance |  | 1973 | not_current from 1973-01-01 | 1973-03-04 | 1973-03-04 | 20 | en |
-| 1991 | The Members of the Senate (Salaries, Allowances and Privileges) Order, 1973 | order |  | 1973 | current | 1973-07-28 | 1973-07-28 | 6 | en |
-| 1992 | The National Development Finance Corporation Act, 1973 | act | XIII | 1973 | current |  |  | 88 | en |
-| 1993 | The National Development Volunteer Programme Act, 1973 | act |  | 1973 | current |  |  | 57 | en |
-| 1994 | The National Development Volunteer Programme Ordinance, 1973 | ordinance | XII | 1973 | not_current from 1973-01-01 | 1973-05-23 | 1973-05-23 | 44 | en |
-| 1995 | The National Registration Act, 1973 | act | LVI | 1973 | current |  |  | 67 | en |
-| 1996 | The Pakistan (Audit and Accounts) Order, 1973 | order | 21 | 1973 | current | 1973-10-11 | 1973-10-11 | 47 | en |
-| 1997 | The Prevention of Anti-National Activities Ordinance, 1973 | ordinance | XXIX | 1973 | not_current from 1974-02-09 | 1973-11-12 | 1973-11-12 | 85 | en |
-| 1998 | The Removal of Accused Persons Ordinance, 1973 | ordinance |  | 1973 | not_current from 1973-09-15 |  |  | 6 | en |
-| 1999 | The Senate (Finance Commiltee) Rules, 1973 | rules |  | 1973 | current |  |  | 2 | en |
-| 2000 | The Service Tribunals Ordinance, 1973 | ordinance | XV | 1973 | not_current from 1973-01-01 |  |  | 31 | en |
-| 2001 | The University of Islamabad Act, 1973 | act |  | 1973 | current |  |  | 354 | en |
-| 2002 | Allama Iqbal Open University Act, 1974 | act |  | 1974 | current | 1974-05-21 | 1974-05-21 | 408 | en |
-| 2003 | Associated Cement (Vesting) Act, 1974 | act |  | 1974 | current |  |  | 40 | en |
-| 2004 | Banks (Nationalization) Act, 1974 | act |  | 1974 | current | 1974-03-04 |  | 143 | en |
-| 2005 | Banks (Transfer of Assets and Liabilities) Act, 1974 | act | XI | 1974 | current | 1974-03-01 | 1974-03-01 | 36 | en |
-| 2006 | Centres of Excellence Act, 1974 | act |  | 1974 | current | 1974-04-22 | 1974-04-22 | 65 | en |
-| 2007 | Companies (Appointment of Legal Advisers) Act, 1974 | act |  | 1974 | current | 1974-03-01 | 1974-03-01 | 29 | en |
-| 2008 | Delimitation of Constituencies Act, 1974 | act |  | 1974 | current | 1974-05-08 | 1974-05-08 | 52 | en |
-| 2009 | Dock Workers (Regulation of Employment) Act, 1974 | act | IX | 1974 | current | 1974-03-01 | 1974-03-01 | 37 | en |
-| 2010 | Electoral Rolls Act, 1974 | act |  | 1974 | not_current from 2026-06-19 | 1974-04-22 | 1974-04-22 | 99 | en |
-| 2011 | Employees Cost of Living (Relief) Act, 1974 | act | 47 | 1974 | current |  |  | 69 | en |
-| 2012 | Federal Investigation Agency Act, 1974 | act |  | 1974 | current |  |  | 46 | en |
-| 2013 | Members of Parliament (Salaries and Allowances) Act, 1974 | act | XXVII | 1974 | current |  |  | 80 | en |
-| 2014 | Pakistan Industrial Development Corporation (Transfer of Projects and Companies) Act, 1974 | act | XXVIII | 1974 | current | 1974-04-24 | 1974-04-24 | 41 | en |
-| 2015 | Passports Act, 1974 | act |  | 1974 | current | 1974-03-07 | 1974-03-07 | 51 | en |
-| 2016 | President’s Pension Act, 1974 | act |  | 1974 | current |  |  | 29 | en |
-| 2017 | Prevention of Anti-National Activities Act, 1974 | act | VII | 1974 | current | 1974-02-09 | 1974-02-09 | 86 | en |
-| 2018 | Provincial Service Tribunals (Extension of Provisions of the Constitution) Act, 1974 | act |  | 1974 | current | 1974-05-02 | 1974-05-02 | 5 | en |
-| 2019 | The Associated Cement (Vesting) Ordinance, 1974 | ordinance |  | 1974 | not_current from 1974-01-01 | 1974-10-15 |  | 31 | en |
-| 2020 | The Banks (Nationalisation) Ordinance, 1974 | ordinance | I | 1974 | current |  |  | 81 | en |
-| 2021 | The Electoral Rolls Act, 1974 | act |  | 1974 | not_current from 2026-06-19 (as made; served via its consolidated text) | 1974-04-22 | 1974-04-22 | 83 | en |
-| 2022 | The Evacuee Property and Displaced Persons Laws (Repeal) Ordinance, 1974 | ordinance | XV | 1974 | not_current from 1975-01-01 |  |  | 20 | en |
-| 2023 | The Evacuee Trust Property (Management and Disposal) Ordinance, 1974 | ordinance |  | 1974 | current |  |  | 89 | en |
-| 2024 | The Federal Investigation Agency, Act, 1974 | act |  | 1974 | current |  |  | 51 | en |
-| 2025 | The Finance Act, 1974 | act |  | 1974 | current |  |  | 1,198 | en |
-| 2026 | The Marketing of Petroleum Products (Federal Control) Act, 1974 | act |  | 1974 | not_current from 2026-06-19 | 1974-03-15 | 1974-03-15 | 127 | en |
-| 2027 | The Marketing of Petroleum Products (Federal Control) Act, 1974 | act | XVII | 1974 | not_current from 2026-06-19 (as made; served via its consolidated text) |  |  | 107 | en |
-| 2028 | The Marketing of Petroleum Products (Federal Control) Ordinance, 1974 | ordinance |  | 1974 | current |  |  | 97 | en |
-| 2029 | The Pakistan Maritime Shipping (Regulation and Control) Act, 1974 | act | XVI | 1974 | current | 1974-03-07 | 1974-03-07 | 130 | en |
-| 2030 | The Pakistan Maritime Shipping (Regulation and Control) Ordinance, 1974 | ordinance |  | 1974 | not_current from 1974-03-07 |  |  | 124 | en |
-| 2031 | The Service Tribunals (Procedure) Rules, 1974 | rules |  | 1974 | current |  |  | 96 | en |
-| 2032 | The Sukkur Barrage (Validation of Orders) Act, 1974 | act | XXXV | 1974 | current |  |  | 5 | en |
-| 2033 | The Suppression of Terrorist Activities (Special Court) Ordinance, 1974 | ordinance | XVIII | 1974 | current |  |  | 12 | en |
-| 2034 | The Transfer of Property Ordinance (Repeal) Act, 1974 | act |  | 1974 | current | 1974-07-31 | 1974-07-31 | 4 | en |
-| 2035 | The University Grants Commission Act, 1974 | act |  | 1974 | current |  |  | 64 | en |
-| 2036 | Abandoned Properties (Management) Act, 1975 | act | XX | 1975 | current | 1975-02-12 | 1975-02-12 | 103 | en |
-| 2037 | Airports Security Force Act, 1975 | act |  | 1975 | current | 1975-12-13 | 1975-12-13 | 82 | en |
-| 2038 | Antiquities Act, 1975 | act |  | 1975 | current |  |  | 160 | en |
-| 2039 | Archival Material (Preservation and Export Control) Act, 1975 | act | XLVI | 1975 | current | 1975-04-24 | 1975-04-24 | 25 | en |
-| 2040 | Area Study Centres Act, 1975 | act |  | 1975 | current | 1975-04-24 | 1975-04-24 | 66 | en |
-| 2041 | Capital Development Authority (Abatement of Arbitration Proceedings) Act, 1975 | act | XXVII | 1975 | current | 1975-03-05 | 1975-03-05 | 23 | en |
-| 2042 | Central Board of Revenue Notification S.R.O. 339 (I)/75 (Approval of Markaz-e-Kadiria, Karachi, under Section 15D of the Income Tax Act, 1922) | notification |  | 1975 | current | 1975-03-19 |  | 1 | en |
-| 2043 | Chairman and Speaker (Salaries, Allowances and Privileges) Act, 1975 | act |  | 1975 | current | 1975-12-19 |  | 84 | en |
-| 2044 | Chief Election Commissioner (Salary, Allowances and Privileges) Act, 1975 | act |  | 1975 | current | 1975-07-21 | 1975-07-21 | 14 | en |
-| 2045 | Decorations Act, 1975 | act |  | 1975 | current | 1975-04-24 |  | 65 | en |
-| 2046 | Deputy Chairman and Deputy Speaker (Salaries, Allowances and Privileges) Act, 1975 | act |  | 1975 | current | 1975-12-19 |  | 88 | en |
-| 2047 | Evacuee Property and Displaced Persons Laws (Repeal) Act, 1975 | act | XIV | 1975 | current |  |  | 27 | en |
-| 2048 | Evacuee Trust Properties (Management and Disposal) Act, 1975 | act |  | 1975 | current | 1975-01-25 |  | 119 | en |
-| 2049 | Exclusive Fishery Zone (Regulation of Fishing) Act, 1975 | act |  | 1975 | current | 1975-03-01 | 1975-03-01 | 53 | en |
-| 2050 | Federal Board of Intermediate and Secondary Education Act, 1975 | act | LXVIII | 1975 | current | 1975-08-29 |  | 140 | en |
-| 2051 | Federal Ministers and Ministers of State (Salaries, Allowances and Privileges) Act, 1975 | act | LXII | 1975 | current | 1975-07-24 | 1975-07-24 | 106 | en |
-| 2052 | Foreign Cultural Associations (Regulation of Functioning) Act, 1975 | act | LXXIX | 1975 | current | 1975-12-13 | 1975-12-13 | 45 | en |
-| 2053 | Malaria Eradication Board (Repeal) Act, 1975 | act |  | 1975 | current | 1975-07-24 | 1975-07-24 | 11 | en |
-| 2054 | Pakistan Engineering Council Act, 1975 | act |  | 1975 | current | 1976-01-10 | 1976-01-10 | 236 | en |
-| 2055 | President’s Salary, Allowances and Privileges Act, 1975 | act |  | 1975 | current | 1975-07-23 | 1975-07-23 | 67 | en |
-| 2056 | Prime Minister’s Salary, Allowances and Privileges Act, 1975 | act |  | 1975 | current | 1975-07-23 |  | 64 | en |
-| 2057 | Senate (Election) Act, 1975 | act |  | 1975 | not_current from 2026-06-19 |  |  | 395 | en |
-| 2058 | The Abandoned Properties (Taking Over and Management) Act, 1975 | act | XX | 1975 | current (as made; served via its consolidated text) |  |  | 89 | en |
-| 2059 | The Airports Security Force Ordinance, 1975 | ordinance |  | 1975 | not_current from 1975-12-13 | 1975-09-16 | 1975-09-16 | 60 | en |
-| 2060 | The Antiquities Ordinance, 1975 | ordinance | XX | 1975 | not_current from 1975-01-01 | 1975-10-17 | 1975-10-17 | 138 | en |
-| 2061 | The Balochistan Constabulary Act, 1975 | act |  | 1975 | current |  |  | 97 | en |
-| 2062 | The Cutting of Trees (Prohibition) Act, 1975 | act |  | 1975 | current | 1975-12-09 |  | 9 | en |
-| 2063 | The Distribution of Revenues and Grants-in-Aid Order, 1975 | order | 2 | 1975 | current |  |  | 4 | en |
-| 2064 | The Federal Adaptation of Laws Order, 1975 | order | 4 | 1975 | current |  |  | 168 | en |
-| 2065 | The Federal Investigation Agency (Appointment, Promotion and Transfer) Rules, 1975 | rules |  | 1975 | current | 1975-03-19 |  | 101 | en |
-| 2066 | The Finance Act, 1975 | act | L | 1975 | current |  |  | 2,099 | en |
-| 2067 | The General Statistics Act, 1975 | act |  | 1975 | not_current from 2011-05-28 | 1975-11-17 |  | 63 | en |
-| 2068 | The National Insurance Corporation Ordinance, 1975 | ordinance | XXV | 1975 | current |  |  | 75 | en |
-| 2069 | The North-West Frontier Province Bus Stand and Traffic Control (Peshawar) Act, 1975 | act | XXXVII | 1975 | current |  |  | 21 | en |
-| 2070 | The North-West Frontier Province Suppression of Crimes Act, 1975 | act |  | 1975 | current |  |  | 25 | en |
-| 2071 | The North-West Frontier Province Urban Planning Act, 1975 | act | XXXV | 1975 | current |  |  | 245 | en |
-| 2072 | The Pakistan Engineering Council Ordinance, 1975 | ordinance | XV | 1975 | not_current from 1976-01-10 | 1975-09-21 | 1975-09-21 | 196 | en |
-| 2073 | The Preparation of Electoral Rolls (Federally Administered Tribal Areas) Order, 1975 | order | 1 | 1975 | current | 1975-04-02 |  | 22 | en |
-| 2074 | The Senate (Election) Act, 1975 | act | LI | 1975 | not_current from 2026-06-19 (as made; served via its consolidated text) | 1975-07-02 |  | 303 | en |
-| 2075 | The Suppression of Terrorist Activities (Special Courts) Act, 1975 | act |  | 1975 | current |  |  | 41 | en |
-| 2076 | Validation of Laws Act, 1975 | act | LXIII | 1975 | current | 1975-07-24 | 1975-07-24 | 241 | en |
-| 2077 | Cooperative Farming Act, 1976 | act | LII | 1976 | current | 1976-07-19 | 1976-07-19 | 211 | en |
-| 2078 | Criminal Law Amendment (Special Court) Act, 1976 | act |  | 1976 | current |  |  | 54 | en |
-| 2079 | Dowry and Bridal Gifts (Restriction) Act, 1976 | act |  | 1976 | current | 1976-06-04 | 1976-06-04 | 32 | en |
-| 2080 | Drugs Act, 1976 | act | XXXI | 1976 | current | 1976-05-11 | 1976-05-11 | 344 | en |
-| 2081 | Employees’ Old-Age Benefits Act, 1976 | act |  | 1976 | current |  |  | 255 | en |
-| 2082 | Esso Undertakings (Vesting) Act, 1976 | act |  | 1976 | current | 1976-12-27 | 1976-12-27 | 97 | en |
-| 2083 | Federal Supervision of Curricula Text-books and Maintenance of Standards of Education Act, 1976 | act |  | 1976 | current | 1976-03-29 | 1976-03-29 | 17 | en |
-| 2084 | Fee-Charging Employment Agencies (Regulation) Act, 1976 | act |  | 1976 | current | 1976-12-01 |  | 55 | en |
-| 2085 | Foreign Private Investment (Promotion and Protection) Act, 1976 | act |  | 1976 | current |  |  | 39 | en |
-| 2086 | Members of Parliament and Provincial Assemblies (Exemption of Advisers from Disqualification) Act, 1976 | act |  | 1976 | current | 1976-04-18 |  | 6 | en |
-| 2087 | National and Provincial Assemblies (Elections to Reserved Seats) Act, 1976 | act |  | 1976 | current | 1976-04-18 | 1976-04-18 | 202 | en |
-| 2088 | National Insurance Corporation Act, 1976 | act |  | 1976 | not_current from 2026-06-19 | 1976-04-19 | 1976-04-19 | 85 | en |
-| 2089 | Pakistan Hotels and Restaurants Act, 1976 | act | LXXXI | 1976 | current | 1976-12-01 | 1976-12-01 | 155 | en |
-| 2090 | Pakistan Plant Quarantine Act, 1976 | act |  | 1976 | current | 1976-12-01 | 1976-12-01 | 32 | en |
-| 2091 | Pakistan Study Centres Act, 1976 | act |  | 1976 | current | 1976-05-11 | 1976-05-11 | 69 | en |
-| 2092 | Pakistan Tourist Guides Act, 1976 | act | XXVI | 1976 | current | 1976-05-11 | 1976-05-11 | 45 | en |
-| 2093 | Seed Act, 1976 | act | XXIX | 1976 | current | 1976-05-11 | 1976-05-11 | 264 | en |
-| 2094 | System of Sardari (Abolition) Act, 1976 | act | XV | 1976 | current | 1976-05-19 | 1976-05-19 | 14 | en |
-| 2095 | System of Sardari (Abolition) Act, 1976 | act | XL | 1976 | current | 1976-05-19 | 1976-05-19 | 15 | en |
-| 2096 | Territorial Waters and Maritime Zones Act, 1976 | act |  | 1976 | not_current from 2023-04-26 | 1976-12-31 | 1976-12-31 | 101 | en |
-| 2097 | The Auqaf (Federal Control) Act, 1976 | act | LVI | 1976 | current |  |  | 80 | en |
-| 2098 | The Balochistan and Sindh (High Courts) Order, 1976 | order | 6 | 1976 | current | 1976-11-25 | 1976-11-25 | 34 | en |
-| 2099 | The Co-operative Farming Ordinance, 1976 | ordinance | XXII | 1976 | not_current from 1976-07-19 |  |  | 199 | en |
-| 2100 | The Contempt of Court Act, 1976 | act | LXIV | 1976 | current | 1976-11-28 | 1976-11-28 | 58 | en |
-| 2101 | The Cotton Ginning Control and Development Act, 1976 | act | LIX | 1976 | current |  |  | 98 | en |
-| 2102 | The Cotton Ginning Control and Development Ordinance, 1976 | ordinance |  | 1976 | not_current from 1976-01-01 | 1976-07-17 | 1976-07-17 | 85 | en |
-| 2103 | The Drugs (Licensing, Registering and Advertising) Rules, 1976 | rules | IV | 1976 | current |  |  | 865 | en |
-| 2104 | The Drugs Ordinance, 1976 | ordinance | IV | 1976 | current |  |  | 275 | en |
-| 2105 | The Emigration Act, 1976 | act | XXXII | 1976 | current |  |  | 11 | en |
-| 2106 | The Emigration Ordinance, 1976 | ordinance |  | 1976 | not_current from 1976-01-01 | 1976-01-10 | 1976-01-10 | 154 | en |
-| 2107 | The Esso Undertakings (Vesting) Ordinance, 1976 | ordinance | XXXII | 1976 | not_current from 1976-12-27 | 1976-09-15 | 1976-09-15 | 86 | en |
-| 2108 | The Establishment of the Federal Cooperatives and Regulation of Cooperative Banking Ordinance, 1976 | ordinance | XL | 1976 | current | 1976-10-09 | 1976-10-09 | 237 | en |
-| 2109 | The Finance Act, 1976 | act | XLVII | 1976 | current | 1976-06-28 |  | 172 | en |
-| 2110 | The Flour Milling Control and Development Act, 1976 | act | LVII | 1976 | current | 1976-09-04 | 1976-09-04 | 106 | en |
-| 2111 | The Flour Milling Control and Development Ordinance, 1976 | ordinance | XXIV | 1976 | not_current from 1976-09-04 | 1976-07-17 |  | 91 | en |
-| 2112 | The National Insurance Corporation Act, 1976 | act |  | 1976 | not_current from 2026-06-19 (as made; served via its consolidated text) |  |  | 87 | en |
-| 2113 | The Pakistan Railways Police Ordinance, 1976 | ordinance | XLI | 1976 | not_current from 1977-01-09 | 1976-10-20 | 1976-10-20 | 89 | en |
-| 2114 | The Pakistan Shipping Corporation Act, 1976 | act | LIV | 1976 | current | 1976-08-26 | 1976-08-26 | 159 | en |
-| 2115 | The Parliament and Provincial Assemblies (Disqualification for Membership) Act, 1976 | act |  | 1976 | current |  |  | 38 | en |
-| 2116 | The Rice Milling Control and Development Act, 1976 | act | LVIII | 1976 | current |  |  | 113 | en |
-| 2117 | The Rice Milling Control and Development Ordinance, 1976 | ordinance | XXV | 1976 | not_current from 1976-01-01 | 1976-07-17 | 1976-07-17 | 103 | en |
-| 2118 | The System of Sardari (Abolition) Ordinance, 1976 | ordinance | XV | 1976 | not_current from 1976-05-19 | 1976-04-08 | 1976-04-08 | 11 | en |
-| 2119 | The Territorial Waters and Maritime Zones Act, 1976 | act | LXXXII | 1976 | not_current from 2023-04-26 (as made; served via its consolidated text) |  |  | 88 | en |
-| 2120 | The Withdrawal of Remission of Sentences Act, 1976 | act | XX | 1976 | current |  |  | 5 | en |
-| 2121 | The Withdrawal of Remission of Sentences Ordinance, 1976 | ordinance |  | 1976 | not_current from 1976-01-01 | 1976-02-13 |  | 6 | en |
-| 2122 | Travel Agencies Act, 1976 | act | XXX | 1976 | current | 1976-05-11 | 1976-05-11 | 76 | en |
-| 2123 | Civil Servants (Appeal) Rules, 1977 | rules |  | 1977 | current |  |  | 57 | en |
-| 2124 | Cotton Ginning Control and Development (Repeal) Ordinance, 1977 | ordinance | XXXI | 1977 | current | 1977-09-12 | 1977-09-12 | 40 | en |
-| 2125 | Enemy Property (Continuance of Emergency Provisions) Ordinance, 1977 | ordinance | XXXIV | 1977 | current | 1977-09-26 |  | 55 | en |
-| 2126 | Establishment of the Federal Bank for Cooperatives and Regulation of Cooperative Banking Act, 1977(Repeal by Act XXVi of 2018 S.2) | regulation |  | 1977 | current | 1977-01-09 |  | 275 | en |
-| 2127 | Federal Public Service Commission Ordinance, 1977 | ordinance | XLV | 1977 | current | 1977-12-22 | 1977-12-22 | 64 | en |
-| 2128 | Federal Public Service Commission Ordinance, 1977 | ordinance |  | 1977 | current |  |  | 55 | en |
-| 2129 | Flour Milling Control and Development (Repeal) Ordinance, 1977 | ordinance | XXIX | 1977 | current | 1977-09-05 | 1977-09-05 | 38 | en |
-| 2130 | Land Reforms Act, 1977 | act |  | 1977 | current | 1977-01-09 | 1977-01-09 | 113 | en |
-| 2131 | Legal Tender (Inscribed Notes) Ordinance, 1977 | ordinance | XXII | 1977 | current | 1977-05-26 | 1977-05-26 | 7 | en |
-| 2132 | Organization of the Islamic Conference (Immunities and Privileges) Act, 1977 | act | XV | 1977 | current | 1977-05-05 | 1977-05-05 | 60 | en |
-| 2133 | Pakistan Railways Police Act, 1977 | act |  | 1977 | current | 1977-01-09 | 1977-01-09 | 97 | en |
-| 2134 | Prevention of Gambling Act, 1977 | act |  | 1977 | current | 1977-05-21 | 1977-05-21 | 33 | en |
-| 2135 | Prevention of Smuggling Act, 1977 | act | XXII | 1977 | current | 1977-05-05 |  | 228 | en |
-| 2136 | Price Control and Prevention of Profiteering and Hoarding Act, 1977 | act |  | 1977 | current | 1977-05-21 |  | 108 | en |
-| 2137 | Requisitioned Land (Continuance of Powers) Ordinance, 1977 | ordinance | XXXIII | 1977 | current | 1977-09-15 | 1977-09-15 | 19 | en |
-| 2138 | Rice Milling Control and Development (Repeal) Ordinance, 1977 | ordinance | XXX | 1977 | current | 1977-09-05 | 1977-09-05 | 40 | en |
-| 2139 | The Chief Election Commissioner (Oath of Office) Order, 1977 | order |  | 1977 | current | 1977-07-16 |  | 5 | en |
-| 2140 | The Civil Courts (Suspension of Powers) Ordinance, 1977 | ordinance | XXI | 1977 | current | 1977-05-19 | 1977-05-19 | 7 | en |
-| 2141 | The Defence of Pakistan (Repeal) Ordinance, 1977 | ordinance | XXXII | 1977 | current | 1977-09-15 | 1977-09-15 | 9 | en |
-| 2142 | The Election Commission Order, 1977 | order | 4 | 1977 | current | 1977-07-23 |  | 28 | en |
-| 2143 | The Establishment of the Federal Bank for Cooperatives and Regulation of Cooperative Banking Act, 1977 | act |  | 1977 | not_current from 2018-05-18 |  |  | 292 | en |
-| 2144 | The Federal Security Force (Repeal) Ordinance, 1977 | ordinance | XLIV | 1977 | current | 1977-11-30 |  | 8 | en |
-| 2145 | The Finance (Supplementary) Act, 1977 | act | I | 1977 | current |  |  | 76 | en |
-| 2146 | The Finance (Supplementary) Ordinance, 1977 | ordinance | III | 1977 | current | 1977-01-05 | 1977-01-05 | 108 | en |
-| 2147 | The Finance Act, 1977 | act | XXX | 1977 | current | 1977-06-27 |  | 1,709 | en |
-| 2148 | The High Court Judges (Oath of Office) (Amendment) Order, 1977 | order | 10 | 1977 | current | 1977-09-22 | 1977-09-22 | 4 | en |
-| 2149 | The High Court Judges (Oath of Office) Order, 1977 | order | 1 | 1977 | current | 1977-07-07 | 1977-07-07 | 6 | en |
-| 2150 | The High Court Judges (Scrutiny of Appointments) Order, 1977 | order | 13 | 1977 | current | 1977-10-29 |  | 12 | en |
-| 2151 | The High Courts (Appointment of Acting Chief Justice) Order, 1977 | order | 2 | 1977 | current | 1977-07-13 | 1977-07-13 | 7 | en |
-| 2152 | The Holders of Representative Offices (Prevention of Misconduct) Act, 1976 | act | IV | 1977 | current |  |  | 35 | en |
-| 2153 | The Holders of Representative Offices (Punishment for Misconduct) Order, 1977 | order | 16 | 1977 | current | 1977-11-13 | 1977-11-13 | 45 | en |
-| 2154 | The Houses of Parliament and Provincial Assemblies (Elections) Order, 1977 | order | 5 | 1977 | current | 1977-07-28 | 1977-07-28 | 128 | en |
-| 2155 | The Islamabad (Control of Advertisements) Regulations, 1977 | regulation |  | 1977 | current |  |  | 143 | en |
-| 2156 | The Land Reforms Ordinance, 1977 | ordinance | IL | 1977 | not_current from 1977-01-09 |  |  | 100 | en |
-| 2157 | The Laws (Continuance in Force) (Amendment) Order, 1977 | order | 2 | 1977 | current |  |  | 6 | en |
-| 2158 | The Letters Patent and Code of Criminal Procedure (Suspension of Powers) Ordinance, 1977 | ordinance |  | 1977 | current |  |  | 7 | en |
-| 2159 | The Parliament and Provincial Assemblies (Disqualification for Membership) Order, 1977 | order |  | 1977 | current |  |  | 49 | en |
-| 2160 | The Prevention of Smuggling Ordinance, 1977 | ordinance | IV | 1977 | not_current from 1977-05-05 |  |  | 274 | en |
-| 2161 | The Prohibition Act, 1977 | act | XXIV | 1977 | current | 1977-05-17 | 1977-05-17 | 70 | en |
-| 2162 | The Special Tribunals (Abolition) Ordinance, 1977 | ordinance | XXVI | 1977 | current |  |  | 11 | en |
-| 2163 | The Supreme Court Judges (Oath of Office) Order, 1977 | order | 9 | 1977 | current | 1977-09-22 | 1977-09-22 | 9 | en |
-| 2164 | The Transfer of Evacuee Land (Katchi Abadi) (Amendment) Act, 1977 | act | III | 1977 | current |  |  | 5 | en |
-| 2165 | Corporation Employees (Special Powers) Ordinance, 1978 | ordinance | XIII | 1978 | current | 1978-03-19 | 1978-03-19 | 7 | en |
-| 2166 | Federal Public Service Commission (Composition and Condition of Service) Regulations, 1978 | regulation |  | 1978 | current |  |  | 109 | en |
-| 2167 | Federal Public Service Commission (Functions) Rules, 1978 | rules |  | 1978 | current |  |  | 13 | en |
-| 2168 | Flying Clubs (Appointment of Administrators) Ordinance, 1978 | ordinance | XXVII | 1978 | current | 1978-06-09 | 1978-06-09 | 20 | en |
-| 2169 | Islamabad Club (Administration) Ordinance, 1978 | ordinance | XXXIII | 1978 | current | 1978-07-17 |  | 32 | en |
-| 2170 | Islamic Development Bank Ordinance, 1978 | ordinance | VI | 1978 | current | 1978-02-22 |  | 48 | en |
-| 2171 | Land Reforms Regulation (Validation of Orders) Ordinance, 1978 | ordinance |  | 1978 | current | 1978-06-25 | 1978-06-25 | 5 | en |
-| 2172 | Staple Cotton (Excise Duty) Ordinance, 1978 | ordinance | XXX | 1978 | current | 1978-06-25 |  | 16 | en |
-| 2173 | The Abandoned Properties (Management) (Continuance in Force) Order, 1978 | order |  | 1978 | current | 1978-03-15 |  | 4 | en |
-| 2174 | The Acting Governors (Allowances and Privileges) Order, 1978 | order | 19 | 1978 | current | 1978-10-15 | 1978-10-15 | 4 | en |
-| 2175 | The Acting President Order, 1978 | order | 7 | 1978 | current | 1978-04-17 | 1978-04-17 | 8 | en |
-| 2176 | The Balochistan Constabulary (Repeal) Ordinance, 1978 | ordinance | XIX | 1978 | current |  |  | 6 | en |
-| 2177 | The Banking Companies (Recovery of Loans) Ordinance, 1978 | ordinance | XXIII | 1978 | current | 1978-05-25 |  | 71 | en |
-| 2178 | The Budgetary Provisions Order, 1978 | order | 8 | 1978 | current |  |  | 4 | en |
-| 2179 | The Cement Stockists (Cancellation of Agreements and Contracts) Order, 1978 | order |  | 1978 | current | 1978-09-24 | 1978-09-24 | 8 | en |
-| 2180 | The Finance Ordinance, 1978 | ordinance |  | 1978 | current | 1978-06-29 |  | 449 | en |
-| 2181 | The Freedom of Association Order, 1978 | order | 20 | 1978 | current | 1978-10-15 |  | 6 | en |
-| 2182 | The Governors and Acting Governors (Appointment) Order, 1978 | order | 14 | 1978 | current | 1978-09-17 | 1978-09-17 | 13 | en |
-| 2183 | The Shariat Benches of Superior Courts Order, 1978 | order |  | 1978 | current | 1978-12-02 |  | 41 | en |
-| 2184 | The Transfer of Managed Establishments Order, 1978 | order | 12 | 1978 | current | 1978-09-10 | 1978-09-10 | 59 | en |
-| 2185 | The West Pakistan (Dissolution) (Removal of Difficulties) Order, 1978 | order | 15 | 1978 | current | 1978-09-13 | 1978-09-13 | 4 | en |
-| 2186 | The West Pakistan Abolition of Estate Duty (Agricultural Lands) (Repeal) Ordinance, 1978 | ordinance | XXIV | 1978 | current | 1978-05-25 |  | 4 | en |
-| 2187 | The Withdrawal of Remission of Sentences (Repeal) Ordinance, 1978 | ordinance | I | 1978 | current | 1978-01-04 | 1978-01-04 | 4 | en |
-| 2188 | The Zulfikar Ali Bhutto Trust and Peoples Foundation Trust (Re-naming and Administration) Order, 1978 | order | 4 | 1978 | current | 1978-03-20 | 1978-03-20 | 9 | en |
-| 2189 | Auqaf (Federal Control) (Repeal) Ordinance, 1979 | ordinance | XXII | 1979 | current | 1979-04-10 |  | 15 | en |
-| 2190 | Capital Territory Local Government Ordinance, 1979 | ordinance | XXXIX | 1979 | current | 1979-08-20 | 1979-08-20 | 773 | en |
-| 2191 | Central Excise Duty on Sugar (Validation) Ordinance, 1979 | ordinance | XXXIV | 1979 | current | 1979-07-16 | 1979-07-16 | 3 | en |
-| 2192 | Cigarettes (Printing of Warning) Ordinance, 1979 | ordinance | LXXIII | 1979 | current | 1979-12-31 |  | 19 | en |
-| 2193 | Development of Industries (Federal Control) (Repeal) Ordinance, 1979 | ordinance | XXVI | 1979 | current | 1979-05-31 |  | 29 | en |
-| 2194 | Emigration Ordinance, 1979 | ordinance | XVIII | 1979 | current | 1979-03-23 | 1979-03-23 | 121 | en |
-| 2195 | Execution of the Punishment of Whipping Ordinance, 1979 | ordinance |  | 1979 | current | 1979-02-10 |  | 25 | en |
-| 2196 | Islamabad Wildlife (Protection, Preservation, Conservation and Management) Ordinance, 1979) | ordinance | LXX | 1979 | current | 1979-12-19 | 1979-12-19 | 165 | en |
-| 2197 | Law and Justice Commission of Pakistan Ordinance, 1979 | ordinance | XIV | 1979 | current | 1979-02-24 | 1979-02-24 | 68 | en |
-| 2198 | Law Commission Ordinance, 1979 | ordinance | XIV | 1979 | current | 1979-02-24 | 1979-02-24 | 62 | en |
-| 2199 | Managed Cement Establishments (Payment to Corporation) Ordinance, 1979 | ordinance | II | 1979 | current | 1979-01-15 | 1979-01-15 | 14 | en |
-| 2200 | Motion Pictures Ordinance, 1979 | ordinance | XLIII | 1979 | current | 1979-09-03 | 1979-09-03 | 81 | en |
-| 2201 | National Institute of Cardiovascular Diseases (Administration) Ordinance, 1979 | ordinance | I | 1979 | current | 1979-01-07 | 1979-01-07 | 99 | en |
-| 2202 | National Institute of Electronics Ordinance, 1979 | ordinance | III | 1979 | current | 1979-01-22 | 1979-01-22 | 84 | en |
-| 2203 | Notifications Relating to Election (Rescission) Order, 1979 | order | 22 | 1979 | current | 1979-10-27 | 1979-11-04 | 3 | en |
-| 2204 | Offence of Qazf (Enforcement of Hadd) Ordinance, 1979 | ordinance |  | 1979 | current | 1979-02-10 |  | 57 | en |
-| 2205 | Offence of Zina (Enforcement of Hudood) Ordinance, 1979 | ordinance |  | 1979 | current | 1979-02-10 |  | 46 | en |
-| 2206 | Offences Against Property (Enforcement of Hudood) Ordinance, 1979 | ordinance |  | 1979 | current | 1979-02-10 |  | 99 | en |
-| 2207 | Pakistan Animal Quarantine (Import and Export of Animals and Animal Products) Ordinance, 1979 | ordinance | XLIX | 1979 | current | 1979-09-17 | 1979-09-17 | 72 | en |
-| 2208 | Pakistan National Shipping Corporation Ordinance, 1979 | ordinance | XX | 1979 | current | 1979-03-29 |  | 158 | en |
-| 2209 | Prohibition (Enforcement of Hadd) Order, 1979 | order | 4 | 1979 | current | 1979-02-09 |  | 135 | en |
-| 2210 | The Banking Companies (Recovery of Loans) Ordinance, 1979 | ordinance |  | 1979 | current |  |  | 74 | en |
-| 2211 | The Cantonments (Urban Immovable Property Tax and Entertainments Duty) Order, 1979 | order | 13 | 1979 | current | 1979-08-15 |  | 22 | en |
-| 2212 | The Capital Territory Local Government Ordinance, 1979 | ordinance |  | 1979 | current (as made; served via its consolidated text) |  |  | 618 | en |
-| 2213 | The Dealerships (Cancellation of Agreements and Contracts) Order, 1979 | order | 1 | 1979 | current | 1979-01-22 | 1979-01-22 | 12 | en |
-| 2214 | The Employees of Pakistan Water and Power Development Authority (Allocation to Provinces) Order, 1979 | order | 24 | 1979 | current |  |  | 5 | en |
-| 2215 | The Finance Ordinance, 1979 | ordinance | XXX | 1979 | current | 1979-06-28 | 1979-06-28 | 374 | en |
-| 2216 | The Income-Tax Ordinance, 1979 | ordinance | XXXI | 1979 | current | 1979-06-28 |  | 1,515 | en |
-| 2217 | The Islamabad (Upkeep of Cleanliness) Regulations, 1979 | regulation |  | 1979 | current | 1979-06-13 | 1979-06-13 | 24 | en |
-| 2218 | The Islamabad Wildlife (Protection, Preservation, Conservation and Management) Ordinance, 1979 | ordinance | LXX | 1979 | current (as made; served via its consolidated text) |  |  | 140 | en |
-| 2219 | The National and Provincial Assemblies (Basis of Elections) Order, 1979 | order | 14 | 1979 | current | 1979-09-13 | 1979-09-13 | 26 | en |
-| 2220 | The National Finance Commission Order, 1979 | order | 2 | 1979 | current | 1979-01-22 | 1979-01-22 | 20 | en |
-| 2221 | The Notifications Relating to Election (Rescission) Order, 1979 | order | 22 | 1979 | current | 1979-11-04 | 1979-11-04 | 3 | en |
-| 2222 | The Protection of Rights in Industrial Property Order, 1979 | order | 5 | 1979 | current |  |  | 9 | en |
-| 2223 | The Zakat and Ushr (Organization) Ordinance, 1979 | ordinance |  | 1979 | current |  |  | 133 | en |
-| 2224 | Acting as Agents of Moallims (Prohibition) Ordinance, 1980 | ordinance | L | 1980 | current | 1980-09-29 | 1980-09-29 | 18 | en |
-| 2225 | Admiralty Jurisdiction of High Courts Ordinance, 1980 | ordinance | XLII | 1980 | current | 1980-09-02 | 1980-09-02 | 75 | en |
-| 2226 | Export Processing Zones Authority Ordinance, 1980 | ordinance | IV | 1980 | current | 1980-02-06 |  | 96 | en |
-| 2227 | Modaraba Companies and Modaraba (Floatation and Control) Ordinance, 1980 | ordinance | XXXI | 1980 | current | 1980-06-26 | 1980-06-26 | 219 | en |
-| 2228 | National Development Volunteer Programme (Repeal) Ordinance, 1980 | ordinance | XXXIX | 1980 | current | 1980-07-21 |  | 4 | en |
-| 2229 | National Institute of Health Ordinance, 1980 | ordinance | XLIII | 1980 | not_current from 2021-07-29 | 1980-09-10 | 1980-09-10 | 132 | en |
-| 2230 | National Sports Trust (Repeal) Ordinance, 1980 | ordinance | XXXIII | 1980 | current | 1980-06-30 | 1980-06-30 | 9 | en |
-| 2231 | National Training Ordinance, 1980 | ordinance | IX | 1980 | not_current from 2011-02-28 | 1980-03-20 | 1980-03-20 | 82 | en |
-| 2232 | Pakistan Institute of International Affairs (Administration) Ordinance, 1980 | ordinance | VII | 1980 | current | 1980-03-10 | 1980-03-10 | 30 | en |
-| 2233 | Pakistan Maritime Shipping (Transfer of Managed Establishments) Ordinance, 1980 | ordinance | XXII | 1980 | current | 1980-06-22 | 1980-06-22 | 58 | en |
-| 2234 | Pakistan Refugees Rehabilitation Finance Corporation (Dissolution) Ordinance, 1980 | ordinance | I | 1980 | current | 1980-01-07 | 1980-01-07 | 17 | en |
-| 2235 | Revised Leave Rules, 1980 | rules |  | 1980 | current |  |  | 178 | en |
-| 2236 | The Distribution of Property (Chitral) Order, 1980 | order | 11 | 1980 | current | 1980-09-10 |  | 27 | en |
-| 2237 | The Election Commission (Reconstitution) Order, 1980 | order |  | 1980 | current |  |  | 5 | en |
-| 2238 | The Finance Ordinance, 1980 | ordinance | XXV | 1980 | current |  |  | 2,029 | en |
-| 2239 | The Islamabad Capital Territory (Administration) (Repeal) Order, 1980 | order |  | 1980 | current |  |  | 2 | en |
-| 2240 | The Islamic University Ordinance, 1980 | ordinance |  | 1980 | current |  |  | 266 | en |
-| 2241 | The National Institute of Health Ordinance, 1980 | ordinance |  | 1980 | not_current from 2021-07-29 (as made; served via its consolidated text) |  |  | 110 | en |
-| 2242 | The Pakistan Defence Officers Housing Authority Order, 1980 | order | 7 | 1980 | current |  |  | 90 | en |
-| 2243 | The Settlement of Disputes of Immovable Property (Chitral) Order, 1980 | order | 12 | 1980 | current | 1980-09-10 |  | 40 | en |
-| 2244 | The Superior Courts (Court Dress and Mode of Address) Order, 1980 | order |  | 1980 | current |  |  | 8 | en |
-| 2245 | Zakat and Ushr Ordinance, 1980 | ordinance |  | 1980 | current | 1980-06-20 |  | 432 | en |
-| 2246 | Chairman and Members of Federal Land Commission (Validation of Orders) Ordinance, 1981 | ordinance | XXII | 1981 | current | 1981-06-15 | 1981-06-15 | 4 | en |
-| 2247 | Disabled Persons (Employment and Rehabilitation) Ordinance, 1981 | ordinance | XL | 1981 | current | 1981-12-29 |  | 113 | en |
-| 2248 | Ehtram-e-Ramazan Ordinance, 1981 | ordinance | XXIII | 1981 | current | 1981-06-25 | 1981-06-25 | 33 | en |
-| 2249 | Exit from Pakistan (Control) Ordinance, 1981 | ordinance | XLVI | 1981 | current | 1981-12-31 | 1981-12-31 | 13 | en |
-| 2250 | Inspection Agencies (Registration and Regulation) Ordinance, 1981 | ordinance | XXXVII | 1981 | current | 1981-11-25 |  | 38 | en |
-| 2251 | Pakistan Agricultural Research Council Ordinance, 1981 | ordinance | XXXVIII | 1981 | current | 1981-12-29 | 1981-12-29 | 136 | en |
-| 2252 | Pakistan Space and Upper Atmosphere Research Commission Ordinance, 1981 | ordinance | XX | 1981 | current | 1981-05-21 | 1981-05-21 | 80 | en |
-| 2253 | Population Welfare Planning Programme (Appointment and Termination of Service) Ordinance, 1981 | ordinance | XIV | 1981 | current | 1981-05-11 | 1981-05-11 | 27 | en |
-| 2254 | State Immunity Ordinance, 1981 | ordinance | VI | 1981 | current | 1981-03-11 | 1981-03-11 | 123 | en |
-| 2255 | The Capital Development Authority (Imposition of Taxes) Rules, 1981 | rules |  | 1981 | current |  |  | 39 | en |
-| 2256 | The Federal and Provincial Cabinets Order, 1981 | order | 2 | 1981 | current | 1981-03-01 | 1981-03-01 | 22 | en |
-| 2257 | The Federal Council (Majlis-e-Shura) Order, 1981 | order | 15 | 1981 | current | 1981-12-24 | 1981-12-24 | 46 | en |
-| 2258 | The Federal Laws (Revision and Declaration) Ordinance, 1981 | ordinance | XXVII | 1981 | current |  |  | 1,863 | en |
-| 2259 | The Finance Ordinance, 1981 | ordinance | XXIV | 1981 | current | 1981-06-25 | 1981-06-25 | 1,327 | en |
-| 2260 | The Islamabad Capital Territory Education Cess Rules, 1981 | rules |  | 1981 | current | 1981-02-28 |  | 74 | en |
-| 2261 | The Islamabad Capital Territory Prohibition (Enforcement of Hadd) Rules, 1981 | rules |  | 1981 | current | 1981-01-29 |  | 74 | en |
-| 2262 | The Islamabad Capital Territory Workers Children Education Cess (Utilization) Rules, 1981 | rules |  | 1981 | current |  |  | 74 | en |
-| 2263 | Traffic Offences (Special Courts) Ordinance, 1981 | ordinance | XXXIX | 1981 | current | 1981-12-29 | 1981-12-29 | 27 | en |
-| 2264 | Korangi Fisheries Harbour Authority Ordinance, 1982 | ordinance | XVI | 1982 | current | 1982-07-12 | 1982-07-12 | 147 | en |
-| 2265 | Medical and Dental Degrees Ordinance, 1982 | ordinance | XXVI | 1982 | current | 1982-10-31 | 1982-10-31 | 15 | en |
-| 2266 | Pakistan Civil Aviation Authority Ordinance, 1982 | ordinance | XXX | 1982 | current | 1982-12-04 | 1982-12-04 | 116 | en |
-| 2267 | The Finance Ordinance, 1982 | ordinance | XII | 1982 | current |  |  | 182 | en |
-| 2268 | The Foreign Currency Loans (Rate of Exchange) Order, 1982 | order | 3 | 1982 | current |  |  | 12 | en |
-| 2269 | Establishment of the Office of Wafaqi Mohtasib (Ombudsman) Order, 1983 | order |  | 1983 | current | 1983-01-24 | 1983-01-24 | 149 | en |
-| 2270 | Ex-Employees of the Former Government of East Pakistan (Appointment to Federal Posts) Ordinance, 1983 | ordinance | XI | 1983 | current | 1983-05-25 |  | 13 | en |
-| 2271 | Jute (Repeal) Ordinance, 1983 | ordinance | XXXI | 1983 | current | 1983-12-22 | 1983-12-22 | 4 | en |
-| 2272 | Net work Analyser Study Centre (Transfer to WAPD) Ordinance, 1983 | ordinance | I | 1983 | current | 1983-01-08 | 1983-01-08 | 19 | en |
-| 2273 | Pakistan Council of Architects and Town Planners Ordinance, 1983 | ordinance | IX | 1983 | current |  |  | 244 | en |
-| 2274 | The Aga Khan University Order, 1983 | order | 3 | 1983 | current | 1983-03-02 | 1983-03-02 | 97 | en |
-| 2275 | The Distribution of Revenues Order, 1983 | order | 8 | 1983 | current | 1983-06-12 |  | 5 | en |
-| 2276 | The Exit from Pakistan (Control) Rules, 1983 | rules |  | 1983 | current |  |  | 9 | en |
-| 2277 | The Finance Ordinance, 1983 | ordinance | XIV | 1983 | current | 1983-06-11 | 1983-06-11 | 217 | en |
-| 2278 | The Import of Goods (Anti-dumping and Countervailing Duties) Ordinance, 1983 | ordinance | III | 1983 | current |  |  | 49 | en |
-| 2279 | The Interim Orders (Period of Validity) Order, 1983 | order |  | 1983 | current | 1983-10-03 | 1983-10-03 | 8 | en |
-| 2280 | The Islamabad Capital Territory Traffic Offences (Special Courts) Rules, 1983 | rules |  | 1983 | current |  |  | 10 | en |
-| 2281 | The Islamabad Wildlife (Protection, Preservation, Conservation and Management) Rules, 1983 | rules |  | 1983 | current |  |  | 114 | en |
-| 2282 | The National College of Textile Engineering (Governing Body and Cess) Order, 1983 | order | 11 | 1983 | current | 1983-12-06 | 1983-12-06 | 120 | en |
-| 2283 | The Pakistan Environmental Protection Ordinance, 1983 | ordinance | XXXVII | 1983 | not_current from 1997-01-01 |  |  | 94 | en |
-| 2284 | The Transfer of High Court Judges (Allowances and Privileges) Order, 1983 | order | 2 | 1983 | current | 1983-02-06 |  | 9 | en |
-| 2285 | Transfer of Population Welfare Programme (Field Activities) Ordinance, 1983 | ordinance | XIX | 1983 | current | 1983-08-02 |  | 51 | en |
-| 2286 | Companies Ordinance, 1984 | ordinance |  | 1984 | not_current from 2017-01-01 |  |  | 3,490 | en |
-| 2287 | Import of Goods (Development Surcharge) Ordinance, 1984 | ordinance | VII | 1984 | current | 1984-02-05 |  | 6 | en |
-| 2288 | Islamabad Real Estate Agents and Motor Vehicles Dealers (Regulation of Business) Ordinance, 1984 | ordinance | XIII | 1984 | current | 1984-04-10 | 1984-04-10 | 51 | en |
-| 2289 | Offences in Respect of Banks (Special Courts) Ordinance, 1984 | ordinance | IX | 1984 | current | 1984-02-23 | 1984-02-23 | 82 | en |
-| 2290 | Pakistan Industrial Development Corporation (Dissolution) Ordinance, 1984 | ordinance | LII | 1984 | current | 1984-11-07 | 1984-11-07 | 32 | en |
-| 2291 | Qanun-e-Shahadat, 1984 | order | X | 1984 | current | 1984-10-28 | 1984-10-28 | 534 | en |
-| 2292 | The Anti-Islamic Activities of the Quadiani Group, Lahori Group and Ahmadis (Prohibition and Punishment) Ordinance, 1984 | ordinance |  | 1984 | current |  |  | 22 | en |
-| 2293 | The Banking Tribunals Ordinance, 1984 | ordinance | LVIII | 1984 | current |  |  | 72 | en |
-| 2294 | The Companies Ordinance, 1984 | ordinance | XLVII | 1984 | not_current from 2017-01-01 (as made; served via its consolidated text) |  |  | 3,893 | en |
-| 2295 | The Federally Administered Tribal Areas (Exclusion of Jurisdiction of Federal Shariat Court) Order, 1984 | order | 5 | 1984 | current |  |  | 5 | en |
-| 2296 | The Finance Ordinance, 1984 | ordinance | XXVIII | 1984 | current |  |  | 227 | en |
-| 2297 | The Judges of the Federal Shariat Court (Assignment of Functions) Order, 1984 | order |  | 1984 | current | 1984-10-01 | 1984-10-01 | 11 | en |
-| 2298 | The Pakistan Nuclear Safety and Radiation Protection Ordinance, 1984 | ordinance |  | 1984 | current |  |  | 67 | en |
-| 2299 | The Qanun-e-Shahadat, 1984 | act |  | 1984 | current |  |  | 504 | en |
-| 2300 | The Referendum Order, 1984 | order | 11 | 1984 | current | 1984-12-01 | 1984-12-01 | 73 | en |
-| 2301 | International Islamic University Ordinance, 1985 | ordinance | XXX | 1985 | current | 1985-03-31 | 1985-03-31 | 626 | en |
-| 2302 | Literacy Ordinance, 1985 | ordinance | XXVII | 1985 | current | 1985-03-31 |  | 14 | en |
-| 2303 | National College of Arts Ordinance, 1985 | ordinance | XXVIII | 1985 | current | 1985-03-31 | 1985-03-31 | 214 | en |
-| 2304 | Pakistan Engineering Council Regulations for Engineering Education in Pakistan | regulation |  | 1985 | current | 1985-11-20 |  | 51 | en |
-| 2305 | Police Service of Pakistan (Composition, Cadre and Seniority) Rules, 1985 | rules |  | 1985 | current | 1985-11-05 |  | 62 | en |
-| 2306 | Regional Development Finance Corporation Ordinance, 1985 | ordinance | XXXII | 1985 | current | 1985-05-05 | 1985-05-05 | 182 | en |
-| 2307 | The Capital Development Authority Conduct of Business Regulation, 1985 | regulation |  | 1985 | current |  |  | 602 | en |
-| 2308 | The Companies (General Provisions and Forms) Rules, 1985 | rules |  | 1985 | current |  |  | 255 | en |
-| 2309 | The Election Commission Orders (Repeal) Order, 1985 | order | 29 | 1985 | current | 1985-12-29 | 1985-12-29 | 4 | en |
-| 2310 | The Finance Act, 1985 | act |  | 1985 | current | 1985-06-25 |  | 130 | en |
-| 2311 | The Gift-tax Act (Repeal) Order, 1985 | order | 28 | 1985 | current | 1985-09-03 |  | 10 | en |
-| 2312 | The House of Parliament and Provincial Assemblies (Elections) Order, 1985 | order | 4 | 1985 | current |  |  | 17 | en |
-| 2313 | The Islamabad Capital Territory Industrial Regulation, 1985 | regulation |  | 1985 | current |  |  | 70 | en |
-| 2314 | The Lahore University of Management Sciences Order, 1985 | order | 25 | 1985 | current | 1985-03-08 | 1985-03-08 | 168 | en |
-| 2315 | The National and Provincial Assemblies (Basis of Elections)(Repeal) Order, 1985 | order |  | 1985 | current | 1985-01-16 | 1985-01-16 | 4 | en |
-| 2316 | The Regional Development Finance Corporation Ordinance, 1985 | ordinance | XXXII | 1985 | current (as made; served via its consolidated text) | 1985-03-05 | 1985-03-05 | 154 | en |
-| 2317 | The Revival of the Constitution of 1973 Order, 1985 | order | 14 | 1985 | current | 1985-03-17 | 1985-03-17 | 316 | en |
-| 2318 | The Senate (Members from Federal Capital) Order, 1985 | order | 19 | 1985 | current |  |  | 4 | en |
-| 2319 | Women’s University Ordinance, 1985 | ordinance |  | 1985 | current |  |  | 424 | en |
-| 2320 | The Finance Act, 1986 | act | 1 | 1986 | current | 1986-06-29 |  | 192 | en |
-| 2321 | The Pakistan Petroleum (Exploration and Production) Rules, 1986 | rules |  | 1986 | current |  |  | 360 | en |
-| 2322 | Special Courts for Speedy Trials Act, 1987 | act |  | 1987 | current |  |  | 52 | en |
-| 2323 | The Federally Administered Tribal Areas (Application of Laws) Regulation, 1987 | regulation | II | 1987 | current |  |  | 20 | en |
-| 2324 | The Finance Act, 1987 | act | VI | 1987 | current | 1987-06-28 |  | 204 | en |
-| 2325 | The Special Courts for Speedy Trials Ordinance, 1987 | ordinance |  | 1987 | not_current from 1987-01-01 | 1987-07-23 |  | 46 | en |
-| 2326 | Civil Servants (Amendment) Ordinance, 1988 | ordinance | XXXI | 1988 | not_current from 1989-04-30 |  |  | 5 | en |
-| 2327 | Corrigendum to Ordinance XXVII of 1988, 8 November 1988 | notification |  | 1988 | current | 1988-11-08 |  | 1 | en |
-| 2328 | Corrigendum to Ordinances XVI, XVII and XXI of 1988 | notification |  | 1988 | current |  |  | 1 | en |
-| 2329 | Delimitation of Constituencies (Third Amendment) Ordinance, 1988 | ordinance | XXIX | 1988 | not_current from 1989-03-20 | 1988-11-20 | 1988-11-20 | 20 | en |
-| 2330 | Federally Administered Tribal Areas (Determination of Last Preceding Census) Regulation, 1988 | regulation | I | 1988 | current | 1988-09-13 | 1988-09-13 | 6 | en |
-| 2331 | Finance (Revised) Ordinance, 1988 | ordinance | XXII | 1988 | not_current from 1989-04-30 |  |  | 56 | en |
-| 2332 | Governor’s Pension (Amendment) Order, 1988 | order | 6 | 1988 | current |  | 1988-08-11 | 5 | en |
-| 2333 | Governor’s Pension (Amendment) Order, 1988 | order | 7 | 1988 | current |  |  | 8 | en |
-| 2334 | High Court Judges (Travelling Allowance) (Amendment) Order, 1988 | order | 1 | 1988 | current |  |  | 11 | en |
-| 2335 | Islamabad Real Estate Agents and Motor Vehicles Dealers (Regulation of Business) (Amendment) Ordinance, 1988 | ordinance | XXIV | 1988 | not_current from 1989-04-30 |  |  | 5 | en |
-| 2336 | Judges (Leave, Pension and Privileges) (Amendment) Order, 1988 | order | 5 | 1988 | current |  |  | 7 | en |
-| 2337 | National Registration (Amendment) Ordinance, 1988 | ordinance | XXVIII | 1988 | not_current from 1989-04-30 |  |  | 7 | en |
-| 2338 | National Tariff Commission Ordinance, 1988 | ordinance | XXX | 1988 | not_current from 1989-04-30 |  |  | 56 | en |
-| 2339 | Order dissolving the National Assembly, 29 May 1988 | order |  | 1988 | current |  |  | 1 | en |
-| 2340 | Preparation of Electoral Rolls (Federally Administered Tribal Areas) (Amendment) Order, 1988 | order | 4 | 1988 | current | 1988-05-15 | 1988-05-15 | 8 | en |
-| 2341 | Registration of Printing Press and Publications Ordinance, 1988 | ordinance | VII | 1988 | not_current from 1989-01-06 | 1988-09-06 |  | 142 | en |
-| 2342 | Representation of the People (Fourth Amendment) Ordinance, 1988 | ordinance | XXXIII | 1988 | not_current from 1989-04-22 | 1988-12-22 | 1988-12-22 | 5 | en |
-| 2343 | Representation of the People (Second Amendment) Ordinance, 1988 | ordinance | XXVI | 1988 | not_current from 1989-04-30 |  |  | 5 | en |
-| 2344 | Representation of the People (Third Amendment) Ordinance, 1988 | ordinance | XXVII | 1988 | not_current from 1989-04-30 |  |  | 7 | en |
-| 2345 | Senate (Election of Members from the Federal Capital) Order, 1988 | order | 3 | 1988 | current | 1988-03-16 | 1988-03-16 | 9 | en |
-| 2346 | Suppression of Terrorist Activities (Special Courts) (Second Amendment) Ordinance, 1988 | ordinance | XXV | 1988 | not_current from 1989-04-30 |  |  | 5 | en |
-| 2347 | Tax Laws (Repeal) Ordinance, 1988 | ordinance | XXIII | 1988 | not_current from 1989-04-30 |  |  | 7 | en |
-| 2348 | The Enforcement of Shari'ah (Revised) Ordinance, 1988 | ordinance | XXI | 1988 | not_current from 1989-04-30 |  |  | 83 | en |
-| 2349 | The Enforcement of Shari'ah Ordinance, 1988 | ordinance |  | 1988 | not_current from 1989-04-30 |  |  | 85 | en |
-| 2350 | The Finance Act, 1988 | act | VI | 1988 | current | 1988-12-26 | 1988-12-26 | 2,024 | en |
-| 2351 | The Finance Ordinance, 1988 | ordinance | LI | 1988 | not_current from 1989-04-30 |  |  | 214 | en |
-| 2352 | The National Tariff Commission Ordinance, 1988 | ordinance | XXX | 1988 | not_current from 1989-04-30 |  |  | 52 | en |
-| 2353 | The Senate (Election of Members from the Federal Capital) Order, 1988 | order | 3 | 1988 | current | 1988-03-16 | 1988-03-16 | 9 | en |
-| 2354 | The Tax Laws (Repeal) Ordinance, 1988 | ordinance | XXIII | 1988 | not_current from 1989-04-30 |  |  | 6 | en |
-| 2355 | Transfer of Managed Establishments (Amendment) Ordinance, 1988 | ordinance | XXXII | 1988 | not_current from 1989-04-30 |  | 1988-11-29 | 6 | en |
-| 2356 | Martial Law Regulation No. 60 (Repeal) Act, 1989 | act | VI | 1989 | current |  |  | 3 | en |
-| 2357 | The Election Commission (Officers and Servants) Rules, 1989 | rules |  | 1989 | current | 1989-02-05 |  | 52 | en |
-| 2358 | The Finance Act, 1989 | act | V | 1989 | current | 1989-06-29 |  | 469 | en |
-| 2359 | The Registration of Printing Press and Publications Ordinance, 1989 | ordinance | XII | 1989 | not_current from 1990-04-30 |  |  | 170 | en |
-| 2360 | Occupational Groups and Services (Probation, Training and Seniority) Rules, 1990 | rules |  | 1990 | current |  |  | 55 | en |
-| 2361 | Sales Tax Act, 1990 | act | VII | 1990 | current |  |  | 2,020 | en |
-| 2362 | Special Courts for Speedy Trial Ordinance, 1990 | ordinance | VI | 1990 | not_current from 1991-04-30 |  |  | 40 | en |
-| 2363 | The Federal Services Medical Attendance Rules, 1990 | rules |  | 1990 | current | 1990-08-11 |  | 85 | en |
-| 2364 | The Finance Act, 1990 | act |  | 1990 | current | 1990-06-30 | 1990-06-30 | 649 | en |
-| 2365 | The National Tariff Commission Act, 1990 | act |  | 1990 | not_current from 2015-09-05 | 1990-06-24 | 1990-06-24 | 54 | en |
-| 2366 | The Pakistan Telecommunication Ordinance, 1990 | ordinance | XVI | 1990 | not_current from 1991-04-30 |  |  | 100 | en |
-| 2367 | The Registration of Printing and Publications Ordinance, 1990 | ordinance | XIII | 1990 | not_current from 1991-04-30 |  |  | 167 | en |
-| 2368 | The Sales Tax Act, 1990 | act |  | 1990 | current (as made; served via its consolidated text) |  |  | 285 | en |
-| 2369 | Employment of Children Act, 1991 | act | V | 1991 | current | 1991-04-02 |  | 149 | en |
-| 2370 | Enforcement of Shari’ah Act, 1991 | act | X | 1991 | current | 1991-06-05 | 1991-06-05 | 59 | en |
-| 2371 | National Highway Authority Act, 1991 | act | XI | 1991 | current | 1991-06-16 | 1991-06-16 | 165 | en |
-| 2372 | Pakistan Bait-ul-Mal Act, 1991 | act |  | 1991 | current |  |  | 95 | en |
-| 2373 | Surrender of Illicit Arms Act, 1991 | act |  | 1991 | current |  |  | 40 | en |
-| 2374 | The Anti-Narcotics Task Force Ordinance, 1991 | ordinance | XLI | 1991 | not_current from 1992-04-30 |  |  | 29 | en |
-| 2375 | The Companies (Amendment) Act, 1991 | act | XVII | 1991 | current |  |  | 3 | en |
-| 2376 | The Distribution of Electricity Profits from Hydro-Electric Stations to Provinces, Order, 1991 | order | 3 | 1991 | current | 1991-06-02 |  | 11 | en |
-| 2377 | The Distribution of Revenues and Grants-in-Aid Order, 1991 | order | I | 1991 | current | 1991-04-20 |  | 20 | en |
-| 2378 | The Finance Act, 1991 | act | XII | 1991 | current | 1991-06-20 | 1991-06-20 | 433 | en |
-| 2379 | The Judges (Leave, Pension and Privileges) (Third Amendment) Order, 1991 | order | 11 | 1991 | current |  |  | 7 | en |
-| 2380 | The National Highway Authority Ordinance, 1991 | ordinance | IV | 1991 | not_current from 1992-04-30 |  |  | 136 | en |
-| 2381 | The Pakistan Maritime Shipping (Regulation and Control)(Repeal) Act, 1991 | act | XIX | 1991 | current |  |  | 5 | en |
-| 2382 | The Pakistan Maritime Shipping (Regulation and Control)(Repeal) Ordinance, 1991 | ordinance | XXVIII | 1991 | not_current from 1992-04-30 |  |  | 6 | en |
-| 2383 | The Pakistan Telecommunication Corporation Act, 1991 | act | XVIII | 1991 | current |  |  | 119 | en |
-| 2384 | The Pakistan Telecommunication Corporation Ordinance, 1991 | ordinance | XXVII | 1991 | not_current from 1992-04-30 |  |  | 101 | en |
-| 2385 | The Protection of Economic Reforms Ordinance, 1991 | ordinance | XXXIX | 1991 | not_current from 1992-04-30 |  |  | 25 | en |
-| 2386 | The Salary of Judges of Superior Courts Order, 1991 | order | 9 | 1991 | current |  |  | 5 | en |
-| 2387 | The Special Courts for Speedy Trials Ordinance, 1991 | ordinance | XXXVIII | 1991 | not_current from 1992-04-30 |  |  | 76 | en |
-| 2388 | The Surrender of Illicit Arms Ordinance, 1991 | ordinance | XX | 1991 | not_current from 1991-11-01 | 1991-07-01 |  | 41 | en |
-| 2389 | The Terrorist Affected Areas (Special Courts) Ordinance, 1991 | ordinance |  | 1991 | not_current from 1992-04-30 |  |  | 143 | en |
-| 2390 | The Transfer of High Court Judges (Allowances and Privileges) (Amendment) Order, 1991 | order | 10 | 1991 | current |  |  | 2 | en |
-| 2391 | Bonded Labour System (Abolition) Act, 1992 | act | III | 1992 | current | 1992-03-11 | 1992-03-11 | 78 | en |
-| 2392 | CDA Employees Service Regulations, 1992 (Volume I, updated to 10 August 2022) | regulation |  | 1992 | current |  |  | 1,293 | en |
-| 2393 | CDA Employees Service Regulations, 1992 (Volume II, updated to 10 August 2022) | regulation |  | 1992 | current |  |  | 1,303 | en |
-| 2394 | Cutting of Trees (Prohibition) Act, 1992 | act | XVIII | 1992 | current | 1992-07-29 | 1992-07-29 | 31 | en |
-| 2395 | Indus River System Authority Act, 1992 | act | XXII | 1992 | current | 1992-12-06 | 1992-12-06 | 84 | en |
-| 2396 | Medical Officers (Regularization of Appointments) Act, 1992 | act | XVI | 1992 | current |  |  | 14 | en |
-| 2397 | Pakistan Banking and Finance Services Commission Act, 1992 | act | XIII | 1992 | current | 1992-07-23 | 1992-07-23 | 51 | en |
-| 2398 | Protection of Economic Reforms Act, 1992 | act | XII | 1992 | current | 1992-07-23 | 1992-07-23 | 33 | en |
-| 2399 | Revocation of Privileges Act, 1992 | act | VIII | 1992 | current |  |  | 3 | en |
-| 2400 | Terrorist Affected Areas (Special Courts) Act, 1992 | act | X | 1992 | current | 1992-07-18 | 1992-07-18 | 144 | en |
-| 2401 | The Anti-Narcotics Task Force Ordinance, 1992 | ordinance |  | 1992 | not_current from 1993-04-30 |  |  | 24 | en |
-| 2402 | The Compressed Natural Gas (CNG) (Production and Marketing) Rules, 1992 | rules |  | 1992 | current | 1992-05-13 |  | 331 | en |
-| 2403 | The Finance Act, 1992 | act |  | 1992 | current | 1992-06-30 |  | 1,779 | en |
-| 2404 | The Islamabad Capital Territory (Zoning) Regulation, 1992 | regulation |  | 1992 | current |  |  | 121 | en |
-| 2405 | The Pakistan Postal Services Corporation Ordinance, 1992 | ordinance | XX | 1992 | not_current from 1993-04-30 |  |  | 186 | en |
-| 2406 | The Special Courts for Speedy Trials Act, 1992 | act | IX | 1992 | not_current from 1996-01-01 | 1992-07-18 | 1992-07-18 | 79 | en |
-| 2407 | The Special Courts for Speedy Trials Ordinance, 1992 | ordinance | II | 1992 | not_current from 1992-07-18 |  |  | 75 | en |
-| 2408 | Civil Servants (Confirmation) Rules, 1993 | rules |  | 1993 | current |  |  | 32 | en |
-| 2409 | Civil Servants (Seniority) Rules, 1993 | rules |  | 1993 | current |  |  | 31 | en |
-| 2410 | Initial Appointment to Civil Posts (Relaxation of Upper Age Limit) Rules, 1993 | rules |  | 1993 | current |  |  | 17 | en |
-| 2411 | National Archives Act, 1993 | act | VI | 1993 | current | 1993-03-29 | 1993-03-29 | 54 | en |
-| 2412 | The Anti-Narcotics Task Force Ordinance, 1993 | ordinance | XL | 1993 | not_current from 1994-04-30 |  |  | 32 | en |
-| 2413 | The Anti-Narcotics Task Force Ordinance, No. XIII of 1993 | ordinance | XIII | 1993 | not_current from 1993-11-18 | 1993-07-18 | 1993-07-18 | 33 | en |
-| 2414 | The Banking Tribunals (Validation of Orders) Ordinance, 1993 | ordinance | XXXIX | 1993 | not_current from 1994-04-30 |  |  | 7 | en |
-| 2415 | The Civil Laws (Reforms) Ordinance, 1993 | ordinance | XXXIII | 1993 | not_current from 1994-04-30 |  |  | 81 | en |
-| 2416 | The Creation of Debt Retirement Fund Ordinance, 1993 | ordinance | XXVI | 1993 | not_current from 1994-04-30 |  |  | 20 | en |
-| 2417 | The Finance Act, 1993 | act | X | 1993 | current | 1993-06-28 | 1993-06-28 | 1,186 | en |
-| 2418 | The National Commission for Basic Education Ordinance, 1993 | ordinance | XXXIV | 1993 | not_current from 1994-04-30 |  |  | 48 | en |
-| 2419 | The National Fund for Cultural Heritage Ordinance, 1993 | ordinance | XXXI | 1993 | not_current from 1994-04-30 |  |  | 44 | en |
-| 2420 | The National University of Sciences and Technology Ordinance, 1993 | ordinance |  | 1993 | not_current from 1994-04-30 |  |  | 198 | en |
-| 2421 | The Pakistan Postal Services Corporation Ordinance, 1993 | ordinance | XLIII | 1993 | not_current from 1994-04-30 |  |  | 182 | en |
-| 2422 | The Pension of Judges of Superior Courts Order, 1993 | order | 2 | 1993 | current | 1993-10-19 |  | 6 | en |
-| 2423 | Banking Tribunals (Validation of Orders) Act, 1994 | act | V | 1994 | current |  |  | 5 | en |
-| 2424 | Maritime Security Agency, Act, 1994 | act | X | 1994 | current |  |  | 103 | en |
-| 2425 | National Fund for Cultural Heritage Act, 1994 | act | VIII | 1994 | current | 1994-06-08 | 1994-06-08 | 41 | en |
-| 2426 | Pakistan Postal Service's Corporation Ordinance, 1994 | ordinance | LXXXII | 1994 | not_current from 1995-04-30 |  |  | 187 | en |
-| 2427 | The Anti-Narcotics Task Force Ordinance, 1994 | ordinance | LXXVI | 1994 | not_current from 1995-04-30 |  |  | 32 | en |
-| 2428 | The Civil Laws (Reforms) Act, 1994 | act | XIV | 1994 | current | 1994-07-27 | 1994-07-27 | 78 | en |
-| 2429 | The Civil Laws (Reforms) Ordinance, 1994 | ordinance | XXX | 1994 | not_current from 1995-04-30 |  |  | 72 | en |
-| 2430 | The Cotton Standardization Ordinance, 1994 | ordinance | LXXXI | 1994 | not_current from 1995-04-30 |  |  | 111 | en |
-| 2431 | The Finance Act, 1994 | act | XII | 1994 | current | 1994-06-30 | 1994-06-30 | 973 | en |
-| 2432 | The Heavy Industries Board Ordinance, 1994 | ordinance | LXVII | 1994 | not_current from 1995-04-30 |  |  | 50 | en |
-| 2433 | The National University of Sciences and Technology Ordinance, 1994 | ordinance | LIX | 1994 | not_current from 1995-04-30 |  |  | 208 | en |
-| 2434 | The Revision of Emoluments of Public Representatives Ordinance, 1994 | ordinance | LXXII | 1994 | not_current from 1995-04-30 |  |  | 172 | en |
-| 2435 | The Salary of Judges of Superior Courts Order, 1994 | order |  | 1994 | current | 1994-10-25 |  | 11 | en |
-| 2436 | The Special Courts for Speedy Trials (Repeal) Ordinance, 1994 | ordinance | LXXIX | 1994 | not_current from 1995-04-30 |  |  | 15 | en |
-| 2437 | The Telecommunications Ordinance, 1994 | ordinance | LXXVII | 1994 | not_current from 1995-04-30 |  |  | 141 | en |
-| 2438 | The Tribunal for Disadvantaged Persons Ordinance, 1994 | ordinance | LXVIII | 1994 | not_current from 1995-04-30 |  |  | 98 | en |
-| 2439 | Islamabad Consumers Protection Act, 1995 | act | III | 1995 | current |  |  | 77 | en |
-| 2440 | Registration of Printing Press and Publications Ordinance, 1995 | ordinance | CXXI | 1995 | not_current from 1996-04-30 |  |  | 174 | en |
-| 2441 | The Anti Narcotics Force Ordinance, 1995 | ordinance | XCVI | 1995 | not_current from 1996-04-30 |  |  | 92 | en |
-| 2442 | The Control of Narcotic Substances Ordinance, 1995 | ordinance | CXXII | 1995 | not_current from 1996-04-30 |  |  | 356 | en |
-| 2443 | The Cotton Standardization Ordinance, 1995 | ordinance | CXI | 1995 | not_current from 1996-04-30 |  |  | 117 | en |
-| 2444 | The Finance Act, 1995 | act | I | 1995 | current | 1995-06-29 | 1995-06-29 | 473 | en |
-| 2445 | The Heavy Industries Board Ordinance, 1995 | ordinance | CXVIII | 1995 | not_current from 1996-04-30 |  |  | 52 | en |
-| 2446 | The Judges (Leave, Pension and Privileges) Order, 1995 | order | 5 | 1995 | current |  |  | 5 | en |
-| 2447 | The National Mass Transit Authority Ordinance, 1995 | ordinance | CXXIX | 1995 | not_current from 1996-04-30 |  |  | 137 | en |
-| 2448 | The National University of Sciences and Technology Ordinance, 1995 | ordinance | CXXIII | 1995 | not_current from 1996-04-30 |  |  | 209 | en |
-| 2449 | The Pakistan Electric Power Regulation Authority Ordinance, 1995 | ordinance | LXXXVI | 1995 | not_current from 1996-04-30 |  |  | 280 | en |
-| 2450 | The Pakistan Electric Power Regulatory Authority Ordinance, 1995 | ordinance | CXXVI | 1995 | not_current from 1996-04-30 |  |  | 261 | en |
-| 2451 | The Pakistan Institute of Medical Sciences Ordinance, 1995 | ordinance | CXXX | 1995 | not_current from 1996-04-30 |  |  | 115 | en |
-| 2452 | The Pakistan Postal Services Corporation Ordinance, 1995 | ordinance | CV | 1995 | not_current from 1996-04-30 |  |  | 193 | en |
-| 2453 | The Pakistan Telecommunication (Re-Organization) Ordinance, 1995 | ordinance | CXV | 1995 | not_current from 1996-04-30 |  |  | 368 | en |
-| 2454 | The Pension of Judges of Superior Courts Order, 1995 | order | 3 | 1995 | current | 1995-04-04 |  | 7 | en |
-| 2455 | The Registration of Printing Press and Publications Ordinance, 1995 | ordinance | XCV | 1995 | not_current from 1996-04-30 |  |  | 174 | en |
-| 2456 | The Revision of Emoluments of Public Representatives Ordinance, 1995 | ordinance | XCVIII | 1995 | not_current from 1996-04-30 |  |  | 172 | en |
-| 2457 | The Salary of Judges of Superior Courts Order, 1995 | order | 4 | 1995 | current | 1995-08-23 |  | 6 | en |
-| 2458 | The Special Courts for Speedy Trials (Repeal) Ordinance, 1995 | ordinance | CLL | 1995 | not_current from 1996-04-30 |  |  | 16 | en |
-| 2459 | The Telecommunications Ordinance, 1995 | ordinance | CIII | 1995 | not_current from 1996-04-30 |  |  | 152 | en |
-| 2460 | The Tribunal for Disadvantaged Persons Ordinance, 1995 | ordinance | CIV | 1995 | not_current from 1996-04-30 |  |  | 98 | en |
-| 2461 | Abolition of the Punishment of Whipping Act, 1996 | act | VII | 1996 | current |  |  | 7 | en |
-| 2462 | Pakistan Standards and Quality Control Authority Act, 1996 | act | VI | 1996 | current |  |  | 175 | en |
-| 2463 | Pakistan Telecommunication (Re-organization) Act, 1996 | act |  | 1996 | current |  |  | 487 | en |
-| 2464 | Pakistan Veterinary Medical Council Act, 1996 | act | III | 1996 | current |  |  | 109 | en |
-| 2465 | Special Courts for Speedy Trials (Repeal) Act, 1996 | act | XI | 1996 | current |  |  | 13 | en |
-| 2466 | The Anti Narcotics Force Ordinance, 1996 | ordinance | CXIV | 1996 | not_current from 1997-04-30 |  |  | 96 | en |
-| 2467 | The Awami Hajj Trust Ordinance, 1996 | ordinance |  | 1996 | not_current from 1997-04-30 |  |  | 62 | en |
-| 2468 | The Control of Narcotic Substances Ordinance, 1996 | ordinance | XCIV | 1996 | not_current from 1997-04-30 |  |  | 331 | en |
-| 2469 | The Cotton Standardization Ordinance, 1996 | ordinance | LXX | 1996 | not_current from 1997-04-30 |  |  | 109 | en |
-| 2470 | The Ehtesab Ordinance, 1996 | ordinance | CXI | 1996 | not_current from 1997-04-30 |  |  | 121 | en |
-| 2471 | The Finance Act, 1996 | act | IX | 1996 | current | 1996-06-30 | 1996-06-30 | 3,405 | en |
-| 2472 | The Heavy Industries Board Ordinance, 1996 | ordinance | LXIII | 1996 | not_current from 1997-04-30 |  |  | 57 | en |
-| 2473 | The Legal Reforms Ordinance, 1996 | ordinance | XCIX | 1996 | not_current from 1997-04-30 |  |  | 36 | en |
-| 2474 | The National Mass Transit Authority Ordinance, 1996 | ordinance |  | 1996 | not_current from 1997-04-30 |  |  | 130 | en |
-| 2475 | The National University of Sciences and Technology Ordinance, 1996 | ordinance | CI | 1996 | not_current from 1997-01-01 |  |  | 192 | en |
-| 2476 | The Pakistan Electric Power Regulatory Authority Ordinance, 1996 | ordinance |  | 1996 | not_current from 1997-04-30 |  |  | 234 | en |
-| 2477 | The Pakistan Institute of Medical Sciences Ordinance, 1996 | ordinance | LX | 1996 | not_current from 1997-04-30 |  |  | 106 | en |
-| 2478 | The Pakistan Postal Services Corporation Ordinance, 1996 | ordinance | XXVII | 1996 | not_current from 1997-04-30 |  |  | 187 | en |
-| 2479 | The Registration of Printing Press and Publications Ordinance, 1996 | ordinance | XCVI | 1996 | not_current from 1997-04-30 |  |  | 163 | en |
-| 2480 | The Revision of Emoluments of Public Representatives Ordinance, 1996 | ordinance |  | 1996 | not_current from 1997-04-30 |  |  | 180 | en |
-| 2481 | The Tax Adjustments Ordinance, 1996 | ordinance |  | 1996 | not_current from 1997-04-30 |  |  | 14 | en |
-| 2482 | The Tax on Agricultural Land Ordinance, 1996 | ordinance | CXXIV | 1996 | not_current from 1997-04-30 |  |  | 16 | en |
-| 2483 | The Tribunal for Disadvantaged Persons Ordinance, 1996 | ordinance | XCVII | 1996 | not_current from 1997-04-30 |  |  | 95 | en |
-| 2484 | The Women in Distress and Detention Fund Act, 1996 | act | XV | 1996 | not_current from 2020-01-01 (as made; served via its consolidated text) |  |  | 44 | en |
-| 2485 | Women in Distress and Detention Fund Act, 1996 | act | XV | 1996 | not_current from 2020-01-01 |  |  | 45 | en |
-| 2486 | Anti Narcotics Force Act, 1997 | act | III | 1997 | current | 1997-04-12 | 1997-04-12 | 91 | en |
-| 2487 | Anti-terrorism Act, 1997 | act |  | 1997 | current |  |  | 650 | en |
-| 2488 | Central Depositories Act, 1997 | act | XIX | 1997 | current |  |  | 240 | en |
-| 2489 | Control of Narcotic Substances Act, 1997 | act |  | 1997 | current |  |  | 586 | en |
-| 2490 | Federal Judicial Academy Act, 1997 | act | XXVIII | 1997 | current |  |  | 82 | en |
-| 2491 | Heavy Industries Taxila Board Act, 1997 | act | XII | 1997 | current |  |  | 58 | en |
-| 2492 | National University of Sciences and Technology Act, 1997 | act | XX | 1997 | current |  |  | 222 | en |
-| 2493 | Pakistan Environmental Protection Act, 1997 | act | XXXIV | 1997 | current |  |  | 284 | en |
-| 2494 | Pakistan Fish Inspection and Quality Control Act, 1997 | act | XXXV | 1997 | current |  |  | 76 | en |
-| 2495 | Regulation of Generation Transmission and Distribution of Electric Power Act, 1997 | act |  | 1997 | current |  |  | 591 | en |
-| 2496 | Securities and Exchange Commission of Pakistan Act, 1997 | act |  | 1997 | current |  |  | 669 | en |
-| 2497 | Supreme Court (Number of Judges) Act, 1997 | act | XXXIII | 1997 | current | 1997-11-01 | 1997-11-01 | 3 | en |
-| 2498 | The Banking Companies (Recovery of Loans, Advances, Credits and Finances) Act, 1997 | act |  | 1997 | current |  |  | 90 | en |
-| 2499 | The Banking Companies (Recovery of Loans, Advances, Credits and Finances) Ordinance, 1997 | ordinance | XXV | 1997 | not_current from 1998-04-30 |  |  | 188 | en |
-| 2500 | The Capital Development Authority Special Court (Recovery of Illegal Gains) Ordinance, 1997 | ordinance |  | 1997 | not_current from 1998-04-30 |  |  | 66 | en |
-| 2501 | The Central Depositories Ordinance, 1997 | ordinance | XII | 1997 | not_current from 1998-04-30 |  |  | 248 | en |
-| 2502 | The Control of Narcotic Substances Ordinance, 1997 | ordinance | XLIII | 1997 | not_current from 1997-07-02 | 1997-03-02 | 1997-03-02 | 495 | en |
-| 2503 | The Cotton Standardization Ordinance, 1997 | ordinance | V | 1997 | not_current from 1998-04-30 |  |  | 117 | en |
-| 2504 | The Distribution of Revenues and Grants-in-Aid Order, 1997 | order | 1 | 1997 | current | 1997-02-12 |  | 22 | en |
-| 2505 | The Ehtesab Act, 1997 | act | I | 1997 | not_current from 2021-01-01 |  |  | 105 | en |
-| 2506 | The Ehtesab Ordinance, 1997 | ordinance | XX | 1997 | not_current from 1998-04-30 |  |  | 117 | en |
-| 2507 | The Electronic Media Regulatory Authority Ordinance, 1997 | ordinance | XXXV | 1997 | not_current from 1998-04-30 |  |  | 72 | en |
-| 2508 | The Exchange Risk Coverage Ordinance, 1997 | ordinance | XXXVI | 1997 | not_current from 1998-04-30 |  |  | 17 | en |
-| 2509 | The Federal Judicial Academy Ordinance, 1997 | ordinance | XVI | 1997 | not_current from 1998-04-30 |  |  | 70 | en |
-| 2510 | The Finance Act, 1997 | act | XXII | 1997 | current | 1997-06-30 | 1997-06-30 | 953 | en |
-| 2511 | The Freedom of Information Ordinance, 1997 | ordinance |  | 1997 | not_current from 1998-04-30 |  |  | 38 | en |
-| 2512 | The Heavy Industries Board Act, 1997 | act | XII | 1997 | current (as made; served via its consolidated text) |  |  | 53 | en |
-| 2513 | The Heavy Industries Board Ordinance, 1997 | ordinance | XIV | 1997 | not_current from 1998-04-30 |  |  | 55 | en |
-| 2514 | The High Court Judges (Leave, Pension and Privileges) Order, 1997 | order | 3 | 1997 | current | 1997-02-12 |  | 87 | en |
-| 2515 | The Islamabad Capital Territory Pre-emption Ordinance, 1997 | ordinance | XXXI | 1997 | not_current from 1998-04-30 |  |  | 93 | en |
-| 2516 | The Legal Reforms Act, 1997 | act | XXIII | 1997 | current | 1997-07-03 | 1997-07-03 | 49 | en |
-| 2517 | The Legal Reforms Ordinance, 1997 | ordinance | XL | 1997 | not_current from 1997-07-03 |  |  | 45 | en |
-| 2518 | The Marriages (Prohibition of Wasteful Expenses) Act, 1997 | act | XXI | 1997 | current | 1997-06-21 |  | 20 | en |
-| 2519 | The Marriages (Prohibition of Wasteful Expenses) Ordinance, 1997 | ordinance | XLVIII | 1997 | not_current from 1998-04-30 |  |  | 20 | en |
-| 2520 | The National Highways Safety Ordinance, 1997 | ordinance | LIII | 1997 | not_current from 1998-04-30 |  |  | 844 | en |
-| 2521 | The National University of Sciences and Technology Ordinance, 1997 | ordinance | XXXII | 1997 | not_current from 1998-04-30 |  |  | 205 | en |
-| 2522 | The Natural Gas Regulatory Authority Ordinance, 1997 | ordinance | LII | 1997 | not_current from 1998-04-30 |  |  | 154 | en |
-| 2523 | The Pakistan Electric Power Regulatory Authority Ordinance, 1997 | ordinance | XLV | 1997 | not_current from 1997-07-02 | 1997-03-02 |  | 260 | en |
-| 2524 | The Prohibition of Division of Residential Plots Ordinance, 1997 | ordinance | XXII | 1997 | not_current from 1998-04-30 |  |  | 10 | en |
-| 2525 | The Registration of Printing Press and Publications Ordinance, 1997 | ordinance | XLVI | 1997 | not_current from 1998-04-30 |  |  | 174 | en |
-| 2526 | The Resolution Trust Corporation of Pakistan Ordinance, 1997 | ordinance | XXX | 1997 | not_current from 1998-04-30 |  |  | 105 | en |
-| 2527 | The Supreme Court Judges (Leave, Pension and Privileges) Order, 1997 | order | 2 | 1997 | current |  |  | 72 | en |
-| 2528 | Foreign Exchange (Temporary Restrictions) Act, 1998 | act | IV | 1998 | current |  |  | 17 | en |
-| 2529 | The Authority for Aiwan-e-Iqbal Ordinance, 1998 | ordinance | VI | 1998 | not_current from 1999-04-30 |  |  | 49 | en |
-| 2530 | The Contempt of Court Ordinance, 1998 | ordinance |  | 1998 | not_current from 1999-04-30 |  |  | 70 | en |
-| 2531 | The Eradication of Corrupt Business Practices Ordinance, 1998 | ordinance |  | 1998 | not_current from 1999-04-30 |  |  | 33 | en |
-| 2532 | The Finance Act, 1998 | act |  | 1998 | current |  |  | 489 | en |
-| 2533 | The National Electric Power Regulatory Authority (Tariff Standards and Procedure) Rules, 1998 | rules |  | 1998 | current |  |  | 243 | en |
-| 2534 | The Offences in Respect of Electricity (Emergency Provisions) Ordinance, 1998 | ordinance |  | 1998 | not_current from 1999-04-30 |  |  | 17 | en |
-| 2535 | The Pakistan Armed Forces (Acting in Aid of the Civil Power) Ordinance, 1998 | ordinance |  | 1998 | not_current from 1999-04-30 |  |  | 32 | en |
-| 2536 | The Preparation of Electoral Rolls (Federally Administered Tribal Areas) (Repeal) Order, 1998 | order |  | 1998 | current |  |  | 4 | en |
-| 2537 | The Salary of Judges of Superior Courts Order, 1998 | order | 1 | 1998 | current |  |  | 6 | en |
-| 2538 | Export Development Fund Act, 1999 | act | VI | 1999 | current | 1999-07-28 | 1999-07-28 | 101 | en |
-| 2539 | Karachi Electric Supply Corporation (Removal from Service) Ordinance, 1999 | ordinance | I | 1999 | not_current from 2000-01-24 | 1999-09-24 | 1999-09-24 | 6 | en |
-| 2540 | National Accountability Ordinance, 1999 | ordinance | XVIII | 1999 | current |  |  | 315 | en |
-| 2541 | National Accountability Ordinance, 1999 | ordinance | 19 | 1999 | current |  |  | 275 | en |
-| 2542 | The Companies (Asset Backed Securitization) Rules, 1999 | rules |  | 1999 | current | 1999-12-14 |  | 62 | en |
-| 2543 | The Finance Act, 1999 | act |  | 1999 | current |  |  | 2,646 | en |
-| 2544 | The Islamabad Multi-Unit Buildings (Sub-Division) Regulation, 1999 | regulation |  | 1999 | current | 1999-04-15 | 1999-04-15 | 42 | en |
-| 2545 | The National Electric Power Regulatory Authority Licensing (Distribution) Rules, 1999 | rules |  | 1999 | current |  |  | 191 | en |
-| 2546 | Anti-Dumping Duties Ordinance, 2000 | ordinance |  | 2000 | not_current from 2015-09-08 |  |  | 367 | en |
-| 2547 | Bahria University Ordinance, 2000 | ordinance | V | 2000 | current | 2000-02-07 | 2000-02-07 | 259 | en |
-| 2548 | Chemical Weapons Convention Implementation Ordinance, 2000 | ordinance | LIV | 2000 | current | 2000-10-11 | 2000-10-11 | 393 | en |
-| 2549 | COMSATS Institute of Information Technology Ordinance, 2000 | ordinance | XXXVIII | 2000 | not_current from 2018-04-24 | 2000-08-12 | 2000-08-12 | 273 | en |
-| 2550 | Corporate and Industrial Restructuring Corporation Ordinance, 2000 | ordinance | L | 2000 | current |  |  | 208 | en |
-| 2551 | Establishment of the Office of Federal Tax Ombudsman Ordinance, 2000 | ordinance | XXXV | 2000 | current | 2000-08-11 | 2000-08-11 | 187 | en |
-| 2552 | Insurance Ordinance, 2000 | ordinance | XXXIX | 2000 | current | 2000-08-19 | 2000-08-19 | 1,291 | en |
-| 2553 | Islamabad Capital Territory Shops, Business and Industrial Establishments (Security) Ordinance, 2000 | ordinance | XXX | 2000 | current | 2000-07-27 | 2000-07-27 | 12 | en |
-| 2554 | Marriage Functions (Prohibition of Ostentatious Displays and Wasteful Expenses) Ordinance, 2000 | ordinance | II | 2000 | current | 2000-01-13 | 2000-01-13 | 17 | en |
-| 2555 | National Database and Registration Authority Ordinance, 2000 | ordinance |  | 2000 | current |  |  | 251 | en |
-| 2556 | National Highways Safety Ordinance, 2000 | ordinance | XL | 2000 | current | 2000-09-02 | 2000-09-02 | 881 | en |
-| 2557 | National Insurance Corporation (Reorganization) Ordinance, 2000 | ordinance | XXXVII | 2000 | current | 2000-08-11 | 2000-08-11 | 36 | en |
-| 2558 | National University of Computer and Emerging Sciences Ordinance, 2000 | ordinance | XXIII | 2000 | current | 2000-07-01 | 2000-07-01 | 288 | en |
-| 2559 | National University of Modern Languages Ordinance, 2000 | ordinance | XVIII | 2000 | current | 2000-05-29 | 2000-05-29 | 278 | en |
-| 2560 | Natural Gas Regulatory Authority Ordinance, 2000 | ordinance | I | 2000 | current |  |  | 142 | en |
-| 2561 | Non-Performing Assets and Rehabilitation of Industrial Undertaking (Legal Proceedings) Ordinance, 2000 | ordinance | LVIII | 2000 | current | 2000-11-17 |  | 103 | en |
-| 2562 | Pakistan Aeronautical Complex Board Ordinance, 2000 | ordinance | XXVIII | 2000 | current | 2000-07-20 | 2000-07-20 | 52 | en |
-| 2563 | Pakistan Institute of Engineering and Applied Sciences Ordinance, 2000 | ordinance | X | 2000 | current | 2000-03-22 | 2000-03-22 | 129 | en |
-| 2564 | Pakistan Insurance Corporation (Re-Organization) Ordinance, 2000 | ordinance | XXXVI | 2000 | current | 2000-08-11 | 2000-08-11 | 39 | en |
-| 2565 | Patents Ordinance, 2000 | ordinance |  | 2000 | current |  |  | 493 | en |
-| 2566 | Privatisation Commission Ordinance, 2000 | ordinance | LII | 2000 | current | 2000-09-28 | 2000-09-28 | 246 | en |
-| 2567 | Registered Designs Ordinance, 2000 | ordinance | XLV | 2000 | current | 2000-09-07 | 2000-09-07 | 158 | en |
-| 2568 | Registered Layout-Designs of Integrated Circuits Ordinance, 2000 | ordinance | XLIX | 2000 | current | 2000-09-12 | 2000-09-12 | 119 | en |
-| 2569 | Secretariat Allowance (Rescission of Orders, etc) Ordinance, 2000 | ordinance | XII | 2000 | current | 2000-03-30 | 2000-03-30 | 7 | en |
-| 2570 | Survey for Documentation of National Economy Ordinance, 2000 | ordinance | XV | 2000 | current | 2000-05-24 | 2000-05-24 | 30 | en |
-| 2571 | The Ad-hoc Members of the Shariat Appellate Bench (Allowance for Attending of Sittings) Order, 2000 | order |  | 2000 | current | 2000-03-22 |  | 5 | en |
-| 2572 | The Anti-Dumping Duties Ordinance, 2000 | ordinance |  | 2000 | not_current from 2015-09-08 (as made; served via its consolidated text) |  |  | 361 | en |
-| 2573 | The Juvenile Justice System Ordinance, 2000 | ordinance | XXII | 2000 | not_current from 2018-05-18 |  |  | 68 | en |
-| 2574 | The Micro-finance Bank Ordinance, 2000 | ordinance | XXXII | 2000 | current |  |  | 189 | en |
-| 2575 | The National Commission on the Status of Women Ordinance, 2000 | ordinance |  | 2000 | not_current from 2012-03-08 |  |  | 56 | en |
-| 2576 | The National Electric Power Regulatory Authority Licensing (Generation) Rules, 2000 | rules |  | 2000 | current | 2000-04-17 |  | 186 | en |
-| 2577 | The Pakistan Telecommunication Rules, 2000 | rules |  | 2000 | current | 2000-11-02 |  | 320 | en |
-| 2578 | The Removal from Service (Special Powers) Ordinance, 2000 | ordinance |  | 2000 | current |  |  | 41 | en |
-| 2579 | The Securities and Exchange Commission of Pakistan (Conduct of Business) Regulations, 2000 | regulation |  | 2000 | current |  |  | 44 | en |
-| 2580 | The Securities and Exchange Policy Board (Conduct of Business) Regulations, 2000 | regulation |  | 2000 | current | 2000-12-07 |  | 36 | en |
-| 2581 | Auditor General´S (Functions, Powers, Terms and Conditions of Service) Ordinance, 2001 | ordinance | XXIII | 2001 | current | 2001-05-17 |  | 57 | en |
-| 2582 | Board of Investment Ordinance, 2001 | ordinance | XV | 2001 | current | 2001-03-22 | 2001-03-22 | 180 | en |
-| 2583 | Civil Servants (Validation of Rules) Ordinance, 2001 | ordinance | II | 2001 | current | 2001-01-09 | 2001-01-09 | 6 | en |
-| 2584 | Civil Servants (Validation of Rules) Ordinance, 2001 | ordinance | II | 2001 | current |  |  | 8 | en |
-| 2585 | Controller General of Accounts (Appointment Functions and Powers) Ordinance, 2001 | ordinance | XXIV | 2001 | current | 2001-07-01 |  | 41 | en |
-| 2586 | Countervailing Duties Ordinance, 2001 | ordinance | I | 2001 | not_current from 2015-09-08 | 2001-01-03 | 2001-01-03 | 507 | en |
-| 2587 | Finance Ordinance, 2001 | ordinance | XXV | 2001 | current |  |  | 339 | en |
-| 2588 | Financial Institutions (Recovery of Finances) Ordinance, 2001 | ordinance | XLVI | 2001 | current | 2001-08-30 | 2001-08-30 | 231 | en |
-| 2589 | Foreign Currency Accounts (Protection) Ordinance, 2001 | ordinance | L | 2001 | current | 2001-09-28 | 2001-09-28 | 18 | en |
-| 2590 | ICT (Tax on Services) Ordinance, 2001 | ordinance | XLII | 2001 | current |  |  | 135 | en |
-| 2591 | Income Tax Ordinance, 2001 | ordinance |  | 2001 | current |  |  | 5,460 | en |
-| 2592 | Islamabad Rent Restriction Ordinance, 2001 | ordinance | IV | 2001 | current | 2001-01-23 | 2001-01-23 | 152 | en |
-| 2593 | Mental Health Ordinance, 2001 | ordinance |  | 2001 | current |  | 2001-02-20 | 322 | en |
-| 2594 | Microfinance Institutions Ordinance, 2001 | ordinance | LV | 2001 | current |  |  | 194 | en |
-| 2595 | National Tariff Commission Act, 1990 | act |  | 2001 | not_current from 2026-10-20 |  |  | 44 | en |
-| 2596 | National Zakat Foundation (Merger in Bait-ul-Mal) Ordinance, 2001 | ordinance | XVIII | 2001 | current | 2001-04-06 | 2001-04-06 | 20 | en |
-| 2597 | Oil and Gas Development Corporation (Re-Organization) Ordinance, 2001 | ordinance | XXVIII | 2001 | current | 2001-07-05 |  | 29 | en |
-| 2598 | Pakistan Madrasah Education (Establishment and Affiliation of Model Dini Madaris) Board Ordinance, 2001 | ordinance | XL | 2001 | current | 2001-08-18 |  | 129 | en |
-| 2599 | Pakistan Merchant Shipping Ordinance, 2001 | ordinance |  | 2001 | current |  |  | 2,441 | en |
-| 2600 | Pakistan Nuclear Regulatory Authority Ordinance, 2001 | ordinance | III | 2001 | current | 2001-01-22 | 2001-01-22 | 217 | en |
-| 2601 | Private Security Companies Ordinance, 2001 | ordinance | VI | 2001 | current | 2001-02-07 | 2001-02-07 | 101 | en |
-| 2602 | Protection of Communal Properties of Minorities Ordinance, 2001 | ordinance |  | 2001 | current | 2002-01-22 | 2002-01-22 | 15 | en |
-| 2603 | Regional Development Finance Corporation and Small Business Finance Corporation (Amalgamation and Conversion) Ordinance, 2001 | ordinance | LVI | 2001 | current | 2001-10-19 | 2001-10-19 | 48 | en |
-| 2604 | State Bank of Pakistan (SBP) Banking Services Corporation Ordinance, 2001 | ordinance | LXVII | 2001 | current | 2001-12-31 | 2001-12-31 | 145 | en |
-| 2605 | The Brokers and Agents Registration Rules, 2001 | rules |  | 2001 | current | 2001-05-10 |  | 117 | en |
-| 2606 | The Countervailing Duties Ordinance, 2001 | ordinance | I | 2001 | not_current from 2015-09-08 (as made; served via its consolidated text) |  |  | 398 | en |
-| 2607 | The Customs Rules, 2001 | rules |  | 2001 | current |  |  | 7,668 | en |
-| 2608 | The Duty and Tax Remission for Export | act | XLIX | 2001 | current |  |  | 186 | en |
-| 2609 | The Income Tax Ordinance, 2001 | ordinance |  | 2001 | current (as made; served via its consolidated text) |  |  | 2,337 | en |
-| 2610 | The Islamabad Capital Territory (Tax on Services) Ordinance, 2001 | ordinance | XLII | 2001 | current (as made; served via its consolidated text) |  |  | 25 | en |
-| 2611 | The Juvenile Justice Rules, 2001 | rules |  | 2001 | current | 2001-12-06 |  | 70 | en |
-| 2612 | The Liquefied Petroleum Gas (Production and Distribution) Rules, 2001 | rules |  | 2001 | current |  |  | 202 | en |
-| 2613 | The Manufacturing Bond Rules, 2001 | rules |  | 2001 | current |  |  | 263 | en |
-| 2614 | The Pakistan Petroleum (Exploration and Production) Rules, 2001 | rules |  | 2001 | current |  |  | 411 | en |
-| 2615 | The Private Security Companies Rules, 2001 | rules | VII | 2001 | current |  |  | 67 | en |
-| 2616 | The Privatisation (Modes and Procedure) Rules, 2001 | rules |  | 2001 | current | 2001-07-31 |  | 30 | en |
-| 2617 | The Privatisation Commission (Authentication of Documents Under Common Seal) Regulations, 2001 | regulation |  | 2001 | current | 2001-08-01 |  | 19 | en |
-| 2618 | The Privatisation Commission (Hiring of Financial Advisor) Regulations, 2001 | regulation |  | 2001 | current |  |  | 31 | en |
-| 2619 | The Privatisation Commission (Hiring of Valuers) Regulations, 2001 | regulation |  | 2001 | current | 2001-11-17 |  | 10 | en |
-| 2620 | The Privatisation Commission (Members Travelling Allowance/ Daily Allowance) Regulations, 2001 | regulation |  | 2001 | current |  |  | 19 | en |
-| 2621 | The Privatisation Commission (Valuation of Property) Rules, 2001 | rules |  | 2001 | current |  |  | 11 | en |
-| 2622 | The Venture Capital Companies and Venture Capital Funds Rules, 2001 | rules |  | 2001 | current | 2001-02-27 |  | 141 | en |
-| 2623 | Trade Marks Ordinance, 2001 | ordinance |  | 2001 | current |  |  | 1,162 | en |
-| 2624 | Agha Khan University Examination Board Ordinance, 2002 | ordinance | CXIV | 2002 | current | 2002-11-08 | 2002-11-08 | 46 | en |
-| 2625 | Agricultural Development Bank of Pakistan (Reorganization and Conversion) Ordinance, 2002 | ordinance | LX | 2002 | current |  |  | 49 | en |
-| 2626 | Air University Ordinance, 2002 | ordinance | CVII | 2002 | current | 2002-10-29 | 2002-10-29 | 259 | en |
-| 2627 | Armed Forces Civil General Transport Companies and Requisition of Civil Transport Ordinance, 2002 | ordinance | CXXII | 2002 | current | 2002-11-14 |  | 21 | en |
-| 2628 | Associated Press of Pakistan Corporation Ordinance, 2002 | ordinance | LXXX | 2002 | current | 2002-10-19 | 2002-10-19 | 95 | en |
-| 2629 | Boilers and Pressure Vessels Ordinance, 2002 | ordinance | CXXI | 2002 | current | 2002-11-13 |  | 195 | en |
-| 2630 | Cantonments Local Government (Elections) Ordinance, 2002 | ordinance | LXXIX | 2002 | current |  |  | 226 | en |
-| 2631 | Cantonments Ordinance, 2002 | ordinance |  | 2002 | current |  |  | 1,647 | en |
-| 2632 | Cotton Standardization Ordinance, 2002 | ordinance | LXIV | 2002 | current | 2002-10-04 | 2002-10-04 | 96 | en |
-| 2633 | Defamation Ordinance, 2002 | ordinance | LVI | 2002 | current | 2002-10-01 | 2002-10-01 | 46 | en |
-| 2634 | Electronic Transactions Ordinance, 2002 | ordinance | LI | 2002 | current | 2002-09-11 | 2002-09-11 | 241 | en |
-| 2635 | Federal Universities Ordinance, 2002 | ordinance | CXX | 2002 | current | 2002-11-13 |  | 423 | en |
-| 2636 | Federal Urdu University of Arts, Sciences and Technology, Islamabad Ordinance, 2002 | ordinance | CXIX | 2002 | current | 2002-11-13 | 2002-11-13 | 411 | en |
-| 2637 | Foundation University Ordinance, 2002 | ordinance | LXXXVIII | 2002 | current | 2002-10-25 | 2002-10-25 | 318 | en |
-| 2638 | Freedom of Information Ordinance, 2002) | ordinance | XCVI | 2002 | not_current from 2017-01-01 | 2002-10-26 | 2002-10-26 | 87 | en |
-| 2639 | Gwadar Port Authority Ordinance, 2002 | ordinance | LXXVII | 2002 | current | 2002-10-17 | 2002-10-17 | 314 | en |
-| 2640 | Health Services Academy Ordinance, 2002 | ordinance | LXII | 2002 | not_current from 2018-05-18 | 2002-10-04 | 2002-10-04 | 144 | en |
-| 2641 | Higher Education Commission Ordinance, 2002 | ordinance | LIII | 2002 | current | 2002-09-11 | 2002-09-11 | 109 | en |
-| 2642 | Industrial Relations Ordinance, 2002 | ordinance |  | 2002 | not_current from 2008-01-01 |  |  | 499 | en |
-| 2643 | Islamabad Capital Territory Agricultural Produce Markets Ordinance, 2002 | ordinance | CXVIII | 2002 | current |  |  | 287 | en |
-| 2644 | Islamabad Transfusion of Safe Blood Ordinance, 2002 | ordinance | LXXIII | 2002 | current |  |  | 73 | en |
-| 2645 | Islambad Capital Territory Local Government Elections Ordinance, 2002 | ordinance | CII | 2002 | current |  |  | 6 | en |
-| 2646 | Karachi Port Security Force Ordinance, 2002 | ordinance | LXXXIV | 2002 | current | 2002-10-22 | 2002-10-22 | 103 | en |
-| 2647 | Listed Companies (Substantial Acquisition of Voting Shares and Takes-Overs) Ordinance, 2002 | ordinance | CIII | 2002 | current | 2002-10-29 | 2002-10-29 | 211 | en |
-| 2648 | Marketing Of Petroleum Products (Federal Control) (Repeal) Ordinance, 2002 | ordinance | LXXXIX | 2002 | current | 2002-10-26 |  | 39 | en |
-| 2649 | National Commission For Human Development Ordinance, 2002 | ordinance | XXIX | 2002 | current |  |  | 126 | en |
-| 2650 | National Education Foundation Ordinance, 2002 | ordinance | XX | 2002 | current |  |  | 177 | en |
-| 2651 | National Electric Power Regulatory Authority (Fines) Rules, 2002 | rules |  | 2002 | current | 2002-01-19 |  | 87 | en |
-| 2652 | National Institute of Folk and Traditional Heritage (Lok Virsa), Ordinance, 2002 | ordinance | LIV | 2002 | current | 2002-09-17 | 2002-09-17 | 80 | en |
-| 2653 | National Judicial (Policy Making) Committee Ordinance, 2002 | ordinance | LXXI | 2002 | current | 2002-10-09 | 2002-10-09 | 19 | en |
-| 2654 | National School of Public Policy Ordinance, 2002 | ordinance | XCIX | 2002 | current |  |  | 95 | en |
-| 2655 | National Textile University Ordinance, 2002 | ordinance | CXXIV | 2002 | current | 2002-11-15 | 2002-11-15 | 210 | en |
-| 2656 | No 8(2) 2002 Estt. I (148) Appointment of Deputy Speaker as Acting Speaker, National Assembly of Pakistan | act |  | 2002 | current |  |  | 1 | en |
-| 2657 | Oil and Gas Regulatory Authority Ordinance, 2002 | ordinance | XVII | 2002 | current |  |  | 311 | en |
-| 2658 | Pakistan Electronic Media Regulatory Authority Ordinance (PEMRA), 2002 | ordinance | XIII | 2002 | current | 2002-03-01 | 2002-03-01 | 200 | en |
-| 2659 | Pakistan Postal Services Management Board Ordinance, 2002 | ordinance | CXXVI | 2002 | current | 2002-11-15 | 2002-11-15 | 116 | en |
-| 2660 | Police Order, 2002 | order |  | 2002 | current |  |  | 881 | en |
-| 2661 | Press Council of Pakistan Ordinance, 2002 | ordinance | XCVII | 2002 | current | 2002-10-26 | 2002-10-26 | 161 | en |
-| 2662 | Press Newspapers, News Agencies and Books Registration Ordinance, 2002 | ordinance | XCVIII | 2002 | current | 2002-10-26 | 2002-10-26 | 168 | en |
-| 2663 | Prevention and Control of Human Trafficking Ordinance, 2002 | ordinance | LIX | 2002 | not_current from 2018-05-30 | 2002-10-03 | 2002-10-03 | 39 | en |
-| 2664 | Prohibition of Smoking and Protection of Non-Smokers Health Ordinance, 2002 | ordinance | LXXIV | 2002 | current | 2002-10-15 |  | 34 | en |
-| 2665 | Protection of Breast Feeding and Child Nutrition Ordinance, 2002 | ordinance | XCIII | 2002 | current |  |  | 115 | en |
-| 2666 | Protection of Communal Properties of Minorities Ordinance, 2001 | ordinance |  | 2002 | current |  |  | 13 | en |
-| 2667 | Prudential Regulations for Infrastructure Project Financing (IPF) | regulation |  | 2002 | current |  |  | 78 | en |
-| 2668 | Public Procurement Regulatory Authority Ordinance, 2002 | ordinance | XXII | 2002 | current | 2002-05-15 | 2002-05-15 | 128 | en |
-| 2669 | Railway Regulatory Authority Ordinance, 2002 | ordinance | XCII | 2002 | current |  |  | 340 | en |
-| 2670 | Riphah International University Ordinance, 2002 | ordinance | LXXVI | 2002 | current |  |  | 266 | en |
-| 2671 | Safeguard Measures Ordinance, 2002 | ordinance | XXXI | 2002 | current |  |  | 223 | en |
-| 2672 | Small and Medium Enterprises Development Authority Ordinance, 2002 | ordinance | XXXIX | 2002 | current |  |  | 210 | en |
-| 2673 | Small Claims and Minor Offences Courts Ordinance, 2002 | ordinance | XXVI | 2002 | current | 2002-06-19 |  | 164 | en |
-| 2674 | The Cantonments Local Government (Elections) Ordinance, 2002 | ordinance |  | 2002 | current (as made; served via its consolidated text) |  |  | 200 | en |
-| 2675 | The Cantonments Ordinance, 2002 | ordinance |  | 2002 | current (as made; served via its consolidated text) | 2002-11-15 |  | 1,273 | en |
-| 2676 | The Federal Investigation Agency (Inquiries and Investigations) Rules, 2002 | rules |  | 2002 | current |  |  | 47 | en |
-| 2677 | The Federally Administered Tribal Areas Local Government Elections Order, 2002 | order |  | 2002 | current |  |  | 10 | en |
-| 2678 | The Finance Ordinance, 2002 | ordinance |  | 2002 | current |  |  | 2,904 | en |
-| 2679 | The Freedom of Information Ordinance, 2002 | ordinance |  | 2002 | not_current from 2017-01-01 (as made; served via its consolidated text) |  |  | 87 | en |
-| 2680 | The Industrial Relations Ordinance, 2002 | ordinance |  | 2002 | not_current from 2008-01-01 (as made; served via its consolidated text) |  |  | 434 | en |
-| 2681 | The Islamabad Capital Territory Compulsory Primary Education Ordinance, 2002 | ordinance |  | 2002 | not_current from 2012-01-01 |  |  | 18 | en |
-| 2682 | The National Database and Registration Authority (Application for National Identity Card) Regulations, 2002 | regulation |  | 2002 | current |  |  | 24 | en |
-| 2683 | The National Database and Registration Authority (National Identity Card) Rules, 2002 | rules |  | 2002 | current |  |  | 180 | en |
-| 2684 | The National Database and Registration Authority (Pakistan Origin Card) Rules, 2002 | rules |  | 2002 | current | 2002-04-02 |  | 158 | en |
-| 2685 | The National Database and Registration Authority Employees (Service) Regulations, 2002 | regulation |  | 2002 | current |  |  | 234 | en |
-| 2686 | The National Electric Power Regulatory Authority (Fees Pertaining to Tariff Standards and Procedure) Regulations, 2002 | regulation |  | 2002 | current | 2002-06-17 |  | 40 | en |
-| 2687 | The Natural Gas Regulatory Authority (Licencing) Rules, 2002 | rules |  | 2002 | current | 2002-02-26 |  | 319 | en |
-| 2688 | The Natural Gas Tariff Rules, 2002 | rules | XVII | 2002 | current | 2002-11-14 |  | 199 | en |
-| 2689 | The Prevention and Control of Human Trafficking Ordinance, 2002 | ordinance |  | 2002 | not_current from 2018-05-30 (as made; served via its consolidated text) |  |  | 34 | en |
-| 2690 | The Privatisation Commission (Delegation of Powers) Regulations, 2002 | regulation |  | 2002 | current | 2002-11-20 |  | 24 | en |
-| 2691 | The Privatisation Commission Advisors/Senior Consultants, Consultants/Transaction Managers and Technical Assistants (Terms and Conditions of Appointment) Regulations, 2002 | regulation |  | 2002 | current |  |  | 37 | en |
-| 2692 | The Privatisation Commission Employees (Appointment and Terms and Conditions of Service) Regulations, 2002 | regulation |  | 2002 | current |  |  | 1,209 | en |
-| 2693 | The Privatisation Commission Staff Car Regulations, 2002 | regulation |  | 2002 | current |  |  | 57 | en |
-| 2694 | The Salary of Judges of Superior Courts Order, 2002 | order |  | 2002 | current |  |  | 5 | en |
-| 2695 | Transfer of Offenders Ordinance, 2002 | ordinance | XXXVII | 2002 | current |  |  | 53 | en |
-| 2696 | Virtual University Ordinance, 2002 | ordinance | LII | 2002 | current |  |  | 409 | en |
-| 2697 | Contempt of Court Ordinance, 2003 | ordinance | V | 2003 | not_current from 2012-07-11 | 2003-12-15 |  | 91 | en |
-| 2698 | Finance Act, 2003 | act | I | 2003 | current | 2003-06-16 |  | 926 | en |
-| 2699 | Occupational Groups and Services (Final Passing Out Examination) Rules, 2003 | rules |  | 2003 | current |  |  | 18 | en |
-| 2700 | Privatisation Commission (Declaration of Fidelity and Secrecy) Rules, 2003 | rules |  | 2003 | current |  |  | 11 | en |
-| 2701 | The Complaint Resolution Procedure for Natural Gas, Liquefied Petroleum Gas (LPG), Compressed Natural Gas (CNG) and Refined Oil Products Regulations, 2003 | regulation |  | 2003 | current |  |  | 70 | en |
-| 2702 | The National Electric Power Regulatory Authority (Resolution of Disputes Between Independent Power Producers and Other Licensees) Regulations, 2003 | regulation |  | 2003 | current | 2003-08-28 |  | 7 | en |
-| 2703 | The Non-Banking Finance Companies (Establishment and Regulation) Rules, 2003 | rules |  | 2003 | current |  |  | 260 | en |
-| 2704 | The Patents Rules, 2003 | rules |  | 2003 | current | 2003-12-23 |  | 847 | en |
-| 2705 | The Privatisation Commission (Confidentiality and Secrecy of Documents) Regulations, 2003 | regulation |  | 2003 | current |  |  | 24 | en |
-| 2706 | The Privatisation Commission (Declaration of Fidelity and Secrecy) Rules, 2003 | rules |  | 2003 | current |  |  | 12 | en |
-| 2707 | The Safeguard Measures Rules, 2003 | rules |  | 2003 | current | 2003-01-27 |  | 107 | en |
-| 2708 | The Salary of Judges of Superior Court Order, 2003 | order |  | 2003 | current |  |  | 4 | en |
-| 2709 | The Securities and Exchange Commission of Pakistan (Appellate Bench Procedure) Rules, 2003 | rules |  | 2003 | current | 2003-07-25 |  | 114 | en |
-| 2710 | Export Control on Goods, Technologies, Material and Equipment Related to Nuclear and Biological Weapons and Their Delivery Systems Act, 2004 | act | V | 2004 | current | 2004-09-25 | 2004-09-25 | 60 | en |
-| 2711 | Finance Act, 2004 | act |  | 2004 | current | 2004-06-30 |  | 554 | en |
-| 2712 | Injured Persons (Medical Aid) Act, 2004 | act | XII | 2004 | current | 2004-12-15 | 2004-12-15 | 34 | en |
-| 2713 | National Security Council Act, 2004 | act | I | 2004 | current | 2004-04-20 | 2004-04-20 | 29 | en |
-| 2714 | President to Hold Another Office Act, 2004 | act | VII | 2004 | current | 2004-11-30 | 2004-12-31 | 7 | en |
-| 2715 | The Access Promotion Rules, 2004 | rules |  | 2004 | current | 2004-12-31 |  | 79 | en |
-| 2716 | The Contempt of Court Ordinance, 2004 | ordinance |  | 2004 | not_current from 2012-07-11 |  |  | 71 | en |
-| 2717 | The Fixed Line Tariff Regulations, 2004 | regulation |  | 2004 | current | 2004-07-09 |  | 129 | en |
-| 2718 | The Interconnection Disputes Resolution Regulations, 2004 | regulation |  | 2004 | current | 2004-07-09 |  | 152 | en |
-| 2719 | The Islamabad Capital Territory Cooperative Societies Election Rules, 2004 | rules |  | 2004 | current | 2004-05-06 |  | 215 | en |
-| 2720 | The Natural Gas Distribution (Technical Standards) Regulations, 2004 | regulation |  | 2004 | current | 2004-08-05 |  | 491 | en |
-| 2721 | The Salary Of Judges of Superior Courts Order, 2004 | order |  | 2004 | current |  |  | 7 | en |
-| 2722 | The Trade Marks Rules, 2004 | rules |  | 2004 | current |  |  | 1,016 | en |
-| 2723 | Electronic Filing of Federal Excise Return Rules, 2005 | rules |  | 2005 | current | 2005-12-01 |  | 30 | en |
-| 2724 | Federal Excise Act, 2005 | act |  | 2005 | current |  | 2005-07-01 | 524 | en |
-| 2725 | Federal Excise Rules, 2005 | rules |  | 2005 | current |  |  | 539 | en |
-| 2726 | Fiscal Responsibility and Debt Limitation Act, 2005 | act | VI | 2005 | current | 2005-06-13 | 2005-06-13 | 130 | en |
-| 2727 | Illegal Dispossession Act, 2005 | act | XI | 2005 | current | 2005-07-06 | 2005-07-06 | 40 | en |
-| 2728 | The Access Promotion Regulations, 2005 | regulation |  | 2005 | current |  |  | 91 | en |
-| 2729 | The Alternative Energy Development Board Ordinance, 2005 | ordinance |  | 2005 | not_current from 2006-04-30 |  |  | 102 | en |
-| 2730 | The Clearing Houses (Registration and Regulation) Rules, 2005 | rules |  | 2005 | current |  |  | 66 | en |
-| 2731 | The Defence Housing Authority Islamabad Ordinance, 2005 | ordinance |  | 2005 | not_current from 2006-04-30 |  |  | 83 | en |
-| 2732 | The Electronic Filing of Federal Excise Return Rules, 2005 | rules |  | 2005 | current |  |  | 26 | en |
-| 2733 | The Federal Excise Act, 2005 | act |  | 2005 | current (as made; served via its consolidated text) |  |  | 278 | en |
-| 2734 | The Finance Act, 2005 | act |  | 2005 | current | 2005-06-29 |  | 1,848 | en |
-| 2735 | The Income Tax Appellate Tribunal Rules, 2005 | rules |  | 2005 | current |  |  | 198 | en |
-| 2736 | The Institute of Space Technology Ordinance, 2005 | ordinance | XXIII | 2005 | not_current from 2006-04-30 |  |  | 362 | en |
-| 2737 | The Intellectual Property Organization of Pakistan Ordinance, 2005 | ordinance |  | 2005 | not_current from 2006-04-30 |  |  | 115 | en |
-| 2738 | The Islamabad Land Disposal Regulation, 2005 | regulation |  | 2005 | current |  |  | 137 | en |
-| 2739 | The Islamabad Residential Sectors Zoning (Building Control) Regulations, 2005 | regulation |  | 2005 | current |  |  | 541 | en |
-| 2740 | The Islamabad Transfusion of Safe Blood Rules, 2005 | rules |  | 2005 | current |  |  | 97 | en |
-| 2741 | The Mobile Number Portability Regulations, 2005 | regulation |  | 2005 | current | 2005-07-04 |  | 151 | en |
-| 2742 | The National Electric Power Regulatory Authority Interim Power Procurement (Procedures and Standards) Regulations, 2005 | regulation |  | 2005 | current | 2005-03-16 |  | 66 | en |
-| 2743 | The National Electric Power Regulatory Authority Performance Standards (Distribution) Rules, 2005 | rules |  | 2005 | current | 2005-01-11 |  | 151 | en |
-| 2744 | The National Electric Power Regulatory Authority Performance Standards (Transmission) Rules, 2005 | rules |  | 2005 | current | 2005-11-15 |  | 81 | en |
-| 2745 | The Oil and Gas Regulatory Authority Service Regulation, 2005 | regulation |  | 2005 | current |  |  | 1 | en |
-| 2746 | The Pakistan Intellectual Property Rights Organization Ordinance, 2005 | ordinance |  | 2005 | not_current from 2006-04-30 |  |  | 159 | en |
-| 2747 | The Recognition and Enforcement (Arbitration Agreements and Foreign Arbitral Awards) Ordinance, 2005 | ordinance |  | 2005 | not_current from 2006-04-30 |  |  | 72 | en |
-| 2748 | The Salary of Judges of Superior Courts Order, 2005 | order | 2 | 2005 | current |  |  | 6 | en |
-| 2749 | The Voluntary Pension System Rules, 2005 | rules |  | 2005 | current | 2005-01-27 |  | 540 | en |
-| 2750 | Finance Act, 2006 | act | II | 2006 | current | 2006-06-30 |  | 2,265 | en |
-| 2751 | Hydrocarbon Development Institute of Pakistan Act, 2006 | act | I | 2006 | current | 2006-01-16 | 2006-01-16 | 106 | en |
-| 2752 | Islamabad Capital Territory Private Educational Institutions (Regulation and Promotion) Ordinance, 2006 | ordinance | XXII | 2006 | not_current from 2007-04-30 |  |  | 72 | en |
-| 2753 | The Alternative Energy Development Board Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 104 | en |
-| 2754 | The Arbitration (International Investment Disputes) Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 164 | en |
-| 2755 | The Baggage Rules, 2006 | rules |  | 2006 | current | 2006-06-28 |  | 101 | en |
-| 2756 | The Defence Housing Authority Islamabad Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 88 | en |
-| 2757 | The Earthquake Reconstruction and Rehabilitation Authority Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 97 | en |
-| 2758 | The Exemption of Supplies Against International Tender for Earthquake Rehabilitation Rules, 2006 | rules |  | 2006 | current | 2006-03-21 |  | 20 | en |
-| 2759 | The Industrial Development Bank of Pakistan (Re-organization and Conversion) Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 39 | en |
-| 2760 | The Industrial Development Bank of Pakistan (Reorganization and Conversion) Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 45 | en |
-| 2761 | The Institute of Space Technology Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 344 | en |
-| 2762 | The Intellectual Property Organization of Pakistan Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 99 | en |
-| 2763 | The National Disaster Management Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 241 | en |
-| 2764 | The National Vocational and Technical Education Commission Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 94 | en |
-| 2765 | The Pakistan Institute of Development Economics Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 352 | en |
-| 2766 | The Recognition and Enforcement (Arbitration Agreements and Foreign Arbitral Awards) Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 68 | en |
-| 2767 | The Research and Development Fund Rules, 2006 | rules |  | 2006 | current | 2006-09-28 |  | 102 | en |
-| 2768 | The Salary of Judges of Superior Courts Order, 2006 | order |  | 2006 | current |  |  | 5 | en |
-| 2769 | The Sales Tax Refund on Zero-Rated Supply, Rules, 2006 | rules |  | 2006 | current | 2006-04-04 |  | 29 | en |
-| 2770 | The SALES TAX RULES, 2006 Updated Upto | rules |  | 2006 | current |  |  | 2,034 | en |
-| 2771 | The Trade Development Authority Of Pakistan Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 268 | en |
-| 2772 | The Trade Organizations Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 177 | en |
-| 2773 | The Universal Service Fund Rules, 2006 | rules |  | 2006 | current |  |  | 127 | en |
-| 2774 | Federal Board of Revenue Act, 2007 | act | IV | 2007 | current | 2007-07-02 |  | 119 | en |
-| 2775 | High Courts Judges (Pensionary Benefits) Order, 2007 | order | 8 | 2007 | current |  |  | 9 | en |
-| 2776 | National Institute of Oceanography Act, 2007 | act | III | 2007 | current | 2007-05-03 | 2007-05-03 | 162 | en |
-| 2777 | Pakistan Council of Research in Water Resources Act, 2007 | act | I | 2007 | current | 2007-04-14 | 2007-04-14 | 146 | en |
-| 2778 | Payment Systems and Electronic Fund Transfers Act, 2007 | act | IV | 2007 | current | 2007-06-30 | 2007-06-30 | 323 | en |
-| 2779 | The Accounting Separation Regulations, 2007 | regulation |  | 2007 | current | 2007-06-26 |  | 45 | en |
-| 2780 | The Alternative Energy Development Board Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 104 | en |
-| 2781 | The Anti-Money Laundering Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 284 | en |
-| 2782 | The Arbitration (International Investment Disputes) Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 147 | en |
-| 2783 | The Class Value Added Services Licensing and Registration Regulations, 2007 | regulation |  | 2007 | current |  |  | 9 | en |
-| 2784 | The Competition (General Enforcement) Regulations, 2007 | regulation |  | 2007 | current |  |  | 306 | en |
-| 2785 | The Competition Commission (Appeal) Rules, 2007 | rules |  | 2007 | current |  |  | 285 | en |
-| 2786 | The Competition Commission (Expenditure and Investment) Regulations, 2007 | regulation |  | 2007 | current |  |  | 34 | en |
-| 2787 | The Competition Commission (Extension in Exemption) Rules, 2007 | rules | LII | 2007 | current |  |  | 71 | en |
-| 2788 | The Competition Commission Enquiry (Conduct of Investigating Officers) Rules, 2007 | rules |  | 2007 | current |  |  | 32 | en |
-| 2789 | The Competition Commission of Pakistan (Conduct of Business) Regulations, 2007 | regulation |  | 2007 | current |  |  | 91 | en |
-| 2790 | The Competition Commission of Pakistan (Service) Manual, 2007 | act |  | 2007 | current |  |  | 237 | en |
-| 2791 | The Competition Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 317 | en |
-| 2792 | The Dawood College of Engineering and Technology, Karachi Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 342 | en |
-| 2793 | The Defence Housing Authority Islamabad Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 91 | en |
-| 2794 | The Earthquake and Reconstruction Rehabilitation Authority Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 98 | en |
-| 2795 | The Earthquake Reconstruction and Rehabilitation Authority Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 100 | en |
-| 2796 | The Federal Board of Revenue Act, 2007 | act |  | 2007 | current (as made; served via its consolidated text) | 2007-06-30 |  | 86 | en |
-| 2797 | The Federal Board of Revenue Rules, 2007 | rules |  | 2007 | current |  |  | 10 | en |
-| 2798 | The Finance Act, 2007 | act |  | 2007 | current | 2007-06-30 |  | 4,615 | en |
-| 2799 | The Industrial Development Bank of Pakistan (Re-organization and Conversion) Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 35 | en |
-| 2800 | The Institute of Space Technology Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 347 | en |
-| 2801 | The Intellectual Property Organization of Pakistan Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 105 | en |
-| 2802 | The Islamabad Capital Territory Private Educational Institutions (Regulation and Promotion) Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 77 | en |
-| 2803 | The Islamabad High Court (Establishment) Order, 2007 | order | 7 | 2007 | current |  |  | 34 | en |
-| 2804 | The National Command Authority Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 93 | en |
-| 2805 | The National Defence University Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 340 | en |
-| 2806 | The National Disaster Management Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 236 | en |
-| 2807 | The National Reconciliation Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 20 | en |
-| 2808 | The National Vocational and Technical Education Commission Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 91 | en |
-| 2809 | The Oil and Gas Regulatory Authority (Liquefied Natural Gas) Rules, 2007 | rules |  | 2007 | current | 2007-05-26 |  | 225 | en |
-| 2810 | The Pakistan Institute of Development Economics Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 356 | en |
-| 2811 | The Prevention of Electronic Crimes Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 169 | en |
-| 2812 | The Privatisation Commission (Valuation of Property) Rules, 2007 | rules |  | 2007 | current | 2007-01-22 |  | 25 | en |
-| 2813 | The Recognition and Enforcement (Arbitration Agreements and Foreign Arbitral Awards) Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 71 | en |
-| 2814 | The Salary of Judges of Superior Courts Order, 2007 | order |  | 2007 | current |  |  | 3 | en |
-| 2815 | The Sales Tax Special Procedure (Withholding) Rules, 2007 Updated Upto | rules |  | 2007 | current |  |  | 75 | en |
-| 2816 | The Supreme Court Judges (Pensionary Benefits) Order, 2007 | order |  | 2007 | current |  |  | 5 | en |
-| 2817 | The Trade Development Authority of Pakistan Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 264 | en |
-| 2818 | The Trade Organization Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 186 | en |
-| 2819 | The Trade Organizations Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 191 | en |
-| 2820 | The Transplantation of Human Organs and Tissues Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 79 | en |
-| 2821 | Industrial Relations Act, 2008 | act |  | 2008 | not_current from 2026-06-19 |  |  | 557 | en |
-| 2822 | Pakistan Institute for Parliamentary Services Act, 2008 | act | III | 2008 | current | 2008-12-14 | 2008-12-14 | 120 | en |
-| 2823 | Pakistan International Airline Corporation (Suspension of Trade Unions and Existing Agreements) Order (Repeal) Act, 2008 | act | II | 2008 | current | 2008-08-28 | 2008-08-28 | 7 | en |
-| 2824 | The Capital Development Authority (Environmental Protection) Regulation, 2008 | regulation |  | 2008 | current |  |  | 170 | en |
-| 2825 | The Export Oriented Units and Small and Medium Enterprises Rules, 2008 | rules |  | 2008 | current | 2008-03-29 |  | 177 | en |
-| 2826 | The Industrial Relations Act, 2008 | act | IV | 2008 | not_current from 2026-06-19 (as made; served via its consolidated text) | 2008-12-06 |  | 477 | en |
-| 2827 | The National Electric Power Regulatory Authority Competitive Bidding Tariff (Approval Procedure) Regulations, 2008 | regulation |  | 2008 | current | 2008-09-23 |  | 28 | en |
-| 2828 | The National Vocational and Technical Education Commission Ordinance, 2008 | ordinance |  | 2008 | not_current from 2009-04-30 |  |  | 88 | en |
-| 2829 | The Non-Banking Finance Companies and Notified Entities Regulations, 2008 | regulation |  | 2008 | current | 2008-11-21 |  | 1,574 | en |
-| 2830 | The Prevention of Electronic Crimes Ordinance, 2008 | ordinance |  | 2008 | not_current from 2009-04-30 |  |  | 185 | en |
-| 2831 | The Protection from Health Related Effects of Radio Base Station Antennas Regulations, 2008 | regulation |  | 2008 | current |  |  | 32 | en |
-| 2832 | Finance Act, 2009 | act | I | 2009 | current | 2009-06-30 |  | 487 | en |
-| 2833 | The Alternative Energy Development Board Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 104 | en |
-| 2834 | The Anti-Money Laundering Ordinance, 2009 | ordinance | XXVII | 2009 | not_current from 2010-04-30 |  |  | 330 | en |
-| 2835 | The Arbitration (International Investment Disputes) Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 196 | en |
-| 2836 | The Benazir Income Support Program Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 87 | en |
-| 2837 | The Competition Commission (Collection of Fees and Charges) Rules, 2009 | rules |  | 2009 | current |  |  | 25 | en |
-| 2838 | The Competition Commission (Salary, Terms and Conditions of Chairman and Members) Rules, 2009 | rules |  | 2009 | current |  |  | 20 | en |
-| 2839 | The Competition Ordinance, 2009 | ordinance | XLVI | 2009 | not_current from 2010-04-30 |  |  | 335 | en |
-| 2840 | The Customs / Sales Tax | act |  | 2009 | current |  |  | 54 | en |
-| 2841 | The Defence Housing Authority Islamabad Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 79 | en |
-| 2842 | The Earthquake Reconstruction and Rehabilitation Authority Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 103 | en |
-| 2843 | The Industrial Development Bank of Pakistan (Re-Organization and Conversion) Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 37 | en |
-| 2844 | The Institute of Space Technology Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 343 | en |
-| 2845 | The Intellectual Property Organization of Pakistan Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 101 | en |
-| 2846 | The Islamabad Capital Territory Private Education Institutions (Regulation and Promotion) Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 63 | en |
-| 2847 | The National Command Authority Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 91 | en |
-| 2848 | The National Defence University Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 296 | en |
-| 2849 | The National Disaster Management Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 232 | en |
-| 2850 | The National Electric Power Regulatory Authority (Review Procedure) Regulations, 2009 | regulation |  | 2009 | current |  |  | 20 | en |
-| 2851 | The National Electric Power Regulatory Authority (Uniform System of Accounts) Rules, 2009 | rules |  | 2009 | current | 2009-08-25 |  | 832 | en |
-| 2852 | The National Electric Power Regulatory Authority Performance Standards (Generation) Rules, 2009 | rules |  | 2009 | current | 2009-11-17 |  | 28 | en |
-| 2853 | The National Vocational and Technical Education Commission Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 93 | en |
-| 2854 | The Natural Gas (Well-head Price) Regulations, 2009 | regulation |  | 2009 | current | 2009-04-08 |  | 33 | en |
-| 2855 | The Pakistan Electronic Media Regulatory Authority Rules, 2009 | rules |  | 2009 | current | 2009-12-12 |  | 153 | en |
-| 2856 | The Pakistan Institute of Development Economics Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 345 | en |
-| 2857 | The Pakistan Onshore Petroleum (Exploration and Production) Rules, 2009 | rules |  | 2009 | current |  |  | 477 | en |
-| 2858 | The Prevention of Electronic Crimes Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 179 | en |
-| 2859 | The Protection from Spam, Unsolicited, Fraudulent and Obnoxious Communication Regulations, 2009 | regulation |  | 2009 | current |  |  | 70 | en |
-| 2860 | The Public Defender and Legal Aid Office Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 91 | en |
-| 2861 | The Recognition and Enforcement (Arbitration Agreement and Foreign Arbitral Awards) Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 63 | en |
-| 2862 | The Sacked Employees (Reinstatement) Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 24 | en |
-| 2863 | The Salary of Judges of Superior Courts Order, 2009 | order |  | 2009 | current |  |  | 8 | en |
-| 2864 | The Telecom Consumers Protection Regulations, 2009 | regulation |  | 2009 | current | 2009-03-31 |  | 122 | en |
-| 2865 | The Trade Development Authority of Pakistan Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 246 | en |
-| 2866 | The Transplantation of Human Organs and Tissues Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 83 | en |
-| 2867 | Trade Organizations Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 189 | en |
-| 2868 | Alternative Energy Development Board Act, 2010 | act | XIV | 2010 | not_current from 2012-03-02 | 2010-05-25 | 2010-05-25 | 125 | en |
-| 2869 | Anti-Money Laundering Act, 2010 | act | VII | 2010 | current | 2010-03-27 | 2010-03-27 | 545 | en |
-| 2870 | Benazir Income Support Programme Act, 2010 | act | XVIII | 2010 | current | 2010-08-18 |  | 117 | en |
-| 2871 | Civil Servants (Promotion to the Post of Secretary, BS-22 and Equivalent) Rules, 2010 | rules |  | 2010 | current |  |  | 33 | en |
-| 2872 | Competition Act, 2010 | act |  | 2010 | current |  |  | 382 | en |
-| 2873 | Degree Awarding Status to Dawood College of Engineering and Technology, Karachi Act, 2010 | act | XXIII | 2010 | current | 2010-12-11 |  | 407 | en |
-| 2874 | Finance Act, 2010 | act |  | 2010 | current |  |  | 473 | en |
-| 2875 | Institute of Space Technology Act, 2010 | act | XI | 2010 | current | 2010-04-23 |  | 395 | en |
-| 2876 | Islamabad High Court Act, 2010 | act | XVII | 2010 | current | 2010-08-02 | 2010-08-02 | 40 | en |
-| 2877 | National Command Authority Act, 2010 | act | V | 2010 | current | 2010-03-11 |  | 109 | en |
-| 2878 | National Disaster Management Act, 2010 | act | XXIV | 2010 | current | 2010-12-11 |  | 274 | en |
-| 2879 | Pakistan Institute of Development Economics Act, 2010 | act | VIII | 2010 | current | 2010-04-17 | 2010-04-17 | 401 | en |
-| 2880 | Protection Against Harassment of Women at the Work Place Act, 2010 | act | IV | 2010 | current | 2010-03-06 | 2010-03-06 | 118 | en |
-| 2881 | Removal from Service (Special Powers) (Repeal) Act, 2010 | act | ILL | 2010 | current | 2010-03-05 | 2010-03-05 | 6 | en |
-| 2882 | Sacked Employees (Re-instatement) Act, 2010 | act | XXII | 2010 | current | 2010-12-08 | 2010-12-08 | 114 | en |
-| 2883 | The Alternative Energy Development Board Act, 2010 | act | XIV | 2010 | not_current from 2012-03-02 (as made; served via its consolidated text) | 2010-05-21 | 2010-05-21 | 110 | en |
-| 2884 | The Appellate Tribunal Inland Revenue Rules, 2010 | rules |  | 2010 | current | 2010-10-08 |  | 208 | en |
-| 2885 | The Arbitration (International Investment Disputes) Ordinance, 2010 | ordinance |  | 2010 | not_current from 2011-08-28 |  |  | 152 | en |
-| 2886 | The Competition Ordinance, 2010 | ordinance |  | 2010 | not_current from 2011-08-28 |  |  | 306 | en |
-| 2887 | The Defence Housing Authority Islamabad Ordinance, 2010 | ordinance |  | 2010 | not_current from 2011-08-28 |  |  | 88 | en |
-| 2888 | The Distribution of Revenues and Grants-in-Aid Order, 2010 | order |  | 2010 | current |  |  | 35 | en |
-| 2889 | The Exit from Pakistan (Control) Rules, 2010 | rules |  | 2010 | current | 2010-04-09 |  | 21 | en |
-| 2890 | The GPRS/EDGE Service Quality of Service Standards Regulations, 2010 | regulation |  | 2010 | current | 2010-12-02 |  | 65 | en |
-| 2891 | The Islamabad Fire Prevention and Life Safety Regulations, 2010 | regulation |  | 2010 | current |  |  | 50 | en |
-| 2892 | The Monitoring and Reconciliation of Telephony Traffic Regulations, 2010 | regulation |  | 2010 | current |  |  | 44 | en |
-| 2893 | The Pakistan Electronic Media Regulatory Authority (Councils of Complaints) Rules, 2010 | rules |  | 2010 | current | 2010-11-04 |  | 49 | en |
-| 2894 | The Recognition and Enforcement (Arbitration Agreements and Foreign Arbitral Awards) Ordinance, 2010 | ordinance |  | 2010 | not_current from 2011-08-28 |  |  | 60 | en |
-| 2895 | The Sacked Employees (Reinstatement) Ordinance, 2010 | ordinance |  | 2010 | not_current from 2011-08-28 |  |  | 29 | en |
-| 2896 | The Salary of Judges of Superior Courts Order, 2010 | order |  | 2010 | current |  |  | 4 | en |
-| 2897 | The Subscribers Antecedents Verification Regulations, 2010 | regulation |  | 2010 | current | 2010-12-24 |  | 73 | en |
-| 2898 | Transplantation of Human Organs and Tissues Act, 2010 | act | VI | 2010 | current | 2010-03-17 | 2010-03-17 | 101 | en |
-| 2899 | Arbitration (International Investment Disputes) Act, 2011 | act | IX | 2011 | current | 2011-04-30 |  | 249 | en |
-| 2900 | Earthquake Reconstruction and Rehabilitation Authority Act, 2011 | act | V | 2011 | current | 2011-03-12 |  | 111 | en |
-| 2901 | Engr. Shaukat Ullah Granted Four Days Ex-Pakistan Leave | act |  | 2011 | current |  |  | 1 | en |
-| 2902 | General Statistics (Reorganization) Act, 2011 | act | XIV | 2011 | current | 2011-05-28 | 2011-05-28 | 283 | en |
-| 2903 | Industrial Development Bank of Pakistan (Reorganization and Conversion) Act, 2011 | act | XII | 2011 | current | 2011-05-14 | 2011-05-14 | 43 | en |
-| 2904 | Islamabad Capital Territory Civil and Sessions Courts Ministerial Establishment Service Rules, 2011 | rules |  | 2011 | current | 2011-05-14 |  | 114 | en |
-| 2905 | National Defence University Act, 2011 | act | XIII | 2011 | current | 2011-05-14 |  | 372 | en |
-| 2906 | National Vocational and Technical Training Commission Act, 2011 | act | XV | 2011 | current | 2011-06-25 | 2011-02-28 | 107 | en |
-| 2907 | Pakistan Institute of Fashion and Design Act, 2011 | act | X | 2011 | current | 2011-05-29 | 2011-05-29 | 376 | en |
-| 2908 | Recognition and Enforcement (Arbitration Agreement and Foreign Arbitral) Act, 2011 | act | XVII | 2011 | current | 2011-07-15 | 2011-07-15 | 72 | en |
-| 2909 | The Career Structure for Health Personnel Scheme Ordinance, 2011 | ordinance |  | 2011 | not_current from 2012-08-27 |  |  | 52 | en |
-| 2910 | The Cellular Mobile Network Quality of Service (QoS) Regulations, 2011 | regulation |  | 2011 | current | 2011-04-14 |  | 64 | en |
-| 2911 | The Finance Act, 2011 | act | XVI | 2011 | current | 2011-06-29 |  | 232 | en |
-| 2912 | The Frequency Allocation Board (Release of Funds) Rules, 2011 | rules |  | 2011 | current |  |  | 18 | en |
-| 2913 | The Gas Infrastructure Development Cess Act, 2011 | act |  | 2011 | not_current from 2015-05-21 | 2011-12-13 |  | 20 | en |
-| 2914 | The Industrial Relation Ordinance, 2011 | ordinance |  | 2011 | not_current from 2012-08-27 |  |  | 508 | en |
-| 2915 | The Islamabad Capital Territory (Consumers Protection) Rules, 2011 | rules |  | 2011 | current | 2011-10-12 |  | 103 | en |
-| 2916 | The Islamabad High Court Establishment (Appointment and Conditions of Service) Rules, 2011 | rules |  | 2011 | current |  |  | 182 | en |
-| 2917 | The Islamabad Judicial Service Rules, 2011 | rules |  | 2011 | current |  |  | 232 | en |
-| 2918 | The Pakistan Electronic Media Regulatory Authority (Distribution Service Operations) Regulations, 2011 | regulation |  | 2011 | current |  |  | 176 | en |
-| 2919 | The Salary Of Judges of Superior Courts Order, 2011 | order |  | 2011 | current |  |  | 5 | en |
-| 2920 | The Securities (Leveraged Markets and Pledging) Rules, 2011 | rules |  | 2011 | current | 2011-02-18 |  | 308 | en |
-| 2921 | Carriage by Air Act, 2012 | act | IV | 2012 | current | 2012-02-06 | 2012-02-06 | 647 | en |
-| 2922 | Drug Regulatory Authority of Pakistan Act, 2012 | act |  | 2012 | current |  |  | 375 | en |
-| 2923 | Industrial Relations Act, 2012 | act |  | 2012 | current |  |  | 569 | en |
-| 2924 | Intellectual Property Organization of Pakistan Act, 2012 | act | XXII | 2012 | current | 2012-12-06 |  | 186 | en |
-| 2925 | National Commission for Human Rights Act, 2012 | act | XVI | 2012 | current | 2012-05-30 | 2012-05-30 | 166 | en |
-| 2926 | National Commission on the Status of Women Act, 2012 | act | VIII | 2012 | current | 2012-03-08 | 2012-03-08 | 127 | en |
-| 2927 | NFC Institute of Engineering and Technology Multan Act, 2012 | act | XIII | 2012 | current | 2012-05-30 | 2012-05-30 | 411 | en |
-| 2928 | Pakistan Trade Control of Wild Fauna and Flora Act, 2012 | act | XIV | 2012 | current |  |  | 85 | en |
-| 2929 | Private Power and Infrastructure Board Act, 2012 | act | VI | 2012 | current | 2012-03-02 | 2012-03-02 | 201 | en |
-| 2930 | Right to Free and Compulsory Education Act, 2012 | act | XXIV | 2012 | current |  |  | 157 | en |
-| 2931 | Shifa Tameer-e-Millat University Act, 2012 | act | VII | 2012 | current | 2012-03-06 | 2012-03-06 | 372 | en |
-| 2932 | Special Economic Zones Act, 2012 | act | XX | 2012 | current | 2012-08-12 |  | 279 | en |
-| 2933 | Stock Exchanges (Corporatisation, Demutualization and Integration) Act, 2012 | act | XV | 2012 | current | 2012-05-07 | 2012-05-07 | 199 | en |
-| 2934 | The Contempt of Court Act, 2012 | act |  | 2012 | current | 2012-07-11 | 2012-07-11 | 45 | en |
-| 2935 | The Customs Reward Rules, 2012 | rules |  | 2012 | current | 2012-11-26 |  | 44 | en |
-| 2936 | The Drug Regulatory Agency of Pakistan Ordinance, 2012 | ordinance |  | 2012 | not_current from 2012-01-01 |  |  | 238 | en |
-| 2937 | The Drug Regulatory Authority of Pakistan Act, 2012 | act | XXI | 2012 | current (as made; served via its consolidated text) | 2012-11-12 |  | 353 | en |
-| 2938 | The Finance Act, 2012 | act | XVII | 2012 | current | 2012-06-26 |  | 4,452 | en |
-| 2939 | The Indonesia-Pakistan Preferential Trade Agreement Rules of Origin, 2012 | rules |  | 2012 | current |  |  | 118 | en |
-| 2940 | The Mobile Virtual Network Operation Regulations, 2012 | regulation |  | 2012 | current | 2012-01-26 |  | 79 | en |
-| 2941 | The National Electric Power Regulatory Authority (Procedure for Filing Appeal Before the Authority) Regulations, 2012 | regulation |  | 2012 | current | 2012-10-09 |  | 81 | en |
-| 2942 | The OGRA Natural Gas (Regulated Third Party Access) Rules, 2012 | rules |  | 2012 | current | 2012-04-05 |  | 169 | en |
-| 2943 | The Pakistan Electronic Media Regulatory Authority (Radio Broadcast Station Operations) Regulations, 2012 as Amended in 2019 | regulation |  | 2012 | current |  |  | 103 | en |
-| 2944 | The Pakistan Electronic Media Regulatory Authority (Radio Broadcast Station Operations) Regulations, 2012, as Amended Up to 2022 | regulation |  | 2012 | current |  |  | 7 | en |
-| 2945 | The Pakistan Electronic Media Regulatory Authority (Television Broadcast Station Operations) Regulations, 2012, as Amended Up to 2022 | regulation |  | 2012 | current |  |  | 7 | en |
-| 2946 | The Pakistan Telecommunication Employees Trust Fund (Pension) Rules, 2012 | rules |  | 2012 | current |  |  | 58 | en |
-| 2947 | The Services of Pakistan (Redressal of Under Representation) Ordinance, 2012 | ordinance | VII | 2012 | not_current from 2013-08-28 |  |  | 18 | en |
-| 2948 | The Takaful Rules, 2012 | rules |  | 2012 | current | 2012-01-13 |  | 260 | en |
-| 2949 | The Telecommunication and Terminal Equipment Installer Regulations, 2012 | regulation |  | 2012 | current | 2012-04-12 |  | 59 | en |
-| 2950 | The Transplantation of Human Organs and Tissues Rules, 2012 | rules |  | 2012 | current |  |  | 179 | en |
-| 2951 | The Validation Ordinance, 2012 | ordinance |  | 2012 | not_current from 2013-08-28 |  |  | 5 | en |
-| 2952 | Abolition of the Discretionary Quotas in Housing Schemes Act, 2013 | act | XXI | 2013 | current | 2013-05-02 | 2013-05-02 | 10 | en |
-| 2953 | Dar-ul-Madina International University Islamabad Act, 2013 | act | V | 2013 | current | 2013-03-01 | 2013-03-01 | 366 | en |
-| 2954 | Defence Housing Authority Islamabad Act, 2013 | act | XII | 2013 | current | 2013-03-19 |  | 120 | en |
-| 2955 | Federal Ombudsmen Institutional Reforms Act, 2013 | act | XIV | 2013 | current | 2013-03-20 | 2013-03-20 | 53 | en |
-| 2956 | Global Climate-Change Impact Studies Centre Act, 2013 | act | XVII | 2013 | current | 2013-03-22 | 2013-03-22 | 111 | en |
-| 2957 | Investigation for Fair Trial Act, 2013 | act | I | 2013 | current | 2013-02-20 | 2013-02-20 | 151 | en |
-| 2958 | Islamabad Capital Territory Private Educational Institutions (Registration and Regulation) Act, 2013 | act | XI | 2013 | current | 2013-03-16 | 2013-03-16 | 79 | en |
-| 2959 | My University Islamabad Act, 2013 | act | VII | 2013 | current | 2013-03-14 | 2013-03-14 | 330 | en |
-| 2960 | National Counter Terrorism Authority Act, 2013 | act | XIX | 2013 | current |  |  | 117 | en |
-| 2961 | Pakistan Academy of Letters’ Act, 2013 | act | IV | 2013 | current | 2013-02-22 | 2013-02-22 | 113 | en |
-| 2962 | Shaheed Zulfiqar Ali Bhutto Medical University, Islamabad, Act, 2013 | act | XV | 2013 | current | 2013-03-20 | 2013-03-20 | 463 | en |
-| 2963 | South Asian Strategic Stability Institute University Islamabad Act, 2013 | act | VI | 2013 | current | 2013-03-11 | 2013-03-11 | 350 | en |
-| 2964 | The Competition (Leniency) Regulations, 2013 | regulation |  | 2013 | current | 2013-11-06 |  | 40 | en |
-| 2965 | The Federal Ombudsman Institutional Reforms Ordinance, 2013 | ordinance | I | 2013 | not_current from 2014-08-28 |  |  | 43 | en |
-| 2966 | The Finance Act, 2013 | act | XXII | 2013 | current | 2013-06-29 |  | 475 | en |
-| 2967 | The Islamabad Capital Territory Drugs Rules, 2013 | rules |  | 2013 | current | 2013-12-04 | 2013-12-04 | 355 | en |
-| 2968 | The Islamabad Capital Territory, Quality Control Board Regulations, 2013 | regulation |  | 2013 | current | 2013-12-04 |  | 34 | en |
-| 2969 | The Pakistan Onshore Petroleum (Exploration and Production) Rules, 2013 | rules |  | 2013 | current |  |  | 553 | en |
-| 2970 | The Prohibition of Non-degradable Plastic Products (Manufacturing, Sale and Usage) Regulations, 2013 | regulation |  | 2013 | current | 2013-01-23 |  | 43 | en |
-| 2971 | The Protection Against Harassment of Women at the Workplace (Filing and Disposal of Complaints) Rules, 2013 | rules | XIV | 2013 | current | 2013-10-31 |  | 61 | en |
-| 2972 | The Protection of Pakistan Ordinance, 2013 | ordinance |  | 2013 | not_current from 2014-06-06 | 2013-10-09 |  | 78 | en |
-| 2973 | The Salary of Judges of Superior Courts Order, 2013 | order | 6 | 2013 | current | 2013-10-07 |  | 7 | en |
-| 2974 | The Special Economic Zones Rules, 2013 | rules |  | 2013 | current |  |  | 568 | en |
-| 2975 | The Surveying and Mapping Ordinance, 2013 | ordinance |  | 2013 | not_current from 2014-08-28 |  |  | 115 | en |
-| 2976 | The Trade Organizations Rules, 2013 | rules | II | 2013 | current | 2013-03-26 |  | 392 | en |
-| 2977 | Trade Development Authority of Pakistan Act, 2013 | act | III | 2013 | current | 2013-02-22 | 2013-02-22 | 268 | en |
-| 2978 | Trade Organizations Act, 2013 | act | II | 2013 | current | 2013-02-20 | 2013-02-20 | 201 | en |
-| 2979 | Federal Court (Repeal) Act, 2014 | act | II | 2014 | current | 2014-06-10 | 2014-06-10 | 4 | en |
-| 2980 | Gas (Theft Control and Recovery) Ordinance, 2014 | ordinance |  | 2014 | not_current from 2015-08-28 |  |  | 122 | en |
-| 2981 | Protection of Pakistan Act, 2014 | act | X | 2014 | current | 2014-07-14 | 2014-07-14 | 133 | en |
-| 2982 | Surveying and Mapping Act, 2014 | act | I | 2014 | current | 2014-05-12 | 2014-05-12 | 138 | en |
-| 2983 | The Broadband Quality of Service Regulations, 2014 | regulation |  | 2014 | current |  |  | 69 | en |
-| 2984 | The Competition (Exemption) Regulations, 2014 | regulation |  | 2014 | current | 2014-06-02 |  | 111 | en |
-| 2985 | The Competition (Reward Payment to Informants) Regulations, 2014 | regulation |  | 2014 | current |  |  | 29 | en |
-| 2986 | The Finance Act, 2014 | act | IX | 2014 | current | 2014-06-25 |  | 1,120 | en |
-| 2987 | The Gas Infrastructure Development Cess Ordinance, 2014 | ordinance | VI | 2014 | not_current from 2015-08-28 |  |  | 37 | en |
-| 2988 | The Islamabad Capital Territory (Seizure and Disposal of Motor Vehicles) Rules, 2014 | rules |  | 2014 | current | 2014-04-10 |  | 32 | en |
-| 2989 | The Islamabad Capital Territory Cooperative Societies (Managing Committees Election) Rules, 2014 | rules |  | 2014 | current | 2014-02-04 |  | 25 | en |
-| 2990 | The Islamabad Capital Territory Notaries Rules, 2014 | rules |  | 2014 | current | 2014-01-08 |  | 137 | en |
-| 2991 | The Islamabad High Court, Member Inspection Team (MIT) Powers, Duties and Functions Rules, 2014 | rules |  | 2014 | current | 2014-08-12 |  | 26 | en |
-| 2992 | The National Electric Power Regulatory Authority Competitive Bidding Tariff (Approval Procedure) Regulations, 2014 | regulation |  | 2014 | current |  |  | 25 | en |
-| 2993 | The Pakistan Telecommunication Authority Employees Service (Amendment) Regulations, 2014 | regulation |  | 2014 | current |  |  | 9 | en |
-| 2994 | The PEMRA (Eligibility Criteria and Bidding Procedure for Satellite TV Licensing) Regulations 2014 as Amended in 2019 | regulation |  | 2014 | current |  |  | 99 | en |
-| 2995 | The TDAP Service Rules, 2014 | rules |  | 2014 | current |  |  | 447 | en |
-| 2996 | The Trade Development Authority of Pakistan, Financial Rules, 2014 | rules |  | 2014 | current |  |  | 183 | en |
-| 2997 | Anti-Dumping Duties Act, 2015 | act | XIV | 2015 | current | 2015-09-08 | 2015-09-08 | 435 | en |
-| 2998 | Capital University of Science and Technology Act, 2015 | act | XVI | 2015 | current | 2015-09-22 | 2015-09-22 | 390 | en |
-| 2999 | Countervailing Duties Act, 2015 | act | XIII | 2015 | current | 2015-09-08 | 2015-09-08 | 416 | en |
-| 3000 | Credit Bureaus Act, 2015 | act | XI | 2015 | current | 2015-08-24 |  | 191 | en |
-| 3001 | Draft-The Islamabad Capital Territory Local Government (Conduct of Elections) Rules, 2015 | rules |  | 2015 | current |  |  | 61 | en |
-| 3002 | Gas Infrastructure Development Cess Act, 2015 | act | IV | 2015 | current | 2015-05-21 | 2015-05-21 | 53 | en |
-| 3003 | General Elections 2013 Inquiry Commission Ordinance, 2015 | ordinance | VII | 2015 | not_current from 2016-08-27 |  |  | 57 | en |
-| 3004 | Islamabad Capital Territory Local Government Act, 2015 | act |  | 2015 | current |  |  | 1,175 | en |
-| 3005 | National Electric Power Regulatory Authority (Complaint Handling and Dispute Resolution Procedure) Rules, 2015 | rules |  | 2015 | current | 2015-09-16 |  | 54 | en |
-| 3006 | National Tariff Commission Act, 2015 | act | XII | 2015 | current | 2015-09-05 | 2015-09-05 | 119 | en |
-| 3007 | National University of Medical Sciences Act, 2015 | act | XVII | 2015 | current | 2015-10-29 | 2015-10-29 | 383 | en |
-| 3008 | Securities Act, 2015 | act |  | 2015 | current |  |  | 1,601 | en |
-| 3009 | The Advocate-General (Terms and Conditions of Service) Order, 2015 | order |  | 2015 | current | 2015-01-09 |  | 18 | en |
-| 3010 | The Anti-dumping Duties Ordinance, 2015 | ordinance |  | 2015 | not_current from 2016-08-27 |  |  | 397 | en |
-| 3011 | The Bankers to an Issue of Securities Rules, 2015 Draft | rules | III | 2015 | current |  |  | 149 | en |
-| 3012 | The Book Building Regulations, 2015 | regulation |  | 2015 | current |  |  | 270 | en |
-| 3013 | The Competition Appellate Tribunal Rules, 2015 | rules |  | 2015 | current | 2015-07-31 |  | 222 | en |
-| 3014 | The Countervailing Duties Ordinance, 2015 | ordinance |  | 2015 | not_current from 2016-08-27 |  |  | 392 | en |
-| 3015 | The Finance Act, 2015 | act | V | 2015 | current | 2015-06-29 |  | 1,662 | en |
-| 3016 | The National Electric Power Regulatory Authority (Alternative & Renewable Energy) Distributed Generation and Net Metering Regulations, 2015 | regulation |  | 2015 | current |  |  | 129 | en |
-| 3017 | The National Electric Power Regulatory Authority (Interconnection for Renewable Generation Facilities) Regulation, 2015 | regulation |  | 2015 | current |  |  | 37 | en |
-| 3018 | The National Electric Power Regulatory Authority (Market Operator Registration, Standards and Procedure) Rules, 2015 | rules |  | 2015 | current | 2015-05-28 |  | 116 | en |
-| 3019 | The National Tariff Commission Ordinance, 2015 | ordinance |  | 2015 | not_current from 2016-08-27 |  |  | 116 | en |
-| 3020 | The NEPRA (Supply of Electric Power) Regulations, 2015 | regulation |  | 2015 | current | 2015-11-13 |  | 88 | en |
-| 3021 | The Pakistan International Airlines Corporation Conversion Ordinance, 2015 | ordinance |  | 2015 | not_current from 2016-08-27 |  |  | 40 | en |
-| 3022 | The Publications of Laws of Pakistan (Regulation) Ordinance, 2015 | ordinance |  | 2015 | not_current from 2016-08-27 |  |  | 88 | en |
-| 3023 | The Reporting and Disclosure (of Shareholding by Directors, Executive Officers and Substantial Shareholders in Listed Companies) Regulations, 2015 | regulation | III | 2015 | current |  |  | 86 | en |
-| 3024 | The Research Analyst Regulations, 2015 | regulation |  | 2015 | current |  |  | 173 | en |
-| 3025 | The Salary of Judges of Superior Courts Order, 2015 | order |  | 2015 | current |  |  | 4 | en |
-| 3026 | The Salary of Judges of the High Court Order, 2015 | order |  | 2015 | current |  |  | 3 | en |
-| 3027 | The Salary of Judges of the Supreme Court Order, 2015 | order |  | 2015 | current |  |  | 4 | en |
-| 3028 | The Senate (Election of Members for Federally Administered Tribal Areas)(Repeal) Order, 2015 | order | 5 | 2015 | current | 2015-03-13 |  | 7 | en |
-| 3029 | The Subscribers Antecedents Verification Regulations, 2015 | regulation |  | 2015 | current |  |  | 96 | en |
-| 3030 | The Underwriters Rules, 2015 | rules |  | 2015 | current | 2015-04-02 |  | 155 | en |
-| 3031 | Civil Servants (Service in International Organizations) Rules, 2016 | rules |  | 2016 | current |  |  | 59 | en |
-| 3032 | Corporate Restructuring Companies Act, 2016 | act | XXXII | 2016 | current | 2016-06-28 |  | 152 | en |
-| 3033 | Deposit Protection Corporation Act, 2016 | act | XXXVII | 2016 | current | 2016-08-12 | 2016-08-12 | 230 | en |
-| 3034 | Draft- The Valuers Registration and Governance Regulations, 2016 | regulation |  | 2016 | current |  |  | 301 | en |
-| 3035 | Equity Participation Fund (Repeal) Act, 2016 | act | XXI | 2016 | current | 2016-05-09 | 2016-05-09 | 4 | en |
-| 3036 | Financial Institutions (Secured Transactions) Act, 2016 | act | XXXI | 2016 | current | 2016-06-28 |  | 403 | en |
-| 3037 | Futures Market Act, 2016 | act | XIV | 2016 | current | 2016-04-09 |  | 1,161 | en |
-| 3038 | Gas (Theft Control and Recovery) Act. 2016 | act | XI | 2016 | current | 2016-03-23 | 2016-03-23 | 127 | en |
-| 3039 | Islamabad Subordinate Judiciary Service Tribunal Act, 2016 | act | V | 2016 | current | 2016-01-29 | 2016-01-29 | 35 | en |
-| 3040 | Members of the Election Commission (Salary, Allowances, Perks and Privileges) Act, 2016 | act | XLII | 2016 | current | 2016-08-19 |  | 9 | en |
-| 3041 | National Energy Efficiency and Conservation Act, 2016 | act | XXX | 2016 | current | 2016-06-28 | 2016-06-28 | 230 | en |
-| 3042 | Pakistan Halal Authority Act, 2016 | act | VIII | 2016 | current | 2016-02-27 |  | 354 | en |
-| 3043 | Pakistan Health Research Council Act, 2016) | act | XII | 2016 | not_current from 2021-07-29 | 2016-03-22 | 2016-03-22 | 122 | en |
-| 3044 | Pakistan International Airlines Corporation (Conversion) Act, 2016 | act | XV | 2016 | not_current from 2026-06-12 | 2016-04-15 | 2016-04-15 | 52 | en |
-| 3045 | Plant Breeders´ Rights Act, 2016 | act | L | 2016 | current | 2016-12-07 |  | 252 | en |
-| 3046 | Prevention of Electronic Crimes Act, 2016 | act |  | 2016 | current |  |  | 467 | en |
-| 3047 | Prudential Regulations for Consumer Financing | regulation |  | 2016 | current |  |  | 100 | en |
-| 3048 | Publication of Laws of Pakistan Act, 2016 | act | XIII | 2016 | current | 2016-03-28 | 2016-03-28 | 91 | en |
-| 3049 | S. R. O. 729(I)-2016 - The Credit Rating Companies Regulations, 2016 | regulation |  | 2016 | current | 2016-08-05 |  | 539 | en |
-| 3050 | The Advisers and Consultants to the Issue of Securities Rules, 2016 | rules |  | 2016 | current |  |  | 238 | en |
-| 3051 | The Central Depositories (Licensing and Operations) Regulations, 2016 | regulation |  | 2016 | current | 2016-02-15 |  | 265 | en |
-| 3052 | The Clearing Houses (Licensing and Operations) Regulations, 2016 | regulation | XIV | 2016 | current | 2016-08-09 |  | 367 | en |
-| 3053 | The Companies (Buy-Back of Shares) Regulations, 2016 | regulation |  | 2016 | current |  |  | 365 | en |
-| 3054 | The Companies (E-Voting) Regulations, 2016 | regulation |  | 2016 | current | 2016-01-22 |  | 64 | en |
-| 3055 | The Companies Ordinance, 2016 | ordinance |  | 2016 | not_current from 2017-08-28 |  |  | 3,766 | en |
-| 3056 | The Competition (Merger Control) Regulations, 2016 | regulation |  | 2016 | current |  |  | 230 | en |
-| 3057 | The Competition Commission (Duties and Responsibilities of Registrar) Regulations, 2016 | regulation |  | 2016 | current | 2016-12-25 |  | 45 | en |
-| 3058 | The Credit Bureaus Regulations, 2016 | regulation |  | 2016 | current |  |  | 86 | en |
-| 3059 | The Credit Bureaus Rules, 2016 | rules |  | 2016 | current |  |  | 41 | en |
-| 3060 | The Finance Act, 2016 | act | XXIX | 2016 | current | 2016-06-24 |  | 1,355 | en |
-| 3061 | The Inland Revenue Reward Rules, 2016 | rules |  | 2016 | current | 2016-05-05 |  | 51 | en |
-| 3062 | The Licensed Persons (Obligation under Voluntary Winding-up) Regulations, 2016 | regulation |  | 2016 | current | 2016-04-06 |  | 49 | en |
-| 3063 | The National Electric Power Regulatory Authority (Wheeling of Electric Power) Regulations, 2016 | regulation |  | 2016 | current | 2016-06-13 |  | 86 | en |
-| 3064 | The Pakistan Health Research Council Act, 2016 | act | XII | 2016 | not_current from 2021-07-29 (as made; served via its consolidated text) | 2016-03-22 | 2016-03-22 | 109 | en |
-| 3065 | The Pakistan Oil (Refining, Blending, Transportation, Storage and Marketing) Rules, 2016 | rules |  | 2016 | current | 2016-01-22 |  | 619 | en |
-| 3066 | The PEMRA (Landing Rights Permission) Regulations, 2016 as Amended Upto 2021 | regulation |  | 2016 | current |  |  | 5 | en |
-| 3067 | The Regulations for Technical Implementation of Mobile Banking, 2016 | regulation |  | 2016 | current | 2016-03-08 |  | 105 | en |
-| 3068 | The Salary of Judges of the Supreme Court Order, 2016 | order |  | 2016 | current |  |  | 3 | en |
-| 3069 | The Salary of the Judges of the High Court Order, 2016 | order | 2 | 2016 | current |  |  | 4 | en |
-| 3070 | The Securities Brokers (Licensing and Operations) Regulations, 2016 | regulation |  | 2016 | current | 2016-06-24 |  | 584 | en |
-| 3071 | The Securities Exchanges (Licensing and Operations) Regulations, 2016 | regulation |  | 2016 | current | 2016-10-27 |  | 387 | en |
-| 3072 | The State Life Insurance Corporation (Re-Organization and Conversion) Ordinance, 2016 | ordinance |  | 2016 | not_current from 2017-08-28 |  |  | 52 | en |
-| 3073 | The Telecommunication Consumer Protection (Amendment) Regulations, 2016 | regulation |  | 2016 | current | 2016-01-29 |  | 32 | en |
-| 3074 | Alternative Dispute Resolution Act, 2017 | act | XX | 2017 | current | 2017-05-30 | 2017-05-30 | 115 | en |
-| 3075 | Benami Transactions (Prohibition) Act, 2017 | act | V | 2017 | current | 2017-02-14 | 2017-02-14 | 273 | en |
-| 3076 | Companies Act, 2017 | act |  | 2017 | current |  |  | 4,057 | en |
-| 3077 | Compulsory Teaching of the Holy Quran Act, 2017 | act | XXX | 2017 | current |  |  | 17 | en |
-| 3078 | Costs of Litigation Act, 2017 | act | XVII | 2017 | current | 2017-05-23 |  | 24 | en |
-| 3079 | Draft- The Futures Exchanges (Licensing and Operations) Regulations, 2017 | regulation |  | 2017 | current |  |  | 425 | en |
-| 3080 | Draft- The Professional Clearing Members (Licensing and Operations) Regulations, 2017 | regulation | XIX | 2017 | current |  |  | 456 | en |
-| 3081 | Draft- The Securities Manager (Licensing and Operations) Regulations, 2017 | regulation | XIX | 2017 | current |  |  | 496 | en |
-| 3082 | Draft- The Whistleblowing Regulations, 2017 | regulation |  | 2017 | current |  |  | 101 | en |
-| 3083 | Elections Act, 2017 | act |  | 2017 | current |  |  | 1,421 | en |
-| 3084 | Hindu Marriage Act, 2017 | act | VII | 2017 | current | 2017-03-17 | 2017-03-17 | 94 | en |
-| 3085 | Housing Finance Prudential Regulations | regulation |  | 2017 | current |  |  | 42 | en |
-| 3086 | Limited Liability Partnership Act, 2017 | act |  | 2017 | current |  |  | 407 | en |
-| 3087 | National Commission on the Rights of Child Act, 2017 | act | XXXII | 2017 | current | 2017-09-26 | 2017-09-26 | 104 | en |
-| 3088 | National School of Public Policy Rules, 2017 | rules |  | 2017 | current |  |  | 294 | en |
-| 3089 | Pakistan Climate Change Act, 2017 | act | X | 2017 | current | 2017-03-29 | 2017-03-29 | 133 | en |
-| 3090 | Pakistan Commissions of Inquiry Act, 2017 | act | IX | 2017 | current | 2017-03-27 | 2017-03-27 | 69 | en |
-| 3091 | Pakistan Council for Science and Technology Act, 2017 | act | XIV | 2017 | current | 2017-04-26 | 2017-04-26 | 121 | en |
-| 3092 | Pakistan National Accreditation Council Act, 2017 | act | VI | 2017 | current | 2017-03-17 | 2017-03-17 | 126 | en |
-| 3093 | Public Interest Disclosures Act, 2017 | act | XXXVI | 2017 | current | 2017-11-02 | 2017-11-02 | 120 | en |
-| 3094 | Public Private Partnership Authority Act, 2017 | act | VIII | 2017 | current | 2017-03-31 | 2017-03-31 | 237 | en |
-| 3095 | Right of Access to Information Act, 2017 | act | XXXIV | 2017 | current |  |  | 191 | en |
-| 3096 | S. R. O. 1145(I)/2017 - The Companies (Distribution of Dividends) Regulations, 2017 | regulation | XIX | 2017 | current | 2017-11-06 |  | 80 | en |
-| 3097 | S. R. O. 704(I)/2017 - The Companies (Incorporation) Regulations, 2017 | regulation | XIX | 2017 | current | 2017-07-26 |  | 205 | en |
-| 3098 | S.R.O. 295 (I)-2017 - The Public Offering (Regulated Securities Activities Licensing) Regulations, 2017 | regulation |  | 2017 | current | 2017-05-02 |  | 184 | en |
-| 3099 | S.R.O. 296 (I)-2017 - The Public Offering Regulations, 2017 | regulation |  | 2017 | current | 2017-05-02 |  | 687 | en |
-| 3100 | S.R.O. 301 (I)-2017 - The Centralized Customer Protection Compensation Fund Regulations, 2017 | regulation |  | 2017 | current | 2017-04-28 |  | 37 | en |
-| 3101 | S.R.O. 306 (I)-2017 - The National Electric Power Regulatory Authority Competitive Bidding Tariff (Approval Procedure) Regulations, 2017 | regulation |  | 2017 | current | 2017-05-02 |  | 174 | en |
-| 3102 | S.R.O. 749 (I)-2017 - The Listed Companies (Substantial Acquisition of Voting Shares and Takeovers) Regulations, 2017 | regulation |  | 2017 | current | 2017-08-01 |  | 350 | en |
-| 3103 | Senate Secretariat Services Act, 2017 | act | XXII | 2017 | current |  |  | 113 | en |
-| 3104 | The Audit Oversight Board (Conduct of Business) Regulations, 2017 | regulation |  | 2017 | current |  |  | 128 | en |
-| 3105 | The Audit Oversight Board Financial and Investment Regulations, 2017 | regulation |  | 2017 | current |  |  | 46 | en |
-| 3106 | The Debt Securities Trustees Regulations, 2017 | regulation |  | 2017 | current | 2017-01-11 |  | 294 | en |
-| 3107 | The Election Rules, 2017 | rules |  | 2017 | current | 2017-11-05 |  | 1,035 | en |
-| 3108 | The Finance Act, 2017 | act | XXVII | 2017 | current | 2017-06-19 |  | 5,204 | en |
-| 3109 | The Futures Brokers (Licensing and Operations) Regulations, 2017 | regulation | XIX | 2017 | current |  |  | 609 | en |
-| 3110 | The Futures Exchanges (Licensing and Operations) Regulations, 2017 | regulation |  | 2017 | current | 2017-06-22 |  | 431 | en |
-| 3111 | The Insurance Accounting Regulations, 2017 | regulation |  | 2017 | current | 2017-02-09 |  | 124 | en |
-| 3112 | The Insurance Rules, 2017 | rules |  | 2017 | current | 2017-02-09 |  | 922 | en |
-| 3113 | The Medical Devices Rules, 2017 | rules |  | 2017 | current |  |  | 607 | en |
-| 3114 | The Mobile Device Identification, Registration and Blocking Regulations, 2017 | regulation |  | 2017 | current | 2017-08-24 |  | 98 | en |
-| 3115 | The National Electric Power Regulatory Authority (Import of Electric Power) Regulations, 2017 | regulation |  | 2017 | current | 2017-06-22 |  | 49 | en |
-| 3116 | The Premium Prize Bonds (Registered) Rules, 2017 | rules |  | 2017 | current |  |  | 62 | en |
-| 3117 | The Salary of Judges of the High Court Order, 2017 | order |  | 2017 | current | 2017-08-15 |  | 3 | en |
-| 3118 | The Salary of Judges of the Supreme Court Order, 2017 | order |  | 2017 | current |  |  | 3 | en |
-| 3119 | The Securities and Futures Advisers (Licensing and Operations) Regulations, 2017 | regulation |  | 2017 | current | 2017-04-21 |  | 364 | en |
-| 3120 | The Share Registrars and Ballotters Regulations, 2017 | regulation |  | 2017 | current | 2017-01-11 |  | 249 | en |
-| 3121 | The Type Approval Technical Standards Regulations, 2017 | regulation |  | 2017 | current | 2017-11-10 |  | 120 | en |
-| 3122 | Witness Protection, Security and Benefit Act, 2017 | act | XXI | 2017 | current | 2017-06-02 | 2017-06-02 | 99 | en |
-| 3123 | Apprenticeship Act, 2018 | act | I | 2018 | current |  |  | 102 | en |
-| 3124 | COMSATS University Islamabad Act, 2018 | act | XI | 2018 | current | 2018-04-24 |  | 425 | en |
-| 3125 | Corporate Rehabilitation Act, 2018 | act | IX | 2018 | current | 2018-03-13 | 2018-03-13 | 282 | en |
-| 3126 | Establishment of the Federal Bank for Cooperatives and Regulation of Cooperative Banking (Repeal) Act, 2018 (Act No_XXVI of 2018) | act | XXVI | 2018 | current | 2018-05-18 | 2018-05-18 | 4 | en |
-| 3127 | Foreign Assets (Declaration and Repatriation) Act, 2018 | act |  | 2018 | current | 2018-05-22 | 2018-05-22 | 82 | en |
-| 3128 | Health Services Academy (Restructuring) Act, 2018 | act | XXIV | 2018 | current | 2018-05-18 | 2018-05-18 | 420 | en |
-| 3129 | House Building Finance Corporation (Repeal) Act, 2018 (Act No_XXV of 2018) | act | XXV | 2018 | current | 2018-05-18 | 2018-05-18 | 4 | en |
-| 3130 | Institute For Art and Culture Act, 2018 | act | XXXI | 2018 | current | 2018-05-22 |  | 398 | en |
-| 3131 | Institute Of Science And Technology Bahawalpur Act, 2018 | act | XXIX | 2018 | current | 2018-05-18 |  | 454 | en |
-| 3132 | Islamabad Capital Territory Child Protection Act, 2018 | act | XXI | 2018 | current |  |  | 125 | en |
-| 3133 | Islamabad Healthcare Regulation Act, 2018 | act | XXIII | 2018 | current | 2018-05-18 | 2018-05-18 | 302 | en |
-| 3134 | Juvenile Justice System Act, 2018 | act | XXII | 2018 | current | 2018-05-18 | 2018-05-18 | 149 | en |
-| 3135 | Marine Insurance Act, 2018 | act |  | 2018 | current |  |  | 380 | en |
-| 3136 | National Assembly Secretariat Employees Act, 2018 | act | VII | 2018 | current | 2018-02-27 | 2018-02-27 | 89 | en |
-| 3137 | National Civic Education Commission Act, 2018 | act | XIV | 2018 | current | 2018-03-14 | 2018-03-14 | 53 | en |
-| 3138 | National Skills University Islamabad Act, 2018 | act | VIII | 2018 | current | 2018-03-14 | 2018-03-14 | 483 | en |
-| 3139 | National University of Technology Act, 2018 | act | VI | 2018 | current | 2018-02-22 | 2018-02-22 | 350 | en |
-| 3140 | No. 2-6-2018-Min.I - Appointment of Mr. Muhammad Hammad Azhar as Federal Minister for Revenue Division | act |  | 2018 | current |  |  | 3 | en |
-| 3141 | Prevention Of Smuggling Of Migrants Act, 2018 | act | XXVIII | 2018 | current | 2018-05-18 | 2018-05-18 | 46 | en |
-| 3142 | Prevention of Trafficking In Persons Act, 2018 | act | XXXIV | 2018 | current | 2018-05-30 | 2018-05-30 | 71 | en |
-| 3143 | S.R.O. 254 (I)-2018 - Companies (Postal Ballot) Regulations, 2018 | regulation |  | 2018 | current | 2018-02-22 |  | 62 | en |
-| 3144 | S.R.O. 558 (I)-2018 - The Auditors (Reporting Obligations) Regulations, 2018 | regulation |  | 2018 | current | 2018-04-26 |  | 59 | en |
-| 3145 | S.R.O. 696 (I)-2018 - The “Credit and Suretyship (Conduct of Business) Rules, 2018 | rules |  | 2018 | current | 2018-06-01 | 2018-06-01 | 44 | en |
-| 3146 | S.R.O. 76 (I)-2018 - The Companies (Registration Offices) Regulations, 2018 | regulation |  | 2018 | current | 2018-01-25 |  | 173 | en |
-| 3147 | Sir Syed-CASE (Center for Advanced Studies in Engineering) Institute of Technology, Islamabad, Act, 2018 | act | XXXII | 2018 | current |  |  | 354 | en |
-| 3148 | Supreme Court and High Court (Extension of Jurisdiction to Federally Administered Tribal Areas) Act, 2018 | act | X | 2018 | current | 2018-04-17 |  | 4 | en |
-| 3149 | The Associations with Charitable and Not for Profit Objects Regulations, 2018 | regulation |  | 2018 | current | 2018-06-07 |  | 248 | en |
-| 3150 | The Audit Oversight Board (Operations) Regulations, 2018 | regulation |  | 2018 | current | 2018-01-18 |  | 97 | en |
-| 3151 | The Companies (General Provisions and Forms) Regulations, 2018 | regulation |  | 2018 | current | 2018-10-08 |  | 897 | en |
-| 3152 | The Constitution (Twenty-fifth Amendment) Act, 2018 | act | XXXVII | 2018 | current | 2018-05-31 | 2018-05-31 | 26 | en |
-| 3153 | The Corporate Restructuring Companies Rules, 2018 | rules |  | 2018 | current |  |  | 150 | en |
-| 3154 | The Data Retention of Internet Extended to Public WiFi-Hotspots Regulations, 2018 | regulation |  | 2018 | current | 2018-10-15 |  | 47 | en |
-| 3155 | The Federal Public Service Commission (Validation of Rules) Ordinance, 2018 | ordinance |  | 2018 | not_current from 2019-08-28 |  |  | 5 | en |
-| 3156 | The Finance Act, 2018 | act | XXX | 2018 | current | 2018-05-22 |  | 1,545 | en |
-| 3157 | The Financial Institutions (Recovery of Finances) Rules, 2018 | rules |  | 2018 | current | 2018-07-04 |  | 25 | en |
-| 3158 | The Foreign Asset (Decleration and Repatriation) Ordinance, 2018 | ordinance |  | 2018 | not_current from 2019-08-28 |  |  | 50 | en |
-| 3159 | The Futures Brokers (Licensing and Operations) Regulations, 2018 | regulation |  | 2018 | current |  |  | 572 | en |
-| 3160 | The House Building Finance Corporation (Repeal) Act, 2018 | act |  | 2018 | current |  |  | 3 | en |
-| 3161 | The Islamabad Healthcare Regulation Act, 2018 | act |  | 2018 | current (as made; served via its consolidated text) |  |  | 277 | en |
-| 3162 | The Limited Liability Partnership Regulations, 2018 | regulation |  | 2018 | current | 2018-05-10 |  | 274 | en |
-| 3163 | The Number Allocation & Administration Regulations, 2018 | regulation |  | 2018 | current | 2018-12-10 |  | 310 | en |
-| 3164 | The Pakistan Electronic Media Regulatory Authority (Import of Electronic Media Equipment and Transmitting Apparatus for Broadcasting, Distribution and Teleporting Operations) Regulations, 2018 as Amended in 2021 | regulation |  | 2018 | current |  |  | 59 | en |
-| 3165 | The PEMRA Registration/Accreditation of Television Audience Measurement (TAM) / Rating Service Regulations, 2018 | regulation |  | 2018 | current | 2018-08-09 |  | 175 | en |
-| 3166 | The PEMRA Teleport Service Licensing Regulations, 2018 | regulation |  | 2018 | current | 2018-06-12 |  | 128 | en |
-| 3167 | The Private Power and Infrastructure Board (Fee and Charges) Rules, 2018 | rules |  | 2018 | current |  |  | 44 | en |
-| 3168 | The Privatisation Commission (Hiring of Financial Advisers) Regulations, 2018 | regulation |  | 2018 | current | 2018-12-24 |  | 51 | en |
-| 3169 | The Salary of Judges of the High Court Order, 2018 | order |  | 2018 | current |  |  | 4 | en |
-| 3170 | The Salary of Judges of the Supreme Court Order, 2018 | order |  | 2018 | current |  |  | 5 | en |
-| 3171 | The Securities and Exchange Commission of Pakistan (Anti Money Laundering and Countering Financing of Terrorism) Regulations, 2018 | regulation |  | 2018 | current | 2018-06-13 |  | 279 | en |
-| 3172 | The Securities and Exchange Commission of Pakistan (Search and Seizure) Rules, 2018 (Draft) | rules |  | 2018 | current |  |  | 86 | en |
-| 3173 | The Senate (Election of Members from The Federal Capital) Order, 2018 | order | I | 2018 | current |  |  | 7 | en |
-| 3174 | The Transgender Persons (Protection of Rights) Act, 2018 | act |  | 2018 | current | 2018-05-18 |  | 94 | en |
-| 3175 | The Type Approval Technical Standards Regulations, 2018 | regulation |  | 2018 | current | 2018-11-30 | 2018-12-01 | 133 | en |
-| 3176 | Transgender Persons (Protection and Rights) Act, 2018 (Act No_ XIII of 2018) | act | XIII | 2018 | current | 2018-05-18 | 2018-05-18 | 99 | en |
-| 3177 | Voluntary Declaration of Domestic Assets Act, 2018 | act |  | 2018 | current | 2018-05-22 | 2018-05-22 | 86 | en |
-| 3178 | West Pakistan Juvenile Smoking (Repeal) Act, 2018 | act | XXXIX | 2018 | current | 2018-12-27 | 2018-12-27 | 3 | en |
-| 3179 | Assets Declaration Act, 2019 | act |  | 2019 | current | 2019-07-01 | 2019-07-01 | 83 | en |
-| 3180 | Civil Servants Promotion (BPS-18 to BPS-21) Rules, 2019 | rules |  | 2019 | current |  |  | 252 | en |
-| 3181 | Corporate Restructuring Companies Rules, 2019 | rules |  | 2019 | current |  |  | 77 | en |
-| 3182 | CSS-Competitive Examination Rules, 2019 | rules |  | 2019 | current |  |  | 228 | en |
-| 3183 | Draft- The Public Sector Companies (Appointment of Chief Executive) Regulations, 2019 | regulation |  | 2019 | current |  |  | 90 | en |
-| 3184 | Draft-The Modaraba Regulations, 2019 | regulation |  | 2019 | current |  |  | 439 | en |
-| 3185 | Letters of Administration and Succession Certificates Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 42 | en |
-| 3186 | Public Finance Management Act, 2019 | act |  | 2019 | current | 2019-06-30 | 2019-06-30 | 214 | en |
-| 3187 | S.R.O. 1667(I) -The Landing Rights Permission Regulations-2016 as Amended in 2019 | regulation |  | 2019 | current | 2019-11-20 |  | 128 | en |
-| 3188 | S.R.O. 890 (I )2019 - The Collateral Management Companies Regulations, 2019 | regulation |  | 2019 | current |  |  | 275 | en |
-| 3189 | The Assets Declaration (Procedure and Conditions) Rules, 2019 | rules | III | 2019 | current | 2019-05-25 |  | 34 | en |
-| 3190 | The Assets Declaration Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 66 | en |
-| 3191 | The Benami Transactions (Prohibition) Rules, 2019 | rules |  | 2019 | current | 2019-03-11 |  | 83 | en |
-| 3192 | The China Pakistan Economic Corridor Authority Ordinance, 2019 | ordinance |  | 2019 | not_current from 2021-06-04 |  |  | 63 | en |
-| 3193 | The Competition (Leniency) Regulations, 2019 | regulation |  | 2019 | current | 2019-06-19 |  | 80 | en |
-| 3194 | The Enforcement of Women's Property Rights Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 31 | en |
-| 3195 | The Federal Government Employees Housing Authority Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 100 | en |
-| 3196 | The Finance Act, 2019 | act | V | 2019 | current | 2019-06-30 |  | 1,332 | en |
-| 3197 | The Legal Aid and Justice Authority Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 98 | en |
-| 3198 | The Listed Companies (Buy-Back of Shares) Regulations, 2019 | regulation |  | 2019 | current | 2019-05-23 |  | 195 | en |
-| 3199 | The Listed Companies (Code of Corporate Governance) Regulations, 2019 | regulation |  | 2019 | current | 2019-09-25 |  | 294 | en |
-| 3200 | The Medical Tribunal Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 52 | en |
-| 3201 | The National Information Technology Board Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 128 | en |
-| 3202 | The Naya Pakistan Housing and Development Authority Ordinance, 2019 | ordinance | IV | 2019 | not_current from 2020-01-15 | 2019-05-20 | 2019-05-20 | 283 | en |
-| 3203 | The Pakistan Medical and Dental Council Ordinance, 2019 | ordinance |  | 2019 | not_current from 2019-09-02 | 2019-01-05 | 2019-01-05 | 242 | en |
-| 3204 | The Pakistan Medical Commission Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 275 | en |
-| 3205 | The Pakistan Plant Quarantine Rules, 2019 | rules |  | 2019 | current | 2019-11-12 |  | 1,985 | en |
-| 3206 | The PEMRA Registration / Accreditation of Television Audience Measurement (TAM)/Rating Service Regulations-2018 as Amended in 2019 | regulation |  | 2019 | current | 2019-11-20 |  | 3 | en |
-| 3207 | The Privatisation Commission (Conduct of Board Meeting) Regulations, 2019 | regulation |  | 2019 | current | 2019-11-28 |  | 124 | en |
-| 3208 | The Privatisation Commission Employees (Discipline) Regulations, 2019 | regulation |  | 2019 | current |  |  | 51 | en |
-| 3209 | The Recovery of Mortgage-backed Security Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 82 | en |
-| 3210 | The Superior Courts (Court Dress and Mode of Address) Order (Repeal) Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 5 | en |
-| 3211 | The Type Approval Technical Standards Regulations, 2019 | regulation |  | 2019 | current | 2019-09-24 | 2019-07-29 | 139 | en |
-| 3212 | The Whistleblower Protection and Vigilance Commission Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 116 | en |
-| 3213 | The White Listing of IP Addresses Regulations, 2019 | regulation |  | 2019 | current | 2019-05-08 |  | 51 | en |
-| 3214 | West Pakistan Prohibition of Smoking in Cinema Houses (Repeal) Act, 2019 | act | I | 2019 | current | 2019-02-06 | 2019-02-06 | 4 | en |
-| 3215 | Appointment by Transfer in Office Management Group (OMG), (Conduct of Examination) Rules, 2020 | rules |  | 2020 | current |  |  | 219 | en |
-| 3216 | Civil Servants (Directory Retirement from Service) Rules, 2020 | rules |  | 2020 | current |  |  | 49 | en |
-| 3217 | Civil Servants (Efficiency and Discipline) Rules, 2020 | rules |  | 2020 | current |  |  | 136 | en |
-| 3218 | Draft- The Professional Clearing Members Regulations, 2020 | regulation |  | 2020 | current |  |  | 300 | en |
-| 3219 | Enforcement of Women’s Property Rights Act, 2020 | act | XII | 2020 | current | 2020-02-20 | 2020-02-20 | 41 | en |
-| 3220 | Federal Government Employees Housing Authority Act, 2020 | act |  | 2020 | current | 2020-01-15 | 2020-01-15 | 201 | en |
-| 3221 | Finance Act, 2020 | act |  | 2020 | current |  |  | 1,072 | en |
-| 3222 | Geographical Indications (Registration and Protection) Act, 2020 | act | XVIII | 2020 | current | 2020-03-27 |  | 307 | en |
-| 3223 | ICT Rights of Persons with Disability Act, 2020 | act | XXXV | 2020 | current | 2020-09-22 | 2020-09-22 | 163 | en |
-| 3224 | ICT Rights of Persons with Disability Act, 2020 | act |  | 2020 | current |  |  | 185 | en |
-| 3225 | Islamabad Capital Territory Trust Act, 2020 | act |  | 2020 | current |  |  | 322 | en |
-| 3226 | Islamabad Capital Territory Waqf Properties Act, 2020 | act | XXIX | 2020 | current | 2020-09-22 | 2020-09-22 | 116 | en |
-| 3227 | Islamabad Real Estate (Regulation and Development) Act, 2020 | act |  | 2020 | current |  |  | 538 | en |
-| 3228 | Legal Aid and Justice Authority Act, 2020 | act | XVI | 2020 | current |  |  | 113 | en |
-| 3229 | Letters of Administration and Succession Certificates Act, 2020 | act | VI | 2020 | current | 2020-02-11 |  | 46 | en |
-| 3230 | Medical Tribunal Act, 2020 | act | XXXIV | 2020 | current | 2020-09-22 | 2020-09-22 | 58 | en |
-| 3231 | Mutual Legal Assistance (Criminal Matters) Act, 2020 | act | XXII | 2020 | current | 2020-08-11 | 2020-08-11 | 229 | en |
-| 3232 | Naya Pakistan Housing and Development Authority Act, 2020 | act |  | 2020 | current |  |  | 331 | en |
-| 3233 | Pakistan Medical and Dental Council Ordinance, 1962 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 221 | en |
-| 3234 | Pakistan Medical Commission Act, 2020) | act | XXXIII | 2020 | not_current from 2026-06-19 | 2020-09-22 | 2020-09-22 | 296 | en |
-| 3235 | Provincial Management Services (PMS) and Provincial Civil Services (PCS) Induction into Pakistan Administrative Service Rules, 2020 | rules |  | 2020 | current |  |  | 209 | en |
-| 3236 | S.R.O. 180 (I)-2021 - The Transportation of Coastal Goods Rules, 2020 | rules |  | 2020 | current |  |  | 40 | en |
-| 3237 | Superior Courts (Court Dress and Mode of Address) Order (Repeal) Act, 2020 | act | VIII | 2020 | current | 2020-02-21 | 2020-02-21 | 4 | en |
-| 3238 | The AML/CFT Sanctions Rules, 2020 | rules |  | 2020 | current | 2020-10-01 |  | 77 | en |
-| 3239 | The Anti-Money Laundering and Combating Financing of Terrorism Regulations for Cost and Management Accountants Reporting Firms | regulation |  | 2020 | current |  |  | 156 | en |
-| 3240 | The Anti-Rape (Investigation and Trial) Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 130 | en |
-| 3241 | The Cash Management (Treasury Single Account) Rules, 2020 | rules |  | 2020 | current | 2020-07-24 |  | 64 | en |
-| 3242 | The Companies (Further Issue of Shares) Regulations, 2020 | regulation |  | 2020 | current | 2020-03-16 |  | 211 | en |
-| 3243 | The Companies (Maintenance and Audit of Cost Accounts) Regulations, 2020 | regulation |  | 2020 | current | 2020-12-14 |  | 163 | en |
-| 3244 | The Competition (Exemption) Regulations, 2020 | regulation |  | 2020 | current | 2020-05-07 |  | 140 | en |
-| 3245 | The Corporate Insurance Agents Regulations, 2020 | regulation |  | 2020 | current | 2020-12-03 |  | 326 | en |
-| 3246 | The Counter-measures for High Risk Jurisdictions Rules, 2020 | rules |  | 2020 | current | 2020-10-01 |  | 25 | en |
-| 3247 | The COVID-I9 (Prevention of Smuggling) Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 79 | en |
-| 3248 | The COVID-l9 (Prevention of Hoarding) Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 46 | en |
-| 3249 | The Critical Telecom Data and Infrastructure Security Regulations, 2020 | regulation |  | 2020 | current | 2020-09-08 |  | 134 | en |
-| 3250 | The Federal Board of Revenue Anti Money Laundering and Countering Financing of Terrorism Regulations for DNFBPs, 2020 | regulation |  | 2020 | current | 2020-09-29 |  | 197 | en |
-| 3251 | The Federal Government Employees Housing Authority Joint Venture Projects Regulations, 2020 | regulation | IV | 2020 | current | 2020-08-12 | 2020-08-12 | 174 | en |
-| 3252 | The Federal Government Employees Housing Authority's Employees (Service) Regulations, 2020 | regulation | IV | 2020 | current |  |  | 490 | en |
-| 3253 | The Federal Medical Teaching Institutes Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 188 | en |
-| 3254 | The Geographical Indications of Goods (Registration and Protection) Rules, 2020 | rules | XVIII | 2020 | current | 2020-12-22 |  | 284 | en |
-| 3255 | The Government Polytechnic Institute for Women (GPIW) Fund Regulations, 2020 | regulation |  | 2020 | current | 2020-11-12 |  | 72 | en |
-| 3256 | The International Court of Justice (Review and Re-consideration) Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 14 | en |
-| 3257 | The Mobile Phone Repeaters Technical Standards and Operations Regulations, 2020 | regulation |  | 2020 | current | 2020-12-22 |  | 93 | en |
-| 3258 | The National Database and Registration Authority (Appointment and Emoluments of Chairman and Members) Rules, 2020 | rules |  | 2020 | current |  |  | 29 | en |
-| 3259 | The National Institute of Health (NIH) Employees Revised (Service) Regulations, 2020 | regulation |  | 2020 | current |  |  | 723 | en |
-| 3260 | The National Institute of Health (Re-organization) Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 242 | en |
-| 3261 | The Pakistan Electronic Media Regulatory Authority Employees' Pension Regulations, 2020 | regulation |  | 2020 | current | 2020-06-29 | 2019-08-08 | 96 | en |
-| 3262 | The Pakistan Housing Authority Foundation Employees (Service) Regulations, 2020 | regulation |  | 2020 | current | 2020-04-07 | 2020-04-07 | 123 | en |
-| 3263 | The Pakistan Islands Development Authority Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 236 | en |
-| 3264 | The Pakistan Medical Commission Act, 2020 | act |  | 2020 | not_current from 2026-06-19 (as made; served via its consolidated text) |  |  | 267 | en |
-| 3265 | The PEMRA (Television Broadcast Station Operations) Regulations-2012 as Amended Up to 2020 | regulation |  | 2020 | current | 2020-11-16 |  | 20 | en |
-| 3266 | The PEMRA Landing Rights Permission Regulations - 2016 as Amended Up to 2020 | regulation |  | 2020 | current | 2020-11-16 |  | 3 | en |
-| 3267 | The Prevention of Smuggling of Migrants Rules, 2020 | rules |  | 2020 | current | 2020-10-22 |  | 251 | en |
-| 3268 | The Prevention of Trafficking in Persons Rules, 2020 | rules |  | 2020 | current | 2020-10-22 |  | 577 | en |
-| 3269 | The Professional Clearing Members Regulations, 2020 | regulation |  | 2020 | current | 2020-09-23 |  | 182 | en |
-| 3270 | The Secured Transactions Registry Regulations, 2020 | regulation |  | 2020 | current | 2020-04-30 |  | 75 | en |
-| 3271 | The Securities and Exchange Commission (Re-insurance Brokers) Regulations, 2020 | regulation |  | 2020 | current |  |  | 234 | en |
-| 3272 | The Securities and Exchange Commission of Pakistan (Anti-Money Laundering and Countering Financing of Terrorism) Regulations, 2020 | regulation |  | 2020 | current | 2020-09-28 |  | 300 | en |
-| 3273 | The Sole Enterprise Special Economic Zone, Regulations, 2020 | regulation |  | 2020 | current | 2020-12-11 |  | 139 | en |
-| 3274 | The Special Technology Zones Authority Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-10-04 |  |  | 163 | en |
-| 3275 | The Zainab Alert, Response and Recovery (Recruitment) Rules, 2020 | rules |  | 2020 | current | 2020-12-21 |  | 42 | en |
-| 3276 | Zainab Alert, Response and Recovery Act, 2020 | act | XV | 2020 | current | 2020-03-19 | 2020-03-19 | 129 | en |
-| 3277 | Al-Karam International Institute Act, 2021 | act | XLVIII | 2021 | current | 2021-12-01 | 2021-12-01 | 476 | en |
-| 3278 | Anti-Rape (Investigation and Trial) Act, 2021 | act | XXX | 2021 | current | 2021-12-01 |  | 167 | en |
-| 3279 | China Pakistan Economic Corridor Authority Act, 2021 | act | V | 2021 | current | 2021-06-04 | 2021-06-04 | 112 | en |
-| 3280 | COVID-19 (Prevention of Hoarding), 2021 | act | XLVI | 2021 | current | 2021-12-03 | 2021-12-03 | 47 | en |
-| 3281 | Estacode (Edition-2021) | act |  | 2021 | current |  |  | 8,099 | en |
-| 3282 | Federal Medical Teaching Institutes Act, 2021 | act | XII | 2021 | not_current from 2023-01-03 | 2021-08-10 | 2021-08-10 | 192 | en |
-| 3283 | Federal Public Service Commission (Validation of Rules) Act, 2021 | act | XXXIV | 2021 | current | 2021-12-01 | 2021-12-01 | 4 | en |
-| 3284 | Hyderabad Institute for Technology and Management Sciences Act, 2021 | act | XXXI | 2021 | current | 2021-12-03 |  | 416 | en |
-| 3285 | Ibadat International University, Islamabad Act, 2021 | act |  | 2021 | current | 2021-10-08 | 2021-10-08 | 381 | en |
-| 3286 | International Court of Justice (Review and Re-consideration) Act, 2021 | act | XXIV | 2021 | current | 2021-12-01 | 2021-12-01 | 14 | en |
-| 3287 | Islamabad Capital Territory Charities Registration, Regulation and Facilitation Act, 2021 | act |  | 2021 | current |  |  | 174 | en |
-| 3288 | Islamabad Capital Territory Food Safety Act, 2021 | act | L | 2021 | current | 2021-12-01 |  | 210 | en |
-| 3289 | Islamabad Capital Territory Prohibition of Corporal Punishment Act, 2021 | act | XLIX | 2021 | current | 2021-12-01 | 2021-12-01 | 41 | en |
-| 3290 | Islamabad Capital Territory Senior Citizens Act, 2021 | act | IX | 2021 | current | 2021-07-20 | 2021-07-20 | 145 | en |
-| 3291 | National College of Arts Institute Act, 2021 | act | XXVII | 2021 | current | 2021-12-03 | 2021-12-03 | 362 | en |
-| 3292 | National Institute of Health (Re-organization) Act, 2021 | act | XIII | 2021 | current | 2021-07-29 | 2021-07-29 | 300 | en |
-| 3293 | PAF Air War College Institute Act, 2021 | act | XVI | 2021 | current | 2021-10-06 | 2021-10-06 | 371 | en |
-| 3294 | Pakistan Single Window Act, 2021 | act | III | 2021 | current | 2021-04-13 |  | 203 | en |
-| 3295 | Protection of Journalists and Media Professionals Act, 2021 | act | XXIII | 2021 | current | 2021-12-01 | 2021-12-01 | 158 | en |
-| 3296 | Public Properties (Removal of Encroachment) Administrative Procedures Rules, 2021 | rules | XVI | 2021 | current |  |  | 77 | en |
-| 3297 | S.R.O. 247 (I)-2021 - The National Database and Registration Authority (Alien Registration Card) Rules, 2021 | rules |  | 2021 | current | 2021-02-22 |  | 106 | en |
-| 3298 | S.R.O. 660 (I)-2021 - The National Electric Power Regulatory Authority (Fees) Regulations, 2021 | regulation |  | 2021 | current | 2021-05-31 |  | 55 | en |
-| 3299 | S.R.O. 760 (I)-2021 - The National Electric Power Regulatory Authority Licensing (Application, Modification, Extension and Cancellation) Procedure Regulations, 2021 | regulation |  | 2021 | current | 2021-06-17 |  | 180 | en |
-| 3300 | Special Technology Zones Authority Act, 2021 | act | XVII | 2021 | current | 2021-10-04 | 2021-10-04 | 288 | en |
-| 3301 | The Aircraft (Accident and Incident Investigation) Rules, 2021 | rules | XIII | 2021 | current | 2021-12-07 |  | 518 | en |
-| 3302 | The Cellular Mobile Network Quality of Service (QoS) Regulations, 2021 | regulation |  | 2021 | current | 2021-06-14 |  | 124 | en |
-| 3303 | The Federal Government Properties Management Authority Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 136 | en |
-| 3304 | The Federal Medical Teaching Institutes Act, 2021 | act | XII | 2021 | not_current from 2023-01-03 (as made; served via its consolidated text) | 2021-07-29 | 2021-07-29 | 180 | en |
-| 3305 | The Federal Medical Teaching Institutes Rules, 2021 | rules | XII | 2021 | current |  |  | 34 | en |
-| 3306 | The Finance Act, 2021 | act | VIII | 2021 | current | 2021-06-30 |  | 2,361 | en |
-| 3307 | The Financial Management and Powers of Principal Accounting Officers Regulations, 2021 | regulation |  | 2021 | current | 2021-03-08 |  | 238 | en |
-| 3308 | The ICT Rights of Persons with Disability Rules, 2021 | rules |  | 2021 | current |  |  | 159 | en |
-| 3309 | The Inland Revenue Reward Rules, 2021 | rules |  | 2021 | current | 2021-01-22 |  | 70 | en |
-| 3310 | The Inland Revenue Uniform Rules, 2021 | rules |  | 2021 | current | 2021-11-26 |  | 159 | en |
-| 3311 | The Islamabad Capital Territory Local Government Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 1,017 | en |
-| 3312 | The Letters of Administration and Succession Certificates Rules, 2021 | rules |  | 2021 | current |  |  | 44 | en |
-| 3313 | The Medical Tribunal (Functions) Rules, 2021 | rules |  | 2021 | current | 2021-05-18 |  | 211 | en |
-| 3314 | The Mobile Device Manufacturing (MDM) Regulations, 2021 | regulation |  | 2021 | current | 2021-01-19 | 2021-01-25 | 78 | en |
-| 3315 | The Modaraba Regulations, 2021 | regulation |  | 2021 | current |  |  | 523 | en |
-| 3316 | The National Electric Power Regulatory Authority (Fine) Regulations, 2021 | regulation |  | 2021 | current |  |  | 73 | en |
-| 3317 | The National Rahmatul-Lil-Aalameen Authority Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 84 | en |
-| 3318 | The Naya Pakistan Housing and Development Authority (Adjudication) Regulations, 2021 | regulation |  | 2021 | current | 2021-08-30 |  | 127 | en |
-| 3319 | The Naya Pakistan Housing and Development Authority (Land Record, Registration and Transfer) Regulations, 2021 | regulation |  | 2021 | current | 2021-08-30 |  | 73 | en |
-| 3320 | The Naya Pakistan Housing and Development Authority (Mortgage) Regulations, 2021 | regulation |  | 2021 | current | 2021-08-30 |  | 101 | en |
-| 3321 | The Pakistan Airports Authority Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 165 | en |
-| 3322 | The Pakistan Civil Aviation Ordinance, 2021 | ordinance | XIII | 2021 | not_current from 2022-08-28 |  |  | 263 | en |
-| 3323 | The Pakistan Food Security Flow and Information Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 46 | en |
-| 3324 | The Pakistan Nursing Council (Emergency Management) Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 22 | en |
-| 3325 | The Pakistan Single Window (Deputation/ Secondment of Civil Servants) Regulations, 2021 | regulation | III | 2021 | current | 2021-07-07 |  | 39 | en |
-| 3326 | The Passports Rules, 2021 | rules |  | 2021 | current |  |  | 431 | en |
-| 3327 | The Privatisation Commission (Board Members Privileges and Facilities) Rules, 2021 | rules |  | 2021 | current | 2021-12-14 |  | 19 | en |
-| 3328 | The Protection of Parents Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 29 | en |
-| 3329 | The Public Private Partnership Authority (Approvals and Process Flow) Regulations, 2021 | regulation |  | 2021 | current |  |  | 109 | en |
-| 3330 | The Public Private Partnership Authority (P3WP) Regulations, 2021 | regulation |  | 2021 | current |  |  | 19 | en |
-| 3331 | The Public Private Partnership Authority Working Party Rules, 2021 | rules |  | 2021 | current | 2021-09-09 |  | 24 | en |
-| 3332 | The Public Properties (Removal of Encroachment) Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 78 | en |
-| 3333 | The Removal and Blocking of Unlawful Online Content (Procedure, Oversight and Safeguards) Rules, 2021 | rules |  | 2021 | current | 2021-10-12 |  | 121 | en |
-| 3334 | The Securities and Exchange Commission (Re-insurance Brokers) Regulations, 2021 | regulation |  | 2021 | current | 2021-03-04 |  | 227 | en |
-| 3335 | The SEZ Zone Enterprise Admission and Sale, Lease and Sub-Lease of Plot Regulations, 2021 | regulation |  | 2021 | current | 2021-01-15 |  | 78 | en |
-| 3336 | The Special Technology Zones Authority (Qualification and Approval) Rules, 2021 | rules |  | 2021 | current | 2021-07-28 |  | 270 | en |
-| 3337 | The TDAP Service Regulations, 2021 | regulation |  | 2021 | current |  |  | 602 | en |
-| 3338 | The Type Approval Technical Standards Regulations, 2021 | regulation |  | 2021 | current | 2021-03-08 | 2021-01-25 | 99 | en |
-| 3339 | University of Islamabad Act, 2021 | act | XXXV | 2021 | current |  |  | 382 | en |
-| 3340 | Access to the Media (Deaf) Persons Act, 2022 | act | XL | 2022 | current | 2022-12-30 | 2022-12-30 | 78 | en |
-| 3341 | Allied Health Professionals Council Act, 2022 | act | IX | 2022 | current | 2022-02-28 | 2022-02-28 | 248 | en |
-| 3342 | Anti-Rape (Crises Cell and Medico-Legal) Rules, 2022 | rules |  | 2022 | current |  |  | 50 | en |
-| 3343 | Anti-Rape (Lnvestigation) Rules, 2022 | rules |  | 2022 | current |  |  | 49 | en |
-| 3344 | Anti-Rape (Trial Procedure) Rules, 2022 | rules |  | 2022 | current |  |  | 70 | en |
-| 3345 | Draft-The Issuance of Convertible Debt Securities Through Right Offer Regulations, 2022 | regulation |  | 2022 | current |  |  | 45 | en |
-| 3346 | Draft-The Unlisted Companies (Buy-Back of Shares) Regulations, 2022 | regulation |  | 2022 | current |  |  | 75 | en |
-| 3347 | Dyslexia Special Measures Act, 2022 | act | XXIV | 2022 | current | 2022-10-21 | 2022-10-21 | 33 | en |
-| 3348 | Export-Import Bank of Pakistan Act, 2022 | act | XXII | 2022 | current | 2022-10-14 |  | 213 | en |
-| 3349 | Finance Supplementary Act, 2022 | act |  | 2022 | current |  |  | 149 | en |
-| 3350 | Foreign Investment (Promotion and Protection) Act, 2022 | act | XXXV | 2022 | current | 2022-12-13 | 2022-12-13 | 225 | en |
-| 3351 | Inter-Governmental Commercial Transactions Act, 2022 | act | XXX | 2022 | current | 2022-11-02 | 2022-11-02 | 40 | en |
-| 3352 | International Institute of Science, Arts and Technology Act, 2022 | act | XIV | 2022 | current | 2022-07-06 |  | 457 | en |
-| 3353 | Islamabad Capital Territory Domestic Workers Act, 2022 | act | XXV | 2022 | current | 2022-10-24 | 2022-10-24 | 138 | en |
-| 3354 | National Information Technology Board (NITB) Act, 2022 | act | XVII | 2022 | current | 2022-08-13 | 2022-08-13 | 142 | en |
-| 3355 | National Metrology Institute of Pakistan Act, 2022 | act | XIX | 2022 | current | 2022-09-01 | 2022-09-01 | 233 | en |
-| 3356 | National Rahmatul-Lil-Aalameen Wa Khatamun Nabiyyin Authority Act, 2022 | act | XV | 2022 | current | 2022-07-18 | 2022-07-18 | 98 | en |
-| 3357 | Pakistan Medical and Dental Council Act, 2022 | act |  | 2022 | current | 2023-01-12 | 2023-01-12 | 296 | en |
-| 3358 | Pakistan Single Window Evidence of Identity (EOI) Rules, 2022 | rules |  | 2022 | current | 2022-12-15 |  | 25 | en |
-| 3359 | Registered Designs Rules, 2022 | rules |  | 2022 | current |  |  | 398 | en |
-| 3360 | Smart Institute of Science and Technology Act, 2022 | act | XXXIV | 2022 | current | 2022-12-13 | 2022-12-13 | 475 | en |
-| 3361 | The Anti-Dumping Duties Rules, 2022 | rules |  | 2022 | current |  |  | 328 | en |
-| 3362 | The Asset Backed Securitization Regulations, 2022 | regulation |  | 2022 | current |  |  | 325 | en |
-| 3363 | The Capital Value Tax Rules, 2022 | rules | XIII | 2022 | current | 2022-09-29 |  | 45 | en |
-| 3364 | The Companies Regulations, 2022 | regulation |  | 2022 | current |  |  | 2,175 | en |
-| 3365 | The Finance Act, 2022 | act | XIII | 2022 | current | 2022-06-30 |  | 1,137 | en |
-| 3366 | The Fixed Broadband Quality of Service (QoS) Regulations, 2022 | regulation |  | 2022 | current | 2022-06-20 |  | 96 | en |
-| 3367 | The Intellectual Property Organization of Pakistan (Financial) Rules, 2022 | rules |  | 2022 | current |  |  | 461 | en |
-| 3368 | The Islamabad Capital Territory Prohibition of Corporal Punishment Rules, 2022 | rules |  | 2022 | current |  |  | 39 | en |
-| 3369 | The Islamabad Food Authority (Appointment and Conditions of Service) Regulations, 2022 | regulation |  | 2022 | current |  |  | 53 | en |
-| 3370 | The Issuance of Convertible Debt Securities Through Right Offer Regulations, 2022 | regulation |  | 2022 | current | 2022-09-21 |  | 47 | en |
-| 3371 | The National Electric Power Regulatory Authority (Electric Power Procurement) Regulations, 2022 | regulation |  | 2022 | current |  |  | 309 | en |
-| 3372 | The National Electric Power Regulatory Authority (Electric Power Trader) Regulations, 2022 | regulation |  | 2022 | current |  |  | 93 | en |
-| 3373 | The National Electric Power Regulatory Authority (Registration) Regulations, 2022 | regulation |  | 2022 | current |  |  | 117 | en |
-| 3374 | The National Electric Power Regulatory Authority (Security of Information Technology and Operational Technology) Regulations, 2022 | regulation |  | 2022 | current |  |  | 114 | en |
-| 3375 | The National Electric Power Regulatory Authority (Uniform System of Accounts) Regulations, 2022 | regulation |  | 2022 | current | 2022-05-13 |  | 92 | en |
-| 3376 | The National Electric Power Regulatory Authority Consumer Eligibility Criteria (Distribution Licensees) Regulations, 2022 | regulation |  | 2022 | current |  |  | 67 | en |
-| 3377 | The National Electric Power Regulatory Authority Consumer Eligibility Criteria (Electric Power Suppliers) Regulations, 2022 | regulation |  | 2022 | current | 2022-03-28 |  | 45 | en |
-| 3378 | The National Electric Power Regulatory Authority Licensing (Distribution) Regulations, 2022 | regulation |  | 2022 | current |  |  | 133 | en |
-| 3379 | The National Electric Power Regulatory Authority Licensing (Electric Power Supplier) Regulations, 2022 | regulation |  | 2022 | current |  |  | 147 | en |
-| 3380 | The National Electric Power Regulatory Authority Licensing (Market Operator) Regulations, 2022 | regulation |  | 2022 | current |  |  | 107 | en |
-| 3381 | The National Electric Power Regulatory Authority Licensing (Microgrid) Regulations, 2022 | regulation |  | 2022 | current |  |  | 72 | en |
-| 3382 | The National Electric Power Regulatory Authority Licensing (System Operator) Regulations, 2022 | regulation |  | 2022 | current |  |  | 153 | en |
-| 3383 | The National Electric Power Regulatory Authority Open Access (Interconnection and Wheeling of Electric Power) Regulations, 2022 | regulation |  | 2022 | current |  |  | 74 | en |
-| 3384 | The National Electric Power Regulatory Authority Performance Standards (Electric Power Suppliers) Regulations, 2022 | regulation |  | 2022 | current |  |  | 89 | en |
-| 3385 | The Pakistan Single Window Trade Data Dissemination, Exchange and Utilization Rules, 2022 | rules |  | 2022 | current |  |  | 51 | en |
-| 3386 | The Public Private Partnership Authority (Financial Management) Regulations, 2022 | regulation |  | 2022 | current |  |  | 321 | en |
-| 3387 | The Public Private Partnership Authority (Human Resources) Regulations, 2022 | regulation | XVIII | 2022 | current |  |  | 179 | en |
-| 3388 | The Registered Designs Rules, 2022 | rules |  | 2022 | current |  |  | 382 | en |
-| 3389 | The Salary of Judges of the High Court Order, 2022 | order | 2 | 2022 | current |  |  | 2 | en |
-| 3390 | The Salary of Judges of the Supreme Court Order, 2022 | order |  | 2022 | current |  |  | 5 | en |
-| 3391 | The Self-Regulatory Organizations (Registration) Regulations, 2022 | regulation |  | 2022 | current | 2022-07-06 |  | 111 | en |
-| 3392 | Torture and Custodial Death (Prevention and Punishment) Act, 2022 | act | XXVIII | 2022 | current | 2022-11-01 | 2022-11-01 | 75 | en |
-| 3393 | Trade Dispute Resolution Act, 2022 | act |  | 2022 | current |  |  | 362 | en |
-| 3394 | Day Care Centres Act, 2023 | act |  | 2023 | current | 2023-06-15 | 2023-06-15 | 16 | en |
-| 3395 | Draft-The Audit Oversight Board (Appointment and Functions of Chief Executive Officer) Rules, 2023 | rules |  | 2023 | current |  |  | 50 | en |
-| 3396 | Federal Prosecution Service, Act, 2023 | act | LXV | 2023 | current | 2023-10-26 | 2023-10-26 | 148 | en |
-| 3397 | Gun and Country Club Act, 2023 | act | LI | 2023 | current | 2023-08-07 | 2023-08-07 | 70 | en |
-| 3398 | Inter-Boards Coordination Commission Act, 2023 | act | XIII | 2023 | current | 2023-04-13 | 2023-04-13 | 110 | en |
-| 3399 | Islamabad Capital Territory Prohibition of Interest of Private Loans Act, 2023 | act | III | 2023 | current | 2023-01-09 | 2023-01-09 | 48 | en |
-| 3400 | Kalam Bibi International Women Institute Bannu Act, 2023 | act |  | 2023 | current |  |  | 433 | en |
-| 3401 | Lawyers Welfare and Protection Act, 2023 | act | XII | 2023 | current | 2023-03-31 | 2023-03-31 | 50 | en |
-| 3402 | Maternity and Paternity Leave Act, 2023 | act | XXXI | 2023 | current | 2023-06-20 | 2023-06-20 | 17 | en |
-| 3403 | Members of Majlis-e-Shoora (Parliament) Immunities and Privileges Act, 2023 | act | XX | 2023 | current | 2023-05-03 | 2023-05-03 | 27 | en |
-| 3404 | National Anti-Money Laundering and Counter Financing of Terrorism Authority Act, 2023 | act | LIII | 2023 | current | 2023-08-07 | 2023-08-07 | 121 | en |
-| 3405 | National Logistics Corporation Act, 2023 | act |  | 2023 | current | 2023-08-07 | 2023-08-07 | 154 | en |
-| 3406 | National University of Pakistan Act, 2023 | act |  | 2023 | current |  |  | 595 | en |
-| 3407 | Pakistan Air Safety Investigation Act, 2023 | act | L | 2023 | current | 2023-08-07 | 2023-08-07 | 213 | en |
-| 3408 | Pakistan Airports Authority Act, 2023 | act |  | 2023 | current |  |  | 452 | en |
-| 3409 | Pakistan Civil Aviation Act, 2023 | act |  | 2023 | current |  |  | 1,142 | en |
-| 3410 | Pakistan General Cosmetics Act, 2023 | act |  | 2023 | current | 2023-08-03 | 2023-08-03 | 88 | en |
-| 3411 | Pakistan Global Institute Act, 2023 | act | XI | 2023 | current | 2023-03-14 | 2023-03-14 | 364 | en |
-| 3412 | Pakistan Institute of Medical Sciences (PIMS) Act, 2023 | act | I | 2023 | current | 2023-01-03 |  | 20 | en |
-| 3413 | Pakistan Institute of Research and Registration of Quality Assurance Act, 2023 | act | XXII | 2023 | current | 2023-05-23 | 2023-05-23 | 476 | en |
-| 3414 | Pakistan Maritime Zones Act, 2023 | act | XVIII | 2023 | current | 2023-04-26 | 2023-04-26 | 172 | en |
-| 3415 | Pakistan Sovereign Wealth Fund Act, 2023 | act | XLVIII | 2023 | current | 2023-08-04 | 2023-08-04 | 328 | en |
-| 3416 | Pir Roshaan Institute of Progressive Sciences and Technologies, Miranshah Act, 2023 | act | XXV | 2023 | current | 2023-04-18 | 2023-04-18 | 579 | en |
-| 3417 | PMDC Employees (Service) Regulations, 2023 | regulation |  | 2023 | current | 2023-03-08 |  | 645 | en |
-| 3418 | SRO 358(I)/2023. Pakistan Medical and Dental Council (Pension) Regulations, 2023 | regulation |  | 2023 | current | 2023-03-08 |  | 79 | en |
-| 3419 | State-owned Enterprises (Governance and Operations) Act, 2023 | act | VII | 2023 | current | 2023-01-30 | 2023-01-30 | 362 | en |
-| 3420 | Supreme Court (Practice and Procedure) Act, 2023 | act | XVII | 2023 | current | 2023-04-21 |  | 22 | en |
-| 3421 | Supreme Court (Review of Judgments and Orders) Act, 2023 | act | XXIII | 2023 | current | 2023-05-26 | 2023-05-26 | 10 | en |
-| 3422 | The Anti-Rape (Sex Offenders Register) Rules, 2023 | rules |  | 2023 | current |  |  | 67 | en |
-| 3423 | The Apostille Ordinance, 2023 | ordinance |  | 2023 | not_current from 2024-08-27 |  |  | 20 | en |
-| 3424 | The Eligibility Criteria (Distribution Licences) Rules, 2023 | rules |  | 2023 | current | 2023-09-04 |  | 54 | en |
-| 3425 | The Eligibility Criteria (Electric Power Supplier Licences) Rules, 2023 | rules |  | 2023 | current |  |  | 103 | en |
-| 3426 | The Eligibility Criteria (Electric Power Trader Licences) Rules, 2023 | rules |  | 2023 | current | 2023-09-04 |  | 56 | en |
-| 3427 | The Eligibility Criteria (Market Operator Licence) Rules, 2023 | rules |  | 2023 | current | 2023-09-04 |  | 58 | en |
-| 3428 | The Eligibility Criteria (System Operator Licence) Rules, 2023 | rules |  | 2023 | current |  |  | 46 | en |
-| 3429 | The Eligibility Criteria (Transmission Licences) Rules, 2023 | rules |  | 2023 | current | 2023-09-04 |  | 76 | en |
-| 3430 | The Film and Drama Finance Fund Rules, 2023 | rules |  | 2023 | current | 2023-08-05 |  | 55 | en |
-| 3431 | The Finance (Supplementary) Act, 2023 | act | X | 2023 | current | 2023-02-23 |  | 45 | en |
-| 3432 | The Finance Act, 2023 | act |  | 2023 | current | 2023-06-26 |  | 628 | en |
-| 3433 | The Gun and Country Club Procurement Regulations, 2023 | regulation | LI | 2023 | current |  |  | 67 | en |
-| 3434 | The Investment Ombudsman (Appointment, Terms and Conditions of Service) Rules, 2023 | rules |  | 2023 | current | 2023-11-10 |  | 25 | en |
-| 3435 | The Islamabad Capital Territory (Place of Provision of Services) Rules, 2023 | rules |  | 2023 | current | 2023-04-14 |  | 52 | en |
-| 3436 | The National Construction (Service) Rules, 2023 | rules |  | 2023 | current | 2023-02-08 | 2023-02-08 | 338 | en |
-| 3437 | The National Telecommunication Corporation Employees (Service) Regulations, 2023 | regulation |  | 2023 | current | 2023-06-02 |  | 491 | en |
-| 3438 | The Nominations of Members (Council) Rules, 2023 | rules |  | 2023 | current | 2023-03-30 |  | 26 | en |
-| 3439 | The Pakistan Electronic Media Regulatory Authority (Internet Protocol Television (IPTV) Licensing and Operations) Regulations, 2023 | regulation | LXI | 2023 | current | 2023-04-06 |  | 314 | en |
-| 3440 | The Pakistan Medical and Dental Council (Postgraduate Education) Regulations, 2023 | regulation |  | 2023 | current | 2023-06-23 |  | 730 | en |
-| 3441 | The Pakistan Offshore Petroleum (Exploration and Production) Rules, 2023 | rules |  | 2023 | current | 2023-02-07 |  | 503 | en |
-| 3442 | The Pakistan Registration of Medical and Dental Practitioners Regulations, 2023 | regulation |  | 2023 | current |  |  | 146 | en |
-| 3443 | The Pakistan Single Window (Evidence of Identity) Regulations, 2023 | regulation |  | 2023 | current |  |  | 36 | en |
-| 3444 | The Pakistan Single Window Integrated Risk Management System Rules, 2023 | rules |  | 2023 | current |  |  | 53 | en |
-| 3445 | The Pakistan Single Window Trade Data Dissemination, Exchange and Utilization Rules, 2023 | rules |  | 2023 | current | 2023-03-27 |  | 51 | en |
-| 3446 | The Privatisation Commission (Government to Government Agreement Mode- Manner and Procedure) Rules, 2023 | rules |  | 2023 | current |  |  | 23 | en |
-| 3447 | The Public Private Partnership Authority (Qualified Project Criteria) Regulations, 2023 | regulation |  | 2023 | current |  |  | 12 | en |
-| 3448 | The Registration (Manner and Conditions for Entities Providing Electric Power Services) Rules, 2023 | rules |  | 2023 | current | 2023-09-04 |  | 39 | en |
-| 3449 | The Salary of Judges of the High Court's Order, 2023 | order | 3 | 2023 | current |  |  | 5 | en |
-| 3450 | The Salary of Judges of the Supreme Court Order, 2023 | order |  | 2023 | current | 2023-07-03 |  | 3 | en |
-| 3451 | The SBP Banking Services Corporation Rules, 2023 | rules |  | 2023 | current | 2023-07-10 |  | 18 | en |
-| 3452 | The Sharing of Declaration of Assets of Civil Servants Rules, 2023 | rules |  | 2023 | current |  |  | 39 | en |
-| 3453 | Trained Paramedical Staff Facility Act, 2023 | act | XXX | 2023 | current | 2023-06-20 | 2023-06-20 | 16 | en |
-| 3454 | Apostille Act, 2024 | act | XXI | 2024 | current | 2024-09-06 | 2024-09-06 | 63 | en |
-| 3455 | Cannabis Control and Regulatory Authority Act, 2024 | act | XXIV | 2024 | current | 2024-09-24 | 2024-09-24 | 241 | en |
-| 3456 | Establishment of Special Court (Overseas Pakistanis Property) Act, 2024 | act | XXVIII | 2024 | current | 2024-10-28 | 2024-10-28 | 107 | en |
-| 3457 | Federal Ziauddin University Act, 2024 | act | IV | 2024 | current | 2024-04-22 | 2024-04-22 | 297 | en |
-| 3458 | Hajj and Umrah (Regulation) Act, 2024 | act | XVII | 2024 | current | 2024-08-29 | 2024-08-29 | 78 | en |
-| 3459 | Islamabad Nature Conservation and Wildlife Management Act, 2024 | act | XVI | 2024 | current | 2024-08-27 | 2024-08-27 | 295 | en |
-| 3460 | Islamabad University of Health Sciences and Emerging Technologies, Islamabad Act, 2024 | act | I | 2024 | current | 2024-04-04 | 2024-04-04 | 501 | en |
-| 3461 | National Forensics Agency Act, 2024 | act | XXXVII | 2024 | current | 2024-12-24 | 2024-12-24 | 145 | en |
-| 3462 | Peaceful Assembly and Public Order Act, 2024 | act | XIX | 2024 | current | 2024-09-06 | 2024-09-06 | 74 | en |
-| 3463 | Prudential Regulations for Agriculture Financing | regulation |  | 2024 | current |  |  | 70 | en |
-| 3464 | Prudential Regulations for Corporate /Commercial Banking (Risk Management and Operations) | regulation |  | 2024 | current |  |  | 172 | en |
-| 3465 | Prudential Regulations for Small & Medium Enterprises Financing | regulation |  | 2024 | current |  |  | 104 | en |
-| 3466 | S. R. O. 646(I)/2024 - The Cash Management & Treasury Single Account Rules, 2024 | rules |  | 2024 | current | 2024-04-29 |  | 61 | en |
-| 3467 | S.R.O.2045 (I)2024 - The Federal Prosecutor General (Terms and Conditions of Service) Rules, 2024 | rules |  | 2024 | current | 2024-12-06 |  | 5 | en |
-| 3468 | The Appointment of Director General of the Pakistan Civil Aviation Authority Rules, 2024 | rules |  | 2024 | current | 2024-05-30 |  | 333 | en |
-| 3469 | The Companies Regulations, 2024 | regulation |  | 2024 | current | 2024-02-12 |  | 2,197 | en |
-| 3470 | The Constitution (Twenty-sixth Amendment) Act, 2024 | act | XXVI | 2024 | current | 2024-10-21 | 2024-10-21 | 43 | en |
-| 3471 | The Federal Government Defined Contribution Pension Fund Scheme Rules, 2024 | rules |  | 2024 | current |  |  | 83 | en |
-| 3472 | The Finance Act, 2024 | act | X | 2024 | current | 2024-06-29 |  | 525 | en |
-| 3473 | The Gilgit-Baltistan Environmental Protection Agency Review of Initial Environmental Examination and Environmental Impact Assessment, Regulations, 2024 | regulation |  | 2024 | current | 2024-08-30 |  | 14 | en |
-| 3474 | The International Islamic Institute for Peace (IIIP) Act, 2024 | act | XIII | 2024 | current | 2024-07-15 | 2024-07-15 | 369 | en |
-| 3475 | The IP Whitelisting Regulations, 2024 | regulation |  | 2024 | current |  |  | 40 | en |
-| 3476 | The National Database and Registration Authority (Conduct of Authority Business) Regulation, 2024 | regulation |  | 2024 | current |  |  | 348 | en |
-| 3477 | The National Database and Registration Authority (National Data Repository) Regulations, 2024 | regulation |  | 2024 | current |  |  | 128 | en |
-| 3478 | The Public Private Partnership Authority (Board Procedures) Regulations, 2024 | regulation |  | 2024 | current |  |  | 59 | en |
-| 3479 | The Remunerations of Board Members of the Pakistan Civil Aviation Authority Rules, 2024 | rules |  | 2024 | current |  |  | 44 | en |
-| 3480 | The Telecommunication Equipment Standards Regulations, 2024 | regulation |  | 2024 | current |  |  | 64 | en |
-| 3481 | Toshakhana (Management and Regulation) Act, 2024 | act | III | 2024 | current | 2024-04-14 | 2024-04-14 | 21 | en |
-| 3482 | Asaan Karobar Act, 2025 | act | XXXVIII | 2025 | current | 2025-11-25 | 2025-11-25 | 129 | en |
-| 3483 | Digital Nation Pakistan Act, 2025 | act | I | 2025 | current | 2025-01-29 | 2025-01-29 | 199 | en |
-| 3484 | Digital Presence Proceeds Tax Act, 2025 | act |  | 2025 | current | 2025-06-27 | 2025-06-27 | 75 | en |
-| 3485 | Federal Constitutional Court Judges (Leave, Pension and Privileges) Order, 2025 | order | 3 | 2025 | current | 2025-12-10 | 2025-12-10 | 91 | en |
-| 3486 | Islamabad Capital Territory Child Marriage Restraint Act, 2025 | act | XI | 2025 | current | 2025-05-29 | 2025-05-29 | 43 | en |
-| 3487 | King Hamad University of Nursing and Associated Medical Sciences Act, 2025 | act |  | 2025 | current |  |  | 578 | en |
-| 3488 | National Commission for Minorities Rights Act, 2025 | act | XL | 2025 | current | 2025-12-16 | 2025-12-16 | 186 | en |
-| 3489 | National Excellence Institute Act, 2025 | act | VII | 2025 | current | 2025-02-16 | 2025-02-16 | 397 | en |
-| 3490 | National Institute of Technology Act, 2025 | act | VI | 2025 | current | 2025-02-16 | 2025-02-16 | 605 | en |
-| 3491 | New Energy Vehicles Adoption Levy Act, 2025 | act | XIX | 2025 | current | 2025-06-27 | 2025-06-27 | 35 | en |
-| 3492 | Off the Grid (Captive Power Plants) Levy Act, 2025 | act | XIV | 2025 | current | 2025-05-30 | 2025-05-30 | 37 | en |
-| 3493 | Pakistan Land Port Authority Act, 2025 | act |  | 2025 | current |  |  | 340 | en |
-| 3494 | Pakistan Nursing and Midwifery Council Ordinance, 2025 | ordinance | IX | 2025 | not_current from 2026-06-04 |  |  | 17 | en |
-| 3495 | Prudential Regulations for Microfinance Banks (MFBs) | regulation |  | 2025 | current |  |  | 163 | en |
-| 3496 | Prudential Regulations for Small and Medium Enterprise Financing, 2025 | regulation |  | 2025 | current |  |  | 8 | en |
-| 3497 | Regulations for the Appointments /Promotions of Faculty / Teaching Staff / Examiners / Principals / Deans / Vice Chancellors in Undergraduate & Postgraduate Medical & Dental Institutions / Medical Universities of Pakistan, 2025 | regulation |  | 2025 | current | 2025-02-27 |  | 46 | en |
-| 3498 | RULES OF BUSINESS, 1973 (As Amended Up to 2nd June, 2025) | rules |  | 2025 | current |  |  | 1,629 | en |
-| 3499 | The Constitution (Twenty-seventh Amendment) Act, 2025 | act | XXXII | 2025 | current | 2025-11-13 | 2025-11-13 | 138 | en |
-| 3500 | The Export-Import Bank of Pakistan (Human Resources) Regulations, 2025 | regulation |  | 2025 | current | 2025-03-20 |  | 172 | en |
-| 3501 | The Federal Directorate of Education (Visiting Faculty) Regulations, 2025 | regulation |  | 2025 | current |  |  | 44 | en |
-| 3502 | The Finance Act, 2025 | act |  | 2025 | current |  |  | 1,383 | en |
-| 3503 | The Frontier Constabulary (Re-organization) Ordinance, 2025 | ordinance | VIII | 2025 | current |  |  | 51 | en |
-| 3504 | The Grants-in-Aid Rules, 2025 | rules |  | 2025 | current | 2025-03-28 |  | 48 | en |
-| 3505 | The Hajj Policy Committee (Composition, Functions and Procedure) Rules, 2025 | rules |  | 2025 | current | 2025-07-16 |  | 59 | en |
-| 3506 | The Islamabad Capital Territory Waqf Properties (Shrines Management) Rules, 2025 | rules |  | 2025 | current |  |  | 35 | en |
-| 3507 | The Medical and Dental Undergraduate Education (Admissions, Curriculum and Conduct) Policy and Regulations, 2025 | regulation |  | 2025 | current |  |  | 124 | en |
-| 3508 | The NADRA (Digital Identity) Regulations, 2025 | regulation |  | 2025 | current | 2025-10-13 |  | 240 | en |
-| 3509 | The National Agri-trade and Food Safety Authority Ordinance, 2025 | ordinance |  | 2025 | not_current from 2026-01-01 |  |  | 274 | en |
-| 3510 | The National Anti-Money Laundering and Counter Financing of Terrorism Authority of Pakistan (Staff Service) Regulations, 2025 | regulation |  | 2025 | current | 2025-05-06 |  | 218 | en |
-| 3511 | The National Database and Registration Authority (Application For Pakistan Origin Card) Regulations, 2025 | regulation |  | 2025 | current | 2025-11-19 |  | 135 | en |
-| 3512 | The National Database and Registration Authority (National Data Exchange Layer) Regulations, 2025 | regulation |  | 2025 | current | 2025-10-13 |  | 207 | en |
-| 3513 | The National Database and Registration Authority (Procurement) Regulations, 2025 | regulation |  | 2025 | current | 2025-11-19 |  | 44 | en |
-| 3514 | The National Forensics Agency (Employees Service) Regulations, 2025 | regulation |  | 2025 | current | 2025-04-14 |  | 32 | en |
-| 3515 | The National Forensics Agency (Service Fee and Charges) Regulations, 2025 | regulation |  | 2025 | current | 2025-09-28 |  | 34 | en |
-| 3516 | The National Information Technology Board (Appointment, Powers and Functions of Chief Executive Officer) Regulations, 2025 | regulation |  | 2025 | current | 2025-09-16 |  | 61 | en |
-| 3517 | The Non-Lapsable Fund (Maintenance and Utilization) Regulations, 2025 | regulation |  | 2025 | current | 2025-03-21 |  | 107 | en |
-| 3518 | The Pakistan Digital Authority (Recruitment and Appointment) Regulations, 2025 | regulation |  | 2025 | current | 2025-11-25 |  | 5 | en |
-| 3519 | The Pakistan Electronic Media Regulatory Authority Temporary Uplinking Permission Regulations-2025 | regulation |  | 2025 | current | 2025-09-22 |  | 72 | en |
-| 3520 | The Pakistan Medical and Dental Council (Assessment of Undergraduate Medical and Dental Institutions) Regulations, 2025 | regulation |  | 2025 | current |  |  | 98 | en |
-| 3521 | The Public Private Partnership Authority (P3WP) Regulations, 2025 | regulation |  | 2025 | current | 2025-06-18 |  | 20 | en |
-| 3522 | The Salary of Judges of the Federal Constitutional Court Order, 2025 | act |  | 2025 | current |  |  | 5 | en |
-| 3523 | The Salary of Judges of the Supreme Court Order, 2025 | order | 5 | 2025 | current | 2025-12-10 |  | 6 | en |
-| 3524 | The Securities and Exchange Commission of Pakistan (Certification of Associated Professionals in the Financial Services) Regulations, 2025 | regulation |  | 2025 | current |  |  | 60 | en |
-| 3525 | The Special Purpose Fund (General) Rules, 2025 | rules |  | 2025 | current | 2025-03-28 |  | 35 | en |
-| 3526 | The Tariff for Cellular Mobile Telecommunication Services Regulations, 2025 | regulation |  | 2025 | current | 2025-05-05 |  | 75 | en |
-| 3527 | The Umrah Rules, 2025 | rules |  | 2025 | current |  |  | 69 | en |
-| 3528 | The Virtual Assets Ordinance, 2025 | ordinance | VII | 2025 | not_current from 2026-01-01 |  |  | 380 | en |
-| 3529 | Transfer of Railways (Amendment) Ordinance, 2025 | act | X | 2025 | current |  |  | 52 | en |
-| 3530 | Akhuwat Institute Kasur Act, 2026 | act | XVII | 2026 | current | 2026-03-06 | 2026-03-06 | 472 | en |
-| 3531 | Biological and Toxin Weapons Convention (Implementation) Act, 2026 | act | II | 2026 | current |  |  | 74 | en |
-| 3532 | Daanish Schools Authority Act, 2026 | act | VI | 2026 | current | 2026-01-26 |  | 130 | en |
-| 3533 | Daanish University Islamabad Act, 2026 | act | XXII | 2026 | current | 2026-03-18 | 2026-03-18 | 374 | en |
-| 3534 | Defence Industrial Production and Regulatory Authority of Pakistan Ordinance, 2026 | ordinance | IV | 2026 | current |  |  | 23 | en |
-| 3535 | Defense Forces of Pakistan Act, 2026 | act | XLVII | 2026 | current | 2026-08-20 |  | 14 | en |
-| 3536 | Domestic Violence (Prevention and Protection) Act, 2026 | act | X | 2026 | current | 2026-01-26 | 2026-01-26 | 132 | en |
-| 3537 | Ghurki Institute of Science and Technology Act, 2026 | act | XVI | 2026 | current |  |  | 329 | en |
-| 3538 | Institute of Management, Sciences and Technology Act, 2026 | act | XV | 2026 | current | 2026-03-06 | 2026-03-06 | 387 | en |
-| 3539 | Islamabad Capital Territory (Prohibition of Plastic Book Covers) Act, 2026 | act |  | 2026 | current | 2026-05-21 | 2026-05-21 | 31 | en |
-| 3540 | Islamabad Capital Territory Local Government (Amendment) Ordinance, 2026 | act | II | 2026 | current |  |  | 67 | en |
-| 3541 | Islamabad Capital Territory Safe City Camera and Surveillance Infrastructure (Protection and Recovery of Penalty) Ordinance, 2026 | ordinance | VI | 2026 | current |  |  | 23 | en |
-| 3542 | National Agri-trade and Food Safety Authority Act, 2026 | act | IV | 2026 | current |  |  | 285 | en |
-| 3543 | Nippon Institute of Advanced Sciences Act, 2026 | act | XXI | 2026 | current | 2026-03-06 | 2026-03-06 | 487 | en |
-| 3544 | Oil and Gas Regulatory Authority (Amendment) Ordinance, 2026 | ordinance | V | 2026 | current |  |  | 7 | en |
-| 3545 | Pakistan International Airlines Corporation (Conversion) (Repeal) Act, 2026 | act | XXXVIII | 2026 | current | 2026-06-12 | 2026-06-12 | 5 | en |
-| 3546 | Pakistan International Airlines Corporation (Conversion) (Repeal) Ordinance, 2026 | ordinance | III | 2026 | current |  |  | 7 | en |
-| 3547 | Pakistan Nursing and Midwifery Council Act, 2026 | act | XXXVII | 2026 | current | 2026-06-04 | 2026-06-04 | 428 | en |
-| 3548 | The Cannabis Control and Regulatory Authority (Licensing) Rules, 2026 | rules |  | 2026 | current | 2026-06-18 |  | 151 | en |
-| 3549 | The Disposal of Public Assets Regulations, 2026 | regulation |  | 2026 | current | 2026-08-24 |  | 179 | en |
-| 3550 | The Export Processing Zone Rules, 2026 | rules |  | 2026 | current |  |  | 84 | en |
-| 3551 | The Finance Act, 2026 | act | XLIII | 2026 | current | 2026-06-26 |  | 742 | en |
-| 3552 | The Local Peering and Internet Exchange Points Regulations, 2026 | regulation |  | 2026 | current | 2026-04-21 |  | 48 | en |
-| 3553 | The Off-the Grid (Captive Power Plants) Removal of Difficulties Order, 2026 | order |  | 2026 | current | 2026-02-22 |  | 6 | en |
-| 3554 | The Pakistan Digital Authority (Code of Conduct and Ethical Guidelines) Regulations, 2026 | regulation |  | 2026 | current | 2026-01-02 |  | 181 | en |
-| 3555 | The Pakistan Digital Authority (Grades, Qualifications, Compensation and Tenure) Regulations, 2026 | regulation |  | 2026 | current | 2026-01-05 |  | 57 | en |
-| 3556 | The Pakistan Digital Authority (Oversight Committee Composition, Honorarium, Conduct of Business and Reporting) Regulations, 2026 | regulation |  | 2026 | current | 2026-01-02 |  | 72 | en |
-| 3557 | The Public Procurement Rules, 2026 | rules |  | 2026 | current | 2026-09-28 |  | 513 | en |
-| 3558 | The Regulations on the Safety of Nuclear Installations Site Evaluation (PAK/910), 2026 | regulation |  | 2026 | current | 2026-02-14 |  | 186 | en |
-| 3559 | The Salary of Judges of the High Courts Order, 2026 | order | 6 | 2026 | current | 2026-08-11 |  | 7 | en |
-| 3560 | The Salary of Judges of the Supreme Court Order, 2026 | order | 3 | 2026 | current | 2026-08-11 |  | 8 | en |
-| 3561 | The Salary of the Chief Justice of Pakistan Order, 2026 | order | 4 | 2026 | current |  |  | 6 | en |
-| 3562 | Virtual Assets Act, 2026 | act |  | 2026 | current |  |  | 405 | en |
+| 1826 | Amendment in Section 18D of the customs Act, 1969 notified vide SRO 1380(I)/2023 dated 03.10.2023 | sro | IV | 1969 | current |  |  | 1 |  |
+| 1827 | Customs Act, 1969 | act | IV | 1969 | current |  |  | 1,670 | en |
+| 1828 | dated 07.07.2026 regarding notification under Section 78 of the Customs Act, 1969 of M/s International Cargo Terminal Pakistan (Pvt) Ltd, Off-Dock Terminal | notification | IV | 1969 | current |  |  | 1 |  |
+| 1829 | Declaration of M/s Fast Track Projects & Logistics (Pvt) Ltd, as custom port, under section 9 and l0 of the Customs Act, 1969 | sro | IV | 1969 | current |  |  | 2 |  |
+| 1830 | Defence Services (Inquiry) (Special Provisions) Ordinance, 1969 | ordinance |  | 1969 | current | 1969-07-18 |  | 28 | en |
+| 1831 | Enemy Property (Continuance of Emergency Provisions) Ordinance, 1969 | ordinance | I | 1969 | current | 1969-02-16 |  | 57 | en |
+| 1832 | Extend Provision of Section 78 of Customs Act, 1969 to Off-Dock Terminal, M/s Bahria Transshipment Hub Pakistan Ltd, Karachi | sro | IV | 1969 | current |  |  | 1 |  |
+| 1833 | Federal Employees Benevolent Fund and Group Insurance Act, 1969 | act |  | 1969 | current | 1969-02-03 |  | 177 | en |
+| 1834 | Minimum Wages for Unskilled Workers Ordinance, 1969 | ordinance |  | 1969 | current | 1969-07-01 |  | 34 | en |
+| 1835 | Notification regarding declaration of Warehousing Station i.e "District Buner" u/s 11 of the Customs Act, 1969 | sro |  | 1969 | current |  |  | 1 |  |
+| 1836 | Requisitioned Land (Continuance of Powers) Ordinance, 1969 | ordinance | II | 1969 | current | 1969-02-16 |  | 46 | en |
+| 1837 | Securities and Exchange Ordinance, 1969 | ordinance | XVII | 1969 | not_current from 2026-06-19 |  |  | 295 | en |
+| 1838 | The British Statutes (Application to Pakistan) Repeal Ordinance, 1969 | ordinance | XIII | 1969 | current |  |  | 37 | en |
+| 1839 | The Customs Act, 1969 | act |  | 1969 | current (as made; served via its consolidated text) |  |  | 750 | en |
+| 1840 | The Finance Ordinance, 1969 | ordinance | XVI | 1969 | current |  |  | 697 | en |
+| 1841 | The Improper Acquisition of Property (Special Committee) Ordinance, 1969 | ordinance | IX | 1969 | current |  |  | 31 | en |
+| 1842 | The Industrial Relations Ordinance, 1969 | ordinance | XXIII | 1969 | current |  |  | 274 | en |
+| 1843 | The Second Capital of the Republic ( Determination of Area) Act, 1969 | act | I | 1969 | current |  |  | 5 | en |
+| 1844 | The Securities and Exchange Ordinance, 1969 | ordinance | XVII | 1969 | not_current from 2026-06-19 (as made; served via its consolidated text) |  |  | 168 | en |
+| 1845 | The War Risks Insurance Continuance Ordinance, 1969 | ordinance | V | 1969 | current |  |  | 8 | en |
+| 1846 | The West Pakistan Minimum Wages for Unskilled Workers Ordinance, 1969 | ordinance | XX | 1969 | current (as made; served via its consolidated text) |  |  | 20 | en |
+| 1847 | West Pakistan Shops and Establishments Ordinance, 1969 | ordinance | VIII | 1969 | current | 1969-06-03 |  | 182 | en |
+| 1848 | Central Law Officers Ordinance, 1970 | ordinance |  | 1970 | current | 1970-03-28 | 1970-03-28 | 17 | en |
+| 1849 | Pakistan National Service Ordinance, 1970 | ordinance | XXII | 1970 | current | 1970-11-07 |  | 92 | en |
+| 1850 | Sugar Export Subsidy Fund Ordinance, 1970 | ordinance | XX | 1970 | current | 1970-10-26 | 1970-10-26 | 34 | en |
+| 1851 | The Associated Cement (Vesting) Order, 1970 | order |  | 1970 | current |  |  | 23 | en |
+| 1852 | The Delimitation of Constituencies Order, 1970 | order | 3 | 1970 | current |  |  | 33 | en |
+| 1853 | The Election to Assemblies (Qualifications) (Supplementary Provisions) Order, 1970 | order | 6 | 1970 | current |  |  | 5 | en |
+| 1854 | The Equity Participation Fund Ordinance, 1970 | ordinance | I | 1970 | not_current from 2016-05-09 |  |  | 77 | en |
+| 1855 | The Finance Ordinance, 1970 | ordinance | XI | 1970 | current | 1970-06-29 |  | 955 | en |
+| 1856 | The High Court Judges (Leave, Pension and Privileges) Order, 1970 | order | 9 | 1970 | current | 1970-06-15 | 1970-06-15 | 59 | en |
+| 1857 | The High Courts (Establishment) Order, 1970 | order |  | 1970 | current |  |  | 50 | en |
+| 1858 | The Judges (Compulsory Leave) Order, 1970 | order | 27 | 1970 | current | 1970-12-19 | 1970-12-19 | 4 | en |
+| 1859 | The Legal Frame Work Order, 1970 | order |  | 1970 | current |  |  | 167 | en |
+| 1860 | The Monopolies and Restrictive Trade Practices (Control and Prevention) Ordinance, 1970 | ordinance | V | 1970 | current |  |  | 140 | en |
+| 1861 | The National and Provincial Assemblies (Elections) Ordinance, 1970 | ordinance | XIII | 1970 | current | 1970-07-09 | 1970-07-09 | 381 | en |
+| 1862 | The Preparation of Electoral Rolls (Centrally Administered Tribal Areas) Order, 1970 | order | 13 | 1970 | current | 1970-07-15 | 1970-07-15 | 14 | en |
+| 1863 | The Province of West Pakistan (Dissolution) Order, 1970 | order |  | 1970 | current | 1970-03-30 |  | 101 | en |
+| 1864 | The Removal of Difficulties (Oath of Chief Justice of Sind and Balochistan High Court) Order, 1970 | order | 12 | 1970 | current | 1970-06-19 | 1970-06-19 | 2 | en |
+| 1865 | The Supreme Judicial Council Composition Order, 1970 | order |  | 1970 | current |  |  | 12 | en |
+| 1866 | The West Pakistan (Dissolution) (Removal of Difficulties) Order, 1970 | order | 7 | 1970 | current | 1970-06-15 | 1970-06-15 | 2 | en |
+| 1867 | West Pakistan Private Colleges (Management and Control) Ordinance, 1970 | ordinance | XX | 1970 | current | 1970-06-25 | 1970-06-25 | 115 | en |
+| 1868 | West Pakistan Requisitioning of Stage Carriages (Temporary) Ordinance, 1970 | ordinance | XIII | 1970 | current | 1970-04-30 | 1970-04-30 | 36 | en |
+| 1869 | Agricultural Pesticides Ordinance, 1971 | ordinance |  | 1971 | current | 1971-01-25 | 1971-01-25 | 132 | en |
+| 1870 | Asian Development Bank Ordinance, 1971 | ordinance | IX | 1971 | current | 1971-04-16 |  | 49 | en |
+| 1871 | Compulsory Service in the Armed Forces Ordinance, 1971 | ordinance | XXXI | 1971 | current | 1971-12-03 | 1971-12-03 | 67 | en |
+| 1872 | Newsprint Control Ordinance, 1971 | ordinance | XI | 1971 | current | 1971-04-26 | 1971-04-26 | 32 | en |
+| 1873 | Pakistan Western Railway (Budgetary Arrangements and Investments) Order, 1971 | order | 8 | 1971 | current |  |  | 11 | en |
+| 1874 | Quaid-i-Azam’s Mazar (Protection and Maintenance) Ordinance, 1971 | ordinance | XXVII | 1971 | current | 1971-10-14 | 1971-10-14 | 19 | en |
+| 1875 | The Civil Commotion Compensation Fund Ordinance, 1971 | ordinance |  | 1971 | not_current from 1972-09-10 |  |  | 41 | en |
+| 1876 | The Commander-in-Chief (Delegation of Powers) Ordinance, 1971 | ordinance | VI | 1971 | current | 1971-03-03 | 1971-03-03 | 9 | en |
+| 1877 | The Defence of Pakistan Ordinance, 1971 | ordinance | XXX | 1971 | current | 1971-11-23 | 1971-11-23 | 212 | en |
+| 1878 | The Delegation of Powers (Revocation) Order, 1971 | order | 20 | 1971 | current |  |  | 3 | en |
+| 1879 | The Detention of Enemy Ships, Aircraft and Goods Ordinance, 1971 | ordinance |  | 1971 | current | 1971-12-08 |  | 12 | en |
+| 1880 | The Dissolution of West Pakistan Province (Rights, Properties, Assets and Liabilities) Order, 1971 | order | 2 | 1971 | current | 1971-03-12 |  | 66 | en |
+| 1881 | The Finance (Supplementary Provisions) Ordinance, 1971 | ordinance |  | 1971 | current |  |  | 12 | en |
+| 1882 | The Finance Ordinance, 1971 | ordinance | XIV | 1971 | current | 1971-06-26 |  | 418 | en |
+| 1883 | The National and Provincial Assemblies Bye-elections (Annulment) Order, 1971 | order | 18 | 1971 | current |  |  | 13 | en |
+| 1884 | The Presidential Cabinet Order, 1971 | order |  | 1971 | current | 1971-12-09 | 1971-12-09 | 14 | en |
+| 1885 | The Price Equalization Surcharge (Validation) Ordinance, 1971 | ordinance | X | 1971 | current |  |  | 3 | en |
+| 1886 | The Railway Surcharge (Pakistan Western Railway) Ordinance, 1971 | ordinance | XV | 1971 | current |  |  | 13 | en |
+| 1887 | The West Pakistan Rangers (Reconstitution) Order, 1971 | order | 14 | 1971 | current |  |  | 24 | en |
+| 1888 | The West Pakistan Statutory Corporations (Financing) Order, 1971 | order | 6 | 1971 | current | 1971-06-22 |  | 9 | en |
+| 1889 | The West Pakistan Water and Power Development Authority (Financing) Order, 1971 | order |  | 1971 | current | 1971-06-22 |  | 13 | en |
+| 1890 | War Risks Insurance Ordinance, 1971 | ordinance | XXXII | 1971 | current | 1971-12-05 |  | 100 | en |
+| 1891 | Workers’ Welfare Fund Ordinance, 1971 | ordinance | XXXVI | 1971 | current | 1971-12-09 | 1971-12-09 | 134 | en |
+| 1892 | Civil Commotion Compensation Fund (Repeal) Act, 1972 | act | XXXII | 1972 | current | 1972-09-10 |  | 9 | en |
+| 1893 | Companies (Appointment of Trustees) Act, 1972 | act |  | 1972 | current | 1972-09-24 | 1972-09-24 | 32 | en |
+| 1894 | Detention of Enemy Ships, Aircraft and Goods (Repeal) Ordinance, 1972 | ordinance | I | 1972 | current | 1972-01-19 |  | 3 | en |
+| 1895 | Diplomatic and Consular Privileges Act, 1972 | act | XV | 1972 | current | 1972-09-10 | 1972-09-10 | 238 | en |
+| 1896 | Discontinuance of Medical Reimbursement Act, 1972 | act | XXV | 1972 | current | 1972-09-25 |  | 9 | en |
+| 1897 | Extradition Act, 1972 | act | XXI | 1972 | current | 1972-09-25 |  | 106 | en |
+| 1898 | Foreign Exchange (Prevention of Payments) Act, 1972 | act |  | 1972 | current | 1972-09-24 |  | 21 | en |
+| 1899 | Interim Constitution Order | order |  | 1972 | current | 1972-04-29 |  | 3 | en |
+| 1900 | Law Reforms Ordinance, 1972 | ordinance | XII | 1972 | current | 1972-04-14 |  | 510 | en |
+| 1901 | Life Insurance (Nationalisation) Order, 1972 | order | 10 | 1972 | current | 1972-03-18 | 1972-03-18 | 222 | en |
+| 1902 | National Book Foundation Act, 1972 | act | XIX | 1972 | current | 1972-09-25 | 1972-09-25 | 36 | en |
+| 1903 | National Press Trust (Appointment of Chairman) Act, 1972 | act | XIV | 1972 | current | 1972-09-20 | 1972-09-20 | 12 | en |
+| 1904 | President Order | order |  | 1972 | current |  |  | 1 | en |
+| 1905 | Presidential Order No. 33 | order |  | 1972 | current | 1972-01-28 |  | 1 | en |
+| 1906 | Rulers of Acceding States (Abolition of Privy Purses and Privileges) Order, 1972 | order | 15 | 1972 | current | 1972-04-16 |  | 19 | en |
+| 1907 | Settlement Commissioners (Validation of Orders) Act, 1972 | act | VI | 1972 | current | 1972-09-07 |  | 6 | en |
+| 1908 | The Advisers (Appointment) Order, 1972 | order | 4 | 1972 | current | 1972-02-03 |  | 7 | en |
+| 1909 | The Agricultural Development Bank of Pakistan (Amendment) Ordinance, 1972 | ordinance | LX | 1972 | current |  |  | 6 | en |
+| 1910 | The Chairman of the Federal Public Service Commission (Terms and Conditions) Order, 1972 | order |  | 1972 | current |  |  | 9 | en |
+| 1911 | The Co-operative Societies (Reforms) Order, 1972 | order |  | 1972 | current | 1972-03-11 | 1972-03-11 | 45 | en |
+| 1912 | The Companies (Managing Agency and Election of Directors) Order, 1972 | order |  | 1972 | current | 1972-01-14 |  | 45 | en |
+| 1913 | The Companies (Shifting of Registered Office) Ordinance, 1972 | ordinance | V | 1972 | current | 1972-02-05 | 1972-02-05 | 14 | en |
+| 1914 | The Development of Industries (Federal Control) Act, 1972 | act | XXXVI | 1972 | current | 1972-09-24 | 1972-09-24 | 56 | en |
+| 1915 | The Development of Industries (Federal Control) Ordinance, 1972 | ordinance | XXXVII | 1972 | not_current from 1972-09-24 | 1972-08-11 | 1972-08-11 | 58 | en |
+| 1916 | The Drugs (Generic Names) Act, 1972 | act |  | 1972 | current | 1972-09-25 | 1972-09-25 | 62 | en |
+| 1917 | The Drugs (Generic Names) Ordinance, 1972 | ordinance | XIV | 1972 | not_current from 1972-09-25 |  |  | 39 | en |
+| 1918 | The Economic Reforms Order, 1972 | order |  | 1972 | current |  |  | 46 | en |
+| 1919 | The Finance (Second Supplementary) Ordinance, 1972 | ordinance | XLVI | 1972 | current | 1972-11-01 |  | 24 | en |
+| 1920 | The Finance (Supplementary) Ordinance, 1972 | ordinance | XVII | 1972 | current | 1972-05-14 |  | 63 | en |
+| 1921 | The Finance (Third Supplementary) Ordinance, 1972 | ordinance | LXII | 1972 | current | 1972-12-28 |  | 11 | en |
+| 1922 | The Finance Ordinance, 1972 | ordinance | XXI | 1972 | current | 1972-06-17 |  | 285 | en |
+| 1923 | The Industrial Sanctions and Licenses (Cancellation) Order, 1972 | order | 16 | 1972 | current |  |  | 11 | en |
+| 1924 | The Law Reforms (Second Amendment) Ordinance, 1972 | ordinance | LXIII | 1972 | current |  |  | 5 | en |
+| 1925 | The Martial Law (Pending Proceedings) Order, 1972 | order | 14 | 1972 | current | 1972-04-16 | 1972-04-16 | 13 | en |
+| 1926 | The Members of the Assemblies (Allowances and Privileges) Order, 1972 | order |  | 1972 | current | 1972-03-07 | 1972-03-07 | 9 | en |
+| 1927 | The National and Provincial Assemblies (Qualification for Membership) Ordinance, 1972 | ordinance | XVI | 1972 | current | 1972-05-09 |  | 11 | en |
+| 1928 | The National and Provincial Assemblies (Qualifications for Membership) Act, 1972 | act | XVI | 1972 | current |  |  | 12 | en |
+| 1929 | The National and Provincial Assemblies (Removal of Disqualification) Order, 1972 | order |  | 1972 | current | 1972-02-12 |  | 9 | en |
+| 1930 | The National Assembly (Short Session) Order, 1972 | order | 11 | 1972 | current | 1972-03-23 | 1972-03-23 | 54 | en |
+| 1931 | The National Book Foundation Ordinance, 1972 | ordinance | XXVI | 1972 | not_current from 1972-09-25 | 1972-07-04 | 1972-07-04 | 10 | en |
+| 1932 | The National Development Finance Corporation Ordinance, 1972 | ordinance | LVIII | 1972 | not_current from 1973-01-01 | 1972-12-23 | 1972-12-23 | 96 | en |
+| 1933 | The National Sport Trust Ordinance, 1972 | ordinance | XXVII | 1972 | not_current from 1972-01-01 | 1972-07-04 | 1972-07-04 | 12 | en |
+| 1934 | The National Sports Trust Act, 1972 | act | XVIII | 1972 | current |  |  | 39 | en |
+| 1935 | The Pakistan Broadcasting Corporation Ordinance, 1972 | ordinance | LXVI | 1972 | not_current from 1973-02-09 |  |  | 87 | en |
+| 1936 | The Pakistan Citizenship (Amendment) Ordinance, 1972 | ordinance | XXV | 1972 | current | 1972-06-30 | 1972-06-30 | 7 | en |
+| 1937 | The Pakistan Coast Guards Ordinance, 1972 | ordinance | XLIII | 1972 | not_current from 1973-02-04 | 1972-10-23 |  | 81 | en |
+| 1938 | The Pakistan Science Foundation Ordinance, 1972 | ordinance | LII | 1972 | not_current from 1973-01-31 | 1972-11-22 | 1972-11-22 | 54 | en |
+| 1939 | The Pay-As-You-Earn Scheme Ordinance, 1972 | ordinance | LIX | 1972 | not_current from 1973-02-09 |  |  | 12 | en |
+| 1940 | The Peoples Finance Corporation Act, 1972 | act |  | 1972 | current | 1972-10-13 | 1972-10-13 | 121 | en |
+| 1941 | The Presidential Cabinet Order, 1972 | order |  | 1972 | current |  |  | 11 | en |
+| 1942 | The Provincial Assemblies (Summons and Powers) Order, 1972 | order |  | 1972 | current |  |  | 3 | en |
+| 1943 | The Short Titles Ordinance, 1972 | ordinance | LXV | 1972 | not_current from 1973-01-01 | 1972-12-28 | 1972-12-28 | 35 | en |
+| 1944 | The Standing Power Rates Advisory Board Order, 1972 | order |  | 1972 | current |  |  | 17 | en |
+| 1945 | The University of Islamabad Ordinance, 1972 | ordinance | XXXIX | 1972 | not_current from 1973-01-01 | 1972-10-03 | 1972-10-03 | 445 | en |
+| 1946 | The West Pakistan Agricultural Development Corporation (Dissolution) Order, 1972 | order | 5 | 1972 | current |  |  | 20 | en |
+| 1947 | The West Pakistan Rangers (Administration and Control) Order, 1972 | order | 20 | 1972 | current | 1972-04-20 | 1972-04-20 | 15 | en |
+| 1948 | The West Pakistan Rangers (Administration and Control) Order, 1972 (President's Order No. 19 of 1972) | order | 19 | 1972 | current | 1972-04-20 | 1972-04-20 | 6 | en |
+| 1949 | Transfer of Evacuee Land (Katchi Abadi) Act, 1972 | act |  | 1972 | current | 1972-09-17 |  | 31 | en |
+| 1950 | West Pakistan Small Industries Corporation (Dissolution) Act, 1972 | act | III | 1972 | current | 1972-09-04 |  | 17 | en |
+| 1951 | Workers’ Children (Education) Ordinance, 1972 | ordinance | XI | 1972 | current | 1972-04-13 | 1972-04-13 | 20 | en |
+| 1952 | Chemical Fertilizers (Development Surcharge) Act, 1973 | act | XLI | 1973 | current | 1973-06-27 | 1973-06-27 | 21 | en |
+| 1953 | Civil Servants (Appointment, Promotion and Transfer) Rules, 1973 | rules | LXXI | 1973 | current |  |  | 83 | en |
+| 1954 | Civil Servants Act, 1973 | act | LXXI | 1973 | current | 1973-09-26 | 1973-09-26 | 131 | en |
+| 1955 | Civil Servants Act, 1973 | act | LXXI | 1973 | current |  |  | 107 | en |
+| 1956 | Constitution of the Islamic Republic of Pakistan | constitution |  | 1973 | current |  |  | 1,929 | en |
+| 1957 | Funds Vesting in the President (Transfer) Act, 1973 | act | LX | 1973 | current | 1973-08-11 | 1973-08-11 | 9 | en |
+| 1958 | High Treason (Punishment) Act, 1973 | act | LXVIII | 1973 | current | 1973-09-26 | 1973-09-26 | 7 | en |
+| 1959 | Hydrogenated Vegetable Oil Industry (Control and Development) Act, 1973 | act |  | 1973 | current | 1973-09-15 |  | 150 | en |
+| 1960 | Legal Practitioners and Bar Councils Act, 1973 | act |  | 1973 | current |  |  | 476 | en |
+| 1961 | Loans for Agricultural, Commercial and Industrial Purposes Act, 1973 | act | XLII | 1973 | current | 1973-06-27 | 1973-06-27 | 28 | en |
+| 1962 | National Guards Act, 1973 | act |  | 1973 | current | 1973-08-12 |  | 139 | en |
+| 1963 | Newspaper Employees (Conditions of Service) Act, 1973 | act | LVIII | 1973 | current | 1973-08-11 | 1973-08-11 | 113 | en |
+| 1964 | Pakistan Broadcasting Corporation Act, 1973 | act | XXXII | 1973 | current | 1973-02-09 |  | 108 | en |
+| 1965 | Pakistan Coast Guards Act, 1973 | act | XVIII | 1973 | current | 1973-02-04 | 1973-02-04 | 58 | en |
+| 1966 | Pakistan Council of Scientific and Industrial Research Act, 1973 | act |  | 1973 | current | 1973-02-09 | 1973-02-09 | 83 | en |
+| 1967 | Pakistan National Council of the Arts Act, 1973 | act |  | 1973 | current | 1973-08-11 |  | 56 | en |
+| 1968 | Pakistan Nursing Council Act, 1973 | act |  | 1973 | current | 1973-02-09 | 1973-02-09 | 213 | en |
+| 1969 | Pakistan Science Foundation Act, 1973 | act |  | 1973 | current | 1973-01-31 | 1973-01-31 | 59 | en |
+| 1970 | Pay-As-You-Earn Scheme Act, 1973 | act | XXXI | 1973 | current | 1973-02-09 | 1973-02-09 | 13 | en |
+| 1971 | Port Qasim Authority Act, 1973 | act |  | 1973 | current | 1973-06-27 | 1973-06-27 | 292 | en |
+| 1972 | Private Military Organizations (Abolition and Prohibition) Act, 1973 | act |  | 1973 | current | 1973-12-24 | 1973-12-24 | 14 | en |
+| 1973 | Publication of the Holy Quran (Elimination of Printing Errors) Act, 1973 | act | LIV | 1973 | current | 1973-07-28 | 1973-07-28 | 50 | en |
+| 1974 | Quaid-e-Azam University Act, 1973 | act |  | 1973 | current | 1973-02-09 | 1973-02-09 | 449 | en |
+| 1975 | Removal of Accused Persons Act, 1973 | act | LXIII | 1973 | current | 1973-09-15 | 1973-09-15 | 5 | en |
+| 1976 | Rules of Business | rules |  | 1973 | current |  |  | 1,570 | en |
+| 1977 | Service Tribunals Act, 1973 | act | LXX | 1973 | current | 1973-09-26 | 1973-09-26 | 67 | en |
+| 1978 | Service Tribunals Act, 1973 | act | LXX | 1973 | current |  |  | 52 | en |
+| 1979 | Short Titles Act, 1973 | act | XXI | 1973 | current |  |  | 35 | en |
+| 1980 | Supreme Court and High Court (Extension of Jurisdiction to Certain Tribal Areas) Act, 1973 | act | XXVII | 1973 | current | 1973-02-09 | 1973-02-09 | 5 | en |
+| 1981 | The Assistant Settlement Commissioners (Validation of Orders) Act, 1973 | act | XLIV | 1973 | current |  |  | 10 | en |
+| 1982 | The Banks (Transfer of Assets and Liabilities) Ordinance, 1973 | ordinance | XXX | 1973 | not_current from 1974-03-01 | 1973-11-16 |  | 33 | en |
+| 1983 | The Chairman and Deputy Chairman of Senate (Salaries, Allowances and Privileges) Order, 1973 | order | 17 | 1973 | current | 1973-07-28 | 1973-07-28 | 10 | en |
+| 1984 | The Civil Servants Ordinance, 1973 | ordinance | XIV | 1973 | not_current from 1973-01-01 |  |  | 83 | en |
+| 1985 | The Constitution of the Islamic Republic of Pakistan | constitution |  | 1973 | current | 1973-04-12 |  | 1,662 | en |
+| 1986 | The Dock Workers (Regulation of Employment) Ordinance, 1973 | ordinance |  | 1973 | not_current from 1974-03-01 | 1973-10-27 | 1973-10-27 | 25 | en |
+| 1987 | The Federal Public Service Commission Act, 1973 | act | LXVI | 1973 | current | 1973-09-17 | 1973-09-17 | 23 | en |
+| 1988 | The Federal Public Service Commission Ordinance, 1973 | ordinance | XVI | 1973 | not_current from 1973-09-17 |  |  | 20 | en |
+| 1989 | The Federal Security Force Act, 1973 | act | XL | 1973 | current |  |  | 146 | en |
+| 1990 | The Federal Security Force Ordinance, 1973 | ordinance |  | 1973 | not_current from 1973-01-01 | 1973-05-09 | 1973-05-09 | 123 | en |
+| 1991 | The Finance (Supplementary) Act, 1973 | act | L | 1973 | current |  |  | 29 | en |
+| 1992 | The Finance (Supplementary) Ordinance, 1973 | ordinance | L | 1973 | current | 1973-09-15 | 1973-09-15 | 33 | en |
+| 1993 | The Finance Act, 1973 | act | L | 1973 | current |  |  | 223 | en |
+| 1994 | The Loans for Agricultural Purposes Act, 1973 | act | VI | 1973 | current |  |  | 40 | en |
+| 1995 | The Loans for Agricultural Purposes Ordinance, 1973 | ordinance |  | 1973 | not_current from 1973-01-01 | 1973-03-04 | 1973-03-04 | 20 | en |
+| 1996 | The Members of the Senate (Salaries, Allowances and Privileges) Order, 1973 | order |  | 1973 | current | 1973-07-28 | 1973-07-28 | 6 | en |
+| 1997 | The National Development Finance Corporation Act, 1973 | act | XIII | 1973 | current |  |  | 88 | en |
+| 1998 | The National Development Volunteer Programme Act, 1973 | act |  | 1973 | current |  |  | 57 | en |
+| 1999 | The National Development Volunteer Programme Ordinance, 1973 | ordinance | XII | 1973 | not_current from 1973-01-01 | 1973-05-23 | 1973-05-23 | 44 | en |
+| 2000 | The National Registration Act, 1973 | act | LVI | 1973 | current |  |  | 75 | en |
+| 2001 | The Pakistan (Audit and Accounts) Order, 1973 | order | 21 | 1973 | current | 1973-10-11 | 1973-10-11 | 47 | en |
+| 2002 | The Prevention of Anti-National Activities Ordinance, 1973 | ordinance | XXIX | 1973 | not_current from 1974-02-09 | 1973-11-12 | 1973-11-12 | 85 | en |
+| 2003 | The Removal of Accused Persons Ordinance, 1973 | ordinance |  | 1973 | not_current from 1973-09-15 |  |  | 6 | en |
+| 2004 | The Senate (Finance Commiltee) Rules, 1973 | rules |  | 1973 | current |  |  | 2 | en |
+| 2005 | The Service Tribunals Ordinance, 1973 | ordinance | XV | 1973 | not_current from 1973-01-01 |  |  | 31 | en |
+| 2006 | The University of Islamabad Act, 1973 | act |  | 1973 | current (as made; served via its consolidated text) |  |  | 354 | en |
+| 2007 | Allama Iqbal Open University Act, 1974 | act |  | 1974 | current | 1974-05-21 | 1974-05-21 | 408 | en |
+| 2008 | Associated Cement (Vesting) Act, 1974 | act |  | 1974 | current |  |  | 40 | en |
+| 2009 | Banks (Nationalization) Act, 1974 | act |  | 1974 | current | 1974-03-04 |  | 143 | en |
+| 2010 | Banks (Transfer of Assets and Liabilities) Act, 1974 | act | XI | 1974 | current | 1974-03-01 | 1974-03-01 | 36 | en |
+| 2011 | Centres of Excellence Act, 1974 | act |  | 1974 | current | 1974-04-22 | 1974-04-22 | 65 | en |
+| 2012 | Companies (Appointment of Legal Advisers) Act, 1974 | act |  | 1974 | current | 1974-03-01 | 1974-03-01 | 29 | en |
+| 2013 | Delimitation of Constituencies Act, 1974 | act |  | 1974 | current | 1974-05-08 | 1974-05-08 | 52 | en |
+| 2014 | Dock Workers (Regulation of Employment) Act, 1974 | act | IX | 1974 | current | 1974-03-01 | 1974-03-01 | 37 | en |
+| 2015 | Electoral Rolls Act, 1974 | act |  | 1974 | not_current from 2026-06-19 | 1974-04-22 | 1974-04-22 | 99 | en |
+| 2016 | Employees Cost of Living (Relief) Act, 1974 | act | 47 | 1974 | current |  |  | 69 | en |
+| 2017 | Federal Investigation Agency Act, 1974 | act |  | 1974 | current |  |  | 46 | en |
+| 2018 | Members of Parliament (Salaries and Allowances) Act, 1974 | act | XXVII | 1974 | current |  |  | 80 | en |
+| 2019 | Pakistan Industrial Development Corporation (Transfer of Projects and Companies) Act, 1974 | act | XXVIII | 1974 | current | 1974-04-24 | 1974-04-24 | 41 | en |
+| 2020 | Passports Act, 1974 | act |  | 1974 | current | 1974-03-07 | 1974-03-07 | 51 | en |
+| 2021 | President’s Pension Act, 1974 | act |  | 1974 | current |  |  | 29 | en |
+| 2022 | Prevention of Anti-National Activities Act, 1974 | act | VII | 1974 | current | 1974-02-09 | 1974-02-09 | 86 | en |
+| 2023 | Provincial Service Tribunals (Extension of Provisions of the Constitution) Act, 1974 | act |  | 1974 | current | 1974-05-02 | 1974-05-02 | 5 | en |
+| 2024 | The Associated Cement (Vesting) Ordinance, 1974 | ordinance |  | 1974 | not_current from 1974-01-01 | 1974-10-15 |  | 31 | en |
+| 2025 | The Banks (Nationalisation) Ordinance, 1974 | ordinance | I | 1974 | current |  |  | 81 | en |
+| 2026 | The Electoral Rolls Act, 1974 | act |  | 1974 | not_current from 2026-06-19 (as made; served via its consolidated text) | 1974-04-22 | 1974-04-22 | 83 | en |
+| 2027 | The Evacuee Property and Displaced Persons Laws (Repeal) Ordinance, 1974 | ordinance | XV | 1974 | not_current from 1975-01-01 |  |  | 20 | en |
+| 2028 | The Evacuee Trust Property (Management and Disposal) Ordinance, 1974 | ordinance |  | 1974 | current |  |  | 89 | en |
+| 2029 | The Federal Investigation Agency, Act, 1974 | act |  | 1974 | current |  |  | 51 | en |
+| 2030 | The Finance Act, 1974 | act |  | 1974 | current |  |  | 1,198 | en |
+| 2031 | The Marketing of Petroleum Products (Federal Control) Act, 1974 | act |  | 1974 | not_current from 2026-06-19 | 1974-03-15 | 1974-03-15 | 127 | en |
+| 2032 | The Marketing of Petroleum Products (Federal Control) Act, 1974 | act | XVII | 1974 | not_current from 2026-06-19 (as made; served via its consolidated text) |  |  | 107 | en |
+| 2033 | The Marketing of Petroleum Products (Federal Control) Ordinance, 1974 | ordinance |  | 1974 | current |  |  | 97 | en |
+| 2034 | The Pakistan Maritime Shipping (Regulation and Control) Act, 1974 | act | XVI | 1974 | current | 1974-03-07 | 1974-03-07 | 130 | en |
+| 2035 | The Pakistan Maritime Shipping (Regulation and Control) Ordinance, 1974 | ordinance |  | 1974 | not_current from 1974-03-07 |  |  | 124 | en |
+| 2036 | The Service Tribunals (Procedure) Rules, 1974 | rules |  | 1974 | current |  |  | 96 | en |
+| 2037 | The Sukkur Barrage (Validation of Orders) Act, 1974 | act | XXXV | 1974 | current |  |  | 5 | en |
+| 2038 | The Suppression of Terrorist Activities (Special Court) Ordinance, 1974 | ordinance | XVIII | 1974 | current |  |  | 12 | en |
+| 2039 | The Transfer of Property Ordinance (Repeal) Act, 1974 | act |  | 1974 | current | 1974-07-31 | 1974-07-31 | 5 | en |
+| 2040 | The University Grants Commission Act, 1974 | act |  | 1974 | current |  |  | 64 | en |
+| 2041 | Abandoned Properties (Management) Act, 1975 | act | XX | 1975 | current | 1975-02-12 | 1975-02-12 | 103 | en |
+| 2042 | Airports Security Force Act, 1975 | act |  | 1975 | current | 1975-12-13 | 1975-12-13 | 82 | en |
+| 2043 | Antiquities Act, 1975 | act |  | 1975 | current |  |  | 160 | en |
+| 2044 | Archival Material (Preservation and Export Control) Act, 1975 | act | XLVI | 1975 | current | 1975-04-24 | 1975-04-24 | 25 | en |
+| 2045 | Area Study Centres Act, 1975 | act |  | 1975 | current | 1975-04-24 | 1975-04-24 | 66 | en |
+| 2046 | Capital Development Authority (Abatement of Arbitration Proceedings) Act, 1975 | act | XXVII | 1975 | current | 1975-03-05 | 1975-03-05 | 23 | en |
+| 2047 | Central Board of Revenue Notification S.R.O. 339 (I)/75 (Approval of Markaz-e-Kadiria, Karachi, under Section 15D of the Income Tax Act, 1922) | notification |  | 1975 | current | 1975-03-19 |  | 1 | en |
+| 2048 | Chairman and Speaker (Salaries, Allowances and Privileges) Act, 1975 | act |  | 1975 | current | 1975-12-19 |  | 84 | en |
+| 2049 | Chief Election Commissioner (Salary, Allowances and Privileges) Act, 1975 | act |  | 1975 | current | 1975-07-21 | 1975-07-21 | 14 | en |
+| 2050 | Decorations Act, 1975 | act |  | 1975 | current | 1975-04-24 |  | 65 | en |
+| 2051 | Deputy Chairman and Deputy Speaker (Salaries, Allowances and Privileges) Act, 1975 | act |  | 1975 | current | 1975-12-19 |  | 88 | en |
+| 2052 | Evacuee Property and Displaced Persons Laws (Repeal) Act, 1975 | act | XIV | 1975 | current |  |  | 27 | en |
+| 2053 | Evacuee Trust Properties (Management and Disposal) Act, 1975 | act |  | 1975 | current | 1975-01-25 |  | 119 | en |
+| 2054 | Exclusive Fishery Zone (Regulation of Fishing) Act, 1975 | act |  | 1975 | current | 1975-03-01 | 1975-03-01 | 53 | en |
+| 2055 | Federal Board of Intermediate and Secondary Education Act, 1975 | act | LXVIII | 1975 | current | 1975-08-29 |  | 140 | en |
+| 2056 | Federal Ministers and Ministers of State (Salaries, Allowances and Privileges) Act, 1975 | act | LXII | 1975 | current | 1975-07-24 | 1975-07-24 | 106 | en |
+| 2057 | Foreign Cultural Associations (Regulation of Functioning) Act, 1975 | act | LXXIX | 1975 | current | 1975-12-13 | 1975-12-13 | 45 | en |
+| 2058 | Malaria Eradication Board (Repeal) Act, 1975 | act |  | 1975 | current | 1975-07-24 | 1975-07-24 | 11 | en |
+| 2059 | Pakistan Engineering Council Act, 1975 | act |  | 1975 | current | 1976-01-10 | 1976-01-10 | 236 | en |
+| 2060 | President’s Salary, Allowances and Privileges Act, 1975 | act |  | 1975 | current | 1975-07-23 | 1975-07-23 | 67 | en |
+| 2061 | Prime Minister’s Salary, Allowances and Privileges Act, 1975 | act |  | 1975 | current | 1975-07-23 |  | 64 | en |
+| 2062 | Senate (Election) Act, 1975 | act |  | 1975 | not_current from 2026-06-19 |  |  | 395 | en |
+| 2063 | SRO 1176 (I)/2017 Amendments to Legal Advisers Rules, 1975 | notification |  | 1975 | current |  |  | 4 |  |
+| 2064 | The Abandoned Properties (Taking Over and Management) Act, 1975 | act | XX | 1975 | current (as made; served via its consolidated text) |  |  | 89 | en |
+| 2065 | The Airports Security Force Ordinance, 1975 | ordinance |  | 1975 | not_current from 1975-12-13 | 1975-09-16 | 1975-09-16 | 60 | en |
+| 2066 | The Antiquities Ordinance, 1975 | ordinance | XX | 1975 | not_current from 1975-01-01 | 1975-10-17 | 1975-10-17 | 138 | en |
+| 2067 | The Balochistan Constabulary Act, 1975 | act |  | 1975 | current |  |  | 97 | en |
+| 2068 | The Companies (Appointment of Legal Advisers) Rules, 1975 | rules |  | 1975 | current |  |  | 11 |  |
+| 2069 | The Cutting of Trees (Prohibition) Act, 1975 | act |  | 1975 | current | 1975-12-09 |  | 9 | en |
+| 2070 | The Distribution of Revenues and Grants-in-Aid Order, 1975 | order | 2 | 1975 | current |  |  | 4 | en |
+| 2071 | The Federal Adaptation of Laws Order, 1975 | order | 4 | 1975 | current |  |  | 168 | en |
+| 2072 | The Federal Investigation Agency (Appointment, Promotion and Transfer) Rules, 1975 | rules |  | 1975 | current | 1975-03-19 |  | 101 | en |
+| 2073 | The Finance Act, 1975 | act | L | 1975 | current |  |  | 2,099 | en |
+| 2074 | The General Statistics Act, 1975 | act |  | 1975 | not_current from 2011-05-28 | 1975-11-17 |  | 63 | en |
+| 2075 | The National Insurance Corporation Ordinance, 1975 | ordinance | XXV | 1975 | current |  |  | 75 | en |
+| 2076 | The North-West Frontier Province Bus Stand and Traffic Control (Peshawar) Act, 1975 | act | XXXVII | 1975 | current |  |  | 21 | en |
+| 2077 | The North-West Frontier Province Suppression of Crimes Act, 1975 | act |  | 1975 | current |  |  | 25 | en |
+| 2078 | The North-West Frontier Province Urban Planning Act, 1975 | act | XXXV | 1975 | current |  |  | 245 | en |
+| 2079 | The Pakistan Engineering Council Ordinance, 1975 | ordinance | XV | 1975 | not_current from 1976-01-10 | 1975-09-21 | 1975-09-21 | 196 | en |
+| 2080 | The Preparation of Electoral Rolls (Federally Administered Tribal Areas) Order, 1975 | order | 1 | 1975 | current | 1975-04-02 |  | 22 | en |
+| 2081 | The Senate (Election) Act, 1975 | act | LI | 1975 | not_current from 2026-06-19 (as made; served via its consolidated text) | 1975-07-02 |  | 303 | en |
+| 2082 | The Suppression of Terrorist Activities (Special Courts) Act, 1975 | act |  | 1975 | current |  |  | 41 | en |
+| 2083 | Validation of Laws Act, 1975 | act | LXIII | 1975 | current | 1975-07-24 | 1975-07-24 | 241 | en |
+| 2084 | Cooperative Farming Act, 1976 | act | LII | 1976 | current | 1976-07-19 | 1976-07-19 | 211 | en |
+| 2085 | Criminal Law Amendment (Special Court) Act, 1976 | act |  | 1976 | current |  |  | 54 | en |
+| 2086 | Dowry and Bridal Gifts (Restriction) Act, 1976 | act |  | 1976 | current | 1976-06-04 | 1976-06-04 | 32 | en |
+| 2087 | Drugs Act, 1976 | act | XXXI | 1976 | current | 1976-05-11 | 1976-05-11 | 344 | en |
+| 2088 | Employees’ Old-Age Benefits Act, 1976 | act |  | 1976 | current |  |  | 255 | en |
+| 2089 | Esso Undertakings (Vesting) Act, 1976 | act |  | 1976 | current | 1976-12-27 | 1976-12-27 | 97 | en |
+| 2090 | Federal Supervision of Curricula Text-books and Maintenance of Standards of Education Act, 1976 | act |  | 1976 | current | 1976-03-29 | 1976-03-29 | 17 | en |
+| 2091 | Fee-Charging Employment Agencies (Regulation) Act, 1976 | act |  | 1976 | current | 1976-12-01 |  | 55 | en |
+| 2092 | Foreign Private Investment (Promotion and Protection) Act, 1976 | act |  | 1976 | current |  |  | 39 | en |
+| 2093 | Members of Parliament and Provincial Assemblies (Exemption of Advisers from Disqualification) Act, 1976 | act |  | 1976 | current | 1976-04-18 |  | 6 | en |
+| 2094 | National and Provincial Assemblies (Elections to Reserved Seats) Act, 1976 | act |  | 1976 | current | 1976-04-18 | 1976-04-18 | 202 | en |
+| 2095 | National Insurance Corporation Act, 1976 | act |  | 1976 | not_current from 2026-06-19 | 1976-04-19 | 1976-04-19 | 85 | en |
+| 2096 | Pakistan Hotels and Restaurants Act, 1976 | act | LXXXI | 1976 | current | 1976-12-01 | 1976-12-01 | 155 | en |
+| 2097 | Pakistan Plant Quarantine Act, 1976 | act |  | 1976 | current | 1976-12-01 | 1976-12-01 | 32 | en |
+| 2098 | Pakistan Study Centres Act, 1976 | act |  | 1976 | current | 1976-05-11 | 1976-05-11 | 69 | en |
+| 2099 | Pakistan Tourist Guides Act, 1976 | act | XXVI | 1976 | current | 1976-05-11 | 1976-05-11 | 45 | en |
+| 2100 | Seed Act, 1976 | act | XXIX | 1976 | current | 1976-05-11 | 1976-05-11 | 264 | en |
+| 2101 | System of Sardari (Abolition) Act, 1976 | act | XV | 1976 | current | 1976-05-19 | 1976-05-19 | 14 | en |
+| 2102 | System of Sardari (Abolition) Act, 1976 | act | XL | 1976 | current | 1976-05-19 | 1976-05-19 | 15 | en |
+| 2103 | Territorial Waters and Maritime Zones Act, 1976 | act |  | 1976 | not_current from 2023-04-26 | 1976-12-31 | 1976-12-31 | 101 | en |
+| 2104 | The Auqaf (Federal Control) Act, 1976 | act | LVI | 1976 | current |  |  | 80 | en |
+| 2105 | The Balochistan and Sindh (High Courts) Order, 1976 | order | 6 | 1976 | current | 1976-11-25 | 1976-11-25 | 34 | en |
+| 2106 | The Co-operative Farming Ordinance, 1976 | ordinance | XXII | 1976 | not_current from 1976-07-19 |  |  | 199 | en |
+| 2107 | The Contempt of Court Act, 1976 | act | LXIV | 1976 | current | 1976-11-28 | 1976-11-28 | 58 | en |
+| 2108 | The Cotton Ginning Control and Development Act, 1976 | act | LIX | 1976 | current |  |  | 98 | en |
+| 2109 | The Cotton Ginning Control and Development Ordinance, 1976 | ordinance |  | 1976 | not_current from 1976-01-01 | 1976-07-17 | 1976-07-17 | 85 | en |
+| 2110 | The Drugs (Licensing, Registering and Advertising) Rules, 1976 | rules | IV | 1976 | current |  |  | 865 | en |
+| 2111 | The Drugs Ordinance, 1976 | ordinance | IV | 1976 | current |  |  | 275 | en |
+| 2112 | The Emigration Act, 1976 | act | XXXII | 1976 | current |  |  | 11 | en |
+| 2113 | The Emigration Ordinance, 1976 | ordinance |  | 1976 | not_current from 1976-01-01 | 1976-01-10 | 1976-01-10 | 154 | en |
+| 2114 | The Esso Undertakings (Vesting) Ordinance, 1976 | ordinance | XXXII | 1976 | not_current from 1976-12-27 | 1976-09-15 | 1976-09-15 | 86 | en |
+| 2115 | The Establishment of the Federal Cooperatives and Regulation of Cooperative Banking Ordinance, 1976 | ordinance | XL | 1976 | current | 1976-10-09 | 1976-10-09 | 237 | en |
+| 2116 | The Finance Act, 1976 | act | XLVII | 1976 | current | 1976-06-28 |  | 172 | en |
+| 2117 | The Flour Milling Control and Development Act, 1976 | act | LVII | 1976 | current | 1976-09-04 | 1976-09-04 | 106 | en |
+| 2118 | The Flour Milling Control and Development Ordinance, 1976 | ordinance | XXIV | 1976 | not_current from 1976-09-04 | 1976-07-17 |  | 91 | en |
+| 2119 | The National Insurance Corporation Act, 1976 | act |  | 1976 | not_current from 2026-06-19 (as made; served via its consolidated text) |  |  | 87 | en |
+| 2120 | The Pakistan Railways Police Ordinance, 1976 | ordinance | XLI | 1976 | not_current from 1977-01-09 | 1976-10-20 | 1976-10-20 | 89 | en |
+| 2121 | The Pakistan Shipping Corporation Act, 1976 | act | LIV | 1976 | current | 1976-08-26 | 1976-08-26 | 159 | en |
+| 2122 | The Parliament and Provincial Assemblies (Disqualification for Membership) Act, 1976 | act |  | 1976 | current |  |  | 38 | en |
+| 2123 | The Rice Milling Control and Development Act, 1976 | act | LVIII | 1976 | current |  |  | 113 | en |
+| 2124 | The Rice Milling Control and Development Ordinance, 1976 | ordinance | XXV | 1976 | not_current from 1976-01-01 | 1976-07-17 | 1976-07-17 | 103 | en |
+| 2125 | The System of Sardari (Abolition) Ordinance, 1976 | ordinance | XV | 1976 | not_current from 1976-05-19 | 1976-04-08 | 1976-04-08 | 11 | en |
+| 2126 | The Territorial Waters and Maritime Zones Act, 1976 | act | LXXXII | 1976 | not_current from 2023-04-26 (as made; served via its consolidated text) |  |  | 88 | en |
+| 2127 | The Withdrawal of Remission of Sentences Act, 1976 | act | XX | 1976 | current |  |  | 5 | en |
+| 2128 | The Withdrawal of Remission of Sentences Ordinance, 1976 | ordinance |  | 1976 | not_current from 1976-01-01 | 1976-02-13 |  | 6 | en |
+| 2129 | Travel Agencies Act, 1976 | act | XXX | 1976 | current | 1976-05-11 | 1976-05-11 | 76 | en |
+| 2130 | Civil Servants (Appeal) Rules, 1977 | rules |  | 1977 | current |  |  | 57 | en |
+| 2131 | Cotton Ginning Control and Development (Repeal) Ordinance, 1977 | ordinance | XXXI | 1977 | current | 1977-09-12 | 1977-09-12 | 40 | en |
+| 2132 | Enemy Property (Continuance of Emergency Provisions) Ordinance, 1977 | ordinance | XXXIV | 1977 | current | 1977-09-26 |  | 55 | en |
+| 2133 | Establishment of the Federal Bank for Cooperatives and Regulation of Cooperative Banking Act, 1977(Repeal by Act XXVi of 2018 S.2) | regulation |  | 1977 | not_current from 2026-06-19 | 1977-01-09 |  | 275 | en |
+| 2134 | Federal Public Service Commission Ordinance, 1977 | ordinance | XLV | 1977 | current | 1977-12-22 | 1977-12-22 | 64 | en |
+| 2135 | Federal Public Service Commission Ordinance, 1977 | ordinance |  | 1977 | current |  |  | 55 | en |
+| 2136 | Flour Milling Control and Development (Repeal) Ordinance, 1977 | ordinance | XXIX | 1977 | current | 1977-09-05 | 1977-09-05 | 38 | en |
+| 2137 | Land Reforms Act, 1977 | act |  | 1977 | current | 1977-01-09 | 1977-01-09 | 113 | en |
+| 2138 | Legal Tender (Inscribed Notes) Ordinance, 1977 | ordinance | XXII | 1977 | current | 1977-05-26 | 1977-05-26 | 7 | en |
+| 2139 | Organization of the Islamic Conference (Immunities and Privileges) Act, 1977 | act | XV | 1977 | current | 1977-05-05 | 1977-05-05 | 60 | en |
+| 2140 | Pakistan Railways Police Act, 1977 | act |  | 1977 | current | 1977-01-09 | 1977-01-09 | 97 | en |
+| 2141 | Prevention of Gambling Act, 1977 | act |  | 1977 | current | 1977-05-21 | 1977-05-21 | 33 | en |
+| 2142 | Prevention of Smuggling Act, 1977 | act | XXII | 1977 | current | 1977-05-05 |  | 227 | en |
+| 2143 | Price Control and Prevention of Profiteering and Hoarding Act, 1977 | act |  | 1977 | current | 1977-05-21 |  | 108 | en |
+| 2144 | Requisitioned Land (Continuance of Powers) Ordinance, 1977 | ordinance | XXXIII | 1977 | current | 1977-09-15 | 1977-09-15 | 19 | en |
+| 2145 | Rice Milling Control and Development (Repeal) Ordinance, 1977 | ordinance | XXX | 1977 | current | 1977-09-05 | 1977-09-05 | 40 | en |
+| 2146 | The Chief Election Commissioner (Oath of Office) Order, 1977 | order |  | 1977 | current | 1977-07-16 |  | 5 | en |
+| 2147 | The Civil Courts (Suspension of Powers) Ordinance, 1977 | ordinance | XXI | 1977 | current | 1977-05-19 | 1977-05-19 | 7 | en |
+| 2148 | The Defence of Pakistan (Repeal) Ordinance, 1977 | ordinance | XXXII | 1977 | current | 1977-09-15 | 1977-09-15 | 9 | en |
+| 2149 | The Election Commission Order, 1977 | order | 4 | 1977 | current | 1977-07-23 |  | 28 | en |
+| 2150 | The Establishment of the Federal Bank for Cooperatives and Regulation of Cooperative Banking Act, 1977 | act |  | 1977 | not_current from 2018-05-18 |  |  | 292 | en |
+| 2151 | The Federal Security Force (Repeal) Ordinance, 1977 | ordinance | XLIV | 1977 | current | 1977-11-30 |  | 8 | en |
+| 2152 | The Finance (Supplementary) Act, 1977 | act | I | 1977 | current |  |  | 76 | en |
+| 2153 | The Finance (Supplementary) Ordinance, 1977 | ordinance | III | 1977 | current | 1977-01-05 | 1977-01-05 | 108 | en |
+| 2154 | The Finance Act, 1977 | act | XXX | 1977 | current | 1977-06-27 |  | 1,709 | en |
+| 2155 | The High Court Judges (Oath of Office) (Amendment) Order, 1977 | order | 10 | 1977 | current | 1977-09-22 | 1977-09-22 | 4 | en |
+| 2156 | The High Court Judges (Oath of Office) Order, 1977 | order | 1 | 1977 | current | 1977-07-07 | 1977-07-07 | 6 | en |
+| 2157 | The High Court Judges (Scrutiny of Appointments) Order, 1977 | order | 13 | 1977 | current | 1977-10-29 |  | 12 | en |
+| 2158 | The High Courts (Appointment of Acting Chief Justice) Order, 1977 | order | 2 | 1977 | current | 1977-07-13 | 1977-07-13 | 7 | en |
+| 2159 | The Holders of Representative Offices (Prevention of Misconduct) Act, 1976 | act | IV | 1977 | current |  |  | 35 | en |
+| 2160 | The Holders of Representative Offices (Punishment for Misconduct) Order, 1977 | order | 16 | 1977 | current | 1977-11-13 | 1977-11-13 | 45 | en |
+| 2161 | The Houses of Parliament and Provincial Assemblies (Elections) Order, 1977 | order | 5 | 1977 | current | 1977-07-28 | 1977-07-28 | 128 | en |
+| 2162 | The Islamabad (Control of Advertisements) Regulations, 1977 | regulation |  | 1977 | current |  |  | 143 | en |
+| 2163 | The Land Reforms Ordinance, 1977 | ordinance | IL | 1977 | not_current from 1977-01-09 |  |  | 100 | en |
+| 2164 | The Laws (Continuance in Force) (Amendment) Order, 1977 | order | 2 | 1977 | current |  |  | 6 | en |
+| 2165 | The Letters Patent and Code of Criminal Procedure (Suspension of Powers) Ordinance, 1977 | ordinance |  | 1977 | current |  |  | 7 | en |
+| 2166 | The Parliament and Provincial Assemblies (Disqualification for Membership) Order, 1977 | order |  | 1977 | current |  |  | 49 | en |
+| 2167 | The Prevention of Smuggling Ordinance, 1977 | ordinance | IV | 1977 | not_current from 1977-05-05 |  |  | 274 | en |
+| 2168 | The Prohibition Act, 1977 | act | XXIV | 1977 | current | 1977-05-17 | 1977-05-17 | 70 | en |
+| 2169 | The Special Tribunals (Abolition) Ordinance, 1977 | ordinance | XXVI | 1977 | current |  |  | 11 | en |
+| 2170 | The Supreme Court Judges (Oath of Office) Order, 1977 | order | 9 | 1977 | current | 1977-09-22 | 1977-09-22 | 9 | en |
+| 2171 | The Transfer of Evacuee Land (Katchi Abadi) (Amendment) Act, 1977 | act | III | 1977 | current |  |  | 5 | en |
+| 2172 | Corporation Employees (Special Powers) Ordinance, 1978 | ordinance | XIII | 1978 | current | 1978-03-19 | 1978-03-19 | 7 | en |
+| 2173 | Federal Public Service Commission (Composition and Condition of Service) Regulations, 1978 | regulation |  | 1978 | current |  |  | 109 | en |
+| 2174 | Federal Public Service Commission (Functions) Rules, 1978 | rules |  | 1978 | current |  |  | 13 | en |
+| 2175 | Flying Clubs (Appointment of Administrators) Ordinance, 1978 | ordinance | XXVII | 1978 | current | 1978-06-09 | 1978-06-09 | 20 | en |
+| 2176 | Islamabad Club (Administration) Ordinance, 1978 | ordinance | XXXIII | 1978 | current | 1978-07-17 |  | 32 | en |
+| 2177 | Islamic Development Bank Ordinance, 1978 | ordinance | VI | 1978 | current | 1978-02-22 |  | 48 | en |
+| 2178 | Land Reforms Regulation (Validation of Orders) Ordinance, 1978 | ordinance |  | 1978 | current | 1978-06-25 | 1978-06-25 | 5 | en |
+| 2179 | Staple Cotton (Excise Duty) Ordinance, 1978 | ordinance | XXX | 1978 | current | 1978-06-25 |  | 16 | en |
+| 2180 | The Abandoned Properties (Management) (Continuance in Force) Order, 1978 | order |  | 1978 | current | 1978-03-15 |  | 4 | en |
+| 2181 | The Acting Governors (Allowances and Privileges) Order, 1978 | order | 19 | 1978 | current | 1978-10-15 | 1978-10-15 | 4 | en |
+| 2182 | The Acting President Order, 1978 | order | 7 | 1978 | current | 1978-04-17 | 1978-04-17 | 8 | en |
+| 2183 | The Balochistan Constabulary (Repeal) Ordinance, 1978 | ordinance | XIX | 1978 | current |  |  | 6 | en |
+| 2184 | The Banking Companies (Recovery of Loans) Ordinance, 1978 | ordinance | XXIII | 1978 | current | 1978-05-25 |  | 71 | en |
+| 2185 | The Budgetary Provisions Order, 1978 | order | 8 | 1978 | current |  |  | 4 | en |
+| 2186 | The Cement Stockists (Cancellation of Agreements and Contracts) Order, 1978 | order |  | 1978 | current | 1978-09-24 | 1978-09-24 | 8 | en |
+| 2187 | The Finance Ordinance, 1978 | ordinance |  | 1978 | current | 1978-06-29 |  | 449 | en |
+| 2188 | The Freedom of Association Order, 1978 | order | 20 | 1978 | current | 1978-10-15 |  | 6 | en |
+| 2189 | The Governors and Acting Governors (Appointment) Order, 1978 | order | 14 | 1978 | current | 1978-09-17 | 1978-09-17 | 13 | en |
+| 2190 | The Shariat Benches of Superior Courts Order, 1978 | order |  | 1978 | current | 1978-12-02 |  | 41 | en |
+| 2191 | The Transfer of Managed Establishments Order, 1978 | order | 12 | 1978 | current | 1978-09-10 | 1978-09-10 | 59 | en |
+| 2192 | The West Pakistan (Dissolution) (Removal of Difficulties) Order, 1978 | order | 15 | 1978 | current | 1978-09-13 | 1978-09-13 | 4 | en |
+| 2193 | The West Pakistan Abolition of Estate Duty (Agricultural Lands) (Repeal) Ordinance, 1978 | ordinance | XXIV | 1978 | current | 1978-05-25 |  | 4 | en |
+| 2194 | The Withdrawal of Remission of Sentences (Repeal) Ordinance, 1978 | ordinance | I | 1978 | current | 1978-01-04 | 1978-01-04 | 4 | en |
+| 2195 | The Zulfikar Ali Bhutto Trust and Peoples Foundation Trust (Re-naming and Administration) Order, 1978 | order | 4 | 1978 | current | 1978-03-20 | 1978-03-20 | 9 | en |
+| 2196 | Auqaf (Federal Control) (Repeal) Ordinance, 1979 | ordinance | XXII | 1979 | current | 1979-04-10 |  | 15 | en |
+| 2197 | Capital Territory Local Government Ordinance, 1979 | ordinance | XXXIX | 1979 | not_current from 2026-06-19 | 1979-08-20 | 1979-08-20 | 773 | en |
+| 2198 | Central Excise Duty on Sugar (Validation) Ordinance, 1979 | ordinance | XXXIV | 1979 | current | 1979-07-16 | 1979-07-16 | 3 | en |
+| 2199 | Cigarettes (Printing of Warning) Ordinance, 1979 | ordinance | LXXIII | 1979 | current | 1979-12-31 |  | 19 | en |
+| 2200 | Development of Industries (Federal Control) (Repeal) Ordinance, 1979 | ordinance | XXVI | 1979 | current | 1979-05-31 |  | 28 | en |
+| 2201 | Emigration Ordinance, 1979 | ordinance | XVIII | 1979 | current | 1979-03-23 | 1979-03-23 | 121 | en |
+| 2202 | Execution of the Punishment of Whipping Ordinance, 1979 | ordinance |  | 1979 | current | 1979-02-10 |  | 25 | en |
+| 2203 | Islamabad Wildlife (Protection, Preservation, Conservation and Management) Ordinance, 1979) | ordinance | LXX | 1979 | not_current from 2026-06-19 | 1979-12-19 | 1979-12-19 | 165 | en |
+| 2204 | Law and Justice Commission of Pakistan Ordinance, 1979 | ordinance | XIV | 1979 | current | 1979-02-24 | 1979-02-24 | 68 | en |
+| 2205 | Law Commission Ordinance, 1979 | ordinance | XIV | 1979 | current | 1979-02-24 | 1979-02-24 | 62 | en |
+| 2206 | Managed Cement Establishments (Payment to Corporation) Ordinance, 1979 | ordinance | II | 1979 | current | 1979-01-15 | 1979-01-15 | 14 | en |
+| 2207 | Motion Pictures Ordinance, 1979 | ordinance | XLIII | 1979 | current | 1979-09-03 | 1979-09-03 | 81 | en |
+| 2208 | National Institute of Cardiovascular Diseases (Administration) Ordinance, 1979 | ordinance | I | 1979 | current | 1979-01-07 | 1979-01-07 | 99 | en |
+| 2209 | National Institute of Electronics Ordinance, 1979 | ordinance | III | 1979 | current | 1979-01-22 | 1979-01-22 | 84 | en |
+| 2210 | Notifications Relating to Election (Rescission) Order, 1979 | order | 22 | 1979 | current | 1979-10-27 | 1979-10-27 | 3 | en |
+| 2211 | Offence of Qazf (Enforcement of Hadd) Ordinance, 1979 | ordinance |  | 1979 | current | 1979-02-10 |  | 57 | en |
+| 2212 | Offence of Zina (Enforcement of Hudood) Ordinance, 1979 | ordinance |  | 1979 | current | 1979-02-10 |  | 46 | en |
+| 2213 | Offences Against Property (Enforcement of Hudood) Ordinance, 1979 | ordinance |  | 1979 | current | 1979-02-10 |  | 99 | en |
+| 2214 | Pakistan Animal Quarantine (Import and Export of Animals and Animal Products) Ordinance, 1979 | ordinance | XLIX | 1979 | current | 1979-09-17 | 1979-09-17 | 72 | en |
+| 2215 | Pakistan National Shipping Corporation Ordinance, 1979 | ordinance | XX | 1979 | current | 1979-03-29 |  | 158 | en |
+| 2216 | Prohibition (Enforcement of Hadd) Order, 1979 | order | 4 | 1979 | current | 1979-02-09 |  | 135 | en |
+| 2217 | The Banking Companies (Recovery of Loans) Ordinance, 1979 | ordinance |  | 1979 | current |  |  | 74 | en |
+| 2218 | The Cantonments (Urban Immovable Property Tax and Entertainments Duty) Order, 1979 | order | 13 | 1979 | current | 1979-08-15 |  | 22 | en |
+| 2219 | The Capital Territory Local Government Ordinance, 1979 | ordinance |  | 1979 | not_current from 2026-06-19 (as made; served via its consolidated text) |  |  | 618 | en |
+| 2220 | The Dealerships (Cancellation of Agreements and Contracts) Order, 1979 | order | 1 | 1979 | current | 1979-01-22 | 1979-01-22 | 12 | en |
+| 2221 | The Employees of Pakistan Water and Power Development Authority (Allocation to Provinces) Order, 1979 | order | 24 | 1979 | current |  |  | 5 | en |
+| 2222 | The Finance Ordinance, 1979 | ordinance | XXX | 1979 | current | 1979-06-28 | 1979-06-28 | 374 | en |
+| 2223 | The Income-Tax Ordinance, 1979 | ordinance | XXXI | 1979 | current | 1979-06-28 |  | 1,515 | en |
+| 2224 | The Islamabad (Upkeep of Cleanliness) Regulations, 1979 | regulation |  | 1979 | current | 1979-06-13 | 1979-06-13 | 24 | en |
+| 2225 | The Islamabad Wildlife (Protection, Preservation, Conservation and Management) Ordinance, 1979 | ordinance | LXX | 1979 | not_current from 2026-06-19 (as made; served via its consolidated text) |  |  | 140 | en |
+| 2226 | The National and Provincial Assemblies (Basis of Elections) Order, 1979 | order | 14 | 1979 | current | 1979-09-13 | 1979-09-13 | 26 | en |
+| 2227 | The National Finance Commission Order, 1979 | order | 2 | 1979 | current | 1979-01-22 | 1979-01-22 | 20 | en |
+| 2228 | The Notifications Relating to Election (Rescission) Order, 1979 | order | 22 | 1979 | current | 1979-11-04 | 1979-11-04 | 3 | en |
+| 2229 | The Protection of Rights in Industrial Property Order, 1979 | order | 5 | 1979 | current |  |  | 9 | en |
+| 2230 | The Zakat and Ushr (Organization) Ordinance, 1979 | ordinance |  | 1979 | current |  |  | 133 | en |
+| 2231 | Acting as Agents of Moallims (Prohibition) Ordinance, 1980 | ordinance | L | 1980 | current | 1980-09-29 | 1980-09-29 | 18 | en |
+| 2232 | Admiralty Jurisdiction of High Courts Ordinance, 1980 | ordinance | XLII | 1980 | current | 1980-09-02 | 1980-09-02 | 75 | en |
+| 2233 | Export Processing Zones Authority Ordinance, 1980 | ordinance | IV | 1980 | current | 1980-02-06 |  | 96 | en |
+| 2234 | Modaraba Companies and Modaraba (Floatation and Control) Ordinance, 1980 | ordinance | XXXI | 1980 | current | 1980-06-26 | 1980-06-26 | 219 | en |
+| 2235 | National Development Volunteer Programme (Repeal) Ordinance, 1980 | ordinance | XXXIX | 1980 | current | 1980-07-21 |  | 4 | en |
+| 2236 | National Institute of Health Ordinance, 1980 | ordinance | XLIII | 1980 | not_current from 2021-07-29 | 1980-09-10 | 1980-09-10 | 132 | en |
+| 2237 | National Sports Trust (Repeal) Ordinance, 1980 | ordinance | XXXIII | 1980 | current | 1980-06-30 | 1980-06-30 | 9 | en |
+| 2238 | National Training Ordinance, 1980 | ordinance | IX | 1980 | not_current from 2011-02-28 | 1980-03-20 | 1980-03-20 | 82 | en |
+| 2239 | Pakistan Institute of International Affairs (Administration) Ordinance, 1980 | ordinance | VII | 1980 | current | 1980-03-10 | 1980-03-10 | 30 | en |
+| 2240 | Pakistan Maritime Shipping (Transfer of Managed Establishments) Ordinance, 1980 | ordinance | XXII | 1980 | current | 1980-06-22 | 1980-06-22 | 58 | en |
+| 2241 | Pakistan Refugees Rehabilitation Finance Corporation (Dissolution) Ordinance, 1980 | ordinance | I | 1980 | current | 1980-01-07 | 1980-01-07 | 17 | en |
+| 2242 | Revised Leave Rules, 1980 | rules |  | 1980 | current |  |  | 178 | en |
+| 2243 | The Distribution of Property (Chitral) Order, 1980 | order | 11 | 1980 | current | 1980-09-10 |  | 27 | en |
+| 2244 | The Election Commission (Reconstitution) Order, 1980 | order |  | 1980 | current |  |  | 5 | en |
+| 2245 | The Finance Ordinance, 1980 | ordinance | XXV | 1980 | current |  |  | 2,029 | en |
+| 2246 | The Islamabad Capital Territory (Administration) (Repeal) Order, 1980 | order |  | 1980 | current |  |  | 2 | en |
+| 2247 | The Islamic University Ordinance, 1980 | ordinance |  | 1980 | current |  |  | 266 | en |
+| 2248 | The National Institute of Health Ordinance, 1980 | ordinance |  | 1980 | not_current from 2021-07-29 (as made; served via its consolidated text) |  |  | 110 | en |
+| 2249 | The Pakistan Defence Officers Housing Authority Order, 1980 | order | 7 | 1980 | current |  |  | 90 | en |
+| 2250 | The Settlement of Disputes of Immovable Property (Chitral) Order, 1980 | order | 12 | 1980 | current | 1980-09-10 |  | 40 | en |
+| 2251 | The Superior Courts (Court Dress and Mode of Address) Order, 1980 | order |  | 1980 | current |  |  | 8 | en |
+| 2252 | Zakat and Ushr Ordinance, 1980 | ordinance |  | 1980 | current | 1980-06-20 |  | 432 | en |
+| 2253 | Amendments in the Modaraba Companies and Modaraba Rules, 1981 | rules |  | 1981 | current |  |  | 36 |  |
+| 2254 | Amendments in the Second Schedule to the Modaraba Companies and Modaraba Rules, 1981 | notification |  | 1981 | current |  |  | 16 |  |
+| 2255 | Chairman and Members of Federal Land Commission (Validation of Orders) Ordinance, 1981 | ordinance | XXII | 1981 | current | 1981-06-15 | 1981-06-15 | 4 | en |
+| 2256 | Disabled Persons (Employment and Rehabilitation) Ordinance, 1981 | ordinance | XL | 1981 | current | 1981-12-29 |  | 113 | en |
+| 2257 | Ehtram-e-Ramazan Ordinance, 1981 | ordinance | XXIII | 1981 | current | 1981-06-25 | 1981-06-25 | 33 | en |
+| 2258 | Exit from Pakistan (Control) Ordinance, 1981 | ordinance | XLVI | 1981 | current | 1981-12-31 | 1981-12-31 | 13 | en |
+| 2259 | Inspection Agencies (Registration and Regulation) Ordinance, 1981 | ordinance | XXXVII | 1981 | current | 1981-11-25 |  | 38 | en |
+| 2260 | Jun. 04, 2003 Notification No. S.R.O. 471 (I)/2003 regarding amendments in Modaraba Companies and Modaraba Rules 1981 | notification |  | 1981 | current |  |  | 36 |  |
+| 2261 | Pakistan Agricultural Research Council Ordinance, 1981 | ordinance | XXXVIII | 1981 | current | 1981-12-29 | 1981-12-29 | 136 | en |
+| 2262 | Pakistan Space and Upper Atmosphere Research Commission Ordinance, 1981 | ordinance | XX | 1981 | current | 1981-05-21 | 1981-05-21 | 80 | en |
+| 2263 | Population Welfare Planning Programme (Appointment and Termination of Service) Ordinance, 1981 | ordinance | XIV | 1981 | current | 1981-05-11 | 1981-05-11 | 27 | en |
+| 2264 | State Immunity Ordinance, 1981 | ordinance | VI | 1981 | current | 1981-03-11 | 1981-03-11 | 123 | en |
+| 2265 | The Capital Development Authority (Imposition of Taxes) Rules, 1981 | rules |  | 1981 | current |  |  | 39 | en |
+| 2266 | The Federal and Provincial Cabinets Order, 1981 | order | 2 | 1981 | current | 1981-03-01 | 1981-03-01 | 22 | en |
+| 2267 | The Federal Council (Majlis-e-Shura) Order, 1981 | order | 15 | 1981 | current | 1981-12-24 | 1981-12-24 | 46 | en |
+| 2268 | The Federal Laws (Revision and Declaration) Ordinance, 1981 | ordinance | XXVII | 1981 | current |  |  | 1,863 | en |
+| 2269 | The Finance Ordinance, 1981 | ordinance | XXIV | 1981 | current | 1981-06-25 | 1981-06-25 | 1,327 | en |
+| 2270 | The Islamabad Capital Territory Education Cess Rules, 1981 | rules |  | 1981 | current | 1981-02-28 |  | 74 | en |
+| 2271 | The Islamabad Capital Territory Prohibition (Enforcement of Hadd) Rules, 1981 | rules |  | 1981 | current | 1981-01-29 |  | 74 | en |
+| 2272 | The Islamabad Capital Territory Workers Children Education Cess (Utilization) Rules, 1981 | rules |  | 1981 | current |  |  | 74 | en |
+| 2273 | The Modaraba Companies and Modaraba Rules, 1981 updated upto February 15, 2024 | rules |  | 1981 | current | 1981-01-26 |  | 608 |  |
+| 2274 | Traffic Offences (Special Courts) Ordinance, 1981 | ordinance | XXXIX | 1981 | current | 1981-12-29 | 1981-12-29 | 27 | en |
+| 2275 | Korangi Fisheries Harbour Authority Ordinance, 1982 | ordinance | XVI | 1982 | current | 1982-07-12 | 1982-07-12 | 147 | en |
+| 2276 | Medical and Dental Degrees Ordinance, 1982 | ordinance | XXVI | 1982 | current | 1982-10-31 | 1982-10-31 | 15 | en |
+| 2277 | Pakistan Civil Aviation Authority Ordinance, 1982 | ordinance | XXX | 1982 | current | 1982-12-04 | 1982-12-04 | 116 | en |
+| 2278 | The Finance Ordinance, 1982 | ordinance | XII | 1982 | current |  |  | 182 | en |
+| 2279 | The Foreign Currency Loans (Rate of Exchange) Order, 1982 | order | 3 | 1982 | current |  |  | 12 | en |
+| 2280 | Amendments in the Notification No. S.R.O 111(I)/83, dated 12.02.1983 | notification |  | 1983 | current |  |  | 2 |  |
+| 2281 | Establishment of the Office of Wafaqi Mohtasib (Ombudsman) Order, 1983 | order |  | 1983 | current | 1983-01-24 | 1983-01-24 | 149 | en |
+| 2282 | Ex-Employees of the Former Government of East Pakistan (Appointment to Federal Posts) Ordinance, 1983 | ordinance | XI | 1983 | current | 1983-05-25 |  | 13 | en |
+| 2283 | Jute (Repeal) Ordinance, 1983 | ordinance | XXXI | 1983 | current | 1983-12-22 | 1983-12-22 | 4 | en |
+| 2284 | Net work Analyser Study Centre (Transfer to WAPD) Ordinance, 1983 | ordinance | I | 1983 | current | 1983-01-08 | 1983-01-08 | 19 | en |
+| 2285 | Pakistan Council of Architects and Town Planners Ordinance, 1983 | ordinance | IX | 1983 | current |  |  | 244 | en |
+| 2286 | The Aga Khan University Order, 1983 | order | 3 | 1983 | current | 1983-03-02 | 1983-03-02 | 97 | en |
+| 2287 | The Distribution of Revenues Order, 1983 | order | 8 | 1983 | current | 1983-06-12 |  | 5 | en |
+| 2288 | The Exit from Pakistan (Control) Rules, 1983 | rules |  | 1983 | current |  |  | 9 | en |
+| 2289 | The Finance Ordinance, 1983 | ordinance | XIV | 1983 | current | 1983-06-11 | 1983-06-11 | 217 | en |
+| 2290 | The Import of Goods (Anti-dumping and Countervailing Duties) Ordinance, 1983 | ordinance | III | 1983 | current |  |  | 55 | en |
+| 2291 | The Interim Orders (Period of Validity) Order, 1983 | order |  | 1983 | current | 1983-10-03 | 1983-10-03 | 8 | en |
+| 2292 | The Islamabad Capital Territory Traffic Offences (Special Courts) Rules, 1983 | rules |  | 1983 | current |  |  | 10 | en |
+| 2293 | The Islamabad Wildlife (Protection, Preservation, Conservation and Management) Rules, 1983 | rules |  | 1983 | current |  |  | 114 | en |
+| 2294 | The National College of Textile Engineering (Governing Body and Cess) Order, 1983 | order | 11 | 1983 | current | 1983-12-06 | 1983-12-06 | 120 | en |
+| 2295 | The Pakistan Environmental Protection Ordinance, 1983 | ordinance | XXXVII | 1983 | not_current from 1997-01-01 |  |  | 94 | en |
+| 2296 | The Transfer of High Court Judges (Allowances and Privileges) Order, 1983 | order | 2 | 1983 | current | 1983-02-06 |  | 9 | en |
+| 2297 | Transfer of Population Welfare Programme (Field Activities) Ordinance, 1983 | ordinance | XIX | 1983 | current | 1983-08-02 |  | 51 | en |
+| 2298 | Alterations/amendments in the First Schedule to the Companies Ordinance, 1984 | notification | XLVII | 1984 | current |  |  | 9 |  |
+| 2299 | Companies Ordinance, 1984 | ordinance |  | 1984 | not_current from 2017-01-01 |  |  | 3,490 | en |
+| 2300 | Import of Goods (Development Surcharge) Ordinance, 1984 | ordinance | VII | 1984 | current | 1984-02-05 |  | 6 | en |
+| 2301 | Islamabad Real Estate Agents and Motor Vehicles Dealers (Regulation of Business) Ordinance, 1984 | ordinance | XIII | 1984 | current | 1984-04-10 | 1984-04-10 | 51 | en |
+| 2302 | Notification No. S.R.O. 49 (I)/2003 – regarding amendments in third schedule of the Companies Ordinance 1984. | notification | XLVII | 1984 | current |  |  | 1 |  |
+| 2303 | Offences in Respect of Banks (Special Courts) Ordinance, 1984 | ordinance | IX | 1984 | current | 1984-02-23 | 1984-02-23 | 82 | en |
+| 2304 | Pakistan Industrial Development Corporation (Dissolution) Ordinance, 1984 | ordinance | LII | 1984 | current | 1984-11-07 | 1984-11-07 | 32 | en |
+| 2305 | Qanun-e-Shahadat, 1984 | order | X | 1984 | current | 1984-10-28 | 1984-10-28 | 534 | en |
+| 2306 | S.R.O 5 (1)/2006 regarding Further Exemption from Application of Clause 6 of Part I of the Fourth Schedule to the Companies Ordinance, 1984 to listed companies and their subsidiaries till 28th February, 2006 | notification | XLVII | 1984 | current |  |  | 1 |  |
+| 2307 | S.R.O.860(I) 2007.–In exercise of the powers conferred by sub-section (3) of section 234 of the Companies Ordinance, 1984 (XLVII of 1984), the Securities and Exchange Commission of Pakistan is pleased to direct that the Accounting and Financial Reporting Standards for Medium and Small Sized Entities be followed in regard to the accounts and preparation of balance sheet and profit and loss accounts | notification | XLVII | 1984 | current |  |  | 16 |  |
+| 2308 | SRO 188 (1)/2005 notification regarding the amendment in the Sixth Schedule to the Companies Ordinance, 1984 | notification | XLVII | 1984 | current |  |  | 2 |  |
+| 2309 | SRO 223 (1)/2005 notification regarding the amendment in the Rule 14B of the Companies Ordinance, 1984 | notification | XLVII | 1984 | current |  |  | 7 |  |
+| 2310 | The Anti-Islamic Activities of the Quadiani Group, Lahori Group and Ahmadis (Prohibition and Punishment) Ordinance, 1984 | ordinance |  | 1984 | current |  |  | 22 | en |
+| 2311 | The Banking Tribunals Ordinance, 1984 | ordinance | LVIII | 1984 | current |  |  | 76 | en |
+| 2312 | The Companies Ordinance, 1984 | ordinance | XLVII | 1984 | not_current from 2017-01-01 (as made; served via its consolidated text) |  |  | 3,893 | en |
+| 2313 | The Federally Administered Tribal Areas (Exclusion of Jurisdiction of Federal Shariat Court) Order, 1984 | order | 5 | 1984 | current |  |  | 5 | en |
+| 2314 | The Finance Ordinance, 1984 | ordinance | XXVIII | 1984 | current |  |  | 227 | en |
+| 2315 | The Judges of the Federal Shariat Court (Assignment of Functions) Order, 1984 | order |  | 1984 | current | 1984-10-01 | 1984-10-01 | 11 | en |
+| 2316 | The Pakistan Nuclear Safety and Radiation Protection Ordinance, 1984 | ordinance |  | 1984 | current |  |  | 67 | en |
+| 2317 | The Qanun-e-Shahadat, 1984 | act |  | 1984 | current |  |  | 504 | en |
+| 2318 | The Referendum Order, 1984 | order | 11 | 1984 | current | 1984-12-01 | 1984-12-01 | 73 | en |
+| 2319 | The Revised Sixth Schedule to the Companies Ordinance, 1984. | notification | XLVII | 1984 | current |  |  | 43 |  |
+| 2320 | International Islamic University Ordinance, 1985 | ordinance | XXX | 1985 | current | 1985-03-31 | 1985-03-31 | 626 | en |
+| 2321 | Literacy Ordinance, 1985 | ordinance | XXVII | 1985 | current | 1985-03-31 |  | 14 | en |
+| 2322 | National College of Arts Ordinance, 1985 | ordinance | XXVIII | 1985 | current | 1985-03-31 | 1985-03-31 | 214 | en |
+| 2323 | Pakistan Engineering Council Regulations for Engineering Education in Pakistan | regulation |  | 1985 | current | 1985-11-20 |  | 51 | en |
+| 2324 | Police Service of Pakistan (Composition, Cadre and Seniority) Rules, 1985 | rules |  | 1985 | current | 1985-11-05 |  | 62 | en |
+| 2325 | Regional Development Finance Corporation Ordinance, 1985 | ordinance | XXXII | 1985 | not_current from 2026-06-19 | 1985-05-05 | 1985-05-05 | 182 | en |
+| 2326 | SRO 10 (I)/2007, dated January 5, 2007 regarding amendments in the Companies (General Provisions and Forms) Rules, 1985, containing enabling provisions for E-Services Project of the Commission, for information to all concerned | notification |  | 1985 | current |  |  | 13 |  |
+| 2327 | The Capital Development Authority Conduct of Business Regulation, 1985 | regulation |  | 1985 | current |  |  | 602 | en |
+| 2328 | The Companies (General Provisions and Forms) Rules, 1985 | rules |  | 1985 | current |  |  | 255 | en |
+| 2329 | The Election Commission Orders (Repeal) Order, 1985 | order | 29 | 1985 | current | 1985-12-29 | 1985-12-29 | 4 | en |
+| 2330 | The Finance Act, 1985 | act |  | 1985 | current | 1985-06-25 |  | 130 | en |
+| 2331 | The Gift-tax Act (Repeal) Order, 1985 | order | 28 | 1985 | current | 1985-09-03 |  | 10 | en |
+| 2332 | The House of Parliament and Provincial Assemblies (Elections) Order, 1985 | order | 4 | 1985 | current |  |  | 17 | en |
+| 2333 | The Islamabad Capital Territory Industrial Regulation, 1985 | regulation |  | 1985 | current |  |  | 70 | en |
+| 2334 | The Lahore University of Management Sciences Order, 1985 | order | 25 | 1985 | current | 1985-03-08 | 1985-03-08 | 168 | en |
+| 2335 | The National and Provincial Assemblies (Basis of Elections)(Repeal) Order, 1985 | order |  | 1985 | current | 1985-01-16 | 1985-01-16 | 4 | en |
+| 2336 | The Regional Development Finance Corporation Ordinance, 1985 | ordinance | XXXII | 1985 | not_current from 2026-06-19 (as made; served via its consolidated text) | 1985-03-05 | 1985-03-05 | 154 | en |
+| 2337 | The Revival of the Constitution of 1973 Order, 1985 | order | 14 | 1985 | current | 1985-03-17 | 1985-03-17 | 316 | en |
+| 2338 | The Senate (Members from Federal Capital) Order, 1985 | order | 19 | 1985 | current |  |  | 4 | en |
+| 2339 | Women’s University Ordinance, 1985 | ordinance |  | 1985 | current |  |  | 424 | en |
+| 2340 | Delegation Powers of the Federal Government | notification |  | 1986 | current | 1986-07-02 |  | 5 |  |
+| 2341 | SRO No. 282(I)86 regarding permitted abbreviations and urdu equivalents in the company names | sro |  | 1986 | current |  |  | 1 |  |
+| 2342 | The Finance Act, 1986 | act | 1 | 1986 | current | 1986-06-29 |  | 192 | en |
+| 2343 | The Pakistan Petroleum (Exploration and Production) Rules, 1986 | rules |  | 1986 | current |  |  | 360 | en |
+| 2344 | Special Courts for Speedy Trials Act, 1987 | act |  | 1987 | current |  |  | 52 | en |
+| 2345 | The Federally Administered Tribal Areas (Application of Laws) Regulation, 1987 | regulation | II | 1987 | current |  |  | 20 | en |
+| 2346 | The Finance Act, 1987 | act | VI | 1987 | current | 1987-06-28 |  | 204 | en |
+| 2347 | The Special Courts for Speedy Trials Ordinance, 1987 | ordinance |  | 1987 | not_current from 1987-01-01 | 1987-07-23 |  | 46 | en |
+| 2348 | Civil Servants (Amendment) Ordinance, 1988 | ordinance | XXXI | 1988 | not_current from 1989-04-30 |  |  | 5 | en |
+| 2349 | Corrigendum to Ordinance XXVII of 1988, 8 November 1988 | notification |  | 1988 | current | 1988-11-08 |  | 1 | en |
+| 2350 | Corrigendum to Ordinances XVI, XVII and XXI of 1988 | notification |  | 1988 | current |  |  | 1 | en |
+| 2351 | Delimitation of Constituencies (Third Amendment) Ordinance, 1988 | ordinance | XXIX | 1988 | not_current from 1989-03-20 | 1988-11-20 | 1988-11-20 | 20 | en |
+| 2352 | Federally Administered Tribal Areas (Determination of Last Preceding Census) Regulation, 1988 | regulation | I | 1988 | current | 1988-09-13 | 1988-09-13 | 6 | en |
+| 2353 | Finance (Revised) Ordinance, 1988 | ordinance | XXII | 1988 | not_current from 1989-04-30 |  |  | 56 | en |
+| 2354 | Governor’s Pension (Amendment) Order, 1988 | order | 6 | 1988 | current |  |  | 5 | en |
+| 2355 | Governor’s Pension (Amendment) Order, 1988 | order | 7 | 1988 | current |  |  | 8 | en |
+| 2356 | High Court Judges (Travelling Allowance) (Amendment) Order, 1988 | order | 1 | 1988 | current |  |  | 11 | en |
+| 2357 | Islamabad Real Estate Agents and Motor Vehicles Dealers (Regulation of Business) (Amendment) Ordinance, 1988 | ordinance | XXIV | 1988 | not_current from 1989-04-30 |  |  | 5 | en |
+| 2358 | Judges (Leave, Pension and Privileges) (Amendment) Order, 1988 | order | 5 | 1988 | current |  |  | 7 | en |
+| 2359 | National Registration (Amendment) Ordinance, 1988 | ordinance | XXVIII | 1988 | not_current from 1989-04-30 |  |  | 7 | en |
+| 2360 | National Tariff Commission Ordinance, 1988 | ordinance | XXX | 1988 | not_current from 1989-04-30 |  |  | 56 | en |
+| 2361 | Order dissolving the National Assembly, 29 May 1988 | order |  | 1988 | current |  |  | 1 | en |
+| 2362 | Preparation of Electoral Rolls (Federally Administered Tribal Areas) (Amendment) Order, 1988 | order | 4 | 1988 | current | 1988-05-15 | 1988-05-15 | 8 | en |
+| 2363 | Registration of Printing Press and Publications Ordinance, 1988 | ordinance | VII | 1988 | not_current from 1989-01-06 | 1988-09-06 |  | 142 | en |
+| 2364 | Representation of the People (Fourth Amendment) Ordinance, 1988 | ordinance | XXXIII | 1988 | not_current from 1989-04-22 | 1988-12-22 | 1988-12-22 | 5 | en |
+| 2365 | Representation of the People (Second Amendment) Ordinance, 1988 | ordinance | XXVI | 1988 | not_current from 1989-04-30 |  |  | 5 | en |
+| 2366 | Representation of the People (Third Amendment) Ordinance, 1988 | ordinance | XXVII | 1988 | not_current from 1989-04-30 |  |  | 7 | en |
+| 2367 | Senate (Election of Members from the Federal Capital) Order, 1988 | order | 3 | 1988 | current | 1988-03-16 | 1988-03-16 | 9 | en |
+| 2368 | Suppression of Terrorist Activities (Special Courts) (Second Amendment) Ordinance, 1988 | ordinance | XXV | 1988 | not_current from 1989-04-30 |  |  | 5 | en |
+| 2369 | Tax Laws (Repeal) Ordinance, 1988 | ordinance | XXIII | 1988 | not_current from 1989-04-30 |  |  | 7 | en |
+| 2370 | The Enforcement of Shari'ah (Revised) Ordinance, 1988 | ordinance | XXI | 1988 | not_current from 1989-04-30 |  |  | 83 | en |
+| 2371 | The Enforcement of Shari'ah Ordinance, 1988 | ordinance |  | 1988 | not_current from 1989-04-30 |  |  | 85 | en |
+| 2372 | The Finance Act, 1988 | act | VI | 1988 | current | 1988-12-26 | 1988-12-26 | 2,024 | en |
+| 2373 | The Finance Ordinance, 1988 | ordinance | LI | 1988 | not_current from 1989-04-30 |  |  | 214 | en |
+| 2374 | The National Tariff Commission Ordinance, 1988 | ordinance | XXX | 1988 | not_current from 1989-04-30 |  |  | 52 | en |
+| 2375 | The Senate (Election of Members from the Federal Capital) Order, 1988 | order | 3 | 1988 | current | 1988-03-16 | 1988-03-16 | 9 | en |
+| 2376 | The Tax Laws (Repeal) Ordinance, 1988 | ordinance | XXIII | 1988 | not_current from 1989-04-30 |  |  | 6 | en |
+| 2377 | Transfer of Managed Establishments (Amendment) Ordinance, 1988 | ordinance | XXXII | 1988 | not_current from 1989-04-30 |  |  | 6 | en |
+| 2378 | Martial Law Regulation No. 60 (Repeal) Act, 1989 | act | VI | 1989 | current |  |  | 3 | en |
+| 2379 | The Election Commission (Officers and Servants) Rules, 1989 | rules |  | 1989 | current | 1989-02-05 |  | 52 | en |
+| 2380 | The Finance Act, 1989 | act | V | 1989 | current | 1989-06-29 |  | 469 | en |
+| 2381 | The Registration of Printing Press and Publications Ordinance, 1989 | ordinance | XII | 1989 | not_current from 1990-04-30 |  |  | 170 | en |
+| 2382 | Occupational Groups and Services (Probation, Training and Seniority) Rules, 1990 | rules |  | 1990 | current |  |  | 55 | en |
+| 2383 | Sales Tax Act, 1990 | act | VII | 1990 | current |  |  | 2,020 | en |
+| 2384 | Special Courts for Speedy Trial Ordinance, 1990 | ordinance | VI | 1990 | not_current from 1991-04-30 |  |  | 40 | en |
+| 2385 | The Federal Services Medical Attendance Rules, 1990 | rules |  | 1990 | current | 1990-08-11 |  | 85 | en |
+| 2386 | The Finance Act, 1990 | act |  | 1990 | current | 1990-06-30 | 1990-06-30 | 649 | en |
+| 2387 | The National Tariff Commission Act, 1990 | act |  | 1990 | not_current from 2015-09-05 | 1990-06-24 | 1990-06-24 | 54 | en |
+| 2388 | The Pakistan Telecommunication Ordinance, 1990 | ordinance | XVI | 1990 | not_current from 1991-04-30 |  |  | 100 | en |
+| 2389 | The Registration of Printing and Publications Ordinance, 1990 | ordinance | XIII | 1990 | not_current from 1991-04-30 |  |  | 167 | en |
+| 2390 | The Sales Tax Act, 1990 | act |  | 1990 | current (as made; served via its consolidated text) |  |  | 285 | en |
+| 2391 | Employment of Children Act, 1991 | act | V | 1991 | current | 1991-04-02 |  | 149 | en |
+| 2392 | Enforcement of Shari’ah Act, 1991 | act | X | 1991 | current | 1991-06-05 | 1991-06-05 | 59 | en |
+| 2393 | National Highway Authority Act, 1991 | act | XI | 1991 | current | 1991-06-16 | 1991-06-16 | 165 | en |
+| 2394 | Pakistan Bait-ul-Mal Act, 1991 | act |  | 1991 | current |  |  | 95 | en |
+| 2395 | Surrender of Illicit Arms Act, 1991 | act |  | 1991 | current |  |  | 40 | en |
+| 2396 | The Anti-Narcotics Task Force Ordinance, 1991 | ordinance | XLI | 1991 | not_current from 1992-04-30 |  |  | 29 | en |
+| 2397 | The Companies (Amendment) Act, 1991 | act | XVII | 1991 | current |  |  | 3 | en |
+| 2398 | The Distribution of Electricity Profits from Hydro-Electric Stations to Provinces, Order, 1991 | order | 3 | 1991 | current | 1991-06-02 |  | 11 | en |
+| 2399 | The Distribution of Revenues and Grants-in-Aid Order, 1991 | order | I | 1991 | current | 1991-04-20 |  | 20 | en |
+| 2400 | The Finance Act, 1991 | act | XII | 1991 | current | 1991-06-20 | 1991-06-20 | 433 | en |
+| 2401 | The Judges (Leave, Pension and Privileges) (Third Amendment) Order, 1991 | order | 11 | 1991 | current |  |  | 7 | en |
+| 2402 | The National Highway Authority Ordinance, 1991 | ordinance | IV | 1991 | not_current from 1992-04-30 |  |  | 136 | en |
+| 2403 | The Pakistan Maritime Shipping (Regulation and Control)(Repeal) Act, 1991 | act | XIX | 1991 | current |  |  | 5 | en |
+| 2404 | The Pakistan Maritime Shipping (Regulation and Control)(Repeal) Ordinance, 1991 | ordinance | XXVIII | 1991 | not_current from 1992-04-30 |  |  | 6 | en |
+| 2405 | The Pakistan Telecommunication Corporation Act, 1991 | act | XVIII | 1991 | current |  |  | 119 | en |
+| 2406 | The Pakistan Telecommunication Corporation Ordinance, 1991 | ordinance | XXVII | 1991 | not_current from 1992-04-30 |  |  | 101 | en |
+| 2407 | The Protection of Economic Reforms Ordinance, 1991 | ordinance | XXXIX | 1991 | not_current from 1992-04-30 |  |  | 25 | en |
+| 2408 | The Salary of Judges of Superior Courts Order, 1991 | order | 9 | 1991 | current |  |  | 5 | en |
+| 2409 | The Special Courts for Speedy Trials Ordinance, 1991 | ordinance | XXXVIII | 1991 | not_current from 1992-04-30 |  |  | 76 | en |
+| 2410 | The Surrender of Illicit Arms Ordinance, 1991 | ordinance | XX | 1991 | not_current from 1991-11-01 | 1991-07-01 |  | 41 | en |
+| 2411 | The Terrorist Affected Areas (Special Courts) Ordinance, 1991 | ordinance |  | 1991 | not_current from 1992-04-30 |  |  | 143 | en |
+| 2412 | The Transfer of High Court Judges (Allowances and Privileges) (Amendment) Order, 1991 | order | 10 | 1991 | current |  |  | 2 | en |
+| 2413 | Bonded Labour System (Abolition) Act, 1992 | act | III | 1992 | current | 1992-03-11 | 1992-03-11 | 78 | en |
+| 2414 | CDA Employees Service Regulations, 1992 (Volume I, updated to 10 August 2022) | regulation |  | 1992 | current |  |  | 1,293 | en |
+| 2415 | CDA Employees Service Regulations, 1992 (Volume II, updated to 10 August 2022) | regulation |  | 1992 | current |  |  | 1,303 | en |
+| 2416 | Cutting of Trees (Prohibition) Act, 1992 | act | XVIII | 1992 | current | 1992-07-29 | 1992-07-29 | 31 | en |
+| 2417 | Indus River System Authority Act, 1992 | act | XXII | 1992 | current | 1992-12-06 | 1992-12-06 | 84 | en |
+| 2418 | Medical Officers (Regularization of Appointments) Act, 1992 | act | XVI | 1992 | current |  |  | 14 | en |
+| 2419 | Pakistan Banking and Finance Services Commission Act, 1992 | act | XIII | 1992 | current | 1992-07-23 | 1992-07-23 | 51 | en |
+| 2420 | Protection of Economic Reforms Act, 1992 | act | XII | 1992 | current | 1992-07-23 | 1992-07-23 | 33 | en |
+| 2421 | Revocation of Privileges Act, 1992 | act | VIII | 1992 | current |  |  | 3 | en |
+| 2422 | Terrorist Affected Areas (Special Courts) Act, 1992 | act | X | 1992 | current | 1992-07-18 | 1992-07-18 | 144 | en |
+| 2423 | The Anti-Narcotics Task Force Ordinance, 1992 | ordinance |  | 1992 | not_current from 1993-04-30 |  |  | 24 | en |
+| 2424 | The Compressed Natural Gas (CNG) (Production and Marketing) Rules, 1992 | rules |  | 1992 | current | 1992-05-13 |  | 331 | en |
+| 2425 | The Finance Act, 1992 | act |  | 1992 | current | 1992-06-30 |  | 1,779 | en |
+| 2426 | The Islamabad Capital Territory (Zoning) Regulation, 1992 | regulation |  | 1992 | current |  |  | 121 | en |
+| 2427 | The Pakistan Postal Services Corporation Ordinance, 1992 | ordinance | XX | 1992 | not_current from 1993-04-30 |  |  | 186 | en |
+| 2428 | The Special Courts for Speedy Trials Act, 1992 | act | IX | 1992 | not_current from 1996-01-01 | 1992-07-18 | 1992-07-18 | 79 | en |
+| 2429 | The Special Courts for Speedy Trials Ordinance, 1992 | ordinance | II | 1992 | not_current from 1992-07-18 |  |  | 75 | en |
+| 2430 | Civil Servants (Confirmation) Rules, 1993 | rules |  | 1993 | current |  |  | 32 | en |
+| 2431 | Civil Servants (Seniority) Rules, 1993 | rules |  | 1993 | current |  |  | 31 | en |
+| 2432 | Companies (Management by Administrator) Rules, 1993 | rules |  | 1993 | current |  |  | 42 |  |
+| 2433 | Initial Appointment to Civil Posts (Relaxation of Upper Age Limit) Rules, 1993 | rules |  | 1993 | current |  |  | 17 | en |
+| 2434 | National Archives Act, 1993 | act | VI | 1993 | current | 1993-03-29 | 1993-03-29 | 54 | en |
+| 2435 | The Anti-Narcotics Task Force Ordinance, 1993 | ordinance | XL | 1993 | not_current from 1994-04-30 |  |  | 32 | en |
+| 2436 | The Anti-Narcotics Task Force Ordinance, No. XIII of 1993 | ordinance | XIII | 1993 | not_current from 1993-11-18 | 1993-07-18 | 1993-07-18 | 33 | en |
+| 2437 | The Banking Tribunals (Validation of Orders) Ordinance, 1993 | ordinance | XXXIX | 1993 | not_current from 1994-04-30 |  |  | 7 | en |
+| 2438 | The Civil Laws (Reforms) Ordinance, 1993 | ordinance | XXXIII | 1993 | not_current from 1994-04-30 |  |  | 81 | en |
+| 2439 | The Creation of Debt Retirement Fund Ordinance, 1993 | ordinance | XXVI | 1993 | not_current from 1994-04-30 |  |  | 20 | en |
+| 2440 | The Finance Act, 1993 | act | X | 1993 | current | 1993-06-28 | 1993-06-28 | 1,186 | en |
+| 2441 | The National Commission for Basic Education Ordinance, 1993 | ordinance | XXXIV | 1993 | not_current from 1994-04-30 |  |  | 48 | en |
+| 2442 | The National Fund for Cultural Heritage Ordinance, 1993 | ordinance | XXXI | 1993 | not_current from 1994-04-30 |  |  | 44 | en |
+| 2443 | The National University of Sciences and Technology Ordinance, 1993 | ordinance |  | 1993 | not_current from 1994-04-30 |  |  | 198 | en |
+| 2444 | The Pakistan Postal Services Corporation Ordinance, 1993 | ordinance | XLIII | 1993 | not_current from 1994-04-30 |  |  | 182 | en |
+| 2445 | The Pension of Judges of Superior Courts Order, 1993 | order | 2 | 1993 | current | 1993-10-19 |  | 6 | en |
+| 2446 | Banking Tribunals (Validation of Orders) Act, 1994 | act | V | 1994 | current |  |  | 5 | en |
+| 2447 | Maritime Security Agency, Act, 1994 | act | X | 1994 | current |  |  | 103 | en |
+| 2448 | National Fund for Cultural Heritage Act, 1994 | act | VIII | 1994 | current | 1994-06-08 | 1994-06-08 | 41 | en |
+| 2449 | Pakistan Postal Service's Corporation Ordinance, 1994 | ordinance | LXXXII | 1994 | not_current from 1995-04-30 |  |  | 187 | en |
+| 2450 | The Anti-Narcotics Task Force Ordinance, 1994 | ordinance | LXXVI | 1994 | not_current from 1995-04-30 |  |  | 32 | en |
+| 2451 | The Civil Laws (Reforms) Act, 1994 | act | XIV | 1994 | current | 1994-07-27 | 1994-07-27 | 78 | en |
+| 2452 | The Civil Laws (Reforms) Ordinance, 1994 | ordinance | XXX | 1994 | not_current from 1995-04-30 |  |  | 72 | en |
+| 2453 | The Cotton Standardization Ordinance, 1994 | ordinance | LXXXI | 1994 | not_current from 1995-04-30 |  |  | 111 | en |
+| 2454 | The Finance Act, 1994 | act | XII | 1994 | current | 1994-06-30 | 1994-06-30 | 973 | en |
+| 2455 | The Heavy Industries Board Ordinance, 1994 | ordinance | LXVII | 1994 | not_current from 1995-04-30 |  |  | 50 | en |
+| 2456 | The National University of Sciences and Technology Ordinance, 1994 | ordinance | LIX | 1994 | not_current from 1995-04-30 |  |  | 208 | en |
+| 2457 | The Revision of Emoluments of Public Representatives Ordinance, 1994 | ordinance | LXXII | 1994 | not_current from 1995-04-30 |  |  | 172 | en |
+| 2458 | The Salary of Judges of Superior Courts Order, 1994 | order |  | 1994 | current | 1994-10-25 |  | 11 | en |
+| 2459 | The Special Courts for Speedy Trials (Repeal) Ordinance, 1994 | ordinance | LXXIX | 1994 | not_current from 1995-04-30 |  |  | 15 | en |
+| 2460 | The Telecommunications Ordinance, 1994 | ordinance | LXXVII | 1994 | not_current from 1995-04-30 |  |  | 141 | en |
+| 2461 | The Tribunal for Disadvantaged Persons Ordinance, 1994 | ordinance | LXVIII | 1994 | not_current from 1995-04-30 |  |  | 98 | en |
+| 2462 | Credit Rating Companies Rules, 1995 | rules |  | 1995 | current |  |  | 50 |  |
+| 2463 | Islamabad Consumers Protection Act, 1995 | act | III | 1995 | current |  |  | 77 | en |
+| 2464 | Notification No. S.R.O. 319 (I)/2002 regarding amendments in Credit Rating Companies Rules, 1995. | notification |  | 1995 | current |  |  | 21 |  |
+| 2465 | Registration of Printing Press and Publications Ordinance, 1995 | ordinance | CXXI | 1995 | not_current from 1996-04-30 |  |  | 174 | en |
+| 2466 | The Anti Narcotics Force Ordinance, 1995 | ordinance | XCVI | 1995 | not_current from 1996-04-30 |  |  | 92 | en |
+| 2467 | The Control of Narcotic Substances Ordinance, 1995 | ordinance | CXXII | 1995 | not_current from 1996-04-30 |  |  | 356 | en |
+| 2468 | The Cotton Standardization Ordinance, 1995 | ordinance | CXI | 1995 | not_current from 1996-04-30 |  |  | 117 | en |
+| 2469 | The Finance Act, 1995 | act | I | 1995 | current | 1995-06-29 | 1995-06-29 | 473 | en |
+| 2470 | The Heavy Industries Board Ordinance, 1995 | ordinance | CXVIII | 1995 | not_current from 1996-04-30 |  |  | 52 | en |
+| 2471 | The Judges (Leave, Pension and Privileges) Order, 1995 | order | 5 | 1995 | current |  |  | 5 | en |
+| 2472 | The National Mass Transit Authority Ordinance, 1995 | ordinance | CXXIX | 1995 | not_current from 1996-04-30 |  |  | 137 | en |
+| 2473 | The National University of Sciences and Technology Ordinance, 1995 | ordinance | CXXIII | 1995 | not_current from 1996-04-30 |  |  | 209 | en |
+| 2474 | The Pakistan Electric Power Regulation Authority Ordinance, 1995 | ordinance | LXXXVI | 1995 | not_current from 1996-04-30 |  |  | 280 | en |
+| 2475 | The Pakistan Electric Power Regulatory Authority Ordinance, 1995 | ordinance | CXXVI | 1995 | not_current from 1996-04-30 |  |  | 261 | en |
+| 2476 | The Pakistan Institute of Medical Sciences Ordinance, 1995 | ordinance | CXXX | 1995 | not_current from 1996-04-30 |  |  | 115 | en |
+| 2477 | The Pakistan Postal Services Corporation Ordinance, 1995 | ordinance | CV | 1995 | not_current from 1996-04-30 |  |  | 193 | en |
+| 2478 | The Pakistan Telecommunication (Re-Organization) Ordinance, 1995 | ordinance | CXV | 1995 | not_current from 1996-04-30 |  |  | 368 | en |
+| 2479 | The Pension of Judges of Superior Courts Order, 1995 | order | 3 | 1995 | current | 1995-04-04 |  | 7 | en |
+| 2480 | The Registration of Printing Press and Publications Ordinance, 1995 | ordinance | XCV | 1995 | not_current from 1996-04-30 |  |  | 174 | en |
+| 2481 | The Revision of Emoluments of Public Representatives Ordinance, 1995 | ordinance | XCVIII | 1995 | not_current from 1996-04-30 |  |  | 172 | en |
+| 2482 | The Salary of Judges of Superior Courts Order, 1995 | order | 4 | 1995 | current | 1995-08-23 |  | 6 | en |
+| 2483 | The Special Courts for Speedy Trials (Repeal) Ordinance, 1995 | ordinance | CLL | 1995 | not_current from 1996-04-30 |  |  | 16 | en |
+| 2484 | The Telecommunications Ordinance, 1995 | ordinance | CIII | 1995 | not_current from 1996-04-30 |  |  | 152 | en |
+| 2485 | The Tribunal for Disadvantaged Persons Ordinance, 1995 | ordinance | CIV | 1995 | not_current from 1996-04-30 |  |  | 98 | en |
+| 2486 | Abolition of the Punishment of Whipping Act, 1996 | act | VII | 1996 | current |  |  | 7 | en |
+| 2487 | Amendments in Companies (Issue of Capital) Rules, 1996 | rules |  | 1996 | current | 1996-02-08 |  | 162 |  |
+| 2488 | Central Depository Companies (Establishment and Regulation) Rules, 1996 | rules |  | 1996 | current |  |  | 63 |  |
+| 2489 | Pakistan Standards and Quality Control Authority Act, 1996 | act | VI | 1996 | current |  |  | 175 | en |
+| 2490 | Pakistan Telecommunication (Re-organization) Act, 1996 | act |  | 1996 | current |  |  | 487 | en |
+| 2491 | Pakistan Veterinary Medical Council Act, 1996 | act | III | 1996 | current |  |  | 109 | en |
+| 2492 | Special Courts for Speedy Trials (Repeal) Act, 1996 | act | XI | 1996 | current |  |  | 13 | en |
+| 2493 | The Anti Narcotics Force Ordinance, 1996 | ordinance | CXIV | 1996 | not_current from 1997-04-30 |  |  | 96 | en |
+| 2494 | The Awami Hajj Trust Ordinance, 1996 | ordinance |  | 1996 | not_current from 1997-04-30 |  |  | 62 | en |
+| 2495 | The Control of Narcotic Substances Ordinance, 1996 | ordinance | XCIV | 1996 | not_current from 1997-04-30 |  |  | 331 | en |
+| 2496 | The Cotton Standardization Ordinance, 1996 | ordinance | LXX | 1996 | not_current from 1997-04-30 |  |  | 109 | en |
+| 2497 | The Ehtesab Ordinance, 1996 | ordinance | CXI | 1996 | not_current from 1997-04-30 |  |  | 121 | en |
+| 2498 | The Employees’ Provident Fund (Investment in Listed Securities) Rules, 1996 | rules |  | 1996 | current | 1996-02-26 |  | 14 |  |
+| 2499 | The Finance Act, 1996 | act | IX | 1996 | current | 1996-06-30 | 1996-06-30 | 3,405 | en |
+| 2500 | The Heavy Industries Board Ordinance, 1996 | ordinance | LXIII | 1996 | not_current from 1997-04-30 |  |  | 57 | en |
+| 2501 | The Legal Reforms Ordinance, 1996 | ordinance | XCIX | 1996 | not_current from 1997-04-30 |  |  | 36 | en |
+| 2502 | The National Mass Transit Authority Ordinance, 1996 | ordinance |  | 1996 | not_current from 1997-04-30 |  |  | 130 | en |
+| 2503 | The National University of Sciences and Technology Ordinance, 1996 | ordinance | CI | 1996 | not_current from 1997-01-01 |  |  | 192 | en |
+| 2504 | The Pakistan Electric Power Regulatory Authority Ordinance, 1996 | ordinance |  | 1996 | not_current from 1997-04-30 |  |  | 234 | en |
+| 2505 | The Pakistan Institute of Medical Sciences Ordinance, 1996 | ordinance | LX | 1996 | not_current from 1997-04-30 |  |  | 106 | en |
+| 2506 | The Pakistan Postal Services Corporation Ordinance, 1996 | ordinance | XXVII | 1996 | not_current from 1997-04-30 |  |  | 187 | en |
+| 2507 | The Registration of Printing Press and Publications Ordinance, 1996 | ordinance | XCVI | 1996 | not_current from 1997-04-30 |  |  | 163 | en |
+| 2508 | The Revision of Emoluments of Public Representatives Ordinance, 1996 | ordinance |  | 1996 | not_current from 1997-04-30 |  |  | 180 | en |
+| 2509 | The Tax Adjustments Ordinance, 1996 | ordinance |  | 1996 | not_current from 1997-04-30 |  |  | 14 | en |
+| 2510 | The Tax on Agricultural Land Ordinance, 1996 | ordinance | CXXIV | 1996 | not_current from 1997-04-30 |  |  | 16 | en |
+| 2511 | The Tribunal for Disadvantaged Persons Ordinance, 1996 | ordinance | XCVII | 1996 | not_current from 1997-04-30 |  |  | 95 | en |
+| 2512 | The Women in Distress and Detention Fund Act, 1996 | act | XV | 1996 | not_current from 2020-01-01 (as made; served via its consolidated text) |  |  | 44 | en |
+| 2513 | Women in Distress and Detention Fund Act, 1996 | act | XV | 1996 | not_current from 2020-01-01 |  |  | 45 | en |
+| 2514 | Anti Narcotics Force Act, 1997 | act | III | 1997 | current | 1997-04-12 | 1997-04-12 | 91 | en |
+| 2515 | Anti-terrorism Act, 1997 | act |  | 1997 | current |  |  | 650 | en |
+| 2516 | Central Depositories Act, 1997 | act | XIX | 1997 | current |  |  | 240 | en |
+| 2517 | Control of Narcotic Substances Act, 1997 | act |  | 1997 | current |  |  | 586 | en |
+| 2518 | Federal Judicial Academy Act, 1997 | act | XXVIII | 1997 | current |  |  | 82 | en |
+| 2519 | Heavy Industries Taxila Board Act, 1997 | act | XII | 1997 | current |  |  | 58 | en |
+| 2520 | National University of Sciences and Technology Act, 1997 | act | XX | 1997 | current |  |  | 222 | en |
+| 2521 | Pakistan Environmental Protection Act, 1997 | act | XXXIV | 1997 | current |  |  | 284 | en |
+| 2522 | Pakistan Fish Inspection and Quality Control Act, 1997 | act | XXXV | 1997 | current |  |  | 76 | en |
+| 2523 | Regulation of Generation Transmission and Distribution of Electric Power Act, 1997 | act |  | 1997 | current |  |  | 591 | en |
+| 2524 | Securities and Exchange Commission of Pakistan Act, 1997 | act |  | 1997 | current |  |  | 669 | en |
+| 2525 | Supreme Court (Number of Judges) Act, 1997 | act | XXXIII | 1997 | current | 1997-11-01 | 1997-11-01 | 3 | en |
+| 2526 | The Banking Companies (Recovery of Loans, Advances, Credits and Finances) Act, 1997 | act |  | 1997 | current |  |  | 90 | en |
+| 2527 | The Banking Companies (Recovery of Loans, Advances, Credits and Finances) Ordinance, 1997 | ordinance | XXV | 1997 | not_current from 1998-04-30 |  |  | 188 | en |
+| 2528 | The Capital Development Authority Special Court (Recovery of Illegal Gains) Ordinance, 1997 | ordinance |  | 1997 | not_current from 1998-04-30 |  |  | 66 | en |
+| 2529 | The Central Depositories Ordinance, 1997 | ordinance | XII | 1997 | not_current from 1998-04-30 |  |  | 248 | en |
+| 2530 | The Control of Narcotic Substances Ordinance, 1997 | ordinance | XLIII | 1997 | not_current from 1997-07-02 | 1997-03-02 | 1997-03-02 | 495 | en |
+| 2531 | The Cotton Standardization Ordinance, 1997 | ordinance | V | 1997 | not_current from 1998-04-30 |  |  | 117 | en |
+| 2532 | The Distribution of Revenues and Grants-in-Aid Order, 1997 | order | 1 | 1997 | current | 1997-02-12 |  | 22 | en |
+| 2533 | The Ehtesab Act, 1997 | act | I | 1997 | not_current from 2021-01-01 |  |  | 105 | en |
+| 2534 | The Ehtesab Ordinance, 1997 | ordinance | XX | 1997 | not_current from 1998-04-30 |  |  | 117 | en |
+| 2535 | The Electronic Media Regulatory Authority Ordinance, 1997 | ordinance | XXXV | 1997 | not_current from 1998-04-30 |  |  | 72 | en |
+| 2536 | The Exchange Risk Coverage Ordinance, 1997 | ordinance | XXXVI | 1997 | not_current from 1998-04-30 |  |  | 17 | en |
+| 2537 | The Federal Judicial Academy Ordinance, 1997 | ordinance | XVI | 1997 | not_current from 1998-04-30 |  |  | 70 | en |
+| 2538 | The Finance Act, 1997 | act | XXII | 1997 | current | 1997-06-30 | 1997-06-30 | 953 | en |
+| 2539 | The Freedom of Information Ordinance, 1997 | ordinance |  | 1997 | not_current from 1998-04-30 |  |  | 38 | en |
+| 2540 | The Heavy Industries Board Act, 1997 | act | XII | 1997 | current (as made; served via its consolidated text) |  |  | 53 | en |
+| 2541 | The Heavy Industries Board Ordinance, 1997 | ordinance | XIV | 1997 | not_current from 1998-04-30 |  |  | 55 | en |
+| 2542 | The High Court Judges (Leave, Pension and Privileges) Order, 1997 | order | 3 | 1997 | current | 1997-02-12 |  | 87 | en |
+| 2543 | The Islamabad Capital Territory Pre-emption Ordinance, 1997 | ordinance | XXXI | 1997 | not_current from 1998-04-30 |  |  | 93 | en |
+| 2544 | The Legal Reforms Act, 1997 | act | XXIII | 1997 | current | 1997-07-03 | 1997-07-03 | 49 | en |
+| 2545 | The Legal Reforms Ordinance, 1997 | ordinance | XL | 1997 | not_current from 1997-07-03 |  |  | 45 | en |
+| 2546 | The Marriages (Prohibition of Wasteful Expenses) Act, 1997 | act | XXI | 1997 | current | 1997-06-21 |  | 20 | en |
+| 2547 | The Marriages (Prohibition of Wasteful Expenses) Ordinance, 1997 | ordinance | XLVIII | 1997 | not_current from 1998-04-30 |  |  | 20 | en |
+| 2548 | The National Highways Safety Ordinance, 1997 | ordinance | LIII | 1997 | not_current from 1998-04-30 |  |  | 844 | en |
+| 2549 | The National University of Sciences and Technology Ordinance, 1997 | ordinance | XXXII | 1997 | not_current from 1998-04-30 |  |  | 205 | en |
+| 2550 | The Natural Gas Regulatory Authority Ordinance, 1997 | ordinance | LII | 1997 | not_current from 1998-04-30 |  |  | 154 | en |
+| 2551 | The Pakistan Electric Power Regulatory Authority Ordinance, 1997 | ordinance | XLV | 1997 | not_current from 1997-07-02 | 1997-03-02 |  | 260 | en |
+| 2552 | The Prohibition of Division of Residential Plots Ordinance, 1997 | ordinance | XXII | 1997 | not_current from 1998-04-30 |  |  | 10 | en |
+| 2553 | The Registration of Printing Press and Publications Ordinance, 1997 | ordinance | XLVI | 1997 | not_current from 1998-04-30 |  |  | 174 | en |
+| 2554 | The Resolution Trust Corporation of Pakistan Ordinance, 1997 | ordinance | XXX | 1997 | not_current from 1998-04-30 |  |  | 105 | en |
+| 2555 | The Securities and Exchange Commission of Pakistan Act, 1997, with up-to-date amendments | act | XLII | 1997 | current | 1997-12-19 |  | 734 |  |
+| 2556 | The Supreme Court Judges (Leave, Pension and Privileges) Order, 1997 | order | 2 | 1997 | current |  |  | 72 | en |
+| 2557 | Foreign Exchange (Temporary Restrictions) Act, 1998 | act | IV | 1998 | current |  |  | 17 | en |
+| 2558 | The Authority for Aiwan-e-Iqbal Ordinance, 1998 | ordinance | VI | 1998 | not_current from 1999-04-30 |  |  | 49 | en |
+| 2559 | The Companies (Audit of Cost Accounts) Rules, 1998 | rules |  | 1998 | current |  |  | 43 |  |
+| 2560 | The Contempt of Court Ordinance, 1998 | ordinance |  | 1998 | not_current from 1999-04-30 |  |  | 70 | en |
+| 2561 | The Eradication of Corrupt Business Practices Ordinance, 1998 | ordinance |  | 1998 | not_current from 1999-04-30 |  |  | 33 | en |
+| 2562 | The Finance Act, 1998 | act |  | 1998 | current |  |  | 489 | en |
+| 2563 | The National Electric Power Regulatory Authority (Tariff Standards and Procedure) Rules, 1998 | rules |  | 1998 | current |  |  | 243 | en |
+| 2564 | The Offences in Respect of Electricity (Emergency Provisions) Ordinance, 1998 | ordinance |  | 1998 | not_current from 1999-04-30 |  |  | 17 | en |
+| 2565 | The Pakistan Armed Forces (Acting in Aid of the Civil Power) Ordinance, 1998 | ordinance |  | 1998 | not_current from 1999-04-30 |  |  | 32 | en |
+| 2566 | The Preparation of Electoral Rolls (Federally Administered Tribal Areas) (Repeal) Order, 1998 | order |  | 1998 | current |  |  | 4 | en |
+| 2567 | The Salary of Judges of Superior Courts Order, 1998 | order | 1 | 1998 | current |  |  | 6 | en |
+| 2568 | Export Development Fund Act, 1999 | act | VI | 1999 | current | 1999-07-28 | 1999-07-28 | 101 | en |
+| 2569 | Karachi Electric Supply Corporation (Removal from Service) Ordinance, 1999 | ordinance | I | 1999 | not_current from 2000-01-24 | 1999-09-24 | 1999-09-24 | 6 | en |
+| 2570 | National Accountability Ordinance, 1999 | ordinance | XVIII | 1999 | current |  |  | 315 | en |
+| 2571 | National Accountability Ordinance, 1999 | ordinance | 19 | 1999 | current |  |  | 275 | en |
+| 2572 | The Companies (Asset Backed Securitization) Rules, 1999 | rules |  | 1999 | current | 1999-12-14 |  | 62 | en |
+| 2573 | The Companies (Buy-Back of Shares) Rules, 1999 | rules |  | 1999 | current |  |  | 64 |  |
+| 2574 | The Companies (Rehabilitation of Sick Industrial Units) Rules, 1999 | rules |  | 1999 | current |  |  | 10 |  |
+| 2575 | The Finance Act, 1999 | act |  | 1999 | current |  |  | 2,646 | en |
+| 2576 | The Islamabad Multi-Unit Buildings (Sub-Division) Regulation, 1999 | regulation |  | 1999 | current | 1999-04-15 | 1999-04-15 | 42 | en |
+| 2577 | The National Electric Power Regulatory Authority Licensing (Distribution) Rules, 1999 | rules |  | 1999 | current |  |  | 191 | en |
+| 2578 | Anti-Dumping Duties Ordinance, 2000 | ordinance |  | 2000 | not_current from 2015-09-08 |  |  | 367 | en |
+| 2579 | Bahria University Ordinance, 2000 | ordinance | V | 2000 | current | 2000-02-07 | 2000-02-07 | 259 | en |
+| 2580 | Chemical Weapons Convention Implementation Ordinance, 2000 | ordinance | LIV | 2000 | current | 2000-10-11 | 2000-10-11 | 393 | en |
+| 2581 | Companies Share Capital (Variation in Rights and Privileges) Rules, 2000 | rules |  | 2000 | current | 2000-08-28 |  | 20 |  |
+| 2582 | COMSATS Institute of Information Technology Ordinance, 2000 | ordinance | XXXVIII | 2000 | not_current from 2018-04-24 | 2000-08-12 | 2000-08-12 | 273 | en |
+| 2583 | Corporate and Industrial Restructuring Corporation Ordinance, 2000 | ordinance | L | 2000 | current |  |  | 208 | en |
+| 2584 | Establishment of the Office of Federal Tax Ombudsman Ordinance, 2000 | ordinance | XXXV | 2000 | current | 2000-08-11 | 2000-08-11 | 187 | en |
+| 2585 | Insurance Ordinance, 2000 | ordinance | XXXIX | 2000 | current | 2000-08-19 | 2000-08-19 | 1,291 | en |
+| 2586 | Islamabad Capital Territory Shops, Business and Industrial Establishments (Security) Ordinance, 2000 | ordinance | XXX | 2000 | current | 2000-07-27 | 2000-07-27 | 12 | en |
+| 2587 | Marriage Functions (Prohibition of Ostentatious Displays and Wasteful Expenses) Ordinance, 2000 | ordinance | II | 2000 | current | 2000-01-13 | 2000-01-13 | 17 | en |
+| 2588 | National Database and Registration Authority Ordinance, 2000 | ordinance |  | 2000 | current |  |  | 251 | en |
+| 2589 | National Highways Safety Ordinance, 2000 | ordinance | XL | 2000 | current | 2000-09-02 | 2000-09-02 | 881 | en |
+| 2590 | National Insurance Corporation (Reorganization) Ordinance, 2000 | ordinance | XXXVII | 2000 | current | 2000-08-11 | 2000-08-11 | 36 | en |
+| 2591 | National University of Computer and Emerging Sciences Ordinance, 2000 | ordinance | XXIII | 2000 | current | 2000-07-01 | 2000-07-01 | 288 | en |
+| 2592 | National University of Modern Languages Ordinance, 2000 | ordinance | XVIII | 2000 | current | 2000-05-29 | 2000-05-29 | 278 | en |
+| 2593 | Natural Gas Regulatory Authority Ordinance, 2000 | ordinance | I | 2000 | current |  |  | 142 | en |
+| 2594 | Non-Performing Assets and Rehabilitation of Industrial Undertaking (Legal Proceedings) Ordinance, 2000 | ordinance | LVIII | 2000 | current | 2000-11-17 |  | 103 | en |
+| 2595 | Notification No. SRO 183(I)/2001- amendments in Notification No. SRO 862(I)/2000- dated December 06, 2000 | notification |  | 2000 | current | 2000-12-06 |  | 5 |  |
+| 2596 | Notification No. SRO 528(I)/2000- regarding constitution of Appellate Benches | notification |  | 2000 | current |  |  | 3 |  |
+| 2597 | Notification No. SRO 863(I)/2000- regarding delegation of powers and functions to the Commissioners | notification |  | 2000 | current |  |  | 3 |  |
+| 2598 | Notification No. SRO 864(I)/2000- regarding delegation of powers of revision to the Commissioners | notification |  | 2000 | current |  |  | 3 |  |
+| 2599 | Notification regarding investment in the units of Unit Trust of Pakistan (UTP) | notification |  | 2000 | current |  |  | 1 |  |
+| 2600 | Pakistan Aeronautical Complex Board Ordinance, 2000 | ordinance | XXVIII | 2000 | current | 2000-07-20 | 2000-07-20 | 52 | en |
+| 2601 | Pakistan Institute of Engineering and Applied Sciences Ordinance, 2000 | ordinance | X | 2000 | current | 2000-03-22 | 2000-03-22 | 129 | en |
+| 2602 | Pakistan Insurance Corporation (Re-Organization) Ordinance, 2000 | ordinance | XXXVI | 2000 | current | 2000-08-11 | 2000-08-11 | 39 | en |
+| 2603 | Patents Ordinance, 2000 | ordinance |  | 2000 | current |  |  | 493 | en |
+| 2604 | Privatisation Commission Ordinance, 2000 | ordinance | LII | 2000 | current | 2000-09-28 | 2000-09-28 | 246 | en |
+| 2605 | Registered Designs Ordinance, 2000 | ordinance | XLV | 2000 | current | 2000-09-07 | 2000-09-07 | 158 | en |
+| 2606 | Registered Layout-Designs of Integrated Circuits Ordinance, 2000 | ordinance | XLIX | 2000 | current | 2000-09-12 | 2000-09-12 | 119 | en |
+| 2607 | S.R.O.1386(I)/2020 Delegation of Powers under the Insurance Ordinance,2000 to Executive Director Adj-II(1) | notification | XXXIX | 2000 | current |  |  | 2 |  |
+| 2608 | Secretariat Allowance (Rescission of Orders, etc) Ordinance, 2000 | ordinance | XII | 2000 | current | 2000-03-30 | 2000-03-30 | 7 | en |
+| 2609 | SRO 506 (2021). Delegation of Powers of Insurance Ordinance, 2000 – Supervision Division (Offsite Dept) | notification | XXXIX | 2000 | current |  |  | 2 |  |
+| 2610 | Survey for Documentation of National Economy Ordinance, 2000 | ordinance | XV | 2000 | current | 2000-05-24 | 2000-05-24 | 30 | en |
+| 2611 | The Ad-hoc Members of the Shariat Appellate Bench (Allowance for Attending of Sittings) Order, 2000 | order |  | 2000 | current | 2000-03-22 |  | 5 | en |
+| 2612 | The Anti-Dumping Duties Ordinance, 2000 | ordinance |  | 2000 | not_current from 2015-09-08 (as made; served via its consolidated text) |  |  | 361 | en |
+| 2613 | The Juvenile Justice System Ordinance, 2000 | ordinance | XXII | 2000 | not_current from 2018-05-18 |  |  | 68 | en |
+| 2614 | The Micro-finance Bank Ordinance, 2000 | ordinance | XXXII | 2000 | current |  |  | 189 | en |
+| 2615 | The National Commission on the Status of Women Ordinance, 2000 | ordinance |  | 2000 | not_current from 2012-03-08 |  |  | 56 | en |
+| 2616 | The National Electric Power Regulatory Authority Licensing (Generation) Rules, 2000 | rules |  | 2000 | current | 2000-04-17 |  | 186 | en |
+| 2617 | The Pakistan Telecommunication Rules, 2000 | rules |  | 2000 | current | 2000-11-02 |  | 320 | en |
+| 2618 | The Removal from Service (Special Powers) Ordinance, 2000 | ordinance |  | 2000 | current |  |  | 45 | en |
+| 2619 | The Securities and Exchange Commission of Pakistan (Conduct of Business) Regulations, 2000 | regulation |  | 2000 | current |  |  | 44 | en |
+| 2620 | The Securities and Exchange Policy Board (Conduct of Business) Regulations, 2000 | regulation |  | 2000 | current | 2000-12-07 |  | 36 | en |
+| 2621 | Amend Rule 364 of the Customs Rules, 2001 for Establishment of Customs Examination Foreign Post Facility at Wazirabad for Exports to EU and USA | sro | XLIX | 2001 | current |  |  | 1 |  |
+| 2622 | Amendment in Chapter XXVIII, in Rule 680(4) of the Customs Rules, 2001 | sro | XLIX | 2001 | current |  |  | 1 |  |
+| 2623 | Amendment in Custom Rules, 2001 vide S.R.O 1082(I)/2026 dated 07.07.2026 | sro | XLIX | 2001 | current |  |  | 29 |  |
+| 2624 | Amendment in Customs Rule, 2001 | sro | XLIX | 2001 | current |  |  | 1 |  |
+| 2625 | Amendment in Customs Rules 2001, to include NTN/FTN, CNIC and Passport no in "Cargo Declaration-IGM" | sro |  | 2001 | current |  |  | 1 |  |
+| 2626 | Amendments in Customs Rules, 2001 (EFS Rules-2021) | sro |  | 2001 | current |  |  | 5 |  |
+| 2627 | Auditor General´S (Functions, Powers, Terms and Conditions of Service) Ordinance, 2001 | ordinance | XXIII | 2001 | current | 2001-05-17 |  | 57 | en |
+| 2628 | Board of Investment Ordinance, 2001 | ordinance | XV | 2001 | current | 2001-03-22 | 2001-03-22 | 180 | en |
+| 2629 | Civil Servants (Validation of Rules) Ordinance, 2001 | ordinance | II | 2001 | current | 2001-01-09 | 2001-01-09 | 6 | en |
+| 2630 | Civil Servants (Validation of Rules) Ordinance, 2001 | ordinance | II | 2001 | current |  |  | 8 | en |
+| 2631 | Controller General of Accounts (Appointment Functions and Powers) Ordinance, 2001 | ordinance | XXIV | 2001 | current | 2001-07-01 |  | 41 | en |
+| 2632 | Countervailing Duties Ordinance, 2001 | ordinance | I | 2001 | not_current from 2015-09-08 | 2001-01-03 | 2001-01-03 | 507 | en |
+| 2633 | dated 13-08-2026 - Addition New chapter-XLIX regarding "Overstayed Cargo Management Rules, 2026" in The Custom Rules 2001 | sro | XLIX | 2001 | current |  |  | 17 |  |
+| 2634 | Finance Ordinance, 2001 | ordinance | XXV | 2001 | current |  |  | 339 | en |
+| 2635 | Financial Institutions (Recovery of Finances) Ordinance, 2001 | ordinance | XLVI | 2001 | current | 2001-08-30 | 2001-08-30 | 231 | en |
+| 2636 | Foreign Currency Accounts (Protection) Ordinance, 2001 | ordinance | L | 2001 | current | 2001-09-28 | 2001-09-28 | 18 | en |
+| 2637 | ICT (Tax on Services) Ordinance, 2001 | ordinance | XLII | 2001 | current |  |  | 135 | en |
+| 2638 | Income Tax Ordinance, 2001 | ordinance |  | 2001 | current |  |  | 5,460 | en |
+| 2639 | Islamabad Rent Restriction Ordinance, 2001 | ordinance | IV | 2001 | current | 2001-01-23 | 2001-01-23 | 152 | en |
+| 2640 | Members’ Agents and Traders (Eligibility Standards) Rules, 2001 | rules |  | 2001 | current | 2001-03-09 |  | 20 |  |
+| 2641 | Mental Health Ordinance, 2001 | ordinance |  | 2001 | current |  | 2001-02-20 | 322 | en |
+| 2642 | Microfinance Institutions Ordinance, 2001 | ordinance | LV | 2001 | current |  |  | 194 | en |
+| 2643 | National Tariff Commission Act, 1990 | act |  | 2001 | not_current from 2026-10-20 |  |  | 44 | en |
+| 2644 | National Zakat Foundation (Merger in Bait-ul-Mal) Ordinance, 2001 | ordinance | XVIII | 2001 | current | 2001-04-06 | 2001-04-06 | 20 | en |
+| 2645 | Notification No. SRO 184(I)/2001 | notification |  | 2001 | current |  |  | 4 |  |
+| 2646 | Notification No. SRO 660(I)/2001- dated September 21, 2001 | notification |  | 2001 | current |  |  | 4 |  |
+| 2647 | Notification No. SRO 72(I)/2001- regarding constitution of Appellate Benches | notification |  | 2001 | current |  |  | 4 |  |
+| 2648 | Oil and Gas Development Corporation (Re-Organization) Ordinance, 2001 | ordinance | XXVIII | 2001 | current | 2001-07-05 |  | 29 | en |
+| 2649 | Pakistan Madrasah Education (Establishment and Affiliation of Model Dini Madaris) Board Ordinance, 2001 | ordinance | XL | 2001 | current | 2001-08-18 |  | 129 | en |
+| 2650 | Pakistan Merchant Shipping Ordinance, 2001 | ordinance |  | 2001 | current |  |  | 2,441 | en |
+| 2651 | Pakistan Nuclear Regulatory Authority Ordinance, 2001 | ordinance | III | 2001 | current | 2001-01-22 | 2001-01-22 | 217 | en |
+| 2652 | Private Security Companies Ordinance, 2001 | ordinance | VI | 2001 | current | 2001-02-07 | 2001-02-07 | 101 | en |
+| 2653 | Protection of Communal Properties of Minorities Ordinance, 2001 | ordinance |  | 2001 | current | 2002-01-22 | 2002-01-22 | 15 | en |
+| 2654 | Public Companies (Employees Stock Option Scheme) Rules, 2001 | rules |  | 2001 | current |  |  | 28 |  |
+| 2655 | Regional Development Finance Corporation and Small Business Finance Corporation (Amalgamation and Conversion) Ordinance, 2001 | ordinance | LVI | 2001 | current | 2001-10-19 | 2001-10-19 | 48 | en |
+| 2656 | State Bank of Pakistan (SBP) Banking Services Corporation Ordinance, 2001 | ordinance | LXVII | 2001 | current | 2001-12-31 | 2001-12-31 | 145 | en |
+| 2657 | Stock Exchange Members (Inspection of Books and Record) Rules, 2001 | rules |  | 2001 | current |  |  | 9 |  |
+| 2658 | The Brokers and Agents Registration Rules, 2001 | rules |  | 2001 | current | 2001-05-10 |  | 117 | en |
+| 2659 | The Countervailing Duties Ordinance, 2001 | ordinance | I | 2001 | not_current from 2015-09-08 (as made; served via its consolidated text) |  |  | 398 | en |
+| 2660 | The Customs Rules, 2001 | rules |  | 2001 | current |  |  | 7,668 | en |
+| 2661 | The Duty and Tax Remission for Export | act | XLIX | 2001 | current |  |  | 186 | en |
+| 2662 | The Income Tax Ordinance, 2001 | ordinance |  | 2001 | current (as made; served via its consolidated text) |  |  | 2,337 | en |
+| 2663 | The Islamabad Capital Territory (Tax on Services) Ordinance, 2001 | ordinance | XLII | 2001 | current (as made; served via its consolidated text) |  |  | 25 | en |
+| 2664 | The Juvenile Justice Rules, 2001 | rules |  | 2001 | current | 2001-12-06 |  | 70 | en |
+| 2665 | The Liquefied Petroleum Gas (Production and Distribution) Rules, 2001 | rules |  | 2001 | current |  |  | 202 | en |
+| 2666 | The Manufacturing Bond Rules, 2001 | rules |  | 2001 | current |  |  | 263 | en |
+| 2667 | The Pakistan Petroleum (Exploration and Production) Rules, 2001 | rules |  | 2001 | current |  |  | 411 | en |
+| 2668 | The Private Security Companies Rules, 2001 | rules | VII | 2001 | current |  |  | 67 | en |
+| 2669 | The Privatisation (Modes and Procedure) Rules, 2001 | rules |  | 2001 | current | 2001-07-31 |  | 30 | en |
+| 2670 | The Privatisation Commission (Authentication of Documents Under Common Seal) Regulations, 2001 | regulation |  | 2001 | current | 2001-08-01 |  | 19 | en |
+| 2671 | The Privatisation Commission (Hiring of Financial Advisor) Regulations, 2001 | regulation |  | 2001 | current |  |  | 31 | en |
+| 2672 | The Privatisation Commission (Hiring of Valuers) Regulations, 2001 | regulation |  | 2001 | current | 2001-11-17 |  | 10 | en |
+| 2673 | The Privatisation Commission (Members Travelling Allowance/ Daily Allowance) Regulations, 2001 | regulation |  | 2001 | current |  |  | 19 | en |
+| 2674 | The Privatisation Commission (Valuation of Property) Rules, 2001 | rules |  | 2001 | current |  |  | 11 | en |
+| 2675 | The Venture Capital Companies and Venture Capital Funds Rules, 2001 | rules |  | 2001 | current | 2001-02-27 |  | 141 | en |
+| 2676 | Trade Marks Ordinance, 2001 | ordinance |  | 2001 | current |  |  | 1,162 | en |
+| 2677 | Agha Khan University Examination Board Ordinance, 2002 | ordinance | CXIV | 2002 | current | 2002-11-08 | 2002-11-08 | 46 | en |
+| 2678 | Agricultural Development Bank of Pakistan (Reorganization and Conversion) Ordinance, 2002 | ordinance | LX | 2002 | current |  |  | 49 | en |
+| 2679 | Air University Ordinance, 2002 | ordinance | CVII | 2002 | current | 2002-10-29 | 2002-10-29 | 259 | en |
+| 2680 | Amendments in the Securities and Exchange Commission (Insurance) Rules, 2002 | notification |  | 2002 | current |  |  | 3 |  |
+| 2681 | Amendments To The Insurance Rules, 2002. | notification |  | 2002 | current |  |  | 78 |  |
+| 2682 | Armed Forces Civil General Transport Companies and Requisition of Civil Transport Ordinance, 2002 | ordinance | CXXII | 2002 | current | 2002-11-14 |  | 21 | en |
+| 2683 | Associated Press of Pakistan Corporation Ordinance, 2002 | ordinance | LXXX | 2002 | current | 2002-10-19 | 2002-10-19 | 95 | en |
+| 2684 | Boilers and Pressure Vessels Ordinance, 2002 | ordinance | CXXI | 2002 | current | 2002-11-13 |  | 195 | en |
+| 2685 | Cantonments Local Government (Elections) Ordinance, 2002 | ordinance | LXXIX | 2002 | not_current from 2026-06-19 |  |  | 226 | en |
+| 2686 | Cantonments Ordinance, 2002 | ordinance |  | 2002 | not_current from 2026-06-19 |  |  | 1,647 | en |
+| 2687 | Cotton Standardization Ordinance, 2002 | ordinance | LXIV | 2002 | current | 2002-10-04 | 2002-10-04 | 96 | en |
+| 2688 | Defamation Ordinance, 2002 | ordinance | LVI | 2002 | current | 2002-10-01 | 2002-10-01 | 46 | en |
+| 2689 | Electronic Transactions Ordinance, 2002 | ordinance | LI | 2002 | current | 2002-09-11 | 2002-09-11 | 241 | en |
+| 2690 | Federal Universities Ordinance, 2002 | ordinance | CXX | 2002 | current | 2002-11-13 |  | 423 | en |
+| 2691 | Federal Urdu University of Arts, Sciences and Technology, Islamabad Ordinance, 2002 | ordinance | CXIX | 2002 | current | 2002-11-13 | 2002-11-13 | 411 | en |
+| 2692 | Foundation University Ordinance, 2002 | ordinance | LXXXVIII | 2002 | current | 2002-10-25 | 2002-10-25 | 318 | en |
+| 2693 | Freedom of Information Ordinance, 2002) | ordinance | XCVI | 2002 | not_current from 2017-01-01 | 2002-10-26 | 2002-10-26 | 87 | en |
+| 2694 | Gwadar Port Authority Ordinance, 2002 | ordinance | LXXVII | 2002 | current | 2002-10-17 | 2002-10-17 | 314 | en |
+| 2695 | Health Services Academy Ordinance, 2002 | ordinance | LXII | 2002 | not_current from 2018-05-18 | 2002-10-04 | 2002-10-04 | 144 | en |
+| 2696 | Higher Education Commission Ordinance, 2002 | ordinance | LIII | 2002 | current | 2002-09-11 | 2002-09-11 | 109 | en |
+| 2697 | Industrial Relations Ordinance, 2002 | ordinance |  | 2002 | not_current from 2008-01-01 |  |  | 499 | en |
+| 2698 | Insurance Rules 2002 amended upto 2004 | rules |  | 2002 | current | 2002-08-07 |  | 310 |  |
+| 2699 | Islamabad Capital Territory Agricultural Produce Markets Ordinance, 2002 | ordinance | CXVIII | 2002 | current |  |  | 287 | en |
+| 2700 | Islamabad Transfusion of Safe Blood Ordinance, 2002 | ordinance | LXXIII | 2002 | current |  |  | 73 | en |
+| 2701 | Islambad Capital Territory Local Government Elections Ordinance, 2002 | ordinance | CII | 2002 | current |  |  | 6 | en |
+| 2702 | Karachi Port Security Force Ordinance, 2002 | ordinance | LXXXIV | 2002 | current | 2002-10-22 | 2002-10-22 | 103 | en |
+| 2703 | Listed Companies (Substantial Acquisition of Voting Shares and Takes-Overs) Ordinance, 2002 | ordinance | CIII | 2002 | current | 2002-10-29 | 2002-10-29 | 211 | en |
+| 2704 | Marketing Of Petroleum Products (Federal Control) (Repeal) Ordinance, 2002 | ordinance | LXXXIX | 2002 | current | 2002-10-26 |  | 39 | en |
+| 2705 | National Commission For Human Development Ordinance, 2002 | ordinance | XXIX | 2002 | current |  |  | 126 | en |
+| 2706 | National Education Foundation Ordinance, 2002 | ordinance | XX | 2002 | current |  |  | 177 | en |
+| 2707 | National Electric Power Regulatory Authority (Fines) Rules, 2002 | rules |  | 2002 | current | 2002-01-19 |  | 87 | en |
+| 2708 | National Institute of Folk and Traditional Heritage (Lok Virsa), Ordinance, 2002 | ordinance | LIV | 2002 | current | 2002-09-17 | 2002-09-17 | 80 | en |
+| 2709 | National Judicial (Policy Making) Committee Ordinance, 2002 | ordinance | LXXI | 2002 | current | 2002-10-09 | 2002-10-09 | 19 | en |
+| 2710 | National School of Public Policy Ordinance, 2002 | ordinance | XCIX | 2002 | current |  |  | 95 | en |
+| 2711 | National Textile University Ordinance, 2002 | ordinance | CXXIV | 2002 | current | 2002-11-15 | 2002-11-15 | 210 | en |
+| 2712 | No 8(2) 2002 Estt. I (148) Appointment of Deputy Speaker as Acting Speaker, National Assembly of Pakistan | act |  | 2002 | current |  |  | 1 | en |
+| 2713 | Notification No. S.R.O. 261 (I)/2002. dated May 10, 2002 | notification |  | 2002 | current |  |  | 5 |  |
+| 2714 | Oil and Gas Regulatory Authority Ordinance, 2002 | ordinance | XVII | 2002 | current |  |  | 311 | en |
+| 2715 | Pakistan Electronic Media Regulatory Authority Ordinance (PEMRA), 2002 | ordinance | XIII | 2002 | current | 2002-03-01 | 2002-03-01 | 200 | en |
+| 2716 | Pakistan Postal Services Management Board Ordinance, 2002 | ordinance | CXXVI | 2002 | current | 2002-11-15 | 2002-11-15 | 116 | en |
+| 2717 | Police Order, 2002 | order |  | 2002 | current |  |  | 881 | en |
+| 2718 | Press Council of Pakistan Ordinance, 2002 | ordinance | XCVII | 2002 | current | 2002-10-26 | 2002-10-26 | 161 | en |
+| 2719 | Press Newspapers, News Agencies and Books Registration Ordinance, 2002 | ordinance | XCVIII | 2002 | current | 2002-10-26 | 2002-10-26 | 168 | en |
+| 2720 | Prevention and Control of Human Trafficking Ordinance, 2002 | ordinance | LIX | 2002 | not_current from 2018-05-30 | 2002-10-03 | 2002-10-03 | 39 | en |
+| 2721 | Prohibition of Smoking and Protection of Non-Smokers Health Ordinance, 2002 | ordinance | LXXIV | 2002 | current | 2002-10-15 |  | 34 | en |
+| 2722 | Protection of Breast Feeding and Child Nutrition Ordinance, 2002 | ordinance | XCIII | 2002 | current |  |  | 115 | en |
+| 2723 | Protection of Communal Properties of Minorities Ordinance, 2001 | ordinance |  | 2002 | current |  |  | 13 | en |
+| 2724 | Prudential Regulations for Infrastructure Project Financing (IPF) | regulation |  | 2002 | current |  |  | 78 | en |
+| 2725 | Public Procurement Regulatory Authority Ordinance, 2002 | ordinance | XXII | 2002 | current | 2002-05-15 | 2002-05-15 | 128 | en |
+| 2726 | Railway Regulatory Authority Ordinance, 2002 | ordinance | XCII | 2002 | current |  |  | 340 | en |
+| 2727 | Riphah International University Ordinance, 2002 | ordinance | LXXVI | 2002 | current |  |  | 266 | en |
+| 2728 | Safeguard Measures Ordinance, 2002 | ordinance | XXXI | 2002 | current |  |  | 223 | en |
+| 2729 | SEC (Insurance) Rules, 2002 | rules |  | 2002 | current | 2002-12-12 |  | 293 |  |
+| 2730 | Small and Medium Enterprises Development Authority Ordinance, 2002 | ordinance | XXXIX | 2002 | current |  |  | 210 | en |
+| 2731 | Small Claims and Minor Offences Courts Ordinance, 2002 | ordinance | XXVI | 2002 | current | 2002-06-19 |  | 164 | en |
+| 2732 | SRO 282 dated 5.3.2021 – Delegation of Powers Notification Takeover Ord 2002 | notification |  | 2002 | current |  |  | 3 |  |
+| 2733 | The Cantonments Local Government (Elections) Ordinance, 2002 | ordinance |  | 2002 | not_current from 2026-06-19 (as made; served via its consolidated text) |  |  | 200 | en |
+| 2734 | The Cantonments Ordinance, 2002 | ordinance |  | 2002 | not_current from 2026-06-19 (as made; served via its consolidated text) | 2002-11-15 |  | 1,273 | en |
+| 2735 | The Federal Investigation Agency (Inquiries and Investigations) Rules, 2002 | rules |  | 2002 | current |  |  | 47 | en |
+| 2736 | The Federally Administered Tribal Areas Local Government Elections Order, 2002 | order |  | 2002 | current |  |  | 10 | en |
+| 2737 | The Finance Ordinance, 2002 | ordinance |  | 2002 | current |  |  | 2,904 | en |
+| 2738 | The Freedom of Information Ordinance, 2002 | ordinance |  | 2002 | not_current from 2017-01-01 (as made; served via its consolidated text) |  |  | 87 | en |
+| 2739 | The Industrial Relations Ordinance, 2002 | ordinance |  | 2002 | not_current from 2008-01-01 (as made; served via its consolidated text) |  |  | 434 | en |
+| 2740 | The Islamabad Capital Territory Compulsory Primary Education Ordinance, 2002 | ordinance |  | 2002 | not_current from 2012-01-01 |  |  | 18 | en |
+| 2741 | The National Database and Registration Authority (Application for National Identity Card) Regulations, 2002 | regulation |  | 2002 | current |  |  | 24 | en |
+| 2742 | The National Database and Registration Authority (National Identity Card) Rules, 2002 | rules |  | 2002 | current |  |  | 180 | en |
+| 2743 | The National Database and Registration Authority (Pakistan Origin Card) Rules, 2002 | rules |  | 2002 | current | 2002-04-02 |  | 158 | en |
+| 2744 | The National Database and Registration Authority Employees (Service) Regulations, 2002 | regulation |  | 2002 | current |  |  | 234 | en |
+| 2745 | The National Electric Power Regulatory Authority (Fees Pertaining to Tariff Standards and Procedure) Regulations, 2002 | regulation |  | 2002 | current | 2002-06-17 |  | 40 | en |
+| 2746 | The Natural Gas Regulatory Authority (Licencing) Rules, 2002 | rules |  | 2002 | current | 2002-02-26 |  | 319 | en |
+| 2747 | The Natural Gas Tariff Rules, 2002 | rules | XVII | 2002 | current | 2002-11-14 |  | 199 | en |
+| 2748 | The Prevention and Control of Human Trafficking Ordinance, 2002 | ordinance |  | 2002 | not_current from 2018-05-30 (as made; served via its consolidated text) |  |  | 34 | en |
+| 2749 | The Privatisation Commission (Delegation of Powers) Regulations, 2002 | regulation |  | 2002 | current | 2002-11-20 |  | 24 | en |
+| 2750 | The Privatisation Commission Advisors/Senior Consultants, Consultants/Transaction Managers and Technical Assistants (Terms and Conditions of Appointment) Regulations, 2002 | regulation |  | 2002 | current |  |  | 37 | en |
+| 2751 | The Privatisation Commission Employees (Appointment and Terms and Conditions of Service) Regulations, 2002 | regulation |  | 2002 | current |  |  | 1,209 | en |
+| 2752 | The Privatisation Commission Staff Car Regulations, 2002 | regulation |  | 2002 | current |  |  | 57 | en |
+| 2753 | The Salary of Judges of Superior Courts Order, 2002 | order |  | 2002 | current |  |  | 5 | en |
+| 2754 | Transfer of Offenders Ordinance, 2002 | ordinance | XXXVII | 2002 | current |  |  | 53 | en |
+| 2755 | Virtual University Ordinance, 2002 | ordinance | LII | 2002 | current |  |  | 409 | en |
+| 2756 | Contempt of Court Ordinance, 2003 | ordinance | V | 2003 | not_current from 2012-07-11 | 2003-12-15 |  | 91 | en |
+| 2757 | Finance Act, 2003 | act | I | 2003 | current | 2003-06-16 |  | 926 | en |
+| 2758 | NBFC Rules 2003 (Updated as of September 14, 2023) | rules |  | 2003 | current |  |  | 235 |  |
+| 2759 | Notification No. S.R.O. 1095(I)/2003 Notification No. S.R.O. 1095(I)/2003 | notification |  | 2003 | current |  |  | 5 |  |
+| 2760 | Notification No. S.R.O. 167 (I)/2003 dated February 14, 2003 | notification |  | 2003 | current |  |  | 4 |  |
+| 2761 | Notification No. S.R.O. 66 (I)/2003 – regarding amendments in Fourth Schedule regarding the issue of the transfer pricing. | notification |  | 2003 | current |  |  | 29 |  |
+| 2762 | Notification No. S.R.O. 68 (I)/2003 – regarding Code of Corporate Governance for Insurance Companies. | notification |  | 2003 | current |  |  | 4 |  |
+| 2763 | Notification No. S.R.O. 975(I)/2003 | notification |  | 2003 | current |  |  | 5 |  |
+| 2764 | Occupational Groups and Services (Final Passing Out Examination) Rules, 2003 | rules |  | 2003 | current |  |  | 18 | en |
+| 2765 | Oct. 01, 2003 Notification No. S.R.O. 943 (I)/2003 | notification |  | 2003 | current |  |  | 4 |  |
+| 2766 | Privatisation Commission (Declaration of Fidelity and Secrecy) Rules, 2003 | rules |  | 2003 | current |  |  | 11 | en |
+| 2767 | S.R.O 1416(I)/2025 Notification to Amendments in Schedule II of NBFC Rules 2003 | notification |  | 2003 | current |  |  | 1 |  |
+| 2768 | S.R.O. 1131 (I)/2007.- In exercise of the powers conferred by section 282B of the Companies Ordinance, 1984 (XLVII of 1984), read with clause (b) of section 43 of the Securities and Exchange Commission of Pakistan Act, 1997 (XLII of 1997), the Securities and Exchange Commission of Pakistan, with the approval of the Federal Government, hereby makes the following amendments in the Non-banking Financ | notification |  | 2003 | current |  |  | 199 |  |
+| 2769 | SECP (Appellate Bench Procedure) Rules, 2003 | rules |  | 2003 | current | 2003-07-25 |  | 118 |  |
+| 2770 | Single Member Companies Rules,2003 | rules |  | 2003 | current |  |  | 207 |  |
+| 2771 | The Complaint Resolution Procedure for Natural Gas, Liquefied Petroleum Gas (LPG), Compressed Natural Gas (CNG) and Refined Oil Products Regulations, 2003 | regulation |  | 2003 | current |  |  | 70 | en |
+| 2772 | The National Electric Power Regulatory Authority (Resolution of Disputes Between Independent Power Producers and Other Licensees) Regulations, 2003 | regulation |  | 2003 | current | 2003-08-28 |  | 7 | en |
+| 2773 | The Non-Banking Finance Companies (Establishment and Regulation) Rules, 2003 | rules |  | 2003 | current |  |  | 260 | en |
+| 2774 | The Patents Rules, 2003 | rules |  | 2003 | current | 2003-12-23 |  | 847 | en |
+| 2775 | The Privatisation Commission (Confidentiality and Secrecy of Documents) Regulations, 2003 | regulation |  | 2003 | current |  |  | 24 | en |
+| 2776 | The Privatisation Commission (Declaration of Fidelity and Secrecy) Rules, 2003 | rules |  | 2003 | current |  |  | 12 | en |
+| 2777 | The Safeguard Measures Rules, 2003 | rules |  | 2003 | current | 2003-01-27 |  | 107 | en |
+| 2778 | The Salary of Judges of Superior Court Order, 2003 | order |  | 2003 | not_current from 2026-10-21 |  |  | 4 | en |
+| 2779 | The Securities and Exchange Commission of Pakistan (Appellate Bench Procedure) Rules, 2003 | rules |  | 2003 | current | 2003-07-25 |  | 114 | en |
+| 2780 | Amendment in Notification No. S.R.O 678(I)/2004 dated 07-08-2004 | notification |  | 2004 | current | 2004-08-07 |  | 2 |  |
+| 2781 | Export Control on Goods, Technologies, Material and Equipment Related to Nuclear and Biological Weapons and Their Delivery Systems Act, 2004 | act | V | 2004 | current | 2004-09-25 | 2004-09-25 | 60 | en |
+| 2782 | Finance Act, 2004 | act |  | 2004 | current | 2004-06-30 |  | 554 | en |
+| 2783 | Injured Persons (Medical Aid) Act, 2004 | act | XII | 2004 | current | 2004-12-15 | 2004-12-15 | 34 | en |
+| 2784 | National Security Council Act, 2004 | act | I | 2004 | current | 2004-04-20 | 2004-04-20 | 29 | en |
+| 2785 | President to Hold Another Office Act, 2004 | act | VII | 2004 | current | 2004-11-30 | 2004-12-31 | 7 | en |
+| 2786 | S.R.O. 537(1)/2004 | sro |  | 2004 | current |  |  | 4 |  |
+| 2787 | S.R.O. 589(I)/2004 -FOURTH SCHEDULE | sro |  | 2004 | current |  |  | 149 |  |
+| 2788 | The Access Promotion Rules, 2004 | rules |  | 2004 | current | 2004-12-31 |  | 79 | en |
+| 2789 | The Contempt of Court Ordinance, 2004 | ordinance |  | 2004 | not_current from 2012-07-11 |  |  | 71 | en |
+| 2790 | The Fixed Line Tariff Regulations, 2004 | regulation |  | 2004 | current | 2004-07-09 |  | 129 | en |
+| 2791 | The Interconnection Disputes Resolution Regulations, 2004 | regulation |  | 2004 | current | 2004-07-09 |  | 152 | en |
+| 2792 | The Islamabad Capital Territory Cooperative Societies Election Rules, 2004 | rules |  | 2004 | current | 2004-05-06 |  | 215 | en |
+| 2793 | The Natural Gas Distribution (Technical Standards) Regulations, 2004 | regulation |  | 2004 | current | 2004-08-05 |  | 491 | en |
+| 2794 | The Salary Of Judges of Superior Courts Order, 2004 | order |  | 2004 | current |  |  | 7 | en |
+| 2795 | The Trade Marks Rules, 2004 | rules |  | 2004 | current |  |  | 1,016 | en |
+| 2796 | Commodity Exchange and Futures Contracts Rules,2005 | rules |  | 2005 | current | 2005-03-15 |  | 143 |  |
+| 2797 | Electronic Filing of Federal Excise Return Rules, 2005 | rules |  | 2005 | current | 2005-12-01 |  | 30 | en |
+| 2798 | Federal Excise Act, 2005 | act |  | 2005 | current |  | 2005-07-01 | 524 | en |
+| 2799 | Federal Excise Rules, 2005 | rules |  | 2005 | current |  |  | 539 | en |
+| 2800 | Fiscal Responsibility and Debt Limitation Act, 2005 | act | VI | 2005 | current | 2005-06-13 | 2005-06-13 | 130 | en |
+| 2801 | Illegal Dispossession Act, 2005 | act | XI | 2005 | current | 2005-07-06 | 2005-07-06 | 40 | en |
+| 2802 | S.R.O 721 (1)/2005 -Exemption form application of clause 6 of Part I of the Fourth Schedule to the Companies Ordinance to listed companies and their subsidiaries till 31st December, 2005 | notification |  | 2005 | current | 2005-07-19 |  | 2 |  |
+| 2803 | S.R.O. 1227(I)/2005 regarding additional information in case of resolution for sale of assets under Section 196 | sro |  | 2005 | current |  |  | 14 |  |
+| 2804 | S.R.O. 1376 (I) 2012 – Amendments in Voluntary Pension System Rules, 2005 | notification |  | 2005 | current |  |  | 75 |  |
+| 2805 | SRO899(I)/2019- Notification of Delegation of powers,VPS Rules 2005 | notification |  | 2005 | current |  |  | 1 |  |
+| 2806 | The Access Promotion Regulations, 2005 | regulation |  | 2005 | current |  |  | 91 | en |
+| 2807 | The Alternative Energy Development Board Ordinance, 2005 | ordinance |  | 2005 | not_current from 2006-04-30 |  |  | 102 | en |
+| 2808 | The Clearing Houses (Registration and Regulation) Rules, 2005 | rules |  | 2005 | current |  |  | 66 | en |
+| 2809 | The Defence Housing Authority Islamabad Ordinance, 2005 | ordinance |  | 2005 | not_current from 2006-04-30 |  |  | 83 | en |
+| 2810 | The Electronic Filing of Federal Excise Return Rules, 2005 | rules |  | 2005 | current |  |  | 26 | en |
+| 2811 | The Federal Excise Act, 2005 | act |  | 2005 | current (as made; served via its consolidated text) |  |  | 278 | en |
+| 2812 | The Finance Act, 2005 | act |  | 2005 | current | 2005-06-29 |  | 1,848 | en |
+| 2813 | The Income Tax Appellate Tribunal Rules, 2005 | rules |  | 2005 | current |  |  | 198 | en |
+| 2814 | The Institute of Space Technology Ordinance, 2005 | ordinance | XXIII | 2005 | not_current from 2006-04-30 |  |  | 362 | en |
+| 2815 | The Intellectual Property Organization of Pakistan Ordinance, 2005 | ordinance |  | 2005 | not_current from 2006-04-30 |  |  | 115 | en |
+| 2816 | The Islamabad Land Disposal Regulation, 2005 | regulation |  | 2005 | current |  |  | 137 | en |
+| 2817 | The Islamabad Residential Sectors Zoning (Building Control) Regulations, 2005 | regulation |  | 2005 | current |  |  | 541 | en |
+| 2818 | The Islamabad Transfusion of Safe Blood Rules, 2005 | rules |  | 2005 | current |  |  | 97 | en |
+| 2819 | The Mobile Number Portability Regulations, 2005 | regulation |  | 2005 | current | 2005-07-04 |  | 151 | en |
+| 2820 | The National Electric Power Regulatory Authority Interim Power Procurement (Procedures and Standards) Regulations, 2005 | regulation |  | 2005 | current | 2005-03-16 |  | 66 | en |
+| 2821 | The National Electric Power Regulatory Authority Performance Standards (Distribution) Rules, 2005 | rules |  | 2005 | current | 2005-01-11 |  | 151 | en |
+| 2822 | The National Electric Power Regulatory Authority Performance Standards (Transmission) Rules, 2005 | rules |  | 2005 | current | 2005-11-15 |  | 81 | en |
+| 2823 | The Oil and Gas Regulatory Authority Service Regulation, 2005 | regulation |  | 2005 | current |  |  | 1 | en |
+| 2824 | The Pakistan Intellectual Property Rights Organization Ordinance, 2005 | ordinance |  | 2005 | not_current from 2006-04-30 |  |  | 159 | en |
+| 2825 | The Recognition and Enforcement (Arbitration Agreements and Foreign Arbitral Awards) Ordinance, 2005 | ordinance |  | 2005 | not_current from 2006-04-30 |  |  | 72 | en |
+| 2826 | The Salary of Judges of Superior Courts Order, 2005 | order | 2 | 2005 | current |  |  | 6 | en |
+| 2827 | The Voluntary Pension System Rules, 2005 | rules |  | 2005 | current | 2005-01-27 |  | 540 | en |
+| 2828 | VPS Rules 2005 (updated as of February 22, 2024) | rules |  | 2005 | current | 2005-01-27 |  | 516 |  |
+| 2829 | Finance Act, 2006 | act | II | 2006 | current | 2006-06-30 |  | 2,265 | en |
+| 2830 | Hydrocarbon Development Institute of Pakistan Act, 2006 | act | I | 2006 | current | 2006-01-16 | 2006-01-16 | 106 | en |
+| 2831 | Islamabad Capital Territory Private Educational Institutions (Regulation and Promotion) Ordinance, 2006 | ordinance | XXII | 2006 | not_current from 2007-04-30 |  |  | 72 | en |
+| 2832 | The Alternative Energy Development Board Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 104 | en |
+| 2833 | The Arbitration (International Investment Disputes) Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 164 | en |
+| 2834 | The Baggage Rules, 2006 | rules |  | 2006 | current | 2006-06-28 |  | 101 | en |
+| 2835 | The Defence Housing Authority Islamabad Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 88 | en |
+| 2836 | The Earthquake Reconstruction and Rehabilitation Authority Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 97 | en |
+| 2837 | The Exemption of Supplies Against International Tender for Earthquake Rehabilitation Rules, 2006 | rules |  | 2006 | current | 2006-03-21 |  | 20 | en |
+| 2838 | The Industrial Development Bank of Pakistan (Re-organization and Conversion) Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 39 | en |
+| 2839 | The Industrial Development Bank of Pakistan (Reorganization and Conversion) Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 45 | en |
+| 2840 | The Institute of Space Technology Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 344 | en |
+| 2841 | The Intellectual Property Organization of Pakistan Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 99 | en |
+| 2842 | The National Disaster Management Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 241 | en |
+| 2843 | The National Vocational and Technical Education Commission Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 94 | en |
+| 2844 | The Pakistan Institute of Development Economics Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 352 | en |
+| 2845 | The Recognition and Enforcement (Arbitration Agreements and Foreign Arbitral Awards) Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 68 | en |
+| 2846 | The Research and Development Fund Rules, 2006 | rules |  | 2006 | current | 2006-09-28 |  | 102 | en |
+| 2847 | The Salary of Judges of Superior Courts Order, 2006 | order |  | 2006 | current |  |  | 5 | en |
+| 2848 | The Sales Tax Refund on Zero-Rated Supply, Rules, 2006 | rules |  | 2006 | current | 2006-04-04 |  | 29 | en |
+| 2849 | The SALES TAX RULES, 2006 Updated Upto | rules |  | 2006 | current |  |  | 2,034 | en |
+| 2850 | The Trade Development Authority Of Pakistan Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 268 | en |
+| 2851 | The Trade Organizations Ordinance, 2006 | ordinance |  | 2006 | not_current from 2007-04-30 |  |  | 177 | en |
+| 2852 | The Universal Service Fund Rules, 2006 | rules |  | 2006 | current |  |  | 127 | en |
+| 2853 | Federal Board of Revenue Act, 2007 | act | IV | 2007 | current | 2007-07-02 |  | 119 | en |
+| 2854 | High Courts Judges (Pensionary Benefits) Order, 2007 | order | 8 | 2007 | current |  |  | 9 | en |
+| 2855 | National Institute of Oceanography Act, 2007 | act | III | 2007 | current | 2007-05-03 | 2007-05-03 | 162 | en |
+| 2856 | Pakistan Council of Research in Water Resources Act, 2007 | act | I | 2007 | current | 2007-04-14 | 2007-04-14 | 146 | en |
+| 2857 | Payment Systems and Electronic Fund Transfers Act, 2007 | act | IV | 2007 | current | 2007-06-30 | 2007-06-30 | 323 | en |
+| 2858 | S.R.O 9(I)/2007 regarding grant for Further Exemption from Application of Clause 6 of Part I of the Fourth Schedule to the said Ordinance to listed companies and their subsidiaries till 30th June, 2007 | notification |  | 2007 | current | 2007-01-04 |  | 2 |  |
+| 2859 | SRO 430 (I)/2007, dated May 22, 2007 regarding to direct that the International Accounting Standard-41 (IAS-41) issued by the International Accounting Standards Board shall be followed in regard to the accounts and preparation of balance sheets and profit and loss accounts of the listed companies engaged in agriculture. | sro |  | 2007 | current |  |  | 2 |  |
+| 2860 | SRO 431 (I)/2007, dated May 22, 2007 regarding the financial statements by companies and modarabas while accounting for Ijarah (Lease) transactions as defined by the said Standard | sro |  | 2007 | current |  |  | 52 |  |
+| 2861 | SRO 687 (I)/2007,regarding grant for Further Exemption from Application of Clause 6 of Part I of the Fourth Schedule to the said Ordinance to listed companies and their subsidiaries till 31st December, 2007 | notification |  | 2007 | current | 2007-01-04 |  | 1 |  |
+| 2862 | The Accounting Separation Regulations, 2007 | regulation |  | 2007 | current | 2007-06-26 |  | 45 | en |
+| 2863 | The Alternative Energy Development Board Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 104 | en |
+| 2864 | The Anti-Money Laundering Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 284 | en |
+| 2865 | The Arbitration (International Investment Disputes) Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 147 | en |
+| 2866 | The Class Value Added Services Licensing and Registration Regulations, 2007 | regulation |  | 2007 | current |  |  | 9 | en |
+| 2867 | The Competition (General Enforcement) Regulations, 2007 | regulation |  | 2007 | current |  |  | 306 | en |
+| 2868 | The Competition Commission (Appeal) Rules, 2007 | rules |  | 2007 | current |  |  | 285 | en |
+| 2869 | The Competition Commission (Expenditure and Investment) Regulations, 2007 | regulation |  | 2007 | current |  |  | 34 | en |
+| 2870 | The Competition Commission (Extension in Exemption) Rules, 2007 | rules | LII | 2007 | current |  |  | 71 | en |
+| 2871 | The Competition Commission Enquiry (Conduct of Investigating Officers) Rules, 2007 | rules |  | 2007 | current |  |  | 32 | en |
+| 2872 | The Competition Commission of Pakistan (Conduct of Business) Regulations, 2007 | regulation |  | 2007 | current |  |  | 91 | en |
+| 2873 | The Competition Commission of Pakistan (Service) Manual, 2007 | act |  | 2007 | current |  |  | 237 | en |
+| 2874 | The Competition Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 317 | en |
+| 2875 | The Dawood College of Engineering and Technology, Karachi Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 342 | en |
+| 2876 | The Defence Housing Authority Islamabad Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 91 | en |
+| 2877 | The Earthquake and Reconstruction Rehabilitation Authority Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 98 | en |
+| 2878 | The Earthquake Reconstruction and Rehabilitation Authority Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 100 | en |
+| 2879 | The Federal Board of Revenue Act, 2007 | act |  | 2007 | current (as made; served via its consolidated text) | 2007-06-30 |  | 86 | en |
+| 2880 | The Federal Board of Revenue Rules, 2007 | rules |  | 2007 | current |  |  | 10 | en |
+| 2881 | The Finance Act, 2007 | act |  | 2007 | current | 2007-06-30 |  | 4,615 | en |
+| 2882 | The Industrial Development Bank of Pakistan (Re-organization and Conversion) Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 35 | en |
+| 2883 | The Institute of Space Technology Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 347 | en |
+| 2884 | The Intellectual Property Organization of Pakistan Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 105 | en |
+| 2885 | The Islamabad Capital Territory Private Educational Institutions (Regulation and Promotion) Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 77 | en |
+| 2886 | The Islamabad High Court (Establishment) Order, 2007 | order | 7 | 2007 | current |  |  | 34 | en |
+| 2887 | The National Command Authority Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 93 | en |
+| 2888 | The National Defence University Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 340 | en |
+| 2889 | The National Disaster Management Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 236 | en |
+| 2890 | The National Reconciliation Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 20 | en |
+| 2891 | The National Vocational and Technical Education Commission Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 91 | en |
+| 2892 | The Oil and Gas Regulatory Authority (Liquefied Natural Gas) Rules, 2007 | rules |  | 2007 | current | 2007-05-26 |  | 225 | en |
+| 2893 | The Pakistan Institute of Development Economics Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 356 | en |
+| 2894 | The Prevention of Electronic Crimes Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 169 | en |
+| 2895 | The Privatisation Commission (Valuation of Property) Rules, 2007 | rules |  | 2007 | current | 2007-01-22 |  | 25 | en |
+| 2896 | The Recognition and Enforcement (Arbitration Agreements and Foreign Arbitral Awards) Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 71 | en |
+| 2897 | The Salary of Judges of Superior Courts Order, 2007 | order |  | 2007 | current |  |  | 3 | en |
+| 2898 | The Sales Tax Special Procedure (Withholding) Rules, 2007 Updated Upto | rules |  | 2007 | current |  |  | 75 | en |
+| 2899 | The Supreme Court Judges (Pensionary Benefits) Order, 2007 | order |  | 2007 | current |  |  | 5 | en |
+| 2900 | The Trade Development Authority of Pakistan Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 264 | en |
+| 2901 | The Trade Organization Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 186 | en |
+| 2902 | The Trade Organizations Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 191 | en |
+| 2903 | The Transplantation of Human Organs and Tissues Ordinance, 2007 | ordinance |  | 2007 | not_current from 2008-04-30 |  |  | 79 | en |
+| 2904 | Amendment in the Real Estate Investment Trust Regulations 2008. | notification |  | 2008 | current |  |  | 2 |  |
+| 2905 | Amendments in NBFC Regulations, 2008 | regulation |  | 2008 | current |  |  | 98 |  |
+| 2906 | Amendments to the Group Companies Registration Regulations, 2008 | regulation |  | 2008 | current |  |  | 1 |  |
+| 2907 | Group Companies Registration Regulations, 2008 | regulation |  | 2008 | current | 2008-12-31 |  | 57 |  |
+| 2908 | Group Companies Registration Regulations, 2008 | regulation |  | 2008 | current | 2008-12-31 |  | 58 |  |
+| 2909 | Industrial Relations Act, 2008 | act |  | 2008 | not_current from 2026-06-19 |  |  | 557 | en |
+| 2910 | Listed Companies (Substantial Acquisition of Voting Shares and Takeovers) Regulations, 2008 | regulation |  | 2008 | current | 2008-08-29 |  | 168 |  |
+| 2911 | Notification of NBFC Regulations 2008 | regulation |  | 2008 | current |  |  | 32 |  |
+| 2912 | Notification-Amendments in NBFC and Notified Entities Regulations 2008 | notification |  | 2008 | current |  |  | 108 |  |
+| 2913 | Pakistan Institute for Parliamentary Services Act, 2008 | act | III | 2008 | current | 2008-12-14 | 2008-12-14 | 120 | en |
+| 2914 | Pakistan International Airline Corporation (Suspension of Trade Unions and Existing Agreements) Order (Repeal) Act, 2008 | act | II | 2008 | current | 2008-08-28 | 2008-08-28 | 7 | en |
+| 2915 | S.R.O. 36(I)/2008.- Extension in exemption from application of clause 6 of Part I of the Fourth Schedule | sro |  | 2008 | current |  |  | 1 |  |
+| 2916 | SECP Grants Further Exemption From Application of clause 6 of Part I of the Fourth Schedule to the said Ordinance till December 31, 2008 to Listed Companies and their Subsidiaries. | notification |  | 2008 | current | 2008-01-08 |  | 1 |  |
+| 2917 | SECP makes Amendments in the Real Estate Investment Trust (REIT)Regulations, 2008. | notification |  | 2008 | current |  |  | 101 |  |
+| 2918 | SRO 270(I)/2020 – Amendments in Schedule II of NBFCs and Notified Entities Regulations, 2008 | notification |  | 2008 | current |  |  | 7 |  |
+| 2919 | SRO 613 (I)/2020 Amendments in the Non-Banking Finance Companies and Notified Entities Regulations, 2008 | notification |  | 2008 | current |  |  | 2 |  |
+| 2920 | SRO 900 (I)/2019- Notification of Delegation of Powers, NBFC Regulations 2008 | notification |  | 2008 | current |  |  | 1 |  |
+| 2921 | SRO 924 (I)/2019-Notification of Amendments in the Non-Banking Finance Companies and Notified Entities Regulations, 2008 | notification |  | 2008 | current |  |  | 1 |  |
+| 2922 | SRO1605 (I) 2021-NotificatIon for amendments to NBFC&NE Regulations, 2008- NBMFCs and Housing Standards | regulation |  | 2008 | current |  |  | 79 |  |
+| 2923 | The Capital Development Authority (Environmental Protection) Regulation, 2008 | regulation |  | 2008 | current |  |  | 170 | en |
+| 2924 | The Export Oriented Units and Small and Medium Enterprises Rules, 2008 | rules |  | 2008 | current | 2008-03-29 |  | 177 | en |
+| 2925 | The Industrial Relations Act, 2008 | act | IV | 2008 | not_current from 2026-06-19 (as made; served via its consolidated text) | 2008-12-06 |  | 477 | en |
+| 2926 | The National Electric Power Regulatory Authority Competitive Bidding Tariff (Approval Procedure) Regulations, 2008 | regulation |  | 2008 | current | 2008-09-23 |  | 28 | en |
+| 2927 | The National Vocational and Technical Education Commission Ordinance, 2008 | ordinance |  | 2008 | not_current from 2009-04-30 |  |  | 88 | en |
+| 2928 | The Non-Banking Finance Companies and Notified Entities Regulations, 2008 | regulation |  | 2008 | current | 2008-11-21 |  | 1,574 | en |
+| 2929 | The Prevention of Electronic Crimes Ordinance, 2008 | ordinance |  | 2008 | not_current from 2009-04-30 |  |  | 185 | en |
+| 2930 | The Protection from Health Related Effects of Radio Base Station Antennas Regulations, 2008 | regulation |  | 2008 | current |  |  | 32 | en |
+| 2931 | 653(I)/2009 – Delegation of Rule Making Powers | notification |  | 2009 | current | 2009-07-01 |  | 2 |  |
+| 2932 | All Asset Management Companies Shall Now be Required to Report Compliance | notification |  | 2009 | current |  |  | 1 |  |
+| 2933 | Amendment in Notification No. SRO. 499(I)2009 dated 13th June 2009 | notification |  | 2009 | current | 2009-06-13 |  | 2 |  |
+| 2934 | Amendments in the Sixth Schedule | notification |  | 2009 | current |  |  | 2 |  |
+| 2935 | Finance Act, 2009 | act | I | 2009 | current | 2009-06-30 |  | 487 | en |
+| 2936 | Powers And Functions Of The Joint Registrars | notification |  | 2009 | current | 2009-07-14 |  | 3 |  |
+| 2937 | Right Issue Once Announced Shall not be Varied, Postponed, Withdrawn or Cancelled | notification |  | 2009 | current |  |  | 1 |  |
+| 2938 | SRO No. 983(I)/2009 (CSR Order) | notification |  | 2009 | current |  |  | 23 |  |
+| 2939 | The Alternative Energy Development Board Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 104 | en |
+| 2940 | The Anti-Money Laundering Ordinance, 2009 | ordinance | XXVII | 2009 | not_current from 2010-04-30 |  |  | 330 | en |
+| 2941 | The Arbitration (International Investment Disputes) Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 196 | en |
+| 2942 | The Benazir Income Support Program Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 87 | en |
+| 2943 | The Competition Commission (Collection of Fees and Charges) Rules, 2009 | rules |  | 2009 | current |  |  | 25 | en |
+| 2944 | The Competition Commission (Salary, Terms and Conditions of Chairman and Members) Rules, 2009 | rules |  | 2009 | current |  |  | 20 | en |
+| 2945 | The Competition Ordinance, 2009 | ordinance | XLVI | 2009 | not_current from 2010-04-30 |  |  | 335 | en |
+| 2946 | The Customs / Sales Tax | act |  | 2009 | current |  |  | 54 | en |
+| 2947 | The Defence Housing Authority Islamabad Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 79 | en |
+| 2948 | The Earthquake Reconstruction and Rehabilitation Authority Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 103 | en |
+| 2949 | The Industrial Development Bank of Pakistan (Re-Organization and Conversion) Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 37 | en |
+| 2950 | The Institute of Space Technology Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 343 | en |
+| 2951 | The Intellectual Property Organization of Pakistan Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 101 | en |
+| 2952 | The Islamabad Capital Territory Private Education Institutions (Regulation and Promotion) Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 63 | en |
+| 2953 | The National Command Authority Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 91 | en |
+| 2954 | The National Defence University Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 296 | en |
+| 2955 | The National Disaster Management Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 232 | en |
+| 2956 | The National Electric Power Regulatory Authority (Review Procedure) Regulations, 2009 | regulation |  | 2009 | current |  |  | 20 | en |
+| 2957 | The National Electric Power Regulatory Authority (Uniform System of Accounts) Rules, 2009 | rules |  | 2009 | current | 2009-08-25 |  | 832 | en |
+| 2958 | The National Electric Power Regulatory Authority Performance Standards (Generation) Rules, 2009 | rules |  | 2009 | current | 2009-11-17 |  | 28 | en |
+| 2959 | The National Vocational and Technical Education Commission Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 93 | en |
+| 2960 | The Natural Gas (Well-head Price) Regulations, 2009 | regulation |  | 2009 | current | 2009-04-08 |  | 33 | en |
+| 2961 | The Pakistan Electronic Media Regulatory Authority Rules, 2009 | rules |  | 2009 | current | 2009-12-12 |  | 153 | en |
+| 2962 | The Pakistan Institute of Development Economics Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 345 | en |
+| 2963 | The Pakistan Onshore Petroleum (Exploration and Production) Rules, 2009 | rules |  | 2009 | current |  |  | 477 | en |
+| 2964 | The Prevention of Electronic Crimes Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 179 | en |
+| 2965 | The Protection from Spam, Unsolicited, Fraudulent and Obnoxious Communication Regulations, 2009 | regulation |  | 2009 | current |  |  | 70 | en |
+| 2966 | The Public Defender and Legal Aid Office Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 91 | en |
+| 2967 | The Recognition and Enforcement (Arbitration Agreement and Foreign Arbitral Awards) Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 63 | en |
+| 2968 | The Sacked Employees (Reinstatement) Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 24 | en |
+| 2969 | The Salary of Judges of Superior Courts Order, 2009 | order |  | 2009 | current |  |  | 8 | en |
+| 2970 | The Telecom Consumers Protection Regulations, 2009 | regulation |  | 2009 | current | 2009-03-31 |  | 122 | en |
+| 2971 | The Trade Development Authority of Pakistan Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 246 | en |
+| 2972 | The Transplantation of Human Organs and Tissues Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 83 | en |
+| 2973 | Trade Organizations Ordinance, 2009 | ordinance |  | 2009 | not_current from 2010-04-30 |  |  | 189 | en |
+| 2974 | Alternative Energy Development Board Act, 2010 | act | XIV | 2010 | not_current from 2012-03-02 | 2010-05-25 | 2010-05-25 | 125 | en |
+| 2975 | Anti-Money Laundering Act, 2010 | act | VII | 2010 | current | 2010-03-27 | 2010-03-27 | 545 | en |
+| 2976 | Benazir Income Support Programme Act, 2010 | act | XVIII | 2010 | current | 2010-08-18 |  | 117 | en |
+| 2977 | Civil Servants (Promotion to the Post of Secretary, BS-22 and Equivalent) Rules, 2010 | rules |  | 2010 | current |  |  | 33 | en |
+| 2978 | Competition Act, 2010 | act |  | 2010 | current |  |  | 382 | en |
+| 2979 | Degree Awarding Status to Dawood College of Engineering and Technology, Karachi Act, 2010 | act | XXIII | 2010 | current | 2010-12-11 |  | 407 | en |
+| 2980 | Finance Act, 2010 | act |  | 2010 | current |  |  | 473 | en |
+| 2981 | Institute of Space Technology Act, 2010 | act | XI | 2010 | current | 2010-04-23 |  | 395 | en |
+| 2982 | Islamabad High Court Act, 2010 | act | XVII | 2010 | current | 2010-08-02 | 2010-08-02 | 40 | en |
+| 2983 | National Command Authority Act, 2010 | act | V | 2010 | current | 2010-03-11 |  | 109 | en |
+| 2984 | National Disaster Management Act, 2010 | act | XXIV | 2010 | current | 2010-12-11 |  | 274 | en |
+| 2985 | Pakistan Institute of Development Economics Act, 2010 | act | VIII | 2010 | current | 2010-04-17 | 2010-04-17 | 401 | en |
+| 2986 | Protection Against Harassment of Women at the Work Place Act, 2010 | act | IV | 2010 | current | 2010-03-06 | 2010-03-06 | 118 | en |
+| 2987 | Removal from Service (Special Powers) (Repeal) Act, 2010 | act | ILL | 2010 | current | 2010-03-05 | 2010-03-05 | 6 | en |
+| 2988 | Sacked Employees (Re-instatement) Act, 2010 | act | XXII | 2010 | current | 2010-12-08 | 2010-12-08 | 114 | en |
+| 2989 | The Alternative Energy Development Board Act, 2010 | act | XIV | 2010 | not_current from 2012-03-02 (as made; served via its consolidated text) | 2010-05-21 | 2010-05-21 | 110 | en |
+| 2990 | The Appellate Tribunal Inland Revenue Rules, 2010 | rules |  | 2010 | current | 2010-10-08 |  | 208 | en |
+| 2991 | The Arbitration (International Investment Disputes) Ordinance, 2010 | ordinance |  | 2010 | not_current from 2011-08-28 |  |  | 152 | en |
+| 2992 | The Competition Ordinance, 2010 | ordinance |  | 2010 | not_current from 2011-08-28 |  |  | 306 | en |
+| 2993 | The Defence Housing Authority Islamabad Ordinance, 2010 | ordinance |  | 2010 | not_current from 2011-08-28 |  |  | 88 | en |
+| 2994 | The Distribution of Revenues and Grants-in-Aid Order, 2010 | order |  | 2010 | current |  |  | 35 | en |
+| 2995 | The Exit from Pakistan (Control) Rules, 2010 | rules |  | 2010 | current | 2010-04-09 |  | 21 | en |
+| 2996 | The GPRS/EDGE Service Quality of Service Standards Regulations, 2010 | regulation |  | 2010 | current | 2010-12-02 |  | 65 | en |
+| 2997 | The Islamabad Fire Prevention and Life Safety Regulations, 2010 | regulation |  | 2010 | current |  |  | 50 | en |
+| 2998 | The Monitoring and Reconciliation of Telephony Traffic Regulations, 2010 | regulation |  | 2010 | current |  |  | 44 | en |
+| 2999 | The Pakistan Electronic Media Regulatory Authority (Councils of Complaints) Rules, 2010 | rules |  | 2010 | current | 2010-11-04 |  | 49 | en |
+| 3000 | The Recognition and Enforcement (Arbitration Agreements and Foreign Arbitral Awards) Ordinance, 2010 | ordinance |  | 2010 | not_current from 2011-08-28 |  |  | 60 | en |
+| 3001 | The Sacked Employees (Reinstatement) Ordinance, 2010 | ordinance |  | 2010 | not_current from 2011-08-28 |  |  | 29 | en |
+| 3002 | The Salary of Judges of Superior Courts Order, 2010 | order |  | 2010 | current |  |  | 4 | en |
+| 3003 | The Subscribers Antecedents Verification Regulations, 2010 | regulation |  | 2010 | current | 2010-12-24 |  | 73 | en |
+| 3004 | Transplantation of Human Organs and Tissues Act, 2010 | act | VI | 2010 | current | 2010-03-17 | 2010-03-17 | 101 | en |
+| 3005 | Arbitration (International Investment Disputes) Act, 2011 | act | IX | 2011 | current | 2011-04-30 |  | 249 | en |
+| 3006 | Earthquake Reconstruction and Rehabilitation Authority Act, 2011 | act | V | 2011 | current | 2011-03-12 |  | 111 | en |
+| 3007 | Engr. Shaukat Ullah Granted Four Days Ex-Pakistan Leave | act |  | 2011 | current |  |  | 1 | en |
+| 3008 | General Statistics (Reorganization) Act, 2011 | act | XIV | 2011 | current | 2011-05-28 | 2011-05-28 | 283 | en |
+| 3009 | Industrial Development Bank of Pakistan (Reorganization and Conversion) Act, 2011 | act | XII | 2011 | current | 2011-05-14 | 2011-05-14 | 43 | en |
+| 3010 | Islamabad Capital Territory Civil and Sessions Courts Ministerial Establishment Service Rules, 2011 | rules |  | 2011 | current | 2011-05-14 |  | 114 | en |
+| 3011 | National Defence University Act, 2011 | act | XIII | 2011 | current | 2011-05-14 |  | 372 | en |
+| 3012 | National Vocational and Technical Training Commission Act, 2011 | act | XV | 2011 | current | 2011-06-25 | 2011-02-28 | 107 | en |
+| 3013 | Pakistan Institute of Fashion and Design Act, 2011 | act | X | 2011 | current | 2011-05-29 | 2011-05-29 | 376 | en |
+| 3014 | Proposed Final Fertilizer Industry Cost Accounting Order, 2011 (after stakeholders consultation) | notification |  | 2011 | current |  |  | 89 |  |
+| 3015 | Recognition and Enforcement (Arbitration Agreement and Foreign Arbitral) Act, 2011 | act | XVII | 2011 | current | 2011-07-15 | 2011-07-15 | 72 | en |
+| 3016 | SRO 282 (I)2011-Sixth schedule | sro |  | 2011 | current |  |  | 4 |  |
+| 3017 | The Career Structure for Health Personnel Scheme Ordinance, 2011 | ordinance |  | 2011 | not_current from 2012-08-27 |  |  | 52 | en |
+| 3018 | The Cellular Mobile Network Quality of Service (QoS) Regulations, 2011 | regulation |  | 2011 | current | 2011-04-14 |  | 64 | en |
+| 3019 | The Finance Act, 2011 | act | XVI | 2011 | current | 2011-06-29 |  | 232 | en |
+| 3020 | The Frequency Allocation Board (Release of Funds) Rules, 2011 | rules |  | 2011 | current |  |  | 18 | en |
+| 3021 | The Gas Infrastructure Development Cess Act, 2011 | act |  | 2011 | not_current from 2015-05-21 | 2011-12-13 |  | 20 | en |
+| 3022 | The Industrial Relation Ordinance, 2011 | ordinance |  | 2011 | not_current from 2012-08-27 |  |  | 508 | en |
+| 3023 | The Islamabad Capital Territory (Consumers Protection) Rules, 2011 | rules |  | 2011 | current | 2011-10-12 |  | 103 | en |
+| 3024 | The Islamabad High Court Establishment (Appointment and Conditions of Service) Rules, 2011 | rules |  | 2011 | current |  |  | 182 | en |
+| 3025 | The Islamabad Judicial Service Rules, 2011 | rules |  | 2011 | current |  |  | 232 | en |
+| 3026 | The Pakistan Electronic Media Regulatory Authority (Distribution Service Operations) Regulations, 2011 | regulation |  | 2011 | current |  |  | 176 | en |
+| 3027 | The Salary Of Judges of Superior Courts Order, 2011 | order |  | 2011 | current |  |  | 5 | en |
+| 3028 | The Securities (Leveraged Markets and Pledging) Rules, 2011 | rules |  | 2011 | current | 2011-02-18 |  | 308 | en |
+| 3029 | Amendments to Stock Exchange (Corporatisation, Demutualization and Integration) Regulations, 2012 | regulation |  | 2012 | current |  |  | 4 |  |
+| 3030 | Carriage by Air Act, 2012 | act | IV | 2012 | current | 2012-02-06 | 2012-02-06 | 647 | en |
+| 3031 | Debt Securities Trustee Regulations, 2012 | regulation |  | 2012 | current | 2012-03-30 |  | 274 |  |
+| 3032 | Drug Regulatory Authority of Pakistan Act, 2012 | act |  | 2012 | current |  |  | 375 | en |
+| 3033 | Industrial Relations Act, 2012 | act |  | 2012 | current |  |  | 569 | en |
+| 3034 | Insurance Companies Sound and Prudent Management Regulations 2012 | regulation |  | 2012 | current | 2012-01-09 |  | 85 |  |
+| 3035 | Intellectual Property Organization of Pakistan Act, 2012 | act | XXII | 2012 | current | 2012-12-06 |  | 186 | en |
+| 3036 | Investment in Associated Companies or Associated Undertakings Regulations, 2012 | regulation |  | 2012 | current | 2012-01-16 | 2012-01-16 | 93 |  |
+| 3037 | National Commission for Human Rights Act, 2012 | act | XVI | 2012 | current | 2012-05-30 | 2012-05-30 | 166 | en |
+| 3038 | National Commission on the Status of Women Act, 2012 | act | VIII | 2012 | current | 2012-03-08 | 2012-03-08 | 127 | en |
+| 3039 | NFC Institute of Engineering and Technology Multan Act, 2012 | act | XIII | 2012 | current | 2012-05-30 | 2012-05-30 | 411 | en |
+| 3040 | Pakistan Trade Control of Wild Fauna and Flora Act, 2012 | act | XIV | 2012 | current |  |  | 85 | en |
+| 3041 | Private Power and Infrastructure Board Act, 2012 | act | VI | 2012 | current | 2012-03-02 | 2012-03-02 | 201 | en |
+| 3042 | Right to Free and Compulsory Education Act, 2012 | act | XXIV | 2012 | current |  |  | 157 | en |
+| 3043 | S.R.O 877(I)-2012 – Takaful Rules 2012 (Updated as of Oct 22, 2015) | rules |  | 2012 | current | 2012-07-16 | 2012-07-16 | 226 |  |
+| 3044 | Shifa Tameer-e-Millat University Act, 2012 | act | VII | 2012 | current | 2012-03-06 | 2012-03-06 | 372 | en |
+| 3045 | Special Economic Zones Act, 2012 | act | XX | 2012 | current | 2012-08-12 |  | 279 | en |
+| 3046 | SRO 195(1)-2012 | sro |  | 2012 | current |  |  | 4 |  |
+| 3047 | SRO-23(I)-2012-Accounting Standards for economically significant medium sized and small sized entities | sro |  | 2012 | current |  |  | 8 |  |
+| 3048 | SRO. 877(I)/2012-Notification of Takaful Rules 2012 | rules |  | 2012 | current | 2012-07-16 | 2012-07-16 | 227 |  |
+| 3049 | Stock Exchanges (Corporatisation, Demutualization and Integration) Act, 2012 | act | XV | 2012 | current | 2012-05-07 | 2012-05-07 | 199 | en |
+| 3050 | The Contempt of Court Act, 2012 | act |  | 2012 | current | 2012-07-11 | 2012-07-11 | 45 | en |
+| 3051 | The Customs Reward Rules, 2012 | rules |  | 2012 | current | 2012-11-26 |  | 44 | en |
+| 3052 | The Drug Regulatory Agency of Pakistan Ordinance, 2012 | ordinance |  | 2012 | not_current from 2012-01-01 |  |  | 238 | en |
+| 3053 | The Drug Regulatory Authority of Pakistan Act, 2012 | act | XXI | 2012 | current (as made; served via its consolidated text) | 2012-11-12 |  | 353 | en |
+| 3054 | The Finance Act, 2012 | act | XVII | 2012 | current | 2012-06-26 |  | 4,452 | en |
+| 3055 | The Indonesia-Pakistan Preferential Trade Agreement Rules of Origin, 2012 | rules |  | 2012 | current |  |  | 118 | en |
+| 3056 | The Mobile Virtual Network Operation Regulations, 2012 | regulation |  | 2012 | current | 2012-01-26 |  | 79 | en |
+| 3057 | The National Electric Power Regulatory Authority (Procedure for Filing Appeal Before the Authority) Regulations, 2012 | regulation |  | 2012 | current | 2012-10-09 |  | 81 | en |
+| 3058 | The OGRA Natural Gas (Regulated Third Party Access) Rules, 2012 | rules |  | 2012 | current | 2012-04-05 |  | 169 | en |
+| 3059 | The Pakistan Electronic Media Regulatory Authority (Radio Broadcast Station Operations) Regulations, 2012 as Amended in 2019 | regulation |  | 2012 | current |  |  | 103 | en |
+| 3060 | The Pakistan Electronic Media Regulatory Authority (Radio Broadcast Station Operations) Regulations, 2012, as Amended Up to 2022 | regulation |  | 2012 | current |  |  | 7 | en |
+| 3061 | The Pakistan Electronic Media Regulatory Authority (Television Broadcast Station Operations) Regulations, 2012, as Amended Up to 2022 | regulation |  | 2012 | current |  |  | 7 | en |
+| 3062 | The Pakistan Telecommunication Employees Trust Fund (Pension) Rules, 2012 | rules |  | 2012 | current |  |  | 58 | en |
+| 3063 | The Services of Pakistan (Redressal of Under Representation) Ordinance, 2012 | ordinance | VII | 2012 | not_current from 2013-08-28 |  |  | 18 | en |
+| 3064 | The Takaful Rules, 2012 | rules |  | 2012 | current | 2012-01-13 |  | 260 | en |
+| 3065 | The Telecommunication and Terminal Equipment Installer Regulations, 2012 | regulation |  | 2012 | current | 2012-04-12 |  | 59 | en |
+| 3066 | The Transplantation of Human Organs and Tissues Rules, 2012 | rules |  | 2012 | current |  |  | 179 | en |
+| 3067 | The Validation Ordinance, 2012 | ordinance |  | 2012 | not_current from 2013-08-28 |  |  | 5 | en |
+| 3068 | Abolition of the Discretionary Quotas in Housing Schemes Act, 2013 | act | XXI | 2013 | current | 2013-05-02 | 2013-05-02 | 10 | en |
+| 3069 | Amendments in the Public Sector Companies (Corporate Governance) Rules, 2013 | rules |  | 2013 | current |  |  | 23 |  |
+| 3070 | Dar-ul-Madina International University Islamabad Act, 2013 | act | V | 2013 | current | 2013-03-01 | 2013-03-01 | 366 | en |
+| 3071 | Defence Housing Authority Islamabad Act, 2013 | act | XII | 2013 | current | 2013-03-19 |  | 120 | en |
+| 3072 | Federal Ombudsmen Institutional Reforms Act, 2013 | act | XIV | 2013 | current | 2013-03-20 | 2013-03-20 | 53 | en |
+| 3073 | Global Climate-Change Impact Studies Centre Act, 2013 | act | XVII | 2013 | current | 2013-03-22 | 2013-03-22 | 111 | en |
+| 3074 | Investigation for Fair Trial Act, 2013 | act | I | 2013 | current | 2013-02-20 | 2013-02-20 | 151 | en |
+| 3075 | Islamabad Capital Territory Private Educational Institutions (Registration and Regulation) Act, 2013 | act | XI | 2013 | current | 2013-03-16 | 2013-03-16 | 79 | en |
+| 3076 | My University Islamabad Act, 2013 | act | VII | 2013 | current | 2013-03-14 | 2013-03-14 | 330 | en |
+| 3077 | National Counter Terrorism Authority Act, 2013 | act | XIX | 2013 | current |  |  | 117 | en |
+| 3078 | Notification No. 194 of (I) of 2013 Amendment in Tables A and C of First Schedule | notification |  | 2013 | current |  |  | 13 |  |
+| 3079 | Pakistan Academy of Letters’ Act, 2013 | act | IV | 2013 | current | 2013-02-22 | 2013-02-22 | 113 | en |
+| 3080 | Shaheed Zulfiqar Ali Bhutto Medical University, Islamabad, Act, 2013 | act | XV | 2013 | current | 2013-03-20 | 2013-03-20 | 463 | en |
+| 3081 | South Asian Strategic Stability Institute University Islamabad Act, 2013 | act | VI | 2013 | current | 2013-03-11 | 2013-03-11 | 350 | en |
+| 3082 | SRO 1036 (I)/2013 Issue of Commercial Papers Regulations, 2013 | regulation |  | 2013 | current | 2013-12-04 |  | 74 |  |
+| 3083 | The Competition (Leniency) Regulations, 2013 | regulation |  | 2013 | current | 2013-11-06 |  | 40 | en |
+| 3084 | The Federal Ombudsman Institutional Reforms Ordinance, 2013 | ordinance | I | 2013 | not_current from 2014-08-28 |  |  | 43 | en |
+| 3085 | The Finance Act, 2013 | act | XXII | 2013 | current | 2013-06-29 |  | 475 | en |
+| 3086 | The Islamabad Capital Territory Drugs Rules, 2013 | rules |  | 2013 | current | 2013-12-04 | 2013-12-04 | 355 | en |
+| 3087 | The Islamabad Capital Territory, Quality Control Board Regulations, 2013 | regulation |  | 2013 | current | 2013-12-04 |  | 34 | en |
+| 3088 | The Pakistan Onshore Petroleum (Exploration and Production) Rules, 2013 | rules |  | 2013 | current |  |  | 553 | en |
+| 3089 | The Prohibition of Non-degradable Plastic Products (Manufacturing, Sale and Usage) Regulations, 2013 | regulation |  | 2013 | current | 2013-01-23 |  | 43 | en |
+| 3090 | The Protection Against Harassment of Women at the Workplace (Filing and Disposal of Complaints) Rules, 2013 | rules | XIV | 2013 | current | 2013-10-31 |  | 61 | en |
+| 3091 | The Protection of Pakistan Ordinance, 2013 | ordinance |  | 2013 | not_current from 2014-06-06 | 2013-10-09 |  | 78 | en |
+| 3092 | The Salary of Judges of Superior Courts Order, 2013 | order | 6 | 2013 | current | 2013-10-07 |  | 7 | en |
+| 3093 | The Special Economic Zones Rules, 2013 | rules |  | 2013 | current |  |  | 568 | en |
+| 3094 | The Surveying and Mapping Ordinance, 2013 | ordinance |  | 2013 | not_current from 2014-08-28 |  |  | 115 | en |
+| 3095 | The Trade Organizations Rules, 2013 | rules | II | 2013 | current | 2013-03-26 |  | 392 | en |
+| 3096 | Trade Development Authority of Pakistan Act, 2013 | act | III | 2013 | current | 2013-02-22 | 2013-02-22 | 268 | en |
+| 3097 | Trade Organizations Act, 2013 | act | II | 2013 | current | 2013-02-20 | 2013-02-20 | 201 | en |
+| 3098 | Federal Court (Repeal) Act, 2014 | act | II | 2014 | current | 2014-06-10 | 2014-06-10 | 4 | en |
+| 3099 | Gas (Theft Control and Recovery) Ordinance, 2014 | ordinance |  | 2014 | not_current from 2015-08-28 |  |  | 122 | en |
+| 3100 | Protection of Pakistan Act, 2014 | act | X | 2014 | current | 2014-07-14 | 2014-07-14 | 133 | en |
+| 3101 | Surveying and Mapping Act, 2014 | act | I | 2014 | current | 2014-05-12 | 2014-05-12 | 138 | en |
+| 3102 | The Broadband Quality of Service Regulations, 2014 | regulation |  | 2014 | current |  |  | 69 | en |
+| 3103 | The Competition (Exemption) Regulations, 2014 | regulation |  | 2014 | current | 2014-06-02 |  | 111 | en |
+| 3104 | The Competition (Reward Payment to Informants) Regulations, 2014 | regulation |  | 2014 | current |  |  | 29 | en |
+| 3105 | The Finance Act, 2014 | act | IX | 2014 | current | 2014-06-25 |  | 1,120 | en |
+| 3106 | The Gas Infrastructure Development Cess Ordinance, 2014 | ordinance | VI | 2014 | not_current from 2015-08-28 |  |  | 37 | en |
+| 3107 | The Islamabad Capital Territory (Seizure and Disposal of Motor Vehicles) Rules, 2014 | rules |  | 2014 | current | 2014-04-10 |  | 32 | en |
+| 3108 | The Islamabad Capital Territory Cooperative Societies (Managing Committees Election) Rules, 2014 | rules |  | 2014 | current | 2014-02-04 |  | 25 | en |
+| 3109 | The Islamabad Capital Territory Notaries Rules, 2014 | rules |  | 2014 | current | 2014-01-08 |  | 137 | en |
+| 3110 | The Islamabad High Court, Member Inspection Team (MIT) Powers, Duties and Functions Rules, 2014 | rules |  | 2014 | current | 2014-08-12 |  | 26 | en |
+| 3111 | The National Electric Power Regulatory Authority Competitive Bidding Tariff (Approval Procedure) Regulations, 2014 | regulation |  | 2014 | current |  |  | 25 | en |
+| 3112 | The Pakistan Telecommunication Authority Employees Service (Amendment) Regulations, 2014 | regulation |  | 2014 | current |  |  | 9 | en |
+| 3113 | The PEMRA (Eligibility Criteria and Bidding Procedure for Satellite TV Licensing) Regulations 2014 as Amended in 2019 | regulation |  | 2014 | current |  |  | 99 | en |
+| 3114 | The TDAP Service Rules, 2014 | rules |  | 2014 | current |  |  | 447 | en |
+| 3115 | The Trade Development Authority of Pakistan, Financial Rules, 2014 | rules |  | 2014 | current |  |  | 183 | en |
+| 3116 | Anti-Dumping Duties Act, 2015 | act | XIV | 2015 | current | 2015-09-08 | 2015-09-08 | 435 | en |
+| 3117 | Balloters And Transfer Agent Rules 2015 | rules |  | 2015 | current | 2015-04-02 |  | 223 |  |
+| 3118 | Capital University of Science and Technology Act, 2015 | act | XVI | 2015 | current | 2015-09-22 | 2015-09-22 | 390 | en |
+| 3119 | Companies (Amendment) Act, 2015 | act |  | 2015 | current |  |  | 21 |  |
+| 3120 | Countervailing Duties Act, 2015 | act | XIII | 2015 | current | 2015-09-08 | 2015-09-08 | 416 | en |
+| 3121 | Credit Bureaus Act, 2015 | act | XI | 2015 | current | 2015-08-24 |  | 191 | en |
+| 3122 | Draft-The Islamabad Capital Territory Local Government (Conduct of Elections) Rules, 2015 | rules |  | 2015 | current |  |  | 61 | en |
+| 3123 | Gas Infrastructure Development Cess Act, 2015 | act | IV | 2015 | current | 2015-05-21 | 2015-05-21 | 53 | en |
+| 3124 | General Elections 2013 Inquiry Commission Ordinance, 2015 | ordinance | VII | 2015 | not_current from 2016-08-27 |  |  | 57 | en |
+| 3125 | Islamabad Capital Territory Local Government Act, 2015 | act |  | 2015 | current |  |  | 1,175 | en |
+| 3126 | National Electric Power Regulatory Authority (Complaint Handling and Dispute Resolution Procedure) Rules, 2015 | rules |  | 2015 | current | 2015-09-16 |  | 54 | en |
+| 3127 | National Tariff Commission Act, 2015 | act | XII | 2015 | current | 2015-09-05 | 2015-09-05 | 119 | en |
+| 3128 | National University of Medical Sciences Act, 2015 | act | XVII | 2015 | current | 2015-10-29 | 2015-10-29 | 383 | en |
+| 3129 | Private Funds Regulations 2015 (updated as of July 08 2020) | regulation |  | 2015 | current |  |  | 111 |  |
+| 3130 | S.R.O 1014(I)/2022 – Amendments in the Unit Linked Product and Fund Rules, 2015 | notification |  | 2015 | current |  |  | 191 |  |
+| 3131 | S.R.O.7(I)/2026- Notification Amendments to Research Analyst Regulations, 2015 | notification | III | 2015 | current |  |  | 134 |  |
+| 3132 | Securities Act, 2015 | act |  | 2015 | current |  |  | 1,601 | en |
+| 3133 | SRO 271 (I)/2020 – Amendments Schedule II of REIT Regulations, 2015 | notification |  | 2015 | current |  |  | 4 |  |
+| 3134 | SRO 272 (I)/2020 – Amendments in the Private Funds Regulations, 2015 | notification |  | 2015 | current |  |  | 4 |  |
+| 3135 | SRO 346 (I)/2020 – Withdraw of SRO 924(I)/2015 – Jamapunji | sro |  | 2015 | current |  |  | 1 |  |
+| 3136 | SRO 373(I)/2015 – Delegation of Powers to the ED (SCD) | sro |  | 2015 | current |  |  | 1 |  |
+| 3137 | SRO 545 (I)/2020 Amendments in the Private Funds Regulations, 2015 | notification |  | 2015 | current |  |  | 48 |  |
+| 3138 | SRO 709 (I)/2015 Research Analyst Regulations, 2015 (Amended as on Aug 1, 2017) | regulation | III | 2015 | current | 2015-07-27 |  | 76 |  |
+| 3139 | The Advocate-General (Terms and Conditions of Service) Order, 2015 | order |  | 2015 | current | 2015-01-09 |  | 18 | en |
+| 3140 | The Anti-dumping Duties Ordinance, 2015 | ordinance |  | 2015 | not_current from 2016-08-27 |  |  | 397 | en |
+| 3141 | The Bankers to an Issue of Securities Rules, 2015 Draft | rules | III | 2015 | current |  |  | 149 | en |
+| 3142 | The Book Building Regulations, 2015 | regulation |  | 2015 | current |  |  | 270 | en |
+| 3143 | The Competition Appellate Tribunal Rules, 2015 | rules |  | 2015 | current | 2015-07-31 |  | 222 | en |
+| 3144 | The Countervailing Duties Ordinance, 2015 | ordinance |  | 2015 | not_current from 2016-08-27 |  |  | 392 | en |
+| 3145 | The Finance Act, 2015 | act | V | 2015 | current | 2015-06-29 |  | 1,662 | en |
+| 3146 | The National Electric Power Regulatory Authority (Alternative & Renewable Energy) Distributed Generation and Net Metering Regulations, 2015 | regulation |  | 2015 | current |  |  | 129 | en |
+| 3147 | The National Electric Power Regulatory Authority (Interconnection for Renewable Generation Facilities) Regulation, 2015 | regulation |  | 2015 | current |  |  | 37 | en |
+| 3148 | The National Electric Power Regulatory Authority (Market Operator Registration, Standards and Procedure) Rules, 2015 | rules |  | 2015 | current | 2015-05-28 |  | 116 | en |
+| 3149 | The National Tariff Commission Ordinance, 2015 | ordinance |  | 2015 | not_current from 2016-08-27 |  |  | 116 | en |
+| 3150 | The NEPRA (Supply of Electric Power) Regulations, 2015 | regulation |  | 2015 | current | 2015-11-13 |  | 88 | en |
+| 3151 | The Pakistan International Airlines Corporation Conversion Ordinance, 2015 | ordinance |  | 2015 | not_current from 2016-08-27 |  |  | 40 | en |
+| 3152 | The Publications of Laws of Pakistan (Regulation) Ordinance, 2015 | ordinance |  | 2015 | not_current from 2016-08-27 |  |  | 88 | en |
+| 3153 | The Reporting and Disclosure (of Shareholding by Directors, Executive Officers and Substantial Shareholders in Listed Companies) Regulations, 2015 | regulation | III | 2015 | current |  |  | 86 | en |
+| 3154 | The Research Analyst Regulations, 2015 | regulation |  | 2015 | current |  |  | 173 | en |
+| 3155 | The Salary of Judges of Superior Courts Order, 2015 | order |  | 2015 | current |  |  | 4 | en |
+| 3156 | The Salary of Judges of the High Court Order, 2015 | order |  | 2015 | current |  |  | 3 | en |
+| 3157 | The Salary of Judges of the Supreme Court Order, 2015 | order |  | 2015 | current |  |  | 4 | en |
+| 3158 | The Senate (Election of Members for Federally Administered Tribal Areas)(Repeal) Order, 2015 | order | 5 | 2015 | current | 2015-03-13 |  | 7 | en |
+| 3159 | The Subscribers Antecedents Verification Regulations, 2015 | regulation |  | 2015 | current |  |  | 96 | en |
+| 3160 | The Underwriters Rules, 2015 | rules |  | 2015 | current | 2015-04-02 |  | 155 | en |
+| 3161 | Unit Linked Products Fund Rules 2015 (Updated July 05, 2022) | rules |  | 2015 | current | 2015-04-22 | 2015-04-22 | 325 |  |
+| 3162 | Amendment to the Central Depository (Licensing & Operations) Regulations 2016 | regulation |  | 2016 | current |  |  | 1 |  |
+| 3163 | Amendments to the Credit Rating Companies Regulation, 2016 | regulation |  | 2016 | current |  |  | 33 |  |
+| 3164 | Amendments to the Securities Brokers (Licensing and Operations) Regulations, 2016 dated March 14, 2023 | notification | XIV | 2016 | current |  |  | 6 |  |
+| 3165 | Civil Servants (Service in International Organizations) Rules, 2016 | rules |  | 2016 | current |  |  | 59 | en |
+| 3166 | Clean Copy of Credit Rating Companies Regulations, 2016 | regulation |  | 2016 | current | 2016-08-05 |  | 509 |  |
+| 3167 | Corporate Restructuring Companies Act, 2016 | act | XXXII | 2016 | current | 2016-06-28 |  | 152 | en |
+| 3168 | CRA Regulations 2016 (Ammended up till June 29 2020) | regulation |  | 2016 | current | 2016-08-05 |  | 505 |  |
+| 3169 | Credit Rating Companies Regulations, 2016 (Amended till September 19, 2022) | regulation |  | 2016 | current | 2016-08-05 |  | 497 |  |
+| 3170 | Deposit Protection Corporation Act, 2016 | act | XXXVII | 2016 | current | 2016-08-12 | 2016-08-12 | 230 | en |
+| 3171 | Draft- The Valuers Registration and Governance Regulations, 2016 | regulation |  | 2016 | current |  |  | 301 | en |
+| 3172 | Equity Participation Fund (Repeal) Act, 2016 | act | XXI | 2016 | current | 2016-05-09 | 2016-05-09 | 4 | en |
+| 3173 | Financial Institutions (Secured Transactions) Act, 2016 | act | XXXI | 2016 | current | 2016-06-28 |  | 403 | en |
+| 3174 | Futures Market Act, 2016 | act | XIV | 2016 | current | 2016-04-09 |  | 1,161 | en |
+| 3175 | Gas (Theft Control and Recovery) Act. 2016 | act | XI | 2016 | current | 2016-03-23 | 2016-03-23 | 127 | en |
+| 3176 | Islamabad Subordinate Judiciary Service Tribunal Act, 2016 | act | V | 2016 | current | 2016-01-29 | 2016-01-29 | 35 | en |
+| 3177 | Members of the Election Commission (Salary, Allowances, Perks and Privileges) Act, 2016 | act | XLII | 2016 | current | 2016-08-19 |  | 9 | en |
+| 3178 | National Energy Efficiency and Conservation Act, 2016 | act | XXX | 2016 | current | 2016-06-28 | 2016-06-28 | 230 | en |
+| 3179 | Pakistan Halal Authority Act, 2016 | act | VIII | 2016 | current | 2016-02-27 |  | 354 | en |
+| 3180 | Pakistan Health Research Council Act, 2016) | act | XII | 2016 | not_current from 2021-07-29 | 2016-03-22 | 2016-03-22 | 122 | en |
+| 3181 | Pakistan International Airlines Corporation (Conversion) Act, 2016 | act | XV | 2016 | not_current from 2026-06-12 | 2016-04-15 | 2016-04-15 | 52 | en |
+| 3182 | Plant Breeders´ Rights Act, 2016 | act | L | 2016 | current | 2016-12-07 |  | 252 | en |
+| 3183 | Prevention of Electronic Crimes Act, 2016 | act |  | 2016 | current |  |  | 467 | en |
+| 3184 | Prudential Regulations for Consumer Financing | regulation |  | 2016 | current |  |  | 100 | en |
+| 3185 | Publication of Laws of Pakistan Act, 2016 | act | XIII | 2016 | current | 2016-03-28 | 2016-03-28 | 91 | en |
+| 3186 | S. R. O. 729(I)-2016 - The Credit Rating Companies Regulations, 2016 | regulation |  | 2016 | current | 2016-08-05 |  | 539 | en |
+| 3187 | S.R.O 1062(I)/2023 Amendments in Securities Exchanges (Licensing & Operations) Regulations,2016 | notification |  | 2016 | current |  |  | 7 |  |
+| 3188 | S.R.O. 1270(I)/2020 -Amendments to Central Depositories (Licensing & Operations) Regulations, 2016 | notification |  | 2016 | current |  |  | 3 |  |
+| 3189 | S.R.O. 1271(I)/2020 – Amendments to Clearing Houses (Licensing & Operations) Regulations, 2016 | notification |  | 2016 | current |  |  | 3 |  |
+| 3190 | S.R.O. 1896 (I)/2022 Amendments to the Securities Brokers (Licensing and Operations) Regulations, 2016 | notification | XIV | 2016 | current |  |  | 22 |  |
+| 3191 | S.R.O. 1914(I)/2022 Amendments in the Securities Brokers (Licensing and Operations) Regulations 2016, | notification | XIV | 2016 | current |  |  | 18 |  |
+| 3192 | S.R.O. 412 (I)/2023 Amendment to the Central Depositories (Licensing and Operations) Regulations, 2016 | notification |  | 2016 | current |  |  | 4 |  |
+| 3193 | S.R.O. 413 (I)/2023 Amendment to the Securities Exchanges (Licensing and Operations) Regulations, 2016 | notification |  | 2016 | current |  |  | 4 |  |
+| 3194 | S.R.O. 415 (I)/2023 Amendment to the Clearing Houses (Licensing and Operations) Regulations, 2016 | notification |  | 2016 | current |  |  | 4 |  |
+| 3195 | S.R.O. 416 (I)/2023 Amendments to the Securities Brokers (Licensing and Operations) Regulations, 2016 | notification | XIV | 2016 | current |  |  | 9 |  |
+| 3196 | S.R.O. 582 (I)/2020- CRC Reg. 2016 | sro |  | 2016 | current |  |  | 27 |  |
+| 3197 | S.R.O. 958 (I)/2022 Amendment to the Securities Exchanges (Licensing and Operations) Regulations, 2016, | notification |  | 2016 | current |  |  | 3 |  |
+| 3198 | S.R.O. 959 (I)/2022 Amendment to the Clearing House (Licensing and Operations) Regulations, 2016 | notification |  | 2016 | current |  |  | 3 |  |
+| 3199 | S.R.O. 962 (I)/2022.- Amendments to the Central Depositories (Licensing and Operations) Regulations, 2016 | notification |  | 2016 | current |  |  | 3 |  |
+| 3200 | S.R.O.1030(I)/2026-Notification Amendments to the Clearing House (Licensing & Operations) Regulations, 2016 | notification |  | 2016 | current |  |  | 6 |  |
+| 3201 | S.R.O.1031(I)/2026-Notification Amendments to the Central Depositories (Licensing & Operations) Regulations, 2016 | notification |  | 2016 | current |  |  | 3 |  |
+| 3202 | S.R.O.1064(I)/2023 Amendments in Central Depository (Licensing & Operations) Regulations,2016 | notification |  | 2016 | current |  |  | 7 |  |
+| 3203 | S.R.O.1065(I)/2023 Amendments in Clearing Houses (Licensing & Operations) Regulations,2016 | notification |  | 2016 | current |  |  | 7 |  |
+| 3204 | S.R.O.1269(I)/2020 – Amendments to Securities Exchanges (Licensing & Operations) Regulations, 2016 | notification |  | 2016 | current |  |  | 4 |  |
+| 3205 | S.R.O.458(I)2025 – Amendments to the Code of Corporate Governance for Insurers 2016 (Establishment of Internal Actuarial Function) | sro |  | 2016 | current |  |  | 13 |  |
+| 3206 | SRO 1024(I)/2016 Companies (Compliance with Licensing Conditions) General Order, 2016 | notification |  | 2016 | current |  |  | 37 |  |
+| 3207 | SRO 1168 (I)/2017 Amendments in Securities Brokers (Licensing & Operations) Regulations, 2016 | regulation |  | 2016 | current |  |  | 7 |  |
+| 3208 | SRO 1223 (I)/2019 Amendments to the Credit Rating Companies Regulation, 2016 | notification |  | 2016 | current |  |  | 92 |  |
+| 3209 | SRO 342 (I)/2020 – Amendments to the Securities Brokers (Licensing and Operations) Regulations, 2016 | regulation | XIV | 2016 | current |  |  | 13 |  |
+| 3210 | SRO 546(I)/2020 – Amendments to Clearing Houses (Licensing and Operations) Regulations, 2016 | notification |  | 2016 | current |  |  | 11 |  |
+| 3211 | SRO 548(I)/2020 – Amendments to the Securities Exchanges (Licensing and Operations) Regulations, 2016 | notification |  | 2016 | current |  |  | 15 |  |
+| 3212 | SRO 549(I)/2020 – Amendments to Central Depositories (Licensing and Operations) Regulations, 2016 | notification |  | 2016 | current |  |  | 11 |  |
+| 3213 | SRO 559 (I)/2018- Notification for withdrawal of Companies (Compliance with Licensing Condition) General Order 2016 | notification |  | 2016 | current |  |  | 1 |  |
+| 3214 | SRO 570(I)/2024 Amendments to the Securities Brokers (Licensing and Operations) Regulations, 2016 | notification | XIV | 2016 | current |  |  | 16 |  |
+| 3215 | SRO 77 (I)/2020 Amendments to the Securities Brokers (Licensing and Operations) Regulations, 2016 | notification | XIV | 2016 | current |  |  | 87 |  |
+| 3216 | The Advisers and Consultants to the Issue of Securities Rules, 2016 | rules |  | 2016 | current |  |  | 238 | en |
+| 3217 | The Central Depositories (Licensing and Operations) Regulations, 2016 | regulation |  | 2016 | current | 2016-02-15 |  | 265 | en |
+| 3218 | The Clearing Houses (Licensing and Operations) Regulations, 2016 | regulation | XIV | 2016 | current | 2016-08-09 |  | 367 | en |
+| 3219 | The Clearing Houses (Licensing and Opertions) Regulations 2016 (amended as on Mar 14, 2017) | regulation |  | 2016 | current | 2016-08-09 |  | 359 |  |
+| 3220 | The Companies (Buy-Back of Shares) Regulations, 2016 | regulation |  | 2016 | current |  |  | 365 | en |
+| 3221 | The Companies (E-Voting) Regulations, 2016 | regulation |  | 2016 | current | 2016-01-22 |  | 64 | en |
+| 3222 | The Companies Ordinance, 2016 | ordinance |  | 2016 | not_current from 2017-08-28 |  |  | 3,766 | en |
+| 3223 | The Competition (Merger Control) Regulations, 2016 | regulation |  | 2016 | current |  |  | 230 | en |
+| 3224 | The Competition Commission (Duties and Responsibilities of Registrar) Regulations, 2016 | regulation |  | 2016 | current | 2016-12-25 |  | 45 | en |
+| 3225 | The Credit Bureaus Regulations, 2016 | regulation |  | 2016 | current |  |  | 86 | en |
+| 3226 | The Credit Bureaus Rules, 2016 | rules |  | 2016 | current |  |  | 41 | en |
+| 3227 | The Finance Act, 2016 | act | XXIX | 2016 | current | 2016-06-24 |  | 1,355 | en |
+| 3228 | The Inland Revenue Reward Rules, 2016 | rules |  | 2016 | current | 2016-05-05 |  | 51 | en |
+| 3229 | The Licensed Persons (Obligation under Voluntary Winding-up) Regulations, 2016 | regulation |  | 2016 | current | 2016-04-06 |  | 49 | en |
+| 3230 | The National Electric Power Regulatory Authority (Wheeling of Electric Power) Regulations, 2016 | regulation |  | 2016 | current | 2016-06-13 |  | 86 | en |
+| 3231 | The Pakistan Health Research Council Act, 2016 | act | XII | 2016 | not_current from 2021-07-29 (as made; served via its consolidated text) | 2016-03-22 | 2016-03-22 | 109 | en |
+| 3232 | The Pakistan Oil (Refining, Blending, Transportation, Storage and Marketing) Rules, 2016 | rules |  | 2016 | current | 2016-01-22 |  | 619 | en |
+| 3233 | The PEMRA (Landing Rights Permission) Regulations, 2016 as Amended Upto 2021 | regulation |  | 2016 | current |  |  | 5 | en |
+| 3234 | The Regulations for Technical Implementation of Mobile Banking, 2016 | regulation |  | 2016 | current | 2016-03-08 |  | 105 | en |
+| 3235 | The Salary of Judges of the Supreme Court Order, 2016 | order |  | 2016 | current |  |  | 3 | en |
+| 3236 | The Salary of the Judges of the High Court Order, 2016 | order | 2 | 2016 | current |  |  | 4 | en |
+| 3237 | The Securities Brokers (Licensing and Operations) Regulations, 2016 | regulation |  | 2016 | current | 2016-06-24 |  | 584 | en |
+| 3238 | The Securities Exchanges (Licensing and Operations) Regulations, 2016 | regulation |  | 2016 | current | 2016-10-27 |  | 387 | en |
+| 3239 | The State Life Insurance Corporation (Re-Organization and Conversion) Ordinance, 2016 | ordinance |  | 2016 | not_current from 2017-08-28 |  |  | 52 | en |
+| 3240 | The Telecommunication Consumer Protection (Amendment) Regulations, 2016 | regulation |  | 2016 | current | 2016-01-29 |  | 32 | en |
+| 3241 | Alteration in the Third schedule to the Companies Act, 2017 | act | XIX | 2017 | current |  |  | 3 |  |
+| 3242 | Alternative Dispute Resolution Act, 2017 | act | XX | 2017 | current | 2017-05-30 | 2017-05-30 | 115 | en |
+| 3243 | Amendments in the Listed Companies (Substantial Acquisition of Voting Shares and Takeovers) Regulations, 2017 | notification |  | 2017 | current |  |  | 64 |  |
+| 3244 | Amendments to Intermediaries Regulations, 2017 | regulation | XIX | 2017 | current |  |  | 1 |  |
+| 3245 | Amendments to Listed CCG Regulations,2017 | regulation | XIX | 2017 | current |  |  | 31 |  |
+| 3246 | Amendments to the Companies (Incorporation) Regulations, 2017 | regulation | XIX | 2017 | current |  |  | 5 |  |
+| 3247 | Benami Transactions (Prohibition) Act, 2017 | act | V | 2017 | current | 2017-02-14 | 2017-02-14 | 273 | en |
+| 3248 | Clean Copy of Public Offering (Regulated Securities Activities Licensing) Regulations, 2017 | regulation | XIX | 2017 | current | 2017-05-02 |  | 187 |  |
+| 3249 | clean copy of Public Offering Regulations, 2017 | regulation |  | 2017 | current | 2017-05-02 |  | 820 |  |
+| 3250 | Clean Copy of Securities and Futures Advisors Regulations 2017 ( updated February 21, 2018) | regulation | XIX | 2017 | current | 2017-04-21 |  | 329 |  |
+| 3251 | Companies (Investment in Associated Companies or Associated Undertakings) Regulations, 2017 | regulation | XIX | 2017 | current | 2017-12-06 | 2017-12-06 | 73 |  |
+| 3252 | Companies Act, 2017 | act |  | 2017 | current |  |  | 4,057 | en |
+| 3253 | Compulsory Teaching of the Holy Quran Act, 2017 | act | XXX | 2017 | current |  |  | 17 | en |
+| 3254 | Costs of Litigation Act, 2017 | act | XVII | 2017 | current | 2017-05-23 |  | 24 | en |
+| 3255 | Designation of ED (PLAD) under Access to Information Act, 2017 | notification | XLII | 2017 | current |  |  | 1 |  |
+| 3256 | Draft- The Futures Exchanges (Licensing and Operations) Regulations, 2017 | regulation |  | 2017 | current |  |  | 425 | en |
+| 3257 | Draft- The Professional Clearing Members (Licensing and Operations) Regulations, 2017 | regulation | XIX | 2017 | current |  |  | 456 | en |
+| 3258 | Draft- The Securities Manager (Licensing and Operations) Regulations, 2017 | regulation | XIX | 2017 | current |  |  | 496 | en |
+| 3259 | Draft- The Whistleblowing Regulations, 2017 | regulation |  | 2017 | current |  |  | 101 | en |
+| 3260 | Elections Act, 2017 | act |  | 2017 | current |  |  | 1,421 | en |
+| 3261 | Hindu Marriage Act, 2017 | act | VII | 2017 | current | 2017-03-17 | 2017-03-17 | 94 | en |
+| 3262 | Housing Finance Prudential Regulations | regulation |  | 2017 | current |  |  | 42 | en |
+| 3263 | Limited Liability Partnership Act, 2017 | act |  | 2017 | current |  |  | 407 | en |
+| 3264 | Listed Companies (Code of Corporate Governance) Regulations, 2017 | regulation | XIX | 2017 | current | 2017-11-22 |  | 177 |  |
+| 3265 | National Commission on the Rights of Child Act, 2017 | act | XXXII | 2017 | current | 2017-09-26 | 2017-09-26 | 104 | en |
+| 3266 | National School of Public Policy Rules, 2017 | rules |  | 2017 | current |  |  | 294 | en |
+| 3267 | Notification for amendments in the Third Schedule to the Companies Act, 2017 | notification | XIX | 2017 | current |  |  | 1 |  |
+| 3268 | Notification-Amendments in the 4th Schedule to the Companies Act, 2017 | notification | XIX | 2017 | current |  |  | 16 |  |
+| 3269 | Pakistan Climate Change Act, 2017 | act | X | 2017 | current | 2017-03-29 | 2017-03-29 | 133 | en |
+| 3270 | Pakistan Commissions of Inquiry Act, 2017 | act | IX | 2017 | current | 2017-03-27 | 2017-03-27 | 69 | en |
+| 3271 | Pakistan Council for Science and Technology Act, 2017 | act | XIV | 2017 | current | 2017-04-26 | 2017-04-26 | 121 | en |
+| 3272 | Pakistan National Accreditation Council Act, 2017 | act | VI | 2017 | current | 2017-03-17 | 2017-03-17 | 126 | en |
+| 3273 | Public Interest Disclosures Act, 2017 | act | XXXVI | 2017 | current | 2017-11-02 | 2017-11-02 | 120 | en |
+| 3274 | Public Offering Regulations, 2017 (Updated August 6, 2025) | regulation |  | 2017 | current | 2017-05-02 |  | 1,047 |  |
+| 3275 | Public Private Partnership Authority Act, 2017 | act | VIII | 2017 | current | 2017-03-31 | 2017-03-31 | 237 | en |
+| 3276 | Right of Access to Information Act, 2017 | act | XXXIV | 2017 | current |  |  | 191 | en |
+| 3277 | S. R. O. 1145(I)/2017 - The Companies (Distribution of Dividends) Regulations, 2017 | regulation | XIX | 2017 | current | 2017-11-06 |  | 80 | en |
+| 3278 | S. R. O. 704(I)/2017 - The Companies (Incorporation) Regulations, 2017 | regulation | XIX | 2017 | current | 2017-07-26 |  | 205 | en |
+| 3279 | S.R.O 1011(I)/2022 – Amendments in the Insurance Rules, 2017 (in Rule 12) | notification |  | 2017 | current |  |  | 1 |  |
+| 3280 | S.R.O 1012(I)/2022 – Amendments to the Insurance Rules, 2017 (IFRS 16 related) | notification |  | 2017 | current |  |  | 8 |  |
+| 3281 | S.R.O. 1259 (I)2017 notification for PMX | notification |  | 2017 | current | 2017-12-14 |  | 1 |  |
+| 3282 | S.R.O. 1331 (I)/2023: Notification u/s 83(1)(c) of the Companies Act, 2017 | notification |  | 2017 | current |  |  | 20 |  |
+| 3283 | S.R.O. 1383(I)/2020 Amendments in the Public Offering Regulations, 2017 | notification |  | 2017 | current |  |  | 52 |  |
+| 3284 | S.R.O. 1913 (I)/2022 Amendments in the Futures Exchanges (Licensing and Operations) Regulations 2017 dated October 14, 2022 | notification |  | 2017 | current |  |  | 11 |  |
+| 3285 | S.R.O. 239 (I) of 2024 -Amendments in First Schedule Table F (AOA) to the Companies Act, 2017 | notification | XIX | 2017 | current |  |  | 1 |  |
+| 3286 | S.R.O. 295 (I)-2017 - The Public Offering (Regulated Securities Activities Licensing) Regulations, 2017 | regulation |  | 2017 | current | 2017-05-02 |  | 184 | en |
+| 3287 | S.R.O. 296 (I)-2017 - The Public Offering Regulations, 2017 | regulation |  | 2017 | current | 2017-05-02 |  | 687 | en |
+| 3288 | S.R.O. 301 (I)-2017 - The Centralized Customer Protection Compensation Fund Regulations, 2017 | regulation |  | 2017 | current | 2017-04-28 |  | 37 | en |
+| 3289 | S.R.O. 306 (I)-2017 - The National Electric Power Regulatory Authority Competitive Bidding Tariff (Approval Procedure) Regulations, 2017 | regulation |  | 2017 | current | 2017-05-02 |  | 174 | en |
+| 3290 | S.R.O. 378 (I)2023-Notification- Amendments in First Schedule (Table B,C,D,E) Companies Act, 2017 | notification | XIX | 2017 | current |  |  | 1 |  |
+| 3291 | S.R.O. 414 (I)/2023 Amendment to the Futures Exchanges (Licensing and Operations) Regulations 2017 | notification |  | 2017 | current |  |  | 5 |  |
+| 3292 | S.R.O. 464 (I)/2024 – Notification u/s 17(2) of the Companies Act, 2017 | notification | XIX | 2017 | current |  |  | 4 |  |
+| 3293 | S.R.O. 530 (I)2021 – Amendments in Companies (Incorporation) Regulations, 2017 | regulation | XIX | 2017 | current |  |  | 4 |  |
+| 3294 | S.R.O. 530 (I)2023 dated 3rd May 2023 amendments to Companies (Incorporation) Regulations, 2017 | notification | XIX | 2017 | current |  |  | 8 |  |
+| 3295 | S.R.O. 537 (I)/2022.- Notification for amendments in Public Offering (Regulated Securities Activities) Regulations 2017 | notification |  | 2017 | current |  |  | 9 |  |
+| 3296 | S.R.O. 550 (I)/2020 Amendments to the Insurance Rules, 2017 | rules |  | 2017 | current |  |  | 4 |  |
+| 3297 | S.R.O. 561 (I)/2022 Amendment to the Futures Exchanges (Licensing and Operations) Regulations 2017 | notification |  | 2017 | current |  |  | 1 |  |
+| 3298 | S.R.O. 749 (I)-2017 - The Listed Companies (Substantial Acquisition of Voting Shares and Takeovers) Regulations, 2017 | regulation |  | 2017 | current | 2017-08-01 |  | 350 | en |
+| 3299 | S.R.O. 810 (I)/2022 Amendments to the Public Offering (Regulated Securities Activities Licensing) Regulations, 2017 | notification |  | 2017 | current |  |  | 1 |  |
+| 3300 | S.R.O.1384(I)/2020 Amendments in Debt Securities Trustees Regulations, 2017 | notification | XIX | 2017 | current |  |  | 266 |  |
+| 3301 | S.R.O.602(I)2022 Amendments in Third Schedule to the Companies Act, 2017 | notification | XIX | 2017 | current |  |  | 5 |  |
+| 3302 | S.R.O.903(I)/2026 – Amendments to the Public Offering Regulations, 2017 | regulation |  | 2017 | current |  |  | 19 |  |
+| 3303 | Securities and Futures Advisors Regulations 2017 (updated as of June 15, 2023) | regulation | XIX | 2017 | current | 2017-04-21 |  | 350 |  |
+| 3304 | Senate Secretariat Services Act, 2017 | act | XXII | 2017 | current |  |  | 113 | en |
+| 3305 | SRO 1007 (I)/2017 Adoption of IFRSs | sro | XIX | 2017 | current |  |  | 3 |  |
+| 3306 | SRO 1013 (I)/2017 The Unclaimed Shares, Modaraba Certificates, Dividend, Other Instruments and Undistributed Assets Regulations, 2017 | regulation | XIX | 2017 | current | 2017-10-06 |  | 75 |  |
+| 3307 | SRO 1064 (I)/2017 Bond Pricing Agency Rules, 2017 | rules |  | 2017 | current | 2017-10-18 |  | 420 |  |
+| 3308 | SRO 1136 (I)/2017 Delegation of Powers to CCD | sro | XIX | 2017 | current |  |  | 8 |  |
+| 3309 | SRO 1145(I)/2017- Companies (Distribution of Dividend) Regulations, 2017 – Updated Dec 11, 2020 | regulation | XIX | 2017 | current | 2017-11-06 |  | 80 |  |
+| 3310 | SRO 1169 (I)/2017 Alteration in third, fourth and fifth schedules of Companies Act, 2017 | notification | XIX | 2017 | current | 2017-11-07 |  | 36 |  |
+| 3311 | SRO 1190 (I)/2017 Shariah Advisors Regulations, 2017 | regulation | XIX | 2017 | current |  |  | 194 |  |
+| 3312 | SRO 1195 (I)/2019 Amendment in the Third Schedule to the Companies Act, 2017 | notification | XIX | 2017 | current |  |  | 4 |  |
+| 3313 | SRO 1239 (I)/2017 Exemption related notification | notification | XIX | 2017 | current | 2017-12-06 |  | 13 |  |
+| 3314 | SRO 1279 (I)/2017 Amendment to NBFC Regulations | notification |  | 2017 | current | 2017-12-21 |  | 15 |  |
+| 3315 | SRO 1284 (I)/2019 Amendments in the Share Registrars and Ballotters Regulations, 2017 | notification |  | 2017 | current |  |  | 1 |  |
+| 3316 | SRO 1285 (I)/2019 Amendments in the Public Offering (Regulated Securities Activities Licensing) Regulations, 2017 | notification |  | 2017 | current |  |  | 3 |  |
+| 3317 | SRO 1286 (I)/2019 Amendments in the Public Offering Regulations, 2017 | notification |  | 2017 | current |  |  | 3 |  |
+| 3318 | SRO 1300 (I)/2018-Notification under section 66 of the Companies Act, 2017 – Issue of securities and redeemable capital not based on interest | notification | XIX | 2017 | current |  |  | 5 |  |
+| 3319 | SRO 1476 (I)/2018 Notification of Amendments to the 7th Schedule Companies Act, 2017 | notification | XIX | 2017 | current |  |  | 2 |  |
+| 3320 | SRO 309 (I) 2025 March 3, 2025 -Notification Amendments to Insurance Rules, 2017 (Subordinated Debt) | notification |  | 2017 | current |  |  | 20 |  |
+| 3321 | SRO 310 (I) 2025 March 3 2025-Notification Amendments to the Insurance Rules 2017 (Paid-up Capital) | notification |  | 2017 | current |  |  | 8 |  |
+| 3322 | SRO 312 (I) 2025 – Notification Insurance Accounting Regulations, 2017 (Withholding Tax) | regulation |  | 2017 | current |  |  | 3 |  |
+| 3323 | SRO 313 (I) 2025 Notification – Amendments to Insurance Rules, 2017 (Withholding Tax) | notification |  | 2017 | current |  |  | 8 |  |
+| 3324 | SRO 485 (I)/2018 -Notification to Amendements in the Companies (Distribution of Dividends) Regulations, 2017 | notification | XIX | 2017 | current |  |  | 2 |  |
+| 3325 | SRO 49 (I)/2021 Amendments to the Securities and Futures Advisers (Licensing and Operations) Regulations, 2017 | notification |  | 2017 | current |  |  | 25 |  |
+| 3326 | SRO 50 (I)/2020 Amendments in the Public Offering (Regulated Securities Activities Licensing) Regulations, 2017 | notification |  | 2017 | current |  |  | 4 |  |
+| 3327 | SRO 547(I)/2020 – Amendments to Futures Exchanges (Licensing and Operations) Regulations, 2017 | notification |  | 2017 | current |  |  | 3 |  |
+| 3328 | SRO 704 (I)/2017 Companies (Incorporation) Regulations, 2017 | regulation | XIX | 2017 | current | 2017-07-26 |  | 194 |  |
+| 3329 | SRO 705 (I)/2017 Intermediaries (Registration) Regulations, 2017 | regulation | XIX | 2017 | current | 2017-07-26 |  | 161 |  |
+| 3330 | SRO 737(I)/2023 Delegation of Power Adjudication Division Section 227 of Companies Act, 2017 | notification | XIX | 2017 | current |  |  | 2 |  |
+| 3331 | SRO 75 (I)/2020 Amendments to the Securities and Futures Advisers (Licensing and Operations) Regulations, 2017 | notification |  | 2017 | current |  |  | 10 |  |
+| 3332 | SRO 76 (I)/2020 Amendments to the Public Offering (Regulated Securities Activities Licensing) Regulations, 2017, | notification |  | 2017 | current |  |  | 15 |  |
+| 3333 | SRO 809 (I)/2022. – Amendment to the Companies (Distribution of Dividends) Regulations, 2017 | notification | XIX | 2017 | current |  |  | 3 |  |
+| 3334 | SRO 818 (I)/2020 Amendments in the Public Offering (Regulated Securities Activities Licensing) Regulations, 2017 | notification |  | 2017 | current |  |  | 8 |  |
+| 3335 | SRO 819 (I)/2020 Amendments in the Public Offering Regulations, 2017 | notification |  | 2017 | current |  |  | 101 |  |
+| 3336 | SRO 836 (I)/2017 Sukuk (Privately Placed) Regulations, 2017 | regulation | XIX | 2017 | current | 2017-08-21 |  | 116 |  |
+| 3337 | SRO 838 (I)/2017 Amendments to Public Offering Regulations, 2017 | notification | XIX | 2017 | current | 2017-08-23 |  | 53 |  |
+| 3338 | SRO 885 (I)/2018 – Notification to delegation of powers PSCG rules 2017 | notification |  | 2017 | current |  |  | 2 |  |
+| 3339 | SRO 888 (I)/2019 -Notification of alterations in the fourth and fifth schedules of the Companies Act, 2017 | notification | XIX | 2017 | current |  |  | 25 |  |
+| 3340 | SRO 89 (I)/2017 (Insurance Rules, 2017) | rules |  | 2017 | current | 2017-02-09 |  | 903 |  |
+| 3341 | SRO 923 (I)/2020 Notification for Designation of ED (PLAD) under access to Information Act,2017 | notification | XLII | 2017 | current |  |  | 1 |  |
+| 3342 | The Audit Oversight Board (Conduct of Business) Regulations, 2017 | regulation |  | 2017 | current |  |  | 128 | en |
+| 3343 | The Audit Oversight Board Financial and Investment Regulations, 2017 | regulation |  | 2017 | current |  |  | 46 | en |
+| 3344 | The Centralized Customer Protection Compensation Fund Regulation, 2017 | regulation |  | 2017 | current | 2017-04-28 |  | 37 |  |
+| 3345 | The Debt Securities Trustees Regulations, 2017 | regulation |  | 2017 | current | 2017-01-11 |  | 294 | en |
+| 3346 | The Election Rules, 2017 | rules |  | 2017 | current | 2017-11-05 |  | 1,035 | en |
+| 3347 | The Finance Act, 2017 | act | XXVII | 2017 | current | 2017-06-19 |  | 5,204 | en |
+| 3348 | The Futures Brokers (Licensing and Operations) Regulations, 2017 | regulation | XIX | 2017 | current |  |  | 609 | en |
+| 3349 | The Futures Exchanges (Licensing and Operations) Regulations, 2017 | regulation |  | 2017 | current | 2017-06-22 |  | 431 | en |
+| 3350 | The Insurance Accounting Regulations, 2017 | regulation |  | 2017 | current | 2017-02-09 |  | 124 | en |
+| 3351 | The Insurance Rules, 2017 | rules |  | 2017 | current | 2017-02-09 |  | 922 | en |
+| 3352 | The Medical Devices Rules, 2017 | rules |  | 2017 | current |  |  | 607 | en |
+| 3353 | The Mobile Device Identification, Registration and Blocking Regulations, 2017 | regulation |  | 2017 | current | 2017-08-24 |  | 98 | en |
+| 3354 | The National Electric Power Regulatory Authority (Import of Electric Power) Regulations, 2017 | regulation |  | 2017 | current | 2017-06-22 |  | 49 | en |
+| 3355 | The Premium Prize Bonds (Registered) Rules, 2017 | rules |  | 2017 | current |  |  | 62 | en |
+| 3356 | The Salary of Judges of the High Court Order, 2017 | order |  | 2017 | current | 2017-08-15 |  | 3 | en |
+| 3357 | The Salary of Judges of the Supreme Court Order, 2017 | order |  | 2017 | current |  |  | 3 | en |
+| 3358 | The Securities and Futures Advisers (Licensing and Operations) Regulations, 2017 | regulation |  | 2017 | current | 2017-04-21 |  | 364 | en |
+| 3359 | The Share Registrars and Ballotters Regulations, 2017 | regulation |  | 2017 | current | 2017-01-11 |  | 249 | en |
+| 3360 | The Type Approval Technical Standards Regulations, 2017 | regulation |  | 2017 | current | 2017-11-10 |  | 120 | en |
+| 3361 | Witness Protection, Security and Benefit Act, 2017 | act | XXI | 2017 | current | 2017-06-02 | 2017-06-02 | 99 | en |
+| 3362 | Amendments to the Foreign Companies Regulations, 2018 | regulation |  | 2018 | current |  |  | 8 |  |
+| 3363 | Amendments to the Intermediaries (Registration) Regulations | regulation |  | 2018 | current | 2018-01-12 |  | 3 |  |
+| 3364 | Apprenticeship Act, 2018 | act | I | 2018 | current |  |  | 102 | en |
+| 3365 | Auditors (Reporting Obligations) Regulations, 2018 – Amended till April 1, 2024 | regulation |  | 2018 | current | 2018-04-26 |  | 43 |  |
+| 3366 | Companies (further issue of shares) Regulation 2018 -consolidated after amendment-May 2019 | regulation |  | 2018 | current | 2018-11-14 |  | 476 |  |
+| 3367 | Companies (Further Issue of Shares) Regulations, 2018 | regulation |  | 2018 | current | 2018-11-14 |  | 479 |  |
+| 3368 | Companies (Postal Ballot) Regulations, 2018 – Amended up to March 20, 2025 | regulation |  | 2018 | current | 2018-02-22 |  | 109 |  |
+| 3369 | Companies (Registration Offices) Regulations, 2018 | regulation |  | 2018 | current | 2018-01-25 |  | 199 |  |
+| 3370 | COMSATS University Islamabad Act, 2018 | act | XI | 2018 | current | 2018-04-24 |  | 425 | en |
+| 3371 | Corporate Rehabilitation Act, 2018 | act | IX | 2018 | current | 2018-03-13 | 2018-03-13 | 282 | en |
+| 3372 | Delegation of Power-Companies (further issue of shares) Regulations, 2018 | regulation |  | 2018 | current | 2018-12-17 |  | 1 |  |
+| 3373 | Employees Contributory Fund (Investment in Listed Securities) Regulations, 2018 | regulation |  | 2018 | current | 2018-06-06 |  | 56 |  |
+| 3374 | Employees Contributory Funds (Investment in Listed Securities) Regulations, 2018 updated –July 2019 | regulation |  | 2018 | current |  |  | 59 |  |
+| 3375 | Establishment of the Federal Bank for Cooperatives and Regulation of Cooperative Banking (Repeal) Act, 2018 (Act No_XXVI of 2018) | act | XXVI | 2018 | current | 2018-05-18 | 2018-05-18 | 4 | en |
+| 3376 | Final Amendments to AML Regulations, 2018 | regulation |  | 2018 | current | 2018-10-01 |  | 43 |  |
+| 3377 | Foreign Assets (Declaration and Repatriation) Act, 2018 | act |  | 2018 | current | 2018-05-22 | 2018-05-22 | 82 | en |
+| 3378 | Foreign Companies Regulations, 2018 | regulation |  | 2018 | current | 2018-10-05 |  | 214 |  |
+| 3379 | Health Services Academy (Restructuring) Act, 2018 | act | XXIV | 2018 | current | 2018-05-18 | 2018-05-18 | 420 | en |
+| 3380 | House Building Finance Corporation (Repeal) Act, 2018 (Act No_XXV of 2018) | act | XXV | 2018 | current | 2018-05-18 | 2018-05-18 | 4 | en |
+| 3381 | Institute For Art and Culture Act, 2018 | act | XXXI | 2018 | current | 2018-05-22 |  | 398 | en |
+| 3382 | Institute Of Science And Technology Bahawalpur Act, 2018 | act | XXIX | 2018 | current | 2018-05-18 |  | 454 | en |
+| 3383 | Islamabad Capital Territory Child Protection Act, 2018 | act | XXI | 2018 | current |  |  | 125 | en |
+| 3384 | Islamabad Healthcare Regulation Act, 2018 | act | XXIII | 2018 | current | 2018-05-18 | 2018-05-18 | 302 | en |
+| 3385 | Juvenile Justice System Act, 2018 | act | XXII | 2018 | current | 2018-05-18 | 2018-05-18 | 149 | en |
+| 3386 | Marine Insurance Act, 2018 | act |  | 2018 | current |  |  | 380 | en |
+| 3387 | Mediation and Conciliation Regulations 2018 | regulation |  | 2018 | current | 2018-02-09 |  | 93 |  |
+| 3388 | National Assembly Secretariat Employees Act, 2018 | act | VII | 2018 | current | 2018-02-27 | 2018-02-27 | 89 | en |
+| 3389 | National Civic Education Commission Act, 2018 | act | XIV | 2018 | current | 2018-03-14 | 2018-03-14 | 53 | en |
+| 3390 | National Skills University Islamabad Act, 2018 | act | VIII | 2018 | current | 2018-03-14 | 2018-03-14 | 483 | en |
+| 3391 | National University of Technology Act, 2018 | act | VI | 2018 | current | 2018-02-22 | 2018-02-22 | 350 | en |
+| 3392 | No. 2-6-2018-Min.I - Appointment of Mr. Muhammad Hammad Azhar as Federal Minister for Revenue Division | act |  | 2018 | current |  |  | 3 | en |
+| 3393 | Postal Ballot Regulations | regulation |  | 2018 | current | 2018-02-22 |  | 67 |  |
+| 3394 | Prevention Of Smuggling Of Migrants Act, 2018 | act | XXVIII | 2018 | current | 2018-05-18 | 2018-05-18 | 46 | en |
+| 3395 | Prevention of Trafficking In Persons Act, 2018 | act | XXXIV | 2018 | current | 2018-05-30 | 2018-05-30 | 71 | en |
+| 3396 | Related Party Transactions and Maintenance of Related Records(RPT) Regulations, 2018 | regulation |  | 2018 | current | 2018-10-02 |  | 65 |  |
+| 3397 | S.R.O. 1416(I)/2021 – Amendments to the Associations with Charitable and Not for Profit Objects Regulations, 2018 Regulation 10 (2) | regulation |  | 2018 | current |  |  | 5 |  |
+| 3398 | S.R.O. 1513(I)/2023- Amendments to the Associations with Charitable and Not for Profit Objects Regulations, 2018 | regulation |  | 2018 | current |  |  | 6 |  |
+| 3399 | S.R.O. 1912 (I)/2022 Amendments in the Futures Brokers (Licensing and Operations) Regulations 2018 | notification |  | 2018 | current |  |  | 37 |  |
+| 3400 | S.R.O. 254 (I)-2018 - Companies (Postal Ballot) Regulations, 2018 | regulation |  | 2018 | current | 2018-02-22 |  | 62 | en |
+| 3401 | S.R.O. 469 (I)2023 – Amendments to the Companies (Registration Offices) Regulations, 2018 | regulation |  | 2018 | current |  |  | 28 |  |
+| 3402 | S.R.O. 531 (I)2023 dated 3rd May 2023 amendments to Companies (General Provisions and Forms) Regulations, 2018 | notification |  | 2018 | current |  |  | 1 |  |
+| 3403 | S.R.O. 532 (I)2023 dated 3rd May 2023 amendments to Foreign Companies Regulations, 2018 | notification |  | 2018 | current |  |  | 7 |  |
+| 3404 | S.R.O. 558 (I)-2018 - The Auditors (Reporting Obligations) Regulations, 2018 | regulation |  | 2018 | current | 2018-04-26 |  | 59 | en |
+| 3405 | S.R.O. 627 (I)2023 dated 22nd May 2023- Amendments to the Companies (General Provisions and Forms) Regulations, 2018 | notification |  | 2018 | current |  |  | 6 |  |
+| 3406 | S.R.O. 696 (I)-2018 - The “Credit and Suretyship (Conduct of Business) Rules, 2018 | rules |  | 2018 | current | 2018-06-01 | 2018-06-01 | 44 | en |
+| 3407 | S.R.O. 76 (I)-2018 - The Companies (Registration Offices) Regulations, 2018 | regulation |  | 2018 | current | 2018-01-25 |  | 173 | en |
+| 3408 | S.R.O. 9 (I)2024: amendments to the Auditors (Reporting Obligations) Regulations, 2018 | regulation |  | 2018 | current |  |  | 6 |  |
+| 3409 | S.R.O.2393(I)2025 dated 4th December, 2025 – Amendments to the Auditores (Reporting Obligations) Regulations, 2018 | regulation |  | 2018 | current |  |  | 1 |  |
+| 3410 | Shariah Governance Regulations, 2018 | regulation |  | 2018 | current | 2018-11-02 |  | 191 |  |
+| 3411 | Sir Syed-CASE (Center for Advanced Studies in Engineering) Institute of Technology, Islamabad, Act, 2018 | act | XXXII | 2018 | current |  |  | 354 | en |
+| 3412 | SRO 1006(I)/2018-Notification to Special Public Prosecutors | notification |  | 2018 | current | 2018-08-10 |  | 15 |  |
+| 3413 | SRO 1092 (I)/2018-Notification – Amendment in Third Schedule | notification |  | 2018 | current | 2018-09-03 |  | 1 |  |
+| 3414 | SRO 1098 (I)/2018 -Notification to Delegation of Power IEIRD | notification |  | 2018 | current | 2018-09-06 |  | 1 |  |
+| 3415 | SRO 1194 (I)/2019 Amendments in the Companies (Further Issue of Shares) Regulations, 2018 | notification |  | 2018 | current |  |  | 4 |  |
+| 3416 | SRO 1195 (I)/2018- Notification for Delegation of Powers of the Commission to the Executive Director/Head of Department (CCD) | notification |  | 2018 | current | 2018-10-03 |  | 1 |  |
+| 3417 | SRO 1197 (I)/2019 Amendments to the Employees Contributory Funds (Investment in Listed Securities) Regulations, 2018 | notification |  | 2018 | current |  |  | 2 |  |
+| 3418 | SRO 1261 (I)/2018- Notification for LLP Amendments | notification |  | 2018 | current | 2018-10-10 |  | 4 |  |
+| 3419 | SRO 1374(I) 2022 dated 2.8.2022 – Amendments to Company (Registration Offices) Regulations, 2018.pdf | notification |  | 2018 | current |  |  | 3 |  |
+| 3420 | SRO 1400 (I)/2018 Partial Modified Notification | notification |  | 2018 | current | 2018-11-14 |  | 4 |  |
+| 3421 | SRO 1404 (I)/2018 Islamic International Rating Agency | sro |  | 2018 | current |  |  | 2 |  |
+| 3422 | SRO 145 (I)/2020 Amendments to Associations with Charitable and Not for Profit Objects Regulations, 2018 | notification |  | 2018 | current |  |  | 1 |  |
+| 3423 | SRO 1459 (I)/2018 -Notification Allocation of work | notification |  | 2018 | current | 2018-11-27 |  | 1 |  |
+| 3424 | SRO 1478 (I)/2018 Notification to Amendments to Futures Brokers Regulations, 2018 | notification |  | 2018 | current | 2018-12-07 |  | 2 |  |
+| 3425 | SRO 1479(I)/2018 Notification for CROs | notification |  | 2018 | current | 2018-12-07 |  | 6 |  |
+| 3426 | SRO 1480 (I)/2018 Notification regarding Designated Registrars | notification |  | 2018 | current | 2018-12-07 |  | 4 |  |
+| 3427 | SRO 2(1)/2018 Extension in the date of submission of statement of unclaimed or unpaid amounts | sro |  | 2018 | current |  |  | 1 |  |
+| 3428 | SRO 205 (I)/ 2024 Delegation of Powers Adjudication Division – Companies (Postal Ballot) Regulations, 2018 | notification |  | 2018 | current |  |  | 1 |  |
+| 3429 | SRO 2445(I)/2025 Notification-Amendments in Futures Brokers (Licensing and Operations) Regulations, 2018 | notification |  | 2018 | current |  |  | 19 |  |
+| 3430 | SRO 269(I)/2020 Notification Auditors (Reporting Obligations) Regulations 2018 | regulation |  | 2018 | current |  |  | 6 |  |
+| 3431 | SRO 421 (I)/2018- Notification under Section 243-Unclaimed Dividends | notification |  | 2018 | current | 2018-04-02 |  | 1 |  |
+| 3432 | SRO 434 (I)/2018 -Notifcation of International Financial Reporting Standard (IFRS) 16 | sro |  | 2018 | current |  |  | 1 |  |
+| 3433 | SRO 505 of 2024 – Amendments in Auditors Reporting Obligations Regulations 2018 | regulation |  | 2018 | current |  |  | 7 |  |
+| 3434 | SRO 528 (I)/2018- Notification Delegation of powers-SMD | notification |  | 2018 | current | 2018-04-26 |  | 27 |  |
+| 3435 | SRO 558 (I)/2018 Notification to Auditors (Reporting Obligations) Regulations, 2018 | regulation |  | 2018 | current | 2018-04-26 |  | 39 |  |
+| 3436 | SRO 573 (I)/2019-Notification of Amendment to Companies (further issue of shares) Regulations, 2018 | notification |  | 2018 | current |  |  | 2 |  |
+| 3437 | SRO 655 (I)/2018 Notification to Limited Liability Partnership Registrars-PLAD | notification |  | 2018 | current | 2018-05-24 |  | 3 |  |
+| 3438 | SRO 656(I)/2018 – Notification to LLP Registration Offices-PLAD | notification |  | 2018 | current | 2018-05-24 |  | 9 |  |
+| 3439 | SRO 73(I)/2018 Notification to PICG authorizing under section 166 | notification |  | 2018 | current | 2018-01-25 |  | 1 |  |
+| 3440 | SRO 732(I)/2018 -Notification in the TABLE F | notification |  | 2018 | current |  |  | 8 |  |
+| 3441 | SRO 75(I)/2018 – Notification under section183- notifying lease limits | notification |  | 2018 | current | 2018-01-25 |  | 2 |  |
+| 3442 | SRO 766(I)/2018-Notification to the amendment to 7th schedule- relaxation fee CCG | notification |  | 2018 | current | 2018-06-13 |  | 1 |  |
+| 3443 | SRO 767(I)/2018 – Notification to Delegation of PSC Rules for listed companies to CSD | notification |  | 2018 | current | 2018-06-13 |  | 1 |  |
+| 3444 | SRO 884 (I)/2018 -Notification to SCD delegation REIT | notification |  | 2018 | current | 2018-07-17 |  | 2 |  |
+| 3445 | Supreme Court and High Court (Extension of Jurisdiction to Federally Administered Tribal Areas) Act, 2018 | act | X | 2018 | current | 2018-04-17 |  | 4 | en |
+| 3446 | The Associations with Charitable and Not for Profit Objects Regulations, 2018 | regulation |  | 2018 | current | 2018-06-07 |  | 248 | en |
+| 3447 | The Audit Oversight Board (Operations) Regulations, 2018 | regulation |  | 2018 | current | 2018-01-18 |  | 97 | en |
+| 3448 | The Companies (General Provisions and Forms) Regulations, 2018 | regulation |  | 2018 | current | 2018-10-08 |  | 897 | en |
+| 3449 | The Constitution (Twenty-fifth Amendment) Act, 2018 | act | XXXVII | 2018 | current | 2018-05-31 | 2018-05-31 | 26 | en |
+| 3450 | The Corporate Restructuring Companies Rules, 2018 | rules |  | 2018 | current |  |  | 150 | en |
+| 3451 | The Data Retention of Internet Extended to Public WiFi-Hotspots Regulations, 2018 | regulation |  | 2018 | current | 2018-10-15 |  | 47 | en |
+| 3452 | The Federal Public Service Commission (Validation of Rules) Ordinance, 2018 | ordinance |  | 2018 | not_current from 2019-08-28 |  |  | 5 | en |
+| 3453 | The Finance Act, 2018 | act | XXX | 2018 | current | 2018-05-22 |  | 1,545 | en |
+| 3454 | The Financial Institutions (Recovery of Finances) Rules, 2018 | rules |  | 2018 | current | 2018-07-04 |  | 25 | en |
+| 3455 | The Foreign Asset (Decleration and Repatriation) Ordinance, 2018 | ordinance |  | 2018 | not_current from 2019-08-28 |  |  | 50 | en |
+| 3456 | The Futures Brokers (Licensing and Operations) Regulations, 2018 | regulation |  | 2018 | current |  |  | 572 | en |
+| 3457 | The House Building Finance Corporation (Repeal) Act, 2018 | act |  | 2018 | current (as made; served via its consolidated text) |  |  | 3 | en |
+| 3458 | The Islamabad Healthcare Regulation Act, 2018 | act |  | 2018 | current (as made; served via its consolidated text) |  |  | 277 | en |
+| 3459 | The Limited Liability Partnership Regulations, 2018 | regulation |  | 2018 | current | 2018-05-10 |  | 274 | en |
+| 3460 | The Number Allocation & Administration Regulations, 2018 | regulation |  | 2018 | current | 2018-12-10 |  | 310 | en |
+| 3461 | The Pakistan Electronic Media Regulatory Authority (Import of Electronic Media Equipment and Transmitting Apparatus for Broadcasting, Distribution and Teleporting Operations) Regulations, 2018 as Amended in 2021 | regulation |  | 2018 | current |  |  | 59 | en |
+| 3462 | The PEMRA Registration/Accreditation of Television Audience Measurement (TAM) / Rating Service Regulations, 2018 | regulation |  | 2018 | current | 2018-08-09 |  | 175 | en |
+| 3463 | The PEMRA Teleport Service Licensing Regulations, 2018 | regulation |  | 2018 | current | 2018-06-12 |  | 128 | en |
+| 3464 | The Private Power and Infrastructure Board (Fee and Charges) Rules, 2018 | rules |  | 2018 | current |  |  | 44 | en |
+| 3465 | The Privatisation Commission (Hiring of Financial Advisers) Regulations, 2018 | regulation |  | 2018 | current | 2018-12-24 |  | 51 | en |
+| 3466 | The Salary of Judges of the High Court Order, 2018 | order |  | 2018 | current |  |  | 4 | en |
+| 3467 | The Salary of Judges of the Supreme Court Order, 2018 | order |  | 2018 | current |  |  | 5 | en |
+| 3468 | The Securities and Exchange Commission of Pakistan (Anti Money Laundering and Countering Financing of Terrorism) Regulations, 2018 | regulation |  | 2018 | current | 2018-06-13 |  | 279 | en |
+| 3469 | The Securities and Exchange Commission of Pakistan (Search and Seizure) Rules, 2018 (Draft) | rules |  | 2018 | current |  |  | 86 | en |
+| 3470 | The Senate (Election of Members from The Federal Capital) Order, 2018 | order | I | 2018 | current |  |  | 7 | en |
+| 3471 | The Transgender Persons (Protection of Rights) Act, 2018 | act |  | 2018 | current (as made; served via its consolidated text) | 2018-05-18 |  | 94 | en |
+| 3472 | The Type Approval Technical Standards Regulations, 2018 | regulation |  | 2018 | current | 2018-11-30 | 2018-12-01 | 133 | en |
+| 3473 | Transgender Persons (Protection and Rights) Act, 2018 (Act No_ XIII of 2018) | act | XIII | 2018 | current | 2018-05-18 | 2018-05-18 | 99 | en |
+| 3474 | Voluntary Declaration of Domestic Assets Act, 2018 | act |  | 2018 | current | 2018-05-22 | 2018-05-22 | 86 | en |
+| 3475 | West Pakistan Juvenile Smoking (Repeal) Act, 2018 | act | XXXIX | 2018 | current | 2018-12-27 | 2018-12-27 | 3 | en |
+| 3476 | Amendment in Notification No. S.R.O 585(I)/2019, dated the 23rd May, 2019 | notification |  | 2019 | current | 2019-05-23 |  | 2 |  |
+| 3477 | Assets Declaration Act, 2019 | act |  | 2019 | current | 2019-07-01 | 2019-07-01 | 83 | en |
+| 3478 | Civil Servants Promotion (BPS-18 to BPS-21) Rules, 2019 | rules |  | 2019 | current |  |  | 252 | en |
+| 3479 | Collateral Management Companies Regulations 2019 updated till November 30, 2022 | regulation |  | 2019 | current | 2019-07-31 |  | 371 |  |
+| 3480 | Corporate Restructuring Companies Rules, 2019 | rules |  | 2019 | current |  |  | 77 | en |
+| 3481 | CSS-Competitive Examination Rules, 2019 | rules |  | 2019 | current |  |  | 228 | en |
+| 3482 | Delegation of Power- Further Issue of Capital | notification |  | 2019 | current | 2019-09-20 |  | 1 |  |
+| 3483 | Draft- The Public Sector Companies (Appointment of Chief Executive) Regulations, 2019 | regulation |  | 2019 | current |  |  | 90 | en |
+| 3484 | Draft-The Modaraba Regulations, 2019 | regulation |  | 2019 | current |  |  | 439 | en |
+| 3485 | General Takaful Accounting Regulations 2019 (Updated as of March 3, 2025) | regulation |  | 2019 | current | 2019-11-20 |  | 186 |  |
+| 3486 | Letters of Administration and Succession Certificates Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 42 | en |
+| 3487 | Panel of Provisional Managers and Official Liquidators Regulations, 2019 | regulation |  | 2019 | current | 2019-11-11 |  | 69 |  |
+| 3488 | Public Finance Management Act, 2019 | act |  | 2019 | current | 2019-06-30 | 2019-06-30 | 214 | en |
+| 3489 | S.R.O. 1416 (I)/2019 – Takaful Accounting Regulations, 2019 | regulation |  | 2019 | current | 2019-11-20 |  | 179 |  |
+| 3490 | S.R.O. 1566 (I)/2019 Minimum Amount of Paid up Capital | sro |  | 2019 | current |  |  | 1 |  |
+| 3491 | S.R.O. 1667(I) -The Landing Rights Permission Regulations-2016 as Amended in 2019 | regulation |  | 2019 | current | 2019-11-20 |  | 128 | en |
+| 3492 | S.R.O. 409 (I)/2019-Notification to Delegation of powers registrar withdrawn | notification |  | 2019 | current | 2019-03-29 |  | 1 |  |
+| 3493 | S.R.O. 890 (I )2019 - The Collateral Management Companies Regulations, 2019 | regulation |  | 2019 | current |  |  | 275 | en |
+| 3494 | S.R.O. 906 (I)/2023 Amendments in the Listed Companies (Code of Corporate Governance) Regulations, 2019 | notification |  | 2019 | current |  |  | 17 |  |
+| 3495 | S.R.O. 920(I)/2024 Amendments to the Listed Companies (Code of Corporate Governance) Regulations, 2019 | notification |  | 2019 | current |  |  | 17 |  |
+| 3496 | Search and Seizure Rules, 2019 | rules |  | 2019 | current | 2019-07-01 |  | 98 |  |
+| 3497 | SRO 1048 (I)/2019 The companies (Submission of Information regarding Income Tax Return) General Order, 2019 | notification |  | 2019 | current | 2019-09-11 |  | 11 |  |
+| 3498 | SRO 1158 (I)/2019 Notification of Japan Credit Rating Company | notification |  | 2019 | current | 2019-09-23 |  | 2 |  |
+| 3499 | SRO 1196 (I)/2019 Notification of placement of information on website of public companies | notification |  | 2019 | current | 2019-10-03 |  | 8 |  |
+| 3500 | SRO 1204 (I)/2020 – Partial modification of its earlier notifications SRO 1545 (I)/2019 | sro |  | 2019 | current |  |  | 5 |  |
+| 3501 | SRO 1212 (I)/2019 Notification – REIT Regulations Delegation of Power SCD | notification |  | 2019 | current | 2019-10-07 |  | 1 |  |
+| 3502 | SRO 1226 (I)/2019 Notification for Reduction of Fee | notification |  | 2019 | current | 2019-10-15 |  | 3 |  |
+| 3503 | SRO 131 (I)/2019 Notification for deferment of IFRS-9 for Modarabas | notification |  | 2019 | current |  |  | 1 |  |
+| 3504 | SRO 1332(I)/2019 Notification International Financial Reporting Standard – Financial Instruments (IFRS 9) | notification |  | 2019 | current | 2019-11-07 |  | 2 |  |
+| 3505 | SRO 1468 (I)/2019 Notification of Delegation of Powers-Insurance | notification |  | 2019 | current | 2019-11-27 |  | 10 |  |
+| 3506 | SRO 1479 (I)/2019 Notification of withdraw the Companies (Submission of Information regarding Income Tax Return) General Order, 2019 | notification |  | 2019 | current | 2019-11-26 |  | 1 |  |
+| 3507 | SRO 1480 (I)/2019 Notification of International Financial Reporting Standard (IFRS) 14 | notification |  | 2019 | current | 2019-11-27 |  | 1 |  |
+| 3508 | SRO 1546 (I)/2019 Delegation of Power Adjudication II | sro |  | 2019 | current |  |  | 14 |  |
+| 3509 | SRO 193 Appellate Bench Reconstitution | sro |  | 2019 | current |  |  | 1 |  |
+| 3510 | SRO 2108 (I) / 2022 – Amendments to Collateral Management Companies Regulations, 2019 | notification |  | 2019 | current |  |  | 6 |  |
+| 3511 | SRO 214 (I)/2019 -Notification to Delegation of powers | notification |  | 2019 | current | 2019-02-08 |  | 5 |  |
+| 3512 | SRO 236(I)/2019- Notification to Delegation of power for Adjudication | notification |  | 2019 | current | 2019-02-19 |  | 1 |  |
+| 3513 | SRO 303 (I)/2020 – Amendment to SRO 1196(I)/2019 | sro |  | 2019 | current |  |  | 1 |  |
+| 3514 | SRO 311(I) 2025 March 3 2025Notification – Amendments in General Takaful Accounting Regulations, 2019 | notification |  | 2019 | current |  |  | 11 |  |
+| 3515 | SRO 54 (I)/2020 amendments in the Listed Companies (Buy-Back of Shares) Regulations, 2019 | notification |  | 2019 | current |  |  | 1 |  |
+| 3516 | SRO 548 (I)/2019 Notification of Code of Corporate Governance | notification |  | 2019 | current | 2019-05-10 |  | 2 |  |
+| 3517 | SRO 592 (I)/2019-Notification of Amendments to Securities Brokers Regulations | notification |  | 2019 | current | 2019-05-28 |  | 1 |  |
+| 3518 | SRO 685 (I)/2019- Notification- Reduction in Annual Fee applicable on Mutual Funds in line with the directions of the Policy Board | notification |  | 2019 | current | 2019-06-28 |  | 2 |  |
+| 3519 | SRO 716 (I)/2019-Notification | notification |  | 2019 | current | 2019-07-02 |  | 2 |  |
+| 3520 | SRO 719 (I)/2019- Notification- Delegation of Powers 118 and 130 to Insurance Division | notification |  | 2019 | current | 2019-07-03 |  | 1 |  |
+| 3521 | SRO 756 (I)/2019- Notification of Fee reduction by Policy Board -CCD | notification |  | 2019 | current | 2019-07-09 |  | 4 |  |
+| 3522 | SRO 890(I)/2019- Notification of Collateral Management Companies Regulations, 2019 | regulation |  | 2019 | current | 2019-07-31 |  | 308 |  |
+| 3523 | SRO 915 (I)/2020 Amendments to the Collateral Management Companies Regulations, 2019 | notification |  | 2019 | current |  |  | 120 |  |
+| 3524 | SRO 961 (I)/2019 Notification-4th 5th schedule applicability date | notification |  | 2019 | current | 2019-08-23 |  | 1 |  |
+| 3525 | SRO 965 (I)/2019 Delegation of powers to Kashif Ghani | sro |  | 2019 | current |  |  | 5 |  |
+| 3526 | SRO 985 (I)/2019 Notification IFRS 9 | notification |  | 2019 | current | 2019-09-02 |  | 1 |  |
+| 3527 | SRO 986 (I)/2019 Notification IFRS-16 | notification |  | 2019 | current | 2019-09-02 |  | 4 |  |
+| 3528 | SRO229 (I)/2019-Final Notification IFRS 9 | notification |  | 2019 | current | 2019-02-14 |  | 1 |  |
+| 3529 | SRO720 (I)/2019-Notification Deletion of sub-para (iv) of Directive- For Life Insurance Only-LRRD | notification |  | 2019 | current | 2019-07-03 |  | 3 |  |
+| 3530 | Takaful Accounting Regulations, 2019 | regulation |  | 2019 | current | 2019-11-20 |  | 179 |  |
+| 3531 | The Assets Declaration (Procedure and Conditions) Rules, 2019 | rules | III | 2019 | current | 2019-05-25 |  | 34 | en |
+| 3532 | The Assets Declaration Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 66 | en |
+| 3533 | The Benami Transactions (Prohibition) Rules, 2019 | rules |  | 2019 | current | 2019-03-11 |  | 83 | en |
+| 3534 | The China Pakistan Economic Corridor Authority Ordinance, 2019 | ordinance |  | 2019 | not_current from 2021-06-04 |  |  | 63 | en |
+| 3535 | The Competition (Leniency) Regulations, 2019 | regulation |  | 2019 | current | 2019-06-19 |  | 80 | en |
+| 3536 | The Enforcement of Women's Property Rights Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 31 | en |
+| 3537 | The Federal Government Employees Housing Authority Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 100 | en |
+| 3538 | The Finance Act, 2019 | act | V | 2019 | current | 2019-06-30 |  | 1,332 | en |
+| 3539 | The Legal Aid and Justice Authority Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 98 | en |
+| 3540 | The Listed Companies (Buy-Back of Shares) Regulations, 2019 | regulation |  | 2019 | current | 2019-05-23 |  | 195 | en |
+| 3541 | The Listed Companies (Code of Corporate Governance) Regulations, 2019 | regulation |  | 2019 | current | 2019-09-25 |  | 294 | en |
+| 3542 | The Medical Tribunal Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 52 | en |
+| 3543 | The National Information Technology Board Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 128 | en |
+| 3544 | The Naya Pakistan Housing and Development Authority Ordinance, 2019 | ordinance | IV | 2019 | not_current from 2020-01-15 | 2019-05-20 | 2019-05-20 | 283 | en |
+| 3545 | The Pakistan Medical and Dental Council Ordinance, 2019 | ordinance |  | 2019 | not_current from 2019-09-02 | 2019-01-05 | 2019-01-05 | 242 | en |
+| 3546 | The Pakistan Medical Commission Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 275 | en |
+| 3547 | The Pakistan Plant Quarantine Rules, 2019 | rules |  | 2019 | current | 2019-11-12 |  | 1,985 | en |
+| 3548 | The PEMRA Registration / Accreditation of Television Audience Measurement (TAM)/Rating Service Regulations-2018 as Amended in 2019 | regulation |  | 2019 | current | 2019-11-20 |  | 3 | en |
+| 3549 | The Privatisation Commission (Conduct of Board Meeting) Regulations, 2019 | regulation |  | 2019 | current | 2019-11-28 |  | 124 | en |
+| 3550 | The Privatisation Commission Employees (Discipline) Regulations, 2019 | regulation |  | 2019 | current |  |  | 51 | en |
+| 3551 | The Recovery of Mortgage-backed Security Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 82 | en |
+| 3552 | The Superior Courts (Court Dress and Mode of Address) Order (Repeal) Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 5 | en |
+| 3553 | The Type Approval Technical Standards Regulations, 2019 | regulation |  | 2019 | current | 2019-09-24 | 2019-07-29 | 139 | en |
+| 3554 | The Whistleblower Protection and Vigilance Commission Ordinance, 2019 | ordinance |  | 2019 | not_current from 2020-08-27 |  |  | 116 | en |
+| 3555 | The White Listing of IP Addresses Regulations, 2019 | regulation |  | 2019 | current | 2019-05-08 |  | 51 | en |
+| 3556 | West Pakistan Prohibition of Smoking in Cinema Houses (Repeal) Act, 2019 | act | I | 2019 | current | 2019-02-06 | 2019-02-06 | 4 | en |
+| 3557 | Anti-Terrorism (Third Amendment) Act, 2020 | act |  | 2020 | current |  |  | 7 |  |
+| 3558 | Appointment by Transfer in Office Management Group (OMG), (Conduct of Examination) Rules, 2020 | rules |  | 2020 | current |  |  | 219 | en |
+| 3559 | Civil Servants (Directory Retirement from Service) Rules, 2020 | rules |  | 2020 | current |  |  | 49 | en |
+| 3560 | Civil Servants (Efficiency and Discipline) Rules, 2020 | rules |  | 2020 | current |  |  | 136 | en |
+| 3561 | Draft- The Professional Clearing Members Regulations, 2020 | regulation |  | 2020 | current |  |  | 300 | en |
+| 3562 | Enforcement of Women’s Property Rights Act, 2020 | act | XII | 2020 | current | 2020-02-20 | 2020-02-20 | 41 | en |
+| 3563 | FBR AML/CFT Regulations | regulation |  | 2020 | current | 2020-09-29 |  | 89 |  |
+| 3564 | Federal Government Employees Housing Authority Act, 2020 | act |  | 2020 | current | 2020-01-15 | 2020-01-15 | 201 | en |
+| 3565 | Finance Act, 2020 | act |  | 2020 | current |  |  | 1,072 | en |
+| 3566 | Geographical Indications (Registration and Protection) Act, 2020 | act | XVIII | 2020 | current | 2020-03-27 |  | 307 | en |
+| 3567 | ICT Rights of Persons with Disability Act, 2020 | act |  | 2020 | current |  |  | 185 | en |
+| 3568 | ICT Rights of Persons with Disability Act, 2020 | act | XXXV | 2020 | current | 2020-09-22 | 2020-09-22 | 163 | en |
+| 3569 | Islamabad Capital Territory Trust Act, 2020 | act |  | 2020 | current |  |  | 322 | en |
+| 3570 | Islamabad Capital Territory Waqf Properties Act, 2020 | act | XXIX | 2020 | current | 2020-09-22 | 2020-09-22 | 116 | en |
+| 3571 | Islamabad Real Estate (Regulation and Development) Act, 2020 | act |  | 2020 | current |  |  | 538 | en |
+| 3572 | Legal Aid and Justice Authority Act, 2020 | act | XVI | 2020 | current |  |  | 113 | en |
+| 3573 | Letters of Administration and Succession Certificates Act, 2020 | act | VI | 2020 | current | 2020-02-11 |  | 46 | en |
+| 3574 | Medical Tribunal Act, 2020 | act | XXXIV | 2020 | current | 2020-09-22 | 2020-09-22 | 58 | en |
+| 3575 | Mutual Legal Assistance (Criminal Matters) Act, 2020 | act | XXII | 2020 | current | 2020-08-11 | 2020-08-11 | 229 | en |
+| 3576 | Naya Pakistan Housing and Development Authority Act, 2020 | act |  | 2020 | current |  |  | 331 | en |
+| 3577 | Notification amendments in SRO 920(I)2020 AML dated 28 September 2020 | notification |  | 2020 | current | 2020-09-28 |  | 1 |  |
+| 3578 | Pakistan Medical and Dental Council Ordinance, 1962 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 221 | en |
+| 3579 | Pakistan Medical Commission Act, 2020) | act | XXXIII | 2020 | not_current from 2026-06-19 | 2020-09-22 | 2020-09-22 | 296 | en |
+| 3580 | Provincial Management Services (PMS) and Provincial Civil Services (PCS) Induction into Pakistan Administrative Service Rules, 2020 | rules |  | 2020 | current |  |  | 209 | en |
+| 3581 | S. R. O. 1461 (I)/2021.-Amendment in the Companies (Further Issue of Shares) Regulations, 2020 | regulation |  | 2020 | current |  |  | 25 |  |
+| 3582 | S.R.O. 107 (I)/2020 Delegation of power | sro |  | 2020 | current |  |  | 1 |  |
+| 3583 | S.R.O. 1208 (I)/2020 – Under section 510 read with section 66 of Companies Act | notification |  | 2020 | current | 2020-11-11 |  | 1 |  |
+| 3584 | S.R.O. 180 (I)-2021 - The Transportation of Coastal Goods Rules, 2020 | rules |  | 2020 | current |  |  | 40 | en |
+| 3585 | S.R.O. 278 (I)/2020 – Relief from requirements contained in IFRS 9 | sro |  | 2020 | current |  |  | 2 |  |
+| 3586 | S.R.O. 509 (I)/2020 – Delegates of Powers to | sro |  | 2020 | current |  |  | 1 |  |
+| 3587 | S.R.O. 562 (I)/2022 – Amendments in AMLCFT Regulations, 2020 | notification |  | 2020 | current |  |  | 4 |  |
+| 3588 | S.R.O. 884 (I)/2020 Securities and future Advisors SCD Delegation of Power notification | notification |  | 2020 | current | 2020-09-11 |  | 12 |  |
+| 3589 | S.R.O.1355 (I)/2020 Delegation of powers Adj-I | sro |  | 2020 | current |  |  | 1 |  |
+| 3590 | S.R.O.1356 (I)/2020 Delegation of powers Adj-II | sro |  | 2020 | current |  |  | 1 |  |
+| 3591 | S.R.O.1387(I)/2020 Delegation of powers of Registrar Modaraba to Joint Director SED | sro |  | 2020 | current |  |  | 5 |  |
+| 3592 | S.R.O.15(I)/2017 Structuring of Debt Securities Regulations, 2020 | regulation |  | 2020 | current |  |  | 425 |  |
+| 3593 | S.R.O.1665(I)2025 – Amendments to the Companies (Further Issue of Shares) Regulations, 2020 | regulation |  | 2020 | current |  |  | 8 |  |
+| 3594 | Securities and Exchange Commission of Pakistan (AML/CFT) Regulations, 2020 | regulation |  | 2020 | current | 2020-09-28 |  | 307 |  |
+| 3595 | SRO 115 (I)/2020 Delegation of power to commission | sro |  | 2020 | current |  |  | 1 |  |
+| 3596 | SRO 1159 (I)/2020 Notification delegation of powers JD, SCD | notification |  | 2020 | current | 2020-10-29 |  | 1 |  |
+| 3597 | SRO 1170 (I)/2020 Delegation to ED (PLAD) | sro |  | 2020 | current |  |  | 1 |  |
+| 3598 | SRO 1176 (I)/2020 Delegation of Registrar LLP | sro |  | 2020 | current |  |  | 1 |  |
+| 3599 | SRO 1252(I)/2020 Clearing Houses (Licensing & Operations) | sro |  | 2020 | current |  |  | 4 |  |
+| 3600 | SRO 129 (I)/2020 delegations of powers | sro |  | 2020 | current |  |  | 1 |  |
+| 3601 | SRO 130 (I)/2020 Notification on Decisions (Policy Board) | notification |  | 2020 | current | 2020-02-24 |  | 152 |  |
+| 3602 | SRO 234 (I)/2020 Simplified Submission Requirements for Life Insurance Products | sro |  | 2020 | current |  |  | 19 |  |
+| 3603 | SRO 273(I)/2020 – Change in the Effective Date of IFRS-9 | sro |  | 2020 | current |  |  | 2 |  |
+| 3604 | SRO 276 (I)/2020 – Delegation of Powers | sro |  | 2020 | current |  |  | 4 |  |
+| 3605 | SRO 277 (I)/2020 – AMENDMENTS IN THE CODE OF CORPORATE GOVERNANCE FOR INSURERS | sro |  | 2020 | current |  |  | 8 |  |
+| 3606 | SRO 349 (I)/2020 – Operationalization of Secured Transactions Registry | sro |  | 2020 | current |  |  | 1 |  |
+| 3607 | SRO 350 (I)/2020 – Appointment of Registrar STR | sro |  | 2020 | current |  |  | 1 |  |
+| 3608 | SRO 414 (I)/2020 – Relief to companies entities IAS 39 | sro |  | 2020 | current |  |  | 10 |  |
+| 3609 | SRO 440 (I)/2020 – Delegates of Powers to | sro |  | 2020 | current |  |  | 2 |  |
+| 3610 | SRO 441 (I)/2020 – Amendments to the Companies Distribution of Dividends Regulations | notification |  | 2020 | current | 2020-05-14 |  | 1 |  |
+| 3611 | SRO 508 (I)/2020 – Delegation of Powers | sro |  | 2020 | current |  |  | 1 |  |
+| 3612 | SRO 744 (I)/2020 Delegation of powers-Insurance | sro |  | 2020 | current |  |  | 4 |  |
+| 3613 | SRO 890 (I)/2020 Powers of the Commission delegated to Commissioner (Securities Market Division) | sro |  | 2020 | current |  |  | 1 |  |
+| 3614 | SRO 904 (I)/2020 REIT Regulations Panel of Lawyer Delegation | notification |  | 2020 | current | 2020-09-22 |  | 1 |  |
+| 3615 | SRO. 73 (I)/2020 Delegation of official liquidators panel | sro |  | 2020 | current |  |  | 1 |  |
+| 3616 | Superior Courts (Court Dress and Mode of Address) Order (Repeal) Act, 2020 | act | VIII | 2020 | current | 2020-02-21 | 2020-02-21 | 4 | en |
+| 3617 | The AML/CFT Sanctions Rules, 2020 | rules |  | 2020 | current | 2020-10-01 |  | 77 | en |
+| 3618 | The Anti-Money Laundering and Combating Financing of Terrorism Regulations for Cost and Management Accountants Reporting Firms | regulation |  | 2020 | current |  |  | 156 | en |
+| 3619 | The Anti-Rape (Investigation and Trial) Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 130 | en |
+| 3620 | The Cash Management (Treasury Single Account) Rules, 2020 | rules |  | 2020 | current | 2020-07-24 |  | 64 | en |
+| 3621 | The Companies (Further Issue of Capital) Regulations 2020 consolidated after amendments | regulation |  | 2020 | current | 2020-03-16 |  | 227 |  |
+| 3622 | The Companies (Further Issue of Capital) Regulations, 2020 amended till September 16 2022 | regulation |  | 2020 | current | 2020-03-16 |  | 321 |  |
+| 3623 | The Companies (Further Issue of Shares) Regulations, 2020 | regulation |  | 2020 | current | 2020-03-16 |  | 211 | en |
+| 3624 | The Companies (Maintenance and Audit of Cost Accounts) Regulations, 2020 | regulation |  | 2020 | current | 2020-12-14 |  | 163 | en |
+| 3625 | The Competition (Exemption) Regulations, 2020 | regulation |  | 2020 | current | 2020-05-07 |  | 140 | en |
+| 3626 | The Corporate Insurance Agents Regulations, 2020 | regulation |  | 2020 | current | 2020-12-03 |  | 326 | en |
+| 3627 | The Counter-measures for High Risk Jurisdictions Rules, 2020 | rules |  | 2020 | current | 2020-10-01 |  | 25 | en |
+| 3628 | The COVID-I9 (Prevention of Smuggling) Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 79 | en |
+| 3629 | The COVID-l9 (Prevention of Hoarding) Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 46 | en |
+| 3630 | The Critical Telecom Data and Infrastructure Security Regulations, 2020 | regulation |  | 2020 | current | 2020-09-08 |  | 134 | en |
+| 3631 | The Federal Board of Revenue Anti Money Laundering and Countering Financing of Terrorism Regulations for DNFBPs, 2020 | regulation |  | 2020 | current | 2020-09-29 |  | 197 | en |
+| 3632 | The Federal Government Employees Housing Authority Joint Venture Projects Regulations, 2020 | regulation | IV | 2020 | current | 2020-08-12 | 2020-08-12 | 174 | en |
+| 3633 | The Federal Government Employees Housing Authority's Employees (Service) Regulations, 2020 | regulation | IV | 2020 | current |  |  | 490 | en |
+| 3634 | The Federal Medical Teaching Institutes Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 188 | en |
+| 3635 | The Geographical Indications of Goods (Registration and Protection) Rules, 2020 | rules | XVIII | 2020 | current | 2020-12-22 |  | 284 | en |
+| 3636 | The Government Polytechnic Institute for Women (GPIW) Fund Regulations, 2020 | regulation |  | 2020 | current | 2020-11-12 |  | 72 | en |
+| 3637 | The International Court of Justice (Review and Re-consideration) Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 14 | en |
+| 3638 | The Mobile Phone Repeaters Technical Standards and Operations Regulations, 2020 | regulation |  | 2020 | current | 2020-12-22 |  | 93 | en |
+| 3639 | The National Database and Registration Authority (Appointment and Emoluments of Chairman and Members) Rules, 2020 | rules |  | 2020 | current |  |  | 29 | en |
+| 3640 | The National Institute of Health (NIH) Employees Revised (Service) Regulations, 2020 | regulation |  | 2020 | current |  |  | 723 | en |
+| 3641 | The National Institute of Health (Re-organization) Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 242 | en |
+| 3642 | The Pakistan Electronic Media Regulatory Authority Employees' Pension Regulations, 2020 | regulation |  | 2020 | current | 2020-06-29 | 2019-08-08 | 96 | en |
+| 3643 | The Pakistan Housing Authority Foundation Employees (Service) Regulations, 2020 | regulation |  | 2020 | current | 2020-04-07 | 2020-04-07 | 123 | en |
+| 3644 | The Pakistan Islands Development Authority Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-08-28 |  |  | 236 | en |
+| 3645 | The Pakistan Medical Commission Act, 2020 | act |  | 2020 | not_current from 2026-06-19 (as made; served via its consolidated text) |  |  | 267 | en |
+| 3646 | The PEMRA (Television Broadcast Station Operations) Regulations-2012 as Amended Up to 2020 | regulation |  | 2020 | current | 2020-11-16 |  | 20 | en |
+| 3647 | The PEMRA Landing Rights Permission Regulations - 2016 as Amended Up to 2020 | regulation |  | 2020 | current | 2020-11-16 |  | 3 | en |
+| 3648 | The Prevention of Smuggling of Migrants Rules, 2020 | rules |  | 2020 | current | 2020-10-22 |  | 251 | en |
+| 3649 | The Prevention of Trafficking in Persons Rules, 2020 | rules |  | 2020 | current | 2020-10-22 |  | 577 | en |
+| 3650 | The Professional Clearing Members Regulations, 2020 | regulation |  | 2020 | current | 2020-09-23 |  | 182 | en |
+| 3651 | The Secured Transactions Registry Regulations, 2020 | regulation |  | 2020 | current | 2020-04-30 |  | 75 | en |
+| 3652 | The Securities and Exchange Commission (Re-insurance Brokers) Regulations, 2020 | regulation |  | 2020 | current |  |  | 234 | en |
+| 3653 | The Securities and Exchange Commission of Pakistan (Anti-Money Laundering and Countering Financing of Terrorism) Regulations, 2020 | regulation |  | 2020 | current | 2020-09-28 |  | 300 | en |
+| 3654 | The Sole Enterprise Special Economic Zone, Regulations, 2020 | regulation |  | 2020 | current | 2020-12-11 |  | 139 | en |
+| 3655 | The Special Technology Zones Authority Ordinance, 2020 | ordinance |  | 2020 | not_current from 2021-10-04 |  |  | 163 | en |
+| 3656 | The Zainab Alert, Response and Recovery (Recruitment) Rules, 2020 | rules |  | 2020 | current | 2020-12-21 |  | 42 | en |
+| 3657 | Zainab Alert, Response and Recovery Act, 2020 | act | XV | 2020 | current | 2020-03-19 | 2020-03-19 | 129 | en |
+| 3658 | Al-Karam International Institute Act, 2021 | act | XLVIII | 2021 | current | 2021-12-01 | 2021-12-01 | 476 | en |
+| 3659 | Anti-Rape (Investigation and Trial) Act, 2021 | act | XXX | 2021 | current | 2021-12-01 |  | 167 | en |
+| 3660 | China Pakistan Economic Corridor Authority Act, 2021 | act | V | 2021 | current | 2021-06-04 | 2021-06-04 | 112 | en |
+| 3661 | Circular-Conditions of Investment by Modarabas in Real Estate under regulation 9 of the Modaraba Regulations, 2021 | regulation |  | 2021 | current |  |  | 3 |  |
+| 3662 | COVID-19 (Prevention of Hoarding), 2021 | act | XLVI | 2021 | current | 2021-12-03 | 2021-12-03 | 47 | en |
+| 3663 | Estacode (Edition-2021) | act |  | 2021 | current |  |  | 8,099 | en |
+| 3664 | Federal Medical Teaching Institutes Act, 2021 | act | XII | 2021 | not_current from 2023-01-03 | 2021-08-10 | 2021-08-10 | 192 | en |
+| 3665 | Federal Public Service Commission (Validation of Rules) Act, 2021 | act | XXXIV | 2021 | current | 2021-12-01 | 2021-12-01 | 4 | en |
+| 3666 | Hyderabad Institute for Technology and Management Sciences Act, 2021 | act | XXXI | 2021 | current | 2021-12-03 |  | 416 | en |
+| 3667 | Ibadat International University, Islamabad Act, 2021 | act |  | 2021 | current | 2021-10-08 | 2021-10-08 | 381 | en |
+| 3668 | International Court of Justice (Review and Re-consideration) Act, 2021 | act | XXIV | 2021 | current | 2021-12-01 | 2021-12-01 | 14 | en |
+| 3669 | Islamabad Capital Territory Charities Registration, Regulation and Facilitation Act, 2021 | act |  | 2021 | current |  |  | 174 | en |
+| 3670 | Islamabad Capital Territory Food Safety Act, 2021 | act | L | 2021 | current | 2021-12-01 |  | 210 | en |
+| 3671 | Islamabad Capital Territory Prohibition of Corporal Punishment Act, 2021 | act | XLIX | 2021 | current | 2021-12-01 | 2021-12-01 | 41 | en |
+| 3672 | Islamabad Capital Territory Senior Citizens Act, 2021 | act | IX | 2021 | current | 2021-07-20 | 2021-07-20 | 145 | en |
+| 3673 | National College of Arts Institute Act, 2021 | act | XXVII | 2021 | current | 2021-12-03 | 2021-12-03 | 362 | en |
+| 3674 | National Institute of Health (Re-organization) Act, 2021 | act | XIII | 2021 | current | 2021-07-29 | 2021-07-29 | 300 | en |
+| 3675 | PAF Air War College Institute Act, 2021 | act | XVI | 2021 | current | 2021-10-06 | 2021-10-06 | 371 | en |
+| 3676 | Pakistan Single Window Act, 2021 | act | III | 2021 | current | 2021-04-13 |  | 203 | en |
+| 3677 | Protection of Journalists and Media Professionals Act, 2021 | act | XXIII | 2021 | current | 2021-12-01 | 2021-12-01 | 158 | en |
+| 3678 | Public Properties (Removal of Encroachment) Administrative Procedures Rules, 2021 | rules | XVI | 2021 | current |  |  | 77 | en |
+| 3679 | S. R. O. 19 (I)/2021.- Extending timeline for meeting the paid up capital and equity requirements | notification |  | 2021 | current | 2021-01-11 |  | 3 |  |
+| 3680 | S.R.O. 20 (I)/2021 Delegation of Powers of the Commission to Officers of Insurance Division | sro |  | 2021 | current |  |  | 4 |  |
+| 3681 | S.R.O. 247 (I)-2021 - The National Database and Registration Authority (Alien Registration Card) Rules, 2021 | rules |  | 2021 | current | 2021-02-22 |  | 106 | en |
+| 3682 | S.R.O. 660 (I)-2021 - The National Electric Power Regulatory Authority (Fees) Regulations, 2021 | regulation |  | 2021 | current | 2021-05-31 |  | 55 | en |
+| 3683 | S.R.O. 760 (I)-2021 - The National Electric Power Regulatory Authority Licensing (Application, Modification, Extension and Cancellation) Procedure Regulations, 2021 | regulation |  | 2021 | current | 2021-06-17 |  | 180 | en |
+| 3684 | SEC (Reinsurance Brokers) Regulations 2021 | regulation |  | 2021 | current | 2021-03-04 |  | 197 |  |
+| 3685 | Special Technology Zones Authority Act, 2021 | act | XVII | 2021 | current | 2021-10-04 | 2021-10-04 | 288 | en |
+| 3686 | SRO 1436 of 2021 – Delegation of Powers – Cost Audit Regulations | notification |  | 2021 | current | 2021-11-05 |  | 1 |  |
+| 3687 | SRO 292 dated 5.3.2021 – Delegation of GFPR | sro |  | 2021 | current |  |  | 1 |  |
+| 3688 | SRO 295 dated 9.3.2021 – Delegation of Powers | sro |  | 2021 | current |  |  | 1 |  |
+| 3689 | Tax Laws (Amendment) Ordinance, 2021 | ordinance | VI | 2021 | not_current from 2022-08-28 |  |  | 56 |  |
+| 3690 | Tax Laws (Second Amendment) Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 64 |  |
+| 3691 | Tax Laws (Third Amendment) Ordinance, 2021 | ordinance | XXII | 2021 | not_current from 2022-08-28 |  |  | 65 |  |
+| 3692 | The Aircraft (Accident and Incident Investigation) Rules, 2021 | rules | XIII | 2021 | current | 2021-12-07 |  | 518 | en |
+| 3693 | The Cellular Mobile Network Quality of Service (QoS) Regulations, 2021 | regulation |  | 2021 | current | 2021-06-14 |  | 124 | en |
+| 3694 | The Federal Government Properties Management Authority Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 136 | en |
+| 3695 | The Federal Medical Teaching Institutes Act, 2021 | act | XII | 2021 | not_current from 2023-01-03 (as made; served via its consolidated text) | 2021-07-29 | 2021-07-29 | 180 | en |
+| 3696 | The Federal Medical Teaching Institutes Rules, 2021 | rules | XII | 2021 | current |  |  | 34 | en |
+| 3697 | The Finance Act, 2021 | act | VIII | 2021 | current | 2021-06-30 |  | 2,361 | en |
+| 3698 | The Financial Management and Powers of Principal Accounting Officers Regulations, 2021 | regulation |  | 2021 | current | 2021-03-08 |  | 238 | en |
+| 3699 | The ICT Rights of Persons with Disability Rules, 2021 | rules |  | 2021 | current |  |  | 159 | en |
+| 3700 | The Inland Revenue Reward Rules, 2021 | rules |  | 2021 | current | 2021-01-22 |  | 70 | en |
+| 3701 | The Inland Revenue Uniform Rules, 2021 | rules |  | 2021 | current | 2021-11-26 |  | 159 | en |
+| 3702 | The Islamabad Capital Territory Local Government Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 1,017 | en |
+| 3703 | The Letters of Administration and Succession Certificates Rules, 2021 | rules |  | 2021 | current |  |  | 44 | en |
+| 3704 | The Medical Tribunal (Functions) Rules, 2021 | rules |  | 2021 | current | 2021-05-18 |  | 211 | en |
+| 3705 | The Mobile Device Manufacturing (MDM) Regulations, 2021 | regulation |  | 2021 | current | 2021-01-19 | 2021-01-25 | 78 | en |
+| 3706 | The Modaraba Regulations, 2021 | regulation |  | 2021 | current |  |  | 523 | en |
+| 3707 | The National Electric Power Regulatory Authority (Fine) Regulations, 2021 | regulation |  | 2021 | current |  |  | 73 | en |
+| 3708 | The National Rahmatul-Lil-Aalameen Authority Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 84 | en |
+| 3709 | The Naya Pakistan Housing and Development Authority (Adjudication) Regulations, 2021 | regulation |  | 2021 | current | 2021-08-30 |  | 127 | en |
+| 3710 | The Naya Pakistan Housing and Development Authority (Land Record, Registration and Transfer) Regulations, 2021 | regulation |  | 2021 | current | 2021-08-30 |  | 73 | en |
+| 3711 | The Naya Pakistan Housing and Development Authority (Mortgage) Regulations, 2021 | regulation |  | 2021 | current | 2021-08-30 |  | 101 | en |
+| 3712 | The Pakistan Airports Authority Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 165 | en |
+| 3713 | The Pakistan Civil Aviation Ordinance, 2021 | ordinance | XIII | 2021 | not_current from 2022-08-28 |  |  | 263 | en |
+| 3714 | The Pakistan Food Security Flow and Information Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 46 | en |
+| 3715 | The Pakistan Nursing Council (Emergency Management) Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 22 | en |
+| 3716 | The Pakistan Single Window (Deputation/ Secondment of Civil Servants) Regulations, 2021 | regulation | III | 2021 | current | 2021-07-07 |  | 39 | en |
+| 3717 | The Passports Rules, 2021 | rules |  | 2021 | current |  |  | 431 | en |
+| 3718 | The Privatisation Commission (Board Members Privileges and Facilities) Rules, 2021 | rules |  | 2021 | current | 2021-12-14 |  | 19 | en |
+| 3719 | The Protection of Parents Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 29 | en |
+| 3720 | The Public Private Partnership Authority (Approvals and Process Flow) Regulations, 2021 | regulation |  | 2021 | current |  |  | 109 | en |
+| 3721 | The Public Private Partnership Authority (P3WP) Regulations, 2021 | regulation |  | 2021 | current |  |  | 19 | en |
+| 3722 | The Public Private Partnership Authority Working Party Rules, 2021 | rules |  | 2021 | current | 2021-09-09 |  | 24 | en |
+| 3723 | The Public Properties (Removal of Encroachment) Ordinance, 2021 | ordinance |  | 2021 | not_current from 2022-08-28 |  |  | 78 | en |
+| 3724 | The Removal and Blocking of Unlawful Online Content (Procedure, Oversight and Safeguards) Rules, 2021 | rules |  | 2021 | current | 2021-10-12 |  | 121 | en |
+| 3725 | The Securities and Exchange Commission (Re-insurance Brokers) Regulations, 2021 | regulation |  | 2021 | current | 2021-03-04 |  | 227 | en |
+| 3726 | The SEZ Zone Enterprise Admission and Sale, Lease and Sub-Lease of Plot Regulations, 2021 | regulation |  | 2021 | current | 2021-01-15 |  | 78 | en |
+| 3727 | The Special Technology Zones Authority (Qualification and Approval) Rules, 2021 | rules |  | 2021 | current | 2021-07-28 |  | 270 | en |
+| 3728 | The TDAP Service Regulations, 2021 | regulation |  | 2021 | current |  |  | 602 | en |
+| 3729 | The Type Approval Technical Standards Regulations, 2021 | regulation |  | 2021 | current | 2021-03-08 | 2021-01-25 | 99 | en |
+| 3730 | University of Islamabad Act, 2021 | act | XXXV | 2021 | current |  |  | 382 | en |
+| 3731 | Access to the Media (Deaf) Persons Act, 2022 | act | XL | 2022 | current | 2022-12-30 | 2022-12-30 | 78 | en |
+| 3732 | Allied Health Professionals Council Act, 2022 | act | IX | 2022 | current | 2022-02-28 | 2022-02-28 | 248 | en |
+| 3733 | Anti-Rape (Crises Cell and Medico-Legal) Rules, 2022 | rules |  | 2022 | current |  |  | 50 | en |
+| 3734 | Anti-Rape (Lnvestigation) Rules, 2022 | rules |  | 2022 | current |  |  | 49 | en |
+| 3735 | Anti-Rape (Trial Procedure) Rules, 2022 | rules |  | 2022 | current |  |  | 70 | en |
+| 3736 | Delegation under Clause 6(1) of the Circular No. 15 of 2022 | notification |  | 2022 | current |  |  | 1 |  |
+| 3737 | Draft-The Issuance of Convertible Debt Securities Through Right Offer Regulations, 2022 | regulation |  | 2022 | current |  |  | 45 | en |
+| 3738 | Draft-The Unlisted Companies (Buy-Back of Shares) Regulations, 2022 | regulation |  | 2022 | current |  |  | 75 | en |
+| 3739 | Dyslexia Special Measures Act, 2022 | act | XXIV | 2022 | current | 2022-10-21 | 2022-10-21 | 33 | en |
+| 3740 | Export-Import Bank of Pakistan Act, 2022 | act | XXII | 2022 | current | 2022-10-14 |  | 213 | en |
+| 3741 | Finance Supplementary Act, 2022 | act |  | 2022 | current |  |  | 149 | en |
+| 3742 | Foreign Investment (Promotion and Protection) Act, 2022 | act | XXXV | 2022 | current | 2022-12-13 | 2022-12-13 | 225 | en |
+| 3743 | Inter-Governmental Commercial Transactions Act, 2022 | act | XXX | 2022 | current | 2022-11-02 | 2022-11-02 | 40 | en |
+| 3744 | International Institute of Science, Arts and Technology Act, 2022 | act | XIV | 2022 | current | 2022-07-06 |  | 457 | en |
+| 3745 | Islamabad Capital Territory Domestic Workers Act, 2022 | act | XXV | 2022 | current | 2022-10-24 | 2022-10-24 | 138 | en |
+| 3746 | National Information Technology Board (NITB) Act, 2022 | act | XVII | 2022 | current | 2022-08-13 | 2022-08-13 | 142 | en |
+| 3747 | National Metrology Institute of Pakistan Act, 2022 | act | XIX | 2022 | current | 2022-09-01 | 2022-09-01 | 233 | en |
+| 3748 | National Rahmatul-Lil-Aalameen Wa Khatamun Nabiyyin Authority Act, 2022 | act | XV | 2022 | current | 2022-07-18 | 2022-07-18 | 98 | en |
+| 3749 | Pakistan Medical and Dental Council Act, 2022 | act |  | 2022 | current | 2023-01-12 | 2023-01-12 | 296 | en |
+| 3750 | Pakistan Single Window Evidence of Identity (EOI) Rules, 2022 | rules |  | 2022 | current | 2022-12-15 |  | 25 | en |
+| 3751 | Real Estate Investment Trust Regulations 2022 – Updated till January 1, 2026 | regulation |  | 2022 | current | 2022-11-28 |  | 833 |  |
+| 3752 | Registered Designs Rules, 2022 | rules |  | 2022 | current |  |  | 398 | en |
+| 3753 | S.R.O. 568 (I)2022-Notification for Fee to be Charged for Filing of Statement of Beneficial Ownership | notification |  | 2022 | current | 2022-04-28 |  | 1 |  |
+| 3754 | S.R.O.2(I)/2026 – Amendments to the REIT Regulations, 2022, dated January 01, 2026 | regulation |  | 2022 | current |  |  | 175 |  |
+| 3755 | S.R.O.2308(I)/2022 – Addition in 7th Schedule to Companies Act, 2022 | notification |  | 2022 | current | 2022-12-22 |  | 2 |  |
+| 3756 | S.R.O.980 (I)/2022 dated 04.07.2022 – Amendments in 7th Schedule | sro |  | 2022 | current |  |  | 14 |  |
+| 3757 | Smart Institute of Science and Technology Act, 2022 | act | XXXIV | 2022 | current | 2022-12-13 | 2022-12-13 | 475 | en |
+| 3758 | Tax Laws (Second Amendment) Ordinance, 2022 | ordinance | VI | 2022 | not_current from 2023-08-28 |  |  | 21 |  |
+| 3759 | The Anti-Dumping Duties Rules, 2022 | rules |  | 2022 | current |  |  | 328 | en |
+| 3760 | The Asset Backed Securitization Regulations, 2022 | regulation |  | 2022 | current |  |  | 325 | en |
+| 3761 | The Capital Value Tax Rules, 2022 | rules | XIII | 2022 | current | 2022-09-29 |  | 45 | en |
+| 3762 | The Companies Regulations, 2022 | regulation |  | 2022 | current |  |  | 2,175 | en |
+| 3763 | The Finance Act, 2022 | act | XIII | 2022 | current | 2022-06-30 |  | 1,137 | en |
+| 3764 | The Fixed Broadband Quality of Service (QoS) Regulations, 2022 | regulation |  | 2022 | current | 2022-06-20 |  | 96 | en |
+| 3765 | The Intellectual Property Organization of Pakistan (Financial) Rules, 2022 | rules |  | 2022 | current |  |  | 461 | en |
+| 3766 | The Islamabad Capital Territory Prohibition of Corporal Punishment Rules, 2022 | rules |  | 2022 | current |  |  | 39 | en |
+| 3767 | The Islamabad Food Authority (Appointment and Conditions of Service) Regulations, 2022 | regulation |  | 2022 | current |  |  | 53 | en |
+| 3768 | The Issuance of Convertible Debt Securities Through Right Offer Regulations, 2022 | regulation |  | 2022 | current | 2022-09-21 |  | 47 | en |
+| 3769 | The National Electric Power Regulatory Authority (Electric Power Procurement) Regulations, 2022 | regulation |  | 2022 | current |  |  | 309 | en |
+| 3770 | The National Electric Power Regulatory Authority (Electric Power Trader) Regulations, 2022 | regulation |  | 2022 | current |  |  | 93 | en |
+| 3771 | The National Electric Power Regulatory Authority (Registration) Regulations, 2022 | regulation |  | 2022 | current |  |  | 117 | en |
+| 3772 | The National Electric Power Regulatory Authority (Security of Information Technology and Operational Technology) Regulations, 2022 | regulation |  | 2022 | current |  |  | 114 | en |
+| 3773 | The National Electric Power Regulatory Authority (Uniform System of Accounts) Regulations, 2022 | regulation |  | 2022 | current | 2022-05-13 |  | 92 | en |
+| 3774 | The National Electric Power Regulatory Authority Consumer Eligibility Criteria (Distribution Licensees) Regulations, 2022 | regulation |  | 2022 | current |  |  | 67 | en |
+| 3775 | The National Electric Power Regulatory Authority Consumer Eligibility Criteria (Electric Power Suppliers) Regulations, 2022 | regulation |  | 2022 | current | 2022-03-28 |  | 45 | en |
+| 3776 | The National Electric Power Regulatory Authority Licensing (Distribution) Regulations, 2022 | regulation |  | 2022 | current |  |  | 133 | en |
+| 3777 | The National Electric Power Regulatory Authority Licensing (Electric Power Supplier) Regulations, 2022 | regulation |  | 2022 | current |  |  | 147 | en |
+| 3778 | The National Electric Power Regulatory Authority Licensing (Market Operator) Regulations, 2022 | regulation |  | 2022 | current |  |  | 107 | en |
+| 3779 | The National Electric Power Regulatory Authority Licensing (Microgrid) Regulations, 2022 | regulation |  | 2022 | current |  |  | 72 | en |
+| 3780 | The National Electric Power Regulatory Authority Licensing (System Operator) Regulations, 2022 | regulation |  | 2022 | current |  |  | 153 | en |
+| 3781 | The National Electric Power Regulatory Authority Open Access (Interconnection and Wheeling of Electric Power) Regulations, 2022 | regulation |  | 2022 | current |  |  | 74 | en |
+| 3782 | The National Electric Power Regulatory Authority Performance Standards (Electric Power Suppliers) Regulations, 2022 | regulation |  | 2022 | current |  |  | 89 | en |
+| 3783 | The Pakistan Single Window Trade Data Dissemination, Exchange and Utilization Rules, 2022 | rules |  | 2022 | current |  |  | 51 | en |
+| 3784 | The Public Private Partnership Authority (Financial Management) Regulations, 2022 | regulation |  | 2022 | current |  |  | 321 | en |
+| 3785 | The Public Private Partnership Authority (Human Resources) Regulations, 2022 | regulation | XVIII | 2022 | current |  |  | 179 | en |
+| 3786 | The Registered Designs Rules, 2022 | rules |  | 2022 | current |  |  | 382 | en |
+| 3787 | The Salary of Judges of the High Court Order, 2022 | order | 2 | 2022 | current |  |  | 2 | en |
+| 3788 | The Salary of Judges of the Supreme Court Order, 2022 | order |  | 2022 | current |  |  | 5 | en |
+| 3789 | The Self-Regulatory Organizations (Registration) Regulations, 2022 | regulation |  | 2022 | current | 2022-07-06 |  | 111 | en |
+| 3790 | Torture and Custodial Death (Prevention and Punishment) Act, 2022 | act | XXVIII | 2022 | current | 2022-11-01 | 2022-11-01 | 75 | en |
+| 3791 | Trade Dispute Resolution Act, 2022 | act |  | 2022 | current |  |  | 362 | en |
+| 3792 | Amendment in Notification No. S.R.O 902(I)/2023 dated 07.07.2023 | notification |  | 2023 | current |  |  | 1 |  |
+| 3793 | Amendment in Notification No. S.R.O 903(I)/2023 dated 07.07.2023 | notification |  | 2023 | current |  |  | 1 |  |
+| 3794 | Amendments in Tracking and Monitoring of Cargo Rules, 2023 | sro |  | 2023 | current |  |  | 1 |  |
+| 3795 | Day Care Centres Act, 2023 | act |  | 2023 | current | 2023-06-15 | 2023-06-15 | 16 | en |
+| 3796 | Draft-The Audit Oversight Board (Appointment and Functions of Chief Executive Officer) Rules, 2023 | rules |  | 2023 | current |  |  | 50 | en |
+| 3797 | Federal Prosecution Service, Act, 2023 | act | LXV | 2023 | current | 2023-10-26 | 2023-10-26 | 148 | en |
+| 3798 | Gun and Country Club Act, 2023 | act | LI | 2023 | current | 2023-08-07 | 2023-08-07 | 70 | en |
+| 3799 | Inter-Boards Coordination Commission Act, 2023 | act | XIII | 2023 | current | 2023-04-13 | 2023-04-13 | 110 | en |
+| 3800 | Islamabad Capital Territory Prohibition of Interest of Private Loans Act, 2023 | act | III | 2023 | current | 2023-01-09 | 2023-01-09 | 48 | en |
+| 3801 | Kalam Bibi International Women Institute Bannu Act, 2023 | act |  | 2023 | current |  |  | 433 | en |
+| 3802 | Lawyers Welfare and Protection Act, 2023 | act | XII | 2023 | current | 2023-03-31 | 2023-03-31 | 50 | en |
+| 3803 | Maternity and Paternity Leave Act, 2023 | act | XXXI | 2023 | current | 2023-06-20 | 2023-06-20 | 17 | en |
+| 3804 | Members of Majlis-e-Shoora (Parliament) Immunities and Privileges Act, 2023 | act | XX | 2023 | current | 2023-05-03 | 2023-05-03 | 27 | en |
+| 3805 | National Anti-Money Laundering and Counter Financing of Terrorism Authority Act, 2023 | act | LIII | 2023 | current | 2023-08-07 | 2023-08-07 | 121 | en |
+| 3806 | National Logistics Corporation Act, 2023 | act |  | 2023 | current | 2023-08-07 | 2023-08-07 | 154 | en |
+| 3807 | National University of Pakistan Act, 2023 | act |  | 2023 | current |  |  | 595 | en |
+| 3808 | Notification – SGR Shariah Screening | notification |  | 2023 | current |  |  | 32 |  |
+| 3809 | Pakistan Air Safety Investigation Act, 2023 | act | L | 2023 | current | 2023-08-07 | 2023-08-07 | 213 | en |
+| 3810 | Pakistan Airports Authority Act, 2023 | act |  | 2023 | current |  |  | 452 | en |
+| 3811 | Pakistan Civil Aviation Act, 2023 | act |  | 2023 | current |  |  | 1,142 | en |
+| 3812 | Pakistan General Cosmetics Act, 2023 | act |  | 2023 | current | 2023-08-03 | 2023-08-03 | 88 | en |
+| 3813 | Pakistan Global Institute Act, 2023 | act | XI | 2023 | current | 2023-03-14 | 2023-03-14 | 364 | en |
+| 3814 | Pakistan Institute of Medical Sciences (PIMS) Act, 2023 | act | I | 2023 | current | 2023-01-03 |  | 20 | en |
+| 3815 | Pakistan Institute of Research and Registration of Quality Assurance Act, 2023 | act | XXII | 2023 | current | 2023-05-23 | 2023-05-23 | 476 | en |
+| 3816 | Pakistan Maritime Zones Act, 2023 | act | XVIII | 2023 | current | 2023-04-26 | 2023-04-26 | 172 | en |
+| 3817 | Pakistan Sovereign Wealth Fund Act, 2023 | act | XLVIII | 2023 | current | 2023-08-04 | 2023-08-04 | 328 | en |
+| 3818 | Pir Roshaan Institute of Progressive Sciences and Technologies, Miranshah Act, 2023 | act | XXV | 2023 | current | 2023-04-18 | 2023-04-18 | 579 | en |
+| 3819 | PMDC Employees (Service) Regulations, 2023 | regulation |  | 2023 | current | 2023-03-08 |  | 645 | en |
+| 3820 | S.R.O. 389 (I)/2023- Notification for transmission of annual accounts through QR Code | notification |  | 2023 | current | 2023-03-21 |  | 5 |  |
+| 3821 | S.R.O.1482(I)2023 – Notification of China Chengxin (Asia Pacific) Credit Rating Company Limited as internationally recognized credit rating institution | notification |  | 2023 | current | 2023-10-19 |  | 1 |  |
+| 3822 | SRO 1715 Notification on International Financial Reporting Standard 17 | notification |  | 2023 | current | 2023-11-21 |  | 2 |  |
+| 3823 | SRO 1715 of 2023 – IFRS -17 | sro |  | 2023 | current |  |  | 2 |  |
+| 3824 | SRO 1870(I) – 2023 – Notification of China Chengxin International Credit Rating Company Ltd | notification |  | 2023 | current | 2023-12-22 |  | 2 |  |
+| 3825 | SRO 358(I)/2023. Pakistan Medical and Dental Council (Pension) Regulations, 2023 | regulation |  | 2023 | current | 2023-03-08 |  | 79 | en |
+| 3826 | State-owned Enterprises (Governance and Operations) Act, 2023 | act | VII | 2023 | current | 2023-01-30 | 2023-01-30 | 362 | en |
+| 3827 | Supersession of Notification No. S.R.O 901(I)/2023 dated 07.07.2023 | notification |  | 2023 | current | 2023-07-07 |  | 12 |  |
+| 3828 | Supersession of Notification No. S.R.O 902(I)/2023 dated 07.07.2023 | notification |  | 2023 | current | 2023-07-07 |  | 12 |  |
+| 3829 | Supersession of Notification No. S.R.O 903(I)/2023 dated 07.07.2023 | notification |  | 2023 | current | 2023-07-07 |  | 13 |  |
+| 3830 | Supreme Court (Practice and Procedure) Act, 2023 | act | XVII | 2023 | current | 2023-04-21 |  | 22 | en |
+| 3831 | Supreme Court (Review of Judgments and Orders) Act, 2023 | act | XXIII | 2023 | current | 2023-05-26 | 2023-05-26 | 10 | en |
+| 3832 | The Anti-Rape (Sex Offenders Register) Rules, 2023 | rules |  | 2023 | current |  |  | 67 | en |
+| 3833 | The Apostille Ordinance, 2023 | ordinance |  | 2023 | not_current from 2024-08-27 |  |  | 20 | en |
+| 3834 | The Eligibility Criteria (Distribution Licences) Rules, 2023 | rules |  | 2023 | current | 2023-09-04 |  | 54 | en |
+| 3835 | The Eligibility Criteria (Electric Power Supplier Licences) Rules, 2023 | rules |  | 2023 | current |  |  | 103 | en |
+| 3836 | The Eligibility Criteria (Electric Power Trader Licences) Rules, 2023 | rules |  | 2023 | current | 2023-09-04 |  | 56 | en |
+| 3837 | The Eligibility Criteria (Market Operator Licence) Rules, 2023 | rules |  | 2023 | current | 2023-09-04 |  | 58 | en |
+| 3838 | The Eligibility Criteria (System Operator Licence) Rules, 2023 | rules |  | 2023 | current |  |  | 46 | en |
+| 3839 | The Eligibility Criteria (Transmission Licences) Rules, 2023 | rules |  | 2023 | current | 2023-09-04 |  | 76 | en |
+| 3840 | The Film and Drama Finance Fund Rules, 2023 | rules |  | 2023 | current | 2023-08-05 |  | 55 | en |
+| 3841 | The Finance (Supplementary) Act, 2023 | act | X | 2023 | current | 2023-02-23 |  | 45 | en |
+| 3842 | The Finance Act, 2023 | act |  | 2023 | current | 2023-06-26 |  | 628 | en |
+| 3843 | The Gun and Country Club Procurement Regulations, 2023 | regulation | LI | 2023 | current |  |  | 67 | en |
+| 3844 | The Investment Ombudsman (Appointment, Terms and Conditions of Service) Rules, 2023 | rules |  | 2023 | current | 2023-11-10 |  | 25 | en |
+| 3845 | The Islamabad Capital Territory (Place of Provision of Services) Rules, 2023 | rules |  | 2023 | current | 2023-04-14 |  | 52 | en |
+| 3846 | The National Construction (Service) Rules, 2023 | rules |  | 2023 | current | 2023-02-08 | 2023-02-08 | 338 | en |
+| 3847 | The National Telecommunication Corporation Employees (Service) Regulations, 2023 | regulation |  | 2023 | current | 2023-06-02 |  | 491 | en |
+| 3848 | The Nominations of Members (Council) Rules, 2023 | rules |  | 2023 | current | 2023-03-30 |  | 26 | en |
+| 3849 | The Pakistan Electronic Media Regulatory Authority (Internet Protocol Television (IPTV) Licensing and Operations) Regulations, 2023 | regulation | LXI | 2023 | current | 2023-04-06 |  | 314 | en |
+| 3850 | The Pakistan Medical and Dental Council (Postgraduate Education) Regulations, 2023 | regulation |  | 2023 | current | 2023-06-23 |  | 730 | en |
+| 3851 | The Pakistan Offshore Petroleum (Exploration and Production) Rules, 2023 | rules |  | 2023 | current | 2023-02-07 |  | 503 | en |
+| 3852 | The Pakistan Registration of Medical and Dental Practitioners Regulations, 2023 | regulation |  | 2023 | current |  |  | 146 | en |
+| 3853 | The Pakistan Single Window (Evidence of Identity) Regulations, 2023 | regulation |  | 2023 | current |  |  | 36 | en |
+| 3854 | The Pakistan Single Window Integrated Risk Management System Rules, 2023 | rules |  | 2023 | current |  |  | 53 | en |
+| 3855 | The Pakistan Single Window Trade Data Dissemination, Exchange and Utilization Rules, 2023 | rules |  | 2023 | current | 2023-03-27 |  | 51 | en |
+| 3856 | The Privatisation Commission (Government to Government Agreement Mode- Manner and Procedure) Rules, 2023 | rules |  | 2023 | current |  |  | 23 | en |
+| 3857 | The Public Private Partnership Authority (Qualified Project Criteria) Regulations, 2023 | regulation |  | 2023 | current |  |  | 12 | en |
+| 3858 | The Registration (Manner and Conditions for Entities Providing Electric Power Services) Rules, 2023 | rules |  | 2023 | current | 2023-09-04 |  | 39 | en |
+| 3859 | The Salary of Judges of the High Court's Order, 2023 | order | 3 | 2023 | current |  |  | 5 | en |
+| 3860 | The Salary of Judges of the Supreme Court Order, 2023 | order |  | 2023 | current | 2023-07-03 |  | 3 | en |
+| 3861 | The SBP Banking Services Corporation Rules, 2023 | rules |  | 2023 | current | 2023-07-10 |  | 18 | en |
+| 3862 | The Sharing of Declaration of Assets of Civil Servants Rules, 2023 | rules |  | 2023 | current |  |  | 39 | en |
+| 3863 | The Tax Laws (Amendment) Act, 2023 | act | XVI | 2023 | current | 2023-04-20 |  | 27 |  |
+| 3864 | The Unlisted Companies (Buy-Back of Shares) Regulations, 2023 | regulation |  | 2023 | current | 2023-10-12 |  | 87 |  |
+| 3865 | Trained Paramedical Staff Facility Act, 2023 | act | XXX | 2023 | current | 2023-06-20 | 2023-06-20 | 16 | en |
+| 3866 | Amendment in Notification No. S.R.O 689(I)/2024 dated 15.05.2024 | notification |  | 2024 | current |  |  | 1 |  |
+| 3867 | Amendment in S.R.O 1637(I)/2024 dated 18-10-2024 | sro |  | 2024 | current |  |  | 109 |  |
+| 3868 | Amendments in S.R.O 697(I)/2024 dated 21st May, 2024 | sro |  | 2024 | current |  |  | 3 |  |
+| 3869 | Apostille Act, 2024 | act | XXI | 2024 | current | 2024-09-06 | 2024-09-06 | 63 | en |
+| 3870 | Cannabis Control and Regulatory Authority Act, 2024 | act | XXIV | 2024 | current | 2024-09-24 | 2024-09-24 | 241 | en |
+| 3871 | Delegation of powers to Commissioner (L & R Division) under SRO 447(I)/2024 dated March 20, 2024 | sro |  | 2024 | current |  |  | 1 |  |
+| 3872 | Establishment of Special Court (Overseas Pakistanis Property) Act, 2024 | act | XXVIII | 2024 | current | 2024-10-28 | 2024-10-28 | 107 | en |
+| 3873 | Federal Ziauddin University Act, 2024 | act | IV | 2024 | current | 2024-04-22 | 2024-04-22 | 297 | en |
+| 3874 | Hajj and Umrah (Regulation) Act, 2024 | act | XVII | 2024 | current | 2024-08-29 | 2024-08-29 | 78 | en |
+| 3875 | Islamabad Nature Conservation and Wildlife Management Act, 2024 | act | XVI | 2024 | current | 2024-08-27 | 2024-08-27 | 295 | en |
+| 3876 | Islamabad University of Health Sciences and Emerging Technologies, Islamabad Act, 2024 | act | I | 2024 | current | 2024-04-04 | 2024-04-04 | 501 | en |
+| 3877 | National Forensics Agency Act, 2024 | act | XXXVII | 2024 | current | 2024-12-24 | 2024-12-24 | 145 | en |
+| 3878 | Notification of New Chairman Religious Board | notification |  | 2024 | current | 2024-08-26 |  | 1 |  |
+| 3879 | Notification regarding Amendments to 4th schedule | notification |  | 2024 | current | 2024-09-19 |  | 1 |  |
+| 3880 | Notification SRO 1586 (I) 2024 Amendments to the CCG for Insurers 2016 October 1 2024 | notification |  | 2024 | current | 2024-10-01 |  | 1 |  |
+| 3881 | Notification – Amendments in Companies Regulations, 2024 | notification |  | 2024 | current |  |  | 69 |  |
+| 3882 | Notification – Amendments in Securities Brokers Licensing Regulations | notification |  | 2024 | current | 2024-04-08 |  | 16 |  |
+| 3883 | Notification – Delegation of Powers to Commissioner and Head of Department (Licensing and Registration Department) | notification |  | 2024 | current |  |  | 1 |  |
+| 3884 | Notification – Registration of Digital Only Life Insurance Business – Salaam Family Takaful Limited | notification |  | 2024 | current |  |  | 1 |  |
+| 3885 | Notification – Revocation of EFU Health Insurance Limited | notification |  | 2024 | current | 2024-08-02 |  | 1 |  |
+| 3886 | Peaceful Assembly and Public Order Act, 2024 | act | XIX | 2024 | current | 2024-09-06 | 2024-09-06 | 74 | en |
+| 3887 | Prudential Regulations for Agriculture Financing | regulation |  | 2024 | current |  |  | 70 | en |
+| 3888 | Prudential Regulations for Corporate /Commercial Banking (Risk Management and Operations) | regulation |  | 2024 | current |  |  | 172 | en |
+| 3889 | Prudential Regulations for Small & Medium Enterprises Financing | regulation |  | 2024 | current |  |  | 104 | en |
+| 3890 | S. R. O. 646(I)/2024 - The Cash Management & Treasury Single Account Rules, 2024 | rules |  | 2024 | current | 2024-04-29 |  | 61 | en |
+| 3891 | S.R.O. 1350(I)_2025_ Amendments to the Companies Regulations, 2024 | notification |  | 2024 | current |  |  | 7 |  |
+| 3892 | S.R.O. 204 (I)2024- Revised product submission requirements for life insurance products having a term not exceeding one (1) year | sro |  | 2024 | current |  |  | 13 |  |
+| 3893 | S.R.O. No 729 dated May 21, 2024-AAOIFI Shariah, Governance and Ethics Standards | sro |  | 2024 | current |  |  | 72 |  |
+| 3894 | S.R.O.1861(I)2024-Amendments to the Consolidated Circular for Modarabas | sro |  | 2024 | current |  |  | 33 |  |
+| 3895 | S.R.O.2045 (I)2024 - The Federal Prosecutor General (Terms and Conditions of Service) Rules, 2024 | rules |  | 2024 | current | 2024-12-06 |  | 5 | en |
+| 3896 | S.R.O.601(I)/2025 – Amendments to the Companies Regulations, 2024 | notification |  | 2024 | current |  |  | 64 |  |
+| 3897 | Securities Managers (Licensing and Operations) Regulations, 2024 | regulation |  | 2024 | current | 2024-11-06 |  | 370 |  |
+| 3898 | SRO 1827 (I)2022 – Notification-Modification in the effective date for applicability of IFRS 9 till June 30 2024 | notification |  | 2024 | current |  |  | 2 |  |
+| 3899 | SRO 202 (I) 2024 – Amendments to Securities Brokers Licensing Regulations | notification |  | 2024 | current | 2024-02-14 |  | 1 |  |
+| 3900 | SRO 240(I)/ 2024 – Accounting Standard on Financial Statements Disclosures of Zakat Received by an Entity | sro |  | 2024 | current |  |  | 11 |  |
+| 3901 | SRO 506(I) 2024 Temporary exemption from applying IFRS 9 for Insurers | sro |  | 2024 | current |  |  | 1 |  |
+| 3902 | Supersession of Notification No. S.R.O 1508(I)/2024 dated 24-09-2024 | notification |  | 2024 | current | 2024-09-24 |  | 7 |  |
+| 3903 | The Appointment of Director General of the Pakistan Civil Aviation Authority Rules, 2024 | rules |  | 2024 | current | 2024-05-30 |  | 333 | en |
+| 3904 | The Companies Regulations, 2024 | regulation |  | 2024 | current | 2024-02-12 |  | 2,197 | en |
+| 3905 | The Constitution (Twenty-sixth Amendment) Act, 2024 | act | XXVI | 2024 | current | 2024-10-21 | 2024-10-21 | 43 | en |
+| 3906 | The Federal Government Defined Contribution Pension Fund Scheme Rules, 2024 | rules |  | 2024 | current |  |  | 83 | en |
+| 3907 | The Finance Act, 2024 | act | X | 2024 | current | 2024-06-29 |  | 525 | en |
+| 3908 | The Gilgit-Baltistan Environmental Protection Agency Review of Initial Environmental Examination and Environmental Impact Assessment, Regulations, 2024 | regulation |  | 2024 | current | 2024-08-30 |  | 14 | en |
+| 3909 | The International Islamic Institute for Peace (IIIP) Act, 2024 | act | XIII | 2024 | current | 2024-07-15 | 2024-07-15 | 369 | en |
+| 3910 | The IP Whitelisting Regulations, 2024 | regulation |  | 2024 | current |  |  | 40 | en |
+| 3911 | The National Database and Registration Authority (Conduct of Authority Business) Regulation, 2024 | regulation |  | 2024 | current |  |  | 348 | en |
+| 3912 | The National Database and Registration Authority (National Data Repository) Regulations, 2024 | regulation |  | 2024 | current |  |  | 128 | en |
+| 3913 | The Public Private Partnership Authority (Board Procedures) Regulations, 2024 | regulation |  | 2024 | current |  |  | 59 | en |
+| 3914 | The Remunerations of Board Members of the Pakistan Civil Aviation Authority Rules, 2024 | rules |  | 2024 | current |  |  | 44 | en |
+| 3915 | The Tax Laws (Amendment) Act, 2024 | act | V | 2024 | current | 2024-05-03 |  | 141 |  |
+| 3916 | The Telecommunication Equipment Standards Regulations, 2024 | regulation |  | 2024 | current |  |  | 64 | en |
+| 3917 | Toshakhana (Management and Regulation) Act, 2024 | act | III | 2024 | current | 2024-04-14 | 2024-04-14 | 21 | en |
+| 3918 | Additional Customs Duty | sro |  | 2025 | current |  |  | 23 |  |
+| 3919 | Additional Customs Duty - Superseded S.R.O. No 1151(I)2025 dated 30.6.2025 | sro |  | 2025 | current |  |  | 26 |  |
+| 3920 | Asaan Karobar Act, 2025 | act | XXXVIII | 2025 | current | 2025-11-25 | 2025-11-25 | 129 | en |
+| 3921 | Code of Corp Governance for Insurers, 2016 – Updated as of March 26, 2025 | notification |  | 2025 | current |  |  | 299 |  |
+| 3922 | Digital Nation Pakistan Act, 2025 | act | I | 2025 | current | 2025-01-29 | 2025-01-29 | 199 | en |
+| 3923 | Digital Presence Proceeds Tax Act, 2025 | act |  | 2025 | current | 2025-06-27 | 2025-06-27 | 75 | en |
+| 3924 | Exemption of customs duty on import of White Crystalline Sugar | sro |  | 2025 | current |  |  | 1 |  |
+| 3925 | Federal Constitutional Court Judges (Leave, Pension and Privileges) Order, 2025 | order | 3 | 2025 | current | 2025-12-10 | 2025-12-10 | 91 | en |
+| 3926 | Freight Forwarders Agents Rules | rules |  | 2025 | current |  |  | 127 |  |
+| 3927 | Islamabad Capital Territory Child Marriage Restraint Act, 2025 | act | XI | 2025 | current | 2025-05-29 | 2025-05-29 | 43 | en |
+| 3928 | King Hamad University of Nursing and Associated Medical Sciences Act, 2025 | act |  | 2025 | current |  |  | 578 | en |
+| 3929 | National Commission for Minorities Rights Act, 2025 | act | XL | 2025 | current | 2025-12-16 | 2025-12-16 | 186 | en |
+| 3930 | National Excellence Institute Act, 2025 | act | VII | 2025 | current | 2025-02-16 | 2025-02-16 | 397 | en |
+| 3931 | National Institute of Technology Act, 2025 | act | VI | 2025 | current | 2025-02-16 | 2025-02-16 | 605 | en |
+| 3932 | New Energy Vehicles Adoption Levy Act, 2025 | act | XIX | 2025 | current | 2025-06-27 | 2025-06-27 | 35 | en |
+| 3933 | Notification for issuance of shares in Book entry Form by unlisted Companies | notification |  | 2025 | current | 2025-02-27 |  | 8 |  |
+| 3934 | Off the Grid (Captive Power Plants) Levy Act, 2025 | act | XIV | 2025 | current | 2025-05-30 | 2025-05-30 | 37 | en |
+| 3935 | Organization, Functions, and Jurisdiction of the Directorate General of Communications and Public Relations, Customs | sro |  | 2025 | current |  |  | 99 |  |
+| 3936 | Pakistan Land Port Authority Act, 2025 | act |  | 2025 | current |  |  | 340 | en |
+| 3937 | Pakistan Nursing and Midwifery Council Ordinance, 2025 | ordinance | IX | 2025 | not_current from 2026-06-04 |  |  | 17 | en |
+| 3938 | Prudential Regulations for Microfinance Banks (MFBs) | regulation |  | 2025 | current |  |  | 163 | en |
+| 3939 | Prudential Regulations for Small and Medium Enterprise Financing, 2025 | regulation |  | 2025 | current |  |  | 8 | en |
+| 3940 | Regulations for the Appointments /Promotions of Faculty / Teaching Staff / Examiners / Principals / Deans / Vice Chancellors in Undergraduate & Postgraduate Medical & Dental Institutions / Medical Universities of Pakistan, 2025 | regulation |  | 2025 | current | 2025-02-27 |  | 46 | en |
+| 3941 | Regulatory Duty on Commercial Import of Vehicles - Superseded S.R.O. No 1898(I)2025 dated 01.10.2025 | sro |  | 2025 | current |  |  | 1 |  |
+| 3942 | Regulatory Duty on Import of Vehicles | sro |  | 2025 | current |  |  | 1 |  |
+| 3943 | RULES OF BUSINESS, 1973 (As Amended Up to 2nd June, 2025) | rules |  | 2025 | current |  |  | 1,629 | en |
+| 3944 | S.R.O.1335(I)2025-Notification for Registration of DIGI Insurance Limited as Insurer | notification |  | 2025 | current | 2025-07-22 |  | 1 |  |
+| 3945 | SRO 2444 of 2025 – Adoption of IFRS 18 and IFRS 19 | sro |  | 2025 | current |  |  | 2 |  |
+| 3946 | SRO 451 of 2025 – Voting by postal ballot only at the general meeting | sro |  | 2025 | current |  |  | 2 |  |
+| 3947 | SRO 452 of 2025 – Disclosure in notice of the general meeting and transmission | sro |  | 2025 | current |  |  | 1 |  |
+| 3948 | Tax Laws (Amendment) Ordinance, 2025 | ordinance | IV | 2025 | current |  |  | 15 |  |
+| 3949 | The Constitution (Twenty-seventh Amendment) Act, 2025 | act | XXXII | 2025 | current | 2025-11-13 | 2025-11-13 | 138 | en |
+| 3950 | The Customs Command Fund (CCF) Rules, 2025 | rules |  | 2025 | current |  |  | 38 |  |
+| 3951 | The Export-Import Bank of Pakistan (Human Resources) Regulations, 2025 | regulation |  | 2025 | current | 2025-03-20 |  | 172 | en |
+| 3952 | The Federal Directorate of Education (Visiting Faculty) Regulations, 2025 | regulation |  | 2025 | current |  |  | 44 | en |
+| 3953 | The Finance Act, 2025 | act |  | 2025 | current |  |  | 1,383 | en |
+| 3954 | The Frontier Constabulary (Re-organization) Ordinance, 2025 | ordinance | VIII | 2025 | current |  |  | 51 | en |
+| 3955 | The Grants-in-Aid Rules, 2025 | rules |  | 2025 | current | 2025-03-28 |  | 48 | en |
+| 3956 | The Hajj Policy Committee (Composition, Functions and Procedure) Rules, 2025 | rules |  | 2025 | current | 2025-07-16 |  | 59 | en |
+| 3957 | The Islamabad Capital Territory Waqf Properties (Shrines Management) Rules, 2025 | rules |  | 2025 | current |  |  | 35 | en |
+| 3958 | The Medical and Dental Undergraduate Education (Admissions, Curriculum and Conduct) Policy and Regulations, 2025 | regulation |  | 2025 | current |  |  | 124 | en |
+| 3959 | The NADRA (Digital Identity) Regulations, 2025 | regulation |  | 2025 | current | 2025-10-13 |  | 240 | en |
+| 3960 | The National Agri-trade and Food Safety Authority Ordinance, 2025 | ordinance |  | 2025 | not_current from 2026-01-01 |  |  | 274 | en |
+| 3961 | The National Anti-Money Laundering and Counter Financing of Terrorism Authority of Pakistan (Staff Service) Regulations, 2025 | regulation |  | 2025 | current | 2025-05-06 |  | 218 | en |
+| 3962 | The National Database and Registration Authority (Application For Pakistan Origin Card) Regulations, 2025 | regulation |  | 2025 | current | 2025-11-19 |  | 135 | en |
+| 3963 | The National Database and Registration Authority (National Data Exchange Layer) Regulations, 2025 | regulation |  | 2025 | current | 2025-10-13 |  | 207 | en |
+| 3964 | The National Database and Registration Authority (Procurement) Regulations, 2025 | regulation |  | 2025 | current | 2025-11-19 |  | 44 | en |
+| 3965 | The National Forensics Agency (Employees Service) Regulations, 2025 | regulation |  | 2025 | current | 2025-04-14 |  | 32 | en |
+| 3966 | The National Forensics Agency (Service Fee and Charges) Regulations, 2025 | regulation |  | 2025 | current | 2025-09-28 |  | 34 | en |
+| 3967 | The National Information Technology Board (Appointment, Powers and Functions of Chief Executive Officer) Regulations, 2025 | regulation |  | 2025 | current | 2025-09-16 |  | 61 | en |
+| 3968 | The Non-Lapsable Fund (Maintenance and Utilization) Regulations, 2025 | regulation |  | 2025 | current | 2025-03-21 |  | 107 | en |
+| 3969 | The Pakistan Digital Authority (Recruitment and Appointment) Regulations, 2025 | regulation |  | 2025 | current | 2025-11-25 |  | 5 | en |
+| 3970 | The Pakistan Electronic Media Regulatory Authority Temporary Uplinking Permission Regulations-2025 | regulation |  | 2025 | current | 2025-09-22 |  | 72 | en |
+| 3971 | The Pakistan Medical and Dental Council (Assessment of Undergraduate Medical and Dental Institutions) Regulations, 2025 | regulation |  | 2025 | current |  |  | 98 | en |
+| 3972 | The Public Private Partnership Authority (P3WP) Regulations, 2025 | regulation |  | 2025 | current | 2025-06-18 |  | 20 | en |
+| 3973 | The Salary of Judges of the Federal Constitutional Court Order, 2025 | act |  | 2025 | current |  |  | 5 | en |
+| 3974 | The Salary of Judges of the Supreme Court Order, 2025 | order | 5 | 2025 | current | 2025-12-10 |  | 6 | en |
+| 3975 | The Securities and Exchange Commission of Pakistan (Certification of Associated Professionals in the Financial Services) Regulations, 2025 | regulation |  | 2025 | current |  |  | 60 | en |
+| 3976 | The Special Purpose Fund (General) Rules, 2025 | rules |  | 2025 | current | 2025-03-28 |  | 35 | en |
+| 3977 | The Tariff for Cellular Mobile Telecommunication Services Regulations, 2025 | regulation |  | 2025 | current | 2025-05-05 |  | 75 | en |
+| 3978 | The Umrah Rules, 2025 | rules |  | 2025 | current |  |  | 69 | en |
+| 3979 | The Virtual Assets Ordinance, 2025 | ordinance | VII | 2025 | not_current from 2026-01-01 |  |  | 380 | en |
+| 3980 | Transfer of Railways (Amendment) Ordinance, 2025 | act | X | 2025 | current |  |  | 52 | en |
+| 3981 | Akhuwat Institute Kasur Act, 2026 | act | XVII | 2026 | current | 2026-03-06 | 2026-03-06 | 472 | en |
+| 3982 | Amendment in Chapter V (Auction Rules) of the Customs Rules- Auction of Un-manifested Board Sweeping and Shipborne Scrap | sro |  | 2026 | current |  |  | 1 |  |
+| 3983 | Amendment in International Transshipment Rules vide SRO 1130(I)/2026 Dated 17.07.2026 | sro |  | 2026 | current |  |  | 8 |  |
+| 3984 | Amendments in International Transshipment Rules | sro |  | 2026 | current |  |  | 4 |  |
+| 3985 | Biological and Toxin Weapons Convention (Implementation) Act, 2026 | act | II | 2026 | current |  |  | 74 | en |
+| 3986 | Daanish Schools Authority Act, 2026 | act | VI | 2026 | current | 2026-01-26 |  | 130 | en |
+| 3987 | Daanish University Islamabad Act, 2026 | act | XXII | 2026 | current | 2026-03-18 | 2026-03-18 | 374 | en |
+| 3988 | Defence Industrial Production and Regulatory Authority of Pakistan Ordinance, 2026 | ordinance | IV | 2026 | current |  |  | 23 | en |
+| 3989 | Defense Forces of Pakistan Act, 2026 | act | XLVII | 2026 | current | 2026-08-20 |  | 14 | en |
+| 3990 | Domestic Violence (Prevention and Protection) Act, 2026 | act | X | 2026 | current | 2026-01-26 | 2026-01-26 | 132 | en |
+| 3991 | Ghurki Institute of Science and Technology Act, 2026 | act | XVI | 2026 | current |  |  | 329 | en |
+| 3992 | Institute of Management, Sciences and Technology Act, 2026 | act | XV | 2026 | current | 2026-03-06 | 2026-03-06 | 387 | en |
+| 3993 | Islamabad Capital Territory (Prohibition of Plastic Book Covers) Act, 2026 | act |  | 2026 | current | 2026-05-21 | 2026-05-21 | 31 | en |
+| 3994 | Islamabad Capital Territory Local Government (Amendment) Ordinance, 2026 | act | II | 2026 | current |  |  | 67 | en |
+| 3995 | Islamabad Capital Territory Safe City Camera and Surveillance Infrastructure (Protection and Recovery of Penalty) Ordinance, 2026 | ordinance | VI | 2026 | current |  |  | 23 | en |
+| 3996 | National Agri-trade and Food Safety Authority Act, 2026 | act | IV | 2026 | current |  |  | 285 | en |
+| 3997 | Nippon Institute of Advanced Sciences Act, 2026 | act | XXI | 2026 | current | 2026-03-06 | 2026-03-06 | 487 | en |
+| 3998 | Notification SRO No. 685(I)/2026 Dated 23-04-2026 authorizing the Terminal Storage Area-A (TSA-A) Yard of PQA, Karachi for the Temporary Storage of International Transshipment Cargo in the wake of War-like situation in the Gulf Region | notification |  | 2026 | current | 2026-04-23 |  | 3 |  |
+| 3999 | Oil and Gas Regulatory Authority (Amendment) Ordinance, 2026 | ordinance | V | 2026 | current |  |  | 7 | en |
+| 4000 | Pakistan International Airlines Corporation (Conversion) (Repeal) Act, 2026 | act | XXXVIII | 2026 | current | 2026-06-12 | 2026-06-12 | 5 | en |
+| 4001 | Pakistan International Airlines Corporation (Conversion) (Repeal) Ordinance, 2026 | ordinance | III | 2026 | current |  |  | 7 | en |
+| 4002 | Pakistan Nursing and Midwifery Council Act, 2026 | act | XXXVII | 2026 | current | 2026-06-04 | 2026-06-04 | 428 | en |
+| 4003 | Pakistan Uzbekistan Preferential trade expansion Agreement | sro |  | 2026 | current |  |  | 4 |  |
+| 4004 | S.R.O 875(I)/2026-Notification of the Certificate of the Statuary Compliance | notification |  | 2026 | current | 2026-05-13 |  | 10 |  |
+| 4005 | S.R.O. 533(I)2026 – Amendment to Delegation of Powers | sro |  | 2026 | current |  |  | 1 |  |
+| 4006 | S.R.O.56(I)2026-Delegation of Powers under Sec 480(b) to ED (LRD) | sro |  | 2026 | current |  |  | 1 |  |
+| 4007 | SECP-AML-CFT-CPF Regulations-2020 as amended up to July 3, 2026 | regulation |  | 2026 | current |  |  | 308 |  |
+| 4008 | SRO 25(I)/2026 – IFRS 9 ECL Exemption Extension | sro |  | 2026 | current |  |  | 2 |  |
+| 4009 | SRO Notification – Replacement of physical shares into book entry | notification |  | 2026 | current |  |  | 24 |  |
+| 4010 | The Cannabis Control and Regulatory Authority (Licensing) Rules, 2026 | rules |  | 2026 | current | 2026-06-18 |  | 151 | en |
+| 4011 | The Disposal of Public Assets Regulations, 2026 | regulation |  | 2026 | current | 2026-08-24 |  | 179 | en |
+| 4012 | The Export Processing Zone Rules, 2026 | rules |  | 2026 | current |  |  | 84 | en |
+| 4013 | the Federal Board of Revenue is pleased to declare M/s International Cargo Terminal Pakistan (Pvt) Ltd., Karachi, an Off-dock Terminal, measuring 20 acres of land, situated at Phase II, Block A, From K-28, Trans Lyari, Hawks Bay. Karachi, to be a customs-port for clearance of goods or any class of goods in less-than container load and full container load | sro |  | 2026 | current |  |  | 5 |  |
+| 4014 | The Federal Board of Revenue is pleased to to declare additional area measuring 59,371 Square meter from the reclaimed area, joining the boundaries of the Pakistan Deep Water Container Port (South Asia Pakistan Terminal), to be a custom area of the terminal for storage of empty containers. | sro |  | 2026 | current |  |  | 1 |  |
+| 4015 | The Finance Act, 2026 | act | XLIII | 2026 | current | 2026-06-26 |  | 742 | en |
+| 4016 | The Local Peering and Internet Exchange Points Regulations, 2026 | regulation |  | 2026 | current | 2026-04-21 |  | 48 | en |
+| 4017 | The Off-the Grid (Captive Power Plants) Removal of Difficulties Order, 2026 | order |  | 2026 | current | 2026-02-22 |  | 6 | en |
+| 4018 | The Pakistan Digital Authority (Code of Conduct and Ethical Guidelines) Regulations, 2026 | regulation |  | 2026 | current | 2026-01-02 |  | 181 | en |
+| 4019 | The Pakistan Digital Authority (Grades, Qualifications, Compensation and Tenure) Regulations, 2026 | regulation |  | 2026 | current | 2026-01-05 |  | 57 | en |
+| 4020 | The Pakistan Digital Authority (Oversight Committee Composition, Honorarium, Conduct of Business and Reporting) Regulations, 2026 | regulation |  | 2026 | current | 2026-01-02 |  | 72 | en |
+| 4021 | The Public Procurement Rules, 2026 | rules |  | 2026 | current | 2026-09-28 |  | 513 | en |
+| 4022 | The Regulations on the Safety of Nuclear Installations Site Evaluation (PAK/910), 2026 | regulation |  | 2026 | current | 2026-02-14 |  | 186 | en |
+| 4023 | The Salary of Judges of the High Courts Order, 2026 | order | 6 | 2026 | current | 2026-08-11 |  | 7 | en |
+| 4024 | The Salary of Judges of the Supreme Court Order, 2026 | order | 3 | 2026 | current | 2026-08-11 |  | 8 | en |
+| 4025 | The Salary of the Chief Justice of Pakistan Order, 2026 | order | 4 | 2026 | current |  |  | 6 | en |
+| 4026 | Virtual Assets Act, 2026 | act |  | 2026 | current |  |  | 405 | en |

@@ -1,6 +1,6 @@
 # Khyber Pakhtunkhwa: 911 laws
 
-Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit by hand. 903 current, 8 not current, 0 historical. Every column, and more, is in [laws.csv](laws.csv); the column meanings are in [README.md](README.md).
+Generated 2026-12-04 by `tools/law_register.py` from the database; do not edit by hand. 902 current, 9 not current, 0 historical. Every column, and more, is in [laws.csv](laws.csv); the column meanings are in [README.md](README.md).
 
 | # | Title | Kind | No. | Year | Currency | Enacted | Commenced | Provisions | Lang |
 |---:|---|---|---|---:|---|---|---|---:|---|
@@ -35,8 +35,8 @@ Generated 2026-11-19 by `tools/law_register.py` from the database; do not edit b
 | 29 | The Punjab Excise Act, 1914 | act | I | 1914 | current |  |  | 340 | en |
 | 30 | Restriction of Habitual Offenders (Punjab) Act, 1918 | act |  | 1918 | current | 1918-03-14 |  | 50 | en |
 | 31 | The Co-operative Societies Act, 1925 | act | VII | 1925 | current | 1925-12-04 |  | 459 | en |
-| 32 | The Cotton Ginning and Pressing Factories Act, 1925 | act | XII | 1925 | current |  |  | 84 | en |
-| 33 | Good Conduct Prisoners’ Probational Release Act, 1926 | act | X | 1926 | current | 1926-08-27 |  | 20 | en |
+| 32 | The Cotton Ginning and Pressing Factories Act, 1925 | act | XII | 1925 | current |  |  | 83 | en |
+| 33 | Good Conduct Prisoners’ Probational Release Act, 1926 | act | X | 1926 | not_current from 2021-01-01 | 1926-08-27 |  | 20 | en |
 | 34 | The Cotton Industry (Statistics) Act, 1926 | act | XX | 1926 | current |  |  | 36 | en |
 | 35 | Police Rules, 1934, Amendment 20th March, 2014 | rules |  | 1934 | current |  |  | 27 | en |
 | 36 | Punjab Stamp Rules, 1934 | rules |  | 1934 | current |  |  | 159 | en |

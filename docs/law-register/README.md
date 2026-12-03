@@ -1,6 +1,6 @@
 # The law register
 
-Every law released in the corpus, **10,342 laws**, generated 2026-11-19 by `tools/law_register.py` from the database. Do not edit these files by hand: change the database (through its recorders and migrations) and regenerate.
+Every law released in the corpus, **10,809 laws**, generated 2026-12-04 by `tools/law_register.py` from the database. Do not edit these files by hand: change the database (through its recorders and migrations) and regenerate.
 
 - [laws.csv](laws.csv): every law, every column below (UTF-8 with BOM; opens in Excel with Urdu intact)
 - [Federal (incl. Islamabad Capital Territory)](federal.md)
@@ -15,28 +15,29 @@ Every law released in the corpus, **10,342 laws**, generated 2026-11-19 by `tool
 
 | Place | Laws | Current | Not current | Historical | Provisions | Urdu/Sindhi text |
 |---|---:|---:|---:|---:|---:|---:|
-| Federal (incl. Islamabad Capital Territory) | 3,562 | 2,452 | 439 | 671 | 513,129 | 0 |
-| Punjab | 1,366 | 1,346 | 16 | 4 | 194,573 | 2 |
-| Sindh | 2,004 | 1,713 | 291 | 0 | 180,308 | 0 |
-| Khyber Pakhtunkhwa | 911 | 903 | 8 | 0 | 97,396 | 1 |
-| Balochistan | 1,030 | 1,020 | 9 | 1 | 110,972 | 10 |
-| Azad Jammu & Kashmir | 1,442 | 808 | 634 | 0 | 73,762 | 0 |
-| Gilgit-Baltistan | 27 | 27 | 0 | 0 | 2,383 | 0 |
-| **All** | **10,342** | **8,269** | **1,397** | **676** | **1,172,523** | **13** |
+| Federal (incl. Islamabad Capital Territory) | 4,026 | 2,900 | 459 | 667 | 538,822 | 0 |
+| Punjab | 1,366 | 1,345 | 17 | 4 | 194,567 | 2 |
+| Sindh | 2,004 | 1,712 | 292 | 0 | 180,501 | 0 |
+| Khyber Pakhtunkhwa | 911 | 902 | 9 | 0 | 97,395 | 1 |
+| Balochistan | 1,030 | 1,019 | 10 | 1 | 110,972 | 10 |
+| Azad Jammu & Kashmir | 1,443 | 808 | 635 | 0 | 74,474 | 0 |
+| Gilgit-Baltistan | 29 | 29 | 0 | 0 | 3,337 | 0 |
+| **All** | **10,809** | **8,715** | **1,422** | **672** | **1,200,068** | **13** |
 
-Currency counts every released law. 51 of them are as-made Gazette texts served through their consolidated twin and carry the twin's currency, so the laws served directly are 10,291.
+Currency counts every released law. 63 of them are as-made Gazette texts served through their consolidated twin and carry the twin's currency, so the laws served directly are 10,746.
 
 ## By kind
 
 | Kind | Laws |
 |---|---:|
-| act | 5,115 |
-| ordinance | 2,622 |
-| rules | 1,655 |
-| regulation | 521 |
-| order | 353 |
-| notification | 72 |
-| constitution | 4 |
+| act | 5,122 |
+| ordinance | 2,627 |
+| rules | 1,688 |
+| regulation | 607 |
+| order | 354 |
+| notification | 315 |
+| sro | 91 |
+| constitution | 5 |
 
 ## By decade of the law
 
@@ -57,26 +58,26 @@ Currency counts every released law. 51 of them are as-made Gazette texts served 
 | 1930s | 201 |
 | 1940s | 287 |
 | 1950s | 764 |
-| 1960s | 744 |
-| 1970s | 1,512 |
-| 1980s | 901 |
-| 1990s | 824 |
-| 2000s | 1,137 |
-| 2010s | 1,918 |
-| 2020s | 1,192 |
+| 1960s | 749 |
+| 1970s | 1,515 |
+| 1980s | 916 |
+| 1990s | 834 |
+| 2000s | 1,211 |
+| 2010s | 2,156 |
+| 2020s | 1,314 |
 | undated | 6 |
 
 ## Why laws are not current
 
 | Reason | Laws |
 |---|---:|
-| ordinance_lapsed | 1,063 |
-| pre_1947_text_not_in_official_consolidation | 549 |
-| replaced_by_later_act | 144 |
+| ordinance_lapsed | 1,064 |
+| pre_1947_text_not_in_official_consolidation | 545 |
+| replaced_by_later_act | 142 |
 | law_of_a_place_outside_pakistan | 117 |
-| repealed | 98 |
-| repealed_date_not_established | 67 |
-| official_portal_marks_repealed | 23 |
+| repealed | 99 |
+| repealed_date_not_established | 75 |
+| official_portal_marks_repealed | 40 |
 | subordinate_rules_enabling_law_historical | 7 |
 | subordinate_notification_enabling_law_historical | 2 |
 | repealed_in_each_territory | 1 |
@@ -90,8 +91,8 @@ Currency counts every released law. 51 of them are as-made Gazette texts served 
 | verified_in_printed_text | 6,776 |
 | near_match_in_printed_text | 1,437 |
 | verified_by_short_title_clause | 1,197 |
+| catalogue title (no assertion) | 808 |
 | reviewed_printed_name | 485 |
-| catalogue title (no assertion) | 341 |
 | reviewed_corrected_name | 64 |
 | printed_short_title_clause | 42 |
 

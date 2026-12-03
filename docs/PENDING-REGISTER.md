@@ -1,10 +1,10 @@
 # What is not added yet — laws and judgments
 
-Generated 2026-11-27 by `tools/pending_register.py` from the database and the staging lists; never
+Generated 2026-12-04 by `tools/pending_register.py` from the database and the staging lists; never
 edited by hand (D-130). Every row, with its file, URL and reason, is in `docs/pending/laws.csv` and
 `docs/pending/judgments.csv`. Rerun the tool after any landing.
 
-## Laws: 1,639 items to work on (815 more set aside by rule)
+## Laws: 1,643 items to work on (815 more set aside by rule)
 
 What each needs:
 
@@ -12,7 +12,7 @@ What each needs:
 |---|---|---:|
 | not a PDF | open the file (a .docx or web page) and read it by hand | 23 |
 | not acquired | find another source, or retry the portal | 66 |
-| partial copy | a complete copy of the law | 48 |
+| partial copy | a complete copy of the law | 52 |
 | scan | OCR (D-114: Document AI + Tesseract, page agreement) | 1,164 |
 | text, not structurable yet | a per-document reading (repeated labels, contents, mastheads) | 338 |
 
@@ -28,7 +28,7 @@ By source:
 | fbr_sro | scan | 9 |
 | pk-balochistan | partial copy | 5 |
 | pk-balochistan | not acquired | 1 |
-| pk-federal | partial copy | 16 |
+| pk-federal | partial copy | 20 |
 | pk-federal | not acquired | 5 |
 | pk-gb | not acquired | 26 |
 | pk-kp | not acquired | 4 |
