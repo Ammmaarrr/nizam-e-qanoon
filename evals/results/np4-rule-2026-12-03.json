@@ -1,0 +1,14 @@
+{
+ "written": "2026-12-03, before any reply of this test existed",
+ "decision": "D-258 (owner: \"don't hurt any quality or accuracy\")",
+ "question": "may training answers be generated four at once (llama-server -np 4) instead of one at a time?",
+ "same": "Qwen3.8-27B Q4_K_M (one GGUF, one revision), llama.cpp ee467158, 2x T4, -sm layer, the same 100 untrimmed prompts, json_schema, temperature 0, thinking off, max_tokens 2000; only -np differs (np4 gives each slot 32,768 tokens)",
+ "graded_by": "tools/finetune/grading.py, the production checks, against the corpus as released at grading time; a prompt whose packet cites a unit the release no longer serves is dropped from BOTH arms before either is read",
+ "adopt_if": [
+  "every np4 request returned a reply (no error, no crash), and",
+  "clean(np4) >= clean(base) - 3 over the same prompts, and",
+  "verified(np4) >= verified(base) - 3 over the same prompts"
+ ],
+ "otherwise": "answers are generated one at a time",
+ "limits": "100 prompts see only a drop of several points; a smaller one can pass this rule unseen. The k2 runs (24 prompts, two replies each) measure hours only and decide nothing about quality"
+}

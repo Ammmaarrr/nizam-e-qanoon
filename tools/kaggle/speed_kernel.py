@@ -7,6 +7,9 @@
 #   (n-gram drafts from the prompt, the model's own MTP head) whose drafts the model itself verifies.
 # Pushed by `tools/kaggle/kg.sh smokepush NAME DATASET speed_kernel.py`; DATASET holds prompts.jsonl
 # (tools/kaggle/speed_export.py) and config.json {"configs": [{name, build, flags, parallel, ctx}], "budget_s"}.
+# A configuration may carry k (tries per prompt: the first at temperature 0, the rest at `temperature` with seeds 1..k-1,
+# as gen_smoke_kernel.py generates; one slot answers all tries of a prompt) and n (only the first n prompts).
+# config.json "builds" {name: commit} pins a build.
 # Output out/results.json: per configuration the server flags, the builds' commits, per reply the text, usage, timings
 # and seconds, the configuration's wall time and throughput, GPU memory, the server log's speculative statistics.
 import concurrent.futures as cf
@@ -106,8 +109,8 @@ def serve(exe, path, cfg, logf):
     raise RuntimeError("server never became healthy: " + open(logf).read()[-3000:])
 
 
-def ask(port, p):
-    body = {"model": ALIAS, "messages": p["messages"], "max_tokens": 2000, "temperature": 0.0, "seed": 0,
+def ask(port, p, j=0, temp=0.7):
+    body = {"model": ALIAS, "messages": p["messages"], "max_tokens": 2000, "temperature": 0.0 if j == 0 else temp, "seed": j,
             "chat_template_kwargs": {"enable_thinking": False},
             "response_format": {"type": "json_schema",
                                 "json_schema": {"name": "draft", "schema": p["json_schema"], "strict": True}}}
@@ -118,14 +121,16 @@ def ask(port, p):
         with urllib.request.urlopen(req, timeout=3600) as r:
             d = json.load(r)
         ch = d["choices"][0]
-        return dict(request_id=p["request_id"], seconds=round(time.time() - t, 1), finish=ch.get("finish_reason"),
+        return dict(request_id=p["request_id"], k=j, seconds=round(time.time() - t, 1), finish=ch.get("finish_reason"),
                     usage=d.get("usage"), timings=d.get("timings"), text=(ch.get("message") or {}).get("content") or "")
     except Exception as e:                                  # noqa: BLE001
-        return dict(request_id=p["request_id"], seconds=round(time.time() - t, 1), error=repr(e), text="")
+        return dict(request_id=p["request_id"], k=j, seconds=round(time.time() - t, 1), error=repr(e), text="")
 
 
 def run_config(cfg, exe, path, prompts, budget):
     name = cfg["name"]
+    prompts = prompts[: cfg.get("n") or None]
+    k, temp = int(cfg.get("k", 1)), float(cfg.get("temperature", 0.7))
     logf = f"{OUT}/server-{name}.log"
     out = dict(cfg=cfg, build=cfg.get("build", "master"))
     res["configs"][name] = out
@@ -149,7 +154,7 @@ def run_config(cfg, exe, path, prompts, budget):
                 p = next(it, None)
                 if p is None:
                     return False
-                futs.add(ex.submit(ask, port, p))
+                futs.add(ex.submit(lambda q=p: [ask(port, q, j, temp) for j in range(k)]))
                 return True
             for _ in range(conc):
                 if not feed():
@@ -158,10 +163,10 @@ def run_config(cfg, exe, path, prompts, budget):
                 done, _ = cf.wait(futs, return_when=cf.FIRST_COMPLETED)
                 for f in done:
                     futs.discard(f)
-                    r = f.result()
-                    replies.append(r)
-                    say(name, r["request_id"], r["seconds"], "s", (r.get("usage") or {}).get("completion_tokens"),
-                        r.get("error", "")[:200])
+                    for r in f.result():
+                        replies.append(r)
+                        say(name, r["request_id"], r["k"], r["seconds"], "s",
+                            (r.get("usage") or {}).get("completion_tokens"), r.get("error", "")[:200])
                     feed()
                 out.update(replies=replies, wall_s=round(time.time() - start, 1))
                 save()
@@ -181,6 +186,7 @@ def run_config(cfg, exe, path, prompts, budget):
 
 res["gpus"] = gpu_mem()
 CFG = json.load(open(glob.glob("/kaggle/input/**/config.json", recursive=True)[0]))
+BUILDS.update(CFG.get("builds") or {})
 PROMPTS = [json.loads(x) for x in open(glob.glob("/kaggle/input/**/prompts.jsonl", recursive=True)[0], encoding="utf-8")]
 res["prompts"] = [p["request_id"] for p in PROMPTS]
 say("prompts", len(PROMPTS), "configs", [c["name"] for c in CFG["configs"]])

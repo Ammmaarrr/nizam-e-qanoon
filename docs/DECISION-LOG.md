@@ -1172,6 +1172,21 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-258 · 2026-12-03 · np4 is tested on 100 prompts under a rule written first
+Area: fine-tuning data generation (D-252, D-254, D-257; owner: no loss of quality or accuracy) · Status: test running
+- **Question:** may training answers be generated four at once (llama-server `-np 4`)? On 16 prompts it was 1.37x faster; 6
+  replies were word for word today's and one clean answer was lost, one gained, which proves nothing either way.
+- **Test** (Kaggle account 5, 2x T4): 100 prompts drawn with seed 258 from what will be generated (the five sets after the
+  3,000 cap, the first test's 16 left out): 41 hard, 23 medium, 36 easy; 7 of them situations, where the pool holds about
+  14% (the draw was not repeated). One greedy reply each from `base` (one at a time) and `np4`, both on llama.cpp
+  ee467158, whose 16 replies were byte for byte today's build's. Then both on the first 24 prompts with two replies
+  each, for hours only.
+- **Rule** (`evals/results/np4-rule-2026-12-03.json`, before any reply): adopt if every np4 request returned a reply,
+  clean(np4) >= clean(base) - 3 and verified(np4) >= verified(base) - 3, over the same prompts. Otherwise one at a time.
+  The packets graded are those snapshotted now (`embed/np4check-packets.jsonl`), so the freshness pass cannot move them.
+- **Known limit:** 100 prompts see only a drop of several points.
+- Where: tools/kaggle/{speed_kernel,speed_export}.py.
+
 ### D-257 · 2026-12-03 · Owner: two answers for every question, 800 more definition questions, hard prompts capped at 3,000
 Area: fine-tuning data (D-233, D-235, D-254; owner, 3 Dec) · Status: standing; the 800 questions wait for a quiet corpus
 - **Two answers each** for easy, medium and hard (`difficulty.CANDIDATES`, was 1 / 2 / 4). No extra tries for hard ones: some
