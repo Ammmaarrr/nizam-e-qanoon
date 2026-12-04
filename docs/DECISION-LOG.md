@@ -1172,6 +1172,23 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-264 · 2026-12-04 · The TPU writer failed its rule: the free TPU writes no training answers
+Area: fine-tuning data generation (D-260, D-261) · Status: standing
+- **Result** (`evals/results/tpu-writer-2026-12-04.json`; the np4 check's 100 prompts, the one citing a replaced unit
+  dropped from both arms, graded against its `base` replies): every request replied, and fast, at 1,857.6 answers an
+  hour (100 prompts in 194 s; start-up apart: 2,720 s download, 730 s to serve). But **clean 2 against 71, verified 2
+  against 75**: 69 clean replies lost, none gained, none word for word the same. The rule allowed 3. It fails.
+- **Not a prompt fault:** each prompt reached the model at exactly the GPU's token count, under the same schema.
+- **What the replies do wrong:** 17 of 100 answer the bribery worked example in the system prompt instead of
+  the question (the GPU, none); 44 of the 69 losses are a rule claim without its quote or a quote not in the evidence
+  it cites; 25 replies name a law or section in the claim text. They are also short: 50,447 tokens over 100 replies
+  against 89,239.
+- **Why, not known:** bf16 should do no worse than the 4-bit GGUF, so the fault is likely in the engine, not the weights.
+  D-260 recorded that TPU v5e is "experimental" in vLLM TorchTPU and no 27B hybrid model is validated on it. Not chased:
+  the GPUs carry generation (D-261), and a new try would need a new run under the same rule.
+- Where: tools/kaggle/np4_grade.py (an ARM_RESULTS ARM_CONFIG pair grades another run's configuration against `base`,
+  with the TPU rule's 20 answers an hour), tests/test_np4_grade.py.
+
 ### D-263 · 2026-12-04 · The database's state is a generated document; the stale schema and state docs brought to 4 Dec
 Area: process/docs (extends D-262; docs/03 §11, SCHEMA.md) · Status: standing
 - **New, generated:** `docs/DATABASE-STATE.md`, by `tools/db_state_report.py`, read-only from the live catalogue. It holds the
