@@ -1172,6 +1172,25 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-265 · 2026-12-04 · The first two chunks of the full run graded: 511 examples from 648 prompts; two accounts out of GPU hours
+Area: fine-tuning data generation (D-259, D-261) · Status: standing
+- **Grading a chunk** (`tools/finetune/gather_replies.py OUT EXPORT SETS CHUNK...`, then `select_examples.py OUT`): the
+  chunk's prompts carry no packet, so the packet and question come from the sets the export was built from
+  (`finetune/fresh`, not the older copies: one prompt of chunk 00 exists only there). The example keeps the chunk's own
+  messages. A prompt without a packet, a qid in two sets, a reply to a prompt not in the chunk or a chunk not fetched is
+  refused. Checked: all 648 prompts compile again word for word from the gathered packet (policy /7).
+- **Chunk 00:** 648 answers, none failed; 261 examples (80.6%), 110 preference pairs. **Chunk 03:** 648, none failed;
+  250 examples (77.2%), 122 pairs. By set over both: hard 188 of 260 (72%), law words 59 of 62 (95%), template 202 of
+  244 (83%), situations 47 of 62 and 15 of 20.
+- **The law-word check (D-257, D-259):** on lw1's 62 prompts the untrained writer keeps the law's terms in its verified
+  answers 0.959 on average, all of them in 87%; on the template questions 0.964 and 84%. It already keeps the terms
+  there, which points to dropping the 800 new questions (lw2, chunks 19–21). Read again when chunk 01 lands, as planned.
+- **Hours:** the main account and account 2 reached Kaggle's 30-hour weekly GPU limit (chunks 04 and 05 refused at push,
+  nothing queued). Chunk 01 runs on account 6, chunk 02 on account 5.
+- **4 Dec, 02:00:** drive E: went offline for a while; the local watchers stopped, the Kaggle jobs ran on. Re-attached by
+  status, nothing pushed twice.
+- Where: tools/finetune/gather_replies.py, tests/test_gather_replies.py.
+
 ### D-264 · 2026-12-04 · The TPU writer failed its rule: the free TPU writes no training answers
 Area: fine-tuning data generation (D-260, D-261) · Status: standing
 - **Result** (`evals/results/tpu-writer-2026-12-04.json`; the np4 check's 100 prompts, the one citing a replaced unit
