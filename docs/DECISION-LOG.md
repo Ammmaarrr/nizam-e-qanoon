@@ -8550,3 +8550,10 @@ Area: Nomosphere / retrieval and app · Status: proposed (on branch `ammar-integ
 - The corpus holds no judgments: those are marked "Not in the corpus" and not quoted.
 - **Limits:** the model's own sentences can still misstate a rule; the quotation lets a reader check it. Unity does
   not show the quotation. Voice models are git-ignored and were linked into this worktree locally.
+
+### D-271 · 2026-12-06 · The app's Nomosphere button opens the Unity courtroom when it is installed
+Area: app / Unity client · Status: proposed (on branch `ammar-integration`)
+- The courtroom is a second Android app (`pk.nizam.nomosphere`, built by `unity/Assets/Editor/BuildNomosphereAndroid.cs`).
+  The button opens it; when it is absent the text hearing opens as before.
+- The courtroom reaches the service through `adb reverse tcp:8100 tcp:8100`.
+- **Not done yet:** no Android build of the courtroom has been produced or run.

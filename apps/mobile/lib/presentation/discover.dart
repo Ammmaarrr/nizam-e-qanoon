@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../data/courtroom_launcher.dart';
 import '../state/library_state.dart';
 import '../design/components.dart';
 import '../design/embroidery.dart';
@@ -104,7 +105,10 @@ class DiscoverScreen extends StatelessWidget {
                       const SizedBox(height: 8),
                       TextButton.icon(
                         style: TextButton.styleFrom(foregroundColor: Stamp.parchment),
-                        onPressed: () => context.push('/nomosphere'),
+                        onPressed: () async {
+                          final opened = await openCourtroom();
+                          if (!opened && context.mounted) context.push('/nomosphere');
+                        },
                         icon: const Icon(Icons.gavel_outlined),
                         label: const Text('Practise in Nomosphere'),
                       ),
