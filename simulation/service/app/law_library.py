@@ -81,7 +81,12 @@ class LawLibraryRag:
             item = payload.get("item")
             if not isinstance(item, dict):
                 continue
-            text = item.get("text_en") or item.get("text_ur") or ""
+            # The library serves a unit's words in `nodes` (the unit and its sub-units, in printed order).
+            nodes = [node for node in payload.get("nodes") or [] if isinstance(node, dict)]
+            text = chr(10).join(" ".join(str(part) for part in (node.get("label") if node.get("depth") else None,
+                                                           node.get("text_en") or node.get("text_ur")) if part)
+                             for node in nodes if node.get("text_en") or node.get("text_ur"))
+            text = text or item.get("text_en") or item.get("text_ur") or ""
             if not isinstance(text, str) or not text.strip():
                 continue
             sources.append(LawSource(

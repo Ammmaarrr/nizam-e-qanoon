@@ -44,4 +44,15 @@ void main() {
     final client = NomosphereClient(MockClient((_) async => _json({'detail': 'model unavailable'}, 503)), 'http://test');
     await expectLater(client.openHearing(), throwsA(predicate((e) => '$e' == 'model unavailable')));
   });
+
+  test('the judgment reads as text, with its review warning', () {
+    final text = NomosphereClient.readableVerdict({
+      'order': 'The appeal is allowed.',
+      'reasons': [{'text': 'Identification is not established.'}],
+      'review_status': 'Draft pending legal review.',
+    });
+    expect(text, startsWith('The appeal is allowed.'));
+    expect(text, contains('Draft pending legal review.'));
+    expect(text, isNot(contains('{')));
+  });
 }

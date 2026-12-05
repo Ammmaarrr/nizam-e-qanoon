@@ -53,8 +53,16 @@ class NomosphereClient {
   Future<String> verdict(String diaryId) async {
     final body = await _post('/diaries/$diaryId/verdict', const {});
     final verdict = body['verdict'] ?? body;
-    return const JsonEncoder.withIndent('  ').convert(verdict);
+    return readableVerdict(verdict as Map<String, dynamic>);
   }
+
+  /// The order, the reasons and the service's own review warning, as plain text.
+  static String readableVerdict(Map<String, dynamic> verdict) => [
+        verdict['order'],
+        verdict['explanation'],
+        for (final reason in verdict['reasons'] as List? ?? const []) reason['text'],
+        verdict['review_status'],
+      ].where((part) => part != null && '$part'.isNotEmpty).join(String.fromCharCodes([10, 10]));
 
   Future<Map<String, dynamic>> _post(String path, Map<String, dynamic> body) => _send(
       () => _client.post(Uri.parse('$baseUrl$path'),

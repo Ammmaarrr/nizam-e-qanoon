@@ -8535,3 +8535,10 @@ Area: Nomosphere / case diary · Status: proposed (on branch `ammar-integration`
   still repeats, a fixed neutral direction is given instead. The frozen study endpoint and prompts are unchanged.
 - "Accepts that" is not recorded when it asks the court or someone else to accept, or describes the other side.
 - **Not tested on the live model yet;** unit tests only.
+
+### D-269 · 2026-12-06 · Nomosphere reads corpus text from the served nodes; the app shows the judgment as text
+Area: Nomosphere / retrieval and app · Status: proposed (on branch `ammar-integration`)
+- The library serves a provision's words in `nodes`; the adapter read `item.text_en` and returned nothing. Live
+  searches now return provisions. `NQ_LAW_LIBRARY_URL` must point at the library (port 8080 on Windows is another program).
+- Retrieval stays research-only: the hearing's judge and State counsel use the reviewed case packet, not the corpus.
+- The app shows the order, reasons and review warning instead of raw JSON.
