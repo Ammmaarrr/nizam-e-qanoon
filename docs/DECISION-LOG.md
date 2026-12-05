@@ -1172,6 +1172,16 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-266 · 2026-12-05 · Nomosphere, the courtroom service, joins the repository beside the legal library
+Area: repository layout / clients (Aim 10) · Status: proposed (on branch `ammar-integration`; Muhammad Ammar's part)
+- **Name:** the courtroom simulation is called **Nomosphere** from now on. Folder and code names are unchanged.
+- **Added as its own folders:** `simulation/` (service, packet, evaluation), `unity/` (3D courtroom) and
+  `ml/courtroom_corpus/kaggle/` (the live Qwen launcher). Nothing in `nizam/` changed.
+- **In the app:** one route, `/nomosphere`, opened from the home page; it talks to the Nomosphere service over HTTP
+  (`NOMOSPHERE_BASE_URL`, default port 8100). The home screenshots were re-recorded for the new button.
+- **Not done:** Nomosphere's law lookup against this repository's API is not exercised here; its packet is not
+  reviewed by a lawyer; the live Kaggle run has not completed a whole hearing.
+
 ### D-265 · 2026-12-04 · The first two chunks of the full run graded: 511 examples from 648 prompts; two accounts out of GPU hours
 Area: fine-tuning data generation (D-259, D-261) · Status: standing
 - **Grading a chunk** (`tools/finetune/gather_replies.py OUT EXPORT SETS CHUNK...`, then `select_examples.py OUT`): the

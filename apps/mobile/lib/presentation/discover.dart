@@ -101,6 +101,13 @@ class DiscoverScreen extends StatelessWidget {
                           fontSize: 12,
                         ),
                       ),
+                      const SizedBox(height: 8),
+                      TextButton.icon(
+                        style: TextButton.styleFrom(foregroundColor: Stamp.parchment),
+                        onPressed: () => context.push('/nomosphere'),
+                        icon: const Icon(Icons.gavel_outlined),
+                        label: const Text('Practise in Nomosphere'),
+                      ),
                     ],
                   ),
                 ),
