@@ -17,7 +17,7 @@ import torch
 import uvicorn
 from fastapi import Depends, FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, DynamicCache
 
 
 MODEL_PATH = os.environ.get("NQ_MODEL_PATH", "")
@@ -26,6 +26,7 @@ TOKEN = os.environ.get("NQ_KAGGLE_TUNNEL_TOKEN", "")
 TOKEN_SHA256 = os.environ.get("NQ_KAGGLE_TUNNEL_TOKEN_SHA256", "") or (hashlib.sha256(TOKEN.encode()).hexdigest() if len(TOKEN) >= 32 else "")
 MODEL_NAME = os.environ.get("NQ_KAGGLE_MODEL", "Qwen/Qwen3-14B")
 MAX_REQUEST_BYTES = 200_000
+PREFILL_CHUNK = 512  # reading a long prompt in one pass ran a T4 out of memory
 
 if not MODEL_PATH:
     raise RuntimeError("Set NQ_MODEL_PATH to the attached Kaggle Qwen model directory; do not download it at request time.")
@@ -87,11 +88,24 @@ def generate(body: GenerateRequest) -> dict[str, str]:
     with generation_lock, torch.inference_mode():
         inputs = tokenizer(tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False),
                            return_tensors="pt", add_special_tokens=False).to(model.device)
-        output = model.generate(**inputs, max_new_tokens=int(body.payload.get("generation", {}).get("num_predict", 400)),
-                                do_sample=False, repetition_penalty=1.05)
-    content = tokenizer.decode(output[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
-    del inputs, output
-    torch.cuda.empty_cache()
+        prompt_tokens = inputs["input_ids"].shape[1]
+        print(f"NQ_PROMPT_TOKENS={prompt_tokens}", flush=True)
+        cache = output = None
+        try:
+            cache = DynamicCache()
+            # All but the last token go in here; generate() continues from the cache.
+            for start in range(0, prompt_tokens - 1, PREFILL_CHUNK):
+                model(input_ids=inputs["input_ids"][:, start:min(start + PREFILL_CHUNK, prompt_tokens - 1)],
+                      past_key_values=cache, use_cache=True, logits_to_keep=1)
+            output = model.generate(**inputs, past_key_values=cache,
+                                    max_new_tokens=int(body.payload.get("generation", {}).get("num_predict", 400)),
+                                    do_sample=False, repetition_penalty=1.05)
+            content = tokenizer.decode(output[0][prompt_tokens:], skip_special_tokens=True).strip()
+        except torch.OutOfMemoryError:
+            raise HTTPException(503, f"GPU out of memory for a prompt of {prompt_tokens} tokens")
+        finally:
+            del inputs, output, cache
+            torch.cuda.empty_cache()
     return {"content": content, "model": MODEL_NAME, "digest": f"kaggle:{MODEL_DIGEST}"}
 
 

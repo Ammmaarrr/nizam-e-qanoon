@@ -8519,3 +8519,12 @@ These were found and deliberately left open. Each will become an entry when it i
   6. **OCR:** run the OCR lane on the 874 AJK and 151 GB scans?
   7. **Judgments:** when to build the judgment pipeline for about 69,000 SCP, LHC, PHC and SHC judgments?
   8. **Acquisition exceptions:** re-check the remaining 40 against the new drops and Internet Archive?
+
+### D-267 · 2026-12-06 · The live Kaggle server reads long prompts in pieces and gives each tunnel attempt a time limit
+Area: Nomosphere / live inference · Status: proposed (on branch `ammar-integration`)
+- **Memory:** reading a whole hearing prompt in one pass ran a T4 out of memory on the fourth submission. The server
+  now fills the cache in 512-token pieces. After this, five submissions and a verdict completed (one run).
+- **Tunnel:** a quick tunnel that gave no URL and no error stalled the job. Each attempt now ends after 90 seconds
+  and is retried.
+- **Open, seen in that run:** the judge repeated earlier replies; one verdict reason attributes to SC-NAVEED-2021 a
+  point the packet says the judgment does not lay down; a pressure demand was recorded as a concession.

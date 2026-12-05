@@ -72,8 +72,11 @@ try:
                     print("NQ_LIVE_TUNNEL=" + url, flush=True)
                     announced.set()
         threading.Thread(target=log_tunnel, daemon=True).start()
+        # cloudflared can hang without a URL or an error, so give each attempt a time limit.
+        give_up = time.time() + 90
         while not announced.wait(2):
-            if process.poll() is not None:
+            if process.poll() is not None or time.time() > give_up:
+                process.kill()
                 return None
         return process
     print("NQ_STAGE=starting_tunnel", flush=True)
