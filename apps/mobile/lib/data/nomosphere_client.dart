@@ -50,6 +50,23 @@ class NomosphereClient {
     return (turns: turns, status: '${(body['diary'] as Map?)?['status'] ?? 'in_hearing'}');
   }
 
+  /// A cited authority in the corpus's own words, or a plain statement that the corpus does not hold it.
+  Future<String> authorityText(String id) async {
+    final body = await _send(
+        () => _client.get(Uri.parse('$baseUrl/cases/ahmed_appeal/authorities/$id/text')), const Duration(minutes: 5));
+    return [
+      '${body['title']}',
+      for (final p in body['passages'] as List? ?? const []) '${p['section']}. ${p['heading']}: "${p['text']}"',
+      '${body['notice']}',
+    ].join(String.fromCharCode(10));
+  }
+
+  /// Authority ids written as [ID] markers in a reply.
+  static Set<String> citedIds(Iterable<NomosphereTurn> turns) => {
+        for (final turn in turns)
+          for (final match in RegExp(r'\[([A-Z]+(?:-[A-Z0-9]+)+)\]').allMatches(turn.text)) match[1]!
+      };
+
   Future<String> verdict(String diaryId) async {
     final body = await _post('/diaries/$diaryId/verdict', const {});
     final verdict = body['verdict'] ?? body;

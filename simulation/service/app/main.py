@@ -22,7 +22,7 @@ from .monitoring import ExecutionMonitor
 from .packet import CasePacket, PacketError
 from .case_rag import CaseRag
 from .counsel import CounselContext, arespond
-from .law_library import LawLibraryRag, LawLibraryUnavailable
+from .law_library import NOT_IN_CORPUS, LawLibraryRag, LawLibraryUnavailable, quote_statute
 from .translate import nllb_translator
 from .cases import CaseBuildError, CaseEngine, CaseForm, CaseLibrary, CaseNotFound, load_catalogue
 from .diary import DiaryStore, create_diary_router
@@ -350,6 +350,26 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
         return CounselResponse(text=reply.text, citations=engine.packet.citations(reply.authority_ids), source=reply.source, attempts=reply.attempts,
                                retrieved_refs=reply.retrieved_refs, alerts=reply.alerts, english=reply.english, provider=active.provider, mode=active.mode,
                                banner=SCRIPTED_BANNER if active.mode == "scripted" else None)
+
+    quoted: dict[str, list[dict[str, str]]] = {}  # corpus wording per statute title; filled on first use
+
+    @application.get("/cases/{case_id}/authorities/{authority_id}/text")
+    async def authority_text(case_id: str, authority_id: str) -> dict[str, Any]:
+        """A cited statute in the corpus's own words. Nothing is paraphrased or filled in from elsewhere."""
+        try:
+            authority = library.engine(case_id).packet.authority(authority_id)
+        except (CaseNotFound, PacketError):
+            raise HTTPException(404, "Unknown case or authority")
+        if authority.title not in quoted:
+            try:
+                passages = await quote_statute(LawLibraryRag(settings.law_library_url, 90), authority.title)
+            except (LawLibraryUnavailable, ValueError) as exc:
+                raise HTTPException(503, str(exc)) from exc
+            if not passages:
+                return {"id": authority_id, "title": authority.title, "in_corpus": False, "passages": [], "notice": NOT_IN_CORPUS}
+            quoted[authority.title] = passages
+        return {"id": authority_id, "title": authority.title, "in_corpus": True, "passages": quoted[authority.title],
+                "notice": "Quoted from the corpus. Check the official source."}
 
     @application.get("/legal-rag/search")
     async def legal_rag_search(q: str, limit: int = 4) -> dict[str, Any]:

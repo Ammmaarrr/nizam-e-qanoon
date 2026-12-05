@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 from dataclasses import dataclass
 import json
+import re
 from urllib.parse import urlparse
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -97,3 +98,52 @@ class LawLibraryRag:
                 as_of=str(payload.get("as_of") or page.get("as_of") or ""), notice=str(payload.get("notice") or page.get("notice") or ""),
             ))
         return sources
+
+
+NOT_IN_CORPUS = "Not in the corpus, so its wording is not quoted here."
+
+
+def statute_reference(title: str) -> tuple[str, str | None, list[str]] | None:
+    """(law name, year, section numbers) from a packet title such as "Code of Criminal Procedure, 1898, sections 161-162".
+    None for anything that is not a statute citation (judgments), which the corpus does not hold."""
+    match = re.match(r"^(?P<name>[^,]+), (?P<year>\d{4}), (?:sections?|Articles?) (?P<numbers>.+)$", title.strip())
+    if not match:
+        return None
+    # "(1)" names a sub-section of the same section; "161-162" and "117 and 122" each name both ends.
+    numbers = re.findall(r"\d+[A-Z]?", re.sub(r"\([^)]*\)", "", match["numbers"]))
+    return re.sub(r"\s+Order$", "", match["name"]), match["year"], numbers
+
+
+async def quote_statute(library: LawLibraryRag, title: str) -> list[dict[str, str]]:
+    """The corpus's own words for each section named in the title. Empty if the title is not a statute."""
+    reference = statute_reference(title)
+    if not reference:
+        return []
+    name, year, numbers = reference
+    laws = (await library._get("/v1/law/instruments", {"q": name, "limit": 10})).get("items", [])
+    law = next((item for item in laws if str(item.get("title", "")).casefold().startswith(name.casefold())
+                and str(item.get("year")) == year), None)
+    if law is None:
+        return []
+    found: dict[str, dict] = {}
+    after = None
+    for _ in range(60):  # section index pages; the largest code here needs about ten
+        page = await library._get(f"/v1/law/instruments/{law['id']}/sections", {"limit": 100, **({"after": after} if after else {})})
+        for unit in page.get("items", []):
+            label = str(unit.get("label", "")).strip(". ")
+            if label in numbers and unit.get("kind") in ("section", "article"):
+                found.setdefault(label, unit)
+        after = page.get("next_cursor")
+        if not after or len(found) == len(set(numbers)):
+            break
+    passages = []
+    for number in numbers:
+        if number not in found:
+            continue
+        payload = await library._get(f"/v1/law/provisions/{found[number]['id']}/text")
+        text = "\n".join(node.get("text_en") or node.get("text_ur") or "" for node in payload.get("nodes") or []).strip()
+        if text:
+            passages.append({"section": number, "heading": str(found[number].get("heading") or ""), "text": text,
+                             "law": str(law["title"]), "source_url": str(law.get("source_url") or ""), "as_of": str(payload.get("as_of") or "")})
+    return passages
+

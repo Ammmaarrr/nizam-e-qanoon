@@ -19,6 +19,7 @@ class NomosphereScreen extends ConsumerStatefulWidget {
 class _NomosphereState extends ConsumerState<NomosphereScreen> {
   final _input = TextEditingController();
   final _turns = <NomosphereTurn>[];
+  final _quotes = <String, String>{};
   String? _diaryId, _error, _model, _verdict;
   String _status = 'in_hearing';
   bool _busy = false;
@@ -65,6 +66,14 @@ class _NomosphereState extends ConsumerState<NomosphereScreen> {
           ..addAll(reply.turns);
         _status = reply.status;
         _input.clear();
+        for (final id in NomosphereClient.citedIds(reply.turns)) {
+          if (_quotes.containsKey(id)) continue;
+          try {
+            _quotes[id] = await client.authorityText(id);
+          } on NomosphereFailure {
+            _error = 'The corpus could not be read, so the cited law is not quoted.';
+          }
+        }
       });
 
   Future<void> _judgment() => _run((client) async => _verdict = await client.verdict(_diaryId!));
@@ -86,6 +95,10 @@ class _NomosphereState extends ConsumerState<NomosphereScreen> {
               Card(
                 child: ListTile(title: Text(turn.label), subtitle: Text(turn.text)),
               ),
+            for (final entry in _quotes.entries)
+              Card(child: ExpansionTile(title: Text('Cited: ${entry.key}'), children: [
+                Padding(padding: const EdgeInsets.all(12), child: SelectableText(entry.value)),
+              ])),
             if (_verdict != null) Card(child: Padding(padding: const EdgeInsets.all(12), child: Text(_verdict!))),
             if (_error != null)
               Padding(

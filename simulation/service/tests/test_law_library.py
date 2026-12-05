@@ -2,7 +2,7 @@ import asyncio
 
 import pytest
 
-from service.app.law_library import LawLibraryRag
+from service.app.law_library import LawLibraryRag, quote_statute, statute_reference
 
 
 class FakeLibrary(LawLibraryRag):
@@ -35,3 +35,24 @@ class NodeLibrary(FakeLibrary):
 
 def test_law_rag_reads_text_from_the_served_nodes():
     assert asyncio.run(NodeLibrary("http://127.0.0.1:8080").search("proof"))[0].text == "Proof must be given." + chr(10) + "(a) By evidence."
+
+
+def test_statute_titles_name_their_sections_and_judgments_do_not():
+    assert statute_reference("Code of Criminal Procedure, 1898, sections 161-162") == ("Code of Criminal Procedure", "1898", ["161", "162"])
+    assert statute_reference("Code of Criminal Procedure, 1898, section 423(1)")[2] == ["423"]
+    assert statute_reference("Qanun-e-Shahadat Order, 1984, Articles 117 and 122") == ("Qanun-e-Shahadat", "1984", ["117", "122"])
+    assert statute_reference("Naveed Asghar and two others v. The State") is None
+
+
+class StatuteLibrary(LawLibraryRag):
+    async def _get(self, path, params=None):
+        if path == "/v1/law/instruments":
+            return {"items": [{"id": "law", "title": "Pakistan Penal Code", "year": 1860, "source_url": "https://example.test"}]}
+        if path.endswith("/sections"):
+            return {"items": [{"id": "p", "kind": "section", "label": "302", "heading": "Punishment"}], "next_cursor": None}
+        return {"nodes": [{"text_en": "Exact words of the section."}]}
+
+
+def test_a_statute_is_quoted_word_for_word():
+    passages = asyncio.run(quote_statute(StatuteLibrary("http://127.0.0.1:8080"), "Pakistan Penal Code, 1860, section 302"))
+    assert [(item["section"], item["text"]) for item in passages] == [("302", "Exact words of the section.")]

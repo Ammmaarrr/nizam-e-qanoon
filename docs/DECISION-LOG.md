@@ -8542,3 +8542,11 @@ Area: Nomosphere / retrieval and app · Status: proposed (on branch `ammar-integ
   searches now return provisions. `NQ_LAW_LIBRARY_URL` must point at the library (port 8080 on Windows is another program).
 - Retrieval stays research-only: the hearing's judge and State counsel use the reviewed case packet, not the corpus.
 - The app shows the order, reasons and review warning instead of raw JSON.
+
+### D-270 · 2026-12-06 · Nomosphere quotes cited statutes word for word from the corpus
+Area: Nomosphere / retrieval and app · Status: proposed (on branch `ammar-integration`)
+- `GET /cases/{case}/authorities/{id}/text` returns the corpus's own words for each section a statute authority
+  names. The app shows them under a reply that cites it. Checked live for CrPC 161, 162, 423, QSO 117, 122, PPC 302.
+- The corpus holds no judgments: those are marked "Not in the corpus" and not quoted.
+- **Limits:** the model's own sentences can still misstate a rule; the quotation lets a reader check it. Unity does
+  not show the quotation. Voice models are git-ignored and were linked into this worktree locally.
