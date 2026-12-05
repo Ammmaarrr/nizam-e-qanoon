@@ -34,6 +34,20 @@ MODEL_WINDOW = 24
 
 Reply = Callable[[DiarySessionRequest, CaseEngine], Awaitable[AgentReply]]
 
+REPEAT_SHARE = 0.5  # this much of a reply copied from earlier bench replies counts as repeating itself
+REPEAT_NOTE = ("Your previous draft repeated an earlier bench reply. Answer only what counsel's latest submission actually says; "
+               "do not rebut claims it did not make.")
+NOTHING_NEW = ("Counsel, the bench has nothing to add to its earlier observations. Identify the record fact or packet authority "
+               "in your latest submission on which you rely.")
+
+
+def _repeats(text: str, earlier: list[str]) -> bool:
+    """True when most of a reply is sentences the bench has already spoken, word for word."""
+    split = lambda value: [" ".join(part.split()).casefold() for part in re.split(r"(?<=[.?!;])\s+", value) if part.strip()]
+    said = {sentence for reply in earlier for sentence in split(reply)}
+    sentences = split(text)
+    return bool(sentences) and sum(len(item) for item in sentences if item in said) >= REPEAT_SHARE * sum(len(item) for item in sentences)
+
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -237,11 +251,28 @@ class DiaryStore:
 
     async def _ask(self, diary: CaseDiary, prompt_version: str) -> DiaryTurn:
         window = [TranscriptTurn(speaker=turn.speaker, text=turn.text) for turn in diary.turns[-MODEL_WINDOW:]]
-        reply = await self.reply(DiarySessionRequest(case_id=diary.case_id, user_side=diary.user_side, round=diary.round, transcript=window,
-                                                     prompt_version=prompt_version, case_memory={**case_memory(diary), **issue_memory(diary)}),
-                                 self.engines(diary.case_id))
-        text = reply.text.replace("**", "")  # the local model sometimes bolds words in Markdown; the courtroom shows plain speech
-        return self._turn(diary, reply.speaker, "reply", text, [citation.id for citation in reply.citations])
+        memory = {**case_memory(diary), **issue_memory(diary)}
+
+        async def ask(transcript: list[TranscriptTurn], case: dict) -> tuple[AgentReply, str]:
+            reply = await self.reply(DiarySessionRequest(case_id=diary.case_id, user_side=diary.user_side, round=diary.round, transcript=transcript,
+                                                         prompt_version=prompt_version, case_memory=case), self.engines(diary.case_id))
+            return reply, reply.text.replace("**", "")  # the local model sometimes bolds words in Markdown; the courtroom shows plain speech
+
+        reply, text = await ask(window, memory)
+        citations = [citation.id for citation in reply.citations]
+        earlier = [turn.text for turn in diary.turns if turn.speaker == "judge" and turn.kind == "reply"]
+        # Judge only: State counsel speaks reviewed packet arguments, which are fixed text.
+        if reply.speaker == "judge" and _repeats(text, earlier):
+            self.monitor.record("diary.reply.repeated", diary_id=diary.diary_id, attempt=1)
+            # Generation is deterministic and copies its own earlier replies, so retry without them in view.
+            reply, text = await ask([turn for turn in window if turn.speaker != "judge"],
+                                    {**memory, "open_bench_questions": [{"id": item["id"], "issue_id": item["issue_id"]} for item in memory["open_bench_questions"]],
+                                     "note": REPEAT_NOTE})
+            citations = [citation.id for citation in reply.citations]
+            if _repeats(text, earlier):
+                self.monitor.record("diary.reply.repeated", diary_id=diary.diary_id, attempt=2)
+                text, citations = NOTHING_NEW, []
+        return self._turn(diary, reply.speaker, "reply", text, citations)
 
     # ---- register indexing ------------------------------------------------------------------------------------------
     # Indexing a submission is a model call about as slow as a judge reply on modest hardware, so counsel gets the judge's

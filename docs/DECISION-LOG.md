@@ -8528,3 +8528,10 @@ Area: Nomosphere / live inference · Status: proposed (on branch `ammar-integrat
   and is retried.
 - **Open, seen in that run:** the judge repeated earlier replies; one verdict reason attributes to SC-NAVEED-2021 a
   point the packet says the judgment does not lay down; a pressure demand was recorded as a concession.
+
+### D-268 · 2026-12-06 · Nomosphere: the bench no longer repeats itself word for word, and a demand is not a concession
+Area: Nomosphere / case diary · Status: proposed (on branch `ammar-integration`)
+- A judge reply made mostly of earlier bench sentences is asked for once more without those replies in view; if it
+  still repeats, a fixed neutral direction is given instead. The frozen study endpoint and prompts are unchanged.
+- "Accepts that" is not recorded when it asks the court or someone else to accept, or describes the other side.
+- **Not tested on the live model yet;** unit tests only.

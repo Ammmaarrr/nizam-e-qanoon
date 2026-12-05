@@ -29,6 +29,9 @@ MIN_SENTENCE_CHARACTERS = 40  # shorter sentences ("My lord," "Secondly,") are n
 GENERATION = {"temperature": 0, "seed": 7, "num_predict": 160}
 CONCESSION = re.compile(r"\b(?:we|i|the (?:state|appellant|prosecution|defence))\s+(?:concede|concedes|accept|accepts|admit|admits)\b"
                         r"|\b(?:it is|it's)\s+(?:conceded|admitted|accepted)\b|\baccepts? that\b|\bconcedes? that\b|\badmittedly\b", re.I)
+# "unless the Court accepts that ..." asks somebody else to accept; it concedes nothing.
+NOT_OWN = re.compile(r"(?:\b(?:court|bench|lordships?|judge|you|counsel|friend|witness)\s+|\b(?:unless|if|until|whether)\b[^,;:]*)$", re.I)
+OTHER_PARTY = {"appellant": re.compile(r"\bthe (?:state|prosecution)\b", re.I), "state": re.compile(r"\bthe (?:appellant|defence)\b", re.I)}
 DENIAL = re.compile(r"\b(?:not|never|no|cannot|can't|won't|doesn't|don't|didn't)\b", re.I)
 SENTENCE = re.compile(r"[^.?!;]+(?:[.?!;]+|$)")
 STOPWORDS = set("""a an the and or of to in on at by for with from as is are was were be been it its this that these those
@@ -121,13 +124,16 @@ class ArgumentRegister:
         return found
 
     @staticmethod
-    def is_concession(sentence: str) -> bool:
+    def is_concession(sentence: str, side: Side | None = None) -> bool:
         match = CONCESSION.search(sentence)
         # "does not accept that", "never concedes", "cannot be admitted" are denials, not concessions.
-        return bool(match) and not DENIAL.search(sentence[:match.start()])
+        if not match or DENIAL.search(sentence[:match.start()]) or NOT_OWN.search(sentence[:match.start()]): return False
+        # "The State accepts that ..." said by the appellant is an assertion about the other side, not a concession.
+        other = OTHER_PARTY.get(side)
+        return not (other and other.match(match.group(0)))
 
-    def concessions_in(self, text: str) -> list[str]:
-        return [text[start:end] for start, end in sentence_spans(text) if self.is_concession(text[start:end])]
+    def concessions_in(self, text: str, side: Side | None = None) -> list[str]:
+        return [text[start:end] for start, end in sentence_spans(text) if self.is_concession(text[start:end], side)]
 
     # ---- indexing ---------------------------------------------------------------------------------------------------
     @staticmethod
@@ -196,7 +202,7 @@ class ArgumentRegister:
                     answered.status = "answered"; answered.answered_by.append(entry.id)
             diary.arguments.append(entry); arguments.append(entry)
         concessions = []
-        for quote in self.concessions_in(turn.text):
+        for quote in self.concessions_in(turn.text, side):
             concession = Concession(id=f"C-{len(diary.concessions) + 1}", side=side, issue_id=self.issue_for(quote, self.cited_authorities(quote)),
                                     quote=quote, turn=turn_index, hearing=turn.hearing)
             diary.concessions.append(concession); concessions.append(concession)
