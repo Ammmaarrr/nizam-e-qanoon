@@ -8581,3 +8581,10 @@ Area: Unity client / docs · Status: proposed (on branch `ammar-integration`)
   models, a model).
 - **Not done:** the app's fonts (Spectral, Karla) are not in the Unity interface; it needs TextMeshPro font assets made
   in the editor. The phone still has the earlier courtroom app: the new look needs a rebuild of the APK.
+
+### D-274 · 2026-12-08 · Choose Case is also on the trial-practice screen
+Area: Unity client · Status: proposed (on branch `ammar-integration`)
+- The case chooser button was only built in appeal mode, so a user on the trial-practice screen saw no way to pick a
+  practice case. It now appears in both modes. In trial practice, choosing a case opens it as an appeal hearing
+  (practice cases are appeals), and the list no longer marks the built-in appeal as current there.
+- The chooser shows "Opening the case. This can take a minute..." while the scene reloads.

@@ -18,7 +18,7 @@ namespace NizamEQanoon.Unity
 
         private void AddCaseChooser(Transform home)
         {
-            if (trialMode || simulation == null || simulation.Library == null) return;
+            if (simulation == null || simulation.Library == null) return;  // also in trial practice: choosing a case there opens it as an appeal
             var button = CreateMenuButton(home, "Choose Case", new Vector2(0, -360), new Vector2(290, 44), new Color(.20f, .16f, .08f));
             button.onClick.AddListener(ShowCaseChooser);
         }
@@ -76,14 +76,15 @@ namespace NizamEQanoon.Unity
                 if (index >= cases.Length) continue;
                 var listing = cases[index];
                 row.gameObject.SetActive(true);
-                row.GetComponentInChildren<TMP_Text>().text = CaseChoiceLabel(listing, current);
-                row.GetComponent<Image>().color = listing.case_id == current ? new Color(0.54f, 0.38f, 0.09f) : new Color(0.17f, 0.34f, 0.29f);
+                row.GetComponentInChildren<TMP_Text>().text = CaseChoiceLabel(listing, trialMode ? null : current);
+                row.GetComponent<Image>().color = !trialMode && listing.case_id == current ? new Color(0.54f, 0.38f, 0.09f) : new Color(0.17f, 0.34f, 0.29f);
                 row.onClick.RemoveAllListeners();
                 var chosen = listing.case_id;
                 row.onClick.AddListener(() => ChooseCase(chosen));
             }
             caseChooserStatus.text = cases.Length > caseChooserRows.Count
                 ? $"Showing the newest {caseChooserRows.Count - 1} practice cases of {cases.Length - 1}. Delete old ones in the case builder."
+                : trialMode ? "Choosing a case opens it as an appeal hearing. Your own cases are unreviewed practice cases: practice only, not legal advice."
                 : "Choose the case to argue. Your own cases are unreviewed practice cases: practice only, not legal advice.";
         }
 
@@ -97,7 +98,9 @@ namespace NizamEQanoon.Unity
 
         private void ChooseCase(string caseId)
         {
-            if (caseId == simulation.CaseId) { caseChooserPanel.SetActive(false); return; }
+            if (!trialMode && caseId == simulation.CaseId) { caseChooserPanel.SetActive(false); return; }
+            if (caseChooserStatus != null) caseChooserStatus.text = "Opening the case. This can take a minute...";
+            if (trialMode) PlayerPrefs.SetString(BackendClient.HearingModePrefsKey, "appellate");  // practice cases are appeals
             PlayerPrefs.SetString(BackendClient.CasePrefsKey, caseId); PlayerPrefs.Save();
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);  // the bootstrap rebuilds the hearing on the chosen case
         }
