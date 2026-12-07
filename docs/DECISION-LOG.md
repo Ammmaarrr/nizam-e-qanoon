@@ -8569,3 +8569,15 @@ Area: app / Unity client · Status: proposed (on branch `ammar-integration`)
   if it cannot.
 - **Checked:** plays in Chrome via the built web app (video element 3840 wide, time advancing, frames differ).
   **Not checked:** the Samsung A07 — the phone still has the older app, and 4K H.264 playback there is unknown.
+
+### D-273 · 2026-12-08 · Courtroom wears the app's theme and is named Nomosphere under Nizam-e-Qanoon
+Area: Unity client / docs · Status: proposed (on branch `ammar-integration`)
+- The courtroom screens (case home, case file, case library, diary, panels) now use the Nizam app's palette: pine green
+  background and panels, parchment text, brass and gold accents, in place of the navy and teal. The vignette background
+  on the case home screen is pine.
+- The case home screen shows **NIZAM-E-QANOON** as a small line with **NOMOSPHERE** beneath it as the title.
+- `docs/NOMOSPHERE-INTEGRATION.md` explains how someone who clones the repository runs the courtroom service, builds
+  the courtroom app and opens it from the Flutter app, and lists what a clone does not contain (APK, `.env`, voice
+  models, a model).
+- **Not done:** the app's fonts (Spectral, Karla) are not in the Unity interface; it needs TextMeshPro font assets made
+  in the editor. The phone still has the earlier courtroom app: the new look needs a rebuild of the APK.

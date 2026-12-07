@@ -190,8 +190,8 @@ namespace NizamEQanoon.Unity
             var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
             var pixels = new Color32[size * size];
             var half = size / 2f;
-            var baseColor = new Color(.035f, .055f, .08f);
-            var edgeColor = new Color(.006f, .012f, .02f);
+            var baseColor = new Color(.09f, .21f, .18f);
+            var edgeColor = new Color(.035f, .08f, .07f);
             var rng = new System.Random(1234);
             for (var y = 0; y < size; y++)
                 for (var x = 0; x < size; x++)
@@ -383,7 +383,7 @@ namespace NizamEQanoon.Unity
                 if (control is Scrollbar) navigation.selectOnUp = navigation.selectOnDown = null;
                 control.navigation = navigation;
                 var colors = control.colors;
-                var focusColor = new Color(1f, .82f, .38f);
+                var focusColor = new Color(0.83f, 0.65f, 0.34f);
                 if (colors.selectedColor != focusColor) { colors.selectedColor = focusColor; control.colors = colors; }
             }
             var selected = EventSystem.current.currentSelectedGameObject;
@@ -474,11 +474,11 @@ namespace NizamEQanoon.Unity
             var sidePanel = new GameObject("Case HUD", typeof(Image)); sidePanel.transform.SetParent(canvas.transform, false); var sideRect = sidePanel.GetComponent<RectTransform>(); sideRect.anchorMin = new Vector2(1, 1); sideRect.anchorMax = Vector2.one; sideRect.offsetMin = new Vector2(-222, -430); sideRect.offsetMax = Vector2.zero; var sidePanelImage = sidePanel.GetComponent<Image>(); ApplyElevatedChrome(sidePanelImage, HudTone, .92f, false);
             var readingPanel = new GameObject("Court Dialogue Panel", typeof(Image)); readingPanel.transform.SetParent(canvas.transform, false); var readingRect = readingPanel.GetComponent<RectTransform>(); readingRect.anchorMin = Vector2.zero; readingRect.anchorMax = new Vector2(1, 0); readingRect.offsetMin = new Vector2(16, 96); readingRect.offsetMax = new Vector2(-238, 204); var readingPanelImage = readingPanel.GetComponent<Image>(); ApplyElevatedChrome(readingPanelImage, HudTone, .78f, false);
             var statePanel = new GameObject("Court Status Bar", typeof(Image)); statePanel.transform.SetParent(canvas.transform, false); var stateRect = statePanel.GetComponent<RectTransform>(); stateRect.anchorMin = new Vector2(0, 1); stateRect.anchorMax = new Vector2(1, 1); stateRect.offsetMin = new Vector2(16, -66); stateRect.offsetMax = new Vector2(-238, -16); var statePanelImage = statePanel.GetComponent<Image>(); ApplyElevatedChrome(statePanelImage, HudTone, .82f, false);
-            caseLabel = CreateTextAt(canvas.transform, "Case Label", new Vector2(0, 1), new Vector2(1, 1), new Vector2(52, -62), new Vector2(-240, -38), TextAnchor.MiddleLeft, font, 12); caseLabel.text = "CRIMINAL APPEAL 247/2026  |  AHMED KHAN v. THE STATE"; caseLabel.color = new Color(.72f, .76f, .80f);
-            turnBanner = CreateTextAt(canvas.transform, "Turn Banner", new Vector2(0, 1), new Vector2(1, 1), new Vector2(52, -39), new Vector2(-240, -16), TextAnchor.MiddleLeft, font, 15); turnBanner.color = new Color(.86f, .70f, .35f);
-            speakerIdentity = CreateTextAt(canvas.transform, "Speaker Identity", Vector2.zero, new Vector2(1, 0), new Vector2(34, 178), new Vector2(-240, 200), TextAnchor.MiddleLeft, font, 13); speakerIdentity.color = new Color(.86f, .70f, .35f);
+            caseLabel = CreateTextAt(canvas.transform, "Case Label", new Vector2(0, 1), new Vector2(1, 1), new Vector2(52, -62), new Vector2(-240, -38), TextAnchor.MiddleLeft, font, 12); caseLabel.text = "CRIMINAL APPEAL 247/2026  |  AHMED KHAN v. THE STATE"; caseLabel.color = new Color(0.82f, 0.86f, 0.83f);
+            turnBanner = CreateTextAt(canvas.transform, "Turn Banner", new Vector2(0, 1), new Vector2(1, 1), new Vector2(52, -39), new Vector2(-240, -16), TextAnchor.MiddleLeft, font, 15); turnBanner.color = new Color(0.83f, 0.65f, 0.34f);
+            speakerIdentity = CreateTextAt(canvas.transform, "Speaker Identity", Vector2.zero, new Vector2(1, 0), new Vector2(34, 178), new Vector2(-240, 200), TextAnchor.MiddleLeft, font, 13); speakerIdentity.color = new Color(0.83f, 0.65f, 0.34f);
             dialogue = CreateScrollableTextAt(canvas.transform, "Dialogue", Vector2.zero, new Vector2(1, 0), new Vector2(34, 122), new Vector2(-240, 176), TextAnchor.UpperLeft, font, 16, out dialogueScroll);
-            status = CreateTextAt(canvas.transform, "Status", new Vector2(0, 0), new Vector2(1, 0), new Vector2(34, 100), new Vector2(-240, 122), TextAnchor.MiddleLeft, font, 12); status.color = new Color(.72f, .78f, .84f); status.overflowMode = TextOverflowModes.Ellipsis; status.textWrappingMode = TextWrappingModes.NoWrap;
+            status = CreateTextAt(canvas.transform, "Status", new Vector2(0, 0), new Vector2(1, 0), new Vector2(34, 100), new Vector2(-240, 122), TextAnchor.MiddleLeft, font, 12); status.color = new Color(0.82f, 0.86f, 0.83f); status.overflowMode = TextOverflowModes.Ellipsis; status.textWrappingMode = TextWrappingModes.NoWrap;
             objectives = CreateTextAt(canvas.transform, "Case Record", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-206, -225), new Vector2(-16, -68), TextAnchor.UpperLeft, font, 12);
             input = CreateInput(canvas.transform, font);
             submit = CreateButton(canvas.transform, font);
@@ -510,7 +510,7 @@ namespace NizamEQanoon.Unity
             var submitRect = (RectTransform)submit.transform; submitRect.offsetMin = new Vector2(-220, 24); submitRect.offsetMax = new Vector2(-34, 62);
             var voiceRect = (RectTransform)voice.transform; voiceRect.offsetMin = new Vector2(-360, 24); voiceRect.offsetMax = new Vector2(-234, 62);
             submitLabel.fontSize = 14;
-            var transcriptButton = CreateMenuButton(uiRoot, "Hearing Transcript", Vector2.zero, new Vector2(176, 38), new Color(.08f, .21f, .28f));
+            var transcriptButton = CreateMenuButton(uiRoot, "Hearing Transcript", Vector2.zero, new Vector2(176, 38), new Color(0.17f, 0.34f, 0.29f));
             var transcriptRect = (RectTransform)transcriptButton.transform; transcriptRect.anchorMin = transcriptRect.anchorMax = Vector2.zero; transcriptRect.pivot = Vector2.zero; transcriptRect.anchoredPosition = new Vector2(246, 24);
             transcriptButton.onClick.AddListener(() => { ShowCaseFile(false); SelectCaseSection("Hearing Transcript"); });
             ApplyInterfaceScale(PlayerPrefs.GetFloat("NizamEQanoon.InterfaceScale", 0));
@@ -602,27 +602,30 @@ namespace NizamEQanoon.Unity
             var font = DefaultFont();
             var watermark = new GameObject("Watermark", typeof(Image)); watermark.transform.SetParent(root.transform, false);
             var watermarkRect = watermark.GetComponent<RectTransform>(); watermarkRect.anchorMin = watermarkRect.anchorMax = new Vector2(.5f, .5f); watermarkRect.sizeDelta = new Vector2(300, 300); watermarkRect.anchoredPosition = new Vector2(0, 130);
-            var watermarkImage = watermark.GetComponent<Image>(); watermarkImage.sprite = IconSprite("scales", ScalesIcon); watermarkImage.color = new Color(.88f, .72f, .38f, .12f); watermarkImage.raycastTarget = false;
-            var title = CreateText(root.transform, "Title", new Vector2(160, 530), new Vector2(-160, -130), TextAnchor.MiddleCenter, font, 36); title.text = trialMode ? "COURTROOM PRACTICE" : "THE APPEAL"; title.color = new Color(.88f, .72f, .38f);
+            var watermarkImage = watermark.GetComponent<Image>(); watermarkImage.sprite = IconSprite("scales", ScalesIcon); watermarkImage.color = new Color(0.83f, 0.65f, 0.34f, .12f); watermarkImage.raycastTarget = false;
+            var title = CreateText(root.transform, "Title", new Vector2(160, 530), new Vector2(-160, -130), TextAnchor.MiddleCenter, font, 36); title.text = trialMode ? "COURTROOM PRACTICE" : "THE APPEAL"; title.color = new Color(0.83f, 0.65f, 0.34f);
             var caseTitle = CreateText(root.transform, "Case Identity", new Vector2(160, 462), new Vector2(-160, -214), TextAnchor.MiddleCenter, font, 19); caseTitle.text = trialMode ? "TRIAL EXERCISE · ADAPTED APPEAL RECORD\nAHMED KHAN v. THE STATE" : "CRIMINAL APPEAL 247/2026\nAHMED KHAN v. THE STATE";
-            var summary = CreateText(root.transform, "Case Summary", new Vector2(220, 390), new Vector2(-220, -282), TextAnchor.MiddleCenter, font, 14); summary.text = "APPEAL HEARING IN PROGRESS\nReview the record. Test the evidence. Make the argument."; summary.color = new Color(.73f, .78f, .82f);
-            title.text = "NOMOSPHERE"; title.fontSize = 34;
+            var summary = CreateText(root.transform, "Case Summary", new Vector2(220, 390), new Vector2(-220, -282), TextAnchor.MiddleCenter, font, 14); summary.text = "APPEAL HEARING IN PROGRESS\nReview the record. Test the evidence. Make the argument."; summary.color = new Color(0.82f, 0.86f, 0.83f);
+            title.text = "NOMOSPHERE"; title.fontSize = 40;
             foreach (var label in new[] { title, caseTitle, summary }) { label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(.5f, .5f); label.rectTransform.sizeDelta = new Vector2(800, 56); }
             title.rectTransform.anchoredPosition = new Vector2(0, 224);
+            // Nomosphere is part of Nizam-e-Qanoon: the brand sits above, the courtroom name below it.
+            var brand = CreateTextAt(root.transform, "Brand", new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(-260, 262), new Vector2(260, 284), TextAnchor.MiddleCenter, font, 14);
+            brand.text = "NIZAM-E-QANOON"; brand.color = new Color(.83f, .65f, .34f); brand.characterSpacing = 8;
             caseTitle.rectTransform.anchoredPosition = new Vector2(0, 152);
             summary.rectTransform.anchoredPosition = new Vector2(0, 92);
             var mode = CreateTextAt(root.transform, "Practice Mode", new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(-260, 182), new Vector2(260, 202), TextAnchor.MiddleCenter, font, 12);
-            mode.text = trialMode ? "COURTROOM PRACTICE" : "THE APPEAL"; mode.color = new Color(.78f, .82f, .86f);
+            mode.text = trialMode ? "COURTROOM PRACTICE" : "THE APPEAL"; mode.color = new Color(0.82f, 0.86f, 0.83f);
             var divider = new GameObject("Divider", typeof(Image)); divider.transform.SetParent(root.transform, false);
             var dividerRect = divider.GetComponent<RectTransform>(); dividerRect.anchorMin = dividerRect.anchorMax = new Vector2(.5f, .5f); dividerRect.sizeDelta = new Vector2(240, 1); dividerRect.anchoredPosition = new Vector2(0, 56);
             var dividerImage = divider.GetComponent<Image>(); dividerImage.color = new Color(1f, 1f, 1f, .1f); dividerImage.raycastTarget = false;
-            var continueButton = CreateMenuButton(root.transform, "Continue Case", new Vector2(0, -36), new Vector2(290, 44), new Color(.62f, .43f, .14f));
+            var continueButton = CreateMenuButton(root.transform, "Continue Case", new Vector2(0, -36), new Vector2(290, 44), new Color(0.54f, 0.38f, 0.09f));
             continueButton.onClick.AddListener(() => { root.SetActive(false); if (trialStage == "complete") { PlayerPrefs.DeleteKey("NizamEQanoon.TrialSession"); CourtroomSimulation.ForgetDiary(simulation?.CaseId); SceneManager.LoadScene(SceneManager.GetActiveScene().name); } else beginHearing?.Invoke(); });
-            var caseFileButton = CreateMenuButton(root.transform, "Open Case File", new Vector2(0, -90), new Vector2(290, 44), new Color(.08f, .21f, .28f));
+            var caseFileButton = CreateMenuButton(root.transform, "Open Case File", new Vector2(0, -90), new Vector2(290, 44), new Color(0.17f, 0.34f, 0.29f));
             caseFileButton.onClick.AddListener(() => ShowCaseFile(true));
-            var settingsButton = CreateMenuButton(root.transform, "Settings", new Vector2(0, -144), new Vector2(290, 44), new Color(.07f, .12f, .17f));
+            var settingsButton = CreateMenuButton(root.transform, "Settings", new Vector2(0, -144), new Vector2(290, 44), new Color(0.07f, 0.10f, 0.09f));
             settingsButton.onClick.AddListener(() => { if (settingsPanel != null) { var opening = !settingsPanel.activeSelf; settingsPanel.SetActive(opening); settingsPanel.transform.SetAsLastSibling(); if (opening) FadeInPanel(settingsPanel); } });
-            var tutorialButton = CreateMenuButton(root.transform, "Tutorial", new Vector2(0, -198), new Vector2(290, 44), new Color(.07f, .12f, .17f));
+            var tutorialButton = CreateMenuButton(root.transform, "Tutorial", new Vector2(0, -198), new Vector2(290, 44), new Color(0.07f, 0.10f, 0.09f));
             tutorialButton.onClick.AddListener(() =>
             {
                 root.SetActive(false);
@@ -635,12 +638,12 @@ namespace NizamEQanoon.Unity
                 }
                 else { beginHearing?.Invoke(); TutorialRequested?.Invoke(); }
             });
-            var exitButton = CreateMenuButton(root.transform, "Exit", new Vector2(0, -252), new Vector2(290, 44), new Color(.07f, .12f, .17f));
+            var exitButton = CreateMenuButton(root.transform, "Exit", new Vector2(0, -252), new Vector2(290, 44), new Color(0.07f, 0.10f, 0.09f));
             exitButton.onClick.AddListener(() => Application.Quit());
             AddHearingTypeSwitch(root.transform);
             AddCaseChooser(root.transform);
             var footer = CreateTextAt(root.transform, "Footer", new Vector2(0, 0), new Vector2(1, 0), new Vector2(40, 18), new Vector2(-40, 44), TextAnchor.MiddleCenter, font, 11);
-            footer.text = "Fictional educational case for advocacy practice; not legal advice."; footer.color = new Color(.73f, .78f, .82f); footer.raycastTarget = false;
+            footer.text = "Fictional educational case for advocacy practice; not legal advice."; footer.color = new Color(0.82f, 0.86f, 0.83f); footer.raycastTarget = false;
             var menuIndex = 0;
             foreach (var button in root.GetComponentsInChildren<Button>())
                 ((RectTransform)button.transform).anchoredPosition = new Vector2(0, 24 - 48 * menuIndex++);
@@ -667,7 +670,7 @@ namespace NizamEQanoon.Unity
             var caseFilePanelImage = root.GetComponent<Image>(); ApplyElevatedChrome(caseFilePanelImage, ModalTone, 1f, true);
             var font = DefaultFont();
             var heading = CreateTextAt(root.transform, "Heading", new Vector2(0, 1), Vector2.one, new Vector2(32, -48), new Vector2(-32, -16), TextAnchor.MiddleLeft, font, 22);
-            heading.text = "CASE FILE"; heading.color = new Color(.88f, .72f, .38f);
+            heading.text = "CASE FILE"; heading.color = new Color(0.83f, 0.65f, 0.34f);
             var content = CreateScrollableTextAt(root.transform, "Record", Vector2.zero, Vector2.one, new Vector2(32, 78), new Vector2(-32, -116), TextAnchor.UpperLeft, font, 17, out var recordScroll);
             content.text = "<b>CASE FILE  |  CRIMINAL APPEAL 247/2026</b>\nAHMED KHAN v. THE STATE  |  Lahore High Court\n\n<b>CASE SUMMARY</b>\nBilal Hussain died from a single stab wound at his Lahore office on 14 January 2026. Ahmed Khan was convicted under section 302(b) PPC and sentenced to life imprisonment. This appeal challenges that conviction.\n\n<b>TRIAL RECORD</b>\nThe trial court relied on a PKR 900,000 dispute, a broad-area mobile CDR, CCTV of an unidentified dark sedan, Sana Tariq's later identification, and a knife recovered from a shared storeroom.\n\n<b>KEY DISPUTES</b>\n01  The circumstantial chain may not exclude innocence.\n02  Sana initially said poor lighting prevented facial identification; there was no test-identification parade.\n03  The knife had no usable fingerprints and the blood was not identified as Bilal's.\n04  The CDR places Ahmed in a broad coverage area, not inside Bilal's office.\n\n<b>CURRENT WITNESS</b>\nSana Tariq saw a man of Ahmed's general build leaving the building, but could not identify his face in poor lighting.\n\n<b>YOUR TASK</b>\nTest the record, present relevant material, and argue whether the evidence proves guilt beyond reasonable doubt.\n\n<size=11>Fictional educational case for advocacy practice; not legal advice.</size>";
             SetScrollableText(content, recordScroll, content.text, true);
@@ -676,15 +679,15 @@ namespace NizamEQanoon.Unity
             for (var index = 0; index < sections.Length; index++)
             {
                 var section = sections[index];
-                var tab = CreateMenuButton(root.transform, section, new Vector2(-336 + index * 168, 164), new Vector2(160, 44), new Color(.08f, .21f, .28f));
+                var tab = CreateMenuButton(root.transform, section, new Vector2(-336 + index * 168, 164), new Vector2(160, 44), new Color(0.17f, 0.34f, 0.29f));
                 tab.onClick.AddListener(() => SelectCaseSection(section)); caseTabs.Add(section, tab);
             }
             performanceText = CreateScrollableTextAt(root.transform, "Performance", Vector2.zero, Vector2.one, new Vector2(32, 78), new Vector2(-32, -116), TextAnchor.UpperLeft, font, 17, out performanceScroll);
-            var practice = CreateMenuButton(root.transform, "Practice History", new Vector2(-304, -214), new Vector2(225, 40), new Color(.08f, .21f, .28f));
+            var practice = CreateMenuButton(root.transform, "Practice History", new Vector2(-304, -214), new Vector2(225, 40), new Color(0.17f, 0.34f, 0.29f));
             practice.onClick.AddListener(() => StartCoroutine(simulation.GetPracticeHistory(value => ShowEvidence(new TrialEvidence { title = "RECENT PRACTICE", summary = value.summary }), message => ShowEvidence(new TrialEvidence { title = "Practice history unavailable", summary = "Close and try Practice History again. " + message }))));
             var explainLaw = CreateMenuButton(root.transform, "Explain \"302(b) PPC\"", new Vector2(-60, -214), new Vector2(220, 40), new Color(.28f, .22f, .10f));
             explainLaw.onClick.AddListener(() => ShowCitationPopup("PPC-302"));
-            var close = CreateMenuButton(root.transform, "Close", new Vector2(348, -214), new Vector2(136, 40), new Color(.08f, .21f, .28f));
+            var close = CreateMenuButton(root.transform, "Close", new Vector2(348, -214), new Vector2(136, 40), new Color(0.17f, 0.34f, 0.29f));
             close.onClick.AddListener(() => { root.SetActive(false); if (caseFileFromHome) ShowCaseHome(); });
             return root;
         }
@@ -695,7 +698,7 @@ namespace NizamEQanoon.Unity
             caseRecordScroll.gameObject.SetActive(!feedback);
             performanceScroll.gameObject.SetActive(feedback);
             foreach (var tab in caseTabs)
-                tab.Value.GetComponent<Image>().color = tab.Key == section ? new Color(.55f, .36f, .10f) : new Color(.08f, .21f, .28f);
+                tab.Value.GetComponent<Image>().color = tab.Key == section ? new Color(0.54f, 0.38f, 0.09f) : new Color(0.17f, 0.34f, 0.29f);
             if (feedback) { SetScrollableText(performanceText, performanceScroll, performanceSummary, true); return; }
             var value = caseBriefing;
             if (section == "Hearing Transcript") value = "<b>CURRENT SESSION TRANSCRIPT</b>\n\n" + (history.Count == 0 ? "The hearing has not started." : string.Join("\n\n", history));
@@ -731,7 +734,7 @@ namespace NizamEQanoon.Unity
             ApplyElevatedChrome(citationPopup.GetComponent<Image>(), ModalTone, .98f, true);
             var font = DefaultFont();
             citationPopupText = CreateScrollableTextAt(citationPopup.transform, "Text", Vector2.zero, Vector2.one, new Vector2(20, 56), new Vector2(-20, -18), TextAnchor.UpperLeft, font, 14, out citationScroll);
-            var close = CreateMenuButton(citationPopup.transform, "Close", new Vector2(0, -.5f * 260 + 30), new Vector2(120, 32), new Color(.08f, .21f, .28f));
+            var close = CreateMenuButton(citationPopup.transform, "Close", new Vector2(0, -.5f * 260 + 30), new Vector2(120, 32), new Color(0.17f, 0.34f, 0.29f));
             close.onClick.AddListener(() => citationPopup.SetActive(false));
         }
 
@@ -771,7 +774,7 @@ namespace NizamEQanoon.Unity
             {
                 var empty = CreateTextAt(exhibitFileListContainer, "Empty", Vector2.zero, Vector2.one, new Vector2(8, -60), new Vector2(-8, -8), TextAnchor.UpperLeft, DefaultFont(), 12);
                 empty.text = $"No files found yet. Drop a file into:\n{CaseUploadsDirectory}";
-                empty.color = new Color(.7f, .75f, .8f);
+                empty.color = new Color(0.82f, 0.86f, 0.83f);
                 return;
             }
             var y = -4f;
@@ -796,10 +799,10 @@ namespace NizamEQanoon.Unity
             ApplyElevatedChrome(exhibitUploadPanel.GetComponent<Image>(), ModalTone, .98f, true);
             var font = DefaultFont();
             var title = CreateTextAt(exhibitUploadPanel.transform, "Title", new Vector2(0, 1), Vector2.one, new Vector2(20, -34), new Vector2(-20, -10), TextAnchor.MiddleLeft, font, 15);
-            title.text = "PRESENT YOUR OWN EXHIBIT"; title.color = new Color(.88f, .72f, .38f);
+            title.text = "PRESENT YOUR OWN EXHIBIT"; title.color = new Color(0.83f, 0.65f, 0.34f);
             var hint = CreateTextAt(exhibitUploadPanel.transform, "Hint", new Vector2(0, 1), Vector2.one, new Vector2(20, -68), new Vector2(-20, -36), TextAnchor.UpperLeft, font, 11);
             hint.text = "Drop a file into the CaseUploads folder, pick it below, and caption it. Preview PNG, JPG or TXT locally. Only its filename and your caption are sent; file contents are not analysed.";
-            hint.color = new Color(.7f, .75f, .8f);
+            hint.color = new Color(0.82f, 0.86f, 0.83f);
 
             var listViewport = new GameObject("File List Viewport", typeof(Image), typeof(RectMask2D), typeof(ScrollRect)); listViewport.transform.SetParent(exhibitUploadPanel.transform, false);
             var listViewportRect = listViewport.GetComponent<RectTransform>(); listViewportRect.anchorMin = new Vector2(0, 0); listViewportRect.anchorMax = new Vector2(1, 1); listViewportRect.offsetMin = new Vector2(20, 150); listViewportRect.offsetMax = new Vector2(-20, -108);
@@ -817,14 +820,14 @@ namespace NizamEQanoon.Unity
             var captionImage = captionRoot.GetComponent<Image>(); captionImage.color = new Color(.91f, .89f, .82f, .95f); ApplyButtonChrome(captionImage);
             var captionText = CreateText(captionRoot.transform, "Text", new Vector2(10, 4), new Vector2(-10, -4), TextAnchor.MiddleLeft, font, 13); captionText.color = Color.black;
             var captionPlaceholder = CreateText(captionRoot.transform, "Placeholder", new Vector2(10, 4), new Vector2(-10, -4), TextAnchor.MiddleLeft, font, 13);
-            captionPlaceholder.text = "One-line caption, e.g. \"Exhibit A - photograph of the storeroom lock\""; captionPlaceholder.color = new Color(.3f, .3f, .3f, .8f);
+            captionPlaceholder.text = "One-line caption, e.g. \"Exhibit A - photograph of the storeroom lock\""; captionPlaceholder.color = new Color(.20f, .30f, .26f, .8f);
             exhibitCaptionInput = captionRoot.GetComponent<TMP_InputField>(); exhibitCaptionInput.targetGraphic = captionImage; exhibitCaptionInput.textComponent = captionText; exhibitCaptionInput.placeholder = captionPlaceholder;
             exhibitCaptionInput.textViewport = captionRect;
 
-            var present = CreateMenuButton(exhibitUploadPanel.transform, "Present", new Vector2(-90, -.5f * 440 + 30), new Vector2(160, 34), new Color(.62f, .43f, .14f));
-            var preview = CreateMenuButton(exhibitUploadPanel.transform, "Preview", new Vector2(130, -155), new Vector2(100, 28), new Color(.08f, .21f, .28f));
+            var present = CreateMenuButton(exhibitUploadPanel.transform, "Present", new Vector2(-90, -.5f * 440 + 30), new Vector2(160, 34), new Color(0.54f, 0.38f, 0.09f));
+            var preview = CreateMenuButton(exhibitUploadPanel.transform, "Preview", new Vector2(130, -155), new Vector2(100, 28), new Color(0.17f, 0.34f, 0.29f));
             preview.onClick.AddListener(PreviewLocalExhibit);
-            var close = CreateMenuButton(exhibitUploadPanel.transform, "Close", new Vector2(100, -.5f * 440 + 30), new Vector2(120, 34), new Color(.08f, .21f, .28f));
+            var close = CreateMenuButton(exhibitUploadPanel.transform, "Close", new Vector2(100, -.5f * 440 + 30), new Vector2(120, 34), new Color(0.17f, 0.34f, 0.29f));
             close.onClick.AddListener(() => exhibitUploadPanel.SetActive(false));
         }
 
@@ -838,10 +841,10 @@ namespace NizamEQanoon.Unity
                 var rect = caseOutcomePanel.GetComponent<RectTransform>(); rect.anchorMin = rect.anchorMax = new Vector2(.5f, .5f); rect.sizeDelta = new Vector2(620, 320); rect.anchoredPosition = Vector2.zero;
                 var caseOutcomeImage = caseOutcomePanel.GetComponent<Image>(); ApplyElevatedChrome(caseOutcomeImage, ModalTone, 1f, true);
                 var font = DefaultFont();
-                var title = CreateTextAt(caseOutcomePanel.transform, "Title", new Vector2(0, 1), Vector2.one, new Vector2(36, -70), new Vector2(-36, -24), TextAnchor.MiddleCenter, font, 24); title.text = "CASE OUTCOME"; title.color = new Color(.88f, .72f, .38f);
+                var title = CreateTextAt(caseOutcomePanel.transform, "Title", new Vector2(0, 1), Vector2.one, new Vector2(36, -70), new Vector2(-36, -24), TextAnchor.MiddleCenter, font, 24); title.text = "CASE OUTCOME"; title.color = new Color(0.83f, 0.65f, 0.34f);
                 outcomeText = CreateScrollableTextAt(caseOutcomePanel.transform, "Decision", Vector2.zero, Vector2.one, new Vector2(36, 76), new Vector2(-36, -86), TextAnchor.UpperLeft, font, 16, out outcomeScroll);
-                var record = CreateMenuButton(caseOutcomePanel.transform, "Open Case File", new Vector2(-96, -118), new Vector2(180, 34), new Color(.08f, .21f, .28f)); record.onClick.AddListener(() => ShowCaseFile(false));
-                var close = CreateMenuButton(caseOutcomePanel.transform, "Close", new Vector2(126, -118), new Vector2(110, 34), new Color(.07f, .12f, .17f)); close.onClick.AddListener(() => caseOutcomePanel.SetActive(false));
+                var record = CreateMenuButton(caseOutcomePanel.transform, "Open Case File", new Vector2(-96, -118), new Vector2(180, 34), new Color(0.17f, 0.34f, 0.29f)); record.onClick.AddListener(() => ShowCaseFile(false));
+                var close = CreateMenuButton(caseOutcomePanel.transform, "Close", new Vector2(126, -118), new Vector2(110, 34), new Color(0.07f, 0.10f, 0.09f)); close.onClick.AddListener(() => caseOutcomePanel.SetActive(false));
             }
             caseOutcomePanel.SetActive(true);
             SetScrollableText(outcomeText, outcomeScroll, PlainText(decision), true);
@@ -896,7 +899,7 @@ namespace NizamEQanoon.Unity
             var settingsButton = CreateUtilityButton("Settings", new Vector2(-112, -28));
             settingsPanel = new GameObject("Settings Panel", typeof(Image)); settingsPanel.transform.SetParent(uiRoot, false);
             var panelRect = settingsPanel.GetComponent<RectTransform>(); panelRect.anchorMin = panelRect.anchorMax = Vector2.one; panelRect.sizeDelta = new Vector2(420, 440); panelRect.anchoredPosition = new Vector2(-226, -236); var settingsPanelImage = settingsPanel.GetComponent<Image>(); ApplyElevatedChrome(settingsPanelImage, ModalTone, 1f, true); settingsPanel.SetActive(false);
-            var panelTitle = CreateTextAt(settingsPanel.transform, "Settings Title", new Vector2(0, 1), Vector2.one, new Vector2(14, -36), new Vector2(-14, -8), TextAnchor.MiddleLeft, DefaultFont(), 13); panelTitle.text = "CAMERA, AUDIO & ACCESSIBILITY"; panelTitle.color = new Color(.86f, .70f, .35f);
+            var panelTitle = CreateTextAt(settingsPanel.transform, "Settings Title", new Vector2(0, 1), Vector2.one, new Vector2(14, -36), new Vector2(-14, -8), TextAnchor.MiddleLeft, DefaultFont(), 13); panelTitle.text = "CAMERA, AUDIO & ACCESSIBILITY"; panelTitle.color = new Color(0.83f, 0.65f, 0.34f);
             var camera = FindFirstObjectByType<CourtroomCameraController>(); var zoom = PlayerPrefs.GetFloat("NizamEQanoon.CameraZoom", camera == null ? .54625f : camera.Zoom); ApplyCameraZoom(zoom, false);
             CreateVolumeSlider(settingsPanel.transform, "Camera zoom", -58, zoom, value => ApplyCameraZoom(value, true));
             CreateVolumeSlider(settingsPanel.transform, "Voice volume", -86, audio.VoiceVolume, value => audio.VoiceVolume = value);
@@ -910,7 +913,7 @@ namespace NizamEQanoon.Unity
             CreateDifficultyCycler(settingsPanel.transform, -254);
             CreateVolumeSlider(settingsPanel.transform, "Interface scale", -292, PlayerPrefs.GetFloat("NizamEQanoon.InterfaceScale", 0), value => { ApplyInterfaceScale(value); PlayerPrefs.SetFloat("NizamEQanoon.InterfaceScale", value); PlayerPrefs.Save(); });
             CreateVolumeSlider(settingsPanel.transform, "Reading background", -326, PlayerPrefs.GetFloat("NizamEQanoon.ReadingBackground", .6f), value => { ApplyReadingBackground(value); PlayerPrefs.SetFloat("NizamEQanoon.ReadingBackground", value); PlayerPrefs.Save(); });
-            var close = CreateMenuButton(settingsPanel.transform, "Close", new Vector2(0, -186), new Vector2(180, 42), new Color(.08f, .21f, .28f));
+            var close = CreateMenuButton(settingsPanel.transform, "Close", new Vector2(0, -186), new Vector2(180, 42), new Color(0.17f, 0.34f, 0.29f));
             close.onClick.AddListener(() => settingsPanel.SetActive(false));
             settingsButton.onClick.AddListener(() => { var opening = !settingsPanel.activeSelf; settingsPanel.SetActive(opening); settingsPanel.transform.SetAsLastSibling(); if (opening) FadeInPanel(settingsPanel); });
         }
@@ -1063,7 +1066,7 @@ namespace NizamEQanoon.Unity
             var rect = tutorialPanel.GetComponent<RectTransform>(); rect.anchorMin = rect.anchorMax = new Vector2(.5f, .5f); rect.sizeDelta = new Vector2(640, 360); rect.anchoredPosition = Vector2.zero; var tutorialPanelImage = tutorialPanel.GetComponent<Image>(); ApplyElevatedChrome(tutorialPanelImage, ModalTone, .98f, true);
             var content = CreateText(tutorialPanel.transform, "Instructions", new Vector2(30, 70), new Vector2(-30, -28), TextAnchor.UpperLeft, DefaultFont(), 17);
             content.text = "<b>COURTROOM CONTROLS</b>\n\n1. Open Court Actions when it is your turn.\n2. Inspect or present exhibits from the evidence table.\n3. Call the witness, then choose Ask Question.\n4. Type your response or press Speak; press Stop & transcribe when finished.\n5. Raise Objection to choose the type returned by the court.\n6. Conclude Examination before submitting your closing.\n\nThese are interaction instructions, not legal advice.";
-            var close = new GameObject("Continue", typeof(Image), typeof(Button)); close.transform.SetParent(tutorialPanel.transform, false); var closeRect = close.GetComponent<RectTransform>(); closeRect.anchorMin = closeRect.anchorMax = new Vector2(1, 0); closeRect.sizeDelta = new Vector2(150, 38); closeRect.anchoredPosition = new Vector2(-92, 30); var tutorialCloseImage = close.GetComponent<Image>(); tutorialCloseImage.color = new Color(.18f, .42f, .52f); ApplyButtonChrome(tutorialCloseImage);
+            var close = new GameObject("Continue", typeof(Image), typeof(Button)); close.transform.SetParent(tutorialPanel.transform, false); var closeRect = close.GetComponent<RectTransform>(); closeRect.anchorMin = closeRect.anchorMax = new Vector2(1, 0); closeRect.sizeDelta = new Vector2(150, 38); closeRect.anchoredPosition = new Vector2(-92, 30); var tutorialCloseImage = close.GetComponent<Image>(); tutorialCloseImage.color = new Color(0.18f, 0.35f, 0.31f); ApplyButtonChrome(tutorialCloseImage);
             var label = CreateText(close.transform, "Label", Vector2.zero, Vector2.zero, TextAnchor.MiddleCenter, DefaultFont(), 15); label.text = "Continue"; var button = close.GetComponent<Button>(); button.targetGraphic = close.GetComponent<Image>(); button.onClick.AddListener(() => { PlayerPrefs.SetInt("NizamEQanoon.TutorialSeen", 1); PlayerPrefs.Save(); tutorialPanel.SetActive(false); UpdateActionButton(); });
             AddHoverPulse(button);
             FadeInPanel(tutorialPanel);
@@ -1172,7 +1175,7 @@ namespace NizamEQanoon.Unity
         {
             var root = new GameObject("Tutorial Highlight", typeof(RectTransform));
             var rootRect = (RectTransform)root.transform; rootRect.SetParent(uiRoot, false); rootRect.anchorMin = rootRect.anchorMax = new Vector2(.5f, .5f);
-            var color = new Color(1f, .82f, .38f, .95f);
+            var color = new Color(0.83f, 0.65f, 0.34f, .95f);
             CreateHighlightStrip(rootRect, "Top", new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -4), Vector2.zero, color);
             CreateHighlightStrip(rootRect, "Bottom", new Vector2(0, 0), new Vector2(1, 0), Vector2.zero, new Vector2(0, 4), color);
             CreateHighlightStrip(rootRect, "Left", new Vector2(0, 0), new Vector2(0, 1), Vector2.zero, new Vector2(4, 0), color);
@@ -1213,11 +1216,11 @@ namespace NizamEQanoon.Unity
             // Remove ephemeral controls synchronously so stale actions cannot remain clickable.
             while (trialActions.childCount > 0) DestroyImmediate(trialActions.GetChild(0).gameObject);
             trialActionButtons.Clear(); actionPage = 0; actionRows = 0;
-            var titleObject = new GameObject("Title", typeof(TextMeshProUGUI)); titleObject.transform.SetParent(trialActions, false); var title = titleObject.GetComponent<TextMeshProUGUI>(); title.font = DefaultFont(); title.fontSize = 13; title.color = new Color(.86f, .70f, .35f); title.alignment = Map(TextAnchor.MiddleLeft); title.text = "COURT ACTIONS"; var titleRect = title.rectTransform; titleRect.anchorMin = new Vector2(0, 1); titleRect.anchorMax = new Vector2(1, 1); titleRect.offsetMin = new Vector2(12, -34); titleRect.offsetMax = new Vector2(-12, -8);
+            var titleObject = new GameObject("Title", typeof(TextMeshProUGUI)); titleObject.transform.SetParent(trialActions, false); var title = titleObject.GetComponent<TextMeshProUGUI>(); title.font = DefaultFont(); title.fontSize = 13; title.color = new Color(0.83f, 0.65f, 0.34f); title.alignment = Map(TextAnchor.MiddleLeft); title.text = "COURT ACTIONS"; var titleRect = title.rectTransform; titleRect.anchorMin = new Vector2(0, 1); titleRect.anchorMax = new Vector2(1, 1); titleRect.offsetMin = new Vector2(12, -34); titleRect.offsetMax = new Vector2(-12, -8);
             var y = -54f;
             foreach (var choice in actionChoices) { trialActionButtons.Add(CreateTrialButton(trialActions, choice, y)); y -= 38f; }
-            previousActions = CreateMenuButton(trialActions, "Previous", Vector2.zero, new Vector2(116, 36), new Color(.08f, .21f, .28f));
-            nextActions = CreateMenuButton(trialActions, "Next", Vector2.zero, new Vector2(116, 36), new Color(.08f, .21f, .28f));
+            previousActions = CreateMenuButton(trialActions, "Previous", Vector2.zero, new Vector2(116, 36), new Color(0.17f, 0.34f, 0.29f));
+            nextActions = CreateMenuButton(trialActions, "Next", Vector2.zero, new Vector2(116, 36), new Color(0.17f, 0.34f, 0.29f));
             foreach (var button in new[] { previousActions, nextActions })
             {
                 var rect = (RectTransform)button.transform; rect.anchorMin = rect.anchorMax = new Vector2(.5f, 0);
@@ -1322,9 +1325,9 @@ namespace NizamEQanoon.Unity
             input.interactable = playerTurn;
             submit.interactable = !complete && (playerTurn || simulation.CanRetry);
             inputBackground.color = playerTurn ? new Color(.94f, .91f, .82f, .98f) : new Color(.19f, .22f, .25f, .88f);
-            inputPlaceholder.color = playerTurn ? new Color(.3f, .3f, .3f, 1f) : new Color(.72f, .76f, .80f, 1f);
+            inputPlaceholder.color = playerTurn ? new Color(.3f, .3f, .3f, 1f) : new Color(0.82f, 0.86f, 0.83f, 1f);
             inputPlaceholder.text = complete ? "Hearing complete. Open Case File to review your performance." : playerTurn ? "Type your response here, or use Speak." : "Open Court Actions to choose your next step.";
-            submitBackground.color = submit.interactable ? new Color(.68f, .48f, .15f, .98f) : new Color(.16f, .19f, .22f, .8f);
+            submitBackground.color = submit.interactable ? new Color(0.72f, 0.53f, 0.24f, .98f) : new Color(.16f, .19f, .22f, .8f);
             if (voiceController != null) { voice.interactable = !complete && (voiceController.IsRecording || (playerTurn && voiceController.IsPlayerTurn && voiceController.IsSpeechRecognitionConfigured)); voiceLabel.text = voiceController.IsRecording ? "Stop & transcribe" : "Speak"; }
             voiceBackground.color = voice.interactable ? new Color(.08f, .32f, .38f, .98f) : new Color(.12f, .16f, .19f, .8f);
             if (complete) { input.interactable = voice.interactable = false; submit.interactable = simulation.CanRetry; turnBanner.text = "HEARING COMPLETE"; status.text = simulation.CanRetry ? "Feedback unavailable. Press Retry; your closing will not be repeated." : "Review your performance in Case File, or return to the case menu."; return; }
@@ -1353,10 +1356,10 @@ namespace NizamEQanoon.Unity
             card.anchoredPosition = new Vector2(40f, 0f); card.sizeDelta = new Vector2(500f, 112f);
             card.anchorMin = card.anchorMax = new Vector2(0f, .125f); // sits just above the bottom letterbox bar
             var cardImage = openingCaption.GetComponent<Image>(); cardImage.color = new Color(.03f, .035f, .045f, .72f); cardImage.raycastTarget = false;
-            var rule = new GameObject("Gold Rule", typeof(Image)).GetComponent<Image>(); rule.transform.SetParent(openingCaption.transform, false); rule.color = new Color(.86f, .70f, .35f); rule.raycastTarget = false;
+            var rule = new GameObject("Gold Rule", typeof(Image)).GetComponent<Image>(); rule.transform.SetParent(openingCaption.transform, false); rule.color = new Color(0.83f, 0.65f, 0.34f); rule.raycastTarget = false;
             var ruleRect = rule.rectTransform; ruleRect.anchorMin = Vector2.zero; ruleRect.anchorMax = new Vector2(0f, 1f); ruleRect.sizeDelta = new Vector2(4f, 0f); ruleRect.anchoredPosition = new Vector2(2f, 0f);
             captionHeading = CreateTextAt(openingCaption.transform, "Caption Heading", new Vector2(0f, .5f), Vector2.one, new Vector2(20f, -2f), new Vector2(-14f, -6f), TextAnchor.LowerLeft, DefaultFont(), 20);
-            captionHeading.color = new Color(.92f, .78f, .45f); captionHeading.fontStyle = FontStyles.Bold; captionHeading.raycastTarget = false;
+            captionHeading.color = new Color(0.83f, 0.65f, 0.34f); captionHeading.fontStyle = FontStyles.Bold; captionHeading.raycastTarget = false;
             captionDetail = CreateTextAt(openingCaption.transform, "Caption Detail", Vector2.zero, new Vector2(1f, .5f), new Vector2(20f, 6f), new Vector2(-14f, -4f), TextAnchor.UpperLeft, DefaultFont(), 13);
             captionDetail.color = new Color(.90f, .88f, .82f); captionDetail.raycastTarget = false;
             openingCaption.SetActive(false);
@@ -1394,8 +1397,8 @@ namespace NizamEQanoon.Unity
             scroll = viewport.GetComponent<ScrollRect>(); scroll.viewport = viewportRect; scroll.content = contentRect; scroll.horizontal = false; scroll.vertical = true; scroll.movementType = ScrollRect.MovementType.Clamped;
             var bar = new GameObject("Scrollbar", typeof(Image), typeof(Scrollbar)); bar.transform.SetParent(viewport.transform, false);
             var barRect = bar.GetComponent<RectTransform>(); barRect.anchorMin = new Vector2(1, 0); barRect.anchorMax = Vector2.one; barRect.offsetMin = new Vector2(-12, 0); barRect.offsetMax = Vector2.zero;
-            bar.GetComponent<Image>().color = new Color(.07f, .12f, .17f);
-            var handle = new GameObject("Handle", typeof(Image)).GetComponent<Image>(); handle.transform.SetParent(bar.transform, false); handle.color = new Color(.48f, .57f, .62f); handle.rectTransform.offsetMin = handle.rectTransform.offsetMax = Vector2.zero;
+            bar.GetComponent<Image>().color = new Color(0.07f, 0.10f, 0.09f);
+            var handle = new GameObject("Handle", typeof(Image)).GetComponent<Image>(); handle.transform.SetParent(bar.transform, false); handle.color = new Color(0.55f, 0.62f, 0.57f); handle.rectTransform.offsetMin = handle.rectTransform.offsetMax = Vector2.zero;
             var scrollbar = bar.GetComponent<Scrollbar>(); scrollbar.handleRect = handle.rectTransform; scrollbar.targetGraphic = handle; scrollbar.direction = Scrollbar.Direction.BottomToTop;
             scroll.verticalScrollbar = scrollbar; scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
             return content;
@@ -1408,12 +1411,12 @@ namespace NizamEQanoon.Unity
         {
             var root = new GameObject("Student Input", typeof(Image), typeof(TMP_InputField)); root.transform.SetParent(parent, false); var rect = root.GetComponent<RectTransform>(); rect.anchorMin = new Vector2(0, 0); rect.anchorMax = new Vector2(1, 0); rect.offsetMin = new Vector2(34, 22); rect.offsetMax = new Vector2(-238, 76); inputBackground = root.GetComponent<Image>(); inputBackground.color = new Color(.91f, .89f, .82f, .95f); ApplyButtonChrome(inputBackground);
             var text = CreateText(root.transform, "Text", new Vector2(12, 4), new Vector2(-12, -4), TextAnchor.MiddleLeft, font, 17); text.color = Color.black;
-            var placeholder = CreateText(root.transform, "Placeholder", new Vector2(12, 4), new Vector2(-12, -4), TextAnchor.MiddleLeft, font, 17); placeholder.text = "Type your response, or use Speak when YOUR TURN appears."; placeholder.color = new Color(.3f, .3f, .3f, .8f); inputPlaceholder = placeholder;
+            var placeholder = CreateText(root.transform, "Placeholder", new Vector2(12, 4), new Vector2(-12, -4), TextAnchor.MiddleLeft, font, 17); placeholder.text = "Type your response, or use Speak when YOUR TURN appears."; placeholder.color = new Color(.20f, .30f, .26f, .8f); inputPlaceholder = placeholder;
             var input = root.GetComponent<TMP_InputField>(); input.targetGraphic = root.GetComponent<Image>(); input.textComponent = text; input.placeholder = placeholder; input.lineType = TMP_InputField.LineType.MultiLineNewline; input.onValueChanged.AddListener(_ => DraftRevision++); return input;
         }
         private Button CreateButton(Transform parent, TMP_FontAsset font)
         {
-            var root = new GameObject("Submit", typeof(Image), typeof(Button)); root.transform.SetParent(parent, false); var rect = root.GetComponent<RectTransform>(); rect.anchorMin = new Vector2(1, 0); rect.anchorMax = new Vector2(1, 0); rect.offsetMin = new Vector2(-222, 20); rect.offsetMax = new Vector2(-118, 66); submitBackground = root.GetComponent<Image>(); submitBackground.color = new Color(.70f, .50f, .15f); ApplyButtonChrome(submitBackground); AddTopHighlight(submitBackground.transform);
+            var root = new GameObject("Submit", typeof(Image), typeof(Button)); root.transform.SetParent(parent, false); var rect = root.GetComponent<RectTransform>(); rect.anchorMin = new Vector2(1, 0); rect.anchorMax = new Vector2(1, 0); rect.offsetMin = new Vector2(-222, 20); rect.offsetMax = new Vector2(-118, 66); submitBackground = root.GetComponent<Image>(); submitBackground.color = new Color(0.72f, 0.53f, 0.24f); ApplyButtonChrome(submitBackground); AddTopHighlight(submitBackground.transform);
             submitLabel = CreateText(root.transform, "Label", new Vector2(24, 0), Vector2.zero, TextAnchor.MiddleCenter, font, 17); submitLabel.text = "Submit"; AddButtonIcon(root.transform, "check", CheckIcon, new Color(1f, 1f, 1f, .85f)); var button = root.GetComponent<Button>(); button.targetGraphic = root.GetComponent<Image>(); AddHoverPulse(button); return button;
         }
         private Button CreateVoiceButton(Transform parent, TMP_FontAsset font)
@@ -1425,9 +1428,9 @@ namespace NizamEQanoon.Unity
             var root = new GameObject(choice.Label, typeof(Image), typeof(Button)); root.transform.SetParent(parent, false);
             var rect = root.GetComponent<RectTransform>(); rect.anchorMin = rect.anchorMax = new Vector2(.5f, 1); rect.sizeDelta = new Vector2(214, 36); rect.anchoredPosition = new Vector2(0, y);
             var action = choice.Action == null ? string.Empty : choice.Action.type;
-            var background = root.GetComponent<Image>(); background.color = action == "ASK_QUESTION" ? new Color(.62f, .43f, .14f, .98f) : action == "END_EXAMINATION" ? new Color(.08f, .13f, .17f, .98f) : new Color(.08f, .28f, .35f, .98f); ApplyButtonChrome(background); AddTopHighlight(background.transform);
+            var background = root.GetComponent<Image>(); background.color = action == "ASK_QUESTION" ? new Color(0.54f, 0.38f, 0.09f, .98f) : action == "END_EXAMINATION" ? new Color(.08f, .13f, .17f, .98f) : new Color(.08f, .28f, .35f, .98f); ApplyButtonChrome(background); AddTopHighlight(background.transform);
             var label = CreateText(root.transform, "Label", new Vector2(10, 3), new Vector2(-10, -3), TextAnchor.MiddleCenter, DefaultFont(), 12); label.text = action == "ASK_QUESTION" ? "ASK QUESTION" : action == "OBJECTION_MENU" ? "RAISE OBJECTION" : action == "END_EXAMINATION" ? "CONCLUDE EXAMINATION" : choice.Label;
-            var button = root.GetComponent<Button>(); button.targetGraphic = background; var colors = button.colors; colors.highlightedColor = new Color(.86f, .68f, .30f); colors.pressedColor = new Color(.48f, .32f, .10f); colors.disabledColor = new Color(.12f, .15f, .17f, .65f); button.colors = colors; button.onClick.AddListener(() => SendTrialChoice(choice)); AddHoverPulse(button); return button;
+            var button = root.GetComponent<Button>(); button.targetGraphic = background; var colors = button.colors; colors.highlightedColor = new Color(0.83f, 0.65f, 0.34f); colors.pressedColor = new Color(.48f, .32f, .10f); colors.disabledColor = new Color(.12f, .15f, .17f, .65f); button.colors = colors; button.onClick.AddListener(() => SendTrialChoice(choice)); AddHoverPulse(button); return button;
         }
         private GameObject CreateEvidenceViewer()
         {
@@ -1435,7 +1438,7 @@ namespace NizamEQanoon.Unity
             var rect = root.GetComponent<RectTransform>(); rect.anchorMin = rect.anchorMax = new Vector2(.5f, .5f); rect.sizeDelta = new Vector2(620, 300); rect.anchoredPosition = Vector2.zero;
             var evidenceViewerImage = root.GetComponent<Image>(); ApplyElevatedChrome(evidenceViewerImage, ModalTone, .96f, true);
             evidenceText = CreateScrollableTextAt(root.transform, "Content", Vector2.zero, Vector2.one, new Vector2(28, 52), new Vector2(-28, -28), TextAnchor.UpperLeft, DefaultFont(), 18, out evidenceScroll);
-            var close = new GameObject("Close", typeof(Image), typeof(Button)); close.transform.SetParent(root.transform, false); var closeRect = close.GetComponent<RectTransform>(); closeRect.anchorMin = closeRect.anchorMax = new Vector2(1, 1); closeRect.sizeDelta = new Vector2(100, 34); closeRect.anchoredPosition = new Vector2(-64, -24); var evidenceCloseImage = close.GetComponent<Image>(); evidenceCloseImage.color = new Color(.76f, .58f, .18f); ApplyButtonChrome(evidenceCloseImage);
+            var close = new GameObject("Close", typeof(Image), typeof(Button)); close.transform.SetParent(root.transform, false); var closeRect = close.GetComponent<RectTransform>(); closeRect.anchorMin = closeRect.anchorMax = new Vector2(1, 1); closeRect.sizeDelta = new Vector2(100, 34); closeRect.anchoredPosition = new Vector2(-64, -24); var evidenceCloseImage = close.GetComponent<Image>(); evidenceCloseImage.color = new Color(0.72f, 0.53f, 0.24f); ApplyButtonChrome(evidenceCloseImage);
             var label = CreateText(close.transform, "Label", Vector2.zero, Vector2.zero, TextAnchor.MiddleCenter, DefaultFont(), 14); label.text = "Close"; var button = close.GetComponent<Button>(); button.targetGraphic = close.GetComponent<Image>(); button.onClick.AddListener(() => root.SetActive(false)); AddHoverPulse(button);
             root.SetActive(false); return root;
         }
@@ -1450,8 +1453,8 @@ namespace NizamEQanoon.Unity
             var root = new GameObject(label, typeof(Image), typeof(Button)); root.transform.SetParent(uiRoot, false);
             var rect = root.GetComponent<RectTransform>(); rect.anchorMin = rect.anchorMax = new Vector2(1, 1); rect.sizeDelta = new Vector2(188, 34); rect.anchoredPosition = position;
             var utilityImage = root.GetComponent<Image>(); utilityImage.color = new Color(.08f, .16f, .21f, .95f); ApplyButtonChrome(utilityImage); AddTopHighlight(utilityImage.transform);
-            var text = CreateText(root.transform, "Label", new Vector2(22, 0), Vector2.zero, TextAnchor.MiddleCenter, DefaultFont(), 12); text.text = label; text.color = new Color(.86f, .90f, .92f);
-            var iconColor = new Color(.86f, .90f, .92f, .85f);
+            var text = CreateText(root.transform, "Label", new Vector2(22, 0), Vector2.zero, TextAnchor.MiddleCenter, DefaultFont(), 12); text.text = label; text.color = new Color(0.93f, 0.91f, 0.86f);
+            var iconColor = new Color(0.93f, 0.91f, 0.86f, .85f);
             switch (label)
             {
                 case "Court Actions": AddButtonIcon(root.transform, "list", ListIcon, iconColor); break;
@@ -1475,11 +1478,11 @@ namespace NizamEQanoon.Unity
 
         private void CreateVolumeSlider(Transform parent, string name, float y, float value, UnityEngine.Events.UnityAction<float> changed)
         {
-            var root = new GameObject(name, typeof(Image), typeof(Slider)); root.transform.SetParent(parent, false); var rect = root.GetComponent<RectTransform>(); rect.anchorMin = rect.anchorMax = new Vector2(1, 1); rect.sizeDelta = new Vector2(156, 18); rect.anchoredPosition = new Vector2(-132, y); root.GetComponent<Image>().color = new Color(.1f, .1f, .1f, .8f);
+            var root = new GameObject(name, typeof(Image), typeof(Slider)); root.transform.SetParent(parent, false); var rect = root.GetComponent<RectTransform>(); rect.anchorMin = rect.anchorMax = new Vector2(1, 1); rect.sizeDelta = new Vector2(156, 18); rect.anchoredPosition = new Vector2(-132, y); root.GetComponent<Image>().color = new Color(.07f, .12f, .10f, .8f);
             var slider = root.GetComponent<Slider>(); slider.minValue = 0; slider.maxValue = 1; slider.value = value; slider.onValueChanged.AddListener(changed); slider.targetGraphic = root.GetComponent<Image>();
             var label = CreateTextAt(root.transform, "Label", Vector2.zero, new Vector2(0, 1), new Vector2(-116, 0), new Vector2(-8, 0), TextAnchor.MiddleRight, DefaultFont(), 12); label.text = name.Replace(" volume", ""); label.raycastTarget = false;
-            var fill = new GameObject("Fill", typeof(Image)).GetComponent<Image>(); fill.transform.SetParent(root.transform, false); fill.rectTransform.anchorMin = Vector2.zero; fill.rectTransform.anchorMax = new Vector2(value, 1); fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero; fill.color = new Color(.18f, .42f, .52f); slider.fillRect = fill.rectTransform;
-            var handle = new GameObject("Handle", typeof(Image)).GetComponent<Image>(); handle.transform.SetParent(root.transform, false); handle.color = new Color(.88f, .72f, .38f); handle.rectTransform.sizeDelta = new Vector2(10, 4); slider.handleRect = handle.rectTransform; slider.targetGraphic = handle;
+            var fill = new GameObject("Fill", typeof(Image)).GetComponent<Image>(); fill.transform.SetParent(root.transform, false); fill.rectTransform.anchorMin = Vector2.zero; fill.rectTransform.anchorMax = new Vector2(value, 1); fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero; fill.color = new Color(0.18f, 0.35f, 0.31f); slider.fillRect = fill.rectTransform;
+            var handle = new GameObject("Handle", typeof(Image)).GetComponent<Image>(); handle.transform.SetParent(root.transform, false); handle.color = new Color(0.83f, 0.65f, 0.34f); handle.rectTransform.sizeDelta = new Vector2(10, 4); slider.handleRect = handle.rectTransform; slider.targetGraphic = handle;
             var valueLabel = CreateTextAt(root.transform, "Value", new Vector2(1, 0), Vector2.one, new Vector2(10, 0), new Vector2(46, 0), TextAnchor.MiddleRight, DefaultFont(), 12); valueLabel.raycastTarget = false;
             Action<float> showValue = current => valueLabel.text = name == "Subtitle size" ? Mathf.RoundToInt(Mathf.Lerp(14, 24, current)).ToString() : name == "Interface scale" ? Mathf.RoundToInt(Mathf.Lerp(100, 125, current)) + "%" : Mathf.RoundToInt(current * 100) + "%";
             showValue(value); slider.onValueChanged.AddListener(current => showValue(current));
@@ -1489,7 +1492,7 @@ namespace NizamEQanoon.Unity
         {
             var root = new GameObject("Reduce Motion", typeof(Image), typeof(Button)); root.transform.SetParent(parent, false);
             var rect = root.GetComponent<RectTransform>(); rect.anchorMin = rect.anchorMax = new Vector2(1, 1); rect.sizeDelta = new Vector2(156, 22); rect.anchoredPosition = new Vector2(-132, y);
-            var image = root.GetComponent<Image>(); image.color = new Color(.1f, .1f, .1f, .8f); ApplyButtonChrome(image);
+            var image = root.GetComponent<Image>(); image.color = new Color(.07f, .12f, .10f, .8f); ApplyButtonChrome(image);
             var label = CreateTextAt(root.transform, "Label", Vector2.zero, new Vector2(0, 1), new Vector2(-116, 0), new Vector2(-8, 0), TextAnchor.MiddleRight, DefaultFont(), 12); label.text = "Reduce motion"; label.raycastTarget = false;
             var valueLabel = CreateTextAt(root.transform, "Value", new Vector2(1, 0), Vector2.one, new Vector2(10, 0), new Vector2(46, 0), TextAnchor.MiddleRight, DefaultFont(), 12); valueLabel.raycastTarget = false;
             Action<bool> showValue = enabled => valueLabel.text = enabled ? "ON" : "OFF";
@@ -1506,7 +1509,7 @@ namespace NizamEQanoon.Unity
             // resumed session already has its difficulty fixed server-side in TrialState.
             var root = new GameObject("Difficulty", typeof(Image), typeof(Button)); root.transform.SetParent(parent, false);
             var rect = root.GetComponent<RectTransform>(); rect.anchorMin = rect.anchorMax = new Vector2(1, 1); rect.sizeDelta = new Vector2(156, 22); rect.anchoredPosition = new Vector2(-132, y);
-            var image = root.GetComponent<Image>(); image.color = new Color(.1f, .1f, .1f, .8f); ApplyButtonChrome(image);
+            var image = root.GetComponent<Image>(); image.color = new Color(.07f, .12f, .10f, .8f); ApplyButtonChrome(image);
             var label = CreateTextAt(root.transform, "Label", Vector2.zero, new Vector2(0, 1), new Vector2(-116, 0), new Vector2(-8, 0), TextAnchor.MiddleRight, DefaultFont(), 12); label.text = "Difficulty (next hearing)"; label.raycastTarget = false;
             var valueLabel = CreateTextAt(root.transform, "Value", new Vector2(1, 0), Vector2.one, new Vector2(10, 0), new Vector2(46, 0), TextAnchor.MiddleRight, DefaultFont(), 12); valueLabel.raycastTarget = false;
             Action<string> showValue = current => valueLabel.text = current.ToUpperInvariant();

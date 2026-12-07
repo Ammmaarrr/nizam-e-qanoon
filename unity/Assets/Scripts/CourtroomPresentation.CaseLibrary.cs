@@ -40,24 +40,24 @@ namespace NizamEQanoon.Unity
             ApplyElevatedChrome(root.GetComponent<Image>(), ModalTone, 1f, true);
             var font = DefaultFont();
             var heading = CreateTextAt(root.transform, "Heading", new Vector2(0, 1), Vector2.one, new Vector2(32, -48), new Vector2(-32, -16), TextAnchor.MiddleLeft, font, 22);
-            heading.text = "PRACTICE CASES"; heading.color = new Color(.88f, .72f, .38f);
+            heading.text = "PRACTICE CASES"; heading.color = new Color(0.83f, 0.65f, 0.34f);
             caseChooserStatus = CreateTextAt(root.transform, "Status", new Vector2(0, 1), Vector2.one, new Vector2(32, -128), new Vector2(-32, -98), TextAnchor.UpperLeft, font, 13);
-            caseChooserStatus.color = new Color(.73f, .78f, .82f);
+            caseChooserStatus.color = new Color(0.82f, 0.86f, 0.83f);
             caseChooserRows.Clear();
             for (var index = 0; index < CaseChooserRows; index++)
             {
-                var row = CreateMenuButton(root.transform, $"Case {index + 1}", new Vector2(0, 128 - index * 50), new Vector2(680, 42), new Color(.08f, .21f, .28f));
+                var row = CreateMenuButton(root.transform, $"Case {index + 1}", new Vector2(0, 128 - index * 50), new Vector2(680, 42), new Color(0.17f, 0.34f, 0.29f));
                 row.gameObject.SetActive(false); caseChooserRows.Add(row);
             }
-            var build = CreateMenuButton(root.transform, "Build a New Case", new Vector2(-220, -240), new Vector2(240, 42), new Color(.62f, .43f, .14f));
+            var build = CreateMenuButton(root.transform, "Build a New Case", new Vector2(-220, -240), new Vector2(240, 42), new Color(0.54f, 0.38f, 0.09f));
             build.onClick.AddListener(() =>
             {
                 Application.OpenURL(simulation.Library.BuilderUrl);
                 caseChooserStatus.text = "The case builder opened in your browser. Create the case there, then press Refresh.";
             });
-            var refresh = CreateMenuButton(root.transform, "Refresh", new Vector2(40, -240), new Vector2(160, 42), new Color(.08f, .21f, .28f));
+            var refresh = CreateMenuButton(root.transform, "Refresh", new Vector2(40, -240), new Vector2(160, 42), new Color(0.17f, 0.34f, 0.29f));
             refresh.onClick.AddListener(() => StartCoroutine(LoadCaseChoices()));
-            var close = CreateMenuButton(root.transform, "Close", new Vector2(250, -240), new Vector2(160, 42), new Color(.08f, .21f, .28f));
+            var close = CreateMenuButton(root.transform, "Close", new Vector2(250, -240), new Vector2(160, 42), new Color(0.17f, 0.34f, 0.29f));
             close.onClick.AddListener(() => root.SetActive(false));
             return root;
         }
@@ -77,7 +77,7 @@ namespace NizamEQanoon.Unity
                 var listing = cases[index];
                 row.gameObject.SetActive(true);
                 row.GetComponentInChildren<TMP_Text>().text = CaseChoiceLabel(listing, current);
-                row.GetComponent<Image>().color = listing.case_id == current ? new Color(.55f, .36f, .10f) : new Color(.08f, .21f, .28f);
+                row.GetComponent<Image>().color = listing.case_id == current ? new Color(0.54f, 0.38f, 0.09f) : new Color(0.17f, 0.34f, 0.29f);
                 row.onClick.RemoveAllListeners();
                 var chosen = listing.case_id;
                 row.onClick.AddListener(() => ChooseCase(chosen));
