@@ -8588,3 +8588,14 @@ Area: Unity client · Status: proposed (on branch `ammar-integration`)
   practice case. It now appears in both modes. In trial practice, choosing a case opens it as an appeal hearing
   (practice cases are appeals), and the list no longer marks the built-in appeal as current there.
 - The chooser shows "Opening the case. This can take a minute..." while the scene reloads.
+
+
+### D-275 · 2026-12-08 · A hearing whose clock runs out before the first submission can be adjourned
+Area: Unity client · Status: proposed (on branch `ammar-integration`)
+- Each oral submission has a 300-second clock. If it ran out before the first submission, the service refused the turn
+  ("adjourn or begin a new practice hearing") but the client kept Adjourn disabled until a turn existed, so the hearing
+  was stuck. The service already allows adjourning with no turns; the client now does too.
+- Checked in the editor against the scripted service: Choose Case, Adjourn, Resume and a real submission (recorded in
+  the Case Diary with the State's answer and the bench question) all work.
+- Known and not changed here: the built-in benchmark practice cases are one-sentence packets (one record fact, one
+  "merits" issue), so their Case File is thin. Richer cases come from the case builder.

@@ -31,7 +31,7 @@ namespace NizamEQanoon.Unity
         public CaseDiaryData Diary { get; private set; }
         public bool UsesCaseDiary => diaryBackend != null;
         public event Action DiaryChanged;
-        public bool CanAdjourn => Diary != null && !busy && Diary.status == "in_hearing" && Diary.turns != null && Diary.turns.Length > 0;
+        public bool CanAdjourn => Diary != null && !busy && Diary.status == "in_hearing";  // also before the first submission: the clock can run out then, and adjourning is the way out
         public bool CanResume => Diary != null && !busy && Diary.status == "adjourned";
         public bool CanDeliverVerdict => Diary != null && !busy && Diary.status == "arguments_closed";
 
