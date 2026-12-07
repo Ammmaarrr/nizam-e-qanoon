@@ -231,8 +231,12 @@ namespace NizamEQanoon.Unity.Editor
             if (data != null && data.hide_ui)
                 foreach (var canvas in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
                     if (canvas.gameObject.activeInHierarchy) { hiddenUi.Add(canvas.gameObject); canvas.gameObject.SetActive(false); }
-            ScreenCapture.CaptureScreenshot(path);
-            PendingCaptures.Add(new PendingCapture { id = request.id, path = path, camera = camera.name, width = Screen.width, height = Screen.height, deadline = EditorApplication.timeSinceStartup + 8d, hiddenUi = hiddenUi });
+            // Optional: a supersize.txt next to the captures folder (e.g. "2") renders at that multiple of the Game view.
+            var superSize = 1;
+            var superSizeFile = Path.Combine(Root, "supersize.txt");
+            if (File.Exists(superSizeFile) && int.TryParse(File.ReadAllText(superSizeFile).Trim(), out var parsed)) superSize = Mathf.Clamp(parsed, 1, 4);
+            ScreenCapture.CaptureScreenshot(path, superSize);
+            PendingCaptures.Add(new PendingCapture { id = request.id, path = path, camera = camera.name, width = Screen.width * superSize, height = Screen.height * superSize, deadline = EditorApplication.timeSinceStartup + 8d, hiddenUi = hiddenUi });
         }
 
         private static void CompleteCaptures()

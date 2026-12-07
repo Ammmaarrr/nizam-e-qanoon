@@ -41,6 +41,7 @@ dependencies:
   # Keep the Android implementation on the project's Flutter 3.29 / Gradle 8.10 toolchain.
   # 6.3.18 introduced AGP 8.12.1; revisit together with an Android toolchain upgrade.
   url_launcher_android: 6.3.16
+  video_player: ^2.10.1
 
 dev_dependencies:
   flutter_test:
@@ -68,6 +69,9 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  assets:
+    - assets/images/nomosphere_courtroom_poster.jpg
+    - assets/video/nomosphere_courtroom_4k.mp4
   fonts:
     - family: Spectral
       fonts:

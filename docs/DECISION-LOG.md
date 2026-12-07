@@ -8557,3 +8557,15 @@ Area: app / Unity client · Status: proposed (on branch `ammar-integration`)
   The button opens it; when it is absent the text hearing opens as before.
 - The courtroom reaches the service through `adb reverse tcp:8100 tcp:8100`.
 - **Not done yet:** no Android build of the courtroom has been produced or run.
+
+### D-272 · 2026-12-08 · Nomosphere intro on the Discover page: a 4K moving view of the courtroom
+Area: app / Unity client · Status: proposed (on branch `ammar-integration`)
+- The tower illustration in the green card is replaced by a looping 3840×1442 video of the Nomosphere courtroom
+  (camera drifts across the bench and back, 30 fps, 5.9 MB, no sound). The **Continue to Nomosphere** button sits on the
+  video; it opens the courtroom app on Android and the in-app hearing elsewhere. The option is the user's to take.
+- "The foundations of our republic" is now its own green section below the intro.
+- The video comes from nine real Unity captures at 5660×2124 (the editor bridge gained an opt-in `supersize.txt` to
+  capture above the Game view size), joined with motion-interpolated frames. A still poster shows until it plays, and stays
+  if it cannot.
+- **Checked:** plays in Chrome via the built web app (video element 3840 wide, time advancing, frames differ).
+  **Not checked:** the Samsung A07 — the phone still has the older app, and 4K H.264 playback there is unknown.
