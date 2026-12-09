@@ -1,0 +1,74 @@
+{
+  "title": "Bilal Raza v. The State (circumstantial evidence)",
+  "court": "Lahore High Court",
+  "appellant": "Bilal Raza",
+  "respondent": "The State",
+  "summary": "Bilal Raza was convicted of the murder of his business partner Kashif Mehmood on circumstantial evidence: he was last seen leaving the shop with Kashif, his phone was switched off for three hours, and Kashif's body was found the next morning. No witness saw the assault. Bilal appeals the conviction. All facts are fictional.",
+  "facts": [
+    {"key": "last_seen", "text": "Shopkeeper Naeem Akhtar saw Bilal leave the cloth shop in Anarkali with Kashif at about 8:00 p.m. on 3 March 2026. He did not see where they went."},
+    {"key": "body_found", "text": "Kashif's body was found at 6:30 a.m. on 4 March 2026 in an empty plot about two kilometres from the shop. The post-mortem report puts death between 9:00 p.m. and midnight, caused by head injuries from a blunt object."},
+    {"key": "phone_off", "text": "Bilal's mobile phone was switched off from 8:10 p.m. until 11:05 p.m. When it came back on, it connected to a tower near Bilal's home, not near the plot."},
+    {"key": "explanation", "text": "Bilal told the police that he and Kashif parted at the Anarkali bus stop at about 8:20 p.m., and that his phone battery had run out. No one else saw them at the bus stop."},
+    {"key": "motive", "text": "Bilal and Kashif had argued in front of staff a week earlier about dividing the shop's profits. There is no record of threats."},
+    {"key": "recovery", "text": "No weapon was recovered. A shirt taken from Bilal's home had no visible blood and was not sent for forensic examination."},
+    {"key": "no_eyewitness", "text": "There is no eyewitness to the assault, no confession, and no forensic evidence connecting Bilal to the plot."}
+  ],
+  "trial_finding": "The Sessions Judge held that last seen evidence, the switched-off phone, the profit dispute, and Bilal's unproved explanation formed a complete chain, and convicted Bilal of murder.",
+  "grounds": [
+    "The last seen evidence is separated from the time of death by at least an hour and from the place of death by two kilometres, so it does not complete the chain.",
+    "The switched-off phone proves nothing about Bilal's location; when it came back on it was near his home, not the plot.",
+    "The trial court treated Bilal's failure to prove his bus stop account as proof of guilt, shifting the prosecution's burden onto him.",
+    "Motive from a profit dispute cannot replace a missing link in the chain."
+  ],
+  "state_position": "The State submits that last seen evidence, the unexplained switched-off phone and the motive together point only to Bilal. It accepts that no witness saw the assault and that it bears the burden of proving every link.",
+  "issues": [
+    {
+      "id": "chain",
+      "question": "Do the last seen evidence, the switched-off phone and motive form a complete chain that excludes every reasonable hypothesis consistent with innocence?",
+      "record_keys": ["last_seen", "body_found", "phone_off", "motive", "no_eyewitness"],
+      "evidentiary_limits": [
+        "The last seen evidence ends at about 8:00 p.m. at the shop; death occurred between 9:00 p.m. and midnight two kilometres away.",
+        "The phone record does not place Bilal at the plot at any time.",
+        "Motive gives context but cannot fill a missing link."
+      ],
+      "authority_ids": ["SC-NAVEED-2021"]
+    },
+    {
+      "id": "burden",
+      "question": "Could the trial court treat Bilal's failure to prove his bus stop explanation as evidence of guilt?",
+      "record_keys": ["explanation", "trial_finding"],
+      "evidentiary_limits": [
+        "Bilal's account is unproved but not shown to be false.",
+        "An unproved explanation does not by itself supply a missing prosecution link."
+      ],
+      "authority_ids": ["QSO-117-122", "SC-RAJA-KHURRAM-2020"]
+    },
+    {
+      "id": "reasonable_doubt",
+      "question": "Do the gaps in the record leave a reasonable doubt that must go to the appellant?",
+      "record_keys": ["last_seen", "phone_off", "recovery", "no_eyewitness"],
+      "evidentiary_limits": [
+        "There is no weapon, no forensic link and no eyewitness."
+      ],
+      "authority_ids": ["SC-ASIA-BIBI-2019"]
+    }
+  ],
+  "state_arguments": [
+    {
+      "issue_id": "chain",
+      "text": "The State submits that Bilal was the last person seen with Kashif, that his phone went silent for the very hours in which Kashif died, and that a recent profit dispute supplies motive. Taken together, these circumstances point to Bilal. The State accepts that every material link must be proved. [SC-NAVEED-2021]",
+      "when_to_use": "The appellant argues that the circumstantial chain is incomplete."
+    },
+    {
+      "issue_id": "burden",
+      "text": "The State does not ask the Court to shift its legal burden. It submits only that, once it has led evidence that Bilal left with Kashif, the parting at the bus stop was a fact within Bilal's own knowledge, and his failure to support that account may be weighed. [QSO-117-122] [SC-RAJA-KHURRAM-2020]",
+      "when_to_use": "The appellant argues that the trial court reversed the burden of proof."
+    },
+    {
+      "issue_id": "reasonable_doubt",
+      "text": "The State submits that a doubt must be reasonable, not fanciful, and that the absence of a weapon or an eyewitness does not by itself create one where the proved circumstances agree. [SC-ASIA-BIBI-2019]",
+      "when_to_use": "The appellant argues that the gaps in the record create a reasonable doubt."
+    }
+  ],
+  "authority_ids": ["SC-NAVEED-2021", "SC-ASIA-BIBI-2019"]
+}

@@ -42,6 +42,47 @@ namespace NizamEQanoon.Unity
             CreateWallClock(new Vector3(-7.45f, 3.3f, 7.93f));
             DeepenBenchWood();
             FinishFloorMapping();
+            CreateRearWall();
+        }
+
+        private static void CreateRearWall()
+        {
+            // The authored room has no rear wall, so any camera facing the public gallery looked out into a dark void.
+            // Close it: plaster to the ceiling over walnut wainscot, with a pair of panelled entrance doors on the aisle.
+            // Front face at z -14.35, between the side walls (x +/-10.95), floor to ceiling (10.2 m).
+            const float face = -14.35f, half = 10.95f, height = 10.25f, dado = 2.7f;
+            var root = new GameObject("Rear Wall").transform;
+            var plaster = Mat(new Color(.80f, .76f, .68f), .08f);
+            var body = WoodMat(new Color(.50f, .34f, .21f), .20f); var trim = WoodMat(new Color(.34f, .21f, .12f), .34f); var field = WoodMat(new Color(.60f, .42f, .26f), .18f);
+            var brass = Mat(new Color(.58f, .36f, .10f), .55f, .8f);
+            Box("Rear Wall Plaster", root, new Vector3(0f, height / 2f, face - .15f), new Vector3(half * 2f, height, .3f), plaster);
+            WoodBox("Rear Wainscot", root, new Vector3(0f, dado / 2f, face + .03f), new Vector3(half * 2f, dado, .06f), body);
+            WoodBox("Rear Dado Rail", root, new Vector3(0f, dado + .03f, face + .07f), new Vector3(half * 2f, .08f, .07f), trim);
+            WoodBox("Rear Skirting", root, new Vector3(0f, .09f, face + .07f), new Vector3(half * 2f, .18f, .05f), trim);
+            WoodBox("Rear Cornice", root, new Vector3(0f, height - .4f, face + .1f), new Vector3(half * 2f, .4f, .2f), trim);
+            for (var x = -9.9f; x <= 9.95f; x += 1.65f)
+                if (Mathf.Abs(x) > 2.2f) PanelFacingBench(root, new Vector3(x, 1.4f, face + .06f), new Vector2(1.35f, 1.9f), trim, field);
+            const float leaf = .78f, doorTop = 4.2f;
+            foreach (var side in new[] { -1f, 1f })
+            {
+                WoodBox("Rear Door Leaf", root, new Vector3(side * leaf / 2f, doorTop / 2f, face + .1f), new Vector3(leaf - .02f, doorTop, .08f), body);
+                PanelFacingBench(root, new Vector3(side * leaf / 2f, 3.05f, face + .14f), new Vector2(leaf - .22f, 1.7f), trim, field);
+                PanelFacingBench(root, new Vector3(side * leaf / 2f, 1.05f, face + .14f), new Vector2(leaf - .22f, 1.3f), trim, field);
+                Box("Rear Door Handle", root, new Vector3(side * .09f, 1.6f, face + .18f), new Vector3(.03f, .26f, .04f), brass);
+                WoodBox("Rear Door Architrave", root, new Vector3(side * (leaf + .09f), (doorTop + .2f) / 2f, face + .12f), new Vector3(.18f, doorTop + .2f, .1f), trim);
+            }
+            WoodBox("Rear Door Head", root, new Vector3(0f, doorTop + .2f, face + .12f), new Vector3(leaf * 2f + .36f, .22f, .12f), trim);
+        }
+
+        private static void PanelFacingBench(Transform root, Vector3 faceCenter, Vector2 size, Material moulding, Material field)
+        {
+            // RaisedPanel mouldings stand proud towards the gallery (-z); on the rear wall they face the bench (+z).
+            const float bead = .045f, proud = .022f;
+            WoodBox("Rear Panel Field", root, faceCenter + new Vector3(0, 0, .012f), new Vector3(size.x - bead * 2f, size.y - bead * 2f, .024f), field);
+            WoodBox("Rear Panel Moulding", root, faceCenter + new Vector3(0, size.y / 2f, proud / 2f), new Vector3(size.x, bead, proud), moulding);
+            WoodBox("Rear Panel Moulding", root, faceCenter + new Vector3(0, -size.y / 2f, proud / 2f), new Vector3(size.x, bead, proud), moulding);
+            WoodBox("Rear Panel Moulding", root, faceCenter + new Vector3(size.x / 2f, 0, proud / 2f), new Vector3(bead, size.y + bead, proud), moulding);
+            WoodBox("Rear Panel Moulding", root, faceCenter + new Vector3(-size.x / 2f, 0, proud / 2f), new Vector3(bead, size.y + bead, proud), moulding);
         }
 
         private static void FinishFloorMapping()

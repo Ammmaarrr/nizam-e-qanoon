@@ -1,0 +1,56 @@
+{
+  "title": "Usman Ghani v. The State (appellate relief)",
+  "court": "Lahore High Court",
+  "appellant": "Usman Ghani",
+  "respondent": "The State",
+  "summary": "Usman Ghani was convicted of murder after a fight at a wedding in Sheikhupura and sentenced to imprisonment for life. He does not dispute that he struck the deceased. He argues that the trial court ignored evidence of a sudden fight and asks the High Court for a lesser outcome. The appeal is about what the appellate court can lawfully order. All facts are fictional.",
+  "facts": [
+    {"key": "fight", "text": "At a wedding in Sheikhupura on 22 November 2025, an argument over seating turned into a fight between Usman and Tariq Mahmood. Several guests joined in."},
+    {"key": "blow", "text": "Usman struck Tariq once on the head with a wooden chair leg picked up during the fight. Tariq died in hospital two days later."},
+    {"key": "witnesses", "text": "Three guests gave evidence. All three said the fight started suddenly over seating, that Tariq pushed Usman first, and that Usman struck one blow and then stopped."},
+    {"key": "no_weapon_brought", "text": "There is no evidence that Usman brought a weapon to the wedding or had any earlier enmity with Tariq."},
+    {"key": "trial_reasoning", "text": "The trial judgment does not discuss the witnesses' evidence that the fight was sudden or that Tariq pushed first."},
+    {"key": "relief_sought", "text": "In his petition Usman asks the High Court to set aside the life sentence and instead caution him and release him on his undertaking, while leaving the trial court's findings in place."}
+  ],
+  "trial_finding": "The Sessions Judge held that Usman intentionally struck a fatal blow to the head, convicted him of murder and sentenced him to imprisonment for life.",
+  "grounds": [
+    "The trial court did not consider the undisputed evidence that the fight was sudden, that Tariq pushed first, and that Usman struck only once.",
+    "The finding of intentional murder is not supported once that evidence is considered.",
+    "The appellant asks for a caution and release on his undertaking."
+  ],
+  "state_position": "The State submits that a blow to the head with a chair leg shows an intention to cause death, and that the conviction and sentence should stand. It accepts that the trial judgment does not discuss the evidence of a sudden fight.",
+  "issues": [
+    {
+      "id": "sudden_fight",
+      "question": "Was the trial court's finding of intentional murder safe when it did not consider the evidence of a sudden fight?",
+      "record_keys": ["fight", "blow", "witnesses", "trial_reasoning"],
+      "evidentiary_limits": [
+        "All three witnesses describe a sudden fight in which Tariq pushed first.",
+        "The trial judgment does not discuss that evidence."
+      ],
+      "authority_ids": ["PPC-302"]
+    },
+    {
+      "id": "power_to_caution",
+      "question": "Does the appellate court have power to replace the sentence with a caution and release while leaving the findings untouched?",
+      "record_keys": ["relief_sought", "trial_finding"],
+      "evidentiary_limits": [
+        "The appellate court may make only the orders listed in its statutory appellate powers."
+      ],
+      "authority_ids": ["CRPC-423"]
+    }
+  ],
+  "state_arguments": [
+    {
+      "issue_id": "sudden_fight",
+      "text": "The State submits that striking a man on the head with a chair leg shows the intention required for murder, whatever started the fight. It accepts that the trial judgment does not discuss the evidence of a sudden fight. [PPC-302]",
+      "when_to_use": "The appellant argues that the evidence of a sudden fight was ignored."
+    },
+    {
+      "issue_id": "power_to_caution",
+      "text": "The State submits that the appellate court's powers are those listed in the statute, and that a caution and release while leaving the findings untouched is not among them. [CRPC-423]",
+      "when_to_use": "The appellant asks for a caution and release."
+    }
+  ],
+  "authority_ids": ["PPC-302"]
+}

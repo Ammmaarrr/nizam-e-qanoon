@@ -13,6 +13,7 @@ import binascii
 
 import yaml
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 
 from .config import Settings
@@ -179,6 +180,14 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
         version="1.0.0",
         lifespan=lifespan,
     )
+    # The Nizam app runs the hearing in a browser tab during development (Flutter web). Only pages served from this
+    # machine may call the service; the service itself still listens on 127.0.0.1 only.
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     application.include_router(create_voice_router(LocalVoiceService(settings), monitor))
     application.include_router(create_trial_router(TrialStore(settings.trial_runtime_dir, packet, client, monitor), monitor))
 
@@ -251,6 +260,9 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
                                  "Fictional teaching case; packet draft pending legal review.")
     library = CaseLibrary(settings.trial_runtime_dir / "user_cases", builtin_engine, load_catalogue(settings.authority_catalogue),
                           settings.decision_rules_dir, make_engine, DecisionRules.for_case)
+    # Fuller fictional practice cases committed with the repository, built through the case-builder validator.
+    for form_file in sorted((settings.authority_catalogue.parent / "practice_cases").glob("*.json")):
+        library.register_practice(form_file, settings.trial_runtime_dir / "practice_cases")
     # Fictional multi-track packets are real selectable diary cases too.  Their
     # one merits issue uses a deliberately generic educational outcome rule;
     # it is not presented as a statement of substantive law.

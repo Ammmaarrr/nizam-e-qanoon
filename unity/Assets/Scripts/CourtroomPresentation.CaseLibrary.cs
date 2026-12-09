@@ -69,6 +69,7 @@ namespace NizamEQanoon.Unity
             CaseListingData[] cases = null; string failure = null;
             yield return simulation.Library.ListCases(value => cases = value, value => failure = value);
             if (cases == null) { caseChooserStatus.text = "The case list could not be loaded: " + failure; yield break; }
+            cases = Array.FindAll(cases, item => item.case_type != "benchmark");  // one-fact evaluation stubs; the fuller practice cases replace them here
             var current = simulation.CaseId;
             for (var index = 0; index < caseChooserRows.Count; index++)
             {
@@ -92,7 +93,7 @@ namespace NizamEQanoon.Unity
         {
             var title = string.IsNullOrEmpty(listing.title) ? listing.case_id : listing.title;
             if (title.Length > 52) title = title.Substring(0, 51).TrimEnd() + "…";
-            var kind = listing.builtin ? "BUILT-IN APPEAL" : "YOUR PRACTICE CASE";
+            var kind = listing.builtin ? "BUILT-IN APPEAL" : listing.case_type == "practice" ? "PRACTICE CASE" : "YOUR PRACTICE CASE";
             return $"{title.ToUpperInvariant()}  ·  {kind}{(listing.case_id == currentCaseId ? "  ·  CURRENT" : string.Empty)}";
         }
 

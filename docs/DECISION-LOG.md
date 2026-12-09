@@ -8599,3 +8599,23 @@ Area: Unity client · Status: proposed (on branch `ammar-integration`)
   the Case Diary with the State's answer and the bench question) all work.
 - Known and not changed here: the built-in benchmark practice cases are one-sentence packets (one record fact, one
   "merits" issue), so their Case File is thin. Richer cases come from the case builder.
+
+### D-276 · 2026-12-09 · Four full practice cases replace the one-fact stubs in Choose Case; the courtroom gets a rear wall
+Area: courtroom service + Unity client · Status: proposed (on branch `ammar-integration`)
+- New `simulation/legal/practice_cases/*.json`: four fictional criminal appeals (Bilal Raza — circumstantial evidence;
+  Imran Ali — a witness's police statement; Farah Naz — burden of proof; Usman Ghani — appellate relief). Each has
+  6–7 record facts, the trial finding, grounds, the State's position, 2–3 issues and State arguments. They are built
+  through the same case-builder validation as user cases, cite only the approved authority catalogue, and are listed
+  as `practice` cases, labelled unreviewed and not legal advice. Legal text is not invented: authorities are catalogue IDs.
+- The service registers them at start-up (`CaseLibrary.register_practice`) and lists them right after the built-in
+  appeal. `tests/test_practice_cases.py` checks the facts/issues and runs each to a verdict.
+- The Unity chooser hides the `benchmark` one-fact evaluation stubs (they stay in `/cases`, unchanged, for the frozen
+  multi-case evaluation) and labels the new ones PRACTICE CASE.
+- Checked in the editor against the live Qwen3-14B backend: Bilal Raza's Case File shows its summary and issues, and
+  the bench's reply to a submission uses the case's own record (times, phone records).
+- The black void behind the gallery is replaced by a rear wall (plaster, walnut wainscot, panels, double doors); the
+  opening shot starts just inside it.
+- Also: localhost-only CORS on the service (Flutter web dev) and the app's default Nomosphere URL is
+  `http://127.0.0.1:8100` (works on a USB phone with `adb reverse tcp:8100 tcp:8100`).
+- Not done: the five non-criminal benchmark scenarios (contract, family, labour, constitutional, banking) need new case
+  types and approved authorities in the catalogue before they can be full cases.

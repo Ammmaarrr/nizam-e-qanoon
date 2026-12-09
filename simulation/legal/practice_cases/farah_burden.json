@@ -1,0 +1,73 @@
+{
+  "title": "Farah Naz v. The State (burden of proof)",
+  "court": "Lahore High Court",
+  "appellant": "Farah Naz",
+  "respondent": "The State",
+  "summary": "Farah Naz was convicted of poisoning her neighbour Rukhsana in Faisalabad. The prosecution relied on a neighbour who saw Farah carry food to Rukhsana's house, and on a chemist's receipt in Farah's name found in Rukhsana's kitchen. The trial court held that Farah had to explain how the receipt got there and convicted her because she did not. Farah appeals. All facts are fictional.",
+  "facts": [
+    {"key": "death", "text": "Rukhsana Begum died at home in Faisalabad on 9 January 2026. The chemical examiner found an insecticide in her stomach contents."},
+    {"key": "neighbour", "text": "Neighbour Zubaida saw Farah carry a covered dish into Rukhsana's house at about 1:00 p.m. that day. She did not see what was in the dish or whether Rukhsana ate it."},
+    {"key": "receipt", "text": "Police found a chemist's receipt in Rukhsana's kitchen bearing Farah's name, dated 6 January 2026, for 'insecticide spray, 1 bottle'. The chemist confirmed selling a garden insecticide spray to Farah."},
+    {"key": "household", "text": "Five other people lived in Rukhsana's house, and two other neighbours visited that day. No sample of the dish was taken or tested."},
+    {"key": "no_account", "text": "In her statement as an accused, Farah denied the charge but gave no account of how the receipt reached Rukhsana's kitchen."},
+    {"key": "relations", "text": "Farah and Rukhsana were on visiting terms. There is no evidence of a quarrel between them."},
+    {"key": "trial_reasoning", "text": "The trial judgment says that how the receipt reached the kitchen was 'especially within the knowledge of the accused' and that her silence 'completes the prosecution case'."}
+  ],
+  "trial_finding": "The Sessions Judge held that the neighbour's evidence and the receipt put Farah at the scene with the means, and that her failure to explain the receipt completed the prosecution case. Farah was convicted of murder.",
+  "grounds": [
+    "The trial court shifted the legal burden onto Farah by treating her silence about the receipt as completing the prosecution case.",
+    "Nobody saw what was in the dish or whether Rukhsana ate it, and the dish was never tested.",
+    "Buying a garden insecticide is lawful and does not show an intention to poison, and six other people had access to the kitchen.",
+    "There is no motive and no evidence of a quarrel."
+  ],
+  "state_position": "The State submits that the receipt and the neighbour's evidence are strong circumstances that called for an explanation from Farah. It accepts that it bears the burden of proving guilt beyond reasonable doubt.",
+  "issues": [
+    {
+      "id": "burden_shift",
+      "question": "Did the trial court wrongly shift the burden of proof onto Farah by relying on her failure to explain the receipt?",
+      "record_keys": ["no_account", "trial_reasoning", "receipt"],
+      "evidentiary_limits": [
+        "An evidential burden on the accused can arise only after the prosecution has led sufficient evidence.",
+        "Farah's silence cannot supply a link the prosecution has not proved."
+      ],
+      "authority_ids": ["QSO-117-122", "SC-RAJA-KHURRAM-2020"]
+    },
+    {
+      "id": "dish_link",
+      "question": "Does the record prove that the poison came from the dish Farah carried?",
+      "record_keys": ["neighbour", "household", "death"],
+      "evidentiary_limits": [
+        "No one saw the contents of the dish or Rukhsana eating it.",
+        "The dish was never tested and other people had access to the house."
+      ],
+      "authority_ids": ["SC-NAVEED-2021"]
+    },
+    {
+      "id": "reasonable_doubt",
+      "question": "Is there a reasonable doubt on the whole record that must go to the appellant?",
+      "record_keys": ["receipt", "household", "relations"],
+      "evidentiary_limits": [
+        "The insecticide was bought lawfully for a garden and there is no proven motive."
+      ],
+      "authority_ids": ["SC-ASIA-BIBI-2019"]
+    }
+  ],
+  "state_arguments": [
+    {
+      "issue_id": "burden_shift",
+      "text": "The State does not say the legal burden moved to Farah. It submits that once it proved the receipt in her name was found in the kitchen and that she brought food that day, how the receipt got there was a fact especially within her knowledge, so her silence may be weighed. [QSO-117-122] [SC-RAJA-KHURRAM-2020]",
+      "when_to_use": "The appellant argues that the trial court shifted the burden of proof."
+    },
+    {
+      "issue_id": "dish_link",
+      "text": "The State submits that Farah carried food into the house on the day of death, and that a receipt for insecticide in her name was in the kitchen. It accepts the dish was not tested and that every link must be proved. [SC-NAVEED-2021]",
+      "when_to_use": "The appellant argues that the poison is not linked to the dish."
+    },
+    {
+      "issue_id": "reasonable_doubt",
+      "text": "The State submits that a doubt must arise from the evidence, and that the bare possibility that someone else poisoned Rukhsana is not enough. [SC-ASIA-BIBI-2019]",
+      "when_to_use": "The appellant argues that there is a reasonable doubt."
+    }
+  ],
+  "authority_ids": ["SC-NAVEED-2021", "SC-ASIA-BIBI-2019"]
+}

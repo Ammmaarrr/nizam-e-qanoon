@@ -78,7 +78,7 @@ namespace NizamEQanoon.Unity
             presentation.SetOpeningOverlay(1f, string.Empty);
             if (cinematic) { presentation.SetCinematic(true); presentation.SetOpeningLetterbox(1f); }
             if (judge != null) judge.transform.position = Offstage; // the presiding chair is empty until the bench is announced
-            if (cinematic) cameraController.HardLock(new Vector3(0f, 5.0f, -14.5f), new Vector3(0f, 3.0f, 5f));
+            if (cinematic) cameraController.HardLock(new Vector3(0f, 5.0f, -13.6f), new Vector3(0f, 3.0f, 5f));
             dispatcher.BeginAdvocateTurn(); // counsel to the rostrum side; the camera cut is held by the cinematic lock
 
             // 1. Establishing shot: the courtroom settles while the camera travels up the aisle towards the bench.
@@ -88,7 +88,7 @@ namespace NizamEQanoon.Unity
             {
                 StartCoroutine(Fade(1f, 0f, 1.2f, string.Empty));
                 presentation.SetOpeningCaption(CourtCaption, caseCaption);
-                yield return Dolly(new Vector3(0f, 5.0f, -14.5f), new Vector3(0f, 3.0f, 5f), new Vector3(0f, 3.9f, -9.8f), new Vector3(0f, 2.5f, 4.5f), 7f);
+                yield return Dolly(new Vector3(0f, 5.0f, -13.6f), new Vector3(0f, 3.0f, 5f), new Vector3(0f, 3.9f, -9.8f), new Vector3(0f, 2.5f, 4.5f), 7f);
             }
             else yield return Fade(1f, 0f, .6f, string.Empty);
             var stagingDeadline = Time.realtimeSinceStartup + 6f;

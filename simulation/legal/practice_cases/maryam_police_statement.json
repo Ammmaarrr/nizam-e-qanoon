@@ -1,0 +1,74 @@
+{
+  "title": "Imran Ali v. The State (witness Maryam's police statement)",
+  "court": "Lahore High Court",
+  "appellant": "Imran Ali",
+  "respondent": "The State",
+  "summary": "Imran Ali was convicted of murdering Shahid Iqbal outside a tea stall in Gujranwala. The only eyewitness, Maryam Bibi, identified Imran in court. Her earlier police statement named a man in a grey shawl and gave no name. The trial court used that police statement as if it were evidence supporting her. Imran appeals. All facts are fictional.",
+  "facts": [
+    {"key": "incident", "text": "Shahid Iqbal was shot outside a tea stall in Gujranwala at about 9:40 p.m. on 18 February 2026 and died on the way to hospital."},
+    {"key": "police_statement", "text": "Two days later Maryam Bibi gave a police statement recorded by the investigating officer. It describes a tall man in a grey shawl who fired once and ran towards the main road. It does not name anyone. She did not sign it."},
+    {"key": "court_identification", "text": "At trial Maryam identified Imran in the dock as the man who fired. No test identification parade was held. Imran was arrested eleven days after the shooting and was shown to the press at the police station."},
+    {"key": "not_confronted", "text": "Maryam was not shown her police statement during her evidence, and defence counsel did not put the shawl description to her."},
+    {"key": "lighting", "text": "The tea stall had one bulb. The investigating officer's site plan does not record any street lighting at the spot where the shooter stood."},
+    {"key": "recovery", "text": "A pistol was recovered from a drain near Imran's house on his pointing out. The forensic report says the cartridge found at the scene was not fired from that pistol."},
+    {"key": "use_of_statement", "text": "The trial judgment says Maryam's evidence is 'fully corroborated by her statement to police recorded promptly after the occurrence'."}
+  ],
+  "trial_finding": "The Sessions Judge found Maryam a truthful witness whose dock identification was corroborated by her police statement and by the pistol recovery, and convicted Imran of murder.",
+  "grounds": [
+    "The trial court used Maryam's police statement to corroborate her, which the law on police statements does not allow.",
+    "A first identification in the dock, eleven days after arrest and after Imran was shown publicly, without a test identification parade, is unsafe.",
+    "The pistol recovery does not connect Imran to the shooting, because the forensic report says the scene cartridge was not fired from it.",
+    "Without the police statement and the recovery, the conviction rests on a single unsafe identification."
+  ],
+  "state_position": "The State submits that Maryam is an independent witness with no enmity towards Imran and that her identification in court is direct evidence. It accepts that the pistol does not match the scene cartridge and does not rely on it.",
+  "issues": [
+    {
+      "id": "police_statement_use",
+      "question": "Could the trial court use Maryam's police statement to corroborate her evidence?",
+      "record_keys": ["police_statement", "not_confronted", "use_of_statement"],
+      "evidentiary_limits": [
+        "The police statement is unsigned and was never put to Maryam at trial.",
+        "The statement does not name Imran."
+      ],
+      "authority_ids": ["CRPC-161-162", "SC-NAVEED-2021"]
+    },
+    {
+      "id": "identification",
+      "question": "Is Maryam's first identification of Imran in the dock safe enough to support the conviction?",
+      "record_keys": ["court_identification", "lighting", "police_statement"],
+      "evidentiary_limits": [
+        "No test identification parade was held.",
+        "Imran was shown publicly before trial.",
+        "The site plan records only one bulb at the tea stall."
+      ],
+      "authority_ids": ["SC-NAVEED-2021"]
+    },
+    {
+      "id": "recovery",
+      "question": "Does the pistol recovery connect Imran to the shooting?",
+      "record_keys": ["recovery"],
+      "evidentiary_limits": [
+        "The forensic report says the scene cartridge was not fired from the recovered pistol."
+      ],
+      "authority_ids": ["SC-NAVEED-2021"]
+    }
+  ],
+  "state_arguments": [
+    {
+      "issue_id": "police_statement_use",
+      "text": "The State accepts that a police statement cannot be used as substantive evidence or to corroborate the witness who made it. It submits that the trial court's remark is surplus, and that Maryam's evidence in court stands on its own. [CRPC-161-162]",
+      "when_to_use": "The appellant argues that the trial court wrongly relied on the police statement."
+    },
+    {
+      "issue_id": "identification",
+      "text": "The State submits that Maryam had no enmity towards Imran, stood a few feet from the shooter under the tea stall bulb, and identified him without hesitation. It accepts that no identification parade was held and that this goes to weight. [SC-NAVEED-2021]",
+      "when_to_use": "The appellant argues that the dock identification is unsafe."
+    },
+    {
+      "issue_id": "recovery",
+      "text": "The State does not rely on the pistol recovery, because the forensic report does not match the scene cartridge to it. [SC-NAVEED-2021]",
+      "when_to_use": "The appellant argues about the pistol recovery."
+    }
+  ],
+  "authority_ids": ["CRPC-161-162", "SC-NAVEED-2021"]
+}

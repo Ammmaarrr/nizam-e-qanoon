@@ -31,6 +31,7 @@ from pydantic import BaseModel, Field, create_model, field_validator
 from .packet import CasePacket, PacketError
 
 UNREVIEWED = "Unreviewed practice case built by the user: practice only, not legal advice or a prediction of any real outcome."
+PRACTICE_STATUS = "Fictional practice case written for Nomosphere; unreviewed: practice only, not legal advice."
 # Government hosts whose pages may be cited (subdomains included). Anything else is refused.
 OFFICIAL_HOSTS = ("pakistancode.gov.pk", "supremecourt.gov.pk", "lhc.gov.pk", "ihc.gov.pk", "sindhhighcourt.gov.pk",
                   "peshawarhighcourt.gov.pk", "bhc.gov.pk", "federalshariatcourt.gov.pk", "punjablaws.gov.pk",
@@ -351,6 +352,7 @@ class CaseLibrary:
         self.builtin = builtin; self.catalogue = catalogue; self.rules_dir = rules_dir; self.make_engine = make_engine; self.load_rules = load_rules
         self.engines: dict[str, CaseEngine] = {builtin.case_id: builtin}
         self.benchmarks: dict[str, CaseListing] = {}
+        self.practice: dict[str, CaseListing] = {}
 
     def register_benchmark(self, folder: Path, title: str, rules: object, review_status: str) -> None:
         """Register a fictional benchmark packet as a selectable diary case; never treat it as a user case."""
@@ -360,6 +362,21 @@ class CaseLibrary:
         self.engines[packet.case_id] = engine
         self.benchmarks[packet.case_id] = CaseListing(case_id=packet.case_id, title=title, builtin=False,
                                                        case_type="benchmark", review_status=review_status)
+
+    def register_practice(self, form_file: Path, directory: Path) -> None:
+        """Build a fictional practice case committed with the repository (simulation/legal/practice_cases) through the same
+        validator as the case builder, and list it after the built-in appeal. Unreviewed, like every user-built case."""
+        case_id = "practice_" + form_file.stem
+        form = CaseForm.model_validate_json(form_file.read_text(encoding="utf-8"))
+        files, material = build_packet_files(form, self.catalogue, case_id)
+        folder = directory / case_id; folder.mkdir(parents=True, exist_ok=True)
+        for name, text in files.items(): (folder / name).write_text(text, encoding="utf-8")
+        meta = CaseMeta(case_id=case_id, title=form.title, case_type=form.case_type, rules_id=CASE_TYPES[form.case_type]["rules"],
+                        material_issues=material, review_status=PRACTICE_STATUS, created_at=_now(), form=form,
+                        practice_warnings=practice_warnings(form))
+        (folder / "case.json").write_text(meta.model_dump_json(indent=1), encoding="utf-8")
+        self.engines[case_id] = self._engine_from(folder)
+        self.practice[case_id] = CaseListing(case_id=case_id, title=form.title, builtin=False, case_type="practice", review_status=PRACTICE_STATUS)
 
     def _folder(self, case_id: str) -> Path:
         if not re.fullmatch(r"user_[0-9a-f]{12}", case_id): raise CaseNotFound(case_id)
@@ -389,7 +406,7 @@ class CaseLibrary:
             except ValueError: continue
             user.append(CaseListing(case_id=meta.case_id, title=meta.title, builtin=False, case_type=meta.case_type, review_status=meta.review_status,
                                     created_at=meta.created_at))
-        return listings + [self.benchmarks[key] for key in sorted(self.benchmarks)] + sorted(user, key=lambda item: item.created_at or "", reverse=True)
+        return listings + list(self.practice.values()) + [self.benchmarks[key] for key in sorted(self.benchmarks)] + sorted(user, key=lambda item: item.created_at or "", reverse=True)
 
     def create(self, form: CaseForm) -> CaseMeta:
         case_id = f"user_{uuid4().hex[:12]}"

@@ -2,8 +2,9 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 /// Nomosphere runs as its own service (simulation/service); this app only talks to it over HTTP.
-/// The default reaches the host machine from an Android emulator.
-const nomosphereBaseUrl = String.fromEnvironment('NOMOSPHERE_BASE_URL', defaultValue: 'http://10.0.2.2:8100');
+/// The default is this machine's own port 8100: right for Chrome and desktop, and for a phone or emulator once
+/// `adb reverse tcp:8100 tcp:8100` is set (tools/nomosphere.py does that). Override with --dart-define=NOMOSPHERE_BASE_URL=...
+const nomosphereBaseUrl = String.fromEnvironment('NOMOSPHERE_BASE_URL', defaultValue: 'http://127.0.0.1:8100');
 
 class NomosphereFailure implements Exception {
   final String message;
