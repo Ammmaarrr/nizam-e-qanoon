@@ -8619,3 +8619,10 @@ Area: courtroom service + Unity client · Status: proposed (on branch `ammar-int
   `http://127.0.0.1:8100` (works on a USB phone with `adb reverse tcp:8100 tcp:8100`).
 - Not done: the five non-criminal benchmark scenarios (contract, family, labour, constitutional, banking) need new case
   types and approved authorities in the catalogue before they can be full cases.
+
+### D-277 · 2026-12-09 · Counsel who run out of time on the walk in are put on their marks
+Area: Unity client · Status: proposed (on branch `ammar-integration`)
+- At the start of a hearing the cast walk from the hall entrance (z -6.7) to their places, with a 12-second limit. On
+  the Samsung A07 the walk ran out of time and both advocates were left standing in the gallery aisle.
+- Now any actor not on its mark when the limit passes is placed there, facing the bench, in its arrival pose. Marks
+  with an explicit facing or exact placement are still settled as before.

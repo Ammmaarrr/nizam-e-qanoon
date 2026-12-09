@@ -24,7 +24,18 @@ namespace NizamEQanoon.Unity
             var deadline = Time.realtimeSinceStartup + 12f;
             while (actors.Exists(actor => actor != null && actor.IsMoving) && Time.realtimeSinceStartup < deadline) yield return null;
             for (var index = 0; index < actors.Count; index++)
-                if (actors[index] != null && actors[index].IsMoving && !actors[index].CompleteIfAt(destinations[index], arrivals[index])) actors[index].CancelMovement();
+            {
+                var actor = actors[index];
+                if (actor == null || (actor.IsMoving && actor.CompleteIfAt(destinations[index], arrivals[index]))) continue;
+                var offMark = new Vector2(actor.transform.position.x - destinations[index].x, actor.transform.position.z - destinations[index].z).sqrMagnitude > .09f;
+                if (actor.IsMoving) actor.CancelMovement();
+                if (!offMark) continue;
+                // On a slow device (the phone) the walk can run out of time, or never start, and counsel were left
+                // standing in the gallery aisle. Put the actor on its mark, facing the bench unless a facing is set below.
+                actor.PlaceAt(destinations[index]);
+                actor.FaceTowards(destinations[index] + Vector3.forward * 5f);
+                actor.Play(arrivals[index]);
+            }
             for (var index = 0; index < actors.Count; index++)
                 if (actors[index] != null && (facings[index].HasValue || exactPlacements[index]))
                 {
