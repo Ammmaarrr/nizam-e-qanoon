@@ -59,7 +59,8 @@ def propose(req: GenerationRequest, provider: LLMProvider, model_snapshot: str |
             # D-395 (owner): failing judgment claims are withheld when they are the reply's only T0 errors (an answer
             # only; a judgment summary is all judgment claims). What is left must cross T0 untouched, or the whole
             # reply fails as before, with the same first error
-            kept = t0.withhold(d, p, errs) if req.task == "legal_answer" else None
+            # D-423: a claim stated twice, when that is the only error, loses its second copy
+            kept = (t0.drop_repeats(d, errs) or t0.withhold(d, p, errs)) if req.task == "legal_answer" else None
             if kept is None or t0.all_errors(kept[0], p):
                 forb = [m for _, code, m in errs if code == "FORBIDDEN_CONTENT"]
                 if forb:

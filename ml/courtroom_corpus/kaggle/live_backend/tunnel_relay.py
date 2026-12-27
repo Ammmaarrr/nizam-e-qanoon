@@ -60,6 +60,7 @@ class Edge:
 
 RESEND_S = 90.0
 RESEND_PAUSE_S = 3.0
+HANDSHAKE_PAUSE_S = 0.5      # D-423: a connection that never opened; nothing was sent, so nothing can be running
 
 
 def send(edge, timeout: float, resend_s: float, method: str, path: str, body, headers, started: float,
@@ -72,7 +73,10 @@ def send(edge, timeout: float, resend_s: float, method: str, path: str, body, he
     behind the tunnel answers the same request the same way (the encoder, the reranker, the writer at temperature 0),
     so this is a transport resend, never a repair prompt (docs/05 §7: no second attempt with a changed request). A
     timeout while connecting (the TLS handshake with the edge, seen live 16 Dec) is resent: nothing was sent yet. A
-    timeout after the request went out is not: it may still be running, and the caller's own limit governs it."""
+    timeout after the request went out is not: it may still be running, and the caller's own limit governs it.
+
+    D-423: a connection that never opened is tried again after HANDSHAKE_PAUSE_S, not RESEND_PAUSE_S. On 27 Dec Modal's
+    tunnel reset most handshakes, and the 3 s pause after each made an answer of ~50 s take ~12 minutes."""
     tries = 0
     while True:
         tries += 1
@@ -88,10 +92,11 @@ def send(edge, timeout: float, resend_s: float, method: str, path: str, body, he
         except OSError as exc:
             if sent and isinstance(exc, (socket.timeout, TimeoutError)):
                 raise
-            if time.time() - started + RESEND_PAUSE_S > resend_s:
+            pause = RESEND_PAUSE_S if sent else HANDSHAKE_PAUSE_S
+            if time.time() - started + pause > resend_s:
                 raise
             print(f"{method} {path} resend {tries} after {type(exc).__name__}: {exc}", flush=True)
-            sleep(RESEND_PAUSE_S)
+            sleep(pause)
 
 
 def is_stream(resp) -> bool:

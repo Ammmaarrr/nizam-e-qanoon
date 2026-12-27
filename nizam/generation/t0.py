@@ -429,6 +429,20 @@ def all_errors(draft: dict, packet: EvidencePacket) -> list:
     return errs
 
 
+REPEATED = "the same claim text is repeated"
+
+
+def drop_repeats(draft: dict, errs: list):
+    """D-423: (the reply without the second copy of a claim stated twice, ((claim id, (), reason), ...)) when repeats
+    are the reply's only T0 errors; None otherwise. The first copy stays and is checked like any claim, so the reader
+    loses nothing and nothing unchecked is shown; any other error still rejects the whole reply, as before."""
+    if not errs or not all(cid is not None and msg == f"{cid}: {REPEATED}" for cid, _, msg in errs):
+        return None
+    ids = {cid for cid, _, _ in errs}
+    blocks = [dict(b, claims=[c for c in b["claims"] if c["claim_id"] not in ids]) for b in draft["blocks"]]
+    return dict(draft, blocks=[b for b in blocks if b["claims"]]), tuple((i, (), REPEATED) for i in sorted(ids))
+
+
 def withhold(draft: dict, packet: EvidencePacket, errs: list):
     """(the reply without its failing judgment claims, ((claim id, judgment ids, reason), ...)) when every error is a
     judgment claim's and something is left; None otherwise (the whole reply is rejected, as docs/05 §T0 had it)"""

@@ -156,3 +156,48 @@ def test_apply_rejects_only_the_failing_claim_and_records_every_verdict():
     assert by["C3"].status == "rejected" and by["C3"].reason.startswith("T1_APPLIES")
     tiers = [(cid, tier, v) for cid, tier, v, _ in r.verdicts]
     assert ("C2", "render", "pass") in tiers and ("C2", "T1", "reject") in tiers and ("C1", "T1", "pass") in tiers
+
+
+# ------------------------------------------------------------------------------------------------ t1/6 (D-423)
+
+_RENT = ("(ii) the tenant has failed to pay rent in respect of the premises in his possession within fifteen days after the "
+         "expiry of the period fixed by mutual agreement between the tenant and landlord for payment of the rent, or in "
+         "the absence of such agreement, within the sixty days after the rent has become due for payment;")
+_SIXTY = ["within the sixty days after the rent has become due for payment"]
+
+
+def test_a_rule_for_want_of_an_agreement_says_so():
+    from nizam.generation.t1 import dropped_alternative as da
+    assert da("A landlord cannot get an eviction order until sixty days after the rent became due.", _SIXTY, [_RENT])
+    assert da("If no date was agreed, eviction waits until sixty days after the rent became due.", _SIXTY, [_RENT]) is None
+    assert da("Without an agreement, it waits sixty days after the rent became due.", _SIXTY, [_RENT]) is None
+    assert da("Rent unpaid within fifteen days of the agreed date is a ground.",
+              ["within fifteen days after the expiry of the period fixed by mutual agreement"], [_RENT]) is None
+
+
+# ------------------------------------------------------------------------------------------------ t1/7 (D-423)
+
+@pytest.mark.parametrize("text,question,wrong", [
+    ("At 16 days late you are still inside the 15-day grace period.", "I am 16 days late on rent", True),
+    ("At 14 days late you are still inside the 15-day grace period.", "I am 14 days late on rent", False),
+    ("Not yet, sixteen days is short and the fifteen days have not passed.", "I am 16 days late", True),
+    ("At 16 days late the 15 days have passed.", "I am 16 days late on rent", False),
+    ("At 14 days late the 15 days have already passed.", "I am 14 days late on rent", True),
+    ("At 15 days late the 15 days have not passed.", "I am 15 days late on rent", False),
+    ("The 15 days have passed at 40 days, but the 60 days have not passed.", "I am 40 days late", False),
+    ("You are 16 days late and must pay within 6 months.", "I am 16 days late on rent", False),
+    ("Not yet: the 60 days have not passed.", "Can he throw me out?", False),
+])
+def test_the_readers_number_falls_on_the_side_of_the_laws_the_claim_says(text, question, wrong):
+    assert bool(t1.measure_misread(text, question)) is wrong
+
+
+def test_a_reader_who_says_there_was_no_agreement_has_said_when_the_rule_applies():
+    """live 27 Dec: the right answer to "We never agreed a payment day" (sixty days) was refused"""
+    law = ["the tenant has failed to pay rent within fifteen days after the expiry of the period fixed by mutual "
+           "agreement, or in the absence of such agreement, within the sixty days after the rent has become due"]
+    q = ["within the sixty days after the rent has become due"]
+    claim = "A tenant cannot be evicted for rent default until sixty days after the rent becomes due."
+    assert t1.dropped_alternative(claim, q, law, "I'm 40 days late on rent. We never agreed a payment day.") is None
+    assert t1.dropped_alternative(claim, q, law, "I'm 16 days late on rent. My agreement says I pay on the 1st.")
+    assert t1.dropped_alternative(claim, q, law, "My landlord gave no receipt. I am 16 days late.")

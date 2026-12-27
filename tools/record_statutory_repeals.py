@@ -33,17 +33,23 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-METHOD = "nizam.statutory_repeal_text/2"   # /2 D-352: an Ordinance continued by Art. 270A/270AA repeals too
+METHOD = "nizam.statutory_repeal_text/3"   # /2 D-352: an Ordinance continued by Art. 270A/270AA repeals too;
+                                           # /3 D-422: titles after a lead-in, list items, 'stand repealed'
 KIND = r"(?:Act|Ordinance|Regulations?|Rules|Order)"
+# (D-422) a title may hold a bracketed part: 'Companies Profits (Workers Participation) Act, 1968', 'Charitable Funds
+# (Regulation of Collections) Act, 1953'. The title pattern excluded every bracket, so no such title was ever read.
+# A bracket holding only a label ('(1)', '(a)', '(iv)') is a sub-section or clause mark, and one holding a year a
+# citation ('(Act No. V of 1910)'): neither is part of a title.
+TITLE_BODY = r"(?:[^.;:()\n]|\((?!\s*(?:\d{1,3}|[ivxlc]{1,6}|[a-zA-Z]{1,2})\s*\))(?![^()\n]*\b(?:1[89]\d\d|20\d\d)\b)[^()\n]{1,80}\))"
 REPEAL = re.compile(
     r"(?:^|[.;:]\s+|\(\d+\)\s*|\b(?:The|the)\s+)"
-    r"(?P<title>(?:the\s+)?[A-Z][^.;:()\n]{2,160}?\b" + KIND + r"),?\s*(?P<year>1[89]\d\d|20\d\d)"
+    r"(?P<title>(?:the\s+)?[A-Z]" + TITLE_BODY + r"{2,160}?\b" + KIND + r"),?\s*(?P<year>1[89]\d\d|20\d\d)"
     r"(?P<num>\s*\((?:[^()]|\([^()]*\))*\))?"
-    r"(?P<qual>[^.;]{0,120}?)\s+(?:is|are|shall\s+stand|stands)\s+(?:hereby\s+)?repealed", re.S)
+    r"(?P<qual>[^.;]{0,120}?)\s+(?:is|are|shall\s+stand|stands?)\s+(?:hereby\s+)?repealed", re.S)
 # (D-352) 'as applicable to' / 'in relation to' between the title and the verb confine the repeal too: 'The Sind
 # Courts Act, 1926, as applicable to Karachi and the Karachi Courts Order, 1956 are hereby repealed' (Civil Courts
 # (Amendment) Ordinance, 1981, s.5) repeals the 1926 Act for Karachi only
-QUALIFIER = re.compile(r"in\s+its\s+application|so\s+far\s+as|to\s+the\s+extent|insofar|in\s+so\s+far|"
+QUALIFIER = re.compile(r"in\s+(?:its|their)\s+application|so\s+far\s+as|to\s+the\s+extent|insofar|in\s+so\s+far|"
                        r"as\s+applicable\s+to|as\s+applied\s+to|in\s+relation\s+to|"
                        r"except|save\s+as|section|clause|schedule|rule\s+\d|article", re.I)
 AFTER_QUALIFIER = re.compile(r"in\s+(?:its|their)\s+application|so\s+far\s+as|to\s+the\s+extent|insofar|"
@@ -119,14 +125,17 @@ def title_key(short_title: str | None) -> str:
 # (16 Nov 2026) a clause that repeals a LIST names the later enactments in the words between the first year and the
 # verb: 'The Child Marriage Restraint Act, 1929 (XIX of 1929) and the Punjab Child Marriage Restraint Ordinance 2026
 # (I of 2026) are hereby repealed'. Only the first title was matched; each listed one is now a clause of its own.
-LISTED = re.compile(r"(?:^|,|;|\band\b)\s*(?:the\s+)?(?P<title>[A-Z][^.;:()\n,]{2,160}?\b" + KIND +
+LISTED = re.compile(r"(?:^|,\s*and\b|,|;|\band\b)\s*(?:the\s+)?(?P<title>[A-Z](?:[^.;:()\n,]|\((?!\s*(?:\d{1,3}|[ivxlc]{1,6}|[a-zA-Z]{1,2})\s*\))(?![^()\n]*\b(?:1[89]\d\d|20\d\d)\b)[^()\n]{1,80}\)){2,160}?\b" + KIND +
                     r"),?\s*(?P<year>1[89]\d\d|20\d\d)(?P<num>\s*\((?:[^()]|\([^()]*\))*\))?")
 LIST_REPEAL = re.compile(
     r"(?:^|[.;:]\s+|\(\d+\)\s*|\b(?:The|the)\s+)"
-    r"(?P<title>(?:the\s+)?[A-Z][^.;:()\n]{2,160}?\b" + KIND + r"),?\s*(?P<year>1[89]\d\d|20\d\d)"
+    r"(?P<title>(?:the\s+)?[A-Z]" + TITLE_BODY + r"{2,160}?\b" + KIND + r"),?\s*(?P<year>1[89]\d\d|20\d\d)"
     r"(?P<num>\s*\((?:[^()]|\([^()]*\))*\))?"
-    r"(?P<list>(?:\s*(?:,|\band\b)\s*(?:the\s+)?[A-Z][^.;:()\n]{2,160}?\b" + KIND + r",?\s*(?:1[89]\d\d|20\d\d)"
+    r"(?P<list>(?:\s*(?:,\s*and\b|,|\band\b)\s*(?:the\s+)?[A-Z]" + TITLE_BODY + r"{2,160}?\b" + KIND + r",?\s*(?:1[89]\d\d|20\d\d)"
     r"(?:\s*\((?:[^()]|\([^()]*\))*\))?){1,8})"
+    # (D-422) words between the list and its verb ('... and the Dourine Act, 1910 in their application to Punjab are
+    # hereby repealed', Punjab Animal Health Act, 2019 s.31(1)) qualify every item: read, and passed on as `qual`
+    r"(?P<lq>[^.;]{0,120}?)"
     r"\s+(?:are|shall\s+stand|stand)\s+(?:hereby\s+)?repealed", re.S)
 
 
@@ -138,18 +147,31 @@ def listed_repeals(text: str) -> list[dict]:
     for m in LIST_REPEAL.finditer(text or ""):
         before = text[max(0, m.start() - 60):m.start()]
         after = re.split(r"(?<=[.;])\s", text[m.end():m.end() + 160], maxsplit=1)[0]
-        qualified = bool(PART_BEFORE.search(before) or AFTER_QUALIFIER.search(after)
-                         or QUALIFIER.search(m.group("list")))
-        for item in LISTED.finditer(m.group("list")):
-            found.append({"title": item.group("title").strip(), "year": int(item.group("year")),
-                          "clause": " ".join(m.group(0).split()), "qualified": qualified, "listed": True})
+        lq = m.group("lq") or ""
+        part = bool(PART_BEFORE.search(before) or QUALIFIER_PART.search(m.group("list")))
+        # (D-422) a qualifier opening the sentence binds every item: 'So far as the religious endowments included in
+        # this Act are concerned the Religious Endowment Act, 1863, and the Charitable and Religious Trust Act, 1920,
+        # are hereby repealed' (KP Sikh Religious Endowment Act, 1944 s.52)
+        lead = m.group("title")[:max(0, m.group("title").rfind(" the ") + 1)] if " the " in m.group("title") else ""
+        qualified = bool(part or AFTER_QUALIFIER.search(after) or QUALIFIER.search(m.group("list"))
+                         or QUALIFIER.search(lq) or AFTER_QUALIFIER.search(lead) or AFTER_QUALIFIER.search(before))
+        # (D-422) the first enactment too: _single_clauses misses it when the rest of the list outruns its 120
+        # characters ('(1) The Dourine Act, 1910 (Act No. V of 1910), and the Glanders and Farcy Act, 1899 (Act No.
+        # XIII of 1899), in its application to ... are hereby repealed'); repeal_clauses keeps one of the two
+        first = {"title": m.group("title").strip(), "year": int(m.group("year")), "num": m.group("num") or ""}
+        for item in [first] + [{"title": i.group("title").strip(), "year": int(i.group("year")),
+                                "num": i.group("num") or ""} for i in LISTED.finditer(m.group("list"))]:
+            found.append({**item, "clause": " ".join(m.group(0).split()), "qualified": qualified, "listed": True,
+                          "qual": lq, "after": after, "part": part, "lead": f"{before} {lead}".strip()})
     return found
 
 
 def repeal_clauses(text: str) -> list[dict]:
     """Every whole-enactment repeal clause in `text`, with `qualified` True when partial or qualifying words apply;
     a list repeal contributes one clause per enactment it names (listed_repeals)."""
-    return _single_clauses(text) + listed_repeals(text)
+    single = _single_clauses(text)
+    seen = {(norm(c["title"]), c["year"]) for c in single}
+    return single + [c for c in listed_repeals(text) if (norm(c["title"]), c["year"]) not in seen]
 
 
 def _single_clauses(text: str) -> list[dict]:
@@ -170,18 +192,190 @@ def _single_clauses(text: str) -> list[dict]:
                      or re.match(r"\s*of\b", text or "", re.I) and m.start() < 8)
         if runs_on or of_it:
             found.append({"title": m.group("title").strip(), "year": int(m.group("year")),
-                          "clause": " ".join(m.group(0).split()), "qualified": True})
+                          "clause": " ".join(m.group(0).split()), "qualified": True, "part": True,
+                          "num": m.group("num") or ""})
             continue
         # the qualifier may also FOLLOW the verb: '... is hereby repealed in its application to the Islamabad
         # Capital Territory' / '... repealed so far as it relates to ...' (up to the end of the sentence)
         after = re.split(r"(?<=[.;])\s", text[m.end():m.end() + 160], maxsplit=1)[0]
+        # (D-422) a part named further back: 'Clause (5) of section 2 and sections 43, 44, ... 53, and 54 of the
+        # Patents and Designs Act, 1911, (II of 1911) are hereby repealed' (Registered Designs Ordinance, 2000 s.36)
+        # was recorded as a repeal of the whole Act: PART_BEFORE reads only the last words before the title
+        part = bool(PART_BEFORE.search(before) or LEAD_PART.search(text[max(0, m.start() - 200):m.start()]))
+        # (D-422) the verb's subject is not the title when the words between them name another thing: 'On commencement
+        # of the Khyber Pakhtunkhwa Finance Act, 2024, all notifications with regard to the rates of royalties ...
+        # shall stand repealed' (KP Mines and Minerals Act, 2017 s.66), or a schedule's row reads '... Act, 1975 (XXX
+        # of 1975) 28 To stand repealed' (Punjab Water Act, 2019: section 28 only)
+        qual_text = re.sub(r"hereinafter\b[^,]*", " ", m.group("qual") or "", flags=re.I)
+        # what a whole repeal adds is not a narrowing: '... Act, 1974 (Act No. XIX of 1974) and the rules made there
+        # under is hereby repealed' (Balochistan Wildlife (Protection) Act, 2014 s.96(1)); '... together with the Act
+        # amending it and the rules made thereunder, is hereby repealed' (AJK Government Act, 1968 s.25(1))
+        qual_text = re.sub(r"(?:and|together\s+with)\s+(?:the\s+|all\s+)?(?:acts?\s+amending\s+it|rules|"
+                           r"regulations|orders|notifications|bye-?laws)(?:\s+(?:made|framed|issued)\s+there\s*-?\s*"
+                           r"under)?", " ", qual_text, flags=re.I)
+        if re.search(r"\b(?:all|any|every|such|notifications?|orders?|rules|regulations)\b", qual_text, re.I) \
+                or re.search(r"\bto\s*$", qual_text, re.I):
+            part = True
         found.append({"title": m.group("title").strip(), "year": int(m.group("year")),
                       "clause": " ".join(m.group(0).split()),
-                      "qualified": bool(QUALIFIER.search(m.group("qual") or "") or PART_BEFORE.search(before)
+                      "qualified": bool(QUALIFIER.search(m.group("qual") or "") or part
                                         or AFTER_QUALIFIER.search(after)),
                       "qual": m.group("qual") or "", "after": after,
-                      "part": bool(PART_BEFORE.search(before))})
+                      "part": part, "num": m.group("num") or ""})
     return found
+
+
+# (D-422, 27 Dec 2026) a clause opening with words before its title: 'Subject as hereafter provided in this section the
+# Pakistan General Sales Tax Act, 1948, is repealed' (Sales Tax Act, 1951 s.40(1)); 'On the coming into force of this
+# Act, the Coal Mines Labour Welfare Fund Act, 1947 ... shall stand repealed' (Excise Duty on Minerals (Labour Welfare)
+# Act, 1967 s.12(1)); 'The provisions of the Child Marriage Restraint Act, 1929, relating to the Province of Sindh are
+# hereby repealed' (Sindh Child Marriages Restraint Act, 2013 s.13(1)). REPEAL starts the title at the sentence, so the
+# title read was the whole lead-in and matched no law: 205 laws stayed served though a released law repeals them. The
+# title is now also read from after each 'the' inside it, and the words dropped decide what the clause repeals:
+#  * a part word joined to the title ('section 9 of the', 'clause (g) of the', 'Schedule to the') -- a part, never the
+#    whole enactment;
+#  * a qualifier ('except', 'save as', 'so far as', 'to the extent', 'only') -- not a whole repeal;
+#  * 'provisions of the' -- the whole enactment only where a territorial qualifier confines it (the territorial
+#    recorder); a whole repeal reads it as qualified;
+#  * another year -- another enactment's words (a list or a run-on): not read here;
+#  * anything else ('On the coming into force of this Act,', 'Subject as hereafter provided in this section') -- the
+#    clause's own lead-in, which repeals the whole.
+QUALIFIER_PART = re.compile(r"\b(?:sections?|sub-?sections?|clauses?|rules?\s*\d|articles?|schedules?|parts?|"
+                            r"chapters?|paragraphs?|items?|entry|entries|proviso)\b", re.I)
+# a part word that the lead-in ends on, joined to the title by 'of', 'to' or 'in' ('section 9 of the', 'the Schedule
+# to the', 'Part II of the', 'Clause (5) of section 2 and sections 43, 44, ... and 54 of the' (Registered Designs
+# Ordinance, 2000)); 'provided in this section the ...' names this law's own section, not the title's
+LEAD_PART = re.compile(r"\b(?:sections?|sub-?sections?|clauses?|rules?|articles?|schedules?|parts?|chapters?|"
+                       r"paragraphs?|items?|entry|entries|provisos?)\b[^;.]{0,160}?\b(?:of|to|in)\s*$", re.I)
+PROVISIONS_OF = re.compile(r"\bprovisions?\s+of\s*$", re.I)
+LEAD_YEAR = re.compile(r"\b(?:1[89]\d\d|20\d\d)\b")
+
+
+def title_readings(title: str) -> list[tuple[str, str]]:
+    """(title, how) readings of a clause's title: the title as read, then the words after each inner 'the', each with
+    how the dropped lead-in reads: 'as read', 'lead-in', 'provisions of', 'part' or 'another enactment'."""
+    out = [(title, "as read")]
+    for m in re.finditer(r"\b[Tt]he\s+(?=[A-Z])", title):
+        if m.start() == 0:
+            continue
+        lead, rest = title[:m.start()], title[m.end():]
+        if LEAD_YEAR.search(lead):
+            how = "another enactment"
+        elif LEAD_PART.search(lead):
+            how = "part"
+        elif PROVISIONS_OF.search(lead):
+            how = "provisions of"
+        elif AFTER_QUALIFIER.search(lead) or re.search(r"\bonly\b", lead, re.I):
+            how = "qualified lead-in"
+        else:
+            how = "lead-in"
+        out.append((rest, how))
+    return out
+
+
+# (D-422, 27 Dec 2026) a repeal whose enactments are its child clauses: 'The following enactments are hereby repealed:--'
+# then '(a) the Vaccination Act, 1880 (XIII of 1880);' (West Pakistan Vaccination Ordinance, 1958 s.16), '(a) the
+# Co-operative Societies Act, 1912 3; and' (Co-operative Societies Act, 1925 s.72(1), a footnote marker after the
+# year). The recorders read only provisions whose own text says 'repealed', so no item was ever read. An item is read
+# when it is nothing but one enactment's title, year, citation and a joining word; anything more in it ('as
+# applicable to the district of Karachi', 'sections 3 to 5 of') is that item's qualifier, read as any clause's is.
+LIST_HEAD = re.compile(r"following\s+(?:enactments?|laws|acts|ordinances|regulations|rules|orders|instruments)"
+                       r"(?P<hq>[^.:]{0,100}?)\s+(?:are|is|shall\s+stand|stand|shall\s+be|be)\s+(?:hereby\s+)?"
+                       r"repealed\b", re.I)
+LIST_ITEM = re.compile(
+    r"^\s*(?:\(?(?:\d{1,3}|[ivxlc]{1,6}|[a-z]{1,2})[).]\s*)?(?:the\s+)?"
+    r"(?P<title>[A-Z]" + TITLE_BODY + r"{2,160}?\b" + KIND + r"),?\s*(?P<year>1[89]\d\d|20\d\d)(?:\s*\d{1,2}(?!\d))?"
+    r"(?P<num>\s*\((?:[^()]|\([^()]*\))*\))?(?P<rest>.*)$", re.S)
+LIST_ITEM_END = re.compile(r"^\s*[;,.:]?\s*(?:and|or)?\s*[;,.]?\s*$", re.I)
+
+
+def list_item_clauses(head: str, item: str) -> list[dict]:
+    """The one enactment a repeal list's child clause names, as a clause, or []. head: the parent provision's text,
+    which must say 'the following enactments ... are hereby repealed'."""
+    h = LIST_HEAD.search(head or "")
+    m = LIST_ITEM.match(" ".join((item or "").split()))
+    if not h or not m:
+        return []
+    rest, hq = m.group("rest"), h.group("hq") or ""
+    clean = bool(LIST_ITEM_END.match(rest))
+    part = bool(PART_BEFORE.search(m.group("title")) or LEAD_PART.search(m.group("title")))
+    return [{"title": m.group("title").strip(), "year": int(m.group("year")),
+             "clause": " ".join(f"{' '.join(head.split())[:300]} {' '.join(item.split())}".split()),
+             "qualified": part or not clean or bool(QUALIFIER.search(hq)), "listed": True, "child_item": True,
+             "qual": (hq + " " + ("" if clean else rest)).strip(), "after": "", "part": part,
+             "num": m.group("num") or ""}]
+
+
+def clauses_of(prov: tuple) -> list[dict]:
+    """The repeal clauses of one provision row: (iid, path, block, text) reads the text; (iid, path, block, text,
+    head) is a child item of a repeal list whose parent says `head`."""
+    if len(prov) > 4 and prov[4] is not None:
+        return list_item_clauses(prov[4], prov[3])
+    return repeal_clauses(prov[3])
+
+
+LIST_CHILDREN_SQL = """
+WITH head AS (
+  SELECT p.instrument_id, p.path, v.text_en
+    FROM v_release_instrument r JOIN provision p ON p.instrument_id = r.id AND p.is_active
+    JOIN provision_version v ON v.provision_id = p.id AND upper_inf(v.validity)
+   WHERE v.text_en ~* 'following\\s+(enactments?|laws|acts|ordinances|regulations|rules|orders|instruments)'
+     AND v.text_en ~* 'repealed')
+SELECT h.instrument_id::text, subpath(c.path, 3)::text, c.first_block, cv.text_en, h.text_en
+  FROM head h
+  JOIN provision c ON c.instrument_id = h.instrument_id AND c.is_active AND c.path <@ h.path
+                  AND nlevel(c.path) = nlevel(h.path) + 1 AND nlevel(c.path) > 3
+  JOIN provision_version cv ON cv.provision_id = c.id AND upper_inf(cv.validity)
+ WHERE c.first_block IS NOT NULL"""
+
+
+# (D-422, 27 Dec 2026) a repeal not yet in effect. Two forms:
+#  * the repealer's own commencement is an OPEN question in the decision log: the Punjab Labour Code, 2026 comes into
+#    force on a notified date (s.1(3)); the Punjab Gazette of 11 June 2026 still makes rules under an Act its s.435
+#    repeals, and the notification has not been found (D-104, open). Its 26 repeals wait for it. Only a named open
+#    question stops a repealer: most laws here commence by notification and carry no recorded date (Income Tax
+#    Ordinance, 2001; Trade Marks Ordinance, 2001), and the owner presumption (D-039) holds them in force;
+#  * the clause defers the repeal: 'the following laws shall stand repealed on such date the Federal Government may by
+#    notification in the official Gazette appoint' (National Agri-trade and Food Safety Authority Act, 2026 s.34(1)).
+DEFERRED = re.compile(r"on\s+such\s+(?:date|day)|by\s+notification|as\s+(?:the\s+)?(?:\w+\s+){0,3}may\s+appoint|"
+                      r"from\s+(?:a|the)\s+date\s+to\s+be\s+notified", re.I)
+# title keys (title_key) of repealers whose commencement is an open question, with the log entry holding it
+COMMENCEMENT_OPEN = {"punjab labour code": "D-104"}
+# (D-422) provisions that print a repeal but are not the repealer's own enactment, by (title key, relative path or
+# None for every path): the Estacode reprints the service laws, their repeal clauses with them; the Emigration Act,
+# 1976 document holds the Drugs Act, 1976 at its "s.45" (a document defect: the Drugs Act's own text records it); the
+# Contempt of Court Act, 2012's declaration that the 1976 Act and the 2003 and 2004 Ordinances 'stand repealed' is
+# left for a verified reading of the Act's standing (open item in D-422), never taken from the clause alone.
+NOT_THE_REPEALER = {("estacode edition", None): "a compilation reprinting other laws",
+                    ("emigration act", "s_45"): "another law's text inside this document (Drugs Act, 1976 s.45)",
+                    ("emigration act", "s_45.ss_1"): "another law's text inside this document (Drugs Act, 1976 s.45)",
+                    ("contempt of court act", None): "its standing is to be verified (D-422 open item)"}
+
+
+def not_the_repealer(title: str, rel_path: str) -> str | None:
+    """why a provision of the law titled `title` at `rel_path` is not read as a repeal by that law, or None"""
+    key = title_key(title)
+    year = re.search(r"(1[89]\d\d|20\d\d)", title or "")
+    for (k, path), why in NOT_THE_REPEALER.items():
+        if key.startswith(k) and (path is None or path == rel_path) and \
+                (k != "contempt of court act" or (year and year.group(1) == "2012")) and \
+                (k != "emigration act" or (year and year.group(1) == "1976")):
+            return why
+    return None
+NOTIFIED_COMMENCEMENT_SQL = r"""
+SELECT i.id::text, i.short_title
+  FROM v_release_instrument r JOIN instrument i ON i.id = r.id
+ WHERE i.commenced_on IS NULL"""
+
+
+def commencement_open(rows) -> frozenset:
+    """the ids among (id, short title) rows whose commencement is an open question (COMMENCEMENT_OPEN)"""
+    return frozenset(iid for iid, title in rows if title_key(title) in COMMENCEMENT_OPEN)
+
+
+def deferred(c: dict) -> bool:
+    """True when the clause itself puts its repeal off to a date still to be notified"""
+    return bool(DEFERRED.search(" ".join((c.get("clause", ""), c.get("qual", ""), c.get("after", "")))))
 
 
 # D-352, 13 Dec 2026: the Income Tax Ordinance, 2001, s. 238 -- "The Income Tax Ordinance, 1979 ... shall stand
@@ -283,8 +477,29 @@ def near_hits(printed_key: str, jur: str, year: int, candidates: list[tuple[str,
     return top
 
 
+def lookup(c: dict, jur: str, iid: str, by_key: dict, by_fold: dict, by_place_year: dict,
+           stats: collections.Counter) -> tuple[list[str], str, str]:
+    """(hits, how, title) for a clause in place `jur`: its title as read (exact, plural-folded, spelt differently), then (D-422)
+    the same for each reading after a lead-in (title_readings), the first that finds a law."""
+    for title, how in title_readings(c["title"]):
+        hits = by_key.get((jur, norm(title), c["year"]), [])
+        if not hits:
+            hits = by_fold.get((jur, fold_plural(norm(title)), c["year"]), [])
+            if hits:
+                stats["matched but for a plural"] += 1
+        if not hits:
+            hits = near_hits(norm(title), jur, c["year"],
+                             [x for x in by_place_year.get((jur, c["year"]), []) if x[2] != iid])
+            if hits:
+                stats["matched as the same title spelt differently"] += 1
+        if hits:
+            return hits, how, title
+    return [], "as read", c["title"]
+
+
 def plan(instruments: list[tuple], provisions: list[tuple], revival_texts: list[str],
-         twins: frozenset = frozenset(), continued: dict | None = None) -> tuple[list[dict], dict]:
+         twins: frozenset = frozenset(), continued: dict | None = None,
+         uncommenced: frozenset = frozenset()) -> tuple[list[dict], dict]:
     """Decide the rows. instruments: (id, jurisdiction, kind, title, year, observation, ordinal[, display title]);
     provisions: (instrument id, relative path, first block, text); twins: frozenset of {instrument id, instrument id}
     pairs that are standing consolidated twins; continued: Ordinance id -> the Article continuing it as permanent law
@@ -312,9 +527,10 @@ def plan(instruments: list[tuple], provisions: list[tuple], revival_texts: list[
         from record_territorial_repeals import PROVINCES, clause_territory
     except ImportError:
         from tools.record_territorial_repeals import PROVINCES, clause_territory
-    for iid, rel_path, block, text in provisions:
+    for prov in provisions:
+        iid, rel_path, block = prov[0], prov[1], prov[2]
         jur, kind, _title, obs, ordinal = meta[iid]
-        for c in repeal_clauses(text):
+        for c in clauses_of(prov):
             stats["clauses"] += 1
             own_copy = False
             if c["qualified"] and jur in PROVINCES and "qual" in c and not c["part"]:
@@ -330,18 +546,21 @@ def plan(instruments: list[tuple], provisions: list[tuple], revival_texts: list[
                 stats["skipped: partial or qualified"] += 1; continue
             if kind != "act" and iid not in continued:
                 stats["skipped: repealing instrument is not an Act"] += 1; continue
+            if iid in uncommenced:
+                stats["skipped: the repealer's commencement is an open question"] += 1; continue
+            if not_the_repealer(meta[iid][2], rel_path):
+                stats["skipped: not the repealer's own enactment"] += 1; continue
+            if deferred(c):
+                stats["skipped: the clause puts the repeal off to a notified date"] += 1; continue
             if kind != "act":
                 stats["repealer: an Ordinance continued by " + continued[iid].split("_by_")[1]] += 1
-            hits = by_key.get((jur, norm(c["title"]), c["year"]), [])
-            if not hits:
-                hits = by_fold.get((jur, fold_plural(norm(c["title"])), c["year"]), [])
-                if hits:
-                    stats["matched but for a plural"] += 1
-            if not hits:
-                hits = near_hits(norm(c["title"]), jur, c["year"],
-                                 [x for x in by_place_year.get((jur, c["year"]), []) if x[2] != iid])
-                if hits:
-                    stats["matched as the same title spelt differently"] += 1
+            hits, how, read_title = lookup(c, jur, iid, by_key, by_fold, by_place_year, stats)
+            if hits and how in ("part", "qualified lead-in", "provisions of") and not own_copy:
+                stats["skipped: partial or qualified (lead-in)"] += 1; continue
+            if hits and how == "another enactment":
+                stats["skipped: the lead-in names another enactment"] += 1; continue
+            if how == "lead-in":
+                stats["title read after its lead-in"] += 1
             targets = resolve_hits(hits, c["title"], meta, twins)
             if not targets:
                 stats["skipped: not held" if not hits else "skipped: ambiguous"] += 1; continue
@@ -351,7 +570,7 @@ def plan(instruments: list[tuple], provisions: list[tuple], revival_texts: list[
                 stats["resolved by the clause's kind word"] += 1
             if iid in targets:
                 stats["skipped: names itself"] += 1; continue
-            if norm(c["title"]) and norm(c["title"]) in revived:
+            if norm(read_title) and norm(read_title) in revived:
                 stats["skipped: a revival names it"] += 1; continue
             for target in targets:
                 t_jur, _k, t_title, t_obs, t_ord = meta[target]
@@ -390,6 +609,8 @@ def main() -> int:
                          JOIN provision_version v ON v.provision_id=p.id
                         WHERE v.text_en ~* 'repealed' AND p.first_block IS NOT NULL""")
         provisions = cur.fetchall()
+        cur.execute(LIST_CHILDREN_SQL)                       # (D-422) a repeal list's items, each a clause
+        provisions += cur.fetchall()
         cur.execute("""SELECT v.text_en FROM v_release_instrument r JOIN instrument i ON i.id=r.id
                          JOIN provision p ON p.instrument_id=i.id AND p.is_active
                          JOIN provision_version v ON v.provision_id=p.id WHERE v.text_en ~* 'reviv'""")
@@ -401,7 +622,9 @@ def main() -> int:
                          FROM v_release_instrument r JOIN instrument i ON i.id=r.id WHERE i.kind='ordinance'""")
         continued = {iid: why for iid, jur, year, enacted, status in cur.fetchall()
                      if (why := continued_ordinance(jur, year, enacted, status))}
-        rows, stats = plan(instruments, provisions, revival, twins, continued)
+        cur.execute(NOTIFIED_COMMENCEMENT_SQL)
+        uncommenced = commencement_open(cur.fetchall())
+        rows, stats = plan(instruments, provisions, revival, twins, continued, uncommenced)
         dated = {}
         for repealing in {r["repealing_instrument_id"] for r in rows}:
             cur.execute("""SELECT i.document_id, i.source_start_block_id FROM instrument i WHERE i.id=%s""",

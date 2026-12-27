@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- D-421: hands the downloaded courtroom app to Android's installer, which asks the reader to confirm.
+         Google Play restricts this permission: a Play release installs the courtroom from its own listing instead. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <application
         android:label="Nizam-e-Qanoon"
         android:name="${applicationName}"

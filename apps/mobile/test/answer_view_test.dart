@@ -248,4 +248,66 @@ void main() {
     await t.pumpAndSettle();
     expect(find.textContaining('A Court of Session may acquit'), findsOneWidget);
   });
+  // D-423: the reply, written for the reader and checked again on the server
+  Map<String, dynamic> withReply({Map? question}) => _answer()
+    ..['reply'] = {
+      'version': 'nizam.reply/1',
+      'answer_type': 'yes',
+      'composed': false,
+      'short': [
+        {'text': 'Yes. The court can acquit you at any stage.', 'citations': ['E1'], 'by': 'reply'}
+      ],
+      'sections': [
+        {
+          'heading': 'When the court can do this',
+          'lines': [
+            {'text': 'Only if there is no chance you will be convicted.', 'citations': ['E1'], 'by': 'reply'}
+          ]
+        }
+      ],
+      'next_steps': [
+        {'text': 'The law lets you ask the court for this.', 'citations': ['E1'], 'by': 'reply'}
+      ],
+      'changes_if': [],
+      'limits': [
+        {'text': 'Provided that the Court shall record its reasons.', 'citations': ['E1'], 'by': 'record'}
+      ],
+      'not_found': ['The laws found do not say how long the court may take.'],
+      'question': question,
+    };
+
+  testWidgets('a reply shows the short answer first, the law in plain words, and the judgments under their cases',
+      (t) async {
+    await _pump(t, withReply());
+    final text = _all(t);
+    expect(text.indexOf('Yes. The court can acquit you'), lessThan(text.indexOf('Only if there is no chance')));
+    expect(find.text('When the court can do this'), findsOneWidget);
+    expect(find.text('What the law allows next'), findsOneWidget);
+    expect(find.text('Conditions the law sets'), findsOneWidget);
+    expect(text, contains('“Provided that the Court shall record its reasons.” (Code of Criminal Procedure, 1898, s. 265K)'));
+    expect(find.text('Not found in the laws searched'), findsOneWidget);
+    expect(text, isNot(contains('This provision lets the court acquit')));     // the claims are the record's, not shown twice
+    expect(text, contains('The court held the power may be used'));            // the judgment's claims stay with its case
+    expect(text, contains('A. v. The State'));
+    expect(text, contains('[1]'));
+    expect(find.text('Legal information, not legal advice. Check the sources; for your own matter, consult an advocate.'),
+        findsOneWidget);
+  });
+
+  testWidgets('the reply asks one question, with tap answers that answer it', (t) async {
+    String? asked;
+    String? tapped;
+    await t.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: AnswerBody(
+        withReply(question: {'fact': 'F1', 'text': 'Has the charge been framed?', 'options': ['Yes', 'Not yet']}),
+        onAnswerFact: (q, [o]) {
+          asked = q;
+          tapped = o;
+        })))));
+    expect(find.text('Has the charge been framed?'), findsOneWidget);
+    expect(find.text('It depends on'), findsNothing);
+    await t.ensureVisible(find.text('Not yet'));
+    await t.tap(find.text('Not yet'));
+    expect(asked, 'Has the charge been framed?');
+    expect(tapped, 'Not yet');
+  });
 }

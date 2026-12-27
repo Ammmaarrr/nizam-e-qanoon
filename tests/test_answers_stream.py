@@ -210,7 +210,7 @@ def test_a_streamed_writer_tells_its_progress_by_counts_and_records_and_the_answ
     a, b = plain[-1][1], streamed[-1][1]
     assert a["outcome"] == b["outcome"] == "answer" and a["blocks"] == b["blocks"] and a["citations"] == b["citations"]
     w = b["trail"]["timing_ms"]["writer"]
-    assert set(w) == {"reading", "drafting", "after", "first_progress"} and all(v is not None for v in w.values())
+    assert set(w) == {"reading", "drafting", "after", "first_progress", "reply"} and all(v is not None for v in w.values())
     assert "writer" not in a["trail"]["timing_ms"]
     assert b["trail"]["timing_ms"]["total"] == sum(v for k, v in b["trail"]["timing_ms"].items()
                                                    if k not in ("total", "writer"))

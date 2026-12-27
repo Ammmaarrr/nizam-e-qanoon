@@ -1,8 +1,9 @@
 # Running Nomosphere from the Nizam-e-Qanoon app
 
 Nomosphere is the courtroom part of Nizam-e-Qanoon (Aim 10). The Flutter app is how a user reaches it: the
-**Simulation** tab in the footer and the **Continue to Nomosphere** button on Discover open the courtroom (the 3D Unity
-app when it is installed, otherwise the in-app hearing screen; D-336).
+**Simulation** tab in the footer and the **Continue to Nomosphere** button on Discover open the courtroom, the 3D Unity
+app. When it is not installed, the Simulation tab downloads it from the Nizam API, checks it against the server's
+sha256 and hands it to Android's installer (D-421). The in-app text hearing is gone (owner, D-421).
 
 This page is for whoever clones this repository to integrate the courtroom with the rest of the app and run both.
 
@@ -59,7 +60,20 @@ adb reverse tcp:8100 tcp:8100                # the phone reaches the service on 
 ```
 
 The build needs roughly 4.5 GB of free disk space. `adb reverse` has to be run again each time the phone is
-reconnected.
+reconnected. `NQ_COURTROOM_VERSION` and `NQ_COURTROOM_VERSION_CODE` set the build's version (raise the code for each
+release, so installed phones are offered the update); `NQ_ANDROID_X86_64=1` adds x86_64 for an emulator. The build
+writes `nomosphere.apk.json` beside the file with the version it set. It asks for OpenGL ES 3 first and Vulkan second:
+with Unity's automatic choice the player took Vulkan, and it crashed 16 s after start on the emulator's software GPU.
+
+**Serving it to phones (D-421).** Start the API with `NIZAM_COURTROOM_APK=<path>/nomosphere.apk`. The app reads
+`GET /v1/apps/nomosphere` (package, version, version code, size, sha256) and downloads `GET /v1/apps/nomosphere.apk`.
+With no file configured the tab says the courtroom is not available yet. Android asks the reader once to allow this
+app to install apps. A Google Play release cannot use that permission; there the courtroom gets its own listing and
+the button opens it.
+
+**Its address.** The Nizam app opens the courtroom with the courtroom service's address (`NOMOSPHERE_BASE_URL`, the
+intent extra `nq_backend_url`), and the courtroom's voice routes follow it (`unity/Assets/Scripts/LaunchSettings.cs`).
+A developer's `NQ_UNITY_BACKEND_URL` still wins; with neither, `Resources/BackendConfig.json` stands.
 
 ## 3. Run the Flutter app
 
@@ -68,16 +82,21 @@ cd apps\mobile
 flutter run -d <device>
 ```
 
-On **Android with the courtroom app installed**, the button opens it. Everywhere else (Chrome, or a phone without the
-courtroom app) it opens the in-app text hearing instead, which needs the service from step 1 and nothing from Unity.
+On **Android with the courtroom app installed**, the button opens it ("Enter the courtroom"), with an update offered
+beside it when the server holds a newer version code. Without it, the Simulation tab offers "Install Nomosphere" with
+its size. Off Android the tab says the courtroom runs as its own Android app.
 
 ## Where the integration lives
 
-- `apps/mobile/lib/presentation/discover.dart`: the Nomosphere intro (moving picture and the Continue button).
-- `apps/mobile/lib/data/courtroom_launcher.dart`: asks Android to open the courtroom app.
-- `apps/mobile/android/.../MainActivity.kt` and `AndroidManifest.xml`: the Android side of that call. The courtroom's
-  package name is `pk.nizam.nomosphere`; the Flutter app's is `pk.nizam.nizam_app`.
-- `simulation/service/`: the courtroom API that both the Unity app and the in-app hearing talk to.
+- `apps/mobile/lib/presentation/simulation.dart`: the Simulation tab (open, install, update).
+- `apps/mobile/lib/presentation/discover.dart`: the Nomosphere intro; its button opens the courtroom, or goes to the
+  Simulation tab to install it.
+- `apps/mobile/lib/data/courtroom_launcher.dart`: asks Android whether the courtroom app is installed and opens it.
+- `apps/mobile/lib/data/courtroom_installer.dart`: downloads it and checks its sha256.
+- `apps/mobile/android/.../MainActivity.kt` and `AndroidManifest.xml`: the Android side. The courtroom's package name
+  is `pk.nizam.nomosphere`; the Flutter app's is `pk.nizam.nizam_app`.
+- `nizam/api/companion.py`: the API's two installer routes.
+- `simulation/service/`: the courtroom API that the Unity app talks to.
 
 ## Known limits
 

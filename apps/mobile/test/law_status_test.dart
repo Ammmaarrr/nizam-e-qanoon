@@ -34,6 +34,22 @@ void main() {
     expect(e.detail, 'A later law records that it expired; it was no longer law by 1958-01-25.');
   });
 
+  test('a repeal the official print notes says so, and the cantonment exception names its Act (D-422)', () {
+    final n = lawStatusWording(
+        currency: 'not_current', reason: 'repealed_official_print_note', notCurrentFrom: '1963-07-01');
+    expect(n.standing, Standing.notLaw);
+    expect(n.title, 'Repealed');
+    expect(n.detail, 'The official print of this law notes that it was repealed with effect from 1963-07-01.');
+    final c = lawStatusWording(
+        currency: 'not_current', reason: 'repealed_outside_cantonments_official_print', notCurrentFrom: '1963-07-01');
+    expect(c.standing, Standing.notLaw);
+    expect(c.title, 'Repealed outside cantonments');
+    expect(c.detail, contains('outside cantonment areas with effect from 1963-07-01'));
+    expect(c.detail, contains('Cantonments Rent Restriction Act, 1963'));
+    final undated = lawStatusWording(currency: 'not_current', reason: 'repealed_official_print_note');
+    expect(undated.detail, 'The official print of this law notes that it was repealed.');
+  });
+
   test('a repealed unit is an outcome with a way back to its earlier text', () {
     final s = notServedWording('unit_repealed', from: '2016-01-01', asOf: '2026-11-17');
     expect(s, contains('2016-01-01'));

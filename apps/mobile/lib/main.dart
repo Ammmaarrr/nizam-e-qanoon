@@ -14,7 +14,7 @@ import 'presentation/documents_manage.dart';
 import 'presentation/heritage.dart';
 import 'presentation/judgment.dart';
 import 'presentation/library.dart';
-import 'presentation/nomosphere.dart';
+import 'presentation/simulation.dart';
 import 'presentation/search.dart';
 import 'presentation/sign_in.dart';
 import 'presentation/chat.dart';
@@ -74,8 +74,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       // accounts, proposed (D-343): drawn, wired to nothing until the sign-in method is chosen
       GoRoute(path: '/sign-in', pageBuilder: (context, state) => _stitched(state, const SignInScreen())),
       GoRoute(path: '/chat', pageBuilder: (context, state) => _stitched(state, ChatScreen(initial: state.uri.queryParameters['q'] ?? ''))),
-      GoRoute(path: '/simulation', pageBuilder: (context, state) => _stitched(state, const NomosphereScreen(asTab: true))),
-      GoRoute(path: '/nomosphere', pageBuilder: (context, state) => _stitched(state, const NomosphereScreen())),
+      // D-421: the Simulation tab opens or installs Nomosphere, the 3D courtroom app; the text hearing is gone (owner)
+      GoRoute(path: '/simulation', pageBuilder: (context, state) => _stitched(state, const SimulationScreen())),
+      GoRoute(path: '/nomosphere', redirect: (context, state) => '/simulation'),
       // precedent (D-184): the Judgments tab, a court's decisions, one judgment, and the decisions citing a law
       GoRoute(path: '/judgments', pageBuilder: (context, state) => _stitched(state, const PrecedentScreen())),
       GoRoute(

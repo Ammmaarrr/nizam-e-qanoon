@@ -67,6 +67,16 @@ StatusWording lawStatusWording({
         case 'repealed_in_each_territory':
           return StatusWording(
               Standing.notLaw, 'Repealed', 'It has been repealed in every territory it applied to${_on(from)}.');
+        case 'repealed_official_print_note':
+          // D-422: the official print of the law notes its repeal; the corpus does not hold the repealing law
+          return StatusWording(Standing.notLaw, 'Repealed',
+              'The official print of this law notes that it was repealed${from == null ? '' : ' with effect from $from'}.');
+        case 'repealed_outside_cantonments_official_print':
+          // D-422: kept only in cantonment areas, where the Cantonments Rent Restriction Act, 1963 applies over it
+          return StatusWording(Standing.notLaw, 'Repealed outside cantonments',
+              'The official print of this law notes that it was repealed outside cantonment areas'
+              '${from == null ? '' : ' with effect from $from'}. In a cantonment, the Cantonments Rent Restriction '
+              'Act, 1963 applies.');
         case 'repealed_date_not_established':
           return const StatusWording(
               Standing.notLaw, 'Repealed', 'A later law repeals it. The date of the repeal is not established.');

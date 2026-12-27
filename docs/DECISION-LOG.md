@@ -1172,6 +1172,251 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-423 · 2026-12-27 · The reply: a verified answer is written once more for the person who asked, every sentence checked by rules, the claims kept behind it; a provision that names the governing one joins the packet; a claim stated twice no longer refuses the whole answer
+Area: retrieval, generation, API, app, hosting (D-353, D-355, D-364, D-377, D-395, D-418, D-420, D-422; docs/05 §4, §7; docs/13) · Status: standing
+- **Why (owner's review of the Sindh eviction answer, 26 Dec, its R1–R10).** The reader was shown the checked claims
+  themselves: law words, the same point several times, "the evidence provided does not include", a question about the
+  province already chosen, no short answer first and no next step. Owner, 27 Dec: next steps say what the law allows.
+- **Decision: a reply step after T4** (`nizam/generation/reply.py`), English legal answers only. One call to the base
+  writer, no retry, given only the verified claims, the limits the cited law prints, and the open questions. It returns
+  a short answer, up to three sections, what the law allows next, what would change the answer, and one question.
+  - **Every sentence is checked by rules, never by a model** (D-353): it cites a claim or limit; T0's forbidden words;
+    English; the advice register; no system words; "always/never" only from a claim; T1 (numbers, names, modality,
+    place, polarity); no added negation; no law the claims do not name.
+  - **A claim's conditions are judged over the whole reply**: each "if", "unless", "within" of a claim must reach the
+    reader through some passing sentence that cites it.
+  - **Nothing verified is lost.** A failed sentence is replaced by its claims in their own words; a claim no sentence
+    covers is shown under "Also in the law". If the call fails, the reply is composed from the claims.
+  - The claims, verdicts and raw completion stay in the INV-3 record; `replay()` re-judges the stored reply.
+  - `NIZAM_REPLY=off` turns the step off.
+- **Found by reading the live replies, and fixed (policy /1 → /6, check /1 → /7, schema /1 → /4):**
+  - *Yes or No first.* Offered every answer type, the writer called 126 of 127 answers "direct". The question's own form
+    now decides which types are offered (`answer_types`). A first fix scored higher and was worse: made to choose, the
+    writer said "Yes, beating students with a stick is not allowed". Now the sentence is written before its label, a
+    "Yes" that its own first clause contradicts is taken off (`_opener_agrees`), no Yes or No is ever added by the
+    machine, and the label follows the words shown.
+  - *Repeats.* A later line on the same claims that adds no word, number or condition is dropped; the first next step stays.
+  - *Limits.* A limit must open its text (OCR blocks no longer pass). A proviso that opens a list carries the list or is not shown; amendment brackets go; a saving for cases
+    pending when a law of ten or more years ago commenced is not shown.
+  - *An invented explanation* ("The Chairman is the head of the local union council where the marriage was registered")
+    passed every rule. An explanation of an official, court or body must now come from a claim, the cited law or the
+    question (`REPLY_ADDED`): 2 of 1,276 golden dev sentences are refused by it.
+  - *Three wrong lines that passed every check* (session 6, read by hand; each verified claim behind them was right):
+    "at 16 days late you are still inside the 15-day grace period"; "the landlord to be told to pay the arrears"; "No,
+    your landlord cannot evict you without notice", on a claim that never speaks of notice. Three rules, each general:
+    the reader's own number must fall on the side of the law's number the sentence says (`T1_MEASURE`, also for the
+    claims); a party the cited law orders to do a thing is not swapped (`REPLY_PARTY`); what cannot be done "without" a
+    thing is a thing the cited claims name (`REPLY_WITHOUT`). On 68 stored live replies they refuse four lines (the
+    last kind twice) and nothing else; on 1,342 golden dev sentences, none. Policy /6 tells the writer the same.
+  - Replies to Roman Urdu questions are in English, as the answer is; Urdu keeps its own checked step.
+- **Decision: T0/4.** When the only errors of a draft are claims stated twice word for word, the second copy is dropped
+  (`drop_repeats`) and recorded; any other error refuses the whole draft as before.
+- **Decision: T1/6 and T1/7.** A rule the law gives only "in the absence of" another's ground says so
+  (`T1_ALTERNATIVE`): a tenant with an agreed payment day was told the sixty days for tenants without one. Not asked
+  where the reader has said the ground is absent ("We never agreed a payment day"), which first refused a right answer.
+  T1/7 is `T1_MEASURE` above. Golden dev: 122 and 127 verified in the two halves before and after, none lost.
+- **Decision: the writer's shared context is given out by size** (`serve_qwen4.py`, `NQ_CTX_TOKENS`). The four slots share
+  one context. On 27 Dec three long answers held 23,401 + 23,778 + 18,358 = 65,537 tokens of 65,536, and llama-server
+  stopped all three. A request now waits until its prompt and its longest reply fit beside those running. On the L40S the
+  context goes from 65,536 to 131,072 (24,557 MiB loaded against 22,665); Kaggle keeps 65,536 and waits instead.
+- **Decision: the connection.** In session 5 most connections to Modal's tunnel were reset as they opened and an answer
+  took ~12 minutes; the relay waited 3 s after each. It now waits 0.5 s when nothing had been sent, the session publishes
+  a Cloudflare address beside Modal's, and `tools/modal/pick_route.py` picks the one that opens more often. Whose fault
+  the resets were is not known; the next two sessions had none.
+- **Decision: `named_by` in assembly.** A provision of the same law that refers to a governing one and shares a word with
+  the question joins the packet, one per governing unit (`NIZAM_NAMED_BY=1`).
+- **App and API.** `/v1/answers` returns `reply` beside the claims; the app draws it, with one question that can be
+  answered by a tap. "No judgment was found that applies this law to a situation like yours" replaces the old note.
+- **Measured (golden dev; the test split was not touched).**
+  - `named_by` off → 1: necessary provisions 278 of 292 both ways; relevant 26 → 27 of 46; text checks 241 → 242 of 250;
+    median packet 21,046 → 24,656 characters.
+  - `drop_repeats`: golden dev unchanged (122 and 127 verified in the two halves, none lost); it answers one review
+    question that was refused.
+  - The reply, live on the base writer over 127 verified golden dev answers, first version → last full run: points stated
+    in the reply's own words 660 → 730 of 797 (every one shown in both); lines said twice 14 → 0; median 13.3 → 12.4 s
+    with several running. Host peak was 28.4–28.9 GiB over four sessions.
+  - The first word, 61 golden dev yes/no questions read by hand: with the answer type written before the sentence, 3
+    wrong first words; with the sentence first, 1 ("Yes ... your obligation to pay interest stands extinguished"), which
+    the rule below now takes off. Schema /4 writes the sentence first. That full shape was measured on these 61 only.
+  - Policy /6 and check /7, live on the same 127 answers: 727 of 796 points in the reply's own words (725 under /5 and the same rules), all shown, 0 lines said twice, 0 fallen back, median 12.6 s; opening words read by hand (18 No, 55 Yes or It depends): none contradicts the law it cites, and three muddled openers of /5 are put right ("Yes, the school can refuse on other grounds, but not because your daughter is deaf" is now "No"). Read by us, not by a lawyer.
+  - The review's 19 questions, live on the final code, four at once: 16 answered, 3 refused by the checks (FIR refused: a
+    rule resting on a judgment; tax below the limit: a quote not in the law; defective goods: a negation the law does not
+    state), none lost to the server or the connection. Median 66.6 s with four at once; about 47 s with two.
+    Which questions are refused varies from run to run.
+  - Seven L40S sessions, $4.73. Two were cut short by faults (the connection, the context).
+- **Memory.** Host RAM peaked at 28.4–28.9 GiB over the sessions (sampled every 5 s): writer 13.1 GiB loaded, growing about 9 GiB in use;
+  retrieval 5.6 GiB. The Modal request goes from 64 to 32 GiB.
+- **Open.**
+  - No rule can tell that a Yes or No is the right one; the lawyer-labelled set (P1) must. The errors above were found only
+    by reading; more kinds should be expected.
+  - Three of the 19 review questions got no answer on the last run.
+  - **The review's L5 is not fixed.** Section 19 of the Sind Rented Premises Ordinance (the Controller's notice and the days
+    to reply) is still not in the packet for "Can my landlord in Karachi evict me without notice?": search finds the
+    eviction sections, not the procedure. The full list of grounds in s.15(2) (L3) is given to the writer, which still
+    states only unpaid rent.
+  - The card is full at its peak (45,448 of 46,068 MiB in both of the last sessions). With the larger context the retrieval cap
+    of 21 GiB cannot be reached; nothing failed, but the cap should be set to 19 GiB and measured.
+  - The same question can cite different laws on two runs (Lahore eviction: the Rented Premises Act alone, then two farm
+    tenancy Acts beside it).
+  - A clause list nested one level too high (s.15(2) of the Sind Rented Premises Ordinance): the pattern appears 2,280
+    times in 865 laws. The text is whole and in order; repair means re-segmenting released laws: owner's decision.
+  - Urdu answers still show the claims, not a reply. The Sindh High Court order in C.P. S-606/2025 (L6) is not checked.
+- Where: nizam/generation/{reply,generate,record,t0,t1,draft,t4}.py, nizam/api/answers.py, nizam/retrieval/assembly.py,
+  nizam/storage/evidence_read.py, apps/mobile/lib/presentation/{answer_view,chat}.dart, evals/{reply_eval,reply_yesno}.py,
+  tools/e2e/ask_live.py, tools/modal/{live_l40s.py,live_connect.sh,pick_route.py},
+  ml/courtroom_corpus/kaggle/live_backend/{serve_qwen4,tunnel_relay,launch_live_qwen4}.py; tests/test_reply.py, tests/test_assembly_named_by.py.
+
+### D-422 · 2026-12-27 · Repeals the corpus prints but did not read: the recorders read a title past its lead-in, a repeal list's child items and "the provisions of X relating to <province>"; a repeal only the official print notes gets its own record (0162); 241 laws stop being current
+Area: corpus, schema, serving (D-039, D-103, D-104, D-352, D-417, D-420; docs/03b, docs/SCHEMA.md) · Status: standing
+- **Why (owner's review of the Sindh eviction answer, 26 Dec; its problem L1).** The answer served the Sindh Rent
+  Restriction Act, 1952 and the Karachi Rent Restriction Act, 1953 as "In force", beside the Sindh Rented Premises
+  Ordinance, 1979. An audit of every released law that a held, released law names in a repeal clause found 205 still
+  served as current, and diagnosis showed why: the recorders (0066 and 0095) read a clause's title from the start of
+  its sentence, so "On the coming into force of this Act, the Coal Mines Labour Welfare Fund Act, 1947 ... shall stand
+  repealed" (Excise Duty on Minerals (Labour Welfare) Act, 1967 s.12(1)) matched no law. They never read "The
+  following enactments are hereby repealed:--" lists whose enactments are child clauses, nor titles with brackets
+  ("(Labour Welfare)"), nor "The provisions of the Child Marriage Restraint Act, 1929, relating to the Province of
+  Sindh are hereby repealed". The owner's presumption of force (D-039) covers only laws whose force cannot be
+  verified; these could be verified from the corpus's own text.
+- **Decision: the recorders' /3 readings** (`nizam.statutory_repeal_text/3`, `nizam.territorial_repeal_text/3`):
+  - **a title read past its lead-in.** The words after each inner "the" are tried too, and the words dropped decide
+    what the clause repeals. Part words joined to the title ("section 9 of the", "Clause (5) of section 2 and sections
+    43, ... and 54 of the", "the Schedule to the") never repeal the whole. A qualifier ("so far as", "except", "only")
+    is not a whole repeal. "The provisions of the" is a whole repeal only where the clause confines it to the
+    repealer's own territory (the territorial recorder). Another year means another enactment's words, never read.
+    Anything else ("On the coming into force of this Act,", "Subject as hereafter provided in this section") is the
+    clause's own lead-in;
+  - **titles may hold a bracket**, never a label bracket ("(1)", "(a)") nor a citation that holds a year;
+  - **a list repeal reads its first enactment and the ", and the" joiner**; a qualifier opening the sentence binds
+    every item ("So far as the religious endowments included in this Act are concerned the Religious Endowment Act,
+    1863, and the Charitable and Religious Trust Act, 1920, are hereby repealed": KP Sikh Religious Endowment Act,
+    1944 s.52, neither repealed);
+  - **a repeal list's child items** (`LIST_CHILDREN_SQL`): an item is read when it is nothing but one enactment's
+    title, year, citation, a footnote numeral and a joining word; anything more is that item's qualifier;
+  - **what a whole repeal adds is not a narrowing** ("and the rules made thereunder", "together with the Act amending
+    it"); but "all notifications with regard to ...", "any orders", or a title ending "... to" is something under the
+    Act, not the Act (KP Mines and Minerals Act, 2017 s.66 leaves the KP Finance Act, 2024 standing);
+  - **territorial:** "relating to" and "applicable to" read as a territorial qualifier only when a place follows
+    ("relating to the registration of societies" does not).
+- **Decision: what the recorders refuse**, each a test:
+  - a repeal deferred by its own clause ("shall stand repealed on such date as the Federal Government may by
+    notification ... appoint": National Agri-trade and Food Safety Authority Act, 2026 s.34(1));
+  - a repealer whose commencement is a named open question (`COMMENCEMENT_OPEN`: the Punjab Labour Code, 2026, D-104;
+    its 26 repeals wait). A repealer is not refused just for having no recorded commencement: that dropped the Income
+    Tax Ordinance, 2001's repeal of ITO 1979 and others in the first attempt, and the owner presumption holds them;
+  - provisions that print a repeal but are not the repealer's own enactment (`NOT_THE_REPEALER`): the Estacode (a
+    compilation reprinting the service laws); the Emigration Act, 1976 document's "s.45", which is the Drugs Act,
+    1976's text; and the Contempt of Court Act, 2012, whose standing is to be verified (open below).
+- **Decision: a repeal only the official print notes** (migration 0162, `official_print_repeal_note`, docs/SCHEMA.md).
+  The official Pakistan Code print of the Karachi Rent Restriction Act, 1953 (fetched 27 Dec, sha256 kept, page 3)
+  notes it was "repealed in its application to areas other than Cantonment areas by the West Pakistan Ordinance No. 38
+  of 1962, s. 3 (1) (with effect from the 1st July, 1963)". Our held text (document 2940) is an older print without
+  the note, and the corpus does not hold that Ordinance, so neither 0066 nor 0095 can carry it. The record keeps the
+  note verbatim with the print's identity; `v_instrument_currency` counts it as a territorial exit, with reasons
+  `repealed_official_print_note` and `repealed_outside_cantonments_official_print`. The app words both
+  (`law_status.dart`): "Repealed outside cantonments ... In a cantonment, the Cantonments Rent Restriction Act, 1963
+  applies." The review's rule "ask before changing the database structure" was met by the owner's "do all end to end
+  fully complete": a new table, no existing column changed.
+- **Two rows by hand** (`tools/evidence/official-print-repeals-2026-12-27.sql`, method `nizam.statutory_repeal_by_hand/1`):
+  - the Sindh Rent Restriction Act, 1952 (document 9414) is repealed by the West Pakistan Urban Rent Restriction
+    Ordinance, 1959, Schedule item (iv), from 23 Feb 1959: the schedule names it as "the Sind Rent Restriction Act,
+    1952" in a row the recorders cannot read;
+  - a /2 row is **withdrawn**: "Patents and Designs Act, 1911 ← Registered Designs Ordinance, 2000 s.36" repealed only
+    sections of the 1911 Act (the LEAD_PART reading above now refuses it). The Act stays repealed by the Patents
+    Ordinance, 2000 s.106(1), which the recorder reads under Art. 270AA.
+- **Measured (27 Dec).** Dry runs went from 238 to ~500 recordable statutory clauses and from 91 to ~170 territorial
+  ones. Every new row was read by hand against its clause before it was recorded (`review_stat_new.txt`,
+  `review_terr_new.txt`, in `/mnt/e/nizam-data/e2e/l1-1227/audit/`). False readings found that way became the refusals
+  and guards above.
+  - Recorded: **268 statutory rows**, naming 241 released laws; all 241 are now not current (120 with a dated repeal,
+    121 undated). **82 territorial rows**: 75 law-and-territory pairs, among them the Child Marriage Restraint Act,
+    1929, the Motion Pictures Ordinance, 1979, the Mental Health Ordinance, 2001 and the Zakat and Ushr Ordinance,
+    1980 leaving Sindh.
+  - Served laws: **8,635 → 8,536 current**; 1,551 not current, 658 historical, of 10,745.
+  - `./nz audit`: 59 of 59. A16 failed once, until the serving snapshot was refreshed after `apply_instrument_metadata`.
+  - In Sindh, as of today, `operative_provision` serves the Cantonments Rent Restriction Act, 1963 (149 provisions) and
+    neither the 1952 nor the 1953 Act.
+- **Open.**
+  - Ordinance repealers outside the Art. 270A/270AA windows, and the West Pakistan Ordinances of 1958–62, still
+    repeal nothing here (they could lapse; a verified reading per Ordinance is needed). The 1959 Ordinance's other
+    schedule items (Baluchistan, NWFP 1946, Bahawalpur 1947) wait on that.
+  - The Ehtesab Act, 1997's only repeal evidence is an Estacode row; NAO 1999 s.35(a) repeals it, but NAO's
+    enacted_on is not recorded, so it is not counted as continued.
+  - The Contempt of Court Act, 2012 is served as current; its standing is to be verified.
+  - GB repealers; 114 candidates that a note, not a clause, names.
+  - Catalogue defects seen on the way: document 953's display title ("System of Sardari (Abolition) Act, 1976" on
+    the Representation of the People Act, 1976); number conflicts on documents 9583 (XVII/XVIII) and 9748
+    (XXXVII/XXXVI), where the segmenter's value is kept.
+  - Three Estacode rows recorded before this stand; the laws they name also have their real repealers.
+- **Tests.** `tests/test_repeal_recorders_v3.py` (26, one per reading and refusal above, on the clause that taught
+  it), with `test_statutory_repeal.py`, `test_territorial_repeal_clause.py` and `test_record_status.py`: 75 passed.
+  App: `test/law_status_test.dart` (8 passed).
+- Where: tools/record_statutory_repeals.py, tools/record_territorial_repeals.py;
+  infra/postgres/migrations/0162_official_print_repeal_note.sql; tools/evidence/official-print-repeals-2026-12-27.sql;
+  apps/mobile/lib/domain/law_status.dart; docs/SCHEMA.md; CLAUDE.md (currency figures).
+
+### D-421 · 2026-12-26 · The chat opens from the header on every screen; the Simulation tab is the way into Nomosphere, opening the 3D courtroom app or installing it from the Nizam API after a sha256 check; the text hearing is gone
+Area: L7 app, L6 API, Nomosphere (unity/), serving (D-323, D-336, D-410, D-418; docs/NOMOSPHERE-INTEGRATION.md) · Status: built
+- **Why (owner, 26 Dec).** "chat option should be in the header also the text hearing is stupid instead it should be
+  nomosphere button so we can go to unity if it isn't installed it installs it". Before this, the chat was reached
+  only from Discover's Ask card; the Simulation tab was a text-only appeal (Ahmed Khan v. The State) that had none of
+  the trial built since D-409; and the 3D courtroom had never been built for Android, so "Continue to Nomosphere"
+  always fell back to that text hearing on a phone.
+- **The chat in the header.** `LibraryScaffold`'s header carries "Ask Nizam" (a chat icon) on every screen but the chat
+  itself, beside search. The chat stays as it was (nothing a person asks is written to the device); the owner will say
+  what is wrong with how an answer reads before that changes.
+- **The Simulation tab** (`apps/mobile/lib/presentation/simulation.dart`): the courtroom's moving picture, one button,
+  then what the courtroom is. The button follows what the device and the server hold:
+  - installed and current: "Enter the courtroom";
+  - installed, and the server's version code is higher: the same, with "Update to …" beside it;
+  - not installed: "Install Nomosphere · <size>", a download with its progress, then Android's own installer, which
+    asks the reader to confirm (and once, to allow this app to install apps);
+  - nothing on the server: "Not available yet", never an error; off Android: "Android only".
+  Discover's "Continue to Nomosphere" opens the courtroom, or goes to the tab when it is not installed. `/nomosphere`
+  redirects to the tab.
+- **The download is checked before anything is installed (docs/11).** `CourtroomInstaller` streams the file, hashes it
+  as it arrives, and deletes it if its sha256 is not the server's; only a matching file reaches the installer.
+- **The API serves it** (`nizam/api/companion.py`, on in every mode): `GET /v1/apps/nomosphere` (package, version,
+  version code, size, sha256) and `GET /v1/apps/nomosphere.apk`. `NIZAM_COURTROOM_APK` names the file; `./nz api`
+  defaults it to `unity/Builds/nomosphere.apk` (empty: none offered). The build writes `nomosphere.apk.json` beside the
+  file with the version it set (`NQ_COURTROOM_VERSION`, `NQ_COURTROOM_VERSION_CODE`).
+- **One address for the courtroom.** The app opens the courtroom with `NOMOSPHERE_BASE_URL` in the intent extra
+  `nq_backend_url`; Unity's `LaunchSettings` reads it, and the voice routes follow the same origin. A developer's
+  `NQ_UNITY_BACKEND_URL` still wins; with neither, `Resources/BackendConfig.json` stands. On a real host the phone needs
+  no `adb reverse`.
+- **The text hearing is removed** (owner): `presentation/nomosphere.dart`, `data/nomosphere_client.dart` and their tests.
+  The courtroom service's appellate routes stay; Unity uses them.
+- **Google Play.** `REQUEST_INSTALL_PACKAGES` is a permission Play restricts. A Play release gives the courtroom its own
+  listing and the button opens that; this install path is for the APK the project hands out.
+- **The Android courtroom, built for the first time here.** Unity 6000.0.25f1's Android module (Unity-signed, verified),
+  its JDK 17 and NDK r23b were added (E: and D:, nothing on C:); the SDK's build-tools 34, platforms 34/35 and cmake
+  3.22.1 were already there. The built-in module `com.unity.modules.androidjni` had to join the manifest (the player
+  reads the intent through `AndroidJavaClass`). IL2CPP took 4 min 54 s; the APK is 117 MB with ARM64 and x86_64 (ARM64
+  alone for phones is smaller). The build asks for OpenGL ES 3 first and Vulkan second: with Unity's automatic choice
+  the player took Vulkan and its graphics thread crashed 16 s after start, twice, on the Android 16 emulator, whose
+  GPU here is the SwiftShader software renderer; forced to ES it ran. A real phone's Vulkan may not crash, but ES 3 is
+  on every phone this targets and the courtroom needs nothing Vulkan alone gives.
+- **Checked end to end on the emulator (Pixel 8a image, Android 16), against the live API on WSL.** Not installed: the
+  tab offered "Install Nomosphere · 117 MB", downloaded with its progress, Android asked once to allow this app to
+  install apps, then its own installer; installed, the tab showed "Enter the courtroom", and the button opened the
+  courtroom, which logged `Courtroom API configured for http://172.22.238.56:8100` (the app's address, no `adb
+  reverse`) and drew its menu, Urdu joined. Update: a 0.1.1 build (version code 2) on the server made the tab offer
+  "Update to 0.1.1 · 117 MB"; Android's "Do you want to update this app?", then 0.1.1 installed, the tab back to "Enter
+  the courtroom" alone, and the courtroom ran past the old crash with the address again. A hearing was not played:
+  the GPU models are down (D-364).
+- **Open.** The courtroom has no icon of its own (Unity's default shows in the installer). The first 117 MB download
+  over the emulator's bridge took about 8 minutes; the second under a minute.
+- **Tests.** API: `tests/test_companion.py` (4). App: `test/simulation_test.dart` (7), `test/courtroom_installer_test.dart`
+  (5: a matching file kept with progress to the end, a mismatch deleted and never offered, a refused download leaves
+  nothing, an unreachable server said so), `test/courtroom_launcher_test.dart` (3). The four goldens that show the
+  header were redrawn for the new icon and nothing else (the diff is the icon alone). The app's suite: 112 passed,
+  `flutter analyze` clean.
+- Where: apps/mobile/lib/design/components.dart, lib/presentation/simulation.dart, lib/presentation/nomosphere_motion.dart,
+  lib/data/courtroom_launcher.dart, lib/data/courtroom_installer.dart, lib/main.dart, lib/presentation/discover.dart,
+  android/.../MainActivity.kt, AndroidManifest.xml, pubspec.yaml (crypto, already locked); nizam/api/companion.py,
+  nizam/api/library.py; nz; unity/Assets/Scripts/LaunchSettings.cs, BackendClient.cs, VoiceContracts.cs,
+  unity/Assets/Editor/BuildNomosphereAndroid.cs; docs/NOMOSPHERE-INTEGRATION.md.
+
 ### D-420 · 2026-12-26 · F5 and F7 closed: a law another records as expired stops being current, the courts' names for a provision join law search, and the second reranker lane shares the first's weights under a 21 GiB budget
 Area: L1/L2 currency (0159, 0160), L2 court names (0161), L3 retrieval, inference service, serving (tools/modal), L7 app (D-039, D-099, D-180, D-248, D-338, D-371, D-388, D-417, D-418, D-419; docs/E2E-LIVE-L40S-2026-12-24.md §8–9) · Status: built; tested; measured live on a Modal L40S; the GPU stopped
 - **Why.** The owner asked for F5 and F7 to be closed properly, for a better answer than a second reranker copy if the

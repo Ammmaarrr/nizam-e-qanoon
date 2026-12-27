@@ -11,8 +11,9 @@ mkdir -p $ROOT/logs
 cd $ROOT
 rm -f /tmp/nq_urls.json
 $MODAL volume get nizam-live /live/urls.json /tmp/nq_urls.json --force > /dev/null
-WURL=$(python3 -c "import json;print(json.load(open('/tmp/nq_urls.json'))['writer'])")
-GURL=$(python3 -c "import json;print(json.load(open('/tmp/nq_urls.json'))['gpu'])")
+# D-423: Modal's tunnel or Cloudflare's, whichever opens more connections from this network right now
+WURL=$(python3 $ROOT/tools/modal/pick_route.py /tmp/nq_urls.json writer)
+GURL=$(python3 $ROOT/tools/modal/pick_route.py /tmp/nq_urls.json gpu)
 WTOKEN=$(python3 -c "import json;print(json.load(open('$CONN'))['writer'])")
 GTOKEN=$(python3 -c "import json;print(json.load(open('$CONN'))['gpu'])")
 

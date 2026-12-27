@@ -25,11 +25,23 @@ public static class BuildNomosphereAndroid
         PlayerSettings.productName = "Nomosphere";
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, PackageName);
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
-        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+        // Phones are ARM64. NQ_ANDROID_X86_64=1 adds x86_64 so an emulator runs it natively (a larger file).
+        PlayerSettings.Android.targetArchitectures = Environment.GetEnvironmentVariable("NQ_ANDROID_X86_64") == "1"
+            ? AndroidArchitecture.ARM64 | AndroidArchitecture.X86_64
+            : AndroidArchitecture.ARM64;
+        // D-421: the Nizam app installs this file and offers an update when the server's version code is higher.
+        PlayerSettings.bundleVersion = Environment.GetEnvironmentVariable("NQ_COURTROOM_VERSION") ?? "0.1.0";
+        PlayerSettings.Android.bundleVersionCode =
+            int.TryParse(Environment.GetEnvironmentVariable("NQ_COURTROOM_VERSION_CODE"), out var code) && code > 0 ? code : 1;
         // The courtroom service is plain HTTP on the developer's own machine.
         PlayerSettings.insecureHttpOption = InsecureHttpOption.AlwaysAllowed;
         PlayerSettings.Android.forceInternetPermission = true;
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
+        // D-421: OpenGL ES 3 first, Vulkan only where ES 3 is missing. With Unity's automatic choice the player took
+        // Vulkan and its graphics thread crashed 16 s after start on the Android 16 emulator, twice; with ES it ran.
+        PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
+        PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,
+            new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3, UnityEngine.Rendering.GraphicsDeviceType.Vulkan });
 
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
@@ -39,6 +51,12 @@ public static class BuildNomosphereAndroid
         });
         var summary = report.summary;
         Debug.Log($"NQ_BUILD result={summary.result} errors={summary.totalErrors} bytes={summary.totalSize} output={Output}");
+        if (summary.result == BuildResult.Succeeded)
+        {
+            // the API reads this beside the file (nizam/api/companion.py); it hashes the file itself
+            System.IO.File.WriteAllText(Output + ".json",
+                $"{{\"version\": \"{PlayerSettings.bundleVersion}\", \"version_code\": {PlayerSettings.Android.bundleVersionCode}}}\n");
+        }
         if (Application.isBatchMode) EditorApplication.Exit(summary.result == BuildResult.Succeeded ? 0 : 1);
     }
 

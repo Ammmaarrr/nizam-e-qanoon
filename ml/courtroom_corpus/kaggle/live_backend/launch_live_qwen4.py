@@ -371,7 +371,7 @@ if llama is None:
     raise RuntimeError("llama-server exited before becoming ready")
 print("NQ_SERVING_BATCH=" + serve_cfg, flush=True)
 print("NQ_STAGE=qwen4_ready", flush=True)
-os.environ.update({"NQ_KAGGLE_TUNNEL_TOKEN_SHA256": "@TOKEN_SHA256@", "NQ_KAGGLE_MODEL": "Qwen/Qwen4-35B-A3B", "NQ_SLOTS": "@SLOTS@",
+os.environ.update({"NQ_KAGGLE_TUNNEL_TOKEN_SHA256": "@TOKEN_SHA256@", "NQ_KAGGLE_MODEL": "Qwen/Qwen4-35B-A3B", "NQ_SLOTS": "@SLOTS@", "NQ_CTX_TOKENS": "@CTX@",
                    "NQ_LLAMA_ALIAS": "@ALIAS@", "NQ_GGUF_REVISION": "@REV@",
                    "NQ_COURT_LORA_FILE": "@COURT_LORA_FILE@", "NQ_COURT_LORA_SHA256": "@COURT_LORA_SHA256@"})
 pathlib.Path("/kaggle/working/serve_qwen4.py").write_text(@SERVER@, encoding="utf-8")

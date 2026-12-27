@@ -623,6 +623,91 @@ _CLAIM_GIVES_PARTY = re.compile(r"\b(?:argu\w*|contend\w*|submi\w*|pray\w*|alleg
                                 r"grievance|counsel)\b", re.I)
 
 
+_ABSENCE = re.compile(r"\b(?:in\s+(?:the\s+)?absence\s+of|failing|where\s+there\s+is\s+no|if\s+there\s+is\s+no)\s+"
+                      r"(?P<what>[^,;:.]{3,80}?)\s*,?\s*$", re.I)
+_SAYS_ABSENCE = re.compile(r"\b(?:absence|absent|without|failing|(?:if|where|when)\s+(?:there\s+(?:is|was)\s+)?no|"
+                           r"(?:is|was|are|were|has|have|had)\s+(?:not|no|never)\s+(?:been\s+)?(?:\w+\s+)?"
+                           r"(?:agree|fix|made|given|specif)\w*|never\s+\w+)\b", re.I)
+
+
+def _reader_says_absence(question: str, what: str) -> bool:
+    """the reader says the ground is absent for them ("We never agreed a payment day", for "such agreement")"""
+    ground = {w.lower()[:5] for w in re.findall(r"[A-Za-z]{5,}", what)} - {"where", "there", "their", "which"}
+    return any(_SAYS_ABSENCE.search(s) and ground & {w.lower()[:5] for w in re.findall(r"[A-Za-z]{5,}", s)}
+               for s in re.split(r"(?<=[.;?!])\s+", question or ""))
+
+
+def dropped_alternative(claim: str, quotes: list[str], sources: list[str], question: str = "") -> str | None:
+    """t1/6 (D-423): the law gives two rules, the second only "in the absence of" the first's ground ("within fifteen days
+    after the expiry of the period fixed by mutual agreement, or in the absence of such agreement, within the sixty
+    days"), and the claim quotes the second from after those words and does not say when it applies. It told a tenant with
+    an agreed date that the landlord must wait sixty days. A stated alternative is wrong, not merely incomplete: another
+    claim that quotes the whole rule does not cure it, so this is no T1_CONDITION (D-384)"""
+    for q in quotes:
+        for src in sources:
+            sent = quote_sentence(q, src)
+            if sent is None:
+                continue
+            m = _ABSENCE.search(sent[:max(0, sent.find(_norm(q)))])
+            if m and not _SAYS_ABSENCE.search(claim) and not _reader_says_absence(question, m.group("what")):
+                return " ".join(m.group(0).split())
+            break
+    return None
+
+
+_NOT_REACHED = re.compile(
+    r"\bnot\s+yet\b|\bcannot\s+yet\b|\b(?:still|are|is|you're)\s+(?:still\s+)?(?:inside|within|under|below|short\s+of|"
+    r"less\s+than|fewer\s+than)\b|\b(?:has|have)(?:\s+not|n't)\s+(?:yet\s+)?(?:passed|expired|ended|lapsed|run\s+out)\b"
+    r"|\b(?:is|are)(?:\s+not|n't)\s+(?:yet\s+)?(?:up|over|past|enough|beyond)\b", re.I)
+_REACHED = re.compile(
+    r"\b(?:has|have)\s+(?:already\s+|now\s+)?(?:passed|expired|ended|lapsed|run\s+out)\b"
+    r"|\b(?:is|are|you're)\s+(?:already\s+|now\s+)?(?:past|over|beyond|outside|more\s+than|longer\s+than|above)\b"
+    r"|\bexceeds?\b(?<!not exceed)|\btoo\s+late\b", re.I)
+
+
+def _placed(text: str) -> list[tuple]:
+    """[(value, unit, position)] of the whole numbers with a unit a text states, in order"""
+    out, taken = [], []
+    for m in _DIGITS.finditer(text):
+        out.append((float(m.group(1).replace(",", "")), _unit(text, *m.span()), m.start()))
+        taken.append(m.span())
+    for m in _WORDNUM.finditer(text):
+        if any(a <= m.start() < b for a, b in taken):
+            continue
+        for a, b in _numbers_in_run(m.group(0)):
+            v = _words_value(m.group(0)[a:b])
+            if v is not None:
+                out.append((float(v), _unit(text, m.start() + a, m.start() + b), m.start() + a))
+    return sorted((x for x in out if x[1]), key=lambda x: x[2])
+
+
+def measure_misread(text: str, question: str) -> str | None:
+    """t1/7 (D-423): the reader's own number set on the wrong side of the law's. "At 16 days late you are still inside the
+    15-day grace period" passed every check: both numbers were known, one from the question and one from the law. Where
+    one sentence states both, in one unit, and says the law's is reached or not reached, the arithmetic must agree.
+    Read against the law's number nearest the reader's; equal numbers are not judged (whether the last day counts is a
+    question of law), nor is a sentence that says both ways unless neither can be true"""
+    asked = {q for q in quantities(question) | _urdu_quantities(question) if q[1] in ("day", "week", "month", "year", "money")}
+    if not asked:
+        return None
+    for sent in re.split(r"(?<=[.;?!])\s+", text):
+        placed = _placed(sent)
+        for v, u, at in placed:
+            if (v, u) not in asked:
+                continue
+            laws = [(abs(p - at), w) for w, wu, p in placed if wu == u and (w, wu) not in asked]
+            if not laws:
+                continue
+            short_of, past = bool(_NOT_REACHED.search(sent)), bool(_REACHED.search(_NOT_REACHED.sub(" ", sent)))
+            near, values = min(laws)[1], [w for _d, w in laws]
+            wrong = (v > max(values) or v < min(values)) and len(values) > 1 if short_of and past else \
+                (v > near) if short_of else (v < near) if past else False
+            if wrong:
+                n = lambda x: int(x) if x == int(x) else x  # noqa: E731
+                return f"{n(v)} {u} against {n(near)} {u}"
+    return None
+
+
 def misattributed(claim: str, block_kind: str | None, quotes: list[str], paragraphs: list[str]) -> bool:
     """D-316: True when the quote sits in a party's submission and the claim gives the words to the court"""
     court_voice = bool(_COURT_SAYS.search(claim)) or block_kind in ("interpretation", "holding", "reasoning")
@@ -737,6 +822,9 @@ def check(text: str, sources: list[str], jurisdictions: set[str], territory: str
                 continue
             v = int(q[0]) if q[0] == int(q[0]) else q[0]
             return f"T1_QUANTITY: {v}{' ' + q[1] if q[1] else ''} is in no cited text"
+    misread = measure_misread(text, question)
+    if misread:
+        return f"T1_MEASURE: the reader's number is on the other side of the law's ({misread})"
     duty = _LIMITATION_DUTY.sub(" ", text) if _LIMITATION_ACT.search(names) else text
     if _OBLIGATION.search(duty) and not _OBLIGATION.search(src):
         duty = _conditions_as_must(duty, quotes, src)                  # D-384: a condition restated with "must"
@@ -882,6 +970,10 @@ def apply(rendered: RenderedDraft, packet: EvidencePacket) -> RenderedDraft:
             dc = dropped_condition(c.text, quotes, sources)
             if dc:
                 why = f"T1_CONDITION: the claim drops the quoted sentence's {dc!r}"
+        if not why and c.block_kind not in ("coverage_limit", "conflict") and not summary:
+            da = dropped_alternative(c.text, quotes, sources, packet.question or "")
+            if da:
+                why = f"T1_ALTERNATIVE: the claim does not say its rule applies only {da!r}"
         if not why and judged(c) and misattributed(
                 c.text, c.block_kind, quotes, [it.text for it in items if it.kind == "judgment_paragraph"]):
             why = "T1_ATTRIBUTION: the quoted words are a party's submission, given to the court"

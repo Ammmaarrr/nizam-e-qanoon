@@ -1077,6 +1077,27 @@ reached is `not_current`, with reason `repealed_in_each_territory`.
 `operative_provision` stops serving a law in a territory from its exit date.
 A read without `nzq.territory` still returns it, with `territory_exits`.
 
+**A repeal the official print notes** (0162, D-422). Some laws are repealed by
+a law the corpus does not hold, and only the official print of the repealed
+law says so. Neither table above can record that, because both need the
+repealing law's own text. `official_print_repeal_note` is append-only, and the
+latest row wins per law and territory. Each row keeps:
+- the note verbatim;
+- the print's URL, sha256, page, fetch time and archive path;
+- the repealing law as printed, and the date the note gives;
+- a scope: `whole`, or `outside_cantonment_areas` (the law is kept only in
+  cantonments; the corpus has no unit below a province, so the territory stops
+  being served and the reason says why).
+
+`v_instrument_currency` counts a standing note as an exit from that territory.
+A law that has left every territory it reached is `not_current`, with reason
+`repealed_official_print_note`, or `repealed_outside_cantonments_official_print`
+when every exit is a cantonment note. The rows are in
+`tools/evidence/official-print-repeals-*.sql`. First row: the Karachi Rent
+Restriction Act, 1953, repealed outside cantonments by W.P. Ordinance 38 of
+1962 from 1 July 1963. In Sindh, as of today, only the Cantonments Rent
+Restriction Act, 1963 is served.
+
 First run: 47 rows. Among them:
 - the Child Marriage Restraint Act, 1929 left ICT (2025-05-29), Balochistan
   (2025-11-18) and Punjab (2026-05-11);

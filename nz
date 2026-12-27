@@ -310,7 +310,9 @@ cmd_api() {
     start)
       pid=$(_api_pid); if [ -n "$pid" ]; then echo "  api already running (pid $pid)"; return 0; fi
       [ -x "$ROOT/.venv/bin/python" ] || die "no .venv -- run ./nz bootstrap"
+      # D-421: the courtroom app the Simulation tab installs, from the Unity build unless set (empty: none offered)
       (cd "$ROOT" && set -a && . "$INFRA/.env" && set +a && export PYTHONPATH=. POSTGRES_DB="${NIZAM_CLEAN_DB:-nizam_clean}" \
+        NIZAM_COURTROOM_APK="${NIZAM_COURTROOM_APK-$ROOT/unity/Builds/nomosphere.apk}" \
         && setsid nohup .venv/bin/python -m uvicorn nizam.api.library:create_app --factory --host 0.0.0.0 \
              --port "$API_PORT" >>"$ROOT/logs/api.log" 2>&1 < /dev/null &) >/dev/null 2>&1   # hold no caller pipe
       for i in $(seq 1 30); do

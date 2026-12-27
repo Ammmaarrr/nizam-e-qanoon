@@ -52,7 +52,8 @@ class AnswerBody extends StatelessWidget {
   final Map<String, dynamic> answer;
   final void Function(String territory)? onPickTerritory;
   /// D-361 (C1): the reader answers an "It depends on" question; the chat asks again with the fact given
-  final void Function(String question)? onAnswerFact;
+  /// D-423: [tapped] is one of the reply's tap answers; without it the reader writes their own
+  final void Function(String question, [String? tapped])? onAnswerFact;
   /// D-386: after a decline, the reader's question goes back into the box to be asked in other words
   final void Function()? onRephrase;
   const AnswerBody(this.answer, {super.key, this.onPickTerritory, this.onAnswerFact, this.onRephrase});
@@ -235,13 +236,14 @@ class AnswerBody extends StatelessWidget {
       ));
     }
 
-    // the blocks, in Urdu where a claim's Urdu passed (inUrdu) or all in the verified English
-    void blocksIn(bool inUrdu) {
+    // the blocks, in Urdu where a claim's Urdu passed (inUrdu) or all in the verified English; [keep] chooses kinds
+    void blocksIn(bool inUrdu, {bool Function(String kind)? keep}) {
       lastHeading = null;
       lastSource = null;
       bool ur(Map c) => inUrdu && c['ur'] is String;
       for (final b in (a['blocks'] as List)) {
         final kind = '${(b as Map)['kind']}';
+        if (keep != null && !keep(kind)) continue;
         final h = _blockHeading[kind];
         if (h != null && h != lastHeading) heading(h);
         lastHeading = h;
@@ -296,7 +298,72 @@ class AnswerBody extends StatelessWidget {
       }
     }
 
-    blocksIn(urduAnswer);
+    // D-423: the reply, the verified answer written for the reader and checked again on the server: the short answer
+    // first, the law in the reader's words under their own headings, what the law allows next, what would change it,
+    // the conditions the law prints in its own words, what was not found. Each line's markers open the records it
+    // rests on (INV-1). The judgments stay under their cases, as before; a reader who asked for Urdu sees the claims.
+    final reply = !urduAnswer && a['reply'] is Map ? (a['reply'] as Map) : null;
+    void replyIn(Map r) {
+      void line(Map x, {bool bold = false, bool bullet = false}) {
+        final hs = [for (final h in ((x['citations'] as List?) ?? const [])) '$h'].where((h) => citations[h] != null);
+        final record = x['by'] == 'record';
+        final spans = <InlineSpan>[
+          if (bullet) const TextSpan(text: '•  '),
+          TextSpan(text: record ? '“${x['text']}”' : '${x['text']}',
+              style: record ? const TextStyle(fontStyle: FontStyle.italic) : null),
+        ];
+        final first = hs.isEmpty ? null : citations[hs.first] as Map;
+        if (record && first != null && first['kind'] == 'provision') {
+          // the law's own words: whose they are, from the record's label (INV-1)
+          spans.add(TextSpan(text: ' (${first['label']})', style: inline,
+              recognizer: TapGestureRecognizer()..onTap = () => _open(context, first, quoted[hs.first])));
+        }
+        spans.add(const TextSpan(text: ' '));
+        for (final h in hs) {
+          final cit = citations[h] as Map;
+          spans.add(TextSpan(text: '[${number(h)}] ', style: marker,
+              recognizer: TapGestureRecognizer()..onTap = () => _open(context, cit, quoted[h])));
+        }
+        paragraph(spans, false, bold: bold, bottom: bullet ? 4 : 8);
+      }
+
+      List<Map> rows(String k) => [for (final x in ((r[k] as List?) ?? const [])) x as Map];
+      for (final x in rows('short')) {
+        line(x, bold: true);
+      }
+      for (final s in rows('sections')) {
+        heading('${s['heading']}');
+        for (final x in [for (final y in (s['lines'] as List)) y as Map]) {
+          line(x, bullet: true);
+        }
+      }
+      for (final (key, title) in const [
+        ('next_steps', 'What the law allows next'),
+        ('changes_if', 'This changes if'),
+        ('limits', 'Conditions the law sets'),
+      ]) {
+        final xs = rows(key);
+        if (xs.isEmpty) continue;
+        heading(title);
+        for (final x in xs) {
+          line(x, bullet: true);
+        }
+      }
+      final missing = [for (final t in ((r['not_found'] as List?) ?? const [])) '$t'];
+      if (missing.isNotEmpty) {
+        heading('Not found in the laws searched');
+        for (final t in missing) {
+          widgets.add(Padding(padding: const EdgeInsets.only(bottom: 4), child: Text(t, style: small)));
+        }
+      }
+    }
+
+    if (reply != null) {
+      replyIn(reply);
+      blocksIn(false, keep: (k) => k == 'interpretation');
+    } else {
+      blocksIn(urduAnswer);
+    }
     if (urduAnswer) {
       // the same verified answer in English, for a reader who wants to compare (docs/13 §9: explanation visibly apart)
       final inUrdu = widgets;
@@ -365,7 +432,23 @@ class AnswerBody extends StatelessWidget {
               icon: Icons.public),
         ),
       ...widgets,
-      if ((a['missing_facts'] as List).isNotEmpty) ...[
+      // D-423: the reply asks at most one question, the one whose answer would change it most, with tap answers
+      if (reply != null && reply['question'] is Map) ...[
+        const SizedBox(height: 6),
+        Text('${(reply['question'] as Map)['text']}',
+            style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+        if (onAnswerFact != null)
+          Wrap(spacing: 6, runSpacing: 6, children: [
+            for (final o in (((reply['question'] as Map)['options'] as List?) ?? const []))
+              ActionChip(label: Text('$o'),
+                  onPressed: () => onAnswerFact!('${(reply['question'] as Map)['text']}', '$o')),
+            ActionChip(
+              avatar: const Icon(Icons.edit_note, size: 18),
+              label: const Text('Answer in my own words'),
+              onPressed: () => onAnswerFact!('${(reply['question'] as Map)['text']}'),
+            ),
+          ]),
+      ] else if (reply == null && (a['missing_facts'] as List).isNotEmpty) ...[
         const SizedBox(height: 6),
         Text('It depends on', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
         // D-367: a question's checked Urdu when the reader asked for Urdu; the follow-up still names the English

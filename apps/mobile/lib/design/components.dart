@@ -92,6 +92,13 @@ class LibraryScaffold extends ConsumerWidget {
       ),
       actions: [
         ...actions,
+        // D-421 (owner): the chat opens from the header on every screen, not only from Discover's card
+        if (title != 'Ask')
+          IconButton(
+            tooltip: 'Ask Nizam',
+            onPressed: () => context.push('/chat'),
+            icon: const Icon(Icons.forum_outlined),
+          ),
         // the header search (D-334): laws by the combined search, judgments, and a written answer on request
         if (title != 'Search')
           IconButton(

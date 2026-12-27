@@ -37,7 +37,7 @@ List<ThinkingStep> thinkingSteps(Map<String, dynamic>? found, Map<String, dynami
     final j = (precedent['judgments'] as num?)?.toInt() ?? 0;
     final judged = switch ('${precedent['outcome']}') {
       'joined' => j == 1 ? '1 judgment applies them' : '$j judgments apply them',
-      'none' => 'No judgment applies them to a situation like this',
+      'none' => 'No judgment found that applies them to a situation like this',
       _ => 'The judgment search did not complete',
     };
     steps.add(ThinkingStep(judged, done: true, secs: took('precedent')));

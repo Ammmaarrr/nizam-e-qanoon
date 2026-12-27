@@ -67,6 +67,7 @@ class VerifiedAnswer:
     urdu: object = None              # D-367: urdu.UrduResult when the reader asked for Urdu; each text checked by parity()
     # D-395: judgment claims withheld at T0 (the draft's: claim id, judgment ids, reason); the rest of the answer stands
     withheld: tuple = ()
+    reply: object = None             # D-423: reply.Reply, the answer written for the reader and checked again
 
 
 @dataclass(frozen=True)

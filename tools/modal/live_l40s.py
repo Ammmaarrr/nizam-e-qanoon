@@ -42,12 +42,12 @@ LLAMA_CPP = "8b8de44c287ae2390adbb7a6d7e251f514602c43"
 REPO, REV = "ggml-org/Qwen4-35B-A3B-GGUF", "06c1bf24df22f0045948928730f4ac8169a81f30"
 FILES = [f"Qwen4-35B-A3B-Q4_K_M-0000{i}-of-00003.gguf" for i in (1, 2, 3)]
 ALIAS = "qwen4-35b-a3b-q4km"
-CTX, SLOTS = 65536, 4
+CTX, SLOTS = 131072, 4       # D-423: 32k a slot (was 64k shared: three long answers overflowed it)
 LORA_FILE = "writer-lora-assembly6-step198.gguf"
 LORA_SHA256 = "25e15a176a4a3a836480c2bd4682694fa11b776027e1f07bc8cb7b2dc61647f2"
 ENCODER = ("Qwen/Qwen3-Embedding-8B", "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af")
 RERANKER = ("Qwen/Qwen3-Reranker-8B", "77d193c791ed757ca307ee72715aa132723da912")
-GPU, CPU, MEMORY_MIB = "L40S", 8, 64 * 1024
+GPU, CPU, MEMORY_MIB = "L40S", 8, 32 * 1024   # D-423: measured peak 28.0 GiB (was 64)
 # Modal's list prices read 24 Dec 2026 (modal.com/pricing): L40S $0.000553/s, $0.0000131 a core-second,
 # $0.00000222 a GiB-second
 RATE_PER_S = 0.000553 + CPU * 0.0000131 + (MEMORY_MIB / 1024) * 0.00000222
@@ -71,6 +71,9 @@ image = (
     )
     .pip_install("torch==2.6.0", "transformers==4.51.3", "accelerate==1.6.0", "bitsandbytes", "fastapi", "uvicorn",
                  "pydantic>=2", "huggingface_hub>=0.25", "numpy")
+    # D-423: a second way in, as on Kaggle, for when Modal's own tunnel resets connections (27 Dec)
+    .run_commands("wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 "
+                  "-O /usr/local/bin/cloudflared && chmod +x /usr/local/bin/cloudflared")
     .env({"HF_HOME": "/vol/hf", "PYTHONIOENCODING": "utf-8"})
     .add_local_file(LIVE / "serve_qwen4.py", "/opt/svc/serve_qwen4.py")
     .add_local_file(ROOT / "nizam" / "inference" / "gpu_service.py", "/opt/svc/nizam/inference/gpu_service.py")
@@ -96,6 +99,23 @@ def prefetch() -> dict:
                                                                             "*.tiktoken", "merges.txt", "vocab.json"])
     vol.commit()
     return {"seconds": round(time.time() - t0), "files": got}
+
+
+def _quick_tunnel(port: int, limit_s: int = 40):
+    """D-423: a Cloudflare quick tunnel to `port` -> (process, url); url is None if none came within the limit"""
+    import re
+    import subprocess
+    import time
+    log = pathlib.Path(f"/tmp/cloudflared-{port}.log")
+    p = subprocess.Popen(["cloudflared", "tunnel", "--no-autoupdate", "--url", f"http://127.0.0.1:{port}"],
+                         stdout=log.open("w"), stderr=subprocess.STDOUT)
+    end = time.time() + limit_s
+    while time.time() < end and p.poll() is None:
+        found = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", log.read_text(errors="replace"))
+        if found:
+            return p, found.group(0)
+        time.sleep(0.5)
+    return p, None
 
 
 def _sh(cmd: str) -> str:
@@ -176,6 +196,42 @@ def serve(writer_sha: str, gpu_sha: str, hours: float = 3.0, second_reranker: bo
                 time.sleep(2)
     threading.Thread(target=sample_proc, daemon=True).start()
 
+    # D-423: host memory every 5 s (never measured before: D-418 sampled the GPU only). Modal bills the higher of the
+    # request and the use (modal.com/docs/guide/resources), so the request can only be cut from a measured peak:
+    # the container's cgroup (all of it, and the anonymous part that cannot be dropped, against the page cache that
+    # can), the writer's and the retrieval service's own resident memory, and what the kernel says is available
+    def _cg(name):
+        for base in ("/sys/fs/cgroup", "/sys/fs/cgroup/memory"):
+            try:
+                return open(f"{base}/{name}").read().strip()
+            except OSError:
+                continue
+        return ""
+
+    def _rss(word):
+        kb = 0
+        for d in glob.glob("/proc/[0-9]*"):
+            try:
+                if word in open(f"{d}/cmdline", "rb").read().decode(errors="ignore"):
+                    kb += next(int(x.split()[1]) for x in open(f"{d}/status") if x.startswith("VmRSS:"))
+            except (OSError, StopIteration, ValueError):
+                continue
+        return kb // 1024
+
+    def sample_host():
+        with open(live / "host_mem.csv", "a", encoding="utf-8") as f:
+            f.write("t,cgroup_mib,anon_mib,file_mib,writer_rss_mib,retrieval_rss_mib,available_mib\n")
+            while True:
+                st = dict(x.split() for x in _cg("memory.stat").splitlines() if len(x.split()) == 2)
+                cur = _cg("memory.current") or _cg("memory.usage_in_bytes") or "0"
+                avail = next((int(x.split()[1]) // 1024 for x in open("/proc/meminfo") if x.startswith("MemAvailable")), 0)
+                f.write(f"{round(time.time() - t_start)},{int(cur) >> 20},{int(st.get('anon', st.get('rss', 0))) >> 20},"
+                        f"{int(st.get('file', st.get('cache', 0))) >> 20},{_rss('llama-server')},{_rss('gpu_service')},"
+                        f"{avail}\n")
+                f.flush()
+                time.sleep(5)
+    threading.Thread(target=sample_host, daemon=True).start()
+
     # the writer's adapter, its sha256 checked before the server starts (D-346)
     lora = sorted(glob.glob(f"/vol/lora/**/{LORA_FILE}", recursive=True))
     if not lora:
@@ -197,7 +253,7 @@ def serve(writer_sha: str, gpu_sha: str, hours: float = 3.0, second_reranker: bo
     _wait("http://127.0.0.1:8080/health", (200,), 40 * 60, llama, "llama-server")
     event("writer_loaded", gpu_mem=_sh("nvidia-smi --query-gpu=memory.used --format=csv,noheader").strip())
 
-    proxy_env = dict(os.environ, NQ_KAGGLE_TUNNEL_TOKEN_SHA256=writer_sha, NQ_SLOTS=str(SLOTS), NQ_LLAMA_ALIAS=ALIAS,
+    proxy_env = dict(os.environ, NQ_KAGGLE_TUNNEL_TOKEN_SHA256=writer_sha, NQ_SLOTS=str(SLOTS), NQ_CTX_TOKENS=str(CTX), NQ_LLAMA_ALIAS=ALIAS,
                      NQ_KAGGLE_MODEL="Qwen/Qwen4-35B-A3B", NQ_GGUF_REVISION=REV, NQ_LLAMA_LOG="/vol/live/llama.log",
                      NQ_HOST="Modal")
     # Modal's tunnel reaches the container's own address, not its loopback: both services listen on 0.0.0.0 (each still
@@ -227,8 +283,9 @@ def serve(writer_sha: str, gpu_sha: str, hours: float = 3.0, second_reranker: bo
           gpu_mem=_sh("nvidia-smi --query-gpu=memory.used --format=csv,noheader").strip())
 
     with modal.forward(8000) as w, modal.forward(8090) as g:
-        (live / "urls.json").write_text(json.dumps({"writer": w.url, "gpu": g.url}))
-        event("serving", writer=w.url, gpu=g.url)
+        (cfw, w2), (cfg, g2) = _quick_tunnel(8000), _quick_tunnel(8090)
+        (live / "urls.json").write_text(json.dumps({"writer": w.url, "gpu": g.url, "writer_cf": w2, "gpu_cf": g2}))
+        event("serving", writer=w.url, gpu=g.url, writer_cf=w2, gpu_cf=g2)
         end = t_start + hours * 3600
         why = "hours"
         while time.time() < end:
@@ -239,10 +296,11 @@ def serve(writer_sha: str, gpu_sha: str, hours: float = 3.0, second_reranker: bo
                 why = "a process exited"
                 break
             time.sleep(10)
-    for p in (retrieval, proxy, llama):
+    for p in (cfw, cfg, retrieval, proxy, llama):
         p.terminate()
     seconds = round(time.time() - t_start)
-    event("stopped", why=why, seconds=seconds, cost_usd=round(seconds * RATE_PER_S, 2))
+    event("stopped", why=why, seconds=seconds, cost_usd=round(seconds * RATE_PER_S, 2),
+          host_peak_mib=int(_cg("memory.peak") or _cg("memory.max_usage_in_bytes") or 0) >> 20)   # D-423
     return {"why": why, "seconds": seconds, "cost_usd": round(seconds * RATE_PER_S, 2)}
 
 

@@ -6,14 +6,14 @@ statutory corpus and judicial precedent of the federation and four provinces, an
 already listed the AJK and GB assemblies as P1 sources. Final Year Project, GIKI FCSE, four developers.
 
 **Where things stand (15 Dec 2026).** Each layer as built; the full history, with every figure, is in
-`docs/DECISION-LOG.md` (D-001 to D-416) and the live counts in `docs/DATABASE-STATE.md`.
+`docs/DECISION-LOG.md` (D-001 to D-423) and the live counts in `docs/DATABASE-STATE.md`.
 
 - **L1 corpus — done.** 10,809 laws released, none held (federal, the four provinces, ICT, AJK, GB), each served as at a
   date and in a territory through `operative_provision`; 64,273 judgments from 12 courts, case records, paragraphs,
   statute citations linked at the decision date (329,628 of 437,377 resolved), appeal chains, treatments, withheld names
   (D-116–D-166). Scans (874 AJK, 151 GB) wait for OCR by owner rule; everything not held is in `docs/PENDING-REGISTER.md`
   and `docs/SOURCES-NOT-HELD-2026-11-26.md`. `./nz audit`: 59 criteria, all pass.
-- **L2 storage — done.** PostgreSQL 17, migrations 0000–0158, chunks as offsets, BM25 (pg_search), two dense spaces
+- **L2 storage — done.** PostgreSQL 17, migrations 0000–0162, chunks as offsets, BM25 (pg_search), two dense spaces
   (bge-m3 `bit(1024)`, Qwen3-Embedding-8B `bit(4096)`), link tables, the INV-3 generation record (0151–0152).
 - **L3 retrieval — closed for the statute book** (`docs/RETRIEVAL-STATE-2026-11-21.md`): `retrieve() ->
   GroundingContext | Abstention`, citation fast path, fusion, rerank, calibrated gate, assembly; precedent search with a
@@ -49,6 +49,9 @@ already listed the AJK and GB assemblies as P1 sources. Final Year Project, GIKI
   larger batch changed the text; an answer still takes ~110 s median (D-392). Speculative decoding, no-mmap and the embeddings on the
   GPUs were measured and rejected; the model has no MTP layers (D-394); so was the CUDA VMM memory pool (D-396). The writer's server now reads its per-layer token embeddings into RAM at start rather than from disk on first use: reading 1.9× faster, text byte-identical (D-397). While an answer is made, the app lists each finished step with its time and the step at work (D-398); the writer now streams for progress only: how far it has read, points and words drafted, the sections it is citing, never its text (D-399: text byte-identical 12 of 12, ~0.5 s). Writer experts on the CPU were measured and rejected (D-400). A judgment claim that fails T0 is withheld and the law answer
   stands, the reader told and the record kept (owner, D-395: dev 74 → 78 of 82).
+  An English answer is then written once more for the reader (D-423, `nizam/generation/reply.py`): a short answer, plain
+  sections, what the law allows next and one question; every sentence checked by rules, the verified claims kept behind
+  it and shown wherever a sentence fails.
 - **L5 services:** precedent context, situation and precedent gates, judgment summaries; the document factory (D-320–
   D-322); Nomosphere, the courtroom simulation (D-323–D-332, `simulation/`, `unity/`). Its own adapter (D-401): the
   lawyer's hearing set (owner: may train, stays private) plus 84 High Court criminal-appeal turns, built as the live
@@ -208,8 +211,9 @@ From the built corpus (`nizam_clean`), measured 4 Dec 2026 (`docs/DATABASE-STATE
 - **10,809 laws released, 0 held**: federal 4,026 · Sindh 2,004 · AJK 1,443 · Punjab 1,366 ·
   Balochistan 1,030 · KP 911 · GB 29 (`docs/law-register/`). Another 147 active rows are exact duplicates linked by
   `duplicate_of`. 63 as-made Gazette texts are served through their consolidated twin, so 10,746 are served directly
-- **Currency: 8,682 current, 1,455 not current (repealed, lapsed, replaced or superseded), 672 historical**
-  (13 Dec, D-352: 56 repeals by Ordinances the Constitution continues and by titles spelt two ways, ITO 1979 among them)
+- **Currency: 8,536 current, 1,551 not current (repealed, lapsed, replaced or superseded), 658 historical** of 10,745
+  served (27 Dec, D-422: the repeal recorders read titles past their lead-ins, list items and "the provisions of X
+  relating to <province>": 268 more whole repeals, 82 more territorial; a repeal only the official print notes, 0162)
   (pre-1947 archive texts and laws of places outside Pakistan); an as-made text carries its twin's currency.
   Laws whose force could not be verified are presumed in force (owner decision, 16 Nov). The presumption never
   covers a pre-1947 archive text of any kind
@@ -260,7 +264,7 @@ apps/mobile/   the Flutter app
 simulation/    Nomosphere: the courtroom service, case packets, evaluation, its Flutter app; unity/: the 3D courtroom
 ml/            the courtroom's Kaggle live backend (serve_qwen4.py, launch_live_qwen4.py, tunnel_relay.py)
 openapi/       the API contract the app's Dart client is generated from
-infra/         compose file, Postgres image, migrations (0000–0158), scripts (snapshot, export, restore)
+infra/         compose file, Postgres image, migrations (0000–0162), scripts (snapshot, export, restore)
 tools/         audit SQL, recorders, repair kits, finetune/, kaggle/ (nq_live.sh, nq_connect.sh, the training notebook)
 tests/         pure-function and database tests; the segmenter's regressions live here
 evals/golden/  golden sets 1–10 and the precedent sets (build_set*.py, draft JSONL, blank review sheets)

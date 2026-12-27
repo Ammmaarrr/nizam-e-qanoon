@@ -38,7 +38,7 @@ void main() {
                 child: AnswerBody(const {
       'outcome': 'answer', 'scope': {'as_of': '2026-12-14'}, 'mode': {}, 'blocks': [], 'citations': {},
       'missing_facts': [{'id': 'F1', 'question': 'Who received the payment?'}], 'conflicts': [], 'disclaimer': 'x',
-    }, onAnswerFact: (q) => asked = q)))));
+    }, onAnswerFact: (q, [t]) => asked = q)))));
     await t.tap(find.text('Who received the payment?'));
     expect(asked, 'Who received the payment?');
   });

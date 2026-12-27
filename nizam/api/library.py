@@ -529,6 +529,10 @@ def create_app(repository=None, judgments=None, search=None, documents=None):
         from nizam.api import precedent
         precedent.register(app, jrepo, resolved)
 
+    # the courtroom app's installer (D-421): a file, so on in every mode; says "not available" until one is configured
+    from nizam.api import companion
+    companion.register(app)
+
     # document factory (docs/06 §9, D-320): template packs are files, so these routes need no database and are on in
     # every mode. A test passes its own service; documents=False (or NIZAM_DOCUMENTS=off) leaves them out.
     if documents is not False and os.environ.get('NIZAM_DOCUMENTS', 'on').lower() != 'off':

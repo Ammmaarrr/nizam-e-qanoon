@@ -288,6 +288,22 @@ class EvidenceSession:
              ORDER BY r.dst_unit_id, r.src_provision_id""", (list(set(unit_ids)),))
         return self.cur.fetchall()
 
+    def named_by(self, unit_ids) -> list[tuple]:
+        """[(unit named, src provision)]: provisions of the SAME law that name a unit ('refers_to', 'subject_to'), in
+        printed order. A procedure is printed after the rule it serves and names it ('Where an application other than
+        the application under section 14 is made ...', Sind Rented Premises Ordinance, 1979 s.19), so a reader of the
+        rule may need it (D-423). The source's own unit is the caller's to find (units_of), and whether it is law at
+        as_of the caller's to ask (units)."""
+        if not unit_ids:
+            return []
+        self.cur.execute("""
+            SELECT r.dst_unit_id::text, r.src_provision_id::text FROM provision_reference r
+              JOIN provision p ON p.id = r.src_provision_id AND p.is_active
+             WHERE r.dst_unit_id = ANY(%s::uuid[]) AND r.kind IN ('refers_to', 'subject_to')
+               AND r.src_instrument_id = r.dst_instrument_id
+             ORDER BY r.dst_unit_id, p.ordinal, r.char_start, r.id""", (list(set(unit_ids)),))
+        return self.cur.fetchall()
+
     def definitions_of(self, instrument_ids) -> list[dict]:
         """the definitions of these laws (provision_definition), each with its scope's path"""
         if not instrument_ids:

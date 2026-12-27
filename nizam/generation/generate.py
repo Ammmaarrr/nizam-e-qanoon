@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import os
 
+from nizam.generation import reply as _reply
 from nizam.generation import t1, t2, t4
 from nizam.generation.contracts import Draft, GenerationRequest, LLMProvider
 from nizam.generation.draft import propose
@@ -33,15 +34,15 @@ def withheld_record(draft: Draft) -> list:
 
 def generate(req: GenerationRequest, provider: LLMProvider, retrieval: dict, reader=None, nli=None,
              t2_calibration: dict | None = None, record: bool = True, connect_fn=None, t2_check: bool | None = None,
-             urdu_provider: LLMProvider | None = None, on_stream=None):
+             urdu_provider: LLMProvider | None = None, on_stream=None, reply_provider: LLMProvider | None = None):
     return generate_recorded(req, provider, retrieval, reader, nli, t2_calibration, record, connect_fn, t2_check,
-                             urdu_provider, on_stream=on_stream)[0]
+                             urdu_provider, on_stream=on_stream, reply_provider=reply_provider)[0]
 
 
 def generate_recorded(req: GenerationRequest, provider: LLMProvider, retrieval: dict, reader=None, nli=None,
                       t2_calibration: dict | None = None, record: bool = True, connect_fn=None,
                       t2_check: bool | None = None, urdu_provider: LLMProvider | None = None,
-                      on_stream=None) -> tuple:
+                      on_stream=None, reply_provider: LLMProvider | None = None) -> tuple:
     """generate(), returning (outcome, the INV-3 run id or None when not recorded): a stored artefact names its run
     (judgment_summary.run_id, D-293). `urdu_provider` writes a language=ur answer's Urdu (D-367: the base model); the
     writer itself when not given."""
@@ -74,6 +75,16 @@ def generate_recorded(req: GenerationRequest, provider: LLMProvider, retrieval: 
     # D-367: a reader who asked for Urdu gets the same verified answer, each claim and question explained in Urdu and
     # checked against its English (urdu.parity); one that fails is shown in its verified English. The model being down
     # is the writer being down (D-364): no answer is shown in a language the reader did not ask for in its place.
+    # D-423: the verified answer written for the reader (reply.compose), every sentence checked again; a sentence that
+    # fails is shown as the claims it rests on. One call, no retry; the base writer, as for the Urdu step
+    written = None
+    if req.task == "legal_answer" and req.language == "en" and isinstance(out, t4.VerifiedAnswer) and _reply.enabled():
+        if on_stream is not None:
+            on_stream("reply", None)
+        t_r = time.perf_counter()
+        written = _reply.compose(out, req.packet, reply_provider or urdu_provider or provider)
+        timing_ms["reply"] = round((time.perf_counter() - t_r) * 1000)   # the call and its checks
+        out = replace(out, reply=written)
     explained = None
     if req.language == "ur" and req.task == "legal_answer" and isinstance(out, t4.VerifiedAnswer):
         if on_stream is not None:
@@ -96,6 +107,8 @@ def generate_recorded(req: GenerationRequest, provider: LLMProvider, retrieval: 
                         timing_ms=timing_ms)
         if explained is not None:
             pipeline["urdu"] = explained.record()
+        if written is not None:
+            pipeline["reply"] = written.record()
         if isinstance(draft, Draft) and draft.withheld:
             # D-395: the judgment claims T0 withheld, so a replay can show exactly what the reader was not shown
             pipeline["withheld"] = withheld_record(draft)

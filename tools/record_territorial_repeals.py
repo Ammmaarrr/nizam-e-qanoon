@@ -35,11 +35,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from record_statutory_repeals import (PART_BEFORE, REPEAL, continued_ordinance, fold_plural, norm,  # noqa: E402
-                                      printed_commencement, resolve_hits, title_key)
+from record_statutory_repeals import (LIST_CHILDREN_SQL, NOTIFIED_COMMENCEMENT_SQL, clauses_of,  # noqa: E402
+                                      commencement_open, continued_ordinance, deferred, not_the_repealer,
+                                      fold_plural, norm, printed_commencement, resolve_hits, title_key,
+                                      title_readings)
 
-METHOD = "nizam.territorial_repeal_text/2"   # /2 D-417: continued Ordinances repeal; the West Pakistan law by its
-                                             # province's name
+METHOD = "nizam.territorial_repeal_text/3"   # /2 D-417: continued Ordinances repeal; the West Pakistan law by its
+                                             # province's name; /3 D-422: record_statutory_repeals' clause reader
+                                             # (titles after a lead-in, 'the provisions of X relating to <place>',
+                                             # list items, inline lists, 'stand repealed')
 PROVINCES = {"punjab", "sindh", "kp", "balochistan"}
 # (20 Nov 2026, D-103) 'the province of THE Khyber Pakhtunkhwa' was read only for Punjab: the KP Maternity Benefits
 # Act, 2013 s.18 repeal went unrecorded and the 1958 Ordinance stayed served in KP. Every province now takes it.
@@ -61,7 +65,14 @@ TERRITORIAL = re.compile(
     r"(?:in\s+(?:its|their)\s+application\s+(?:to\s+)?(?:the\s+extent\s+of\s+)?|to\s+the\s+extent\s+of\s+|"
     r"in\s+so\s+far\s+as\s+it\s+(?:applies|extends)\s+to\s+|so\s+far\s+as\s+it\s+(?:applies|extends)\s+to\s+|"
     # 'as applicable to the extent of the Province of Balochistan' (Balochistan Antiquities Act, 2014 s.41(1); D-078)
-    r"in\s+relation\s+to\s+|as\s+applicable\s+to\s+(?:the\s+extent\s+of\s+)?)(?P<place>[^.;,:]{3,80})", re.I)
+    r"in\s+relation\s+to\s+|as\s+applicable\s+to\s+(?:the\s+extent\s+of\s+)?|"
+    # (D-422) 'The provisions of the Child Marriage Restraint Act, 1929, relating to the Province of Sindh are hereby
+    # repealed' (Sindh Child Marriages Restraint Act, 2013 s.13(1)); 'The provisions of the Mental Health Ordinance,
+    # 2001 applicable to the Province of Sindh are hereby repealed' (Sindh Mental Health Act, 2013 s.61(1)); only a
+    # place may follow, as for every form here
+    r"(?:relating|applicable)\s+to\s+(?=(?:the\s+)?(?:province|islamabad|punjab|sindh?|khyber|ba[lu]ochistan|"
+    r"n\.?w\.?f)))"
+    r"(?P<place>[^.;,:]{3,80})", re.I)
 OTHER_QUALIFIER = re.compile(r"\bexcept\b|\bsave\s+as\b|\bsection\b|\bclause\b|\bschedule\b|\brule\s+\d|\barticle\b|"
                              r"so\s+far\s+as\s+it\s+relates", re.I)
 
@@ -121,7 +132,8 @@ def west_pakistan_key(key: str, own: str) -> str | None:
     return f"west pakistan {key[len(lead) + 1:]}" if lead and key.startswith(lead + " ") else None
 
 
-def plan(instruments, provisions, revival_texts, twins, reach, continued=None, numbers=None) -> tuple[list[dict], dict]:
+def plan(instruments, provisions, revival_texts, twins, reach, continued=None, numbers=None,
+         uncommenced=frozenset()) -> tuple[list[dict], dict]:
     """instruments: (id, jurisdiction, kind, title, year, observation, ordinal, display title);
     provisions: (instrument id, relative path, first block, text); reach: instrument id -> territories;
     continued: Ordinance id -> the Article continuing it (record_statutory_repeals.continued_ordinance), whose repeal
@@ -140,37 +152,61 @@ def plan(instruments, provisions, revival_texts, twins, reach, continued=None, n
                     fed_by_fold[(fold_plural(t), year)].append(iid)
     revived = " ".join(norm(t) for t in revival_texts)
     stats, rows, seen = collections.Counter(), [], set()
-    for iid, rel_path, block, text in provisions:
+    for prov in provisions:
+        iid, rel_path, block = prov[0], prov[1], prov[2]
         jur, kind, _t, obs, ordinal = meta[iid]
         own = jur if jur in PROVINCES else ("ict" if jur == "fed" else None)
         if own is None:
             continue
-        for m in REPEAL.finditer(text or ""):
+        for c in clauses_of(prov):
             stats["clauses"] += 1
-            before = text[max(0, m.start() - 60):m.start()]
-            num = (m.group("num") or "").strip()
-            if (num and not re.search(r"\d|\b[IVXLC]+\b", num)) or re.search(r"\bof\s*$", before, re.I) \
-                    or PART_BEFORE.search(before):
+            if c.get("part"):
                 stats["skipped: not a whole enactment"] += 1; continue
             if kind != "act" and iid not in continued:
                 stats["skipped: repealer is not an Act"] += 1; continue
-            after = re.split(r"(?<=[.;])\s", text[m.end():m.end() + 160], maxsplit=1)[0]
-            terr, why = clause_territory(m.group("qual") or "", after, own)
+            if iid in uncommenced:
+                stats["skipped: the repealer's commencement is an open question"] += 1; continue
+            if not_the_repealer(meta[iid][2], rel_path):
+                stats["skipped: not the repealer's own enactment"] += 1; continue
+            if deferred(c):
+                stats["skipped: the clause puts the repeal off to a notified date"] += 1; continue
+            after = c.get("after", "")
+            # (D-422) a list's opening qualifier binds each item ('So far as the religious endowments included in this
+            # Act are concerned the Religious Endowment Act, 1863, and the Charitable and Religious Trust Act, 1920,
+            # are hereby repealed'): read with the item's own words
+            lead = c.get("lead", "")
+            if lead and re.search(r"so\s+far\s+as|insofar|in\s+so\s+far|\bexcept\b|save\s+as", lead, re.I) \
+                    and not TERRITORIAL.search(lead):
+                stats["skipped: a non-territorial qualifier"] += 1; continue
+            terr, why = clause_territory(c.get("qual", ""), after, own)
             if terr is None:
                 stats[why] += 1; continue
-            title, year = m.group("title").strip(), int(m.group("year"))
-            hits = [h for h in fed_by_key.get((norm(title), year), []) if h != iid]
-            how = "exact title"
-            if not hits:
-                hits = [h for h in fed_by_fold.get((fold_plural(norm(title)), year), []) if h != iid]
-                how = "title equal but for a plural"
-            if not hits and (wp := west_pakistan_key(norm(title), own)):
-                hits = [h for h in fed_by_key.get((wp, year), []) or fed_by_fold.get((fold_plural(wp), year), [])
-                        if h != iid]
-                printed = PRINTED_NUMBER.search(m.group("num") or "")
+            year = c["year"]
+            hits, how, lead, title = [], "exact title", "as read", c["title"]
+            for title, lead in title_readings(c["title"]):
+                hits = [h for h in fed_by_key.get((norm(title), year), []) if h != iid]
+                how = "exact title"
+                if not hits:
+                    hits = [h for h in fed_by_fold.get((fold_plural(norm(title)), year), []) if h != iid]
+                    how = "title equal but for a plural"
+                if not hits and (wp := west_pakistan_key(norm(title), own)):
+                    hits = [h for h in fed_by_key.get((wp, year), []) or fed_by_fold.get((fold_plural(wp), year), [])
+                            if h != iid]
+                    how = "the West Pakistan law under the province's name"
+                if hits:
+                    break
+            if hits and how == "the West Pakistan law under the province's name":
+                printed = PRINTED_NUMBER.search(c.get("num") or "")
                 if printed and any((numbers.get(h) or "").upper() not in ("", printed.group(1).upper()) for h in hits):
                     stats["skipped: the West Pakistan law's number is not the printed one"] += 1; continue
-                how = "the West Pakistan law under the province's name"
+            # (D-422) the words before the title: a part or another enactment's words never repeal the whole; 'the
+            # provisions of X' repeal the whole only where the clause names the territory
+            if hits and lead in ("part", "another enactment", "qualified lead-in"):
+                stats["skipped: the lead-in names a part, a qualifier or another enactment"] += 1; continue
+            if hits and lead == "provisions of" and why != "the clause confines the repeal to the repealer's territory":
+                stats["skipped: 'the provisions of' with no territory named"] += 1; continue
+            if hits and lead != "as read":
+                how = f"{how}, read after its lead-in"
             targets = resolve_hits(hits, title, meta, twins)
             if not targets:
                 stats["skipped: no federal-text law of that title and year" if not hits
@@ -189,7 +225,7 @@ def plan(instruments, provisions, revival_texts, twins, reach, continued=None, n
                 rows.append(dict(repealed_observation_id=t_obs, repealed_expression_ordinal=t_ord,
                                  repealing_observation_id=obs, repealing_expression_ordinal=ordinal,
                                  repealing_source_block_id=block, repealing_relative_path=rel_path, territory=terr,
-                                 clause_text=" ".join(m.group(0).split() + after.split())[:600],
+                                 clause_text=" ".join(c["clause"].split() + after.split())[:600],
                                  matched_title=t_title, matched_year=year,
                                  why=(why if how == "exact title" else f"{why}; {how}")
                                  + (f"; repealer: an Ordinance continued by {continued[iid].split('_by_')[1]}"
@@ -218,6 +254,8 @@ def main() -> int:
                         WHERE v.text_en ~* 'repealed' AND p.first_block IS NOT NULL
                           AND i.jurisdiction::text IN ('punjab', 'sindh', 'kp', 'balochistan', 'fed')""")
         provisions = cur.fetchall()
+        cur.execute(LIST_CHILDREN_SQL)                       # (D-422) a repeal list's items, each a clause
+        provisions += cur.fetchall()
         cur.execute("""SELECT v.text_en FROM v_release_instrument r JOIN instrument i ON i.id = r.id
                          JOIN provision p ON p.instrument_id = i.id AND p.is_active
                          JOIN provision_version v ON v.provision_id = p.id WHERE v.text_en ~* 'reviv'""")
@@ -232,7 +270,9 @@ def main() -> int:
         continued = {iid: why for iid, jur, year, enacted, status, _n in facts if kind_of.get(iid) == "ordinance"
                      and (why := continued_ordinance(jur, year, enacted, status))}
         numbers = {iid: n for iid, *_x, n in facts if n}
-        rows, stats = plan(instruments, provisions, revival, twins, reach, continued, numbers)
+        cur.execute(NOTIFIED_COMMENCEMENT_SQL)
+        uncommenced = commencement_open(cur.fetchall())
+        rows, stats = plan(instruments, provisions, revival, twins, reach, continued, numbers, uncommenced)
         dated = {}
         for repealing in {r["repealing_instrument_id"] for r in rows}:
             cur.execute("SELECT document_id, source_start_block_id FROM instrument WHERE id = %s", (repealing,))

@@ -89,4 +89,5 @@ def test_the_record_carries_the_writer_and_the_checks_time(monkeypatch):
     out, run_id = generate_recorded(_req(), ScriptedProvider(json.dumps(_d())), retrieval={"gate": {}},
                                     reader=FakeReader())
     tm = kept["rec"]["run"]["pipeline"]["timing_ms"]
-    assert set(tm) == {"writer", "checks"} and all(isinstance(v, int) and v >= 0 for v in tm.values())
+    # D-423: the reply step's own time beside the writer's and the checks'
+    assert set(tm) == {"writer", "checks", "reply"} and all(isinstance(v, int) and v >= 0 for v in tm.values())

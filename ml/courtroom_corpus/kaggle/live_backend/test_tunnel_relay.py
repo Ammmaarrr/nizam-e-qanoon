@@ -63,6 +63,21 @@ def test_a_handshake_timeout_is_resent_because_nothing_was_sent():
     assert data == b"ok" and len(edge.sent) == 1
 
 
+def test_a_handshake_reset_waits_less_than_a_cut_reply():
+    """D-423: a connection that never opened is tried again at once; one cut after sending keeps the longer pause"""
+    class Shaky(Edge):
+        def connection(self, timeout):
+            if self.failures:
+                raise self.failures.pop(0)
+            return Conn(None, self.sent)
+    waits = []
+    R.send(Shaky([ConnectionResetError("reset")] * 3), 10, 90, "GET", "/health", None, {}, time.time(), sleep=waits.append)
+    assert waits == [R.HANDSHAKE_PAUSE_S] * 3
+    waits = []
+    R.send(Edge([ConnectionResetError("reset")]), 10, 90, "GET", "/health", None, {}, time.time(), sleep=waits.append)
+    assert waits == [R.RESEND_PAUSE_S]
+
+
 def test_a_read_timeout_is_not_resent():
     edge = Edge([socket.timeout("timed out")])
     with pytest.raises(socket.timeout):

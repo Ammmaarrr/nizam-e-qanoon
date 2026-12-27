@@ -359,7 +359,9 @@ def test_an_english_request_makes_no_urdu_call():
     p = ScriptedProvider(json.dumps(_d()))
     out = generate(GenerationRequest(request_id="e", task="legal_answer", packet=_packet(), anonymous=True), p,
                    retrieval={}, reader=FakeReader())
-    assert isinstance(out, t4.VerifiedAnswer) and out.urdu is None and len(p.seen) == 1
+    # D-423: the one call after the writer's is the reply's, never the Urdu step's
+    assert isinstance(out, t4.VerifiedAnswer) and out.urdu is None and len(p.seen) == 2
+    assert p.seen[1].schema_version == __import__("nizam.generation.reply", fromlist=["x"]).REPLY_SCHEMA_VERSION
 
 
 def test_the_urdu_model_down_is_the_writer_down():

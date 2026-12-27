@@ -48,6 +48,10 @@ DEFS_PER_UNIT = 8           # definitions attached for one unit, by first use in
 QUALS_PER_UNIT = 3
 REFS_PER_UNIT = 3
 PREVAILS_PER_UNIT = 3       # provisions that say 'notwithstanding' a unit (they prevail over it)
+# D-423: provisions of the same law that name a unit and share a content word with the question (its procedure);
+# NIZAM_NAMED_BY=0 turns it off (measurement)
+NAMED_BY_PER_UNIT = int(os.environ.get("NIZAM_NAMED_BY", "1"))
+NAMED_BY_READ = 12          # of them, read per unit, printed order
 GENERAL_PER_UNIT = 3        # General Clauses Act definitions for words the law does not define (defaults_from)
 NOTES_PER_ITEM = 12         # printed amendment footnotes carried per item
 RANGE_MAX = 6               # "sections 4 to 9" is expanded when it names at most this many
@@ -397,6 +401,43 @@ def assemble(ctx, connect_fn=None, budget: int | None = None, max_units: int = M
                 lst.append((pu[0], "qualification", f"prevails over {head(u)} ('notwithstanding')"))
                 ref_ids.append(pu[0])
             per_unit_refs[b.unit_id] = lst
+        # D-423: a provision of the same law that names a governing unit and speaks to the question -- the procedure
+        # a rule is served by ('Where an application other than the application under section 14 is made ... the
+        # Controller shall issue notice', s.19 of the Sind Rented Premises Ordinance, 1979, for a question about
+        # notice). Read after the unit's own references, admitted after every governing unit (late), at most
+        # NAMED_BY_PER_UNIT per unit and only one sharing a content word with the question
+        if NAMED_BY_PER_UNIT:
+            asked = question_terms(getattr(getattr(ctx, "query", None), "text", "") or "")
+            named_rows = s.named_by([b.unit_id for b in live]) if asked else []
+            named_src = s.units_of([src for _dst, src in named_rows])
+            by_dst: dict[str, list[str]] = {}
+            for dst, src in named_rows:
+                su = named_src.get(src)
+                if su is None or su[0] == dst:
+                    continue
+                lst_ = by_dst.setdefault(dst, [])
+                if su[0] not in lst_ and len(lst_) < NAMED_BY_READ:
+                    lst_.append(su[0])
+            want = [uid for v in by_dst.values() for uid in v if uid not in units]
+            got = s.units(list(dict.fromkeys(want)))
+            held = held_ids(live)
+            for b in live:
+                u = units[b.unit_id]
+                seen = {u.unit_id} | {x[0] for x in per_unit_refs.get(b.unit_id, [])}
+                scored = []
+                for i, uid in enumerate(by_dst.get(b.unit_id, [])):
+                    nu = units.get(uid) or got.get(uid)
+                    if nu is None or uid in seen or uid in held:
+                        continue
+                    hits = len(_stems(_unit_text(nu)) & asked)
+                    if hits:
+                        scored.append((-hits, i, uid))
+                for _h, _i, uid in sorted(scored)[:NAMED_BY_PER_UNIT]:
+                    units.setdefault(uid, got[uid] if uid in got else units[uid])
+                    per_unit_refs[b.unit_id].append((uid, "reference", f"names {head(u)}"))
+                    ref_ids.append(uid)
+                    cov["references"].setdefault("named_by", 0)
+                    cov["references"]["named_by"] += 1
         units.update(s.units([uid for uid in dict.fromkeys(ref_ids) if uid not in units]))
         cov["references"]["followed"] = len({uid for uid in ref_ids if uid in units})
         cov["references"]["not_operative"] = sorted({uid for uid in ref_ids if uid not in units})
@@ -583,6 +624,27 @@ STEM = 5          # 'evicted' and 'eviction' share 'evict': a crude stem, enough
 
 def _stems(text: str) -> set[str]:
     return {w[:STEM] for w in _TERM.findall((text or "").lower())}
+
+
+# words that carry no subject: a question's frame and the drafting words every provision uses (D-423)
+_PLAIN = {"witho", "which", "there", "shall", "under", "other", "about", "after", "being", "their", "would", "could",
+          "shoul", "where", "when", "what", "does", "have", "this", "that", "with", "from", "into", "been", "them",
+          "they", "then", "than", "also", "such", "will", "made", "make", "provi", "secti", "law", "laws", "act",
+          "the", "and", "for", "any", "can", "may", "not", "his", "her", "him", "who", "how", "why", "you", "your",
+          "mine", "our", "are", "was", "were", "has", "had", "its"}
+
+
+def question_terms(text: str) -> set[str]:
+    """the content stems a question asks with: its frame stripped ('can I', 'kya'), Roman Urdu glossed, the plain
+    words above removed (D-423)"""
+    from nizam.retrieval import aliases as _aliases
+    from nizam.retrieval.query import strip_frame
+    words = [w for w in strip_frame(text or "").split() if not _aliases.roman_frame(w.lower().strip("?,.!;:'\"؟"))]
+    return _stems(" ".join(words + list(_aliases.gloss(text or "")))) - _PLAIN
+
+
+def held_ids(live) -> set:
+    return {b.unit_id for b in live}
 
 
 def sub_question_coverage(sub_questions: list[str], items) -> list[dict]:

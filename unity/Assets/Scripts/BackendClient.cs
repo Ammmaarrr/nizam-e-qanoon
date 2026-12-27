@@ -38,7 +38,7 @@ namespace NizamEQanoon.Unity
         {
             var configAsset = Resources.Load<TextAsset>("BackendConfig");
             var config = configAsset == null ? new BackendConfig() : JsonUtility.FromJson<BackendConfig>(configAsset.text);
-            baseUrl = (Environment.GetEnvironmentVariable("NQ_UNITY_BACKEND_URL") ?? config.baseUrl).TrimEnd('/');
+            baseUrl = (LaunchSettings.BackendUrl ?? config.baseUrl).TrimEnd('/');   // env > the Nizam app's launch (D-421) > config
             UserSide = (Environment.GetEnvironmentVariable("NQ_UNITY_USER_SIDE") ?? config.userSide ?? "appellant").ToLowerInvariant();
             if (UserSide != "appellant" && UserSide != "state") UserSide = "appellant";
             // Precedence: environment (developer/CI) > the player's choice on the case menu > BackendConfig.

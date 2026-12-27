@@ -37,6 +37,78 @@ if len(TOKEN_SHA256) != 64:
 MODEL_DIGEST = hashlib.sha256(f"{MODEL_NAME}:{ALIAS}:{GGUF_REVISION}".encode()).hexdigest()[:16]
 # D-388: as many requests at once as the server has slots (NQ_SLOTS, set by the launcher); one slot = one at a time
 generation_lock = threading.BoundedSemaphore(max(1, int(os.environ.get("NQ_SLOTS", "1") or 1)))
+# D-423: the slots share one context (-kvu). On 27 Dec three long answers held 23,401 + 23,778 + 18,358 = 65,537 tokens
+# of 65,536 and llama-server stopped all three. So a request also waits until its prompt and its longest reply fit
+# beside those already running. NQ_CTX_TOKENS is the server's -c, set by the launcher; 0 keeps the slots alone.
+CTX_TOKENS = int(os.environ.get("NQ_CTX_TOKENS", "0") or 0)
+TEMPLATE_TOKENS = 256                              # the chat template around the messages
+
+
+class ContextRoom:
+    """tokens of the shared context, given out in the order asked; a request larger than all of it runs alone"""
+    def __init__(self, total: int):
+        self.total, self.free = total, total
+        self.turn, self.next = 0, 0
+        self.cond = threading.Condition()
+
+    def take(self, need: int) -> int:
+        if not self.total:
+            return 0
+        need = min(max(1, need), self.total)
+        with self.cond:
+            mine, self.next = self.next, self.next + 1
+            while self.turn != mine or self.free < need:
+                self.cond.wait()
+            self.free -= need
+            self.turn += 1
+            self.cond.notify_all()
+        return need
+
+    def give(self, held: int) -> None:
+        if held:
+            with self.cond:
+                self.free += held
+                self.cond.notify_all()
+
+
+room = ContextRoom(CTX_TOKENS)
+
+
+def tokens_needed(body: dict) -> int:
+    """the prompt's tokens by the server's own tokenizer (its size in bytes / 2 if it cannot be asked: never fewer for
+    this text) + the longest reply the request allows"""
+    text = "\n".join(m["content"] if isinstance(m.get("content"), str) else json.dumps(m.get("content"))
+                     for m in body.get("messages") or [])
+    try:
+        n = len(llama("/tokenize", {"content": text}, timeout=30)["tokens"])
+    except (urllib.error.URLError, OSError, ValueError, KeyError, TypeError):
+        n = len(text.encode()) // 2
+    return n + TEMPLATE_TOKENS + int(body.get("max_tokens") or 2000)
+
+
+class Slot:
+    """one of the server's slots and the request's share of the context, given back together, once"""
+    def __init__(self, body: dict):
+        self.need = tokens_needed(body) if room.total else 0
+
+    def acquire(self) -> "Slot":
+        generation_lock.acquire()
+        try:
+            self.held = room.take(self.need)
+        except BaseException:
+            generation_lock.release()
+            raise
+        return self
+
+    def release(self) -> None:
+        room.give(self.held)
+        generation_lock.release()
+
+    def __enter__(self):
+        return self.acquire()
+
+    def __exit__(self, *exc):
+        self.release()
 # D-401: the courtroom adapter, loaded unapplied beside the writer's (one copy of the model serves both). A courtroom
 # request turns it on by name ("adapter": "court"); every other request is unchanged. Set by the launcher only when the
 # session holds the adapter, its sha256 checked before the server started.
@@ -167,7 +239,7 @@ def generate(body: GenerateRequest) -> dict[str, str]:
         raise HTTPException(503, f"llama-server unavailable: {exc}")
     if lora is not None:
         request["lora"] = lora
-    with generation_lock:
+    with Slot(request):
         try:
             reply = llama("/v1/chat/completions", request)
         except urllib.error.HTTPError as exc:
@@ -228,22 +300,22 @@ def llama_stream(body: dict) -> StreamingResponse:
     except (urllib.error.URLError, OSError) as exc:
         report_failure(503, f"llama-server unavailable: {exc}")
         raise HTTPException(503, f"llama-server unavailable: {exc}")
-    generation_lock.acquire()
+    slot = Slot(body).acquire()
     try:
         req = urllib.request.Request(LLAMA_URL + "/v1/chat/completions", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
         response = urllib.request.urlopen(req, timeout=900)
     except urllib.error.HTTPError as exc:
-        generation_lock.release()
+        slot.release()
         said = exc.read()[:500].decode("utf-8", "replace")
         report_failure(exc.code, said)
         raise HTTPException(exc.code, said)
     except (urllib.error.URLError, OSError) as exc:
-        generation_lock.release()
+        slot.release()
         report_failure(503, f"llama-server unavailable: {exc}")
         raise HTTPException(503, f"llama-server unavailable: {exc}")
     except BaseException:
-        generation_lock.release()
+        slot.release()
         raise
 
     def chunks():
@@ -257,7 +329,7 @@ def llama_stream(body: dict) -> StreamingResponse:
             report_failure(503, f"llama-server stream cut: {exc}")
         finally:
             response.close()
-            generation_lock.release()
+            slot.release()
 
     return StreamingResponse(chunks(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
@@ -267,7 +339,7 @@ def llama_stream(body: dict) -> StreamingResponse:
 def chat_completions(body: dict[str, Any] = Body(...)):
     if body.get("stream") is True:
         return llama_stream(body)
-    with generation_lock:                          # a sync route: FastAPI runs it in its thread pool
+    with Slot(body):                               # a sync route: FastAPI runs it in its thread pool
         try:
             return llama("/v1/chat/completions", with_stated_lora(body))   # D-404
         except urllib.error.HTTPError as exc:

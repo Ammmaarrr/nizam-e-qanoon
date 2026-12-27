@@ -51,7 +51,8 @@ _CORPUS: dict = {"at": float("-inf"), "value": None}
 _PIPELINE_ENV = ("NIZAM_DENSE_PROFILE", "NIZAM_RERANK_PROFILE", "NIZAM_CPU_MODELS", "NIZAM_T2", "NIZAM_WRITER_MODEL",
                  "NIZAM_WRITER_LORA", "NIZAM_ANSWER_PRECEDENT",
                  "NIZAM_EVIDENCE_CHARS", "NIZAM_LAY_TERMS", "NIZAM_ALIASES", "NIZAM_DENSE_GLOSS", "NIZAM_ROMAN_FRAME",
-                 "NIZAM_CHOOSER_CANDIDATES", "NIZAM_GPU_ENCODER_DIR", "NIZAM_GPU_RERANKER_DIR")
+                 "NIZAM_CHOOSER_CANDIDATES", "NIZAM_GPU_ENCODER_DIR", "NIZAM_GPU_RERANKER_DIR",
+                 "NIZAM_REPLY", "NIZAM_NAMED_BY")        # D-423
 
 
 def corpus_version(counter_fn=None):
@@ -281,7 +282,10 @@ def precedent_path_down(trace: dict | None) -> str | None:
 # abstention is never an answer abstention; the law answer goes on and says what was searched
 PRECEDENT_NOTE = {
     "joined": "Judgments that apply this law to a situation like yours are shown with the law.",
-    "none": "No judgment in the library was found that applies this law to a situation like yours.",
+    # D-423 (review R6): a judgment not found is not a judgment that does not exist (docs/10: coverage, never "no
+    # precedent")
+    "none": ("No judgment was found that applies this law to a situation like yours. That does not mean no court has "
+             "decided one."),
     "unavailable": "The judgment search did not complete, so this answer gives the law only.",
     "off": None,
 }
@@ -577,6 +581,7 @@ WITHHELD_JUDGMENT_NOTE = ("What the writer said about {n} of the judgments found
 def withheld_out(withheld, citations: dict) -> dict | None:
     """{judgments, claims, note} for judgment claims withheld at T0, or None when none was. `judgments` counts the
     withheld judgments the answer no longer cites at all; a judgment still cited by a verified claim keeps its card."""
+    withheld = [w for w in withheld or () if w[1]]        # D-423: a dropped second copy of a claim is no judgment's
     if not withheld:
         return None
     cited = {str(c.judgment_id) for c in citations.values() if getattr(c, "judgment_id", None) is not None}
@@ -595,21 +600,31 @@ def answer_out(out, scope: dict, mode: dict) -> dict:
         def ur(item_id: str) -> dict:
             return {} if u is None else dict(ur=u.shown(item_id))
 
-        blocks = [dict(kind=b.kind, claims=[dict(text=c.text, citations=list(c.citations),
-                                                quotes=[dict(handle=q.handle, text=q.text) for q in c.quotes],
-                                                **ur(f"{b.block_id}.{c.claim_id}"))
+        from nizam.generation import reply as _reply
+
+        # D-423 (review L7): a statement of what was not found cites nothing and is said in the reader's words; the
+        # record keeps the claim as the writer made and the checks passed it
+        def shown(kind, c):
+            if kind == "coverage_limit":
+                return dict(text=_reply.plain(c.text), citations=[], quotes=[])
+            return dict(text=c.text, citations=list(c.citations),
+                        quotes=[dict(handle=q.handle, text=q.text) for q in c.quotes])
+        blocks = [dict(kind=b.kind, claims=[dict(**shown(b.kind, c), **ur(f"{b.block_id}.{c.claim_id}"))
                                            for c in b.claims]) for b in out.blocks]
+        place = scope.get("territory")
         return dict(outcome="answer", scope=scope, mode=mode, blocks=blocks,
                     citations={h: citation_out(c) for h, c in out.citations.items()},
+                    # D-423 (review R8): never ask the place the scope already gives
                     missing_facts=[dict(id=f[0], question=f[1], **({} if u is None else
                                                                    dict(question_ur=u.shown(str(f[0])))))
-                                   for f in out.missing_facts],
+                                   for f in out.missing_facts if not _reply._asks_known_place(str(f[1]), place)],
+                    **({} if out.reply is None else dict(reply=reply_out(out.reply))),
                     **({} if u is None else dict(urdu=urdu_out(u))),
                     # D-350: each statutory precedence among the cited units, rendered from the link record (until
                     # D-350 this listed each conflict's dict keys, never its units)
                     conflicts=[dict(prevails=c.prevails, over=c.over, kind=c.kind, said_by=c.said_by, text=c.text,
                                     by_writer=c.by_writer, words=c.words) for c in out.conflicts],
-                    **({} if not out.withheld else dict(withheld=withheld_out(out.withheld, out.citations))),
+                    **({} if not (wo := withheld_out(out.withheld, out.citations)) else dict(withheld=wo)),
                     escalation=list(out.escalation),
                     escalate=escalation_out(out.escalation),
                     disclaimer=out.disclaimer)
@@ -620,6 +635,19 @@ def answer_out(out, scope: dict, mode: dict) -> dict:
         return dict(outcome="failed", scope=scope, mode=mode, code=out.code,
                     note="The writer's reply did not pass the checks, so nothing it wrote is shown.")
     raise TypeError(f"unexpected outcome {type(out).__name__}")
+
+
+def reply_out(rep) -> dict:
+    """D-423: the reply as the reader sees it. Every line carries the packet handles it rests on, resolved through the
+    answer's own citations (INV-1); `by` says whether a line is the reply's checked sentence, a verified claim in its
+    own words, or the law's words from the record. Why a sentence was replaced stays in the record (INV-3)."""
+    def line(x) -> dict:
+        return dict(text=x.text, citations=list(x.citations), by=x.by)
+    return dict(version=rep.version, answer_type=rep.answer_type, composed=rep.composed,
+                short=[line(x) for x in rep.short],
+                sections=[dict(heading=h, lines=[line(x) for x in ls]) for h, ls in rep.sections],
+                next_steps=[line(x) for x in rep.next_steps], changes_if=[line(x) for x in rep.changes_if],
+                limits=[line(x) for x in rep.limits], not_found=list(rep.not_found), question=rep.question)
 
 
 def found_out(ctx) -> dict:
@@ -777,6 +805,10 @@ def answer_events(body, resolved, retrieve_fn=None, generate_fn=None, writer_fn=
     from nizam.generation.generate import generate
     # D-367: a reader's Urdu is written by the base model (no adapter); a test's writer stands in for both
     more = {} if body.language != "ur" else dict(urdu_provider=provider if writer_fn else writer(base=True))
+    # D-423: the reply is written by the base model too (the adapter was trained to write claims, not replies); a
+    # test's writer stands in (generate then uses its own provider)
+    if body.language == "en" and not writer_fn:
+        more["reply_provider"] = writer(base=True)
     # D-398: the writer is being asked, and from how many records; counts from the packet only, never its text.
     # The writer's own time is the whole wait from here (the checks take ~60 ms), and nothing it writes is sent
     # before they pass it (D-358)
@@ -873,6 +905,9 @@ def streamed_generation(gen, req, provider, retrieval, more, packet):
             elif kind == "urdu":
                 marks["urdu"] = at
                 yield "explaining", dict(language="ur")
+            elif kind == "reply":                       # D-423: the checked answer is being written for the reader
+                marks["reply"] = at
+                yield "replying", {}
         result = fut.result()
     end = time.perf_counter()
     ms = lambda a, b: round((b - a) * 1000) if a is not None and b is not None else None  # noqa: E731
@@ -881,6 +916,8 @@ def streamed_generation(gen, req, provider, retrieval, more, packet):
                   first_progress=ms(t0, marks.get("first_progress")))
     if "urdu" in marks:
         detail["urdu"] = ms(marks["urdu"], end)
+    if "reply" in marks:
+        detail["reply"] = ms(marks["reply"], marks.get("urdu", end))
     return result, detail
 
 

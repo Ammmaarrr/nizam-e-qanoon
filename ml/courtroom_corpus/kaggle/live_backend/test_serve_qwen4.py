@@ -222,3 +222,50 @@ def test_a_session_without_the_court_adapter_refuses_it(serve, monkeypatch):
     sent = []
     monkeypatch.setattr(serve, "llama", _fake_llama(sent))
     assert _gen(serve, adapter="court").status_code == 409 and sent == []
+
+
+# ------------------------------------------------------------------------------- the shared context (D-423)
+
+def test_requests_never_hold_more_than_the_shared_context_and_none_is_refused(serve, monkeypatch):
+    """27 Dec: three answers held 65,537 of 65,536 tokens and the server stopped all three"""
+    import threading
+    import time
+    now, peak, lock = [0], [0], threading.Lock()
+
+    def fake(path, body=None, timeout=900):
+        if path == "/tokenize":
+            return {"tokens": [0] * int(body["content"])}
+        if path == "/lora-adapters":
+            return []
+        need = int(body["messages"][0]["content"]) + serve.TEMPLATE_TOKENS + body["max_tokens"]
+        with lock:
+            now[0] += need
+            peak[0] = max(peak[0], now[0])
+        time.sleep(0.05)
+        with lock:
+            now[0] -= need
+        return {"choices": []}
+    monkeypatch.setattr(serve, "llama", fake)
+    monkeypatch.setattr(serve, "generation_lock", threading.BoundedSemaphore(4))
+    monkeypatch.setattr(serve, "room", serve.ContextRoom(65536))
+    done = []
+    ts = [threading.Thread(target=lambda n=n: done.append(serve.chat_completions(
+        {"messages": [{"role": "user", "content": str(n)}], "max_tokens": 2000})), daemon=True)
+        for n in (23401, 23778, 18358, 28038, 70000, 500)]
+    [t.start() for t in ts]
+    [t.join(10) for t in ts]
+    assert len(done) == 6 and serve.room.free == 65536
+    assert peak[0] <= 65536 or peak[0] == 70000 + serve.TEMPLATE_TOKENS + 2000     # larger than all of it: alone
+
+
+def test_a_failed_request_gives_its_room_back(serve, monkeypatch, capsys):
+    def boom(path, body=None, timeout=900):
+        if path == "/tokenize":
+            raise OSError("no tokenizer")
+        raise ValueError("bad json")
+    monkeypatch.setattr(serve, "llama", boom)
+    monkeypatch.setattr(serve, "room", serve.ContextRoom(1000))
+    with pytest.raises(serve.HTTPException):
+        serve.chat_completions({"messages": [{"role": "user", "content": "x" * 100}], "max_tokens": 10})
+    assert serve.room.free == 1000 and serve.tokens_needed(
+        {"messages": [{"content": "x" * 100}], "max_tokens": 10}) == 50 + serve.TEMPLATE_TOKENS + 10

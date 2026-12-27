@@ -29,8 +29,8 @@ from nizam.generation.prompt import POLICY_VERSION, compile_prompt
 from nizam.generation.providers.fake import ReplayProvider, request_key
 from nizam.generation.render import RenderedDraft, render
 
-PIPELINE = dict(schema=SCHEMA_VERSION, policy=POLICY_VERSION, t0="nizam.t0/3", render="nizam.render/2",
-                t1="nizam.t1/5")   # t1/2 D-349: eight false rejections fixed, none added. t0/2, render/2 D-350: a
+PIPELINE = dict(schema=SCHEMA_VERSION, policy=POLICY_VERSION, t0="nizam.t0/4", render="nizam.render/2",
+                t1="nizam.t1/7")   # t1/2 D-349: eight false rejections fixed, none added. t0/2, render/2 D-350: a
 # short quote beside a full one, quotes found past the record's joined and split words, a cut question dropped.
 # t0/3 D-395: judgment claims that are a reply's only T0 errors are withheld (with every claim about that judgment) and
 # the rest goes on; the record's pipeline keeps them as "withheld".
@@ -39,6 +39,9 @@ PIPELINE = dict(schema=SCHEMA_VERSION, policy=POLICY_VERSION, t0="nizam.t0/3", r
 # quantity; the reader's own measure (any unit, Urdu and Roman Urdu too) beside the law's of that unit
 # t1/5 D-373 (eight rules, unversioned until now) and D-384: a condition another standing claim quotes is disclosed;
 # "; nor shall" opens another clause; a condition restated with "must" is no duty
+# t1/6 D-423: a rule the law gives only "in the absence of" another's ground says so (T1_ALTERNATIVE)
+# t1/7 D-423: the reader's own number must fall on the side of the law's number the claim says (T1_MEASURE)
+# t0/4 D-423: a claim stated twice, when that is the draft's only error, loses its second copy
 
 
 def _sha(obj) -> str:
@@ -216,6 +219,22 @@ def replay(request_id: str, reader=None, connect_fn=None, nli=None, t2_calibrati
             got_u = _urdu.rejudge(rec)
             if got_u != want_u:
                 mism.append(("urdu", want_u, got_u))
+        if ran.get("reply"):
+            # D-423: the reply's stored completion re-read and every sentence re-judged by today's checks, from the
+            # answer this replay verified; its prompt must be the one recorded
+            from nizam.generation import reply as _reply
+            from nizam.generation import t4 as _t4
+            rec = ran["reply"]
+            if rec.get("check") != _reply.REPLY_CHECK_VERSION:
+                mism.append(("reply_check_version", rec.get("check"), _reply.REPLY_CHECK_VERSION))
+            ans = _t4.gate(rendered, packet)
+            if isinstance(ans, _t4.VerifiedAnswer):
+                again = _reply.rejudge(ans, packet, rec)
+                if again.prompt_sha256 != rec.get("prompt_sha256"):
+                    mism.append(("reply_prompt_sha256", rec.get("prompt_sha256"), again.prompt_sha256))
+                got_r = [list(v) for v in again.verdicts]
+                if got_r != [list(v) for v in rec.get("verdicts") or ()]:
+                    mism.append(("reply", rec.get("verdicts"), got_r))
     else:
         if run["outcome"] != "failure" or outcome.code != run["failure_code"]:
             mism.append(("outcome", (run["outcome"], run["failure_code"]), ("failure", outcome.code)))

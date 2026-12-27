@@ -171,7 +171,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   /// D-361 (C1): the reader answers one of the answer's "It depends on" questions; the same question is asked again
   /// with the fact, retrieved afresh and passed through its own gate (INV-2)
-  Future<void> _answerFact(ChatExchange ex, String question) async {
+  Future<void> _answerFact(ChatExchange ex, String question, [String? tapped]) async {
+    // D-423: a tap answer of the reply's question is the reader's answer as it stands; else they write their own
+    if (tapped != null) {
+      _send(ex.question, territory: ex.territory, previous: ex.previous,
+          facts: [...ex.facts.where((f) => f['question'] != question), {'question': question, 'answer': tapped}]);
+      return;
+    }
     final field = TextEditingController();
     final given = await showDialog<String>(
       context: context,
@@ -319,7 +325,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   _setArea(t);
                   _send(ex.question, territory: t);
                 },
-                onAnswerFact: ex.answer!['outcome'] == 'answer' ? (q) => _answerFact(ex, q) : null,
+                onAnswerFact: ex.answer!['outcome'] == 'answer' ? (q, [t]) => _answerFact(ex, q, t) : null,
                 // D-386: the declined question goes back into the box, to be asked in other words
                 onRephrase: () => setState(() => _input.value = TextEditingValue(
                     text: ex.question, selection: TextSelection.collapsed(offset: ex.question.length)))),
