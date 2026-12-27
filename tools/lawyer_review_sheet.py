@@ -55,7 +55,7 @@ def sheet(rows: list[dict]) -> str:
             out.append(f"<h3>The law's own list{names([x['citation']])}</h3><p>{e(x['opener'])}</p><ul>" + "".join(
                 f"<li style='margin-left:{18 * i['depth']}px'>{e(i['label'])} {e(i['text'])}</li>" for i in x["items"])
                 + "</ul>" + "".join(f"<p>{e(t)}</p>" for t in x.get("tail") or []))
-        for key, head in (("next_steps", "What the law allows next"), ("changes_if", "What would change this"),
+        for key, head in (("times", "Time limits the law sets"), ("next_steps", "What the law allows next"), ("changes_if", "What would change this"),
                           ("procedure", "How an application is heard"), ("applies", "What this law applies to"),
                           ("limits", "Limits the law sets")):
             if rep.get(key):

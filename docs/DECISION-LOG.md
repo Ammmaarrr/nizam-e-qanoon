@@ -1172,6 +1172,51 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-426 · 2026-12-27 · Correction to D-424: the writer's prompt cache was reused, by the short requests; it stays off to save memory
+Area: hosting (D-390, D-424) · Status: standing
+- **Correction.** D-424 says the 8 GB prompt cache "was filled and not reused". That holds only for the answer's own long
+  request. Counted per request from the two llama.cpp logs (tokens held at the end, less tokens read and written):
+
+  | Requests | Cache on (session 7) | Cache off (session 8) |
+  |---|---|---|
+  | Answer writer, 9,000 tokens or more | 0 of 368,024 tokens reused (19 requests) | 272 of 863,622 (44) |
+  | Judgment checks and the reply | **160,745 of 261,046 (62%)** (143) | 16,423 of 180,801 (9%) (102) |
+
+  The short requests share their instructions, about 1,100 tokens.
+- **What off costs:** about 0.45 s of reading per short request, so roughly 1 to 3.5 s of GPU work per answer. The two
+  sessions asked different questions, so this is an estimate. No text or check depends on it.
+- **The courtroom gains little from it.** Six judge turns rebuilt from the built-in case with sample arguments: 84% of a prompt
+  repeats when the stage is the same, 11-14% when it changes, because the stage's name stands near the top. A turn is about
+  3,000 tokens. The setting is the whole server's, so it cannot be on for the courtroom and off for the chat.
+- **Decision:** it stays off (`CACHE_RAM_MIB = 0`): host memory peaked about 6 GB lower. With more than 32 GB of RAM it can go back on.
+  A 2 GB cache is untested: one saved long prompt takes about 0.8 GB and could push the short ones out.
+- Where: tools/modal/live_l40s.py (the comment).
+
+### D-425 · 2026-12-27 · A true statement can leave out who a right belongs to, the days it gives and what follows: read from the cited line and shown in the law's words
+Area: generation, API, app (D-353, D-423, D-424; docs/05 §7, docs/13) · Status: standing
+- **Why.** The Karachi eviction answer, passed by every check and read by hand, said "a landlord who needs the building for
+  personal use may give written notice" of two months. The Sind Rented Premises Ordinance, 1979, s.14(1) gives that notice only
+  to a landlord who is a widow, an orphaned minor, an employee retired or retiring within six months, or a person of sixty or
+  nearly so. T1 proves what a claim says; it does not see a condition the claim never mentions. A tenant could have left on a
+  notice the landlord had no right to give.
+- **Decision** (`nizam/generation/whole_rule.py`, reply check /10). Three gaps are read by rule from the line a claim quotes;
+  no model judges, no answer is refused, and the reader is shown the record's words:
+  - *who*: the line gives a right to some people and the claim gives it to all, or drops an exclusion ("other than the
+    employee mentioned in ..."). Shown straight after the first sentence that states the right.
+  - *time limits* in a quoted line that nothing shown on that section tells, under "Time limits the law sets", after the short
+    answer. Fifteen days to pay the rent does not count as fifteen days to reply. Punishments, definitions and
+    illustrations are not time limits.
+  - *what follows* when the sub-section is not complied with ("Where the tenant has failed to deliver the possession under
+    sub-section (1), the Controller shall ... order eviction").
+  - "The one route", "the sole ground" and the like need a claim that says so (`REPLY_EXCLUSIVE`).
+- **Measured** on 169 stored verified answers (42 live, 127 golden dev): 8 had a gap: who 3, time limits 4, what follows 3
+  (the Karachi answer had all three). Of the 173 statements of a right the first rule could not judge, the 133 not
+  about punishment were read by hand beside the start of their law; that reading added the exclusion rule. Replies: 796 of 796 points still shown; 1,119 of 1,409 sentences pass (1,120).
+- **Limits.** Only the line a claim quotes is read, and only a holder written in the forms above. A condition in another
+  section, or one the search did not find, is not seen. An advocate's marks are still needed.
+- Where: nizam/generation/{whole_rule,reply}.py, nizam/api/answers.py, apps/mobile/lib/presentation/answer_view.dart;
+  tests/test_whole_rule.py, apps/mobile/test/answer_view_test.dart.
+
 ### D-424 · 2026-12-27 · The answer states the rule itself, with the law's own lists whole, what each law applies to, how an application is heard and which other law covers the subject; every law opens in the app; half the memory saving came from settings, not models
 Area: retrieval, generation, API, app, corpus, hosting (D-353, D-395, D-407, D-418, D-420, D-422, D-423; docs/04 §7, docs/05 §4, docs/13) · Status: standing
 - **Why (owner, 27 Dec).** Section 19 was unreadable; the answer must give "the complete lists", the constraints ("for

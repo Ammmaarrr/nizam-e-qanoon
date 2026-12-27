@@ -51,7 +51,7 @@ from nizam.shared.printed_list import clean, lists_in
 REPLY_VERSION = "nizam.reply/1"
 REPLY_POLICY_VERSION = "nizam.reply_policy/7"
 REPLY_SCHEMA_VERSION = "nizam.reply_schema/5"
-REPLY_CHECK_VERSION = "nizam.reply_check/9"
+REPLY_CHECK_VERSION = "nizam.reply_check/10"
 REPLY_MAX_TOKENS = 1700
 MAX_SENTENCE_CHARS = 320
 MAX_LIMITS = 4                       # limits shown from the records, per answer
@@ -63,6 +63,7 @@ MAX_APPLIES = 4
 PROCEDURE_PER_LAW = 3
 MAX_PROCEDURE = 4
 MAX_LISTS = 4
+MAX_TIMES, MAX_FOLLOWS = 3, 2     # D-425
 MAX_OTHER_LAWS = 2
 
 # kinds whose claims state law and must reach the reader, in a sentence or in their own words. A judgment's claims
@@ -85,6 +86,7 @@ class Line:
     claims: tuple = ()               # the verified claim ids (or limit ids L1..) it rests on
     citations: tuple = ()            # packet handles, from those claims and limits (records, INV-1)
     by: str = "reply"                # reply (the reply's checked sentence) | claim (a verified claim's own words) |
+    #                                  law (who the law gives the right to, quoted from the record, D-425) |
     #                                  record (a limit, in the law's words)
     reason: str | None = None        # for a claim line: why the reply's sentence was not used
 
@@ -136,11 +138,12 @@ class Reply:
     procedure: tuple = ()            # Line (by="record"): how an application is heard, where no sentence says it
     lists: tuple = ()                # LawList
     other_laws: tuple = ()           # OtherLaw
+    times: tuple = ()                # Line (by="record"): time limits in the cited lines no sentence tells (D-425)
 
     def handles(self) -> tuple:
         """every packet handle the reader is shown a link to"""
         ls = [*self.short, *(x for _h, xs in self.sections for x in xs), *self.next_steps, *self.changes_if,
-              *self.limits, *self.applies, *self.procedure]
+              *self.limits, *self.applies, *self.procedure, *self.times]
         return tuple(dict.fromkeys([h for x in ls for h in x.citations] + [x.handle for x in self.lists] +
                                    [h for x in self.other_laws for h in (x.handle, *(a for a, _t in x.applies))]))
 
@@ -158,7 +161,7 @@ class Reply:
                     shown=dict(short=lines(self.short), sections=[[h, lines(ls)] for h, ls in self.sections],
                                next_steps=lines(self.next_steps), changes_if=lines(self.changes_if),
                                limits=lines(self.limits), applies=lines(self.applies),
-                               procedure=lines(self.procedure),
+                               procedure=lines(self.procedure), times=lines(self.times),
                                lists=[dict(handle=x.handle, opener=x.opener, items=[list(i) for i in x.items],
                                            tail=list(x.tail)) for x in self.lists],
                                other_laws=[dict(handle=x.handle, applies=[list(a) for a in x.applies])
@@ -763,6 +766,11 @@ def _party_swapped(text: str, sources: list[str]) -> str | None:
     return None
 
 
+_THE_ONE = re.compile(r"\bthe\s+(?:one|single|sole)\s+(?:\w+\s+)?(?:way|route|ground|case|exception|reason|time|situation|"
+                      r"person|court|law|thing|step|remedy)\b", re.I)
+_ONLY_ONE = re.compile(r"\b(?:only|solely|sole|single|one|no\s+other)\b", re.I)
+
+
 def check_sentence(text: str, ids: tuple, claims: dict, limits: dict, answer, packet, laws_known: set,
                    where: str) -> str | None:
     """the first reason a reply sentence fails, or None. claims: {id: RenderedClaim}; limits: {id: Limit}"""
@@ -826,6 +834,9 @@ def check_sentence(text: str, ids: tuple, claims: dict, limits: dict, answer, pa
     for law in laws_known - cited_laws:
         if law and len(law) > 6 and law in t1._law_key(text) and law not in told:
             return f"REPLY_LAWNAME: names a law its claims do not cite ({law})"
+    m = _THE_ONE.search(text)                           # D-425: "The one route with no application is personal use"
+    if m and not any(_ONLY_ONE.search(s) for s in stated):
+        return f"REPLY_EXCLUSIVE: {m.group(0)!r} no claim says"
     miss = _without_unstated(expanded, stated + quotes)
     if miss:
         return f"REPLY_WITHOUT: says a thing cannot be done without {miss!r}, which no claim it cites names"
@@ -999,12 +1010,52 @@ def composed(answer, packet, limits: tuple, failure: str | None = None, detail: 
         return tuple(Line(x.text, (x.id,), (x.handle,), "record") for x in limits if x.kind == kind)
     q = next(({"fact": str(f[0]), "text": str(f[1]), "options": []} for f in _facts(answer, packet)
               if not _asks_known_place(str(f[1]), packet.territory)), None)
-    return Reply(version=REPLY_VERSION, answer_type=None, short=short,
+    return whole(Reply(version=REPLY_VERSION, answer_type=None, short=short,
                  sections=tuple((h, tuple(ls)) for h, ls in groups.items()), next_steps=nxt, changes_if=chg,
                  limits=rec("limit"), applies=rec("applies"), procedure=rec("procedure"),
                  lists=lists_of(answer, packet), other_laws=other_laws_of(answer, packet),
                  not_found=not_found_lines(answer, packet), question=q, composed=True, failure=failure,
-                 detail=detail, completion=completion, prompt_sha256=prompt_sha, ms=ms, limit_items=limits)
+                 detail=detail, completion=completion, prompt_sha256=prompt_sha, ms=ms, limit_items=limits), answer, packet)
+
+
+WHO_CAN = "The law says who can use this: \u201c{}\u201d."
+
+
+def whole(rep: Reply, answer, packet) -> Reply:
+    """D-425: what the shown statements leave out of the lines they rest on, added in the law's words: who the right is
+    given to, straight after the first sentence that states it; the time limits told nowhere; and what the same section
+    says follows if the person does not comply (whole_rule.py)"""
+    from dataclasses import replace
+
+    from nizam.generation import whole_rule as WR
+    who, said = WR.holders(answer, packet, STATED), set()
+
+    def put(xs: tuple) -> tuple:
+        out = []
+        for x in xs:
+            out.append(x)
+            for cid in x.claims:
+                h, words = who.get(cid, (None, None))
+                if h and (h, words) not in said:
+                    said.add((h, words))
+                    out.append(Line(WHO_CAN.format(words), (cid,), (h,), "law"))
+        return tuple(out)
+    short = put(rep.short)
+    rep = replace(rep, short=short, sections=tuple((h, put(xs)) for h, xs in rep.sections),
+                  next_steps=put(rep.next_steps), changes_if=put(rep.changes_if))
+    listed = {" ".join(i[2].split()) for x in rep.lists for i in x.items}
+    follows = tuple(Line(t, (), (h,), "record") for h, t in WR.after(answer, packet, STATED)
+                    if t not in listed and not any(t in " ".join(x.text.split()) for x in rep.limits))[:MAX_FOLLOWS]
+    rep = replace(rep, limits=rep.limits + follows)
+    shown: dict[str, str] = {}
+    for x in (*rep.short, *(x for _h, xs in rep.sections for x in xs), *rep.next_steps, *rep.changes_if, *rep.limits,
+              *rep.applies, *rep.procedure):
+        for h in x.citations:
+            shown[h] = shown.get(h, "") + "\n" + x.text
+    for x in rep.lists:
+        shown[x.handle] = "\n".join([shown.get(x.handle, ""), x.opener, *(i[2] for i in x.items), *x.tail])
+    return replace(rep, times=tuple(Line(t, (), (h,), "record")
+                                    for h, t in WR.times(answer, packet, STATED, shown)[:MAX_TIMES]))
 
 
 # "[C3, L1]" or "(C2)" at a sentence's end: the writer's ids, which its claims list already carries (check /2)
@@ -1245,12 +1296,13 @@ def judged(answer, packet, limits: tuple, got: dict, completion=None, sha=None, 
         if why:                                         # its question refused: the answer's own instead
             q = next(({"fact": str(f[0]), "text": str(f[1]), "options": []} for f in _facts(answer, packet)
                       if not _asks_known_place(str(f[1]), packet.territory)), None)
-    return Reply(version=REPLY_VERSION, answer_type=_type_of(got.get("answer_type"), short), short=short, sections=tuple(sections),
+    return whole(Reply(version=REPLY_VERSION, answer_type=_type_of(got.get("answer_type"), short), short=short,
+                 sections=tuple(sections),
                  next_steps=nxt, changes_if=chg, limits=lim_lines["limit"], applies=lim_lines["applies"],
                  procedure=lim_lines["procedure"], lists=lists_of(answer, packet),
                  other_laws=other_laws_of(answer, packet), not_found=not_found_lines(answer, packet),
                  question=q, verdicts=tuple(verdicts), composed=False, prompt_sha256=sha, completion=completion,
-                 ms=ms, limit_items=limits)
+                 ms=ms, limit_items=limits), answer, packet)
 
 
 # ================================================================================================== replay (INV-3)

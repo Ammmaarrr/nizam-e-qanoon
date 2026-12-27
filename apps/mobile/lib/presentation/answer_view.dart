@@ -346,15 +346,6 @@ class AnswerBody extends StatelessWidget {
       }
 
       List<Map> rows(String k) => [for (final x in ((r[k] as List?) ?? const [])) x as Map];
-      for (final x in rows('short')) {
-        line(x, bold: true);
-      }
-      for (final s in rows('sections')) {
-        heading('${s['heading']}');
-        for (final x in [for (final y in (s['lines'] as List)) y as Map]) {
-          line(x, bullet: true);
-        }
-      }
       void part(String key, String title) {
         final xs = rows(key);
         if (xs.isEmpty) return;
@@ -364,6 +355,17 @@ class AnswerBody extends StatelessWidget {
         }
       }
 
+      for (final x in rows('short')) {
+        line(x, bold: true);
+      }
+      // D-425: a time limit in a line the answer rests on that no sentence tells, before the rest (docs/13: the deadline first)
+      part('times', 'Time limits the law sets');
+      for (final s in rows('sections')) {
+        heading('${s['heading']}');
+        for (final x in [for (final y in (s['lines'] as List)) y as Map]) {
+          line(x, bullet: true);
+        }
+      }
       part('next_steps', 'What the law allows next');
       part('procedure', 'How an application is heard');
       part('changes_if', 'This changes if');

@@ -323,6 +323,9 @@ void main() {
       'procedure': [
         {'text': 'The Controller shall issue a notice.', 'citations': ['E1'], 'by': 'record'}
       ],
+      'times': [
+        {'text': 'a written reply within fifteen days of the notice', 'citations': ['E1'], 'by': 'record'}
+      ],
       'other_laws': [
         {
           'citation': 'E7',
@@ -344,6 +347,10 @@ void main() {
     expect(text, contains('Provided that he may give time.'));
     expect(find.text('Who and what this law covers'), findsOneWidget);
     expect(find.text('How an application is heard'), findsOneWidget);
+    // D-425: a deadline stands before the grounds and the rest of the answer
+    expect(text.indexOf('Time limits the law sets'), greaterThan(-1));
+    expect(text.indexOf('Time limits the law sets'), lessThan(text.indexOf('The full list in the law')));
+    expect(text, contains('“a written reply within fifteen days of the notice”'));
     expect(text, contains('Eviction of tenant: Rent Act, 1963, s. 17 '));
     expect(text, contains('“It extends to all the cantonments in Pakistan.” s. 1 '));        // same law: its section alone
   });

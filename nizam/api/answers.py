@@ -658,7 +658,7 @@ def reply_out(rep) -> dict:
                 short=[line(x) for x in rep.short],
                 sections=[dict(heading=h, lines=[line(x) for x in ls]) for h, ls in rep.sections],
                 next_steps=[line(x) for x in rep.next_steps], changes_if=[line(x) for x in rep.changes_if],
-                limits=[line(x) for x in rep.limits],
+                limits=[line(x) for x in rep.limits], times=[line(x) for x in rep.times],      # times: D-425
                 # D-424, all from the records: what the cited laws apply to, how an application is heard, every list
                 # the answer draws on, whole, and the other laws found on the subject with what they apply to
                 applies=[line(x) for x in rep.applies], procedure=[line(x) for x in rep.procedure],

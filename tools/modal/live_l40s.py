@@ -47,7 +47,7 @@ ALIAS = "qwen4-35b-a3b-q4km"
 # the proxy makes a request wait until it fits (D-423), so a smaller pool costs a wait, never a failed answer. Each
 # 65,536 tokens hold ~1.9 GB of the card
 CTX, SLOTS = 98304, 4
-CACHE_RAM_MIB = 0            # D-424: llama-server's prompt cache filled its 8 GiB of host memory with prompts never read again
+CACHE_RAM_MIB = 0            # D-424, D-426: the prompt cache took 8 GiB of host memory; it reused short prompts only, ~0.45 s each
 LORA_FILE = "writer-lora-assembly6-step198.gguf"
 LORA_SHA256 = "25e15a176a4a3a836480c2bd4682694fa11b776027e1f07bc8cb7b2dc61647f2"
 ENCODER = ("Qwen/Qwen3-Embedding-8B", "1d8ad4ca9b3dd8059ad90a75d4983776a23d44af")
