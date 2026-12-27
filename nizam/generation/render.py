@@ -128,6 +128,16 @@ def _resolved(handle: str, it: PacketItem, packet: EvidencePacket, source_url: s
         divisions=division_names(it.divisions))
 
 
+def hold(handles, packet: EvidencePacket, reader: RenderReader) -> dict:
+    """{handle: ResolvedCitation} for the provisions among `handles` whose every version is still law at the packet's
+    date and place (D-424: the units a reply shows that no claim cites are proved as every cited one is)"""
+    prov = [h for h in handles if packet.item(h).kind == "provision"]
+    pinned = [v for h in prov for v in packet.item(h).version_ids]
+    live = reader.live_versions(packet, pinned) if pinned else set()
+    return {h: _resolved(h, packet.item(h), packet) for h in prov
+            if packet.item(h).version_ids and all(v in live for v in packet.item(h).version_ids)}
+
+
 def render(draft: Draft, packet: EvidencePacket, reader: RenderReader) -> RenderedDraft:
     if draft.packet_digest != packet.digest():
         raise ValueError("the draft was proposed from another packet")

@@ -6,7 +6,7 @@ statutory corpus and judicial precedent of the federation and four provinces, an
 already listed the AJK and GB assemblies as P1 sources. Final Year Project, GIKI FCSE, four developers.
 
 **Where things stand (15 Dec 2026).** Each layer as built; the full history, with every figure, is in
-`docs/DECISION-LOG.md` (D-001 to D-423) and the live counts in `docs/DATABASE-STATE.md`.
+`docs/DECISION-LOG.md` (D-001 to D-424) and the live counts in `docs/DATABASE-STATE.md`.
 
 - **L1 corpus — done.** 10,809 laws released, none held (federal, the four provinces, ICT, AJK, GB), each served as at a
   date and in a territory through `operative_provision`; 64,273 judgments from 12 courts, case records, paragraphs,
@@ -52,6 +52,10 @@ already listed the AJK and GB assemblies as P1 sources. Final Year Project, GIKI
   An English answer is then written once more for the reader (D-423, `nizam/generation/reply.py`): a short answer, plain
   sections, what the law allows next and one question; every sentence checked by rules, the verified claims kept behind
   it and shown wherever a sentence fails.
+  The answer states the rule itself, never Yes or No, and shows from the records the law's lists whole, what each cited
+  law applies to, how an application is heard and the other laws on the subject, each a link into the app's reader (D-424,
+  `nizam/retrieval/law_frame.py`). Measured live on one L40S: 41.3 GiB of GPU memory and 22.3 GiB of RAM with eight people
+  asking at once (median 131 s; 69 s with four).
 - **L5 services:** precedent context, situation and precedent gates, judgment summaries; the document factory (D-320–
   D-322); Nomosphere, the courtroom simulation (D-323–D-332, `simulation/`, `unity/`). Its own adapter (D-401): the
   lawyer's hearing set (owner: may train, stays private) plus 84 High Court criminal-appeal turns, built as the live

@@ -82,7 +82,8 @@ def _numbers_in_run(s: str) -> list[tuple[int, int]]:
     """the spans of the separate numbers in one run of number words. D-217: "between ten thousand and one hundred
     thousand rupees" was read as 110,000. An "and" joins only a smaller part ("two thousand and fifty", "one lakh and
     fifty thousand"); when the words after it reach the scale already reached ("... thousand and one hundred
-    thousand"), a new number starts."""
+    thousand"), a new number starts. D-424: an "and" joins only after a hundred or more: "within one, two and three
+    months" (the tax return's reduced penalties) states two and three, never five."""
     parts = [(m.start(), m.end()) for m in re.finditer(r"\S+", s)]
     spans, start, reached = [], 0, 1
     i = 0
@@ -95,7 +96,7 @@ def _numbers_in_run(s: str) -> list[tuple[int, int]]:
                 if t == "and":
                     break
                 nxt += re.split(r"-", t)
-            if reached > 1 and _max_scale(nxt) >= reached:
+            if _max_scale(nxt) >= reached:
                 spans.append((start, parts[i - 1][1]))
                 start, reached = parts[i + 1][0], 1
             i += 1
@@ -138,10 +139,12 @@ def quantities(text: str) -> set[tuple]:
     for m in _WORDNUM.finditer(text):
         if any(a <= m.start() < b for a, b in taken):
             continue
-        for a, b in _numbers_in_run(m.group(0)):
+        spans = _numbers_in_run(m.group(0))
+        last = _unit(text, m.start() + spans[-1][0], m.start() + spans[-1][1])      # "two and three months": both
+        for a, b in spans:
             v = _words_value(m.group(0)[a:b])
             if v is not None:
-                out.add((float(v), _unit(text, m.start() + a, m.start() + b)))
+                out.add((float(v), _unit(text, m.start() + a, m.start() + b) or (last if v < 100 else None)))
     for m in _ORDINAL_COUNT.finditer(text):
         out.add((float(_ORDINALS[m.group(1).lower()]), _unit(text, m.start(1), m.end(1))))
     return out
@@ -202,6 +205,18 @@ def _urdu_quantities(text: str) -> set[tuple]:
         value = n * scale
         out.add((value, unit))
     return out
+
+
+# D-424: "(6) Where the landlord ..." numbers a sub-section; it states no quantity. It had let "6 days longer, that is 60
+# days" through, where the law says fifteen days and sixty
+_ENUMERATOR = re.compile(r"\(\s*\d{1,3}(?:-?[A-Z]{1,2})?\s*\)(?!\s*(?:day|week|month|year|hour|rupee))|(?m:^\W*\d{1,3}(?:-?[A-Z]{1,2})?\s*\.(?!\d))|"
+                         r"\b(?:sections?|articles?|rules?|clauses?|sub-?sections?|paragraphs?|s\.|ss\.)\s*\(?\d{1,3}", re.I)
+
+
+def measured_in(q: tuple, src: str) -> bool:
+    """a number with a unit ("6 days") that the source states with that unit, or as a number that is not a section's or
+    a clause's own label"""
+    return _held(q, quantities(_ENUMERATOR.sub(" ", src)))
 
 
 def _held(q: tuple, source: set[tuple]) -> bool:
@@ -814,8 +829,9 @@ def check(text: str, sources: list[str], jurisdictions: set[str], territory: str
     # against the law's "a term exceeding one year". Allowed only with the question's own value and unit, and only
     # beside a quantity of that unit the cited law states (S5-C09, S5-U02; until D-352 they stood on a footnote "3[")
     measured = {q[1] for q in stated if q[1] and _held(q, held)}
+    labels_out = quantities(_ENUMERATOR.sub(" ", _AMENDMENT_MARK.sub("", src)))      # D-424 (t1/8)
     for q in sorted(stated, key=lambda q: (q[0], q[1] or "")):
-        if not _held(q, held):
+        if not _held(q, labels_out if q[1] in ("day", "week", "month", "year", "hour", "money") else held):
             if anchored and q[0] in asked and q[0] in ages and q[1] in ("year", None):
                 continue
             if q[1] and q in asked_q and q[1] in measured and q[0] not in ages:      # an age: D-349's rule alone

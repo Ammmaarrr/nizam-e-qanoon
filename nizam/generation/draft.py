@@ -54,7 +54,10 @@ def propose(req: GenerationRequest, provider: LLMProvider, model_snapshot: str |
             raise t0.T0Error("SCHEMA_INVALID", f"{'.'.join(str(x) for x in first['loc'])}: {first['msg']}") from None
         d = parsed.model_dump()
         errs = t0.all_errors(d, p)
-        withheld = ()
+        withheld = mended = ()
+        if errs and req.task == "legal_answer":         # D-424: a slip of copying is put right from the record
+            d, mended = t0.mend_quotes(d, p)
+            errs = t0.all_errors(d, p) if mended else errs
         if errs:
             # D-395 (owner): failing judgment claims are withheld when they are the reply's only T0 errors (an answer
             # only; a judgment summary is all judgment claims). What is left must cross T0 untouched, or the whole
@@ -83,4 +86,4 @@ def propose(req: GenerationRequest, provider: LLMProvider, model_snapshot: str |
     facts = tuple(MissingFact(fact_id=f["fact_id"], question=f["question"], turns_on=tuple(f["turns_on"]))
                   for f in d.get("missing_facts", ()))
     return Draft(request_id=req.request_id, blocks=blocks, missing_facts=facts, packet_digest=p.digest(),
-                 prompt_sha256=prompt.sha256, completion=out, withheld=withheld)
+                 prompt_sha256=prompt.sha256, completion=out, withheld=withheld, mended=mended)

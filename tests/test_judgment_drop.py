@@ -126,3 +126,12 @@ def test_the_inv3_record_keeps_what_was_withheld():
     assert rec[0]["claim"] == "C3" and rec[0]["judgments"] == ["j1"] and rec[0]["reason"].startswith("C3:")
     assert json.loads(json.dumps(rec)) == rec                                                # stored as JSON, compared on replay
     assert propose(_req(), ScriptedProvider(json.dumps(d))).withheld == out.withheld        # deterministic: replays agree
+
+
+def test_a_rule_claim_whose_only_fault_is_citing_a_judgment_is_withheld():
+    d = _reply()
+    d["blocks"].append({"block_id": "B9", "kind": "rule", "claims": [
+        _claim("C9", "E3", QUOTE_C3, "The offence is complete once the payment is accepted by the officer.")]})
+    out = _run(d)
+    assert isinstance(out, Draft), out
+    assert "C9" in [w[0] for w in out.withheld] and all(c.claim_id != "C9" for b in out.blocks for c in b.claims)

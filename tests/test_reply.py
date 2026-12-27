@@ -27,7 +27,7 @@ def _laws(p):
 
 
 def _reply(short=(("Yes. Anyone who accepts a gratification shall be punished.", ["C1"]),), sections=(),
-           next_steps=(), changes_if=(), question=None, answer_type="yes"):
+           next_steps=(), changes_if=(), question=None, answer_type="direct"):
     pt = lambda xs: [dict(text=t, claims=list(c)) for t, c in xs]  # noqa: E731
     return json.dumps(dict(answer_type=answer_type, short_answer=pt(short),
                            sections=[dict(heading=h, points=pt(ps)) for h, ps in sections],
@@ -75,7 +75,7 @@ def test_a_good_reply_is_shown_as_written_and_recorded():
                                               (("Anyone who accepts a gratification can be punished with a fine.",
                                                 ["C2"]),)),)))
     rep = R.compose(out, p, prov)
-    assert not rep.composed and rep.failure is None and rep.answer_type == "yes"
+    assert not rep.composed and rep.failure is None and rep.answer_type == "direct"
     assert [x.by for x in _shown(rep)] == ["reply", "reply"]
     assert rep.short[0].citations == tuple(R._claims_by_id(out)["C1"].citations)      # handles from the claim (INV-1)
     assert all(v[1] == "pass" for v in rep.verdicts)
@@ -251,9 +251,9 @@ def test_a_claim_split_across_two_sentences_is_judged_whole():
 def test_the_writers_id_tags_are_not_shown_and_an_id_in_a_sentence_fails():
     out, p = _answer()
     rep = R.compose(out, p, ScriptedProvider(_reply(short=(
-        ("Yes. Anyone who accepts a gratification shall be punished. [C1]", ["C1"]),
+        ("Anyone who accepts a gratification shall be punished. [C1]", ["C1"]),
         ("Anyone who accepts a gratification can be punished with a fine, as C2 says.", ["C2"])))))
-    assert rep.short[0].text == "Yes. Anyone who accepts a gratification shall be punished." and rep.short[0].by == "reply"
+    assert rep.short[0].text == "Anyone who accepts a gratification shall be punished." and rep.short[0].by == "reply"
     assert rep.short[1].by == "claim" and rep.short[1].reason.startswith("REPLY_SYSTEM_WORDS")
 
 
@@ -339,38 +339,28 @@ def test_a_claim_stated_twice_loses_its_second_copy_and_nothing_else_is_forgiven
     assert t0.drop_repeats(d, []) is None
 
 
-# ------------------------------------------------------------------------------------------------ policy /4: yes or no
+# ------------------------------------------------------------------------------------------------ policy /7: the rule
 
-@pytest.mark.parametrize("q,kind", [
-    ("Can my landlord in Karachi evict me without notice?", "polar"),
-    ("I'm 14 days late on rent. My agreement says I pay on the 1st. Can he throw me out?", "polar"),
-    ("If rent is late, can he evict me?", "polar"), ("When rent is late, can he evict me?", "polar"),
-    ("Kya shohar dusri shadi kar sakta hai?", "polar"),
-    ("Meri baatein phaila raha hai, kya yeh jurm hai?", "polar"), ("Shohar kharcha nahi deta, biwi kya kar sakti hai?", "any"),
-    ("\u06a9\u06cc\u0627 \u06cc\u06c1 \u062c\u0631\u0645 \u06c1\u06d2\u061f", "polar"), ("Kya saza hai?", "any"),
-    ("What is the punishment for theft?", "wh"), ("How many hours a week can a factory worker be made to work?", "wh"),
-    ("The police refused to register my FIR. What does the law allow me to do?", "wh"),
-    ("Can he evict me, and what can I do?", "any"), ("landlord eviction notice", "any"),
+@pytest.mark.parametrize("said,shown", [
+    ("No, your landlord cannot evict you unless the Controller orders it.",
+     "Your landlord cannot evict you unless the Controller orders it."),
+    ("Yes, beating students with a stick is not allowed.", "Beating students with a stick is not allowed."),
+    ("Yes. Anyone who accepts a gratification shall be punished.", "Anyone who accepts a gratification shall be punished."),
+    ("Not yet. He may apply only after 15 days.", "He may apply only after 15 days."),
+    ("No, not at 14 days late.", None), ("Yes, if the rent is late.", None), ("Yes, he can.", None), ("No.", None),
+    ("It depends on which route he uses.", "It depends on which route he uses."),
+    ("Notice of 2 months is needed.", "Notice of 2 months is needed."),
+    ("No tenant shall be evicted except under this law.", None),
 ])
-def test_the_questions_own_form_decides_whether_yes_or_no_is_offered(q, kind):
-    got = R.answer_types(q)
-    assert ("yes" in got, "direct" in got) == {"polar": (True, False), "wh": (False, True), "any": (True, True)}[kind]
+def test_no_reply_opens_with_a_bare_yes_or_no(said, shown):
+    if said.startswith("No tenant"):                    # "No tenant shall ..." is the law's sentence, not an opener
+        shown = said
+    assert [t for t, _i in R._no_bare_opener([(said, ("C1",))])] == ([shown] if shown else [])
 
 
-@pytest.mark.parametrize("q,said,shown", [
-    ("A teacher beats students with a stick. Is that allowed?", "Yes, beating students with a stick is not allowed.",
-     "Beating students with a stick is not allowed."),
-    ("Is lending on interest allowed?", "Yes, it is prohibited.", "It is prohibited."),
-    ("Can my husband marry again?", "Yes, he may, but he cannot do so without permission.", None),
-    ("Is it a crime to share photos?", "Yes, it is prohibited.", None),
-    ("Can he not refuse?", "Yes, he cannot refuse.", None), ("Is that allowed?", "No, it is not allowed.", None),
-    ("Can he evict me?", "He may apply to the Controller.", None),
-    ("Do I still have to pay the interest?", "Yes, your obligation to pay interest stands extinguished.",
-     "Your obligation to pay interest stands extinguished."),
-    ("Does the sale have to be registered?", "Yes, the sale has to be registered.", None),
-])
-def test_a_yes_that_its_own_sentence_forbids_is_taken_off_and_none_is_ever_added(q, said, shown):
-    assert R._opener_agrees(q, [(said, ("C1",))]) == [(shown or said, ("C1",))]
+def test_yes_and_no_are_not_answers_the_writer_is_offered():
+    enum = R.schema(["C1"], [])["properties"]["answer_type"]["enum"]
+    assert set(enum) == {"direct", "depends", "cannot_answer"}
 
 
 def test_a_failed_next_step_goes_to_the_laws_own_words_not_under_next_steps():
@@ -400,7 +390,7 @@ def test_the_label_follows_the_words_the_reader_sees_and_is_written_after_them()
     s = R.schema(["C1"], [])
     assert list(s["properties"])[:2] == ["short_answer", "answer_type"]
     rep = R.compose(out, p, ScriptedProvider(_reply(answer_type="no")))
-    assert rep.short[0].text.startswith("Yes") and rep.answer_type == "yes"
+    assert rep.short[0].text.startswith("Anyone") and rep.answer_type == "direct"
 
 
 def test_an_opening_that_leans_on_the_sentence_before_it_stands_alone():
@@ -437,3 +427,100 @@ def test_the_law_tells_the_tenant_to_pay_never_the_landlord():
 def test_failed_to_pay_is_a_negation_and_an_unnegated_claim_still_is_not():
     assert R._NEGATES.search("if the tenant has failed to pay rent within fifteen days")
     assert not R._NEGATES.search("the Controller may order eviction on the failure of a drain")
+
+
+@pytest.mark.parametrize("said, shown", [
+    ("Yes, if the dealer was entrusted with the money and used it for himself, this is criminal breach of trust.",
+     "If the dealer was entrusted with the money and used it for himself, this is criminal breach of trust."),
+    ("No, a school cannot refuse admission on the ground of disability.",
+     "A school cannot refuse admission on the ground of disability."),
+    ("No tenant shall be evicted except by order of the Controller.",
+     "No tenant shall be evicted except by order of the Controller."),
+    ("Yes, if he pays late.", "Yes, if he pays late."),          # what is left would not stand: the words are kept
+])
+def test_a_claim_shown_in_its_own_words_loses_a_separable_yes_or_no(said, shown):
+    from types import SimpleNamespace as N
+    assert R._claim_line(N(text=said, claim_id="C1", citations=())).text == shown
+
+
+# ------------------------------------------------------------------------------------- D-424, from the live answers
+
+def test_a_sub_sections_number_is_no_measure_the_law_states():
+    from nizam.generation import t1
+    law = "within fifteen days ... or in the absence of such agreement, within sixty days\n  (6) Where the landlord who"
+    assert not t1.measured_in((6.0, "day"), law)
+    assert t1.measured_in((60.0, "day"), law) and t1.measured_in((15.0, "day"), "not later than fifteen (15) days")
+    assert t1.check("The period is 6 days longer, that is 60 days.", [law], set(), None).startswith("T1_QUANTITY: 6 day")
+
+
+def test_a_place_by_its_name_alone_says_nothing_of_whether_the_law_is_the_readers():
+    assert R._only_a_territory("(2) It extends to the Karachi Division.")
+    assert R._only_a_territory("It extends to the whole of Pakistan.")
+    assert not R._only_a_territory("(2) It extends to all the cantonments in Pakistan.")
+    assert not R._only_a_territory("(1) All premises situated within an urban area shall be subject to this Ordinance.")
+
+
+def _coverage(text, law):
+    from types import SimpleNamespace as N
+    c = N(text=text, claim_id="C1", citations=("E1",), quotes=(N(text="x", handle="E1", start=0, end=1),))
+    item = N(kind="provision", text=law, label="A Law, 1963, s. 17")
+    return (N(blocks=(N(kind="coverage_limit", claims=(c,)),), citations={}),
+            N(items=(item,), handles=("E1",), item=lambda h: item))
+
+
+@pytest.mark.parametrize("text, filed_as_law", [
+    ("The Government may exclude any class of premises from the Ordinance by notification.", True),
+    ("A trade union shall not be entitled to registration unless all its members are workmen.", True),
+    ("The laws found do not include the rules that set the fee.", False),
+    ("The amount of the fee is not stated.", False),
+])
+def test_what_a_law_provides_is_never_told_as_something_not_found(text, filed_as_law):
+    answer, packet = _coverage(text, "nothing alike")
+    assert bool(R.misfiled(answer)) == filed_as_law
+    assert (R.not_found_lines(answer, packet) == ()) == filed_as_law
+
+
+def test_a_ground_the_law_holds_is_not_said_to_be_missing_but_a_paper_we_do_not_hold_is():
+    law = ("(4) A landlord may apply to the Controller for an order directing the tenant to put the landlord in "
+           "possession, in the case of a commercial building, if he requires it in good faith for his own use")
+    a, p = _coverage("The evidence provided does not include the grounds for eviction of a tenant from a commercial "
+                     "building at the landlord's own requirement.", law)
+    assert R.not_found_lines(a, p) == ()
+    a, p = _coverage("The laws found do not include the rules on how a landlord applies to the Controller for a "
+                     "commercial building the tenant holds in possession.", law)
+    assert len(R.not_found_lines(a, p)) == 1
+
+
+def test_numbers_joined_by_and_are_separate_below_a_hundred():
+    """D-424: the Income Tax Ordinance's "one, two and three months" was read as five months, so a true claim failed"""
+    from nizam.generation.t1 import quantities
+    got = quantities("reduced by 75%, 50% and 25% if the return is filed within one, two and three months respectively")
+    assert (3.0, "month") in got and (2.0, "month") in got and (5.0, "month") not in got
+    assert (250.0, "day") in quantities("two hundred and fifty days")
+    assert (2050.0, "money") in quantities("two thousand and fifty rupees")
+    assert (150000.0, "money") in quantities("one lakh and fifty thousand rupees")
+    assert {(10000.0, None), (100000.0, "money")} <= quantities("ten thousand and one hundred thousand rupees")
+
+
+def test_the_laws_own_word_evidence_is_never_reworded():
+    """D-424: only the machine's "the evidence provided" becomes "the laws found"; a court's evidence stays evidence"""
+    from nizam.generation.reply import plain
+    for law in ("The court shall record the evidence of each witness.", "The evidence given by a witness is on oath.",
+                "The Magistrate must hear the evidence before framing a charge.",
+                "If the evidence is recorded in Urdu, the evidence shall be read over to the witness.",
+                "The accused may rebut the evidence provided by the prosecution."):
+        assert plain(law) == law
+    assert plain("The evidence provided does not include the fee.") == "The laws found do not include the fee."
+    assert plain("It is beyond those listed in the evidence item.") == "It is beyond those listed in the laws found."
+    assert plain("The Act defines a worker but the evidence does not include the penalty.") == \
+        "The Act defines a worker but the laws found do not include the penalty."
+
+
+def test_the_grounds_of_an_order_need_less_in_common_than_any_other_list():
+    """D-424: the Karachi answer said "apply to the Controller" and left out s.15(2)'s nine grounds"""
+    from nizam.generation.reply import _same_rule, _stems
+    said = _stems("For grounds other than personal use the landlord must apply to the Controller to evict the tenant.")
+    assert _same_rule("(2) The Controller shall make an order directing the tenant to put the landlord in possession of the "
+                      "premises within such period as may be specified in the order, if he is satisfied that\u2014", said)
+    assert not _same_rule("13. Obligations of tenant (1) Subject to the tenancy agreement, a tenant shall\u2014", said)
+    assert not _same_rule("(3) The Tribunal shall reject a complaint if it is satisfied that\u2014", said)

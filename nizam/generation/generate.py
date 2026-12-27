@@ -82,9 +82,10 @@ def generate_recorded(req: GenerationRequest, provider: LLMProvider, retrieval: 
         if on_stream is not None:
             on_stream("reply", None)
         t_r = time.perf_counter()
-        written = _reply.compose(out, req.packet, reply_provider or urdu_provider or provider)
+        framed = _reply.with_frame(out, req.packet, reader or DatabaseReader(connect_fn))      # D-424
+        written = _reply.compose(framed, req.packet, reply_provider or urdu_provider or provider)
         timing_ms["reply"] = round((time.perf_counter() - t_r) * 1000)   # the call and its checks
-        out = replace(out, reply=written)
+        out = _reply.only_used(framed, written, out.citations)
     explained = None
     if req.language == "ur" and req.task == "legal_answer" and isinstance(out, t4.VerifiedAnswer):
         if on_stream is not None:
@@ -112,6 +113,8 @@ def generate_recorded(req: GenerationRequest, provider: LLMProvider, retrieval: 
         if isinstance(draft, Draft) and draft.withheld:
             # D-395: the judgment claims T0 withheld, so a replay can show exactly what the reader was not shown
             pipeline["withheld"] = withheld_record(draft)
+        if isinstance(draft, Draft) and draft.mended:   # D-424: what the writer slipped on, and what was done
+            pipeline["mended"] = [list(x) for x in draft.mended]
         if summary:                                     # the summary's own schema and policy ran (D-289), not the answer's
             from nizam.generation.prompt import SUMMARY_POLICY_VERSION
             pipeline.update(schema=req.schema_version, policy=SUMMARY_POLICY_VERSION)

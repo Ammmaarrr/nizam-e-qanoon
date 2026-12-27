@@ -1172,6 +1172,79 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-424 · 2026-12-27 · The answer states the rule itself, with the law's own lists whole, what each law applies to, how an application is heard and which other law covers the subject; every law opens in the app; half the memory saving came from settings, not models
+Area: retrieval, generation, API, app, corpus, hosting (D-353, D-395, D-407, D-418, D-420, D-422, D-423; docs/04 §7, docs/05 §4, docs/13) · Status: standing
+- **Why (owner, 27 Dec).** Section 19 was unreadable; the answer must give "the complete lists", the constraints ("for
+  cantonment properties this law"), rest wholly on the law, and link every law to its page in the app. "If yes no is a
+  problem find an intelligent path that can tell without it correctly everytime." Decisions left to the best final product.
+- **Decision 1: no Yes or No.** The short answer states the rule for the question ("The law provides that a tenant
+  may be evicted only on an application to the Controller, on a listed ground"). Policy /7 asks for it; check /9 takes a
+  separable "Yes," or "No," off a sentence, a section line and a claim shown. Nothing has to guess a polarity, so none can be
+  wrong. `evals/reply_yesno.py` is retired. Golden dev: 127 of 127 openings hold.
+- **Decision 2: the law frame, from records only** (`nizam/retrieval/law_frame.py`, `NIZAM_LAW_FRAME=off` for none).
+  For each governing law the packet also carries the units saying what it applies to and how an application under it is
+  heard, and other laws found on the same subject with what they apply to. The writer never writes these lines. A law
+  whose reach is only a place name is not named.
+- **Decision 3: lists are printed whole** (`nizam/shared/printed_list.py`): opener, every item with its nesting read
+  from the labels, and the closing words. A cited section's own list is shown when it is on the point, quoted or not.
+  **The 865 laws whose stored tree flattens such nesting are not re-segmented:** the reader now sees the right nesting,
+  and a replay of 865 laws would move stored ids for no visible gain.
+- **Decision 4: every law, list, ground and other law is a link** to the provision in the app's reader.
+- **Found by reading 42 live answers (session 8), each traced to its cause and fixed:**
+  - *A sub-section's number read as a measure* ("6 days longer, that is 60 days", from "(6)"): labels no longer count
+    (T1/8). The same change showed "within one, two and three months" had been read as five months and a true tax claim
+    had passed only on a stray "(3)"; "and" now joins number words only after a hundred or more.
+  - *Whole answers refused for one slip.* A quote of 12 or more words standing verbatim in exactly one other section of
+    the same law now cites that section, and one short of at most two small words takes the law's words; a rule claim
+    whose only fault is citing a judgment is withheld alone (T0/5). The record keeps what was mended. Anything else is refused
+    as before.
+  - *"Not found" said of law that is held*, and law statements filed under it: dropped or moved; real gaps (forms, fees,
+    guidelines) stay.
+  - *"The evidence" reworded in a court's own sentence* ("non-reading of the laws found"): only the machine's phrase is
+    reworded now. 271 stored claims checked: 265 read as before, the 6 about a court's evidence keep the word.
+  - *The Karachi eviction answer named the application and not its grounds*: the claim shared too few words with the line
+    that opens s.15(2)'s list. A list of the grounds for an order ("if he is satisfied that") now needs a third of its
+    opening words, not four; in 169 stored answers that adds this list and a Hindu marriage's conditions, nothing else.
+  - *A Karachi dismissal answered from the West Pakistan Shops and Establishments Ordinance, 1969*, which the Sindh Shops and
+    Commercial Establishment Act, 2015 repealed "in its application to the Province of Sindh" from 29 Apr 2016. The clause
+    drops the words "West Pakistan"; `record_territorial_repeals.py` /4 reads it, only where the clause names the
+    repealer's own territory. One row; Punjab still serves the Ordinance. Current laws stay 8,536 of 10,745.
+- **Measured.** 804 stored writer answers graded by the checks before and after: no claim changed its verdict; one refused
+  answer now verifies. Live session 8's 43 answers judged again from their records: 42 verify, all 3 refused live among
+  them; the other cites the repealed Ordinance and is rightly refused. Golden dev replies: 796 of 796 points shown, 1,120
+  of 1,409 sentences pass, the rest shown as their claims. Audit all pass. The golden test split was not read.
+- **Memory (L40S, live).**
+
+  | | Session 7, 4 at once | Session 8, up to 8 at once |
+  |---|---|---|
+  | GPU peak | 45,448 MiB | **42,278 MiB** |
+  | Host RAM peak | 28,671 MiB | **22,794 MiB** |
+
+  - Writer context 131,072 → 98,304 tokens, 4 slots: requests are 18,638 tokens at the median and 27,027 at most, and the
+    proxy makes a request wait when the room is taken.
+  - llama.cpp's 8 GB prompt cache in host RAM is off (`--cache-ram 0`): each new question has a new packet, so it was filled
+    and not reused. No model, precision or text changed.
+  - The writer alone takes 22,665 MiB at 64k, 23,612 at 98k and 24,557 at 128k.
+- **Load (session 8, 898 s, $0.64).** Four at once: 18 of 19 answered, median 68.8 s. Eight at once: 22 of 24, median
+  130.8 s (95–180 s), no memory or server error. More than eight was not tried; they would queue.
+- **24 GB:** not proven. Two attempts on an L4 (15 and 25 minutes) were never given a card, at no cost. On the L40S the
+  writer took 22,665 MiB once loaded at a 64k context, so it should fit a 24,576 MiB card with under 2 GB to spare, for
+  about three requests at once. Weighed and not taken: a 32k context (about 1 GB less, one request at a time), and experts on the
+  CPU (slower, D-400). The encoder and reranker need a second card (18.26 GiB reserved at worst), so the whole app does not
+  fit one 24 GB card.
+- **Kept:** migration 0162 (D-422). `tools/lawyer_review_sheet.py` prints live answers for an advocate to mark; the sheet
+  is written outside this public repository.
+- **Open:** no rule can prove an answer right in law, so an advocate's marks are still needed before the app is called
+  ready. Fixes made after session 8 were tested on its recorded replies, not in a new live run, and the new answer screen by
+  widget tests, not on a phone. An Urdu answer shows its claims, not yet the lists and frame. The ESTACODE is held as an Act
+  and was cited for a private employer. The Punjab Labour Code, 2026 is served though its commencement is unverified
+  (D-104). Two runs of one question can cite different laws.
+- Where: nizam/retrieval/{law_frame,assembly}.py, nizam/shared/printed_list.py, nizam/storage/evidence_read.py,
+  nizam/generation/{reply,t0,t1,draft,render,generate,record,contracts}.py, nizam/api/answers.py,
+  apps/mobile/lib/presentation/answer_view.dart, tools/{record_territorial_repeals,lawyer_review_sheet}.py,
+  tools/modal/live_l40s.py, evals/reply_eval.py; tests/test_{law_frame,quote_mending,reply,judgment_drop,
+  territorial_repeal_clause}.py.
+
 ### D-423 · 2026-12-27 · The reply: a verified answer is written once more for the person who asked, every sentence checked by rules, the claims kept behind it; a provision that names the governing one joins the packet; a claim stated twice no longer refuses the whole answer
 Area: retrieval, generation, API, app, hosting (D-353, D-355, D-364, D-377, D-395, D-418, D-420, D-422; docs/05 §4, §7; docs/13) · Status: standing
 - **Why (owner's review of the Sindh eviction answer, 26 Dec, its R1–R10).** The reader was shown the checked claims

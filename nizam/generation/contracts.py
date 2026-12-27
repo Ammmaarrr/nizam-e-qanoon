@@ -245,6 +245,8 @@ class Draft:
     completion: ProviderCompletion
     # D-395: judgment claims withheld at T0, each (claim id, judgment ids, reason); empty when none was
     withheld: tuple = ()
+    # D-424: quotes put right from the record at T0, each (claim id, what was done)
+    mended: tuple = ()
 
 
 @dataclass(frozen=True)

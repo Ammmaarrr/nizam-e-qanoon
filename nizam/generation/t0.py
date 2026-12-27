@@ -443,16 +443,86 @@ def drop_repeats(draft: dict, errs: list):
     return dict(draft, blocks=[b for b in blocks if b["claims"]]), tuple((i, (), REPEATED) for i in sorted(ids))
 
 
+# t0/5 (D-424): the small words a copyist drops; none of them carries a number, a negation, a duty or a condition
+_SMALL = frozenset("the a an his her its their such said that".split())
+MEND_WORDS, MEND_EDITS = 12, 2
+_PINPOINT = re.compile(r",\s*(?:s|ss|art|arts|r|rr|reg|regs|o|sch|para)\.?\s", re.I)
+
+
+def _snapped(quote: str, text: str) -> str | None:
+    """the law's own words where the quote differs from them only by at most two small words ("in the course of
+    employment" for "in the course of his employment"); None otherwise"""
+    q = quote.split()
+    small = lambda w: w.lower().strip(".,;:()\"'") in _SMALL                                       # noqa: E731
+    want = [w for w in q if not small(w)]
+    at = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", text)]
+    held = [i for i, x in enumerate(at) if not small(x[2])]
+    for k in range(len(held) - len(want) + 1):
+        if all(at[held[k + j]][2] == want[j] or (j in (0, len(want) - 1) and
+               at[held[k + j]][2].lower().rstrip(".,;:") == want[j].lower().rstrip(".,;:")) for j in range(len(want))):
+            a, b = held[k], held[k + len(want) - 1]
+            got = [x[2] for x in at[a:b + 1]]
+            mine = q[next(i for i, w in enumerate(q) if not small(w)):]
+            while mine and small(mine[-1]):
+                mine = mine[:-1]
+            n1, n2 = [w.lower() for w in got if small(w)], [w.lower() for w in mine if small(w)]
+            edits = sum(abs(n1.count(w) - n2.count(w)) for w in set(n1) | set(n2))
+            if edits <= MEND_EDITS:
+                return text[at[a][0]:at[b][1]]
+    return None
+
+
+def mend_quotes(draft: dict, packet: EvidencePacket):
+    """(the reply with its slips of copying put right from the record, ((claim id, what was done), ...)); the second is
+    empty when nothing was. Two slips only, each of a quote of MEND_WORDS words or more from a provision:
+      * the words stand word for word in exactly one other section of the same law in the packet: the claim cites that
+        section, the one that says them ("E5" written for the E6 beside it);
+      * they differ from the cited section's by at most two small words: the section's own words are taken.
+    The quote is then the law's, as T0 demands, and every check of T0, T1 and T4 runs on what it now cites."""
+    done = []
+
+    def mend(c, s):
+        q = s.get("quote")
+        if not q or len(q.split()) < MEND_WORDS or s["handle"] not in packet.handles:
+            return s
+        it = packet.item(s["handle"])
+        if it.kind != "provision" or locate(q, it.text) is not None:
+            return s
+        law = _PINPOINT.split(it.label or "")[0]
+        others = [h for h, i in zip(packet.handles, packet.items) if h != s["handle"] and i.kind == "provision"
+                  and _PINPOINT.split(i.label or "")[0] == law and locate(q, i.text) is not None]
+        if len(others) == 1:
+            done.append((c["claim_id"], f"the quoted words are in {others[0]}, not {s['handle']}"))
+            return dict(s, handle=others[0], span=None)
+        law_words = _snapped(q, it.text) if not others else None
+        if law_words:
+            done.append((c["claim_id"], f"the quote from {s['handle']} takes the law's own words"))
+            return dict(s, quote=law_words, span=None)
+        return s
+    blocks = [dict(b, claims=[dict(c, support=[mend(c, s) for s in c["support"]]) for c in b["claims"]])
+              for b in draft["blocks"]]
+    return (dict(draft, blocks=blocks) if done else draft), tuple(done)
+
+
 def withhold(draft: dict, packet: EvidencePacket, errs: list):
     """(the reply without its failing judgment claims, ((claim id, judgment ids, reason), ...)) when every error is a
     judgment claim's and something is left; None otherwise (the whole reply is rejected, as docs/05 §T0 had it)"""
-    jc = judgment_claims(draft, packet)
+    # t0/5 (D-424): a rule or qualification claim that cites a judgment is one too. "Provisions only" had sunk a whole
+    # answer (a refused FIR, live, 27 Dec) for one such claim. Only where that is all that is wrong with it: a rule
+    # claim that also misquotes, or quotes nothing, still refuses the reply
+    wrong = {cid for cid, _, m in errs if not m.endswith("cites a judgment (provisions only)")}
+    jc = judgment_claims(draft, packet) | {
+        c["claim_id"] for b in draft["blocks"] if b["kind"] in ("rule", "qualification") for c in b["claims"]
+        if c["claim_id"] not in wrong and any(s["handle"] in packet.handles
+                                              and packet.item(s["handle"]).kind == "judgment_paragraph"
+                                              for s in c.get("support") or [])}
     if not errs or not all(cid is not None and cid in jc for cid, _, _ in errs):
         return None
     claims = {c["claim_id"]: c for b in draft["blocks"] for c in b["claims"]}
 
     def judgments(cid):
-        return tuple(sorted({str(packet.item(s["handle"]).judgment_id) for s in claims[cid]["support"]}))
+        return tuple(sorted({str(packet.item(s["handle"]).judgment_id) for s in claims[cid]["support"]
+                             if packet.item(s["handle"]).kind == "judgment_paragraph"}))
 
     failing = {cid for cid, _, _ in errs}
     bad = {j for cid in failing for j in judgments(cid)}

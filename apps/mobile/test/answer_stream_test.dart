@@ -107,7 +107,7 @@ void main() {
         reading: {'percent': 100}, drafting: {'points': 3, 'words': 410, 'sections': ['a'], 'current': 'a'},
         marks: {'found': 10, 'precedent': 20, 'writing': 20, 'drafting': 41});
     expect(d.map((s) => s.label), [
-      '2 sections passed the check', 'No judgment applies them to a situation like this', 'Read 2 sections',
+      '2 sections passed the check', 'No judgment found that applies them to a situation like this', 'Read 2 sections',
       'Writing the answer: point 3 · 410 words'
     ]);
     expect(d[2].secs, 21);                            // the writer's reading, from the writing event to its first word

@@ -40,10 +40,11 @@ from record_statutory_repeals import (LIST_CHILDREN_SQL, NOTIFIED_COMMENCEMENT_S
                                       fold_plural, norm, printed_commencement, resolve_hits, title_key,
                                       title_readings)
 
-METHOD = "nizam.territorial_repeal_text/3"   # /2 D-417: continued Ordinances repeal; the West Pakistan law by its
+METHOD = "nizam.territorial_repeal_text/4"   # /2 D-417: continued Ordinances repeal; the West Pakistan law by its
                                              # province's name; /3 D-422: record_statutory_repeals' clause reader
                                              # (titles after a lead-in, 'the provisions of X relating to <place>',
-                                             # list items, inline lists, 'stand repealed')
+                                             # list items, inline lists, 'stand repealed'); /4 D-424: a West
+                                             # Pakistan law whose title the clause prints without those words
 PROVINCES = {"punjab", "sindh", "kp", "balochistan"}
 # (20 Nov 2026, D-103) 'the province of THE Khyber Pakhtunkhwa' was read only for Punjab: the KP Maternity Benefits
 # Act, 2013 s.18 repeal went unrecorded and the 1958 Ordinance stayed served in KP. Every province now takes it.
@@ -125,6 +126,18 @@ PRINTED_NUMBER = re.compile(r"\(\s*(?:(?:act|ordinance|ord|regulation)\.?\s*)?(?
                             r"([IVXLC]+|\d+)\s+of\s+\d{4}", re.I)
 
 
+def dropped_lead_key(key: str, why: str) -> str | None:
+    """(D-424) 'shops and establishments ordinance' -> 'west pakistan shops and establishments ordinance': the Sindh
+    Shops and Commercial Establishment Act, 2015 repeals "the Shops and Establishments Ordinance, 1969 ... in its
+    application to the Province of Sindh", which the law's own title opens with "West Pakistan". Read only where the
+    clause itself confines the repeal to the repealer's territory (a law of one province needs no such words), and,
+    in plan(), only when nothing matches the printed title and one law alone matches this one"""
+    if why != "the clause confines the repeal to the repealer's territory" or key.startswith("west pakistan ") \
+            or len(key.split()) < 4:
+        return None
+    return f"west pakistan {key}"
+
+
 def west_pakistan_key(key: str, own: str) -> str | None:
     """'sindh urban rent restriction ordinance' -> 'west pakistan urban rent restriction ordinance' for a Sindh
     repealer; None when the title does not open with the repealer's own province's name"""
@@ -193,9 +206,12 @@ def plan(instruments, provisions, revival_texts, twins, reach, continued=None, n
                     hits = [h for h in fed_by_key.get((wp, year), []) or fed_by_fold.get((fold_plural(wp), year), [])
                             if h != iid]
                     how = "the West Pakistan law under the province's name"
+                if not hits and lead in ("as read", "provisions of") and (dl := dropped_lead_key(norm(title), why)):
+                    hits = [h for h in fed_by_key.get((dl, year), []) if h != iid]
+                    how = "the West Pakistan law, its title printed without those words"
                 if hits:
                     break
-            if hits and how == "the West Pakistan law under the province's name":
+            if hits and how.startswith("the West Pakistan law"):
                 printed = PRINTED_NUMBER.search(c.get("num") or "")
                 if printed and any((numbers.get(h) or "").upper() not in ("", printed.group(1).upper()) for h in hits):
                     stats["skipped: the West Pakistan law's number is not the printed one"] += 1; continue

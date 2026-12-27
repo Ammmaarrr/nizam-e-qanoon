@@ -252,10 +252,10 @@ void main() {
   Map<String, dynamic> withReply({Map? question}) => _answer()
     ..['reply'] = {
       'version': 'nizam.reply/1',
-      'answer_type': 'yes',
+      'answer_type': 'direct',
       'composed': false,
       'short': [
-        {'text': 'Yes. The court can acquit you at any stage.', 'citations': ['E1'], 'by': 'reply'}
+        {'text': 'The court can acquit you at any stage.', 'citations': ['E1'], 'by': 'reply'}
       ],
       'sections': [
         {
@@ -280,18 +280,72 @@ void main() {
       (t) async {
     await _pump(t, withReply());
     final text = _all(t);
-    expect(text.indexOf('Yes. The court can acquit you'), lessThan(text.indexOf('Only if there is no chance')));
+    expect(text.indexOf('The court can acquit you'), lessThan(text.indexOf('Only if there is no chance')));
     expect(find.text('When the court can do this'), findsOneWidget);
     expect(find.text('What the law allows next'), findsOneWidget);
     expect(find.text('Conditions the law sets'), findsOneWidget);
-    expect(text, contains('“Provided that the Court shall record its reasons.” (Code of Criminal Procedure, 1898, s. 265K)'));
+    expect(text, contains('“Provided that the Court shall record its reasons.” [1]'));
     expect(find.text('Not found in the laws searched'), findsOneWidget);
     expect(text, isNot(contains('This provision lets the court acquit')));     // the claims are the record's, not shown twice
     expect(text, contains('The court held the power may be used'));            // the judgment's claims stay with its case
     expect(text, contains('A. v. The State'));
-    expect(text, contains('[1]'));
+    // D-424: the law is named in the line, once, and every mention opens it
+    expect(text, contains('The court can acquit you at any stage. Code of Criminal Procedure, 1898, s. 265K [1]'));
+    expect(text, contains('Only if there is no chance you will be convicted. [1]'));
     expect(find.text('Legal information, not legal advice. Check the sources; for your own matter, consult an advocate.'),
         findsOneWidget);
+  });
+
+  testWidgets('a reply shows the whole list the law prints, what the law covers and the other law (D-424)', (t) async {
+    final a = withReply();
+    (a['citations'] as Map)['E7'] = {
+      'handle': 'E7', 'kind': 'provision', 'key': 'p7', 'label': 'Rent Act, 1963, s. 17', 'law_title': 'Rent Act, 1963',
+      'pinpoint': 's. 17', 'heading': 'Eviction of tenant',
+    };
+    (a['citations'] as Map)['E8'] = {
+      'handle': 'E8', 'kind': 'provision', 'key': 'p8', 'label': 'Rent Act, 1963, s. 1', 'law_title': 'Rent Act, 1963',
+      'pinpoint': 's. 1', 'heading': 'Extent',
+    };
+    (a['reply'] as Map).addAll(<String, Object?>{
+      'lists': [
+        {
+          'citation': 'E1',
+          'opener': 'The Controller shall make an order if he is satisfied that—',
+          'items': [
+            for (var i = 1; i <= 14; i++) {'depth': i == 2 ? 1 : 0, 'label': '$i', 'text': 'ground number $i;'}
+          ],
+          'tail': ['Provided that he may give time.'],
+        }
+      ],
+      'applies': [
+        {'text': 'It extends to the whole of the Punjab except cantonments.', 'citations': ['E1'], 'by': 'record'}
+      ],
+      'procedure': [
+        {'text': 'The Controller shall issue a notice.', 'citations': ['E1'], 'by': 'record'}
+      ],
+      'other_laws': [
+        {
+          'citation': 'E7',
+          'applies': [
+            {'text': 'It extends to all the cantonments in Pakistan.', 'citations': ['E8']}
+          ]
+        }
+      ],
+    });
+    await _pump(t, a);
+    expect(find.text('The full list in the law'), findsOneWidget);
+    expect(_all(t), contains('ground number 12;'));
+    expect(_all(t), isNot(contains('ground number 13;')));
+    await t.ensureVisible(find.text('Show all 14'));
+    await t.tap(find.text('Show all 14'));
+    await t.pump();
+    final text = _all(t);
+    expect(text, contains('(14) ground number 14;'));
+    expect(text, contains('Provided that he may give time.'));
+    expect(find.text('Who and what this law covers'), findsOneWidget);
+    expect(find.text('How an application is heard'), findsOneWidget);
+    expect(text, contains('Eviction of tenant: Rent Act, 1963, s. 17 '));
+    expect(text, contains('“It extends to all the cantonments in Pakistan.” s. 1 '));        // same law: its section alone
   });
 
   testWidgets('the reply asks one question, with tap answers that answer it', (t) async {

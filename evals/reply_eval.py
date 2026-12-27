@@ -39,16 +39,12 @@ from nizam.generation.providers.fake import ScriptedProvider  # noqa: E402
 from nizam.generation.render import DatabaseReader, render  # noqa: E402
 from tools.kaggle.model_compare_grade import unfence  # noqa: E402
 
-_OPENERS = re.compile(r"^(?:yes|no|not yet|it depends on)\b", re.I)
-_OPENER_OF = {"yes": "yes", "no": "no", "not_yet": "not yet", "depends": "it depends"}
+_OPENERS = re.compile(r"^(?:yes|no|not yet)\b", re.I)
 
 
 def _opener_fits(answer_type, first: str) -> bool:
-    """a yes/no/not-yet/depends answer opens with its word; any other type opens without one (policy /2)"""
-    word = _OPENER_OF.get(answer_type)
-    if word:
-        return first.lower().startswith(word)
-    return not _OPENERS.match(first)
+    """D-424 (policy /7): no reply opens with a bare Yes, No or Not yet; one that depends opens by saying so"""
+    return not _OPENERS.match(first) and (answer_type != "depends" or first.lower().startswith("it depends"))
 
 
 def verified(run: Path, limit: int | None):
@@ -67,7 +63,7 @@ def verified(run: Path, limit: int | None):
             continue
         final = t4.gate(t4.register(t1.apply(render(d, packet, reader), packet)), packet)
         if isinstance(final, t4.VerifiedAnswer):
-            out.append((r["request_id"], packet, final))
+            out.append((r["request_id"], packet, R.with_frame(final, packet, reader)))
         if limit and len(out) >= limit:
             break
     return out
@@ -94,6 +90,7 @@ def lines_of(rep):
     out += [(f"section:{h}", x) for h, ls in rep.sections for x in ls]
     out += [("next_steps", x) for x in rep.next_steps] + [("changes_if", x) for x in rep.changes_if]
     out += [("limits", x) for x in rep.limits]
+    out += [("applies", x) for x in rep.applies] + [("procedure", x) for x in rep.procedure]
     return out
 
 
@@ -124,6 +121,7 @@ def measure(answer, packet, rep) -> dict:
         not_found_shown=len(rep.not_found), duplicates=len(texts) - len(set(texts)),
         opener_ok=_opener_fits(rep.answer_type, first) if not rep.composed else None, answer_type=rep.answer_type,
         question=bool(rep.question), question_rejected=any(x[0] == "question_back" and x[1] == "reject" for x in v),
+        lists=len(rep.lists), other_laws=len(rep.other_laws), applies=len(rep.applies), procedure=len(rep.procedure),
         next_steps=len(rep.next_steps), changes_if=len(rep.changes_if), sections=len(rep.sections),
         composed=rep.composed, failure=rep.failure, ms=rep.ms, words_shown=words, words_claims=old_words,
         tokens=(rep.completion.usage or {}).get("completion_tokens") if rep.completion else None)

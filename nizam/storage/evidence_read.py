@@ -304,6 +304,22 @@ class EvidenceSession:
              ORDER BY r.dst_unit_id, p.ordinal, r.char_start, r.id""", (list(set(unit_ids)),))
         return self.cur.fetchall()
 
+    def frame_units(self, instrument_ids, applies: str, procedure: str) -> list[tuple]:
+        """[(instrument, unit, says what the law reaches, says how a matter is heard, units in the law)]: the sections
+        and articles whose heading matches one of the two patterns, and a law's first (its extent is often in it,
+        under any heading), printed order (D-424). Whether a unit is law at as_of is the caller's to ask (units)."""
+        if not instrument_ids:
+            return []
+        self.cur.execute("""
+            WITH u AS (SELECT p.instrument_id, p.id, p.ordinal, p.label, coalesce(p.heading, '') AS h,
+                              count(*) OVER (PARTITION BY p.instrument_id) AS n
+                         FROM provision p
+                        WHERE p.instrument_id = ANY(%s::uuid[]) AND p.is_active AND p.kind::text IN ('section', 'article'))
+            SELECT instrument_id::text, id::text, (h ~* %s OR label = '1') AS a, h ~* %s AS b, n FROM u
+             WHERE h ~* %s OR h ~* %s OR label = '1' ORDER BY instrument_id, ordinal, id""",
+                         (list(set(instrument_ids)), applies, procedure, applies, procedure))
+        return self.cur.fetchall()
+
     def definitions_of(self, instrument_ids) -> list[dict]:
         """the definitions of these laws (provision_definition), each with its scope's path"""
         if not instrument_ids:

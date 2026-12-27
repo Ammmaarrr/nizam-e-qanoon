@@ -29,8 +29,8 @@ from nizam.generation.prompt import POLICY_VERSION, compile_prompt
 from nizam.generation.providers.fake import ReplayProvider, request_key
 from nizam.generation.render import RenderedDraft, render
 
-PIPELINE = dict(schema=SCHEMA_VERSION, policy=POLICY_VERSION, t0="nizam.t0/4", render="nizam.render/2",
-                t1="nizam.t1/7")   # t1/2 D-349: eight false rejections fixed, none added. t0/2, render/2 D-350: a
+PIPELINE = dict(schema=SCHEMA_VERSION, policy=POLICY_VERSION, t0="nizam.t0/5", render="nizam.render/2",
+                t1="nizam.t1/8")   # t1/2 D-349: eight false rejections fixed, none added. t0/2, render/2 D-350: a
 # short quote beside a full one, quotes found past the record's joined and split words, a cut question dropped.
 # t0/3 D-395: judgment claims that are a reply's only T0 errors are withheld (with every claim about that judgment) and
 # the rest goes on; the record's pipeline keeps them as "withheld".
@@ -41,6 +41,8 @@ PIPELINE = dict(schema=SCHEMA_VERSION, policy=POLICY_VERSION, t0="nizam.t0/4", r
 # "; nor shall" opens another clause; a condition restated with "must" is no duty
 # t1/6 D-423: a rule the law gives only "in the absence of" another's ground says so (T1_ALTERNATIVE)
 # t1/7 D-423: the reader's own number must fall on the side of the law's number the claim says (T1_MEASURE)
+# t0/5 D-424: a quote one section off, or short of a small word, is put right from the record; a rule claim whose only
+# fault is citing a judgment is withheld
 # t0/4 D-423: a claim stated twice, when that is the draft's only error, loses its second copy
 
 
@@ -180,6 +182,8 @@ def replay(request_id: str, reader=None, connect_fn=None, nli=None, t2_calibrati
         from nizam.generation.generate import withheld_record
         if withheld_record(outcome) != (ran.get("withheld") or []):      # D-395
             mism.append(("withheld", ran.get("withheld") or [], withheld_record(outcome)))
+        if [list(x) for x in outcome.mended] != [list(x) for x in ran.get("mended") or []]:      # D-424
+            mism.append(("mended", ran.get("mended") or [], [list(x) for x in outcome.mended]))
         if ran.get("t2"):
             from nizam.generation import t2 as _t2
             if nli is None:
@@ -229,7 +233,7 @@ def replay(request_id: str, reader=None, connect_fn=None, nli=None, t2_calibrati
                 mism.append(("reply_check_version", rec.get("check"), _reply.REPLY_CHECK_VERSION))
             ans = _t4.gate(rendered, packet)
             if isinstance(ans, _t4.VerifiedAnswer):
-                again = _reply.rejudge(ans, packet, rec)
+                again = _reply.rejudge(_reply.with_frame(ans, packet, reader or DatabaseReader()), packet, rec)
                 if again.prompt_sha256 != rec.get("prompt_sha256"):
                     mism.append(("reply_prompt_sha256", rec.get("prompt_sha256"), again.prompt_sha256))
                 got_r = [list(v) for v in again.verdicts]

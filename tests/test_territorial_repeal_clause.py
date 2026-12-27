@@ -113,3 +113,19 @@ def test_the_printed_number_must_be_the_held_laws():
     assert [(r["repealed_instrument_id"], r["territory"]) for r in rows] == [("wp", "punjab")]
     rows, stats = _plan([_WP, _PRPA], prov, numbers={"wp": "IX"})
     assert rows == [] and stats["skipped: the West Pakistan law's number is not the printed one"] == 1
+
+
+# D-424 (27 Dec 2026): a live answer on a Karachi dismissal cited the 1969 Ordinance beside the Act that repeals it
+_WPS = ("wps", "fed", "ordinance", "West Pakistan Shops and Establishments Ordinance, 1969", 1969, 4, 0, None)
+_SSA = ("ssa", "sindh", "act", "Sindh Shops and Commercial Establishment Act, 2015", 2015, 5, 0, None)
+
+
+def test_a_west_pakistan_title_printed_without_those_words_is_read_when_the_clause_names_the_province():
+    reach = {"wps": ["punjab", "sindh", "kp", "balochistan"]}
+    text = ("The provisions of the Shops and Establishments Ordinance, 1969, hereinafter referred to as the repealed "
+            "Ordinance, in its application to the Province of Sindh, are hereby repealed.")
+    rows, stats = plan([_WPS, _SSA], [("ssa", "s33.1", 13, text)], [], frozenset(), reach)
+    assert [(r["repealed_instrument_id"], r["territory"]) for r in rows] == [("wps", "sindh")], stats
+    assert "printed without those words" in rows[0]["why"]
+    plain = "The Shops and Establishments Ordinance, 1969, is hereby repealed."     # no territory named: not read
+    assert plan([_WPS, _SSA], [("ssa", "s33.1", 13, plain)], [], frozenset(), reach)[0] == []

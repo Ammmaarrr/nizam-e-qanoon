@@ -175,6 +175,7 @@ class AnswerBody extends StatelessWidget {
     var widgets = <Widget>[];
     String? lastHeading;
     String? lastSource;                             // the source named in the sentence last, so it is named once
+    String? lastLaw;                                // and its law (D-424)
 
     void heading(String text) => widgets.add(Padding(
           padding: const EdgeInsets.only(top: 12, bottom: 4),
@@ -303,7 +304,35 @@ class AnswerBody extends StatelessWidget {
     // the conditions the law prints in its own words, what was not found. Each line's markers open the records it
     // rests on (INV-1). The judgments stay under their cases, as before; a reader who asked for Urdu sees the claims.
     final reply = !urduAnswer && a['reply'] is Map ? (a['reply'] as Map) : null;
+    // D-424: the law a line rests on, named in the line and opening in the app: the record's label the first time
+    // ("Sind Rented Premises Ordinance, 1979, s. 15 [1]"), its section alone while the law stays the same ("s. 14
+    // [2]"), the number alone when it is the source just named. Every word is the server's record (INV-1).
+    List<InlineSpan> lawLinks(Iterable<String> hs) {
+      final out = <InlineSpan>[const TextSpan(text: ' ')];
+      for (final h in hs) {
+        final cit = citations[h] as Map;
+        final same = lastSource == cit['label'];
+        final sameLaw = cit['pinpoint'] != null && cit['law_title'] == lastLaw;
+        final name = cit['kind'] != 'provision' || same ? '' : '${sameLaw ? cit['pinpoint'] : cit['label']} ';
+        if (cit['kind'] == 'provision') {
+          lastSource = '${cit['label']}';
+          lastLaw = cit['law_title'] == null ? null : '${cit['law_title']}';
+        }
+        void open() => _open(context, cit, quoted[h]);
+        if (name.isNotEmpty) {
+          out.add(TextSpan(
+              text: name,
+              style: inline.copyWith(fontWeight: FontWeight.w600, decoration: TextDecoration.underline),
+              recognizer: TapGestureRecognizer()..onTap = open));
+        }
+        out.add(TextSpan(text: '[${number(h)}] ', style: marker, recognizer: TapGestureRecognizer()..onTap = open));
+      }
+      return out;
+    }
+
     void replyIn(Map r) {
+      lastSource = null;
+      lastLaw = null;
       void line(Map x, {bool bold = false, bool bullet = false}) {
         final hs = [for (final h in ((x['citations'] as List?) ?? const [])) '$h'].where((h) => citations[h] != null);
         final record = x['by'] == 'record';
@@ -312,18 +341,7 @@ class AnswerBody extends StatelessWidget {
           TextSpan(text: record ? '“${x['text']}”' : '${x['text']}',
               style: record ? const TextStyle(fontStyle: FontStyle.italic) : null),
         ];
-        final first = hs.isEmpty ? null : citations[hs.first] as Map;
-        if (record && first != null && first['kind'] == 'provision') {
-          // the law's own words: whose they are, from the record's label (INV-1)
-          spans.add(TextSpan(text: ' (${first['label']})', style: inline,
-              recognizer: TapGestureRecognizer()..onTap = () => _open(context, first, quoted[hs.first])));
-        }
-        spans.add(const TextSpan(text: ' '));
-        for (final h in hs) {
-          final cit = citations[h] as Map;
-          spans.add(TextSpan(text: '[${number(h)}] ', style: marker,
-              recognizer: TapGestureRecognizer()..onTap = () => _open(context, cit, quoted[h])));
-        }
+        spans.addAll(lawLinks(hs));
         paragraph(spans, false, bold: bold, bottom: bullet ? 4 : 8);
       }
 
@@ -337,16 +355,39 @@ class AnswerBody extends StatelessWidget {
           line(x, bullet: true);
         }
       }
-      for (final (key, title) in const [
-        ('next_steps', 'What the law allows next'),
-        ('changes_if', 'This changes if'),
-        ('limits', 'Conditions the law sets'),
-      ]) {
+      void part(String key, String title) {
         final xs = rows(key);
-        if (xs.isEmpty) continue;
+        if (xs.isEmpty) return;
         heading(title);
         for (final x in xs) {
           line(x, bullet: true);
+        }
+      }
+
+      part('next_steps', 'What the law allows next');
+      part('procedure', 'How an application is heard');
+      part('changes_if', 'This changes if');
+      // D-424: every list the answer draws on, whole, in the law's words and order, from its record
+      for (final l in rows('lists')) {
+        final h = '${l['citation']}';
+        if (citations[h] == null) continue;
+        heading('The full list in the law');
+        paragraph([TextSpan(text: '${l['opener']}'), ...lawLinks([h])], false, bottom: 4);
+        widgets.add(LawListItems([for (final i in (l['items'] as List)) i as Map],
+            [for (final t in ((l['tail'] as List?) ?? const [])) '$t'], body));
+      }
+      part('applies', 'Who and what this law covers');
+      part('limits', 'Conditions the law sets');
+      final others = rows('other_laws').where((o) => citations['${o['citation']}'] != null).toList();
+      if (others.isNotEmpty) {
+        heading('Another law may cover you instead');
+        for (final o in others) {
+          final h = '${o['citation']}';
+          final name = (citations[h] as Map)['heading'];
+          paragraph([TextSpan(text: '•  ${name ?? 'On the same subject'}:'), ...lawLinks([h])], false, bottom: 2);
+          for (final x in [for (final y in (o['applies'] as List)) y as Map]) {
+            line({...x, 'by': 'record'});
+          }
         }
       }
       final missing = [for (final t in ((r['not_found'] as List?) ?? const [])) '$t'];
@@ -599,6 +640,50 @@ class AnswerBody extends StatelessWidget {
       context.push(Uri(path: '/judgment/${citation['judgment_id']}', queryParameters: {'paragraph': '${citation['key']}'})
           .toString());
     }
+  }
+}
+
+/// D-424: the items of a list the law prints, in its order and nesting, with the law's own labels. A long list opens with
+/// its first items and says how many there are; nothing is left out of it.
+class LawListItems extends StatefulWidget {
+  final List<Map> items;
+  final List<String> tail;
+  final TextStyle style;
+  const LawListItems(this.items, this.tail, this.style, {super.key});
+  static const shown = 12;
+
+  @override
+  State<LawListItems> createState() => _LawListItemsState();
+}
+
+class _LawListItemsState extends State<LawListItems> {
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final cut = !_all && widget.items.length > LawListItems.shown;
+    final xs = cut ? widget.items.take(LawListItems.shown).toList() : widget.items;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        for (final i in xs)
+          Padding(
+            padding: EdgeInsets.only(left: 8.0 + 20.0 * ((i['depth'] as num?) ?? 0), bottom: 4),
+            child: Text.rich(TextSpan(style: widget.style, children: [
+              TextSpan(text: '(${i['label']}) ', style: const TextStyle(fontWeight: FontWeight.w600)),
+              TextSpan(text: '${i['text']}'),
+            ])),
+          ),
+        if (cut)
+          TextButton(
+            onPressed: () => setState(() => _all = true),
+            child: Text('Show all ${widget.items.length}'),
+          )
+        else
+          for (final t in widget.tail)
+            Padding(padding: const EdgeInsets.only(left: 8, bottom: 4), child: Text(t, style: widget.style)),
+      ]),
+    );
   }
 }
 

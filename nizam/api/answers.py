@@ -16,6 +16,7 @@ Without a writer the route answers 503 WRITER_UNAVAILABLE: there is no fallback 
 from __future__ import annotations
 
 import os
+import re
 import uuid
 from dataclasses import replace
 from datetime import date
@@ -52,7 +53,7 @@ _PIPELINE_ENV = ("NIZAM_DENSE_PROFILE", "NIZAM_RERANK_PROFILE", "NIZAM_CPU_MODEL
                  "NIZAM_WRITER_LORA", "NIZAM_ANSWER_PRECEDENT",
                  "NIZAM_EVIDENCE_CHARS", "NIZAM_LAY_TERMS", "NIZAM_ALIASES", "NIZAM_DENSE_GLOSS", "NIZAM_ROMAN_FRAME",
                  "NIZAM_CHOOSER_CANDIDATES", "NIZAM_GPU_ENCODER_DIR", "NIZAM_GPU_RERANKER_DIR",
-                 "NIZAM_REPLY", "NIZAM_NAMED_BY")        # D-423
+                 "NIZAM_REPLY", "NIZAM_NAMED_BY", "NIZAM_LAW_FRAME")        # D-423
 
 
 def corpus_version(counter_fn=None):
@@ -443,8 +444,18 @@ def gated_precedent(question: str, law, day, territory: str, context_fn=None, di
         return (), (), dict(outcome="unavailable", why=type(exc).__name__)
 
 
+# "Sind Rented Premises Ordinance, 1979, s. 15(2)" -> "s. 15(2)": the record's own label, cut, never composed (INV-1)
+_PINPOINT = re.compile(r",\s*((?:ss?|arts?|rr?|regs?|paras?|sch)\.\s.*|(?:Order|Schedule|\w+\s+Schedule|Preamble)\b.*)$", re.I)
+
+
+def pinpoint(c) -> dict:
+    """D-424: the part of a provision's label that says where in the law, so a law named once is not named again"""
+    m = _PINPOINT.search(c.label or "") if c.kind == "provision" else None
+    return dict(law_title=c.label[:m.start()], pinpoint=m.group(1)) if m else {}
+
+
 def citation_out(c) -> dict:
-    return dict(handle=c.handle, kind=c.kind, key=c.key, label=c.label, heading=c.heading, unit_id=c.unit_id,
+    return dict(handle=c.handle, kind=c.kind, key=c.key, label=c.label, **pinpoint(c), heading=c.heading, unit_id=c.unit_id,
                 judgment_id=c.judgment_id, source_url=c.source_url,
                 pages=list(c.pages) if c.pages else None,
                 divisions=list(getattr(c, "divisions", ()) or ()),     # D-354 (A1): the Parts and Chapters
@@ -647,7 +658,15 @@ def reply_out(rep) -> dict:
                 short=[line(x) for x in rep.short],
                 sections=[dict(heading=h, lines=[line(x) for x in ls]) for h, ls in rep.sections],
                 next_steps=[line(x) for x in rep.next_steps], changes_if=[line(x) for x in rep.changes_if],
-                limits=[line(x) for x in rep.limits], not_found=list(rep.not_found), question=rep.question)
+                limits=[line(x) for x in rep.limits],
+                # D-424, all from the records: what the cited laws apply to, how an application is heard, every list
+                # the answer draws on, whole, and the other laws found on the subject with what they apply to
+                applies=[line(x) for x in rep.applies], procedure=[line(x) for x in rep.procedure],
+                lists=[dict(citation=x.handle, opener=x.opener, tail=list(x.tail),
+                            items=[dict(depth=d, label=lb, text=t) for d, lb, t in x.items]) for x in rep.lists],
+                other_laws=[dict(citation=x.handle, applies=[dict(text=t, citations=[h]) for h, t in x.applies])
+                            for x in rep.other_laws],
+                not_found=list(rep.not_found), question=rep.question)
 
 
 def found_out(ctx) -> dict:

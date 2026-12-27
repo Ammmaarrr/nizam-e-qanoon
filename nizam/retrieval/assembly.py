@@ -34,6 +34,7 @@ import time
 from dataclasses import dataclass, field, replace
 from datetime import date
 
+from nizam.retrieval import law_frame as LF
 from nizam.storage import evidence_read as ER
 from nizam.storage.library_read import render_citation
 from nizam.storage.unit_search import OUTER_KINDS, UNIT_KINDS
@@ -51,6 +52,8 @@ PREVAILS_PER_UNIT = 3       # provisions that say 'notwithstanding' a unit (they
 # D-423: provisions of the same law that name a unit and share a content word with the question (its procedure);
 # NIZAM_NAMED_BY=0 turns it off (measurement)
 NAMED_BY_PER_UNIT = int(os.environ.get("NIZAM_NAMED_BY", "1"))
+# D-424: what each governing law applies to and how an application under it is heard (law_frame), beside the budget
+FRAME = os.environ.get("NIZAM_LAW_FRAME", "on") != "off"
 NAMED_BY_READ = 12          # of them, read per unit, printed order
 GENERAL_PER_UNIT = 3        # General Clauses Act definitions for words the law does not define (defaults_from)
 NOTES_PER_ITEM = 12         # printed amendment footnotes carried per item
@@ -332,6 +335,62 @@ def _governing(s, live, units: dict, budget: int, cov: dict) -> list[_Gov]:
     return out
 
 
+def _frame(s, live, units: dict, text_of: dict, asked: set, cov: dict) -> list[_Cand]:
+    """D-424: for each governing law, best ranked first, the units that say what it applies to and how an application
+    under it is heard (law_frame reads the headings and the words). cov['frame'] names them for the reply."""
+    order = list(dict.fromkeys(units[b.unit_id].instrument_id for b in live))[:LF.FRAME_LAWS]
+    rows = s.frame_units(order, LF.APPLIES_HEADING, LF.PROCEDURE_HEADING)
+    size = {iid: n for iid, _u, _a, _p, n in rows}
+    governing = {iid: [b.unit_id for b in live if units[b.unit_id].instrument_id == iid] for iid in order}
+    naming: dict[str, None] = {}
+    named = s.named_by([u for iid in order for u in governing[iid]])
+    src = s.units_of([x for _d, x in named])
+    for dst, x in named:
+        if x in src and src[x][0] != dst:
+            naming.setdefault(src[x][0])
+    got = s.units([u for u in dict.fromkeys([r[1] for r in rows] + list(naming)) if u not in units])
+    have = {**got, **units}
+    # on_subject: governing units whose heading shares a content word with the question, so a law the writer did not
+    # use can still be named to the reader with what it applies to (a cantonment has its own rent law)
+    frame: dict[str, list] = {"applies": [], "procedure": [],
+                              "on_subject": [u for iid in order for u in governing[iid]
+                                             if _stems(units[u].heading or "") & asked]}
+    out: list[_Cand] = []
+
+    def add(kind: str, uid: str, reason: str):
+        u = have[uid]
+        units.setdefault(uid, u)
+        frame[kind].append(uid)
+        out.append(_Cand(uid, uid, u.instrument_id, "reference", reason, u.nodes, u.path))
+    for k, iid in enumerate(order):
+        n = 0
+        for i, uid, applies, _p, _n in rows:
+            if i == iid and applies and uid in have and n < LF.APPLIES_PER_LAW \
+                    and LF.scope_lines(render(have[uid].nodes, have[uid].path)):
+                add("applies", uid, "says what this law applies to")
+                n += 1
+        rule = " ".join(text_of.get(u) or _unit_text(units[u]) for u in governing[iid])
+        if k >= LF.PROCEDURE_LAWS:
+            continue
+        body = LF.forums(rule)
+        # its heading says it is a procedure; in a long law (a Code) it must also name the governing unit
+        pool = [r[1] for r in rows if r[0] == iid and r[3] and r[1] in have
+                and (size.get(iid, 0) <= LF.SMALL_LAW or r[1] in naming)]
+        scored = []
+        for uid in dict.fromkeys(pool):
+            if uid in governing[iid]:
+                continue
+            words = _unit_text(have[uid])
+            key = LF.procedure_score(render(have[uid].nodes, have[uid].path), uid in naming,
+                                     len(_stems(words) & asked), body)
+            if key is not None:
+                scored.append((key, have[uid].ordinal or 0, uid))
+        for _key, _o, uid in sorted(scored)[:LF.PROCEDURE_PER_LAW]:
+            add("procedure", uid, "says how an application under this law is heard")
+    cov["frame"] = frame
+    return out
+
+
 def assemble(ctx, connect_fn=None, budget: int | None = None, max_units: int = MAX_UNITS):
     """GroundingContext -> the same context with `evidence` (EvidenceItem, legal order) and `coverage`; or None
     when no bundle unit is law at the context's date (the caller abstains)"""
@@ -544,12 +603,28 @@ def assemble(ctx, connect_fn=None, budget: int | None = None, max_units: int = M
                     placed.add(d["provision_id"])
                     cands.append(c)
         cands = cands + late
-        for c in cands:
+        framed = _frame(s, live, units, text_of, question_terms(getattr(getattr(ctx, "query", None), "text", "") or ""),
+                        cov) if FRAME else []
+        for c in cands + framed:
             if c.role != "definition" and c.unit_id in units:
                 c.head_line = unit_line(units[c.unit_id])
             c.size = len(render(c.nodes, c.base_path, c.head_line))
         admitted, omitted, used = select(cands, budget, max_units)
         cov["omitted"] = cov["omitted"] + omitted
+        # D-424: read beside the budget, so no unit the search found gives way to them; one already in is not repeated
+        extra = LF.FRAME_CHARS
+        for c in framed:
+            if any(a.unit_id == c.unit_id and a.role != "definition" for a in admitted):
+                continue
+            if c.size > extra:
+                cov["omitted"].append({"provision": c.key, "role": c.role, "reason": "frame budget", "chars": c.size})
+                continue
+            for a in [a for a in admitted if a.unit_id == c.unit_id]:
+                admitted.remove(a)                  # one of its clauses, as a definition: the whole unit holds it
+                used -= a.size
+            extra -= c.size
+            used += c.size
+            admitted.append(c)
         lap("select")
 
         # --- conflicts (docs/04 §7 ConflictSet, D-110): one item of the packet prevails over another ----------
