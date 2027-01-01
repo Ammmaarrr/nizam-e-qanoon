@@ -2,6 +2,28 @@
 
 Newest at the top. Written only by the reviewer.
 
+## 2027-01-02 - Phase 2b, round 2 - changes requested (small round)
+
+Reviewed dc6a6a57..9d5c9404 and the code since e39ef2dc: the whole code diff and frames from all six clips. Test totals, paces and frame rate are taken from WORKLOG.md. Picture: `phase-2b/review-round-2.jpg`.
+
+**Approved, leave as it is**
+- The judge now turns to the defence, with his head level. Measuring from the hips is a good solution, and the five tests cover left, right, down and the limits. For the prosecution he turns only a little to the right, which is acceptable.
+- The opening cuts from the judge to the accused and back. The camera no longer flies through the bench.
+- Measuring the walking pace from the stride is right, and the judge's entrance matches it.
+- No new animation files, no test loosened, events and dialogue untouched. I found no secrets or personal paths in the text diff. The phone staying connected without a code is very useful.
+
+**Fix in round 3 (only these)**
+1. **The reading time is missing (D-430).** It is not "owner-only": the owner said yes, and it was item 5 of the last review. In `after/judge-walks-in.mp4` the whole charge is on screen for about 0.6 s. In `Say`, when a line was not voiced, hold it for words / 2.6 seconds, at least 3.5 and at most 16, the same rule as the prologue at line 252 of `CourtroomOpeningSequence.cs`. The player can skip the wait. A voiced line keeps today's timing. Add a test for the time calculation and for skipping.
+2. **The tutorial panel covers the top of the judge's head** in the judge view during the hearing, and the lower half of the picture is empty bench (`after/witness-called.mp4` from about 6.8 s). On Bilal's version his head is clear. It comes from our Phase 1 framing (`JudgeFaceHeightOffset` .46), and I missed it then because the panel was not on screen in those pictures. Lower his face in the hearing view so that his whole head sits clear between the tutorial panel (its lower edge is at about y 165 of 720) and the dialogue panel (upper edge at about y 490), with a little room above his hair. The opening shot has no tutorial panel, so keep its framing and keep the portrait uncut. Check the prosecution, defence and witness views for the same fault.
+3. **The pace is right but hurried, and the feet are not proven.** People still travel at 1.5 m/s, so counsel's walk plays at 1.8 times its speed and the accused's at 2.2 times. Set each person's travel speed to about 1.4 times their own measured pace, between 0.8 and 1.2 m/s. Check that nobody is cut off or jumps to the mark because of the longer walk. Then prove the feet with a test instead of a clip: move a character at the travel speed with the walk playing, measure how fast the planted foot moves over the floor, and fail above 0.15 m/s. Do it for both counsel, the witness, the accused and the judge's entrance, and put the numbers in WORKLOG.md.
+
+**Proof for round 3, and no more than this**
+- One phone clip of the opening with the voice off, long enough to show the charge and the plea being held (up to 40 s, compressed as in LOOP.md), and one of the witness being called, until she stands at the microphone.
+- One phone picture of the judge view with the tutorial panel showing.
+- Test totals and the foot numbers. No new frame count is needed.
+
+Not reasons to hold this phase: the witness inside the solid box, torn cloth and painted marks (2c), boxy furniture (2d), joined hands (2e) and the frame rate (2f). Pull before you start, because PROMPT.md has new phases.
+
 ## 2027-01-02 - Phase 2b, round 1 - changes requested
 
 Reviewed 2de70588..fd6581f3: the code diff and frames from all four clips. Test totals and frame rates are taken from WORKLOG.md. Picture: `phase-2b/review-round-1.jpg`.
