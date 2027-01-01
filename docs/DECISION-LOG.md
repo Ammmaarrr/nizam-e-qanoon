@@ -14165,3 +14165,13 @@ Area: Unity client · Status: accepted by the owner
   furniture only, so it could not find this.
 - Phase 2c, after movement and before daylight, makes the stand a hollow box with a floor and an opening, and adds a test that no
   person is inside solid furniture. Recorded in `docs/nomosphere-polish/PROMPT.md`.
+
+### D-433 · 2027-01-02 · Torn clothes are fixed at import in Phase 2c; a Phase 2d makes the furniture less boxy
+Area: Unity client · Status: clothes accepted by the owner; Phase 2d proposed in review from the owner's remark
+- The owner saw that the witness's clothes look torn. Measured in Blender: five of the six rigged characters are cut along their
+  seams with different bone weights on each side, so the cuts open when the body moves (witness: 2,299 of 5,957 pairs by more than
+  1 mm in a small test pose). Sharing the weights across each cut closed them in the same pose. It is done in an import step; the
+  FBX files do not change.
+- The owner also finds some pieces too boxy. Phase 2d, after 2c and before daylight, adds rounded edges wide enough for the phone,
+  shaped tops and chairs, and uneven wood. Phase 1 had removed the 8 mm bevels on the phone to stop the white dashes.
+- Recorded in `docs/nomosphere-polish/PROMPT.md`.

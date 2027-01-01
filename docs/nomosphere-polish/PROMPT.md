@@ -94,7 +94,37 @@ Do this after Phase 2b and before Phase 3. Picture of the fault: `phase-2c/witne
 
 **Check everyone else the same way.** Extend `FurnitureOverlapTests`, or add a test beside it: for every person in each place they stand or sit, no part of the body may be inside solid furniture by more than 2 cm, apart from a seated person touching the seat and backrest. Include the judge, both counsel (desk, well and rostrum), the accused, the police officer, the clerk, the witness (standing and seated) and the gallery. The furniture list must include the witness box, the counsel desks, the clerk's desk, the rostrum, the railings and the pews. Write the list before and after, and fix what it finds by moving the person or the furniture. Report anything you leave.
 
-**Proof.** Phone: Witness W1, Judge J2 and Full Court Centre, before and after. One clip of the witness being called, walking in and standing, and one of her sitting. Desktop close-ups of the box from the front, the back and above. The before and after lists, test totals and one 20-second frame count.
+**Torn clothes (asked for by the owner on 2 January 2027).** Picture: `phase-2c/witness-clothes-before-after.jpg`.
+
+Cause, measured in Blender on the `*Rigged.fbx` files: the meshes are cut along their seams, and the two sides of a cut often follow different bones. Standing still there is no gap. As soon as the body moves, the cut opens and the cloth looks torn.
+
+| Model | Vertex pairs at a cut | Opened by more than 1 mm in a small test pose | Widest gap |
+|---|---|---|---|
+| Witness | 5,957 | 2,299 | 199 mm |
+| Judge | 5,175 | 1,463 | 104 mm |
+
+The defence lawyer, prosecutor and accused are cut in the same way. The police officer is not. This is very likely the cause of the judge's torn lap too, which Phase 1 took for a fault baked into the mesh.
+
+Fix, tested in Blender (no pair opened by more than 1 mm afterwards, in the same pose):
+- When the model is imported, find the vertices on open edges that share a position (within 0.0005 of the model's height). Give each such group one shared set of bone weights, the average of the group, kept to 4 bones, and one shared position. Leave UVs, normals, triangles and the FBX files as they are.
+- Do it in an import step for the rigged characters, not at run time. Do not rebuild the prefabs or animator controllers: a fresh rebuild left `Judge.controller` with no states before (D-280).
+- A few real holes remain, for example at the back of the shawl. Use the double-sided shader that the judge already has for the other cut characters, so that a hole shows cloth and not the room.
+- White specks along seams may also come from the texture's unused background bleeding in at a distance. Check this after the fix. If it is so, pad the texture edges.
+- Add a test that poses each character and fails if any such pair opens by more than 1 mm.
+
+**Proof.** Phone: Witness W1, Judge J2 and Full Court Centre, before and after. One clip of the witness being called, walking in and standing, and one of her sitting. Close desktop frames of her shawl and of the judge's lap, before and after, in the same pose. Desktop close-ups of the box from the front, the back and above. The before and after lists, test totals and one 20-second frame count.
+
+### Phase 2d: less boxy furniture (the owner's remark on 2 January 2027)
+The room's added pieces are plain boxes with one even wood. Phase 1 also took the 8 mm rounded edges off on the phone, because they were thinner than a pixel and broke into white dashes. That was right for the dashes, but it left the phone version with perfectly sharp corners.
+
+Work on what the cameras see closest, in this order: book rest, bench top and its front edge, judges' chairs, rostrum, witness box rail and reading ledge, counsel desks, bookshelves, case bundles.
+- **Rounded edges big enough for the phone.** Use 2 to 3 cm on large pieces (bench top, chair crests and arms, rostrum top, rails) with two or three smooth steps, so they are wider than a pixel in the normal views. Keep small mouldings as Phase 1 left them. If a white dash comes back, that edge is still too thin: make it wider or leave it sharp.
+- **Real shapes instead of slabs.** Give tops an overhang and a shaped front edge, chairs a slightly curved back and padded, buttoned upholstery, and the rostrum a base and a cap. Build them in code as now. No downloads without the owner.
+- **Wood that is not perfectly even.** Slight colour differences between boards, darker corners and joints, a little wear and shine where hands rest. Put the darkening into vertex colours or a texture, which costs the phone almost nothing.
+- **Less repetition.** Vary the height, lean and depth of the books and turn the bundles a little.
+- Keep the same sizes, positions and decorations, and run the overlap tests again. Count the triangles added and the frame rate. If it costs more than 1 fps, say so and cut the least visible part.
+
+Proof: the usual four phone views before and after, desktop close-ups at 1920x1080 or larger of each reworked piece, test totals, triangles added and one 20-second frame count.
 
 ### Phase 3: daylight and colour (A, B)
 - Cut real openings for the six windows. Do not re-export the 39 MB `CourtroomModern.fbx`. Make a small separate FBX with only the two side walls cut open, load it the way `CourtroomWindowReveals` is loaded, and hide the two original walls. Note that the environment root is scaled (-1, 1, -1).
