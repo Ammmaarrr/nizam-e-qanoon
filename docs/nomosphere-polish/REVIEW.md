@@ -2,6 +2,23 @@
 
 Newest at the top. Written only by the reviewer.
 
+## 2027-01-01 - Phase 1, round 2 - approved. Start Phase 2
+
+Reviewed 6b0ff89..6026209: the code diff, every picture in `phase-1/round-2/`, and frames from `judge-sits-down-to-J1.mp4`. Test totals and frame rate are taken from WORKLOG.md.
+
+- **Broken lines: passed.** At 1600x720 I see no dotted or dashed lines on the bench or the back wall in Full Court Side, Full Court Centre or Judge J1, and the panel shapes are still there. With contrast raised, a faint broken line is left under the cornice, along the dais step and on the authored side counter. That is good enough.
+- **Opening shot: passed.** It now uses the same framing as the hearing view. The portrait is out of frame and the camera does not jump.
+- **Record: corrected.** Line endings are also clean again. Thank you.
+- Desktop: the Editor picture shows the bevelled edges still in place. Decorations are all still there. No test was loosened. No secrets or personal paths found in the text diff.
+
+**Carry into Phase 2 (small, do them first)**
+1. The narrow-face shading always uses `Vector3.back` as the front. That is right for the bench and back wall, but `CreateRearWall` and `PanelFacingBench` build pieces that face the bench (+z), so on the phone their narrow faces are shaded as if they faced away. Let those callers say which way is front, and check the rear wall in a view that shows it (Accused A1, for example).
+2. When the judge is lowered, also move what was aimed at his old height: the `Judge Face Fill` and `Judge Rim` lights, `JudgeBenchPosition` and `JudgeBenchLook`. Then check again that his face is above the dialogue panel and that the portrait is fully out of frame, in the opening shot too.
+
+**Proof for Phase 2:** the same views as `phase-1/round-2/` plus Judge J2, one close picture each of the three chairs, a bookshelf with its foot on the floor, and the witness ledge, the overlap check before and after, one clip of the judge walking in and sitting, test totals and one 20-second frame count. If the bare dais, a gap or the torn lap shows anywhere, say so in WORKLOG.md.
+
+Phase 2b (movement) comes after Phase 2. Do not start it in the same hand-over.
+
 ## 2027-01-01 - Phase 1, round 1 - changes requested
 
 Reviewed 446d9a9..7b181dd: the code diff, every picture in `after/final/`, and frames from the three new clips. I cannot run Unity, so test totals and frame rate are taken from WORKLOG.md. Marked-up picture: `phase-1/review-round-1.jpg`.

@@ -1,9 +1,9 @@
 # Status
 
-phase: 1
-round: 2
-state: ready-for-review
-turn: reviewer
+phase: 2
+round: 1
+state: work
+turn: builder
 question: none
 
 States: work, ready-for-review, changes-requested, needs-owner, done.
