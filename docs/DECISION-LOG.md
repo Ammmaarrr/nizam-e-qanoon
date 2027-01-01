@@ -14157,3 +14157,11 @@ Area: process · Status: accepted by the owner
   set in Phase 1, had switched off adb's automatic reconnect to paired devices.
 - That setting goes. The builder uses `adb tcpip 5555`, a keep-alive script and a fixed list of steps when the phone drops, and
   works on what needs no phone meanwhile. Recorded in `docs/nomosphere-polish/LOOP.md`, "Keeping the phone connected".
+
+### D-432 · 2027-01-02 · The courtroom polish gains a phase for people sunk into furniture (2c), starting with the witness box
+Area: Unity client · Status: accepted by the owner
+- The owner saw the witness standing inside solid furniture. Measured: the authored witness stand is a solid block with its top at
+  y 1.37, and her feet are at y 0.72; her chair is buried in it as well. The Phase 2 overlap test compares furniture with
+  furniture only, so it could not find this.
+- Phase 2c, after movement and before daylight, makes the stand a hollow box with a floor and an opening, and adds a test that no
+  person is inside solid furniture. Recorded in `docs/nomosphere-polish/PROMPT.md`.

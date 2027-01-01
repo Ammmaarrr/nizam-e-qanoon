@@ -76,6 +76,26 @@ Tasks:
 
 Proof: A07 clips of about 15 s each, before and after, with the same names: the judge walking in and sitting, the judge speaking, counsel submitting, and the witness being called and standing. If a clip cannot be recorded, say which one and why. Also test totals and one 20-second frame count.
 
+### Phase 2c: nobody stands or sits inside solid furniture (asked for by the owner on 2 January 2027)
+Do this after Phase 2b and before Phase 3. Picture of the fault: `phase-2c/witness-now.jpg`.
+
+**The fault.** The witness stand is a solid block, and both the witness and her chair are sunk into it. Measured in `CourtroomModern.fbx` and the code (Unity metres):
+- `WitnessStandBase` is one solid box: x 2.97 to 7.03, y 0.02 to 1.22, z 1.01 to 1.89. `WitnessStandTop` is a slab over it: y 1.22 to 1.37, z 0.99 to 1.65.
+- The witness's feet are at y 0.72 at (3.70, 1.50), so she is about 65 cm deep in the wood.
+- `WitnessChair_*` has its legs from y 0.22 and its seat at about y 0.84, so the chair is buried too. Only its back shows above the slab.
+
+**The fix.** Turn the block into a real, hollow witness box:
+- Panelled sides with a rail on top, a floor inside that she can stand on, and an opening with a step on the side away from the gallery. Build it from `WoodBox` pieces in the same wood and with the same panels as now, and stop drawing the solid base and slab. Keep the outside looking the same from the gallery.
+- Floor height about y 0.22 to 0.35. The chair's legs already end at y 0.22, so the chair was made for a floor there. Put the chair on the floor.
+- The inside needs about 0.9 to 1.0 m of depth. There is free space behind the box up to about z 2.6, before the side counter.
+- The rail should reach between her waist and chest, about 1.0 to 1.1 m above the floor. Lower the reading ledge and the microphone to match, so they do not hide her face.
+- Update what depends on her height: `WitnessStand`, `WitnessSeat`, `Witness Spot`, `Witness Rim`, the witness cameras, and the walkable area.
+- When she is called, she must walk in through the opening and turn to the microphone. `CloseEnough` may settle a person up to 2.5 m from the mark, which would look like a jump through the wood. Do not let that be seen.
+
+**Check everyone else the same way.** Extend `FurnitureOverlapTests`, or add a test beside it: for every person in each place they stand or sit, no part of the body may be inside solid furniture by more than 2 cm, apart from a seated person touching the seat and backrest. Include the judge, both counsel (desk, well and rostrum), the accused, the police officer, the clerk, the witness (standing and seated) and the gallery. The furniture list must include the witness box, the counsel desks, the clerk's desk, the rostrum, the railings and the pews. Write the list before and after, and fix what it finds by moving the person or the furniture. Report anything you leave.
+
+**Proof.** Phone: Witness W1, Judge J2 and Full Court Centre, before and after. One clip of the witness being called, walking in and standing, and one of her sitting. Desktop close-ups of the box from the front, the back and above. The before and after lists, test totals and one 20-second frame count.
+
 ### Phase 3: daylight and colour (A, B)
 - Cut real openings for the six windows. Do not re-export the 39 MB `CourtroomModern.fbx`. Make a small separate FBX with only the two side walls cut open, load it the way `CourtroomWindowReveals` is loaded, and hide the two original walls. Note that the environment root is scaled (-1, 1, -1).
 - `CourtroomWallFinish.cs` looks for the names `SideWall_-1` and `SideWall_1`. Keep it working.
