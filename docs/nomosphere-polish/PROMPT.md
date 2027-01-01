@@ -113,7 +113,7 @@ Fix, tested in Blender (no pair opened by more than 1 mm afterwards, in the same
 - A few real holes remain, for example at the back of the shawl. Use the double-sided shader that the judge already has for the other cut characters, so that a hole shows cloth and not the room.
 - White specks along seams may also come from the texture's unused background bleeding in at a distance. Check this after the fix. If it is so, pad the texture edges.
 - Add a test that poses each character in the clips the game really uses (stand, walk, sit, speak, listen) and fails if a pair opens by more than 1 mm. Also report every edge that grows to more than 3 times its length, by body part, before and after. The fix must not make that number worse.
-- Remaking these three characters with their arms apart would cure it properly. That needs new models, so it is the owner's decision and not part of this phase.
+- Phase 2e gives these three characters separate hands. Remaking these three characters with their arms apart would cure it properly. That needs new models, so it is the owner's decision and not part of this phase.
 
 **Burnt-looking clothes and dirty hands (asked for by the owner on 2 January 2027).** Picture: `phase-2c/painted-marks-before-after.jpg`.
 
@@ -124,7 +124,7 @@ Cause: the marks are painted into the base colour textures (`<Name>Rigged_BaseCo
 Fix, tried on copies in Blender and good enough to follow:
 - Work only inside the area of the texture that this character's own triangles use. Each texture is a sheet shared by several people, and the witness uses 13.5% of hers, the lawyer 8.1% of his.
 - Beige cloth: replace the large soft colour changes with their local average (Gaussian of about 14 px at 2048, counted only over beige cloth) and keep about 80% of the fine weave. Leave out the skin of her forearms, which my test wrongly included, and keep the embroidery at the neck.
-- Hands: where a pixel is much darker than the skin around it (below about 86% of the local average), lift it towards about 84% of that average. This leaves a soft shadow between the fingers instead of a black smear.
+- Hands (the defence lawyer's own hands are replaced in Phase 2e, so leave hers alone; use this only for other characters that need it): where a pixel is much darker than the skin around it (below about 86% of the local average), lift it towards about 84% of that average. This leaves a soft shadow between the fingers instead of a black smear.
 - My test did not touch the shawl's border or the spilled skin colour on the sleeve. Do both: calm the flecks so the border reads as a woven pattern, and give the sleeve edge the suit's colour.
 - Save the result as new files and point the `*RiggedHero` materials at them. Keep the original textures. Commit the script that makes them, so it can be run again.
 - Look at the judge, the prosecutor, the accused and the police officer in the same way and report what you find. Clean only what shows in the game's own views.
@@ -143,6 +143,60 @@ Work on what the cameras see closest, in this order: book rest, bench top and it
 - Keep the same sizes, positions and decorations, and run the overlap tests again. Count the triangles added and the frame rate. If it costs more than 1 fps, say so and cut the least visible part.
 
 Proof: the usual four phone views before and after, desktop close-ups at 1920x1080 or larger of each reworked piece, test totals, triangles added and one 20-second frame count.
+
+### Phase 2e: separate hands for the defence lawyer, the witness and the judge (asked for by the owner on 2 January 2027)
+Picture of the test: `phase-2e/separate-hands-test.jpg`.
+
+**The fault.** These three were modelled with both hands melted into one lump. No texture or weight fix can part them. The prosecutor, the accused and the police officer have clean, separate hands with fingers.
+
+**The fix, tried in Blender on the defence lawyer.** Cut off the joined hands at the cuffs and give her a pair of separate hands from another of our own characters. No new models and no downloads.
+- Donor: `PoliceOfficerRigged.fbx`. Each of his hands is one clean patch of about 2,450 triangles below the sleeve, with open fingers. Her joined hands are one patch of 3,548 triangles, x -0.062 to 0.077 and z 0.533 to 0.617 of her height.
+- Size: 0.86 of the officer's hand suited her. Use a similar size for the witness and about 1.0 for the judge.
+- Pose: one hand resting over the other in front of the body, with a small gap or a light touch and no fingers inside each other. That keeps the calm look they have now. Show a second pose too, with the hands slightly apart.
+- Skin: match the colour to the character's own face and wrists. Give the hands their own small texture cut from the donor's, so nothing else in the shared sheet changes. The judge keeps his white cuffs.
+- **The wrist is the hard part, and my test did not finish it.** From the side a gap shows between the left wrist and the cuff. Add a short forearm that runs up inside the sleeve along the line from elbow to wrist, and close or double-side the cuff. Trim the ragged edge where skin met sleeve. Check from the front, both sides and above.
+- Weights: each hand follows its own hand and finger bones. In the present rigs of the lawyer and the witness both hand bones sit at almost the same point, so place the wrist and finger bones correctly for the new hands.
+- Save as new files with a repeatable script, and keep the originals. Do not rebuild the prefabs or the animator controllers (D-280).
+
+**What may move afterwards.** The sleeves are still joined to the body in all three models: I found no height at which the arms come away from the body as separate pieces. So keep the shoulders and elbows locked, and allow small movements of the wrists and fingers only. If you find a clean way to cut the sleeves free, write it down as a proposal and do not build it.
+
+**Check that it really is fixed.** Add a test that the left and right hand share no triangles and no vertices, and that in every clip the game uses no edge in the hands grows to more than 1.5 times its length. If one character cannot be done well, leave that one as it is and say so.
+
+Proof: desktop close-ups at 1920x1080 or larger of both hands from the front, both sides and above, for each of the three, before and after. Phone: Judge J2, Witness W1 and counsel at the rostrum, and one clip of counsel speaking.
+
+### Phase 2f: fast on every phone, best on good phones (asked for by the owner on 2 January 2027)
+The game runs at about 14 to 18 frames a second on the Samsung A07 and uses the same settings on every phone. It should run smoothly on a weak phone, and use what a strong phone can do, by itself.
+
+**1. Measure first.** Use the switches in `CourtroomRenderProbe` (`shadows`, `ao`, `smaa`, `postfx`, `deferred`, `hide`, `lodbias`) and add one for the drawing resolution. On the A07, in the same hearing state, count 20 seconds with one thing off at a time and write a table: what each costs in milliseconds, and whether the processor or the graphics chip is the limit. Also find out why the phone never showed more than 30 frames a second, as the worklog notes. Cut the dearest things first. Do not guess.
+
+**2. Make it cheaper for everybody, with no visible change.** For example: lights that reach nothing, shadows on objects that cast none worth seeing, work repeated every frame, rows of furniture that can be drawn together, skinned people who are off screen.
+
+**3. Quality levels that choose themselves.**
+- Four levels: Low, Medium, High and Best. Put them in one place (one class or asset), not spread through the code. `MobileQuality` stays for the mouldings.
+- First guess at start-up from the phone's memory, graphics chip, processor cores and screen. Do not keep a list of phone models.
+- Then correct it from real frame times while the game runs. First change the drawing resolution in small steps (not below 70%), and only then the level. Go down after about 3 slow seconds and up only after about 20 good ones, so it never flickers between two looks. Change a level only at a camera cut, never in the middle of a shot.
+- If the phone gets hot and slows down, step down quietly.
+- Remember the result for the next start. Log the chosen level, the resolution and the frame rate, and no device identifiers.
+
+| | Low | Medium | High | Best |
+|---|---|---|---|---|
+| Aim (frames a second) | steady 30 | 30 to 45 | 60 | 60, or the screen's own rate if it holds |
+| Drawing resolution | 70 to 85% | 85 to 100% | 100% | 100% |
+| Shadows | judge and speaker only, or soft blobs | one light, soft | main lights, soft | all, high |
+| Corner shading (AO) | off | off or half | on | on |
+| Edge smoothing | fast | fast | SMAA | SMAA high |
+| Extra fill lights | fewest | some | all | all |
+| Textures | half size for what is far away | full | full | full |
+
+The table is a starting point. Your measurements decide the final values.
+
+- Every level keeps the same room, furniture, decorations, people, words and timing. Text on screen always stays at full resolution.
+- Settings get one row: **Automatic** (the default), Smooth, Balanced, Best looking.
+- Movement and timers must not depend on the frame rate. Check walking, the camera, the objection window and the reading time at 30, 60 and 120.
+
+**4. Goal and honesty.** On the A07: at least 28 frames a second on average in the hearing, with no second under 24. If that cannot be reached before the baked light of Phase 4, say what was reached and what still costs the most. There is only one test phone, so the High and Best levels can be forced on and looked at on the PC, but their speed on a strong phone is **not proven** until somebody runs it on one. Write it that way.
+
+Proof: the cost table, the frame count at each level on the A07, a 10-minute run with the frame rate and level every 10 seconds, the usual four phone views at Low and at the level chosen automatically beside the old look, desktop pictures of all four levels, and tests for choosing, stepping down, stepping up and not flickering.
 
 ### Phase 3: daylight and colour (A, B)
 - Cut real openings for the six windows. Do not re-export the 39 MB `CourtroomModern.fbx`. Make a small separate FBX with only the two side walls cut open, load it the way `CourtroomWindowReveals` is loaded, and hide the two original walls. Note that the environment root is scaled (-1, 1, -1).

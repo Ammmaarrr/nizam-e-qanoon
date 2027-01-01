@@ -14192,3 +14192,19 @@ Area: Unity client · Status: asked for by the owner
 - Cleaned textures are saved as new files and the originals are kept. The 4096 textures have the same marks, so they are not the fix.
 - The lawyer's hands were also modelled joined together (D-434), which a texture cannot change.
 - Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2c.
+
+### D-436 · 2027-01-02 · The defence lawyer, witness and judge get separate hands taken from our own police officer model (Phase 2e)
+Area: Unity client · Status: asked for by the owner; method proposed in review
+- Their hands were modelled melted together, which no texture or weight fix can part. In a Blender test on the lawyer, the joined hands
+  were cut off at the cuffs and replaced with the officer's separate hands at 0.86 size. It looked right from the front; the wrist
+  still needs a proper join inside the sleeve. The witness and the judge have not been tried.
+- No new models or downloads. The originals are kept. Shoulders and elbows stay locked, because the sleeves are joined to the body.
+- Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2e. It replaces the clean-up of the lawyer's own hands in D-435.
+
+### D-437 · 2027-01-02 · The courtroom chooses its own quality for each phone (Phase 2f)
+Area: Unity client · Status: accepted by the owner; the levels' values are to be set from measurements
+- The game ran at about 14 to 18 frames a second on the A07 with the same settings on every phone. It will measure the cost of each
+  effect, then pick one of four levels from the phone's abilities and correct it from real frame times.
+- Content never changes between levels. Automatic is the default and the player can override it. Comes after 2e and before daylight.
+- Only one phone is available, so the speed of the higher levels stays unproven until it is run on a stronger one.
+- Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2f.
