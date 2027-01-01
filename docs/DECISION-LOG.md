@@ -8626,3 +8626,9 @@ Area: Unity client · Status: proposed (on branch `ammar-integration`)
   the Samsung A07 the walk ran out of time and both advocates were left standing in the gallery aisle.
 - Now any actor not on its mark when the limit passes is placed there, facing the bench, in its arrival pose. Marks
   with an explicit facing or exact placement are still settled as before.
+
+### D-278 · 2027-01-01 · Overview screenshots of the current Nomosphere build are kept in the repo
+Area: docs · Status: proposed (on branch `ammar-integration`)
+- `docs/nomosphere-overview/`: eight Samsung A07 screenshots (front page, Choose Case, opening courtroom shot, court
+  convenes, your turn, bench reply, case file, verdict) and `ABOUT.md` describing each screen and the known weak spots.
+  Made so the current state can be shown to a reviewer or another assistant without running the app. No code change.
