@@ -2,6 +2,29 @@
 
 Newest at the top. Written only by the reviewer.
 
+## 2027-01-01 - Phase 2, round 1 - changes requested
+
+Reviewed 2e1a06c..3e16b0d: the code diff, every picture, frames from the clip, and the renderer list in `overlap-check/after.txt`, which I also checked for overlaps with my own script. Test totals and frame rate are taken from WORKLOG.md. Marked-up picture: `phase-2/review-round-1.jpg`.
+
+**Good, leave as it is**
+- The judge now sits behind the bench, and the torn lap is out of sight in every view I checked. His face is above the dialogue panel, and the portrait is out of the J1 and opening shots.
+- Chairs clear the panelling. Steps clear both door frames and the left side counter. Bookshelves stand on the lower floor with the clock above the left one. The witness ledge fits its box.
+- `CourtroomLayout.cs` keeps the shared heights in one place, and the rear wall shading direction is fixed in code.
+- Everything on the keep list that these views show is still there. No test was loosened. No secrets or personal paths found in the text diff.
+
+**Fix in round 2 (only these)**
+1. **Broken pieces of the old dais are showing.** Trimming triangles left scraps behind: planks lying on and beside the chamfered corner of the steps (also visible on the phone in Full Court Centre, next to the witness box), and scraps on the platform and the panelling behind the bench by the right-hand record books. Check the left side as well. Suggested fix: the remodelled steps, platform, bench, chairs and panelling now cover the authored dais, and your own Phase 1 probe `07-hide-authored-dais` shows nothing missing without it. So switch off the renderers of all `Approved_JudgeDais_LOD*` levels instead of trimming them. Keep its colliders and the object itself, because other scripts look it up by name. If something on the keep list disappears, keep that part and say which.
+2. **The flag stands inside the right-hand chair.** From your renderer list: the stand overlaps `Judge Chair Right` by about 13 cm and the pole by about 4 cm. Move the flag to a free spot on the platform, for example between the presiding chair and the right chair (free from about x 0.42 to 1.11), or to the right of the right chair (past x 1.83). The cloth must not cover the portrait or the judge in any camera view.
+3. **The overlap test did not catch the flag because the flag is not in its list.** Add the flag (stand and pole), the judges' door frames and the side counters to the test.
+
+**Proof for round 2, and no more than this**
+- Phone: Full Court Centre, Full Court Side, Judge J2 and Judge J1, **not dimmed**. Take them in the "Your turn" state, and J1 while the judge is speaking. This time all four were taken under the dark opening overlay.
+- Phone: Accused A1, to show the rear wall shading. That picture was missing.
+- Editor: both front corners of the steps, and the platform behind the bench from the left and the right.
+- Test totals and one 20-second frame count. No new clip is needed unless the judge's walk changes.
+
+Phase 2b (movement) is next, once this is approved.
+
 ## 2027-01-01 - Phase 1, round 2 - approved. Start Phase 2
 
 Reviewed 6b0ff89..6026209: the code diff, every picture in `phase-1/round-2/`, and frames from `judge-sits-down-to-J1.mp4`. Test totals and frame rate are taken from WORKLOG.md.
