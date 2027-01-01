@@ -14143,3 +14143,10 @@ Area: Unity client · Status: candidate (branch `nomosphere-on-bilal`)
 - The camera director, the events, the dialogue and the objection timing are unchanged.
 - Baseline measured: Bilal's `main` 14.1 fps, this branch 16.4 fps on the A07 (different hearing states). EditMode 72/72, PlayMode 49/49.
 - Two of four proof clips were not recorded; see WORKLOG.md.
+
+### D-430 · 2027-01-02 · The courtroom's opening lines stay on screen for a reading time when no voice is playing
+Area: Unity client · Status: accepted by the owner
+- Without a voice, the charge (CrPC s.265-D) and the plea (s.265-E) left the screen in under a second. An unvoiced opening
+  line is now to be held as the prologue's cards are: words / 2.6, between 3.5 and 16 seconds, and the player can skip it.
+- A voiced line keeps its timing. No wording and nothing after the opening changes. Built in Phase 2b, round 2
+  (`docs/nomosphere-polish/REVIEW.md`).
