@@ -64,6 +64,9 @@ namespace NizamEQanoon.Unity
         private bool hardLocked;
         private Vector3 lockPosition;
         private Vector3 lockLookAt;
+        // Judge J1 (bench) view, shared with the opening sequence's last shot. The probe file can override it for tuning.
+        public static Vector3 JudgeBenchPosition => CourtroomRenderProbe.TryVector("j1pos", out var v) ? v : new Vector3(0f, 2.5f, 2.75f);
+        public static Vector3 JudgeBenchLook => CourtroomRenderProbe.TryVector("j1look", out var v) ? v : new Vector3(0f, 2.8f, 5.95f);
         public bool IsHardLocked => hardLocked;
         public void HardLock(Vector3 position, Vector3 lookAt) { hardLocked = true; lockPosition = position; lockLookAt = lookAt; }
         public void ClearHardLock() => hardLocked = false;
@@ -138,6 +141,12 @@ namespace NizamEQanoon.Unity
             return all;
         }
 
+        // How far above screen centre the face sits, as a share of half the frame height. The judge's bench view
+        // sits higher so the portrait behind the bench falls out of frame (it used to show its bottom edge under the top bar).
+        private float FaceHeightOffset => CurrentTarget == CourtroomCameraTarget.Judge
+            ? (CourtroomRenderProbe.TryNumber("j1offset", out var n) ? n : .46f)
+            : .24f;
+
         private Vector3 PresetLookAt()
         {
             var authored = presets[presetIndex].lookAt;
@@ -159,13 +168,13 @@ namespace NizamEQanoon.Unity
             }
             // Place the face above centre, leaving the bottom of the shot for dialogue and input.
             var distance = Vector3.Distance(Camera.main.transform.position, head);
-            return head - Vector3.up * (distance * Mathf.Tan(Camera.main.fieldOfView * Mathf.Deg2Rad * .5f) * .24f);
+            return head - Vector3.up * (distance * Mathf.Tan(Camera.main.fieldOfView * Mathf.Deg2Rad * .5f) * FaceHeightOffset);
         }
 
         private static CameraPreset[] PresetsFor(CourtroomCameraTarget target)
         {
             if (target == CourtroomCameraTarget.Judge) return WithUniversal(
-                new CameraPreset("Judge J1 - Bench", new Vector3(0, 2.6f, .9f), new Vector3(0, 2.25f, 5.95f)),
+                new CameraPreset("Judge J1 - Bench", JudgeBenchPosition, JudgeBenchLook),
                 new CameraPreset("Judge J2 - From Counsel", new Vector3(0, 2.85f, -5.2f), new Vector3(0, 2.35f, 3.5f)));
             if (target == CourtroomCameraTarget.Defence) return WithUniversal(
                 new CameraPreset("Defence D1 - Counsel", new Vector3(-1.0f, 1.68f, 1.6f), new Vector3(-2.55f, 1.45f, .6f)), // across the well: the left wall, not the open rear, is behind

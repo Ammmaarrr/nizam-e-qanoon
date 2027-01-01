@@ -1,0 +1,88 @@
+# Nomosphere visual polish: the task
+
+How the work is handed back and forth is in LOOP.md. Read that first.
+
+Polish the visuals of the Nomosphere Unity courtroom so it looks good on the Samsung A07. Visuals only: no changes to the backend, legal content, case data, hearing logic or Urdu wording.
+
+`target.jpg` in this folder shows our current build above a Blender mock-up of the same room, for the wide view and for the bench view.
+
+KEEP everything `CourtroomSetDressing.cs` adds: the panelled back wall, Quaid portrait, flag, clock, law-report shelves, framed motto and verse, bilingual sign, rostrum, case bundles, the record-book stacks at both ends of the bench (missing from the mock-up by mistake), writing mats, reader and ceiling fans. Nothing may be removed or replaced with the authored model underneath. If a change would lose one of these, hand over to the owner (LOOP.md).
+
+CHANGE only the light, the furniture positions and sizes listed in Phase 2, and the faults listed below. The mock-up is a guide, not a pixel target: where its wood colour differs from ours, ours wins.
+
+## Start here
+1. Work only on the branch `polish/courtroom-visuals`, which starts from `ammar-integration` at a448b13. Never commit to `ammar-integration` or `safe/nomosphere-working-2027-01-01`.
+2. If the working tree has uncommitted changes that are not yours, do not switch branches. Hand over to the owner.
+3. Read CLAUDE.md, docs/NOMOSPHERE-INTEGRATION.md, unity/README.md, unity/PERFORMANCE.md, and the D-266 to D-278 entries in docs/DECISION-LOG.md.
+4. Look at every image in docs/nomosphere-overview/. They are the "before" pictures.
+5. Run the EditMode and PlayMode tests and write down the result before changing anything.
+
+## Findings from a code review
+Confirm each one yourself before acting on it. If one is wrong, write that in WORKLOG.md and skip it.
+
+- A. No sunlight can enter. In `CourtroomModern.fbx`, `SideWall_1` and `SideWall_-1` are solid slabs (x = 10.9 to 11.1 on each side). The `ExteriorPhotoBackdrop_*` planes sit right in front of them at x = 10.89, so the windows are photos on a closed wall. The comment in `ConfigureLighting()` blames the ceiling, but the walls block the sun too.
+- B. `m_ActiveColorSpace: 0` means Gamma, but `CourtroomSceneFinish.cs` uses `GradingMode.HighDefinitionRange`, which is meant for Linear.
+- C. The phone screenshots show broken black lines and white dashes along panel edges. The 8 December editor capture does not show them. The cause is not known. Suspects: the remodelled panels sitting only 1 to 3 cm in front of the authored surfaces, ambient occlusion, SMAA, deferred rendering on this GPU, or depth precision (no script sets the camera near or far clip).
+- D. In 03, 05 and 06 the judge's robe has torn, jagged patches at the lap. A comment on `BookRest()` says the Tripo mesh tears at the knees, and the tall book rest was added to hide it. His face changes from well lit to nearly black between shots because there is no steady light on it.
+- E. In the "Judge J1 - Bench" view the judge is small, and the top bar covers the portrait's face.
+- F. The room is built at runtime by `CourtroomBootstrap`, so nothing can be lightmapped. About 20 realtime lights do all the work.
+- G. Main characters are about 55,000 triangles each (our budget is 15,000). Each counsel desk is 110,000 at LOD0.
+- H. Characters have 65 body bones, no face bones and no blend shapes, so mouths cannot move.
+- I. Furniture sizes and overlaps, measured by rebuilding `CourtroomSetDressing.cs` against the FBX (Unity metres):
+  1. The judge sits too high. His platform is at y 1.71 and his seat at y 2.10, but the bench top is only at y 2.015, so the seat is higher than the desk. This is also why his torn lap is visible.
+  2. The three judges' chairs (backs to z 6.50, crests to z 6.52) cut into the dado rail and pilasters of the back panelling (from z 6.47).
+  3. The remodelled dais steps (x up to 4.58, back to z 7.82) run about 20 cm into both judges' door frames (from z 7.61) and about 26 cm into the left side counter `JudgeSideCounterBase_-1` (x -4.95 to -3.89).
+  4. Each bookshelf (x 6.46 to 8.44) straddles the edge of the raised side deck (ends at x 7.32, 15 cm high), so its inner half is sunk into the deck.
+  5. The witness ledge cap (z 0.88 to 2.12) is longer than the witness box (z 1.01 to 1.89), so both ends hang in the air.
+
+## Work in phases
+Do ONE phase, hand it over for review (LOOP.md), and start the next one only when STATUS.md says so.
+
+### Phase 1: clean image on the phone (C, D, E)
+- Find the real cause of C by switching off one suspect at a time: AO, SMAA, deferred versus forward, then clip planes, then hiding the authored dais behind the remodelled bench. Capture each test on the A07. Report which one caused it before you fix it.
+- Add a mobile quality path for Android. Keep the desktop look unchanged.
+- Look into the torn robe (overlapping surfaces, z-fighting, skinning in the seated pose). If it is baked into the mesh, leave it: Phase 2 should hide it.
+- Add one soft, shadowless light that keeps the judge's face readable at every head angle.
+- Move the J1 camera closer so the judge is clearly the subject (about (0, 2.5, 2.75) worked in the mock-up, after Phase 2). Keep his face above the dialogue panel, and keep the portrait either fully visible or fully out of frame, never cut by the top bar. Do not change the default field of view (tests pin 38.89, 52 and 28).
+
+### Phase 2: furniture positions and sizes (I)
+Keep every object. Only move or resize it. Values that worked in the mock-up, as a starting point:
+- Lower the judge's platform from y 1.71 to about 1.33, with the seat about 0.45 above it. Build a clean platform surface at the new height and trim the authored dais floor that would stick up through it. Extend the back panelling down to meet it.
+- Update everything that uses 1.71: `JudgeSeat` and the flag position in `CourtroomBootstrap.cs`, `JudgeEntry` and `JudgeArrival` in `CourtroomOpeningSequence.cs`, the chair trim, panelling and `JudgeChair` in `CourtroomSetDressing.cs`, and any test that checks it. Check that the judge still walks in and sits correctly.
+- Chairs: move about 10 cm forward so they clear the panelling. Widths about 0.78 for the presiding chair and 0.66 for the side chairs, with the side chairs centred in their wall bays (x about +/-1.47).
+- With the judge lower, the bench hides most of his lap, so try a slimmer book rest. In the mock-up a little of the lap still showed, so adjust the height or the rest until no torn part is visible.
+- Dais steps: about x +/-3.80 (lower) and +/-3.66 (upper), ending near z 7.3, so they clear the doors and the side counter.
+- Bookshelves: about 1.12 wide at x +/-7.93, standing fully on the lower floor between the deck and the wall pilaster. Keep the clock centred above the left one.
+- Witness ledge: shorten to about 0.8 so it stays within the box.
+- Add an automatic check that lists any furniture pieces overlapping by more than 1 cm, with an allowed list for deliberate contacts. Run it before and after.
+
+### Phase 3: daylight and colour (A, B)
+- Cut real openings for the six windows. Do not re-export the 39 MB `CourtroomModern.fbx`. Make a small separate FBX with only the two side walls cut open, load it the way `CourtroomWindowReveals` is loaded, and hide the two original walls. Note that the environment root is scaled (-1, 1, -1).
+- `CourtroomWallFinish.cs` looks for the names `SideWall_-1` and `SideWall_1`. Keep it working.
+- Stop the `ExteriorPhotoBackdrop_*` and `ExteriorForegroundSlice_*` planes from casting shadows, but keep them visible through the windows.
+- Aim the key light so sun patches land on the floor of the well and on one side of the bench panelling. In Blender, a light travelling in Unity direction (-0.80, -0.50, 0.42) did this.
+- Switch to Linear colour space, then retune light intensities, exposure and material colours. Remove any fill light that is no longer needed.
+- Linear also changes two other things, so check them: textures built in code that hold data, such as `CreateCurtainNormal()`, must be created as linear; and semi-transparent UI panels will look different, so compare every screen with the "before" pictures.
+
+### Phase 4: baked lighting (F)
+- First write a short plan in `phase-4-plan.md` in this folder: how the static room becomes a saved scene, which objects stay dynamic, what happens to the runtime set dressing and the NavMesh, the expected APK size increase, and the risks. Then hand over to the owner. Build nothing until the owner approves.
+
+### Phase 5: weight (G)
+- Reduce the characters and desks towards the budgets in unity/PERFORMANCE.md. Keep faces and hands as detailed as possible. Keep the original files. Check that rigs and animations still work.
+
+### Phase 6: mouth movement (H)
+- Add a simple jaw-open shape to the judge first and drive it from the loudness of the voice audio. Extend it to the other speakers only after the judge is approved in review.
+
+## Proof needed after every phase
+- Before and after screenshots from the same camera views, taken from the real app on the A07 and saved in docs/nomosphere-polish/phase-N/. Look at them yourself and list what is still wrong.
+- Frame time on the A07 before and after, from the same fixed camera (`HardLock` in `CourtroomCameraController` exists for this). If a phase makes it slower, say so clearly.
+- Full test results. Never delete or loosen a test to make it pass.
+- A new entry in docs/DECISION-LOG.md, using the next free D-number.
+- If the phone is not connected, say "not checked on the phone". Do not guess.
+
+## Rules
+- Make the smallest change that works. Do not move to URP or upgrade Unity.
+- Do not download new models or textures. If one is needed, hand over to the owner with the source and licence.
+- Commit and push only to `polish/courtroom-visuals`. Never merge, force-push, or push to any other branch.
+
+Begin with "Start here", confirm findings A to I, then do Phase 1 only.

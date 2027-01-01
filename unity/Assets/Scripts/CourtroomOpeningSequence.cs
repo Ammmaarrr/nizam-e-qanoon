@@ -130,7 +130,7 @@ namespace NizamEQanoon.Unity
             if (cinematic && !skipRequested)
             {
                 presentation.SetOpeningCaption(null, null);
-                cameraController.HardLock(new Vector3(0f, 2.6f, .9f), new Vector3(0f, 2.25f, 5.95f));
+                cameraController.HardLock(CourtroomCameraController.JudgeBenchPosition, CourtroomCameraController.JudgeBenchLook);
                 yield return Hold(1.6f);
                 yield return Letterbox(1f, 0f, .5f);
             }

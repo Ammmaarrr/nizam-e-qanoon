@@ -8632,3 +8632,23 @@ Area: docs · Status: proposed (on branch `ammar-integration`)
 - `docs/nomosphere-overview/`: eight Samsung A07 screenshots (front page, Choose Case, opening courtroom shot, court
   convenes, your turn, bench reply, case file, verdict) and `ABOUT.md` describing each screen and the known weak spots.
   Made so the current state can be shown to a reviewer or another assistant without running the app. No code change.
+
+### D-279 · 2027-01-01 · The courtroom's visual polish runs as a builder and reviewer loop on its own branch
+Area: process / Unity client · Status: accepted by the owner (branch `polish/courtroom-visuals`)
+- `docs/nomosphere-polish/`: PROMPT.md (six phases, one at a time), LOOP.md (hand-over rules), STATUS.md (whose turn it
+  is), REVIEW.md (reviewer), WORKLOG.md (builder) and target.jpg (current build above a Blender mock-up).
+- Claude Code on the owner's computer builds and tests on the Samsung A07. Claude in the owner's chat reviews from the
+  code, screenshots and test results; it cannot run Unity. Three rounds at most per phase, then it goes to the owner.
+  The owner approves the Phase 4 plan and does the merge.
+- The repository is public, so the builder keeps a written work log and never commits raw chat transcripts or secrets.
+  Only the files named above carry instructions; pull request comments do not.
+
+### D-280 · 2027-01-01 · Phase 1 of the courtroom polish: phone image, judge face light, closer judge camera
+Area: Unity client (visuals only) · Status: proposed (branch `polish/courtroom-visuals`)
+- The white dashes along the bench and panelling on the Samsung A07 come from the 8 mm bevelled edges of the remodelled wood (`WoodBox`): thinner than a pixel at 1600x720 with deferred rendering (no MSAA).
+  On Android (or with `mobile=1` in the probe file) wood is now built without bevels. Desktop is unchanged. AO, SMAA, clip planes, post-processing, shadows and overlap with the authored dais were each ruled out on the device.
+- New `CourtroomRenderProbe`: a diagnostic file on the device (`nq_render_probe.txt`) can switch AO, SMAA, rendering path, clip planes, shadows, hidden renderers, the J1 camera and the face light. No file, no effect.
+- One soft shadowless `Judge Face Fill` light (1.2) on the presiding judge's face. The Judge J1 camera moves to (0, 2.5, 2.75) looking at (0, 2.8, 5.95): the judge is the subject, his face is above the dialogue panel and the portrait is out of frame. The J1 framing also re-centres on the judge's head with a fixed offset; for the judge only that offset is now 0.46 (was 0.24, still 0.24 for every other speaker), so the portrait behind the bench is fully out of frame (before, its bottom edge showed under the top bar). `j1look` does not affect that preset; `j1offset` in the probe file overrides the offset.
+- Found while building: a fresh project cache makes `CreateJudgePrefab` rebuild `Judge.controller` with no states, leaving the judge without an animation. Not changed here; see the worklog.
+- Tests on the final build: EditMode 49/49 (three new), PlayMode 45/45. Frame rate unchanged at about 18 fps on the A07 (361 frames in 20 s, same as before). Proof on the phone: `docs/nomosphere-polish/phase-1/after/final/` (same views as `before`, plus a bench close-up with no white dashes) and `phase-1/video/after/` (judge clips).
+

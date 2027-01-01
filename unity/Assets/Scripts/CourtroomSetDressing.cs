@@ -406,10 +406,11 @@ namespace NizamEQanoon.Unity
 
         private static Material WoodMat(Color tint, float gloss)
         {
+            if (CourtroomRenderProbe.TryNumber("gloss", out var glossScale)) gloss *= glossScale; // diagnostic only
             var material = Mat(tint, gloss);
             var teak = Resources.Load<Texture2D>(MaterialsPath + "teak_veneer_diff_1k"); var teakNormal = Resources.Load<Texture2D>(MaterialsPath + "teak_veneer_nor_gl_1k");
             if (teak != null) { material.mainTexture = teak; teak.anisoLevel = 8; }
-            if (teakNormal != null) { material.SetTexture("_BumpMap", teakNormal); material.SetFloat("_BumpScale", .3f); material.EnableKeyword("_NORMALMAP"); }
+            if (teakNormal != null && !(CourtroomRenderProbe.TryFlag("bump", out var bumpOn) && !bumpOn)) { material.SetTexture("_BumpMap", teakNormal); material.SetFloat("_BumpScale", .3f); material.EnableKeyword("_NORMALMAP"); }
             return material;
         }
 
@@ -420,6 +421,8 @@ namespace NizamEQanoon.Unity
         {
             const float metresPerRepeat = .5f;
             var item = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer)); item.transform.SetParent(parent, false); item.transform.position = center;
+            if (CourtroomRenderProbe.MobileQuality) bevelSize = 0f; // sub-pixel on a phone: see CourtroomRenderProbe.MobileQuality
+            if (CourtroomRenderProbe.TryNumber("bevel", out var bevelScale)) bevelSize *= bevelScale; // diagnostic only; no effect without the probe file
             var h = size / 2f; var bevel = Mathf.Min(bevelSize, Mathf.Min(size.x, Mathf.Min(size.y, size.z)) * .3f); var inner = h - Vector3.one * bevel;
             var seed = new System.Random((name + center.ToString("F2")).GetHashCode()); var grainOffset = new Vector2((float)seed.NextDouble(), (float)seed.NextDouble());
             var faces = new[] { (n: Vector3.forward, u: Vector3.left, v: Vector3.up), (n: Vector3.back, u: Vector3.right, v: Vector3.up), (n: Vector3.right, u: Vector3.forward, v: Vector3.up),
@@ -444,6 +447,8 @@ namespace NizamEQanoon.Unity
                 int a = Vertex(c - f.u * eu - f.v * ev, f.n), b = Vertex(c + f.u * eu - f.v * ev, f.n), d = Vertex(c + f.u * eu + f.v * ev, f.n), e = Vertex(c - f.u * eu + f.v * ev, f.n);
                 Triangle(a, b, d, f.n); Triangle(a, d, e, f.n);
             }
+            if (bevel > 0f)
+            {
             for (var i = 0; i < faces.Length; i++) // 12 edge strips; each side keeps its face normal, so shading rounds across the strip
                 for (var j = i + 1; j < faces.Length; j++)
                 {
@@ -458,6 +463,7 @@ namespace NizamEQanoon.Unity
                 var corner = Vector3.Scale(new Vector3(sx, sy, sz), inner);
                 int a = Vertex(corner + new Vector3(sx * bevel, 0, 0), new Vector3(sx, 0, 0)), b = Vertex(corner + new Vector3(0, sy * bevel, 0), new Vector3(0, sy, 0)), c = Vertex(corner + new Vector3(0, 0, sz * bevel), new Vector3(0, 0, sz));
                 Triangle(a, b, c, new Vector3(sx, sy, sz));
+            }
             }
             var mesh = new Mesh { name = name }; mesh.SetVertices(vertices); mesh.SetNormals(normals); mesh.SetUVs(0, uvs); mesh.SetTriangles(triangles, 0); mesh.RecalculateTangents(); mesh.RecalculateBounds();
             item.GetComponent<MeshFilter>().sharedMesh = mesh; item.GetComponent<MeshRenderer>().sharedMaterial = material;
