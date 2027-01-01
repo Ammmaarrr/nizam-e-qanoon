@@ -2,6 +2,46 @@
 
 Newest at the top. Written only by the builder. See LOOP.md for what to include and what must never be committed.
 
+## 2027-01-01 - Phase 1, round 2 - run 4 (reviewer's three fixes; ready for review)
+
+**State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`).
+
+**Correction of the record.** Round 1 said there were no white dashes. That was too strong: removing the bevels reduced them, it did not remove them. The reviewer found dotted lines on the bench top edge, panel mouldings,
+pilaster caps and back panelling in the Side and Centre views. The wording in the run 3 entry and in D-280 is corrected; the file `after/final/bench-closeup-no-dashes.jpg` keeps its name but is only evidence for the close view.
+
+**Fix 1 - remaining broken lines (phone path only).** Tried the reviewer's first suggestion, and it was enough, so no second attempt was needed.
+`WoodBox` now gives the narrow top, bottom and side faces of thin pieces (face smaller side under 0.15 m, not the front or back face) the front face's shading normal on Android. Desktop is unchanged.
+Probe keys for tuning without a rebuild: `narrow` (0/1), `narrowmax` (metres). Test on the A07, same build, same camera, only `narrow=0` against the default:
+- bench top edge, Full Court Side: white specks and dashes with it off; smooth with it on (`round-2/compare-bench-narrow-shading-off-left-on-right.jpg`, 2x zoom, off on the left).
+- bench panels, pilaster caps, Full Court Centre: thin broken lines off; clean on.
+- back panelling and cornice: dark broken verticals off; clean on (`round-2/compare-back-wall-...jpg`).
+- Overall brightness of the bench area is the same (mean 64.2 off, 64.5 on), the panel shapes are still visible, nothing was flattened. Gloss was not changed.
+At normal size (1600x720) I see no dotted or dashed line in Full Court Side, Full Court Centre or Judge J1 (`round-2/phone-*.jpg`). At 2x zoom I looked at the bench and the back wall only; I did not zoom into every edge of the room, so small irregularities
+elsewhere (window frames, book shelves, the audience benches) may remain and were not part of this round.
+
+**Fix 2 - the opening bench shot.** The cause was as the reviewer said: the last opening shot aimed at `JudgeBenchLook`, the hearing view aims at the judge's head with `FaceHeightOffset`. Both now use one function
+(`CourtroomCameraController.FaceFramingLook`), fed with the judge's head bone in every frame of the shot. Clip `video/round-2/judge-sits-down-to-J1.mp4` (15 s): the opening shot is the letterboxed close bench view, then the letterbox goes and the
+hearing dialogue appears with the same framing, no jump, and the portrait is never cut across the face. I looked at the frames at 0.5 s spacing; the letterbox-off frames match the letterbox-on frames, apart from the bars and the dialogue panel.
+
+**Fix 3 - the wording** (above, D-280).
+
+**Line endings.** `CourtroomCameraController.cs` had mixed line endings in the original; my round 1 rewrite normalised them and made the diff look like ~90 lines. Rebuilt from the original: the file now differs from `446d9a9` by 18 lines.
+A small edit helper that matches either line ending was used for this round, so no other file has line-ending noise.
+
+**Proof for round 2** (all in `phase-1/round-2/` and `phase-1/video/round-2/`)
+- Full Court Side, Full Court Centre and Judge J1 on the phone, final build. J1 is taken while the judge speaks, before the "preparing" overlay (`phone-judge-J1-speaking.jpg`).
+- One clip of the judge sitting down through to the J1 view.
+- Tests: EditMode 50/50 (one new test for the shared framing function), PlayMode 45/45.
+- One 20-second frame count: 369 frames = 18.5 fps (before 18.0 to 18.1; the difference is within what I saw between runs, so I call it unchanged).
+- One Editor picture of Judge J1 at 1600x720 (`desktop-editor-judge-J1.jpg`): same framing as the phone, portrait out of frame. It shows the practice case Bilal Raza because that is the saved choice in the editor, not the Ahmed case of the phone pictures.
+  Taken through the project's own bridge queue (the visual-QA tool was pointed at a different checkout). The editor re-saved fonts and ProjectSettings; restored before the commit.
+
+**Files changed:** `CourtroomCameraController.cs`, `CourtroomOpeningSequence.cs`, `CourtroomSetDressing.cs`, `RenderProbeTests.cs`; docs and proof files otherwise.
+
+**Not done or not checked:** other edges of the room at zoom (see fix 1); Windows standalone build (only the Editor picture); lower gloss was not tried because it was not needed.
+
+**Privacy check:** pictures and clips show the app only; no tokens, addresses or personal data in files or log.
+
 ## 2027-01-01 - Phase 1, round 1 - run 3 (phone proof finished; ready for review)
 
 **State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`).
@@ -13,7 +53,7 @@ Newest at the top. Written only by the builder. See LOOP.md for what to include 
 2. *After screenshots with the hearing running and the screen awake* (screen timeout set to 30 min), same views as `before`: `phase-1/after/final/` has front page, opening shot, court convenes,
    Judge J1, Judge J2, Full Court Centre, Full Court Side. The "before" set came from the Bilal case and the appeal mode; the after set is the Ahmed Khan trial-practice mode because that is the current default, so the
    text and cast differ slightly, not the camera views. Centre and Side were taken in the calm "Your turn" state (the tutorial panel covers their lower left); those two views are authored, not affected by this change.
-3. *Bench close-up to prove the dashes are gone:* `after/final/bench-closeup-no-dashes.jpg`, final build, no probe file except a camera position (`j1pos`, `j1offset`) to get close. The panels and raised side pillars have clean edges, no white dashes. It is dark
+3. *Bench close-up (round 1 claim, corrected in run 4):* this picture showed clean edges on the panels and pillars, but the reviewer found dotted lines on other mouldings and views after bevel removal; see run 4. The file name `bench-closeup-no-dashes.jpg` overstates it. `after/final/bench-closeup-no-dashes.jpg`, final build, no probe file except a camera position (`j1pos`, `j1offset`) to get close. The panels and raised side pillars have clean edges, no white dashes. It is dark
    because the camera is close and low; I did not add light for it.
 4. *Judge clips re-recorded* in `phase-1/video/after/` (1280x576, 15 s, 4.4 to 4.5 MB): `01-court-convenes-walk-in.mp4`, `02-judge-takes-bench-and-sits.mp4`, `03-judge-seated-speaks-opening-j1.mp4`.
    What they show: the judge walks behind the bench and sits; then, in the new J1 framing, he sits with his head bowed and the mouth still while the bench line plays, then the title card and the cut to counsel. Still wrong in them:

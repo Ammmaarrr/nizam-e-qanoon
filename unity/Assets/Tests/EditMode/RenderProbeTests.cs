@@ -31,5 +31,16 @@ namespace NizamEQanoon.Unity.Tests
             Assert.Less(position.z, 4f);
             Assert.Greater(CourtroomCameraController.JudgeBenchLook.z, 5.5f);
         }
+
+        [Test]
+        public void FaceFramingLookPutsTheHeadAboveCentreByTheOffset()
+        {
+            var camera = CourtroomCameraController.JudgeBenchPosition; var head = new Vector3(0f, 2.9f, 6f);
+            Assert.AreEqual(head, CourtroomCameraController.FaceFramingLook(camera, head, 60f, 0f));
+            var look = CourtroomCameraController.FaceFramingLook(camera, head, 60f, CourtroomCameraController.JudgeFaceHeightOffset);
+            Assert.AreEqual(head.x, look.x, 1e-4f);
+            Assert.Less(look.y, head.y); // looking below the head puts the head above the centre of the frame
+            Assert.Greater(CourtroomCameraController.JudgeFaceHeightOffset, .24f); // higher than the other speakers, so the portrait leaves the frame
+        }
     }
 }

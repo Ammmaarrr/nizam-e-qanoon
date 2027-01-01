@@ -143,9 +143,13 @@ namespace NizamEQanoon.Unity
 
         // How far above screen centre the face sits, as a share of half the frame height. The judge's bench view
         // sits higher so the portrait behind the bench falls out of frame (it used to show its bottom edge under the top bar).
-        private float FaceHeightOffset => CurrentTarget == CourtroomCameraTarget.Judge
-            ? (CourtroomRenderProbe.TryNumber("j1offset", out var n) ? n : .46f)
-            : .24f;
+        private float FaceHeightOffset => CurrentTarget == CourtroomCameraTarget.Judge ? JudgeFaceHeightOffset : .24f;
+        public static float JudgeFaceHeightOffset => CourtroomRenderProbe.TryNumber("j1offset", out var n) ? n : .46f;
+
+        // Where a camera at cameraPosition must look so that the head sits `offset` (share of half the frame height) above centre.
+        // The hearing view and the opening sequence's last shot both use it, so the opening ends exactly where the hearing view starts.
+        public static Vector3 FaceFramingLook(Vector3 cameraPosition, Vector3 head, float fieldOfView, float offset)
+            => head - Vector3.up * (Vector3.Distance(cameraPosition, head) * Mathf.Tan(fieldOfView * Mathf.Deg2Rad * .5f) * offset);
 
         private Vector3 PresetLookAt()
         {
@@ -167,8 +171,7 @@ namespace NizamEQanoon.Unity
                 head = new Vector3(body.center.x, body.max.y - body.size.y * .08f, body.center.z);
             }
             // Place the face above centre, leaving the bottom of the shot for dialogue and input.
-            var distance = Vector3.Distance(Camera.main.transform.position, head);
-            return head - Vector3.up * (distance * Mathf.Tan(Camera.main.fieldOfView * Mathf.Deg2Rad * .5f) * FaceHeightOffset);
+            return FaceFramingLook(Camera.main.transform.position, head, Camera.main.fieldOfView, FaceHeightOffset);
         }
 
         private static CameraPreset[] PresetsFor(CourtroomCameraTarget target)

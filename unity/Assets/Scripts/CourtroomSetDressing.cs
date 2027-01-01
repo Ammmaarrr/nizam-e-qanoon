@@ -428,23 +428,28 @@ namespace NizamEQanoon.Unity
             var faces = new[] { (n: Vector3.forward, u: Vector3.left, v: Vector3.up), (n: Vector3.back, u: Vector3.right, v: Vector3.up), (n: Vector3.right, u: Vector3.forward, v: Vector3.up),
                                 (n: Vector3.left, u: Vector3.back, v: Vector3.up), (n: Vector3.up, u: Vector3.right, v: Vector3.forward), (n: Vector3.down, u: Vector3.right, v: Vector3.back) };
             var vertices = new List<Vector3>(); var normals = new List<Vector3>(); var uvs = new List<Vector2>(); var triangles = new List<int>();
-            int Vertex(Vector3 position, Vector3 normal)
+            int Vertex(Vector3 position, Vector3 normal, Vector3? shade = null)
             {
                 var face = faces[System.Array.FindIndex(faces, f => f.n == normal)];
                 float uLength = Mathf.Abs(Vector3.Dot(face.u, size)), vLength = Mathf.Abs(Vector3.Dot(face.v, size));
                 var uv = new Vector2(Vector3.Dot(position, face.u) + uLength / 2f, Vector3.Dot(position, face.v) + vLength / 2f);
                 if (vLength > uLength) uv = new Vector2(uv.y, uv.x);
-                vertices.Add(position); normals.Add(normal); uvs.Add(uv / metresPerRepeat + grainOffset); return vertices.Count - 1;
+                vertices.Add(position); normals.Add(shade ?? normal); uvs.Add(uv / metresPerRepeat + grainOffset); return vertices.Count - 1;
             }
             void Triangle(int a, int b, int c, Vector3 outward)
             {
                 if (Vector3.Dot(Vector3.Cross(vertices[b] - vertices[a], vertices[c] - vertices[a]), outward) < 0f) (b, c) = (c, b);
                 triangles.Add(a); triangles.Add(b); triangles.Add(c);
             }
+            // On a phone the narrow top, bottom and side faces of thin pieces (mouldings, caps, rails) are thinner than a pixel and, lit differently from the front face,
+            // show as dotted lines. There they are shaded with the front face's normal so the whole piece reads as one surface. Desktop keeps true normals.
+            var narrowShading = CourtroomRenderProbe.TryFlag("narrow", out var narrowOn) ? narrowOn : CourtroomRenderProbe.MobileQuality;
+            var narrowMax = CourtroomRenderProbe.TryNumber("narrowmax", out var narrowLimit) ? narrowLimit : .15f;
             foreach (var f in faces) // flat faces, inset by the bevel
             {
                 var c = Vector3.Scale(f.n, h); float eu = Mathf.Abs(Vector3.Dot(f.u, inner)), ev = Mathf.Abs(Vector3.Dot(f.v, inner));
-                int a = Vertex(c - f.u * eu - f.v * ev, f.n), b = Vertex(c + f.u * eu - f.v * ev, f.n), d = Vertex(c + f.u * eu + f.v * ev, f.n), e = Vertex(c - f.u * eu + f.v * ev, f.n);
+                var faceShade = narrowShading && f.n != Vector3.back && f.n != Vector3.forward && Mathf.Min(eu, ev) * 2f < narrowMax ? Vector3.back : f.n;
+                int a = Vertex(c - f.u * eu - f.v * ev, f.n, faceShade), b = Vertex(c + f.u * eu - f.v * ev, f.n, faceShade), d = Vertex(c + f.u * eu + f.v * ev, f.n, faceShade), e = Vertex(c - f.u * eu + f.v * ev, f.n, faceShade);
                 Triangle(a, b, d, f.n); Triangle(a, d, e, f.n);
             }
             if (bevel > 0f)

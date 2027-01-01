@@ -8647,10 +8647,11 @@ Area: process / Unity client · Status: accepted by the owner (branch `polish/co
 Area: Unity client (visuals only) · Status: proposed (branch `polish/courtroom-visuals`)
 - The white dashes along the bench and panelling on the Samsung A07 come from the 8 mm bevelled edges of the remodelled wood (`WoodBox`): thinner than a pixel at 1600x720 with deferred rendering (no MSAA).
   On Android (or with `mobile=1` in the probe file) wood is now built without bevels. Desktop is unchanged. AO, SMAA, clip planes, post-processing, shadows and overlap with the authored dais were each ruled out on the device.
+- Correction (round 2): removing the bevels reduced the dashes but did not remove them. On the phone the narrow top, bottom and side faces of thin wood pieces now also take the front face's shading normal (mobile path only; probe keys `narrow`, `narrowmax`). With that, no dotted or dashed line is visible at 1600x720 in Full Court Side, Full Court Centre or Judge J1; the room's other edges were not all checked at zoom.
 - New `CourtroomRenderProbe`: a diagnostic file on the device (`nq_render_probe.txt`) can switch AO, SMAA, rendering path, clip planes, shadows, hidden renderers, the J1 camera and the face light. No file, no effect.
 - One soft shadowless `Judge Face Fill` light (1.2) on the presiding judge's face. The Judge J1 camera moves to (0, 2.5, 2.75) looking at (0, 2.8, 5.95): the judge is the subject, his face is above the dialogue panel and the portrait is out of frame. The J1 framing also re-centres on the judge's head with a fixed offset; for the judge only that offset is now 0.46 (was 0.24, still 0.24 for every other speaker), so the portrait behind the bench is fully out of frame (before, its bottom edge showed under the top bar). `j1look` does not affect that preset; `j1offset` in the probe file overrides the offset.
 - Found while building: a fresh project cache makes `CreateJudgePrefab` rebuild `Judge.controller` with no states, leaving the judge without an animation. Not changed here; see the worklog.
-- Tests on the final build: EditMode 49/49 (three new), PlayMode 45/45. Frame rate unchanged at about 18 fps on the A07 (361 frames in 20 s, same as before). Proof on the phone: `docs/nomosphere-polish/phase-1/after/final/` (same views as `before`, plus a bench close-up with no white dashes) and `phase-1/video/after/` (judge clips).
+- Tests on the final build: EditMode 50/50, PlayMode 45/45. Frame rate unchanged at about 18 fps on the A07 (369 frames in 20 s). Proof on the phone: `docs/nomosphere-polish/phase-1/after/final/` (same views as `before`, plus a bench close-up with no white dashes) and `phase-1/video/after/` (judge clips).
 
 ### D-281 · 2027-01-01 · The courtroom polish gains a character movement phase (2b)
 Area: process / Unity client · Status: accepted by the owner (branch `polish/courtroom-visuals`)
@@ -8659,3 +8660,4 @@ Area: process / Unity client · Status: accepted by the owner (branch `polish/co
 - The owner asked for it after the first clips showed stiff characters. It follows Phase 2 because the judge's seat height
   changes there. It uses only clips already in the project; mouth movement stays in Phase 6.
 - Extends D-279, which listed six phases.
+- Opening shot fix (round 2): the last opening shot and the hearing view now share `FaceFramingLook`, so the portrait is never cut and the camera does not jump. Proof in `docs/nomosphere-polish/phase-1/round-2/` and `video/round-2/`.

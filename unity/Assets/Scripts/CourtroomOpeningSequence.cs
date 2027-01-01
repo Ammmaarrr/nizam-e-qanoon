@@ -130,8 +130,19 @@ namespace NizamEQanoon.Unity
             if (cinematic && !skipRequested)
             {
                 presentation.SetOpeningCaption(null, null);
-                cameraController.HardLock(CourtroomCameraController.JudgeBenchPosition, CourtroomCameraController.JudgeBenchLook);
-                yield return Hold(1.6f);
+                // End on the hearing view's own framing (head-based), so the portrait is never cut and the camera does not jump when the lock clears.
+                var benchPosition = CourtroomCameraController.JudgeBenchPosition;
+                var judgeAnimator = judge != null ? judge.GetComponentInChildren<Animator>() : null;
+                var judgeHead = judgeAnimator != null && judgeAnimator.isHuman ? judgeAnimator.GetBoneTransform(HumanBodyBones.Head) : null;
+                var holdBegan = Time.realtimeSinceStartup;
+                while (Time.realtimeSinceStartup - holdBegan < 1.6f && !skipRequested)
+                {
+                    var benchLook = judgeHead != null && Camera.main != null
+                        ? CourtroomCameraController.FaceFramingLook(benchPosition, judgeHead.position, Camera.main.fieldOfView, CourtroomCameraController.JudgeFaceHeightOffset)
+                        : CourtroomCameraController.JudgeBenchLook;
+                    cameraController.HardLock(benchPosition, benchLook);
+                    yield return null;
+                }
                 yield return Letterbox(1f, 0f, .5f);
             }
             if (cinematic) { cameraController.ClearHardLock(); presentation.SetCinematic(false); }
