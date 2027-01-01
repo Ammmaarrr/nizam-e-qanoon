@@ -14121,3 +14121,10 @@ These were found and deliberately left open. Each will become an entry when it i
   later paragraph numbers. 6 are outside the Supreme Court (FSC 2, LHC 1, SHC 3) and 5 are in it. Their summaries
   are refused (`PARAGRAPH_TOO_LONG`), never cut, and their paragraph citations are coarse. To decide: re-parse them in
   L1 (a parser rule for the missed numbering, proved per judgment), or record a reviewed split.
+
+### D-427 · 2027-01-01 · The courtroom polish moves onto Bilal's version of Nomosphere (branch `nomosphere-on-bilal`)
+Area: process / Unity client · Status: accepted by the owner
+- Bilal's `main` (8acd8d0e, 27 Dec) has the restyled room, the trial flow, the voices and the run-time Urdu drawing; the owner judged it better than the local version and asked for the polish work to be built on it.
+- Phases 1 and 2 of the courtroom polish (the earlier branch `polish/courtroom-visuals`, its decisions D-280 to D-282 there) were re-applied on top of `bilal/main` as one commit. One conflict: Bilal removed the rear wall, so that code is gone; his version is kept.
+- Phase 1: no bevels on phone wood plus narrow-face shading, the judge's face light, the J1 camera and the matching opening shot. Phase 2: the judges' platform lowered from 1.71 to 1.33 (`CourtroomLayout.cs`), chairs, steps, bookshelves, clock, witness ledge and book rest resized; the authored dais is no longer drawn (its collider stays); the flag stands right of the right-hand chair; `FurnitureOverlapTests` fails on overlaps over 1 cm.
+- Tests on the merged code: EditMode 72/72, PlayMode 49/49.

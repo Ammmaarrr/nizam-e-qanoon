@@ -1,0 +1,75 @@
+# Reviews
+
+Newest at the top. Written only by the reviewer.
+
+## 2027-01-01 - Phase 2, round 1 - changes requested
+
+Reviewed 2e1a06c..3e16b0d: the code diff, every picture, frames from the clip, and the renderer list in `overlap-check/after.txt`, which I also checked for overlaps with my own script. Test totals and frame rate are taken from WORKLOG.md. Marked-up picture: `phase-2/review-round-1.jpg`.
+
+**Good, leave as it is**
+- The judge now sits behind the bench, and the torn lap is out of sight in every view I checked. His face is above the dialogue panel, and the portrait is out of the J1 and opening shots.
+- Chairs clear the panelling. Steps clear both door frames and the left side counter. Bookshelves stand on the lower floor with the clock above the left one. The witness ledge fits its box.
+- `CourtroomLayout.cs` keeps the shared heights in one place, and the rear wall shading direction is fixed in code.
+- Everything on the keep list that these views show is still there. No test was loosened. No secrets or personal paths found in the text diff.
+
+**Fix in round 2 (only these)**
+1. **Broken pieces of the old dais are showing.** Trimming triangles left scraps behind: planks lying on and beside the chamfered corner of the steps (also visible on the phone in Full Court Centre, next to the witness box), and scraps on the platform and the panelling behind the bench by the right-hand record books. Check the left side as well. Suggested fix: the remodelled steps, platform, bench, chairs and panelling now cover the authored dais, and your own Phase 1 probe `07-hide-authored-dais` shows nothing missing without it. So switch off the renderers of all `Approved_JudgeDais_LOD*` levels instead of trimming them. Keep its colliders and the object itself, because other scripts look it up by name. If something on the keep list disappears, keep that part and say which.
+2. **The flag stands inside the right-hand chair.** From your renderer list: the stand overlaps `Judge Chair Right` by about 13 cm and the pole by about 4 cm. Move the flag to a free spot on the platform, for example between the presiding chair and the right chair (free from about x 0.42 to 1.11), or to the right of the right chair (past x 1.83). The cloth must not cover the portrait or the judge in any camera view.
+3. **The overlap test did not catch the flag because the flag is not in its list.** Add the flag (stand and pole), the judges' door frames and the side counters to the test.
+
+**Proof for round 2, and no more than this**
+- Phone: Full Court Centre, Full Court Side, Judge J2 and Judge J1, **not dimmed**. Take them in the "Your turn" state, and J1 while the judge is speaking. This time all four were taken under the dark opening overlay.
+- Phone: Accused A1, to show the rear wall shading. That picture was missing.
+- Editor: both front corners of the steps, and the platform behind the bench from the left and the right.
+- Test totals and one 20-second frame count. No new clip is needed unless the judge's walk changes.
+
+Phase 2b (movement) is next, once this is approved.
+
+## 2027-01-01 - Phase 1, round 2 - approved. Start Phase 2
+
+Reviewed 6b0ff89..6026209: the code diff, every picture in `phase-1/round-2/`, and frames from `judge-sits-down-to-J1.mp4`. Test totals and frame rate are taken from WORKLOG.md.
+
+- **Broken lines: passed.** At 1600x720 I see no dotted or dashed lines on the bench or the back wall in Full Court Side, Full Court Centre or Judge J1, and the panel shapes are still there. With contrast raised, a faint broken line is left under the cornice, along the dais step and on the authored side counter. That is good enough.
+- **Opening shot: passed.** It now uses the same framing as the hearing view. The portrait is out of frame and the camera does not jump.
+- **Record: corrected.** Line endings are also clean again. Thank you.
+- Desktop: the Editor picture shows the bevelled edges still in place. Decorations are all still there. No test was loosened. No secrets or personal paths found in the text diff.
+
+**Carry into Phase 2 (small, do them first)**
+1. The narrow-face shading always uses `Vector3.back` as the front. That is right for the bench and back wall, but `CreateRearWall` and `PanelFacingBench` build pieces that face the bench (+z), so on the phone their narrow faces are shaded as if they faced away. Let those callers say which way is front, and check the rear wall in a view that shows it (Accused A1, for example).
+2. When the judge is lowered, also move what was aimed at his old height: the `Judge Face Fill` and `Judge Rim` lights, `JudgeBenchPosition` and `JudgeBenchLook`. Then check again that his face is above the dialogue panel and that the portrait is fully out of frame, in the opening shot too.
+
+**Proof for Phase 2:** the same views as `phase-1/round-2/` plus Judge J2, one close picture each of the three chairs, a bookshelf with its foot on the floor, and the witness ledge, the overlap check before and after, one clip of the judge walking in and sitting, test totals and one 20-second frame count. If the bare dais, a gap or the torn lap shows anywhere, say so in WORKLOG.md.
+
+Phase 2b (movement) comes after Phase 2. Do not start it in the same hand-over.
+
+## 2027-01-01 - Phase 1, round 1 - changes requested
+
+Reviewed 446d9a9..7b181dd: the code diff, every picture in `after/final/`, and frames from the three new clips. I cannot run Unity, so test totals and frame rate are taken from WORKLOG.md. Marked-up picture: `phase-1/review-round-1.jpg`.
+
+**Good, leave as it is**
+- Judge J1 view during the hearing: the judge is clearly the subject, his face is above the dialogue panel, the portrait is fully out of frame.
+- Face light: his face is readable looking up and with the head bowed (clip 02).
+- Most of the dashes on the back wall and chairs are gone, and the cause test was done properly.
+- Every decoration on the keep list that these views show is still there, and the diff removes none. No test was removed or loosened. No secrets or personal paths found in the text diff.
+- Torn lap: still visible, correctly left for Phase 2.
+
+**Fix in round 2 (only these)**
+1. **Broken lines are reduced, not gone.** WORKLOG.md and the D-280 entry say there are no white dashes, but on the final build:
+   - `cam-full-court-side.jpg`: a row of white dots along the bench top edge, dotted lines along the top and bottom mouldings of the bench panels, and a dashed dark line under the cornice.
+   - `cam-full-court-centre.jpg`: thin broken light lines on the bench panel tops and pilaster capitals, and broken dark verticals on the back panelling.
+   - `bench-closeup-no-dashes.jpg`: a dashed light line on top of the left pilaster capital when the contrast is raised.
+
+   Likely reason, to be tested: with the bevel gone, the narrow top, bottom and side faces of the mouldings, caps and rails (1 to 7 cm deep) are still thinner than a pixel from these cameras and are lit differently from the front face. Cheapest thing to try first, on the mobile path only: give those narrow exposed faces the front face's normal so they shade the same. If that is not enough, make the mouldings shallower on mobile. Your own probe also showed that bevel, normal map and gloss together was "cleanest", so a lower gloss on the mobile wood is worth testing too. Keep the panel shapes visible; do not flatten the wall, and do not change the desktop look.
+   Passes when no dotted or dashed line is visible at normal size (1600x720) in Full Court Side, Full Court Centre and Judge J1. If two honest attempts do not get there, stop, write down what is left and why, and hand over. I will then decide whether it waits for a later phase.
+2. **The opening bench shot cuts the portrait across the face.** In clip 02, from about 5.2 s to 7.5 s, the last opening shot shows the Quaid portrait from the nose down, then the camera drops to the J1 view and the portrait slides behind the top bar. `HardLock` uses `JudgeBenchLook`, but the hearing view aims with `FaceHeightOffset` 0.46, so the two do not match. Make the opening shot end on the same framing as the hearing view, so that the portrait is never cut and the camera does not jump. Check it with the letterbox bars on and off.
+3. **Correct the record.** Change the "no white dashes" wording in WORKLOG.md and D-280 to what the pictures show after the fix.
+
+**Proof for round 2, and no more than this**
+- Full Court Side, Full Court Centre and Judge J1. Take J1 while the judge is speaking, before the "The judge is preparing to begin" overlay dims the screen.
+- One clip of the judge sitting down, through to the J1 view.
+- Test totals and one 20-second frame count. One Editor or Windows picture of Judge J1 to show that desktop is fine.
+
+**Notes, nothing to do now**
+- 18 fps is no worse than before, but it is low. It is the main reason movement looks choppy. Phases 4 and 5 deal with it.
+- `CourtroomCameraController.cs` has whole blocks that changed only in line endings. Please keep line endings as they are, so the diff stays readable.
+- PROMPT.md now has a Phase 2b about character movement, which the owner asked for. Do not start it yet.
