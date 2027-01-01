@@ -14208,3 +14208,11 @@ Area: Unity client · Status: accepted by the owner; the levels' values are to b
 - Content never changes between levels. Automatic is the default and the player can override it. Comes after 2e and before daylight.
 - Only one phone is available, so the speed of the higher levels stays unproven until it is run on a stronger one.
 - Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2f.
+
+### D-438 · 2027-01-02 · Phase 2b round 2: the judge's head look, walk pace and opening camera fixed
+Area: Unity client · Status: done, with the reviewer
+- The head look measured from the root, which faces away from the judge's face, so he turned the wrong way. It now measures from the hips and aims the face itself; 5 new tests cover left, right, down and the limits.
+- Walk clips carry no root motion, so the pace is measured from the stride (0.6 to 0.8 m/s) and the animator speed cap is 2.2; the judge's entrance is paced to its real speed.
+- The opening's lines cut to the speaker instead of gliding through the bench.
+- Visual only. Proof is in `docs/nomosphere-polish/phase-2b/round-2/`; what was not checked is listed in WORKLOG.md.
+

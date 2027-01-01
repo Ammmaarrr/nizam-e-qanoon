@@ -37,7 +37,7 @@ Do NOT upload raw chat transcripts, and do not commit files from `~/.claude`. **
 
 ## Pictures and clips
 - Phone pictures: the full 1600x720, as now.
-- Phone clips: record at full size with a higher bit rate, `adb shell screenrecord --size 1600x720 --bit-rate 12000000 --time-limit 10 <file>`, and do not shrink or re-compress them afterwards. The Phase 2b clips were 1280x576 at a very low bit rate, which is too blurred to judge feet and faces. Keep each clip to about 10 seconds so files stay small.
+- Phone clips: record at full size with a higher bit rate, `adb shell screenrecord --size 1600x720 --bit-rate 12000000 --time-limit 10 <file>`, then compress each clip before committing, keeping the 1600x720 size: `ffmpeg -i in.mp4 -an -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -movflags +faststart out.mp4` (about 1 to 2 MB each; never commit the raw recording). The first Phase 2b clips were 1280x576 at a very low bit rate, which is too blurred to judge feet and faces. Keep each clip to about 10 seconds so files stay small.
 - For feet, hands and faces, add one close clip or a few still frames from the desktop player at 1920x1080 or larger, and say which device each one is from.
 
 ## Keeping the phone connected (owner's rule, 2 January 2027, D-431)

@@ -2,17 +2,29 @@
 
 Newest at the top. Written only by the builder. See LOOP.md for what to include and what must never be committed.
 
-## 2027-01-02 - Phase 2b, round 2 - code done, phone proof still to record (NOT ready for review)
+## 2027-01-02 - Phase 2b, round 2 - head look, walk pace, opening camera (ready for review)
 
-**State:** still `turn: builder`. Code for all four review items is pushed; the clips and frame count need the phone, which is not connected.
+**State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`). Decision D-438.
 
-- *Head look direction:* `CourtroomHeadLook` now takes the body's facing from the hips (left and right upper-leg bones), not the root transform, and aims the face at the wanted direction itself, so the judge's 180 degree model turn and a bowed head no longer send it the wrong way. 5 new EditMode tests (`CourtroomHeadLookTests`): root facing away from the face; target on his left, on his right, lower, and the limits.
-- *Foot sliding:* the walk clips carry no root motion (root speed 0.00 m/s), so `CourtroomWalkPace` measures the pace from the stance foot's travel. Logged: court officer 0.84, defence counsel 0.83, prosecution counsel 0.82, witness 0.73, accused 0.59, judge 0.81 m/s (clip length 2.33 s). Agents move at 1.5 m/s, so the animator speed cap went from 1.4 to 2.2. The judge's entrance (3.45 m in 4.2 s, 0.82 m/s) now plays the walk at that pace through `JudgeAnimationBinding.SetWalkPace`.
-- *Opening camera:* opening lines now cut to the speaker (`SnapFocus`) like the hearing, instead of gliding through the bench.
+**What changed** (visual only; no change to events, dialogue, order, objections or case data).
+- *Head look direction (fix 1):* `CourtroomHeadLook` took the body's facing from the root transform, but the judge's model is turned 180 degrees under his root, so it turned him the wrong way. It now takes the facing from the hips (left and right upper-leg bones) and aims the face at the wanted direction itself, within 35 degrees sideways, 8 up and 18 down, so a bowed head is not offset twice. The head starts out facing the way the body does (calibrated on the first frame). 5 new EditMode tests (`CourtroomHeadLookTests`): the root faces away from the face; a target on his left turns left, on his right turns right, lower turns down and is clamped, and a target behind him stays within the limit.
+- *Foot sliding (fix 2):* the walk clips carry no root motion (root speed 0.00 m/s for every character), so the old pace-matching did nothing. `CourtroomWalkPace` now measures the pace from the stance foot's travel and logs it. Logged (m/s, clip 2.33 s): court officer 0.84, defence counsel 0.83, prosecution counsel 0.82, witness 0.73, accused 0.59, judge 0.81. Agents move at 1.5 m/s, so the animator speed cap went from 1.4 to 2.2 (counsel play at about 1.8, the accused at about 2.2 and still 0.1 m/s fast). The judge's entrance (3.45 m in 4.2 s = 0.82 m/s) now plays the walk at that pace through `JudgeAnimationBinding.SetWalkPace`.
+- *Opening camera (fix 4):* the opening's lines now cut to the speaker (`SnapFocus`, as the hearing director does) instead of gliding through the bench when the accused pleads.
 
-**Tests:** EditMode 77/77. PlayMode 48/49; the one failure is `LocalTtsContractDownloadsAndDecodesAnAudioClip` (request timeout: the scripted service has no voice model), not related to this change; to be rerun with a voice-capable backend.
+**Tests:** EditMode 77/77. PlayMode 48/49: `LocalTtsContractDownloadsAndDecodesAnAudioClip` timed out because the scripted service has no voice model (it passed before with one); not related to this change, not rerun.
 
-**Not done or not checked:** the judge-speaking clip (defence) and the one with the prosecution or witness; the counsel-submitting and witness-called clips before and after; a close walking clip of counsel; the 20-second frame count. All need the phone. The APK is built (unity/Builds, not committed). The 4-minute Kaggle-then-scripted step has not been run for this round yet.
+**Proof** (phone: Samsung A07, 1600x720 at 12 Mbps, about 10 s each, cut from one continuous recording. The `after` clips were then compressed with the owner's ffmpeg line (1600x720 kept, about 1 MB each); the `before` clips were already on origin as raw stream-copy cuts (10 to 26 MB each) and are left as they are. All in `phase-2b/round-2/`). `before` is Bilal's unmodified `main` (8acd8d0e), `after` is this branch; both from fresh data in the same scripted hearing. The live Kaggle backend was tried first and stayed queued, so the hearing is the scripted demonstration.
+- `judge-walks-in.mp4`, `judge-speaking.mp4` (he speaks to the defence, the plea follows and the camera cuts), `witness-called.mp4` (the prosecution counsel submits, the judge answers him, the witness is called).
+- Frame count, A07, 20 s after 45 s in: **326 frames = 16.3 fps** (round 1: 16.4; unmodified Bilal main: 14.1; hearing states are not identical).
+
+**Phone connection (D-431 rule):** removed `ADB_MDNS_AUTO_CONNECT=0` from my scripts (it was not set in the shell profile or the user environment), restarted the adb server once, fixed the port at 5555, kept the screen on while charging (`svc power stayon true`; to be put back to false when the whole job is done) and ran a 30-second keep-alive script. Test: `adb disconnect` at 01:30:09, the script had the phone back at 01:30:39 with no code. Later the laptop joined another Wi-Fi and the phone was unreachable for a while; it reconnected by itself once the hotspot came back.
+
+**Not done or not checked:**
+- The "counsel submitting" clip is the prosecution counsel's submission inside `witness-called.mp4`; the defence counsel's "Exhibits" move opens a menu and no separate submission clip was made.
+- No close clip of counsel walking with the feet visible, and no desktop 1920x1080 stills: the move cards of Bilal's UI cannot be pressed from the editor bridge and I did not build a desktop player. The foot fix is therefore shown by the logged paces only, not checked frame by frame.
+- The judge's head turn is visible in `witness-called.mp4` (towards the prosecutor); I did not record him listening to the witness, and the two clips are different camera views.
+- The PlayMode voice test (above) was not rerun with a voice-capable backend. The Kaggle kernel queued earlier still needs cancelling on kaggle.com.
+- Owner-only, unchanged: unvoiced opening lines (D-430).
 
 ## 2027-01-02 - Phase 2b, round 1 - character movement (ready for review)
 
