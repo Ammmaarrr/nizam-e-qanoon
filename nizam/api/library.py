@@ -23,6 +23,7 @@ from pydantic import BaseModel, computed_field
 
 from nizam.shared.reader_heading import ReaderHeading   # D-419: headings without print marks
 from nizam.api import collections
+from nizam.retrieval.aliases import term_words
 from nizam.storage.library_read import LibraryRead
 
 
@@ -427,8 +428,14 @@ def create_app(repository=None, judgments=None, search=None, documents=None):
                 kind: Literal['', 'constitution', 'act', 'ordinance', 'rules', 'regulation', 'order', 'sro', 'notification'] = '',
                 as_of: date | None = None, limit: int = Query(20, ge=1, le=40)):
         day = resolved(as_of)
-        items = repo.subject_search(q=q.strip(), jurisdiction=jurisdiction, kind=kind, as_of=day, limit=limit,
-                                    shelf=SHELF)
+        find = lambda words: repo.subject_search(q=words, jurisdiction=jurisdiction, kind=kind, as_of=day, limit=limit,  # noqa: E731
+                                                 shelf=SHELF)
+        # 'ppc 302', 'Order VII Rule 11 CPC': the unit itself. A term the headings do not print ('haq mehr') is looked up
+        # again under the statute's word for it (D-455)
+        typed = getattr(repo, 'unit_typed', lambda **_: None)(q=q.strip(), jurisdiction=jurisdiction, as_of=day)
+        items = [typed] if typed else find(q.strip())
+        if not items and (words := term_words(q)):
+            items = find(' OR '.join(words))
         return dict(query=q.strip(), items=items, as_of=day)
 
     @app.get('/v1/law/instruments/{instrument_id}', response_model=InstrumentResult)

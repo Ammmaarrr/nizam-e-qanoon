@@ -93,6 +93,7 @@ class Citation:
     # when a title was printed but names no law: 'kind:ordinance' ('of the Ordinance') or 'other' ('of the Hisba
     # Bill'); None when no title was printed. The linker inherits a law only for a bare citation or a matching kind.
     named: str | None = None
+    order: str | None = None        # 'ORDER VII' when the citation is a Rule of the Civil Procedure Code (D-455)
 
 
 def _norm_title(t: str) -> str:

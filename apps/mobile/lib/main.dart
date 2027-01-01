@@ -78,7 +78,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/simulation', pageBuilder: (context, state) => _stitched(state, const SimulationScreen())),
       GoRoute(path: '/nomosphere', redirect: (context, state) => '/simulation'),
       // precedent (D-184): the Judgments tab, a court's decisions, one judgment, and the decisions citing a law
-      GoRoute(path: '/judgments', pageBuilder: (context, state) => _stitched(state, const PrecedentScreen())),
+      GoRoute(path: '/judgments', pageBuilder: (context, state) => _stitched(state, PrecedentScreen(initial: state.uri.queryParameters['q'] ?? ''))),
       GoRoute(
         path: '/court/:code',
         pageBuilder: (context, state) => _stitched(state, CourtScreen(code: state.pathParameters['code']!)),

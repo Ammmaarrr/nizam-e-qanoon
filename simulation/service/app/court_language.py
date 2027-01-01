@@ -411,6 +411,17 @@ STYLES = {"mixed": "the everyday mix of a Lahore courtroom: Urdu sentences with 
           "ur": "court Urdu throughout: aitraaz, gawah, bayan, shahadat, istighasa, safai, jirah, janab-e-wala; an English word only where Urdu has none"}
 
 
+# D-455: words of law a translator gives their everyday sense: a judgment said "the identification is unsafe" as "pehchaan
+# khatarnak hai" (dangerous). Sent only with a line that uses them, so every other line is asked for as before
+COURT_TERMS = ((r"\bunsafe\b", "unsafe (of an identification or a conviction)", "mehfooz nahi"), (r"\bidentification\b", "identification", "shanakht"),
+               (r"\bbenefit\s+of\s+(?:the\s+)?doubt\b", "benefit of the doubt", "shak ka faida"), (r"\baccused\b", "the accused", "mulzim"),
+               (r"\bacquit", "acquit, acquittal", "bari karna, bariyat"), (r"\brecovery\b", "recovery (of a weapon)", "baramadgi"))
+
+
+def court_terms(texts: list[str]) -> dict[str, str]:
+    return {name: urdu for pattern, name, urdu in COURT_TERMS if any(re.search(pattern, text, re.I) for text in texts)}
+
+
 async def say_in_court(client, system: str, lines: list[tuple[str, str]], language: str, tongue: CourtLanguage, monitor, session_id: str) -> dict[str, str]:
     """Lines a model or the engine wrote during the hearing, in the court's language, by the model, each checked: {key: marked
     line}. A line that fails a check, or a model that is down, leaves the English to stand."""
@@ -422,6 +433,9 @@ async def say_in_court(client, system: str, lines: list[tuple[str, str]], langua
     payload = {"task": "say_in_court", "style": STYLES[language], "lines": [{"n": number, "speaker": SPEAKERS.get(part, "counsel"), "text": text} for number, (part, text) in enumerate(lines, 1)],
                "generation": {**RENDER_GENERATION, "num_predict": min(3000, 200 + 2 * sum(len(text) for _, text in lines))},
                "mandatory_action": f"Return sentences: exactly {len(lines)} items, one for each numbered line, in the same order."}
+    if terms := court_terms([text for _, text in lines]):
+        payload["court_terms"] = terms
+        payload["mandatory_action"] += " Use court_terms for those words of law."
     try:
         result = await client.generate(system, payload, EnglishRendering)
         found = EnglishRendering.model_validate(result.data).sentences
@@ -459,4 +473,6 @@ def said_fault(english: str, said: str, tongue: CourtLanguage) -> str:
         return "not Urdu"
     if english.rstrip().endswith("?") != plain.rstrip().endswith("?"):
         return "a question changed"
+    if re.search(r"\bunsafe\b", english, re.I) and re.search(r"\bkh?atar?nak\b", plain, re.I):
+        return "unsafe said as dangerous"
     return ""

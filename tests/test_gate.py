@@ -293,3 +293,17 @@ def test_the_shipped_calibration_is_well_formed():
         assert len(m["coef"]) == len(m["mean"]) == len(m["scale"]) == len(m["features"])
         assert 0 < m["tau"] < 1 and m["target_precision"] in (0.95, 0.90)
         assert (name == "unreranked") == ("reranker" not in m)
+
+
+def test_one_unit_past_the_bundle_is_admitted_for_a_lay_term_and_never_makes_the_gate_pass():
+    # D-455: its late line is the statute's words for what was asked; it is not among the features
+    plain = G.gate(result(strong()), cal=CAL, territory_check=False)
+    r = result(strong() + [cand(i, -5.0) for i in range(len(strong()) + 1, 22)])
+    r.trace["rerank"] = {**(r.trace.get("rerank") or {}), "late_lines": {"u12": "x", "u13": "y", "u3": "z"}}
+    out = G.gate(r, cal=CAL, territory_check=False)
+    assert [i.unit_id for i in out.items] == [f"u{i}" for i in range(1, 11)] + ["u12"]
+    assert out.gate["late_unit"]["unit_id"] == "u12"
+    assert out.gate["features"] == plain.gate["features"] and out.confidence == plain.confidence
+    weak = result([cand(i, -3.0 - i) for i in range(1, 15)])
+    weak.trace["rerank"] = {"late_lines": {"u12": "x"}}
+    assert isinstance(G.gate(weak, cal=CAL, territory_check=False), G.Abstention)

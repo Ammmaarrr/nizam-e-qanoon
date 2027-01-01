@@ -1172,6 +1172,58 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-456 · 2027-01-02 · The writer drafts ahead by default
+Area: serving (D-452) · Status: standing; supersedes D-452's "off by default"
+- **Decision:** a writer session drafts unless `NQ_WRITER_DRAFT=0`. A file that fails its check still serves the older server, as before.
+- **Timed live, 1-2 Jan,** the same 14 questions one at a time, both sessions on two T4s (median, seconds):
+
+| | Normal | Drafting |
+|---|---|---|
+| Reading the sections (11) | 24.2 | 26.6 |
+| Drafting the claims (11) | 24.3 | 13.9 |
+| Writing the reply (8) | 22.3 | 13.4 |
+| Whole answer, answered by both (8) | 104.3 | 75.3 |
+
+- **Not all of the 29 s is drafting's.** About 10 s is the judge's remembered labels, on second asking (D-391); about 19 s is the writing.
+- **Answers:** 8 questions were answered by both. Bail cancellation went from incomplete to answered, and the cheque question from answered to
+  refused (a misquote). One run each, with other fixes of D-455 between them, so neither is laid to drafting; golden dev had them level (250, 249).
+- **The courtroom on it:** three short hearings at once, one for each part and language, 17 to 19 calls each, none refused, each to its judgment;
+  a typed question took 5 to 16 s.
+- Where: launch_live_qwen4.py (`drafting`), tests/test_writer_adapter_ship.py; docs/SPEED-PARALLEL-AND-RERANKER.md §18.
+
+### D-455 · 2027-01-02 · The product tested as an ordinary reader and as a lawyer: what was found and fixed
+Area: retrieval, generation, storage, serving, client, corpus (D-110, D-136, D-189, D-395, D-420, D-423, D-424) · Status: standing
+- **How:** 14 live questions (8 as a citizen, 6 as a lawyer), the library, both searches and the documents, on two GPU sessions.
+- **Laws are found by the names people type** ("crpc", "ppc 302", "haq mehr", "Order VII Rule 11 CPC"), and an Order and Rule is a
+  citation everywhere: `storage/law_names.py`. "Order VI Rule 17 CPC" had found no provision; it is now first. A Rule is
+  cited "Order VII, Rule 11", from records (`storage/unit_citation.py`). A case named by its citation is found without a model.
+- **"The police refuse to register my FIR" now finds its remedy**, CrPC s.22-A(6), the Justice of the Peace, which says "non-registration
+  of a criminal case" on the sixteenth line of a long section; the reranker reads 800 characters. Three parts, all only for a question
+  that uses a listed lay term: the statute's words join the query; the line that holds them is shown to the reranker too; and
+  after the gate has passed on its ten units, one further unit within twenty that has such a line is admitted. The gate never counts it
+  (INV-2), and the record names it (INV-3). Not among the 50 before; 13th now, and the live answer leads with it. None of the 305 golden-dev questions uses these terms, so none can move.
+- **Two prints of one section are one law to the judgment check.** A judgment linked to the federal print of PPC s.489-F was refused beside
+  an answer citing the Punjab print (`t1._copies`, t1/11).
+- **The reply** (reply_check/14): a law of the last five years whose start waits for a notice we do not hold says so (Punjab Labour Code
+  2026); a scope line is quoted only where it leaves someone out; the question back asks a fact, never what the law is ("is it
+  cognizable?"); a proviso that explains itself is shown without the line before it.
+- **Soft hyphens** in 128 laws are printed hyphens and are shown as such. The reranker still reads the text as stored, because the gate is
+  calibrated on it.
+- **Documents** no longer print the source site's stamp or its hints ("(e.g., ...)") in a finished paper.
+- **The app** offers a declined question to the judgment search, already typed. The search drops sections whose whole text is "Repealed".
+- **Corpus:** the Police Act 1861 was served as current in every province; it is now recorded repealed in Punjab, KP and Balochistan (Police
+  Order 2002 Art. 185) and Sindh (2019), and the Order in Balochistan (2011). Islamabad keeps the Act: the Order's start there is not
+  shown. Two law names lost their apostrophes and have them back. Criterion A17 assumed a federal repealer can only be territorial for
+  Islamabad; a reviewed reading of a repealer that leaves Islamabad out is now allowed, a tool's is not. Audit 59 of 59.
+- **The courtroom's Urdu** keeps words of law: "the identification is unsafe" was translated as "khatarnak" (dangerous); the court's own
+  terms go with the lines that use them, and that word is refused.
+- **No check moved on stored replies:** golden dev regrades at 249 and 250 of 268 and 78 of 82 with judgments, as before.
+- **A failed quotation is kept in the record**, so a misprint the writer corrected can be told from invented law.
+- Where: the files above; nizam/retrieval/aliases.py, rerank.py, gate.py, query.py, lexical.py, precedent.py; nizam/storage/unit_search.py,
+  evidence_read.py, library_read.py, judgment_read.py; nizam/generation/t0.py, t1.py, reply.py; nizam/domain/documents/rendering.py;
+  tools/evidence/police-laws-territorial-repeals-2027-01-01.sql, display-titles-apostrophe-2027-01-02.sql; simulation/service/app/court_language.py; tests/test_law_names.py,
+  test_d455_*.py, test_document_stamp.py, test_gate.py, test_generation_applies.py.
+
 ### D-454 · 2027-01-01 · The courtroom answers in seconds: the player is heard at once, the court works in parallel, the voices on a GPU
 Area: Nomosphere (D-412, D-431, D-434, D-435) · Status: standing (owner, 1 Jan: fix the weak spots a played hearing showed)
 - **Found by playing a hearing to its judgment as the defence:** a typed question took 35 to 44 s to be answered; the court said
@@ -1215,7 +1267,7 @@ Area: generation, checks (D-395, D-306) · Status: standing (owner: yes, 31 Dec)
   evals/results/judgment-drop-d453-2026-12-31.json.
 
 ### D-452 · 2026-12-31 · A writer that drafts ahead is built and checked, and stays off until timed live
-Area: serving, generation (D-333, D-388, D-394, D-449) · Status: standing; off by default
+Area: serving, generation (D-333, D-388, D-394, D-449) · Status: standing; its default superseded by D-456
 - **Decision:** `NQ_WRITER_DRAFT=1` at launch starts the writer on llama.cpp b13852 with a DFlash2 draft model (Q8_0, Apache 2.0), which guesses
   up to 7 tokens that the writer then checks. Every file is pinned by sha256; if one fails, the session starts today's server and its log
   says why. Without the setting nothing changes.
@@ -14657,4 +14709,13 @@ These were found and deliberately left open. Each will become an entry when it i
 - **A cut-off statement about the law (D-453).** Today it refuses the whole reply, as docs/05 §T0 has it. Two live
   replies on 31 Dec ("bail before arrest") were lost to one `conflict` claim cut at 400 characters. To decide: withhold
   such a claim and tell the reader, except where it is the short answer or states a condition or conflict the kept
-  claims rest on; or ask the writer for that one claim again, shorter; or keep refusing.
+  claims rest on; or ask the writer for that one claim again, shorter; or keep refusing. *Seen since (D-455):* of 281 live answers in
+  the two weeks to 2 Jan, 29 were refused and 13 of those for one faulty statement of law: 3 cut off, 10 misquoted.
+- **Footnotes read as sections, about 30 in 18 core laws (D-455).** CrPC s.497(5), cancellation of bail, is held and cited as "CrPC s. 3", because
+  a footnote numbered 3 opened a section and took the end of s.497 (document 4501). The same pattern stands in the CPC, QSO, Contract,
+  Specific Relief, Transfer of Property, Succession, Trusts, Companies, ITO, FIA Acts and the Constitution (74 > 43). The repair is
+  D-110's: read each page, prototype, replay, then relink, re-chunk, re-embed and rebuild the golden sets. Best done as one batch.
+- **Roman Urdu questions are declined more often than the same question in English (D-455).** An inheritance question scored 0.61 in Roman
+  Urdu and 0.87 in English, against 0.66. ADR-4 rules out translating a question before it is searched. To decide: search the English
+  reading beside the original, each through its own gate as a part is (D-376), or keep ADR-4 and teach the retriever.
+- **Papers people ask for that the document factory lacks (D-455):** a tenancy agreement, a vakalatnama, a bail application.

@@ -671,5 +671,7 @@ So drafting changes labels no more than reading again does, and no input had one
 runs. It also saves the judge nothing: 832 and 858 s for the 203 against 845 and 846, because its replies are short and reading is slower. **The gain is in
 long writing with few requests at once; whole live answers, the courtroom and the reader's rewrite (D-423) are not yet timed or checked.**
 
-`NQ_WRITER_DRAFT=1` at launch asks for it (`launch_live_qwen4.py`); off unless asked. Tools: `tools/kaggle/writer_draft_bench.py`,
+**Timed live, 1-2 January (D-456), 14 questions one at a time:** drafting the claims 24.3 → 13.9 s, writing the reply 22.3 → 13.4 s,
+reading 24.2 → 26.6 s; whole answers 104 → 75 s (medians), of which about 10 s is the judge's remembered labels. Three hearings played to
+their judgments on it. It is now the default; `NQ_WRITER_DRAFT=0` at launch turns it off (`launch_live_qwen4.py`). Tools: `tools/kaggle/writer_draft_bench.py`,
 `evals/writer_draft_grade.py`.

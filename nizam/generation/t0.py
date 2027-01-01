@@ -338,7 +338,10 @@ def support_errors(draft: dict, packet: EvidencePacket) -> list[str]:
                             and not _whole_item(q, it.text):
                         errs.append(f"{c['claim_id']}: a quote of fewer than {MIN_QUOTE_WORDS} words")
                     elif locate(q, it.text) is None:
-                        errs.append(f"{c['claim_id']}: the quoted words are not in {s['handle']}")   # invented law
+                        # invented law, or a misprint the writer corrected ("How ever" -> "Whoever"): the record keeps
+                        # the words, so which of the two it was can be told afterwards (D-455)
+                        errs.append(f"{c['claim_id']}: the quoted words are not in {s['handle']}"
+                                    f" ({' '.join(q.split())[:160]!r})")
                     else:
                         quoted = True
                         if s.get("span") is not None and (s["span"]["start"], s["span"]["end"]) != locate(q, it.text):

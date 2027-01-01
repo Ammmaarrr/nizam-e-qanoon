@@ -51,7 +51,7 @@ from nizam.shared.printed_list import clean, lists_in
 REPLY_VERSION = "nizam.reply/1"
 REPLY_POLICY_VERSION = "nizam.reply_policy/7"
 REPLY_SCHEMA_VERSION = "nizam.reply_schema/6"
-REPLY_CHECK_VERSION = "nizam.reply_check/13"
+REPLY_CHECK_VERSION = "nizam.reply_check/14"
 REPLY_MAX_TOKENS = 1700
 MAX_SENTENCE_CHARS = 400            # a claim's own limit (contracts.MAX_CLAIM_CHARS); 320 until D-445
 MAX_OPTION_CHARS = 80
@@ -197,6 +197,12 @@ _POINTS_BACK = re.compile(r"\bthe\s+same\b(?=\s*(?:[.,;:\u2014]|provisions?\b|ru
                           r"^\W{0,4}Provided\s+(?:also\s+|further\s+|always\s+)?that\s+(?:he|she|it|they)\s+(?:shall|may)\b", re.I)
 
 
+# D-455: "Provided that where the complaint does not fall within its competence, the Commission shall forward the same": the
+# thing it points to is in its own opening clause, so the line before it ("(iv) non-registration of ...") is not wanted
+_POINTS_WITHIN = re.compile(r"^\W{0,4}Provided\s+(?:also\s+|further\s+|always\s+)?that\s+(?:where|if|when)\s+(?:the|a|an|any)\s+"
+                            r"\w+[^,]{10,},.*\bthe\s+same\b", re.I | re.S)
+
+
 def _limit_text(nodes: list, k: int) -> str | None:
     """node k as the reader sees it: a limit that opens a list ("... shall be released on bail\u2014") carries its list,
     or is not shown at all (cut there, it says something the law does not); amendment brackets and their numbers go"""
@@ -212,7 +218,7 @@ def _limit_text(nodes: list, k: int) -> str | None:
         text = " ".join([text] + items)
     # D-447: "Provided that he shall pay for the same" (CrPC s. 165(5): for a copy of the record) was told to a reader as
     # paying for the damage of the search. A proviso that points back is shown with the line it points to, or not at all
-    if _POINTS_BACK.search(text):
+    if _POINTS_BACK.search(text) and not _POINTS_WITHIN.search(text):
         if k == 0:
             return None
         text = f"{nodes[k - 1]} {text}"
@@ -313,8 +319,11 @@ def reach_of(answer, packet) -> tuple:
     for uid, under in div.items():
         governed = {h for h, u in cited if u in under}
         if uid in handle_of and governed:
-            out += [(handle_of[uid], re.sub(r"^[\W_]*(?:\w{1,4}\)\s*)?", "", WR.tidy(t)), governed)
-                    for _kind, t in LF.division_lines(packet.item(handle_of[uid]).text)]
+            it = packet.item(handle_of[uid])
+            # the unit's own number and heading are not its words ('130. Application of Chapter 3 If no ...', D-455)
+            head = re.compile(r"^\W*(?:\d{1,4}[\w-]*\.\s*)?" + re.escape(" ".join((it.heading or "").split())) + r"\s*", re.I)
+            out += [(handle_of[uid], re.sub(r"^[\W_]*(?:\w{1,4}\)\s*)?", "", head.sub("", WR.tidy(t), count=1)), governed)
+                    for _kind, t in LF.division_lines(it.text)]
     return tuple(out)
 
 
@@ -737,7 +746,7 @@ def _law_of(answer, handle: str) -> str | None:
     from nizam.generation.prompt import law_name
     c = answer.citations.get(handle)
     label = getattr(c, "label", None) or ""
-    title = re.split(r",\s*(?:s|ss|art|arts|r|rr|reg|O|para|sch|Sch)\.?\s", label)[0]
+    title = re.split(r",\s*(?:(?:s|ss|art|arts|r|rr|reg|O|para|sch|Sch)\.?\s|Order\s+[IVXL]+\b)", label)[0]
     return law_name(title) if title else None
 
 
@@ -1073,11 +1082,20 @@ def _asks_known_place(q: str, territory: str | None) -> bool:
     return bool(territory) and bool(_PLACE_QUESTION.search(q or ""))
 
 
+# D-455: "Does the theft involve a cognizable offence?" is a question of law: the reader asked it, and cannot answer it
+_ASKS_LAW = re.compile(r"\b(?:non-?\s?)?(?:cognizable|bailable|compoundable)\b|\bwithin\s+the\s+meaning\b|\bas\s+defined\b|"
+                       r"\bsub-?section\b|\bunder\s+(?:section|article)\b|\befficacious\b|\bmaintainable\b", re.I)
+
+
+def _asks_law(q: str) -> bool:
+    return bool(_ASKS_LAW.search(q or ""))
+
+
 def _facts(answer, packet) -> list:
     """the questions worth asking back: one that turns only on a law the answer does not use ("Is the property a
     hotel?", from the Cantonments Act, in an answer from the Sindh Ordinance) changes nothing the reader was told"""
     laws = {_law_id(packet.item(h)) for h in _cited(answer)}
-    return [f for f in answer.missing_facts
+    return [f for f in answer.missing_facts if not _asks_law(str(f[1]))
             if len(f) < 3 or not f[2] or any(_law_id(packet.item(h)) in laws for h in f[2])]
 
 
@@ -1186,6 +1204,28 @@ WHO_CAN = "The law says who can use this: \u201c{}\u201d."
 WHAT_IT_COVERS = "The law says what this rule covers: \u201c{}\u201d."            # D-447
 
 
+# a scope line stands beside the rule only where it leaves something out; 'this Part shall apply to employers and employees'
+# is shown with what the law applies to, below the answer (D-455)
+_LEAVES_OUT = re.compile(r"\b(?:shall\s+not|not\s+apply|does\s+not|nothing\s+in|only|except|other\s+than|save\s+as|unless)\b", re.I)
+NOT_STARTED = ("The {} starts on a date the Government sets by notice. No such notice is held here, so this answer does not "
+               "confirm that it has started.")
+
+
+def _with_start(rep: Reply, answer, packet) -> Reply:
+    """D-455: a recent law that starts only when the Government notifies a date, and whose notice is not held, is said to be
+    so at the end of the short answer: a reader must not act on a law that may not have begun"""
+    said, out = set(), []
+    for x in (*rep.short, *(x for _h, xs in rep.sections for x in xs), *rep.next_steps):
+        for h in x.citations:
+            it = packet.item(h)
+            facts = dict(it.facts or ()) if it is not None and it.kind == "provision" else {}
+            if facts.get("starts_by") == "notice" and _law_id(it) not in said:
+                said.add(_law_id(it))
+                name = re.sub(r"^the\s+", "", _law_of(answer, h) or it.label.rsplit(",", 1)[0], flags=re.I)
+                out.append(Line(NOT_STARTED.format(name), (), (h,), "law"))
+    return replace(rep, short=rep.short + tuple(out)) if out else rep
+
+
 def in_a_list(line: Line, lists: tuple) -> bool:
     """a line in the law's words that a shown list of the same unit already prints, word for word"""
     def words(t: str) -> str:
@@ -1201,6 +1241,8 @@ def _with_reach(rep: Reply, answer, packet) -> Reply:
     a Muslim family would already have been told that a daughter's share is equal"""
     from dataclasses import replace
     for h, text, governed in reach_of(answer, packet):
+        if not _LEAVES_OUT.search(text):
+            continue
         line = Line(WHAT_IT_COVERS.format(text.rstrip(". ")), (), (h,), "law")
 
         def put(xs: tuple) -> tuple[tuple, bool]:
@@ -1247,7 +1289,7 @@ def whole(rep: Reply, answer, packet) -> Reply:
     short = put(rep.short)
     rep = replace(rep, short=short, sections=tuple((h, put(xs)) for h, xs in rep.sections),
                   next_steps=put(rep.next_steps), changes_if=put(rep.changes_if))
-    rep = _with_reach(rep, answer, packet)
+    rep = _with_start(_with_reach(rep, answer, packet), answer, packet)
     listed = {" ".join(i[2].split()) for x in rep.lists for i in x.items}
     # D-432: a proviso that opens a list is shown once, as the whole list, not a second time as a condition
     rep = replace(rep, limits=tuple(x for x in rep.limits if not in_a_list(x, rep.lists)))
@@ -1269,6 +1311,15 @@ def whole(rep: Reply, answer, packet) -> Reply:
 _ID_TAIL = re.compile(r"\s*[\[(]\s*[CL]\d{1,2}(?:\s*[,;]\s*[CL]\d{1,2})*\s*[\])]\s*(?=[.;]?\s*$)")
 
 
+# "If your brother is female": the writer put the asker's relative into a rule for the other sex (D-455)
+_KIN_SEX = re.compile(r"\b(?:your|the)\s+(?:(?:brother|father|son|husband|uncle|nephew)(?=\s+is\s+(?:a\s+)?(?:female|woman|girl)\b)|"
+                      r"(?:sister|mother|daughter|wife|aunt|niece)(?=\s+is\s+(?:a\s+)?(?:male|man|boy)\b))", re.I)
+
+
+def _own_sex(text: str) -> str:
+    return _KIN_SEX.sub(lambda m: "The person" if m.group(0)[0].isupper() else "the person", text)
+
+
 def _read(text: str, ids: set, facts: set) -> dict:
     obj = t0.parse(text)
     need = {"answer_type", "short_answer", "sections", "next_steps", "changes_if", "question_back"}
@@ -1286,7 +1337,7 @@ def _read(text: str, ids: set, facts: set) -> dict:
             bad = [i for i in p["claims"] if i not in ids]
             if bad:
                 raise t0.T0Error("SCHEMA_INVALID", f"{where} cites unknown ids {bad}")
-            out.append((_ID_TAIL.sub("", p["text"]).strip()[:MAX_SENTENCE_CHARS], tuple(dict.fromkeys(p["claims"]))))
+            out.append((_own_sex(_ID_TAIL.sub("", p["text"]).strip())[:MAX_SENTENCE_CHARS], tuple(dict.fromkeys(p["claims"]))))
         return out
     if obj["answer_type"] not in ANSWER_TYPES:
         raise t0.T0Error("SCHEMA_INVALID", "answer_type")
@@ -1296,7 +1347,7 @@ def _read(text: str, ids: set, facts: set) -> dict:
     for s in obj["sections"]:
         if not isinstance(s, dict) or set(s) != {"heading", "points"} or not isinstance(s["heading"], str):
             raise t0.T0Error("SCHEMA_INVALID", "a section is not {heading, points}")
-        secs.append((s["heading"].strip()[:90], points(s["points"], "sections")))
+        secs.append((_own_sex(s["heading"].strip())[:90], points(s["points"], "sections")))
     qb = obj["question_back"]
     if qb is not None:
         if not isinstance(qb, dict) or set(qb) != {"fact", "text", "options"} or qb["fact"] not in facts:
@@ -1509,6 +1560,7 @@ def judged(answer, packet, limits: tuple, got: dict, completion=None, sha=None, 
             q = dict(q, options=[])
         why = t0.forbidden(q["text"]) or (t0.cut_question(q["text"]) and "cut at its limit") or (_SYSTEM_WORDS.search(q["text"]) and "system words") or \
             (_asks_known_place(q["text"], packet.territory) and "asks the place the scope already gives") or \
+            (_asks_law(q["text"]) and "asks what the law is, not a fact") or \
             next((t0.forbidden(o) for o in q.get("options") or [] if t0.forbidden(o)), None)
         verdicts.append(("question_back", "reject" if why else "pass", why or None))
         if why:                                         # its question refused: the answer's own instead

@@ -189,6 +189,24 @@ void main() {
     expect(rephrased, 1);
   });
 
+  testWidgets('D-455: a decline in the chat offers the question to the judgment search; elsewhere, and out of scope, it does not',
+      (t) async {
+    Widget body(String code, {String? question, String? route}) => MaterialApp(
+        home: Scaffold(
+            body: SingleChildScrollView(
+                child: AnswerBody({
+          'outcome': 'abstained', 'code': code, 'reason': 'r', 'suggestions': [], 'nearest': [], 'route': route,
+        }, question: question))));
+    await t.pumpWidget(body('INSUFFICIENT_EVIDENCE', question: 'identification parade held late'));
+    expect(find.text('Look for judgments on this'), findsOneWidget);
+    await t.pumpWidget(body('INSUFFICIENT_EVIDENCE'));                    // the search page lists judgments already
+    expect(find.text('Look for judgments on this'), findsNothing);
+    await t.pumpWidget(body('OUT_OF_SCOPE', question: 'the law of France'));
+    expect(find.text('Look for judgments on this'), findsNothing);
+    await t.pumpWidget(body('INSUFFICIENT_EVIDENCE', question: 'q', route: 'precedent'));   // it has just searched them
+    expect(find.text('Look for judgments on this'), findsNothing);
+  });
+
   test('D-386: what was searched, for every scope; a snippet is cut at a word', () {
     expect(searchedLine({'as_of': '2026-12-16', 'territory': null, 'laws': 10809}),
         'Searched 10,809 laws: federal law and the law of every province and territory, as in force on 16 Dec 2026.');

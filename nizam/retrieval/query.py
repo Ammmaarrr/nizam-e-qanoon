@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 
 from nizam.retrieval import aliases as _aliases
 from nizam.storage import citations as _cit
+from nizam.storage.law_names import rule_citations
 from nizam.retrieval import places as _places
 
 FRAME = frozenset("""i me my mine we us our you your he him his she her they them their it its this that these those
@@ -102,5 +103,5 @@ def parse(text: str) -> QuerySpec:
         lexical = " ".join(w for w in lexical.split() if not _aliases.roman_frame(w.strip("?,.!;:'\""))) or lexical
     if g:
         lexical = " ".join(g) if script == "arabic" else f"{lexical} {' '.join(g)}"
-    return QuerySpec(text=t, lexical=lexical, citations=_cit.find(t), territory=_places.territory_of(t),
+    return QuerySpec(text=t, lexical=lexical, citations=_cit.find(t) + rule_citations(t), territory=_places.territory_of(t),
                      places=found, script=script, sentence=sentence, gloss=g, sub_questions=sub_questions(t))

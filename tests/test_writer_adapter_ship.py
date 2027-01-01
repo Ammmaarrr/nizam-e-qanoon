@@ -108,8 +108,8 @@ def _draft_check(launcher, monkeypatch, tmp_path, *, asked="1", content=b"the bu
     return space["draft_server"](), ran, space["draft_model"]
 
 
-def test_the_writer_drafts_only_when_asked_and_when_every_file_checks_out(launcher, monkeypatch, tmp_path):
-    """D-452: anything else serves as before, and the log says why"""
+def test_the_writer_drafts_unless_told_not_to_and_when_every_file_checks_out(launcher, monkeypatch, tmp_path):
+    """D-452, D-456 (on by default): anything else serves as before, and the log says why"""
     def gone(*a, **k):
         raise OSError("no such revision")
 
@@ -117,7 +117,8 @@ def test_the_writer_drafts_only_when_asked_and_when_every_file_checks_out(launch
         return _draft_check(launcher, monkeypatch, tmp_path, **k)
     why, ran, model = check()
     assert why == "" and model.endswith(launcher.DRAFT_FILE) and f"/{launcher.DRAFT_TAG}/a.tar.gz" in ran[0]
-    assert check(asked="")[0] == "not asked for" and check(asked="")[1] == []
+    assert check(asked="")[0] == ""
+    assert check(asked="0")[0] == "not asked for" and check(asked="0")[1] == []
     assert check(content=b"another")[0].startswith("another sha256")
     assert check(devices="CUDA0: T4")[0].startswith("it does not find both cards")
     assert check(hub=gone)[0].startswith("not fetched")

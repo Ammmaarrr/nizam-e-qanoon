@@ -62,11 +62,14 @@ class AnswerBody extends StatelessWidget {
   final void Function(String question, [String? tapped])? onAnswerFact;
   /// D-386: after a decline, the reader's question goes back into the box to be asked in other words
   final void Function()? onRephrase;
+  /// D-455: the question asked. A decline with no section close enough offers it to the judgment search, already typed: many
+  /// of a lawyer's questions (an identification parade held late) are answered by the courts and by no section
+  final String? question;
   /// D-432: whose view this is: the order and the names of the parts, the record panel, the revision list. Never what is
   /// shown: every part the reply carries appears in every mode
   final ReadingMode mode;
   const AnswerBody(this.answer,
-      {super.key, this.onPickTerritory, this.onAnswerFact, this.onRephrase, this.mode = ReadingMode.everyday});
+      {super.key, this.onPickTerritory, this.onAnswerFact, this.onRephrase, this.question, this.mode = ReadingMode.everyday});
 
   @override
   Widget build(BuildContext context) =>
@@ -87,8 +90,12 @@ class AnswerBody extends StatelessWidget {
           // D-359 (B3): the precedent route found no judgment it could rely on; what it found nearest is listed apart,
           // as research leads, never as authority
           if (a['route'] == 'precedent' && a['precedent'] is Map) ..._leads(context, a['precedent'] as Map),
-          if (a['refer_to'] == 'precedent')
-            TextButton(onPressed: () => context.push('/judgments'), child: const Text('Search the judgments instead')),
+          if (a['refer_to'] == 'precedent' || (question != null && a['code'] == 'INSUFFICIENT_EVIDENCE' && a['route'] != 'precedent'))
+            TextButton.icon(
+                onPressed: () => context.push(
+                    Uri(path: '/judgments', queryParameters: question == null ? null : {'q': question!}).toString()),
+                icon: const Icon(Icons.gavel_outlined, size: 18),
+                label: const Text('Look for judgments on this')),
           // D-386 (docs/13 §5): what was searched, so a decline reads as information rather than absence of law
           if (a['searched'] is Map) ...[
             const SizedBox(height: 8),

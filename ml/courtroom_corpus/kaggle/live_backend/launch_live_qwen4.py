@@ -86,7 +86,7 @@ def kept_sha() -> str:
 # D-452: the writer drafts several words ahead with a small second model and keeps the ones it would have written itself
 # (llama.cpp's speculative decoding): about 65% faster writing on two T4s, 250 of 268 golden-dev answers verified against
 # 249. It needs a newer llama.cpp than LLAMA_CPP, so the release's own ready-made CUDA build is fetched, each file checked by
-# sha256. NQ_WRITER_DRAFT=1 asks for it; anything that does not check out serves as before, and the log says why.
+# sha256. On by default since D-456 (NQ_WRITER_DRAFT=0 turns it off); anything that does not check out serves as before, and the log says why.
 DRAFT_TAG = "b13852"
 DRAFT_BUILD = {f"llama-{DRAFT_TAG}-bin-ubuntu-cuda-12.8-x64.tar.gz": "5d131e9ef4618f0e8334c305fc9ea32943e5b6d5959710a86186b27a1c148a90",
                f"cudart-llama-{DRAFT_TAG}-bin-ubuntu-cuda-12.8-x64.tar.gz": "3bf04dfe667a33d22ac579fb8292cb13f0b6c9064034b7c9bec57e720855e236"}
@@ -96,12 +96,14 @@ DRAFT_FLAGS = " -ngld 999 -devd CUDA1 --spec-type draft-dflash2 --spec-draft-n-m
 
 
 def drafting() -> bool:
-    """whether this session is asked to draft (NQ_WRITER_DRAFT=1); never beside a benchmark, which measures the pinned build"""
-    if os.environ.get("NQ_WRITER_DRAFT", "") != "1":
-        return False
+    """whether this session drafts: yes since it was timed live (D-456), unless NQ_WRITER_DRAFT=0; never beside a benchmark,
+    which measures the pinned build"""
+    asked = os.environ.get("NQ_WRITER_DRAFT", "")
     if BENCH_PROMPTS:
-        raise SystemExit("NQ_WRITER_DRAFT and NQ_BENCH_PROMPTS are not used together (D-452)")
-    return True
+        if asked == "1":
+            raise SystemExit("NQ_WRITER_DRAFT and NQ_BENCH_PROMPTS are not used together (D-452)")
+        return False
+    return asked != "0"
 
 
 JOB = r'''

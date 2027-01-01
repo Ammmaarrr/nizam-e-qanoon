@@ -438,11 +438,15 @@ class _SubjectCard extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
                 child: Row(
                   children: [
-                    SizedBox(
-                      width: 52,
-                      child: Text(
-                        printedLabel(u.kind, u.label),
-                        style: TextStyle(fontFamily: 'Spectral', fontSize: 16, color: scheme.secondary),
+                    // a Code's Rule is named with its Order ('ORDER VII, 11', D-455): it needs the width
+                    ConstrainedBox(
+                      constraints: BoxConstraints(minWidth: 52, maxWidth: u.kind == 'rule' ? 190 : 52),
+                      child: Padding(
+                        padding: EdgeInsets.only(right: u.kind == 'rule' ? 10 : 0),
+                        child: Text(
+                          printedLabel(u.kind, u.label),
+                          style: TextStyle(fontFamily: 'Spectral', fontSize: 16, color: scheme.secondary),
+                        ),
                       ),
                     ),
                     Expanded(child: Text(u.heading ?? '', style: const TextStyle(fontSize: 14, height: 1.35))),

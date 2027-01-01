@@ -85,6 +85,7 @@ void main() {
     expect(printedLabel('clause', 'a'), '(a)');
     expect(printedLabel('clause', '(xix)'), '(xix)');
     expect(printedLabel('section', '302'), '302.');
+    expect(printedLabel('rule', 'ORDER VII, 11'), 'Order VII, Rule 11');      // D-455
     expect(printedLabel('proviso', 'Provided'), 'Provided');
     expect(printedLabel('section', null), '');
   });

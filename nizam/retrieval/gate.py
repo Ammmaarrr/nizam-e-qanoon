@@ -101,7 +101,7 @@ class BundleItem:
 class GroundingContext:
     query: QuerySpec
     filters: Filters
-    items: tuple                     # BundleItem, served order, at most BUNDLE: what the gate judged (INV-3)
+    items: tuple                     # BundleItem, served order: the BUNDLE the gate judged, and at most one more (_late_item)
     confidence: float
     threshold: float
     gate: dict                       # mode, calibration version, features, p, tau, decision
@@ -138,6 +138,21 @@ def _abstain(code: str, gate: dict, trace: dict | None = None, variant: str | No
 def _items(cands) -> tuple:
     return tuple(BundleItem(c.unit_id, c.version_id, c.instrument_id, c.rank, c.rerank_score, c.score,
                               c.via_citation) for c in cands)
+
+
+LATE_WITHIN = 20             # how far down the reranked order the one further unit may stand
+
+
+def _late_item(r: LexicalResult, g: dict) -> tuple:
+    """D-455: after the gate has passed on its bundle, and never as a reason to pass, the best-ranked unit just past the
+    bundle whose own words, past the reranker's cut, are the statute's words for the lay term asked about: CrPC s.22-A(6)
+    ("non-registration of a criminal case") for "the police refuse to register my FIR". () for any other question"""
+    late = ((r.trace or {}).get("rerank") or {}).get("late_lines") or {}
+    extra = next((c for c in r.candidates[BUNDLE:LATE_WITHIN] if c.unit_id in late and c.rerank_score is not None), None)
+    if extra is None:
+        return ()
+    g["late_unit"] = {"unit_id": extra.unit_id, "rank": extra.rank, "rerank_score": extra.rerank_score}
+    return (extra,)
 
 
 # --- features (the rule's F1-F3; evals/gate_features.py computes them with this same function) ---------------------
@@ -301,7 +316,8 @@ def gate(r: LexicalResult, cal: dict | None = None, connect_fn=None, territory_c
     p, tau = probability(feats, m), float(m["tau"])
     g.update(p=round(p, 6), tau=tau)
     if p >= tau:
-        return GroundingContext(r.spec, r.filters, _items(r.candidates[:BUNDLE]), round(p, 6), tau,
+        bundle = tuple(r.candidates[:BUNDLE]) + _late_item(r, g)
+        return GroundingContext(r.spec, r.filters, _items(bundle), round(p, 6), tau,
                                 {**g, "decision": "pass"}, r.trace, r.degraded)
     exact = exact_citation(r)
     if exact:

@@ -809,6 +809,22 @@ def _law_key(s: str) -> str:
     return re.sub(r"[^a-z]+", " ", s).strip()
 
 
+def _copies(packet) -> dict:
+    """{unit id: its law and number}, one value for every print of the same unit: the corpus holds the federal and a
+    provincial print of many Acts ('Pakistan Penal Code, 1860, s. 489F' and '..., 489-F'), a judgment is linked to one of them
+    and the answer may cite the other. Until D-455 a judgment on s.489F was refused beside an answer on s.489-F"""
+    out = {}
+    for it in packet.items:
+        if it.kind != "provision" or not it.unit_id or not it.label:
+            continue
+        m = re.match(r"(?P<law>.*?\b(?:1[6-9]|20)\d\d)\s*,\s*"
+                     r"(?P<unit>Order\s+\w+(?:,\s*Rule\s+[\w-]+)?|(?:s\.|Art\.|r\.|reg\.|Section|Article)?\s*[\w-]+)", it.label)
+        if m:
+            unit = re.sub(r"^(?:s|art|r|reg|section|article)\.?\s+|[\s-]", "", m.group("unit").lower())
+            out[it.unit_id] = (_law_key(m.group("law")), re.search(r"\d{4}$", m.group("law")).group(0), unit)
+    return out
+
+
 def unknown_law_name(claim: str, known: set[str]) -> str | None:
     """D-316: a law the claim names that is not among the packet's laws (by title, ignoring year and 'The'), or None"""
     for m in _LAW_NAME.finditer(claim):
@@ -1012,6 +1028,7 @@ def apply(rendered: RenderedDraft, packet: EvidencePacket) -> RenderedDraft:
     # the units the surviving rule claims cite are known before any judgment claim is read
     order = sorted(range(len(claims)), key=lambda i: bool(claims[i].citations) and judged(claims[i]))
     ruled: set = set()
+    same = _copies(packet)                  # D-455: {unit: the law and number it is a print of}
     withheld: dict = {}                     # D-384: claims refused for a dropped condition, with the condition
     pointed: dict = {}                      # D-448: claims refused for a dropped "subject to sub-section (3)"
     # D-316: the laws the packet holds, by title (the prompt's LAWS list is built from these labels)
@@ -1034,7 +1051,7 @@ def apply(rendered: RenderedDraft, packet: EvidencePacket) -> RenderedDraft:
         # judgments for the question itself (ANSWER-COMPOSITION stage 7, applies (a): "or is a precedent-route answer")
         if not why and judged(c) and not summary and not precedent_route:
             reads = {u for it in items if it.kind == "judgment_paragraph" for u in it.reads}
-            if not reads & ruled:
+            if not reads & ruled and not {same.get(u, u) for u in reads} & {same.get(u, u) for u in ruled}:
                 why = "T1_APPLIES: the judgment reads no provision the answer's rule claims cite"
         if not why and judged(c) and not summary:
             other = other_premises(c.text, items, packet)

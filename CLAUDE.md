@@ -6,7 +6,7 @@ statutory corpus and judicial precedent of the federation and four provinces, an
 already listed the AJK and GB assemblies as P1 sources. Final Year Project, GIKI FCSE, four developers.
 
 **Where things stand (15 Dec 2026).** Each layer as built; the full history, with every figure, is in
-`docs/DECISION-LOG.md` (D-001 to D-454) and the live counts in `docs/DATABASE-STATE.md`.
+`docs/DECISION-LOG.md` (D-001 to D-456) and the live counts in `docs/DATABASE-STATE.md`.
 
 - **L1 corpus — done.** 10,809 laws released, none held (federal, the four provinces, ICT, AJK, GB), each served as at a
   date and in a territory through `operative_provision`; 64,273 judgments from 12 courts, case records, paragraphs,
@@ -116,7 +116,10 @@ already listed the AJK and GB assemblies as P1 sources. Final Year Project, GIKI
   An Urdu fine-tune of the speech model looks better and waits for a test on real voices (D-446).
 - **T4 speed (D-444, D-449–D-451):** the reranker reads its 50 sections in five runs, the shared opening once (10.1 s a call against 17.9 s; no
   golden-dev decision moved); a writer session starts from a kept llama-server in about 7 minutes, not 45. The writer's own settings gave no gain; a draft model does
-  (D-452: 69 tokens a second written against 41, golden dev 250 against 249), built and off until timed live (`NQ_WRITER_DRAFT=1`).
+  (D-452: 69 tokens a second written against 41, golden dev 250 against 249), on by default since it was timed live: whole answers 104 → 75 s, D-456; `NQ_WRITER_DRAFT=0` turns it off).
+- **Tested as a reader and as a lawyer, 2 Jan (D-455):** typed law names and "Order VII Rule 11 CPC" are found; a refused FIR finds CrPC s.22-A(6); a
+  declined question is offered to the judgment search; the Police Act 1861 is no longer current law in the provinces. Open: about 30
+  footnotes read as sections (CrPC s.497(5) is cited as "s. 3"), and Roman Urdu questions declined where English ones pass.
 
 ---
 

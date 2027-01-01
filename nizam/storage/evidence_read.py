@@ -19,6 +19,7 @@ by nizam.workers.links; operative status of whatever they point at is asked here
 """
 from __future__ import annotations
 
+import re
 from contextlib import contextmanager
 from dataclasses import dataclass, replace
 from datetime import date
@@ -81,6 +82,21 @@ class LawFacts:
     source_url: str | None
     document_id: int | None
     source_sha256: str | None = None
+    starts_by: str | None = None         # 'notice': a recent law that starts only on a notified date, none recorded (D-455)
+
+
+RECENT_LAW_YEARS = 5
+# the whole law's start left to a notice: 'It shall come into force on such date as the Government may, by notification in the
+# official Gazette, specify'. Not 'at once except the following regulations which shall ...', not 'on the date of its
+# publication', and not a law that names the date it starts without a notice ('if no such date is appointed within ...')
+_ON_NOTICE = re.compile(
+    r"\b(?:It|This\s+(?:Act|Code|Ordinance|Order)|These\s+(?:rules|regulations))\s+shall\s+come\s+into\s+force\s+(?:at\s+once\s+)?"
+    r"(?:on|from|with\s+effect\s+from)\s+such\s+dates?\b[^.]{0,220}\b(?:notif\w+|appoint(?:ed)?|specif(?:y|ied))\b(?![^.]{0,200}\bif\s+no\s+such\b)",
+    re.I)
+
+
+def starts_on_notice(text: str) -> bool:
+    return bool(_ON_NOTICE.search(" ".join((text or "").split())))
 
 
 @dataclass(frozen=True)
@@ -131,8 +147,9 @@ class EvidenceSession:
         if not ids:
             return {}
         self.cur.execute("""
-            SELECT o.version_id::text, o.heading, o.marginal_note,
-                   coalesce(nullif(o.text_en, ''), o.text_ur, '') AS body, o.text_language, o.first_page,
+            SELECT o.version_id::text, replace(o.heading, chr(173), '-') AS heading,
+                   replace(o.marginal_note, chr(173), '-') AS marginal_note,      -- a printed hyphen, stored invisibly (D-455)
+                   replace(coalesce(nullif(o.text_en, ''), o.text_ur, ''), chr(173), '-') AS body, o.text_language, o.first_page,
                    o.instrument_id::text, o.instrument_title, o.instrument_kind, o.instrument_number,
                    o.instrument_year, o.jurisdiction, o.instrument_status, o.currency, o.currency_reason,
                    o.enacted_on, o.commenced_on, o.text_known_from, o.text_known_from_basis,
@@ -175,6 +192,17 @@ class EvidenceSession:
             self.cur.execute("SELECT id::text, source_sha256 FROM instrument WHERE id = ANY(%s::uuid[])", (missing,))
             for iid, sha in self.cur.fetchall():
                 self._facts[iid] = replace(self._facts[iid], source_sha256=(sha or "").strip() or None)
+            # a recent law whose first sections leave its start to a notice, with no date recorded (D-455)
+            recent = [i for i in missing if self._facts[i].commenced_on is None and
+                      (self._facts[i].year or 0) >= self.filters.as_of.year - RECENT_LAW_YEARS]
+            if recent:
+                self.cur.execute("""SELECT p.instrument_id::text, string_agg(v.text_en, ' ' ORDER BY p.ordinal, p.path)
+                                      FROM provision p JOIN provision_version v ON v.provision_id = p.id AND upper_inf(v.validity)
+                                     WHERE p.instrument_id = ANY(%s::uuid[]) AND p.is_active AND p.ordinal <= 14
+                                     GROUP BY 1""", (recent,))
+                for iid, text in self.cur.fetchall():
+                    if starts_on_notice(text):
+                        self._facts[iid] = replace(self._facts[iid], starts_by="notice")
         return {i: self._facts[i] for i in ids}
 
     # --- whole units and subtrees -----------------------------------------------------------------------------
@@ -202,8 +230,9 @@ class EvidenceSession:
             nodes.setdefault(uid, []).append(node)
         if not nodes:
             return {}
-        self.cur.execute("""SELECT id::text, instrument_id::text, path::text, kind::text, label, heading,
-                                   marginal_note, ordinal FROM provision WHERE id = ANY(%s::uuid[])""",
+        self.cur.execute("""SELECT id::text, instrument_id::text, path::text, kind::text, label,
+                                   replace(heading, chr(173), '-'), replace(marginal_note, chr(173), '-'), ordinal
+                              FROM provision WHERE id = ANY(%s::uuid[])""",
                          (list(nodes),))
         return {r[0]: Unit(*r, tuple(nodes[r[0]])) for r in self.cur.fetchall()}
 

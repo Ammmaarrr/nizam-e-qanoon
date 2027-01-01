@@ -148,6 +148,9 @@ String printedLabel(String kind, String? label) {
   if (label == null || label.isEmpty) return '';
   const bracketed = {'subsection', 'clause', 'subclause', 'sub_clause', 'paragraph', 'subparagraph', 'item'};
   if (bracketed.contains(kind)) return label.startsWith('(') ? label : '($label)';
+  // A Code's Rule comes with its Order, 'ORDER VII, 11' (D-455).
+  final inOrder = kind == 'rule' ? RegExp(r'^ORDER (\S+), (.+)$').firstMatch(label) : null;
+  if (inOrder != null) return 'Order ${inOrder[1]}, Rule ${inOrder[2]}';
   if (kind == 'section' || kind == 'article' || kind == 'rule' || kind == 'regulation') return '$label.';
   return label;
 }

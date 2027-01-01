@@ -455,6 +455,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           if (ex.answer != null)
             AnswerBody(ex.answer!,
                 mode: ex.mode,
+                question: ex.question,
                 onPickTerritory: ex.territory.isNotEmpty ? null : (t) {
                   _setArea(t);
                   _send(ex.question, territory: t, mode: ex.mode);

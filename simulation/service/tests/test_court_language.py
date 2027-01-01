@@ -183,3 +183,15 @@ def test_every_line_the_flow_can_say_is_listed_to_be_worded_and_recorded():
     assert not missing, "\n".join(sorted(missing))
     for line in store._seldom():
         assert store.tongue.marked(line[1], "ur"), line[1]
+
+
+def test_words_of_law_are_sent_only_with_a_line_that_uses_them():
+    from app.court_language import court_terms
+    line = "The identification is unsafe and the benefit of the doubt goes to the accused."
+    assert set(court_terms([line]).values()) == {"mehfooz nahi", "shanakht", "shak ka faida", "mulzim"}
+    assert court_terms(["How was the light at the gate that night?"]) == {}
+
+
+def test_unsafe_is_never_said_as_dangerous():
+    assert said_fault("The identification is unsafe.", "Yeh pehchaan khatarnak hai.", TONGUE) == "unsafe said as dangerous"
+    assert said_fault("The identification is unsafe.", "Yeh shanakht mehfooz nahi hai.", TONGUE) == ""

@@ -587,11 +587,15 @@ m AS (
     -- A17 (migration 0095). Where a law runs is decided by its own text and is consistent: a territorial repeal removes
     -- a FEDERAL-text law from the repealing law's own province, or from ICT for a federal repealer; a printed extent
     -- clause is recorded only for a federal-text law. Counts of standing records are reported, never a threshold.
+    -- D-455: a federal repealer may also end a law in a province, when a reviewer read its own commencement clause leaving
+    -- Islamabad out (Police Order 2002 Art. 1(3), and Art. 185 on the Police Act 1861). A tool's record may not.
     ,(SELECT count(*) FROM v_territorial_repeal_current tr
         JOIN instrument a ON a.id = tr.repealed_instrument_id
         JOIN instrument b ON b.id = tr.repealing_instrument_id
        WHERE a.jurisdiction::text <> 'fed'
-          OR tr.territory <> CASE WHEN b.jurisdiction::text = 'fed' THEN 'ict' ELSE b.jurisdiction::text END)
+          OR (tr.territory <> CASE WHEN b.jurisdiction::text = 'fed' THEN 'ict' ELSE b.jurisdiction::text END
+              AND NOT (b.jurisdiction::text = 'fed' AND tr.territory IN ('punjab','sindh','kp','balochistan')
+                       AND tr.method LIKE 'nizam.territorial_repeal_read/%' AND tr.repealed_on_basis IS NOT NULL)))
      + (SELECT count(*) FROM v_instrument_metadata_current c JOIN instrument i ON i.id = c.instrument_id
          WHERE c.field = 'territorial_extent' AND i.jurisdiction::text <> 'fed')         AS territory_inconsistent
     ,(SELECT count(*) FROM v_territorial_repeal_current)                                AS territorial_repeals

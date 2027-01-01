@@ -155,3 +155,10 @@ def test_the_reranker_reads_the_same_fifty_deep_slate_an_answer_does(client):
         assert c.post('/v1/search', json={"q": "pre-arrest bail", "limit": 5}).status_code == 200
         assert c.post('/v1/search', json={"q": "pre-arrest bail", "limit": 20}).status_code == 200
     assert asked == [50, 50]
+
+
+def test_an_emptied_section_is_not_a_result():
+    # D-455: "Dissolution of Muslim Marriages Act, 1939, s. 6 | Repealed" stood fifth for "teen talaq"
+    from nizam.api.search import _EMPTIED
+    assert _EMPTIED.match("Repealed") and _EMPTIED.match("[Omitted.]")
+    assert not _EMPTIED.match("Repealed enactments saved") and not _EMPTIED.match("")

@@ -315,14 +315,16 @@ class _CitingScreenState extends ConsumerState<CitingScreen> {
 /// The Judgments tab: search the judgments, or open a court and read its decisions newest first. Each court says
 /// how many of its judgments are held and the years they span; a court with none held says so.
 class PrecedentScreen extends ConsumerStatefulWidget {
-  const PrecedentScreen({super.key});
+  /// D-455: a question to search at once, brought from an answer that found no section
+  final String initial;
+  const PrecedentScreen({super.key, this.initial = ''});
   @override
   ConsumerState<PrecedentScreen> createState() => _PrecedentScreenState();
 }
 
 class _PrecedentScreenState extends ConsumerState<PrecedentScreen> {
-  final controller = TextEditingController();
-  String query = '';
+  late final controller = TextEditingController(text: widget.initial);
+  late String query = widget.initial.trim();
 
   @override
   void dispose() {

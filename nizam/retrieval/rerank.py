@@ -30,6 +30,7 @@ import time
 from dataclasses import replace
 
 from nizam.retrieval.candidates import candidates, profile as dense_profile
+from nizam.retrieval import aliases as _aliases
 from nizam.retrieval.lexical import LexicalResult, court_names_on
 from nizam.retrieval.query import QuerySpec, parse
 from nizam.retrieval.within_law import WITHIN_LAW, law_candidates
@@ -109,11 +110,13 @@ def rerank(r: LexicalResult, reranker=None, connect_fn=None, within=None) -> Lex
     head, tail = r.candidates[:depth], r.candidates[depth:]
     kwargs = {"connect_fn": connect_fn} if connect_fn else {}
     names = None
+    late, shown = _aliases.lay_lines(r.spec.text), {}      # D-455: a lay term's statute words past the cut are read too
     with unit_search.session(r.filters, **kwargs) as s:
         if court_names_on():
             names = s.court_names([c.unit_id for c in head])
         texts = s.unit_passages([(c.unit_id, c.version_id) for c in head], max_chars=chars,
-                                **({"names": names} if names is not None else {}))   # off: the call as before
+                                **({"names": names} if names is not None else {}),   # off: the call as before
+                                **({"late": late, "shown": shown} if late else {}))
     t1 = time.perf_counter()
     try:
         scores = rr.score(r.spec.text, [texts[c.unit_id] for c in head])
@@ -134,6 +137,8 @@ def rerank(r: LexicalResult, reranker=None, connect_fn=None, within=None) -> Lex
                          "scores": {c.unit_id: c.rerank_score for c in scored}}
     if names is not None:                                 # INV-3: the names the reranker read, as read (D-420)
         r.trace["rerank"]["court_names"] = names
+    if shown:                                             # INV-3: the later lines it read, as read
+        r.trace["rerank"]["late_lines"] = shown
     plan = WITHIN_LAW.get(info.device) if within is None else (within or None)
     if plan:
         _within_law(r, rr, plan, chars, connect_fn, kwargs)
@@ -152,8 +157,12 @@ def _within_law(r: LexicalResult, rr, plan: tuple, chars: int, connect_fn, kwarg
         return
     with unit_search.session(r.filters, **kwargs) as s:
         names = s.court_names([c.unit_id for c in extra]) if court_names_on() else None
+        late, shown = _aliases.lay_lines(r.spec.text), {}
         texts = s.unit_passages([(c.unit_id, c.version_id) for c in extra], max_chars=chars,
-                                **({"names": names} if names is not None else {}))
+                                **({"names": names} if names is not None else {}),
+                                **({"late": late, "shown": shown} if late else {}))
+    if shown:
+        tr["late_lines"] = shown
     if names:
         tr["court_names"] = names
     try:

@@ -30,6 +30,7 @@ import time
 from dataclasses import dataclass, field, replace
 
 from nizam.storage import citations as _citations
+from nizam.storage.law_names import resolve_rule
 from nizam.retrieval.query import QuerySpec, parse
 from nizam.storage import unit_search
 from nizam.storage.lexical import Filters
@@ -162,7 +163,7 @@ def lexical_candidates(question, filters: Filters, k: int = 50, connect_fn=None,
         t = lap()
         cited = []
         for c in (spec.citations if lexical else ()):
-            _citations.resolve(s, c)
+            (resolve_rule if c.order else _citations.resolve)(s, c)      # an Order and Rule of the CPC (D-455)
             if c.resolved_unit is not None:
                 cited.append(c.resolved_unit)
                 cited.extend(c.alternates)          # same-titled territorial copies, right after (typed ambiguity)

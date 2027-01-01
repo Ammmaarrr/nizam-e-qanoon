@@ -30,7 +30,7 @@ from nizam.generation.providers.fake import ReplayProvider, request_key
 from nizam.generation.render import RenderedDraft, render
 
 PIPELINE = dict(schema=SCHEMA_VERSION, policy=POLICY_VERSION, t0="nizam.t0/6", render="nizam.render/2",
-                t1="nizam.t1/10")   # t1/2 D-349: eight false rejections fixed, none added. t0/2, render/2 D-350: a
+                t1="nizam.t1/11")   # t1/2 D-349: eight false rejections fixed, none added. t0/2, render/2 D-350: a
 # short quote beside a full one, quotes found past the record's joined and split words, a cut question dropped.
 # t0/3 D-395: judgment claims that are a reply's only T0 errors are withheld (with every claim about that judgment) and
 # the rest goes on; the record's pipeline keeps them as "withheld".
