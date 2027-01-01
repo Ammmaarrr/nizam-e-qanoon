@@ -14122,43 +14122,43 @@ These were found and deliberately left open. Each will become an entry when it i
   are refused (`PARAGRAPH_TOO_LONG`), never cut, and their paragraph citations are coarse. To decide: re-parse them in
   L1 (a parser rule for the missed numbering, proved per judgment), or record a reviewed split.
 
-### D-427 · 2027-01-01 · The courtroom polish moves onto Bilal's version of Nomosphere (branch `nomosphere-on-bilal`)
+### D-457 · 2027-01-01 · The courtroom polish moves onto Bilal's version of Nomosphere (branch `nomosphere-on-bilal`)
 Area: process / Unity client · Status: accepted by the owner
 - Bilal's `main` (8acd8d0e, 27 Dec) has the restyled room, the trial flow, the voices and the run-time Urdu drawing; the owner judged it better than the local version and asked for the polish work to be built on it.
 - Phases 1 and 2 of the courtroom polish (the earlier branch `polish/courtroom-visuals`, its decisions D-280 to D-282 there) were re-applied on top of `bilal/main` as one commit. One conflict: Bilal removed the rear wall, so that code is gone; his version is kept.
 - Phase 1: no bevels on phone wood plus narrow-face shading, the judge's face light, the J1 camera and the matching opening shot. Phase 2: the judges' platform lowered from 1.71 to 1.33 (`CourtroomLayout.cs`), chairs, steps, bookshelves, clock, witness ledge and book rest resized; the authored dais is no longer drawn (its collider stays); the flag stands right of the right-hand chair; `FurnitureOverlapTests` fails on overlaps over 1 cm.
 - Tests on the merged code: EditMode 72/72, PlayMode 49/49.
 
-### D-428 · 2027-01-01 · The courtroom polish's character movement phase (2b) works inside Bilal's camera director
+### D-458 · 2027-01-01 · The courtroom polish's character movement phase (2b) works inside Bilal's camera director
 Area: process / Unity client · Status: accepted by the owner (the phase); scope set in review
 - The owner asked for a character movement phase on 1 January. It was added on the earlier branch `polish/courtroom-visuals`
-  (D-281 there) and comes over with D-427, after furniture (Phase 2) and before daylight (Phase 3).
+  (D-281 there) and comes over with D-457, after furniture (Phase 2) and before daylight (Phase 3).
 - D-410 and D-414 already give a camera director and counsel who walk, so 2b keeps those and changes only the bodies: blended
   clips, the judge looking at the person he speaks to, no sliding feet, idle movement. No new animation files without the
   owner. Recorded in `docs/nomosphere-polish/PROMPT.md`.
 
-### D-429 · 2027-01-02 · Phase 2b of the courtroom polish: blended body clips, the judge's gaze, walking pace, staggered idles
+### D-459 · 2027-01-02 · Phase 2b of the courtroom polish: blended body clips, the judge's gaze, walking pace, staggered idles
 Area: Unity client · Status: candidate (branch `nomosphere-on-bilal`)
 - `CourtroomClipBlend` cross-fades body clips (0.25 s) and does not restart a clip already playing; `CourtroomHeadLook` turns the judge's head, at most 35 degrees, towards the speaker or the person last heard; the walk plays at the agent's real speed; idle and listen clips start at random offsets.
 - The camera director, the events, the dialogue and the objection timing are unchanged.
 - Baseline measured: Bilal's `main` 14.1 fps, this branch 16.4 fps on the A07 (different hearing states). EditMode 72/72, PlayMode 49/49.
 - Two of four proof clips were not recorded; see WORKLOG.md.
 
-### D-430 · 2027-01-02 · The courtroom's opening lines stay on screen for a reading time when no voice is playing
+### D-460 · 2027-01-02 · The courtroom's opening lines stay on screen for a reading time when no voice is playing
 Area: Unity client · Status: accepted by the owner
 - Without a voice, the charge (CrPC s.265-D) and the plea (s.265-E) left the screen in under a second. An unvoiced opening
   line is now to be held as the prologue's cards are: words / 2.6, between 3.5 and 16 seconds, and the player can skip it.
 - A voiced line keeps its timing. No wording and nothing after the opening changes. Built in Phase 2b, round 2
   (`docs/nomosphere-polish/REVIEW.md`).
 
-### D-431 · 2027-01-02 · The test phone is kept connected on a fixed port, and the owner is not asked for the pairing code again
+### D-461 · 2027-01-02 · The test phone is kept connected on a fixed port, and the owner is not asked for the pairing code again
 Area: process · Status: accepted by the owner
 - The Samsung A07 kept dropping during the polish loop and the owner had to pair it again each time. `ADB_MDNS_AUTO_CONNECT=0`,
   set in Phase 1, had switched off adb's automatic reconnect to paired devices.
 - That setting goes. The builder uses `adb tcpip 5555`, a keep-alive script and a fixed list of steps when the phone drops, and
   works on what needs no phone meanwhile. Recorded in `docs/nomosphere-polish/LOOP.md`, "Keeping the phone connected".
 
-### D-432 · 2027-01-02 · The courtroom polish gains a phase for people sunk into furniture (2c), starting with the witness box
+### D-462 · 2027-01-02 · The courtroom polish gains a phase for people sunk into furniture (2c), starting with the witness box
 Area: Unity client · Status: accepted by the owner
 - The owner saw the witness standing inside solid furniture. Measured: the authored witness stand is a solid block with its top at
   y 1.37, and her feet are at y 0.72; her chair is buried in it as well. The Phase 2 overlap test compares furniture with
@@ -14166,7 +14166,7 @@ Area: Unity client · Status: accepted by the owner
 - Phase 2c, after movement and before daylight, makes the stand a hollow box with a floor and an opening, and adds a test that no
   person is inside solid furniture. Recorded in `docs/nomosphere-polish/PROMPT.md`.
 
-### D-433 · 2027-01-02 · Torn clothes are fixed at import in Phase 2c; a Phase 2d makes the furniture less boxy
+### D-463 · 2027-01-02 · Torn clothes are fixed at import in Phase 2c; a Phase 2d makes the furniture less boxy
 Area: Unity client · Status: clothes accepted by the owner; Phase 2d proposed in review from the owner's remark
 - The owner saw that the witness's clothes look torn. Measured in Blender: five of the six rigged characters are cut along their
   seams with different bone weights on each side, so the cuts open when the body moves (witness: 2,299 of 5,957 pairs by more than
@@ -14176,7 +14176,7 @@ Area: Unity client · Status: clothes accepted by the owner; Phase 2d proposed i
   shaped tops and chairs, and uneven wood. Phase 1 had removed the 8 mm bevels on the phone to stop the white dashes.
 - Recorded in `docs/nomosphere-polish/PROMPT.md`.
 
-### D-434 · 2027-01-02 · Correction to D-433: shared weights close the cuts but stretch the cloth, so the weights are also smoothed and the joined hands stay locked
+### D-464 · 2027-01-02 · Correction to D-463: shared weights close the cuts but stretch the cloth, so the weights are also smoothed and the joined hands stay locked
 Area: Unity client · Status: accepted in review after the owner's remark
 - The owner saw bodies pulled out of shape in the test pictures. Measured: sharing the weights alone raised the badly stretched
   edges in a walking pose (witness 94 to 217, judge 50 to 78). Smoothing the weights afterwards shortened the streaks (witness 20 to
@@ -14185,23 +14185,23 @@ Area: Unity client · Status: accepted in review after the owner's remark
   stay locked, as `CourtroomSculptedArms` already does. Remaking them with the arms apart is left to the owner.
 - Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2c.
 
-### D-435 · 2027-01-02 · The witness's burnt-looking clothes and the defence lawyer's dirty hands are cleaned in the textures, in Phase 2c
+### D-465 · 2027-01-02 · The witness's burnt-looking clothes and the defence lawyer's dirty hands are cleaned in the textures, in Phase 2c
 Area: Unity client · Status: asked for by the owner
 - The owner saw that the lawyer's hands look abnormal and the witness's clothes look burnt. Checked in Blender: the brown blotches and
   the dark smears are painted into the base colour textures and show without any lighting. A clean-up tried on copies removed most of both.
 - Cleaned textures are saved as new files and the originals are kept. The 4096 textures have the same marks, so they are not the fix.
-- The lawyer's hands were also modelled joined together (D-434), which a texture cannot change.
+- The lawyer's hands were also modelled joined together (D-464), which a texture cannot change.
 - Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2c.
 
-### D-436 · 2027-01-02 · The defence lawyer, witness and judge get separate hands taken from our own police officer model (Phase 2e)
+### D-466 · 2027-01-02 · The defence lawyer, witness and judge get separate hands taken from our own police officer model (Phase 2e)
 Area: Unity client · Status: asked for by the owner; method proposed in review
 - Their hands were modelled melted together, which no texture or weight fix can part. In a Blender test on the lawyer, the joined hands
   were cut off at the cuffs and replaced with the officer's separate hands at 0.86 size. It looked right from the front; the wrist
   still needs a proper join inside the sleeve. The witness and the judge have not been tried.
 - No new models or downloads. The originals are kept. Shoulders and elbows stay locked, because the sleeves are joined to the body.
-- Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2e. It replaces the clean-up of the lawyer's own hands in D-435.
+- Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2e. It replaces the clean-up of the lawyer's own hands in D-465.
 
-### D-437 · 2027-01-02 · The courtroom chooses its own quality for each phone (Phase 2f)
+### D-467 · 2027-01-02 · The courtroom chooses its own quality for each phone (Phase 2f)
 Area: Unity client · Status: accepted by the owner; the levels' values are to be set from measurements
 - The game ran at about 14 to 18 frames a second on the A07 with the same settings on every phone. It will measure the cost of each
   effect, then pick one of four levels from the phone's abilities and correct it from real frame times.
@@ -14209,10 +14209,21 @@ Area: Unity client · Status: accepted by the owner; the levels' values are to b
 - Only one phone is available, so the speed of the higher levels stays unproven until it is run on a stronger one.
 - Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2f.
 
-### D-438 · 2027-01-02 · Phase 2b round 2: the judge's head look, walk pace and opening camera fixed
+### D-468 · 2027-01-02 · Phase 2b round 2: the judge's head look, walk pace and opening camera fixed
 Area: Unity client · Status: done, with the reviewer
 - The head look measured from the root, which faces away from the judge's face, so he turned the wrong way. It now measures from the hips and aims the face itself; 5 new tests cover left, right, down and the limits.
 - Walk clips carry no root motion, so the pace is measured from the stride (0.6 to 0.8 m/s) and the animator speed cap is 2.2; the judge's entrance is paced to its real speed.
 - The opening's lines cut to the speaker instead of gliding through the bench.
 - Visual only. Proof is in `docs/nomosphere-polish/phase-2b/round-2/`; what was not checked is listed in WORKLOG.md.
 
+
+### D-469 · 2027-01-02 · Bilal's version of 2 January is brought into the courtroom polish before anything else is built
+Area: Unity client, process · Status: accepted by the owner
+- Bilal's `main` at bff2e620 gives the room sunlight, linear colour, procedural surfaces, small objects, a back wall and three levels
+  of detail (his D-430, D-439), and a live trial with objections at any moment (his D-429). The polish branch stood on his version
+  of 27 December (8acd8d0e). The owner asked that his update comes first and that every improvement already made is kept on top of it.
+- His light, colour, surfaces and detail levels are the base. Polish Phase 3 becomes a check, and Phases 2d and 2f build on his
+  work. The timed objection window no longer exists, so the polish rule about its timing is dropped.
+- The polish decisions first numbered D-427 to D-438 are now D-457 to D-468 (add 30), because Bilal had used those numbers. Older
+  commit messages keep the old numbers.
+- Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2a.

@@ -4,7 +4,7 @@ Newest at the top. Written only by the builder. See LOOP.md for what to include 
 
 ## 2027-01-02 - Phase 2b, round 2 - head look, walk pace, opening camera (ready for review)
 
-**State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`). Decision D-438.
+**State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`). Decision D-468.
 
 **What changed** (visual only; no change to events, dialogue, order, objections or case data).
 - *Head look direction (fix 1):* `CourtroomHeadLook` took the body's facing from the root transform, but the judge's model is turned 180 degrees under his root, so it turned him the wrong way. It now takes the facing from the hips (left and right upper-leg bones) and aims the face at the wanted direction itself, within 35 degrees sideways, 8 up and 18 down, so a bowed head is not offset twice. The head starts out facing the way the body does (calibrated on the first frame). 5 new EditMode tests (`CourtroomHeadLookTests`): the root faces away from the face; a target on his left turns left, on his right turns right, lower turns down and is clamped, and a target behind him stays within the limit.
@@ -17,14 +17,14 @@ Newest at the top. Written only by the builder. See LOOP.md for what to include 
 - `judge-walks-in.mp4`, `judge-speaking.mp4` (he speaks to the defence, the plea follows and the camera cuts), `witness-called.mp4` (the prosecution counsel submits, the judge answers him, the witness is called).
 - Frame count, A07, 20 s after 45 s in: **326 frames = 16.3 fps** (round 1: 16.4; unmodified Bilal main: 14.1; hearing states are not identical).
 
-**Phone connection (D-431 rule):** removed `ADB_MDNS_AUTO_CONNECT=0` from my scripts (it was not set in the shell profile or the user environment), restarted the adb server once, fixed the port at 5555, kept the screen on while charging (`svc power stayon true`; to be put back to false when the whole job is done) and ran a 30-second keep-alive script. Test: `adb disconnect` at 01:30:09, the script had the phone back at 01:30:39 with no code. Later the laptop joined another Wi-Fi and the phone was unreachable for a while; it reconnected by itself once the hotspot came back.
+**Phone connection (D-461 rule):** removed `ADB_MDNS_AUTO_CONNECT=0` from my scripts (it was not set in the shell profile or the user environment), restarted the adb server once, fixed the port at 5555, kept the screen on while charging (`svc power stayon true`; to be put back to false when the whole job is done) and ran a 30-second keep-alive script. Test: `adb disconnect` at 01:30:09, the script had the phone back at 01:30:39 with no code. Later the laptop joined another Wi-Fi and the phone was unreachable for a while; it reconnected by itself once the hotspot came back.
 
 **Not done or not checked:**
 - The "counsel submitting" clip is the prosecution counsel's submission inside `witness-called.mp4`; the defence counsel's "Exhibits" move opens a menu and no separate submission clip was made.
 - No close clip of counsel walking with the feet visible, and no desktop 1920x1080 stills: the move cards of Bilal's UI cannot be pressed from the editor bridge and I did not build a desktop player. The foot fix is therefore shown by the logged paces only, not checked frame by frame.
 - The judge's head turn is visible in `witness-called.mp4` (towards the prosecutor); I did not record him listening to the witness, and the two clips are different camera views.
 - The PlayMode voice test (above) was not rerun with a voice-capable backend. The Kaggle kernel queued earlier still needs cancelling on kaggle.com.
-- Owner-only, unchanged: unvoiced opening lines (D-430).
+- Owner-only, unchanged: unvoiced opening lines (D-460).
 
 ## 2027-01-02 - Phase 2b, round 1 - character movement (ready for review)
 
@@ -55,7 +55,7 @@ Newest at the top. Written only by the builder. See LOOP.md for what to include 
 
 ## 2027-01-01 - Phase 2, round 2 - on Bilal's version (ready for review)
 
-**State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`). **Branch change:** this work is on `nomosphere-on-bilal`, not `polish/courtroom-visuals` (owner's decision, D-427). It is Bilal's `main` (8acd8d0e) with Phases 1 and 2 re-applied and the three round 2 fixes below. His restyle changes the whole look of the room, the interface and the hearing flow, so please judge the pictures as the new baseline. The rear wall code is gone (he removed it), so the reviewer's carry-in about the rear wall has nothing left to check, and there is no Accused A1 view in the camera cycle of this version.
+**State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`). **Branch change:** this work is on `nomosphere-on-bilal`, not `polish/courtroom-visuals` (owner's decision, D-457). It is Bilal's `main` (8acd8d0e) with Phases 1 and 2 re-applied and the three round 2 fixes below. His restyle changes the whole look of the room, the interface and the hearing flow, so please judge the pictures as the new baseline. The rear wall code is gone (he removed it), so the reviewer's carry-in about the rear wall has nothing left to check, and there is no Accused A1 view in the camera cycle of this version.
 
 **Round 2 fixes.**
 1. **Broken pieces of the old dais.** The authored `Approved_JudgeDais_LOD*` renderers are no longer drawn (`forceRenderingOff`; the LOD group, object name, mesh bounds and the trimmed collider stay, because tests and scripts use them; a first try with an emptied mesh failed `LodAssetsHaveOneCorrectlyScopedLodGroupEach`, so I used the flag). Editor pictures of both step corners and of the platform from the left and right show no scraps. Decorations of the keep list that the authored dais carried (its own chair upholstery) were already replaced by the remodelled chairs in round 1.

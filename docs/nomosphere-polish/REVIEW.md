@@ -2,6 +2,12 @@
 
 Newest at the top. Written only by the reviewer.
 
+## 2027-01-02 - New first step: Phase 2a, before Phase 2b round 3
+
+Bilal pushed a large update to his `main` (bff2e620, 2 January). The owner wants it brought into this branch first, with every improvement of ours kept on top (D-469). Read **Phase 2a** in PROMPT.md. It has the steps for the files that clash and the keep list.
+
+Phase 2b is not finished. Its three open fixes are in the entry below, and they become its round 3 once Phase 2a is approved. Our decision numbers changed from D-427..D-438 to D-457..D-468, because Bilal had used the same ones.
+
 ## 2027-01-02 - Phase 2b, round 2 - changes requested (small round)
 
 Reviewed dc6a6a57..9d5c9404 and the code since e39ef2dc: the whole code diff and frames from all six clips. Test totals, paces and frame rate are taken from WORKLOG.md. Picture: `phase-2b/review-round-2.jpg`.
@@ -13,7 +19,7 @@ Reviewed dc6a6a57..9d5c9404 and the code since e39ef2dc: the whole code diff and
 - No new animation files, no test loosened, events and dialogue untouched. I found no secrets or personal paths in the text diff. The phone staying connected without a code is very useful.
 
 **Fix in round 3 (only these)**
-1. **The reading time is missing (D-430).** It is not "owner-only": the owner said yes, and it was item 5 of the last review. In `after/judge-walks-in.mp4` the whole charge is on screen for about 0.6 s. In `Say`, when a line was not voiced, hold it for words / 2.6 seconds, at least 3.5 and at most 16, the same rule as the prologue at line 252 of `CourtroomOpeningSequence.cs`. The player can skip the wait. A voiced line keeps today's timing. Add a test for the time calculation and for skipping.
+1. **The reading time is missing (D-460).** It is not "owner-only": the owner said yes, and it was item 5 of the last review. In `after/judge-walks-in.mp4` the whole charge is on screen for about 0.6 s. In `Say`, when a line was not voiced, hold it for words / 2.6 seconds, at least 3.5 and at most 16, the same rule as the prologue at line 252 of `CourtroomOpeningSequence.cs`. The player can skip the wait. A voiced line keeps today's timing. Add a test for the time calculation and for skipping.
 2. **The tutorial panel covers the top of the judge's head** in the judge view during the hearing, and the lower half of the picture is empty bench (`after/witness-called.mp4` from about 6.8 s). On Bilal's version his head is clear. It comes from our Phase 1 framing (`JudgeFaceHeightOffset` .46), and I missed it then because the panel was not on screen in those pictures. Lower his face in the hearing view so that his whole head sits clear between the tutorial panel (its lower edge is at about y 165 of 720) and the dialogue panel (upper edge at about y 490), with a little room above his hair. The opening shot has no tutorial panel, so keep its framing and keep the portrait uncut. Check the prosecution, defence and witness views for the same fault.
 3. **The pace is right but hurried, and the feet are not proven.** People still travel at 1.5 m/s, so counsel's walk plays at 1.8 times its speed and the accused's at 2.2 times. Set each person's travel speed to about 1.4 times their own measured pace, between 0.8 and 1.2 m/s. Check that nobody is cut off or jumps to the mark because of the longer walk. Then prove the feet with a test instead of a clip: move a character at the travel speed with the walk playing, measure how fast the planted foot moves over the floor, and fail above 0.15 m/s. Do it for both counsel, the witness, the accused and the judge's entrance, and put the numbers in WORKLOG.md.
 
@@ -50,7 +56,7 @@ Reviewed 2de70588..fd6581f3: the code diff and frames from all four clips. Test 
 - The two missing clips, and one close walking clip of counsel.
 - The logged walk speeds, test totals and one 20-second frame count.
 
-**Added on 2 January, 00:52, with the owner's yes (D-430)**
+**Added on 2 January, 00:52, with the owner's yes (D-460)**
 
 5. **Keep the opening's lines up long enough to read when no voice is playing.** The judge's first line, the charge, the plea and the recorded plea disappear in under a second without a voice. In `Say` (`CourtroomOpeningSequence.cs`), when a line was not voiced, hold it for a reading time. Use the same rule as the prologue: words divided by 2.6, at least 3.5 and at most 16 seconds. With a voice, keep today's timing. The player must be able to skip the wait. Change no wording and nothing after the opening. Show it in one clip with the voice off.
 
@@ -58,7 +64,7 @@ If you had already started round 2 when this was pushed, commit your work and re
 
 ## 2027-01-01 - Phase 2, round 2 - approved. Start Phase 2b
 
-First review on `nomosphere-on-bilal` (D-427). Reviewed 8acd8d0e..4f4c2f3f: the code diff against Bilal's version, every picture in `phase-2/round-2/`, and the overlap report. Test totals and frame rate are taken from WORKLOG.md.
+First review on `nomosphere-on-bilal` (D-457). Reviewed 8acd8d0e..4f4c2f3f: the code diff against Bilal's version, every picture in `phase-2/round-2/`, and the overlap report. Test totals and frame rate are taken from WORKLOG.md.
 
 - **Old dais pieces: passed.** No loose planks or scraps in the phone views, at the right-hand step corner or behind the bench from either side. In `steps-corner-left.jpg` the clerk hides part of the corner, but nothing loose shows there in the phone views either.
 - **Flag: passed.** It stands right of the right-hand chair, clear of it, and covers neither the portrait nor the judge.
