@@ -14175,3 +14175,12 @@ Area: Unity client · Status: clothes accepted by the owner; Phase 2d proposed i
 - The owner also finds some pieces too boxy. Phase 2d, after 2c and before daylight, adds rounded edges wide enough for the phone,
   shaped tops and chairs, and uneven wood. Phase 1 had removed the 8 mm bevels on the phone to stop the white dashes.
 - Recorded in `docs/nomosphere-polish/PROMPT.md`.
+
+### D-434 · 2027-01-02 · Correction to D-433: shared weights close the cuts but stretch the cloth, so the weights are also smoothed and the joined hands stay locked
+Area: Unity client · Status: accepted in review after the owner's remark
+- The owner saw bodies pulled out of shape in the test pictures. Measured: sharing the weights alone raised the badly stretched
+  edges in a walking pose (witness 94 to 217, judge 50 to 78). Smoothing the weights afterwards shortened the streaks (witness 20 to
+  7 cm, judge 7 to 4 cm) and cleared the defence lawyer. Some stretching remains on the robe and the shawl.
+- The judge, witness and defence lawyer were modelled with their hands joined, so any arm movement tears the fingers. Their arms
+  stay locked, as `CourtroomSculptedArms` already does. Remaking them with the arms apart is left to the owner.
+- Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2c.
