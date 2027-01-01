@@ -27,6 +27,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   String? _lawError, _judgmentError;
   bool _searching = false;
   Map<String, dynamic>? _answer;
+  ReadingMode _mode = ReadingMode.everyday;   // D-432: whom the shown answer was written for
   String? _answerError;
   bool _answering = false;
 
@@ -80,12 +81,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   Future<void> _ask() async {
     final repo = ref.read(repositoryProvider);
-    final level = switch (ref.read(readingModeProvider)) {
-      ReadingMode.everyday => 'citizen',
-      ReadingMode.student => 'student',
-      ReadingMode.lawyer => 'lawyer',
-      ReadingMode.judge => 'judge',
-    };
+    _mode = ref.read(readingModeProvider);
+    final level = _mode.apiLevel;
     setState(() {
       _answering = true;
       _answer = null;
@@ -129,7 +126,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           if (_searching) const Padding(padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator())),
           if (_asked.isNotEmpty && !_searching) ...[
             const SizedBox(height: 20),
-            _AskCard(answering: _answering, answer: _answer, error: _answerError, onAsk: _ask, onPickTerritory: (t) {
+            _AskCard(answering: _answering, answer: _answer, mode: _mode, error: _answerError, onAsk: _ask, onPickTerritory: (t) {
               ref.read(territoryProvider.notifier).state = t;
               _ask();
             }),
@@ -214,7 +211,8 @@ class _AskCard extends StatelessWidget {
   final String? error;
   final VoidCallback onAsk;
   final void Function(String territory) onPickTerritory;
-  const _AskCard({required this.answering, required this.answer, required this.error, required this.onAsk, required this.onPickTerritory});
+  final ReadingMode mode;
+  const _AskCard({required this.answering, required this.answer, required this.mode, required this.error, required this.onAsk, required this.onPickTerritory});
 
   @override
   Widget build(BuildContext context) {
@@ -238,7 +236,7 @@ class _AskCard extends StatelessWidget {
           Expanded(child: Text('Finding the law, then writing and checking the answer. This can take a minute or two.')),
         ]),
         if (error != null) ...[Notice(error!, icon: Icons.cloud_off_outlined), TextButton(onPressed: onAsk, child: const Text('Try again'))],
-        if (a != null) AnswerBody(a, onPickTerritory: onPickTerritory),
+        if (a != null) AnswerBody(a, mode: mode, onPickTerritory: onPickTerritory),
       ]),
     );
   }

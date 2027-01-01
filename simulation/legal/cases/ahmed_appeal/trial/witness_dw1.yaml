@@ -1,0 +1,233 @@
+# DW-1 Imran Sadiq, the only witness the defence can call (D-429). Calling him is a real choice: where the defence leads
+# evidence, s.265-G(2) of the Code gives the prosecutor the last word; and an alibi that breaks in cross-examination hurts.
+# He never puts the accused anywhere the agreed record excludes: the pharmacy is near his home, inside the same tower's area.
+witness: {id: witness_05, name: Imran Sadiq, called_as: DW-1}
+prefix: dw1
+facts:
+  - id: dw1.who
+    kind: perception
+    effect: neutral
+    links: []
+    terms: [name, pharmacist, shop, pharmacy, yourself, work, where]
+    text: "I am Imran Sadiq. I keep a pharmacy two streets from the accused's house."
+  - id: dw1.saw_him
+    kind: perception
+    effect: defence
+    links: [record.identification]
+    points: 3
+    finding: "The defence witness said that the accused was at his pharmacy, near his own home, at about 8:20 p.m."
+    terms: [saw, came, shop, evening, night, accused, ahmed, time, when, bought, medicine]
+    text: "Ahmed came to my shop that evening at about twenty past eight. He bought cough syrup for his daughter."
+  - id: dw1.receipt
+    when: {alibi: receipt}
+    kind: perception
+    effect: defence
+    links: [record.identification]
+    points: 2
+    finding: "He produced a till receipt timed 8:21 p.m. for the same purchase, though it bears no name."
+    terms: [receipt, bill, record, till, proof, printed, computer, paper]
+    text: "I have the till receipt. It is for the same medicine, at eight twenty-one. There is no name on it."
+  - id: dw1.sure_day
+    kind: perception
+    effect: defence
+    links: [record.identification]
+    points: 1
+    finding: "He gave a reason for remembering the day."
+    terms: [remember, day, date, sure, why, know, recall, fourteenth]
+    text: "I remember it because the police came to the street two days later, and we all talked about it."
+  - id: dw1.friend
+    kind: perception
+    effect: prosecution
+    links: [record.identification]
+    points: -2
+    finding: "He admitted in cross-examination that he and the accused have been friends for years."
+    terms: [friend, friends, know, relation, close, years, family, visit]
+    text: "Yes, we are friends. We have known each other for eleven years."
+  - id: dw1.never_told
+    kind: perception
+    effect: prosecution
+    links: [record.identification]
+    points: -2
+    finding: "He never told the police, though he knew his friend was under arrest."
+    terms: [police, told, tell, inform, statement, earlier, before, silent, arrest, why]
+    text: "I did not go to the police. I was told a lawyer would call me when I was needed."
+  - id: dw1.clock
+    when: {alibi: memory}
+    kind: perception
+    effect: prosecution
+    links: [record.identification]
+    points: -2
+    finding: "He agreed he had looked at no clock, and that it could have been half past seven or nine."
+    terms: [clock, exact, time, watch, certain, sure, minutes, receipt, proof, record]
+    text: "I did not look at a clock. It was after the evening rush. It could have been a little earlier, or later."
+  - id: dw1.no_name
+    when: {alibi: receipt}
+    kind: perception
+    effect: prosecution
+    links: [record.identification]
+    points: -1
+    finding: "He agreed that the receipt does not say who bought the medicine."
+    terms: [name, whose, customer, receipt, anyone, else, prove]
+    text: "It is correct that the receipt does not say who bought it."
+  - id: dw1.leading_all_evening
+    kind: assertion
+    effect: defence
+    planned: true
+    links: []
+    points: 1
+    finding: "In chief he agreed, in answer to a leading question no one objected to, that the accused could not have been at the office."
+    terms: []
+    text: "Yes. He could not have been at that office."
+  - id: dw1.wife_said
+    kind: hearsay
+    effect: defence
+    planned: true
+    links: []
+    excluded_as: "what the accused's wife told the defence witness"
+    terms: []
+    text: "His wife told me he was home the whole evening after that."
+questions:
+  - id: dw1.chief.introduction
+    phase: chief
+    asked_by: defence
+    order: first
+    text: "You are Imran Sadiq, and you keep a pharmacy near the accused's house?"
+    draws: "dw1.who"
+    flaw: NONE
+    article: QSO-137
+    why: "Introductory and undisputed; Article 137(2) permits leading on it."
+    overruled: "Overruled. The matter is introductory. The witness may answer."
+  - id: dw1.chief.that_evening
+    phase: chief
+    asked_by: defence
+    value: 5
+    text: "Did anything happen at your shop on the evening of 14 January that you remember?"
+    draws: "dw1.saw_him"
+    flaw: NONE
+    article: QSO-24
+    why: "That the accused was elsewhere makes the State's case improbable, and is relevant under Article 24."
+    overruled: "Overruled. Where the accused was is relevant. The witness may answer."
+  - id: dw1.chief.proof
+    when: {alibi: receipt}
+    phase: chief
+    asked_by: defence
+    value: 4
+    text: "Have you any record of that sale?"
+    draws: "dw1.receipt"
+    flaw: NONE
+    article: QSO-133
+    why: "An open question on a relevant fact."
+    overruled: "Overruled. The witness may answer."
+  - id: dw1.chief.remember
+    phase: chief
+    asked_by: defence
+    value: 3
+    text: "How is it that you remember the day?"
+    draws: "dw1.sure_day"
+    flaw: NONE
+    article: QSO-133
+    why: "An open question on the witness's means of knowledge."
+    overruled: "Overruled. The witness may answer."
+  - id: dw1.chief.impossible
+    phase: chief
+    asked_by: defence
+    value: 1
+    text: "So he could not possibly have been at Bilal Hussain's office at that time, could he?"
+    draws: "dw1.leading_all_evening"
+    flaw: LEADING
+    article: QSO-137
+    why: "It suggests the answer on the very point in dispute, to your own witness, in examination-in-chief."
+    sustained: "Sustained. The rule is the same for both sides, counsel: do not lead your own witness."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I withdraw it, my Lord."
+  - id: dw1.chief.wife
+    phase: chief
+    asked_by: defence
+    value: 0
+    text: "What did his wife tell you about the rest of that evening?"
+    draws: "dw1.wife_said"
+    flaw: HEARSAY
+    article: QSO-71
+    why: "She can come and say it herself; oral evidence must be direct (Article 71)."
+    sustained: "Sustained. Call her, if you wish the Court to hear it."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I withdraw it, my Lord."
+  - id: dw1.cross.friend
+    phase: cross
+    asked_by: prosecution
+    value: 5
+    text: "You and the accused are old friends, aren't you?"
+    draws: "dw1.friend"
+    flaw: NONE
+    article: QSO-138
+    why: "Leading, but in cross-examination; it goes to his credit (Article 151)."
+    overruled: "Overruled. Leading is permitted in cross-examination, and his interest is relevant."
+  - id: dw1.cross.silent
+    phase: cross
+    asked_by: prosecution
+    value: 5
+    text: "Your friend was in jail for a murder you say he could not have committed. When did you tell the police?"
+    draws: "dw1.never_told"
+    flaw: NONE
+    article: QSO-133
+    why: "His silence goes to his credit."
+    overruled: "Overruled. The witness will answer."
+  - id: dw1.cross.clock
+    when: {alibi: memory}
+    phase: cross
+    asked_by: prosecution
+    value: 4
+    text: "Which clock did you look at, to be so sure of the time?"
+    draws: "dw1.clock"
+    flaw: NONE
+    article: QSO-133
+    why: "It tests his means of knowing the time."
+    overruled: "Overruled. The witness will answer."
+  - id: dw1.cross.whose
+    when: {alibi: receipt}
+    phase: cross
+    asked_by: prosecution
+    value: 4
+    text: "Show the Court where on this receipt it says who bought the medicine."
+    draws: "dw1.no_name"
+    flaw: NONE
+    article: QSO-133
+    why: "It tests what the document proves."
+    overruled: "Overruled. The witness will answer."
+  - id: dw1.cross.insult
+    phase: cross
+    asked_by: prosecution
+    value: 1
+    text: "You would swear to anything for a friend, wouldn't you, true or false?"
+    draws: "dw1.friend"
+    flaw: ARGUMENTATIVE
+    article: QSO-148
+    why: "It is put to insult the witness, not to draw out a fact (Article 148)."
+    sustained: "Sustained. Put a proper question, Mr. Prosecutor."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I withdraw it, my Lord."
+  - id: dw1.cross.guess
+    phase: cross
+    asked_by: prosecution
+    value: 1
+    text: "Then why do you suppose the accused himself never mentioned your shop to the police?"
+    draws: "dw1.never_told"
+    flaw: SPECULATION
+    article: QSO-71
+    why: "He cannot speak to what was in the accused's mind (Article 71)."
+    sustained: "Sustained. The witness cannot answer for the accused."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I withdraw it, my Lord."
+  - id: dw1.re.day
+    phase: re
+    asked_by: defence
+    text: "Explain to the Court how you know it was that evening."
+    draws: "dw1.sure_day"
+    flaw: NONE
+    article: QSO-133
+    why: "It explains a matter raised in cross-examination."
+    overruled: "Overruled. The witness may answer."
+draw:
+  low: {proper: 2, flawed: 0, court: 0}
+  medium: {proper: 2, flawed: 1, court: 0}
+  hard: {proper: 2, flawed: 1, court: 0}

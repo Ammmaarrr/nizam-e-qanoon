@@ -83,7 +83,8 @@ def generate_recorded(req: GenerationRequest, provider: LLMProvider, retrieval: 
             on_stream("reply", None)
         t_r = time.perf_counter()
         framed = _reply.with_frame(out, req.packet, reader or DatabaseReader(connect_fn))      # D-424
-        written = _reply.compose(framed, req.packet, reply_provider or urdu_provider or provider)
+        written = _reply.compose(framed, req.packet, reply_provider or urdu_provider or provider,
+                                 reading_level=req.reading_level)
         timing_ms["reply"] = round((time.perf_counter() - t_r) * 1000)   # the call and its checks
         out = _reply.only_used(framed, written, out.citations)
     explained = None

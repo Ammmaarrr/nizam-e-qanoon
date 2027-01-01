@@ -48,6 +48,7 @@ dependencies:
   video_player: ^2.10.1
   # D-421: the courtroom app's download is checked against the server's sha256 before it is installed
   crypto: 3.0.8
+  record: ^6.2.1
 
 dev_dependencies:
   flutter_test:

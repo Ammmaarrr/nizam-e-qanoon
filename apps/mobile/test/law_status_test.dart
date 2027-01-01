@@ -50,6 +50,25 @@ void main() {
     expect(undated.detail, 'The official print of this law notes that it was repealed.');
   });
 
+  test('a date before the law was made, or before it commenced, is never worded as in force (D-427)', () {
+    final n = lawStatusWording(currency: 'not_yet', reason: 'not_yet_made');
+    expect(n.standing, Standing.notLaw);
+    expect(n.title, 'Not yet made');
+    final c = lawStatusWording(currency: 'not_yet', reason: 'not_yet_commenced', commencedOn: '1973-08-14');
+    expect(c.standing, Standing.notLaw);
+    expect(c.title, 'Not yet in force');
+    expect(c.detail, contains('1973-08-14'));
+    final undated = lawStatusWording(currency: 'not_yet', reason: 'not_yet_commenced');
+    expect(undated.detail, 'On the date chosen this law had been made but had not commenced.');
+  });
+
+  test('a law since repealed, read at a date it was in force, says both (D-427)', () {
+    final t = lawStatusWording(currency: 'current', reason: 'in_force_then', repealedOn: '2016-08-22');
+    expect(t.standing, Standing.inForce);
+    expect(t.title, 'In force then');
+    expect(t.detail, contains('stopped being law later on 2016-08-22'));
+  });
+
   test('a repealed unit is an outcome with a way back to its earlier text', () {
     final s = notServedWording('unit_repealed', from: '2016-01-01', asOf: '2026-11-17');
     expect(s, contains('2016-01-01'));

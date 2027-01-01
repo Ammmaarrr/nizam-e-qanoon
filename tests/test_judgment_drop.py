@@ -135,3 +135,57 @@ def test_a_rule_claim_whose_only_fault_is_citing_a_judgment_is_withheld():
     out = _run(d)
     assert isinstance(out, Draft), out
     assert "C9" in [w[0] for w in out.withheld] and all(c.claim_id != "C9" for b in out.blocks for c in b.claims)
+
+
+# D-453 (owner, 31 Dec 2026): a fault of the writing alone (cut at the limit, a stray foreign character) takes only its
+# own claim; the judgment's other claims stand unless they point back to it
+def _slip(first, second="The court held that the offence is complete once the payment is accepted.", quote=QUOTE_C3):
+    d = _reply()
+    d["blocks"][2]["claims"] = [_claim("C3", "E3", quote, first),
+                                _claim("C4", "E4", "a public servant at the time", second)]
+    return _run(d, _packet2())
+
+
+CUT = ("The court held that a payment taken by an officer " * 9)[:400]
+STRAY = "The court held that the officer is liable once a payment is accepted或"
+
+
+def test_a_cut_or_stray_character_claim_goes_alone():
+    assert len(CUT) == 400
+    for text in (CUT, STRAY):
+        out = _slip(text)
+        assert isinstance(out, Draft), out
+        assert [w[0] for w in out.withheld] == ["C3"], out.withheld
+        assert [c.claim_id for b in out.blocks for c in b.claims] == ["C1", "C2", "C4"]
+
+
+def test_a_later_claim_that_points_back_goes_too():
+    for text in ("It also held that the officer was liable.", "The act was not an offence when it was done.",
+                 "The court held that such a person cannot be charged.", "This makes the officer liable."):
+        out = _slip(STRAY, text)
+        assert [w[0] for w in out.withheld] == ["C3", "C4"], text
+        assert out.withheld[1][2].startswith("points back")
+    for text in ("In that case, the court held that the offence is complete.", "The Supreme Court held the officer liable.",
+                 "A court observed that acceptance completes the offence."):
+        assert [w[0] for w in _slip(STRAY, text).withheld] == ["C3"], text
+
+
+def test_a_slip_beside_a_wrong_statement_still_takes_the_whole_judgment():
+    for first, quote in ((STRAY, MISQUOTE), (CUT, MISQUOTE), ("The ruling is binding once accepted或", QUOTE_C3)):
+        out = _slip(first, quote=quote)
+        assert [w[0] for w in out.withheld] == ["C3", "C4"], first
+
+
+def test_a_cut_law_claim_still_refuses_the_whole_reply():
+    d = _reply()
+    d["blocks"][1]["claims"][0]["text"] = CUT
+    out = _run(d, _packet2())
+    assert isinstance(out, GenerationFailure) and "cut off" in out.detail
+
+
+def test_the_note_is_right_when_the_judgment_is_still_shown():
+    from types import SimpleNamespace
+
+    from nizam.api.answers import withheld_out
+    kept = withheld_out((("C3", ("j1",), "cut"),), {"E4": SimpleNamespace(judgment_id="j1")})
+    assert "Part of what the writer said about a judgment shown here" in kept["note"]

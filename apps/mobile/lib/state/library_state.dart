@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import '../contracts/library_models.g.dart';
+import '../data/area_store.dart';
 import '../data/library_repository.dart';
 import '../domain/reading_mode.dart';
 import '../platform/source_actions.dart';
@@ -128,7 +129,23 @@ final provisionProvider = FutureProvider.autoDispose
     );
 
 /// The reading mode (domain/reading_mode.dart): density and tools, never a different law or status.
-final readingModeProvider = StateProvider<ReadingMode>((ref) => ReadingMode.everyday);
+final readingModeProvider = StateNotifierProvider<ReadingModeNotifier, ReadingMode>((ref) => ReadingModeNotifier());
+
+/// The mode, remembered on the device (D-432): read once at start, written whenever it changes.
+class ReadingModeNotifier extends StateNotifier<ReadingMode> {
+  bool _chosen = false;
+  ReadingModeNotifier([super.state = ReadingMode.everyday]) {
+    ReadingModeStore.load().then((name) {
+      final saved = ReadingMode.values.where((m) => m.name == name);
+      if (mounted && !_chosen && saved.isNotEmpty) state = saved.first;
+    });
+  }
+  void choose(ReadingMode mode) {
+    _chosen = true;
+    state = mode;
+    ReadingModeStore.save(mode.name);
+  }
+}
 
 /// A law's served sections, paged ahead of the reader's scroll. The served count and the law's serving record
 /// arrive with the first page and are kept beside the list.

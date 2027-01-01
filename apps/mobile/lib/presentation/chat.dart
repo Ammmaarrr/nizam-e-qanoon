@@ -4,10 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../data/area_store.dart';
 import '../design/components.dart';
+import '../platform/share_text.dart';
 import '../state/library_state.dart';
+import 'answer_text.dart';
 import 'answer_view.dart';
 import 'thinking.dart';
 import 'trail_sheet.dart';
+import 'voice_question.dart';
 
 /// One question and what came back for it.
 class ChatExchange {
@@ -22,18 +25,106 @@ class ChatExchange {
   final Map<String, int> marks = {}; // seconds from the question to each step's event, for the waiting steps
   Map<String, dynamic>? answer;      // the checked outcome: answer | abstained | incomplete | failed
   String? error;
+  bool stopped = false;              // D-436: the reader stopped waiting; nothing was answered
   final DateTime asked = DateTime.now();
   /// D-361 (C1): the question this one follows, and the facts the reader has given in the thread (kept in memory only)
   final String? previous;
   final List<Map<String, String>> facts;
-  ChatExchange(this.question, this.territory, {this.previous, this.facts = const []});
+  final ReadingMode mode;            // D-432: who this answer is written for, and whose view it is shown in
+  ChatExchange(this.question, this.territory, {this.previous, this.facts = const [], this.mode = ReadingMode.everyday});
   Map<String, Object?>? get followUp =>
       previous == null && facts.isEmpty ? null : {'previous': previous, 'facts': facts};
-  bool get pending => answer == null && error == null;
+  bool get pending => answer == null && error == null && !stopped;
 }
 
 /// The conversation is kept while the app is open (not stored: nothing a person asks is written to the device).
-final chatProvider = StateProvider<List<ChatExchange>>((ref) => []);
+final chatProvider = StateNotifierProvider<ChatNotifier, List<ChatExchange>>((ref) => ChatNotifier(ref));
+
+/// The exchange that has just been answered or has failed, for whoever tells a reader who is on another page (main.dart)
+final chatDoneProvider = StateProvider<ChatExchange?>((ref) => null);
+
+/// D-436: the asking belongs to the conversation, not to the page that sent the question. An answer takes a minute or
+/// two, and a reader who goes to read a section meanwhile finds it still being made, or finished, when they come back.
+class ChatNotifier extends StateNotifier<List<ChatExchange>> {
+  final Ref _ref;
+  StreamSubscription<SseEvent>? _asking;
+  ChatNotifier(this._ref) : super([]);
+
+  bool get busy => state.any((e) => e.pending);
+
+  void _changed() {
+    if (mounted) state = [...state];
+  }
+
+  void ask(ChatExchange ex) {
+    if (busy) return;
+    state = [...state, ex];
+    void done() {
+      _asking = null;
+      if (!mounted || ex.stopped) return;
+      _changed();
+      _ref.read(chatDoneProvider.notifier).state = ex;
+    }
+
+    // one request: the passed sections arrive in seconds, the checked answer in a minute or two (D-358)
+    _asking = _ref
+        .read(repositoryProvider)
+        .answerStream(ex.question, _ref.read(asOfProvider), territory: ex.territory, readingLevel: ex.mode.apiLevel,
+            language: _ref.read(answerLanguageProvider), followUp: ex.followUp)
+        .listen((e) {
+      if (ex.stopped) return;
+      if (const {'found', 'precedent', 'writing', 'drafting', 'explaining'}.contains(e.event)) {
+        ex.marks.putIfAbsent(e.event, () => DateTime.now().difference(ex.asked).inSeconds);
+      }
+      switch (e.event) {
+        case 'found':
+          ex.found = e.data;
+        case 'precedent':
+          ex.precedent = e.data;
+        case 'writing':
+          ex.writing = e.data;
+        case 'reading':
+          ex.reading = e.data;
+        case 'drafting':
+          ex.drafting = e.data;
+        case 'explaining':
+          ex.explaining = true;
+        case 'answer':
+          ex.answer = e.data;
+        case 'error':
+          ex.error = unavailableMessage(e.data);       // D-364: the models being down says which
+      }
+      _changed();
+    }, onError: (Object e) {
+      ex.error = e is LibraryFailure ? e.message : 'The answer could not be read. Please try again.';
+      done();
+    }, onDone: () {
+      // a stream that closed without an answer or an error is said to have, never left waiting
+      if (ex.pending) ex.error = 'The connection closed before the answer was finished. Please try again.';
+      done();
+    }, cancelOnError: true);
+  }
+
+  /// The reader stops waiting. What was found so far stays, marked as not an answer.
+  void stop(ChatExchange ex) {
+    if (!ex.pending) return;
+    ex.stopped = true;
+    _asking?.cancel();
+    _asking = null;
+    _changed();
+  }
+
+  /// A fresh page. Nothing is deleted from the device, because nothing was kept on it.
+  void clear() {
+    if (!busy) state = [];
+  }
+
+  @override
+  void dispose() {
+    _asking?.cancel();
+    super.dispose();
+  }
+}
 
 /// null until the device's remembered area has been read; '' after that means all areas (or never chosen)
 final areaChosenProvider = StateProvider<bool?>((ref) => null);
@@ -53,6 +144,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
   Timer? _tick;
+  bool _speaking = false;             // D-437: the question is being asked aloud
+  final _latest = GlobalKey();        // the newest exchange's card
+  ChatExchange? _revealed;            // the answer the page has already been brought to
   ChatExchange? _following;           // D-361: the answered exchange the next question follows, when the reader chose so
 
   static const _examples = [
@@ -74,6 +168,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         final language = await AnswerLanguageStore.load();
         if (!mounted) return;
         ref.read(answerLanguageProvider.notifier).state = language;
+      }
+      final chat = ref.read(chatProvider);
+      if (chat.isNotEmpty) {
+        _revealed = chat.last.answer == null ? null : chat.last;
+        _toLatest();                 // coming back: the last question, not the first
       }
       if (widget.initial.trim().length >= 3) _send(widget.initial);
     });
@@ -105,68 +204,47 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         }
       });
 
-  Future<void> _send(String text, {String? territory, String? previous, List<Map<String, String>>? facts}) async {
+  bool get _atEnd => _scroll.hasClients && _scroll.position.extentAfter < 120;
+
+  /// Brings the newest exchange's card to the top. The list builds only what is near, so it is walked down to first.
+  void _toLatest([int tries = 12]) => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_scroll.hasClients) return;
+        final card = _latest.currentContext;
+        if (card != null) {
+          Scrollable.ensureVisible(card, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+        } else if (tries > 0) {
+          _scroll.jumpTo(_scroll.position.maxScrollExtent);
+          _toLatest(tries - 1);
+          WidgetsBinding.instance.scheduleFrame();
+        }
+      });
+
+  void _send(String text, {String? territory, String? previous, List<Map<String, String>>? facts, ReadingMode? mode}) {
     final q = text.trim();
-    if (q.length < 3 || ref.read(chatProvider).any((e) => e.pending)) return;
+    final chat = ref.read(chatProvider.notifier);
+    if (q.length < 3 || chat.busy) return;
     _input.clear();
     FocusScope.of(context).unfocus();
-    final String t = territory ?? ref.read<String>(territoryProvider);
     // a follow-up the reader chose carries the question it follows and the facts given in that thread (D-361)
-    final on = _following;
-    _following = null;
-    final ex = ChatExchange(q, on?.territory ?? t,
-        previous: previous ?? on?.question, facts: facts ?? on?.facts ?? const []);
-    ref.read(chatProvider.notifier).state = [...ref.read(chatProvider), ex];
-    _tick ??= Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted) setState(() {});
-    });
-    _toEnd();
-    final repo = ref.read(repositoryProvider);
-    final day = ref.read(asOfProvider);
-    final level = switch (ref.read(readingModeProvider)) {
-      ReadingMode.everyday => 'citizen',
-      ReadingMode.student => 'student',
-      ReadingMode.lawyer => 'lawyer',
-      ReadingMode.judge => 'judge',
-    };
-    // one request: the passed sections arrive in seconds, the checked answer in a minute or two (D-358)
-    try {
-      await for (final e in repo.answerStream(q, day, territory: ex.territory, readingLevel: level,
-          language: ref.read(answerLanguageProvider), followUp: ex.followUp)) {
-        if (const {'found', 'precedent', 'writing', 'drafting', 'explaining'}.contains(e.event)) {
-          ex.marks.putIfAbsent(e.event, () => DateTime.now().difference(ex.asked).inSeconds);
-        }
-        switch (e.event) {
-          case 'found':
-            ex.found = e.data;
-          case 'precedent':
-            ex.precedent = e.data;
-          case 'writing':
-            ex.writing = e.data;
-          case 'reading':
-            ex.reading = e.data;
-          case 'drafting':
-            ex.drafting = e.data;
-          case 'explaining':
-            ex.explaining = true;
-          case 'answer':
-            ex.answer = e.data;
-          case 'error':
-            ex.error = unavailableMessage(e.data);       // D-364: the models being down says which
-        }
-        if (mounted) setState(() {});
-        _toEnd();
-      }
-    } on LibraryFailure catch (e) {
-      ex.error = e.message;
-    }
-    if (!mounted) return;
-    if (!ref.read(chatProvider).any((e) => e.pending)) {
+    final on = territory == null ? _following : null;      // a question asked again keeps its own thread
+    if (on != null) _following = null;
+    chat.ask(ChatExchange(q, on?.territory ?? territory ?? ref.read<String>(territoryProvider),
+        previous: previous ?? on?.question, facts: facts ?? on?.facts ?? const [],
+        mode: mode ?? ref.read(readingModeProvider)));
+  }
+
+  /// the same question again, exactly as it was asked
+  void _again(ChatExchange ex) =>
+      _send(ex.question, territory: ex.territory, previous: ex.previous, facts: ex.facts, mode: ex.mode);
+
+  /// the waiting clock, on whichever page is showing the conversation while an answer is being made
+  void _keepTime(bool busy) {
+    if (!busy) {
       _tick?.cancel();
       _tick = null;
+    } else {
+      _tick ??= Timer.periodic(const Duration(seconds: 1), (_) => setState(() {}));
     }
-    setState(() {});
-    _toEnd();
   }
 
   /// D-361 (C1): the reader answers one of the answer's "It depends on" questions; the same question is asked again
@@ -174,7 +252,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   Future<void> _answerFact(ChatExchange ex, String question, [String? tapped]) async {
     // D-423: a tap answer of the reply's question is the reader's answer as it stands; else they write their own
     if (tapped != null) {
-      _send(ex.question, territory: ex.territory, previous: ex.previous,
+      _send(ex.question, territory: ex.territory, previous: ex.previous, mode: ex.mode,
           facts: [...ex.facts.where((f) => f['question'] != question), {'question': question, 'answer': tapped}]);
       return;
     }
@@ -201,9 +279,32 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   Widget build(BuildContext context) {
     final chat = ref.watch(chatProvider);
     final busy = chat.any((e) => e.pending);
+    _keepTime(busy);
+    ref.listen(chatProvider, (before, now) {
+      if (now.isEmpty) return;
+      if (now.length > (before?.length ?? 0)) {
+        _toEnd();
+      } else if (now.last.answer != null && !identical(_revealed, now.last)) {
+        _revealed = now.last;
+        _toLatest();                 // the reader starts at the short answer, not at the last source
+      } else if (now.last.pending && _atEnd) {
+        _toEnd();                    // a reader who scrolled up to read a found section is left where they are
+      }
+    });
     return LibraryScaffold(
       title: 'Ask',
       selected: 0,
+      actions: [
+        if (chat.isNotEmpty)
+          IconButton(
+            tooltip: 'New conversation',
+            onPressed: busy ? null : () {
+              setState(() => _following = null);
+              ref.read(chatProvider.notifier).clear();
+            },
+            icon: const Icon(Icons.add_comment_outlined),
+          ),
+      ],
       body: Column(children: [
         _areaBar(context),
         Expanded(
@@ -265,6 +366,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           ]),
           const SizedBox(height: 24),
         ],
+        Text('Who is the answer for?', style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 8),
+        for (final m in ReadingMode.values) ReaderChoice(m, selected: ref.watch(readingModeProvider) == m,
+            onChoose: () => ref.read(readingModeProvider.notifier).choose(m)),
+        const SizedBox(height: 4),
+        Text('This changes the wording and the order, never the law. You can switch at any time.',
+            style: Theme.of(context).textTheme.bodySmall),
+        const SizedBox(height: 24),
         Text('Ask about the law', style: Theme.of(context).textTheme.headlineSmall),
         const SizedBox(height: 8),
         const Text('Ask in your own words. Every answer is written only from the provisions found for it, '
@@ -277,6 +386,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         const SizedBox(height: 16),
         const Notice('Legal information, not legal advice. For your own matter, consult an advocate.',
             icon: Icons.balance_outlined),
+        const SizedBox(height: 10),
+        const Notice(savedQuestionsNotice, icon: Icons.schedule_outlined),
       ];
 
   List<Widget> _exchange(BuildContext context, ChatExchange ex) {
@@ -293,6 +404,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         ),
       ),
       Container(
+        key: identical(ex, ref.read(chatProvider).last) ? _latest : null,
         margin: const EdgeInsets.only(right: 12, bottom: 14),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(color: solidTint(context, .10), borderRadius: BorderRadius.circular(18)),
@@ -302,13 +414,34 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               padding: const EdgeInsets.only(bottom: 8),
               child: Text('Scope: ${answerTerritories[ex.territory] ?? ex.territory}', style: theme.textTheme.bodySmall),
             ),
+          if (ex.mode != ReadingMode.everyday)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text('${ex.pending ? 'Being written' : 'Written'} for: ${ex.mode.label}', style: theme.textTheme.bodySmall),
+            ),
           if (ex.pending)
             ThinkingIndicator(
                 thinkingSteps(ex.found, ex.precedent, ex.writing,
                     reading: ex.reading, drafting: ex.drafting, explaining: ex.explaining, marks: ex.marks),
                 secs,
                 writing: ex.writing != null),
+          if (ex.pending)
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                onPressed: () => ref.read(chatProvider.notifier).stop(ex),
+                icon: const Icon(Icons.stop_circle_outlined, size: 18),
+                label: const Text('Stop'),
+              ),
+            ),
           if (ex.error != null) Notice(ex.error!, icon: Icons.cloud_off_outlined),
+          if (ex.stopped) const Notice('You stopped this question before it was answered.', icon: Icons.stop_circle_outlined),
+          if (ex.error != null || ex.stopped)
+            TextButton.icon(
+              onPressed: ref.read(chatProvider.notifier).busy ? null : () => _again(ex),
+              icon: const Icon(Icons.refresh, size: 18),
+              label: const Text('Ask this again'),
+            ),
           if (ex.previous != null || ex.facts.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
@@ -321,9 +454,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             ),
           if (ex.answer != null)
             AnswerBody(ex.answer!,
+                mode: ex.mode,
                 onPickTerritory: ex.territory.isNotEmpty ? null : (t) {
                   _setArea(t);
-                  _send(ex.question, territory: t);
+                  _send(ex.question, territory: t, mode: ex.mode);
                 },
                 onAnswerFact: ex.answer!['outcome'] == 'answer' ? (q, [t]) => _answerFact(ex, q, t) : null,
                 // D-386: the declined question goes back into the box, to be asked in other words
@@ -342,6 +476,31 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   onPressed: () => setState(() => _following = ex),
                   icon: const Icon(Icons.reply, size: 18),
                   label: const Text('Follow up'),
+                ),
+              // D-436: the answer to send to family, an advocate or oneself, with every source it rests on
+              if (ex.answer!['outcome'] == 'answer')
+                TextButton.icon(
+                  onPressed: () => ref.read(shareTextProvider)(answerText(ex.question, ex.answer!, mode: ex.mode)),
+                  icon: const Icon(Icons.ios_share, size: 18),
+                  label: const Text('Share'),
+                ),
+              // D-432: the same question, written again for another reader
+              if (ex.answer!['outcome'] == 'answer')
+                PopupMenuButton<ReadingMode>(
+                  tooltip: 'Write this answer for another reader',
+                  onSelected: (m) => _send(ex.question, territory: ex.territory, previous: ex.previous, facts: ex.facts, mode: m),
+                  itemBuilder: (_) => [
+                    for (final m in ReadingMode.values)
+                      if (m != ex.mode) PopupMenuItem(value: m, child: Text('Write it for: ${m.label}')),
+                  ],
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(Icons.people_outline, size: 18, color: theme.colorScheme.primary),
+                      const SizedBox(width: 8),
+                      Text('Another reader', style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w500)),
+                    ]),
+                  ),
                 ),
             ]),
           // while waiting, and after a reply that did not pass: the sections that passed the gate (an abstention
@@ -374,20 +533,43 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   onDeleted: () => setState(() => _following = null),
                 ),
               ),
-            Row(children: [
+            if (_speaking)
+              VoiceQuestion(
+                // the words join what is already in the box, for the reader to check and send
+                onWords: (words) => setState(() {
+                  _speaking = false;
+                  final text = [_input.text.trim(), words].where((t) => t.isNotEmpty).join(' ');
+                  _input.value = TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
+                }),
+                onClosed: ([why]) {
+                  setState(() => _speaking = false);
+                  if (why != null) ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(why)));
+                },
+              )
+            else
+            Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            if (ref.watch(voiceAvailableProvider).valueOrNull == true)
+              IconButton(
+                tooltip: 'Ask by voice, in English or Urdu',
+                onPressed: () => setState(() => _speaking = true),
+                icon: const Icon(Icons.mic_none),
+              ),
             Expanded(
-              child: TextField(
+              child: ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _input,
+                builder: (context, value, _) => TextField(
                 controller: _input,
-                enabled: !busy,
+                textDirection: startsInUrdu(value.text) ? TextDirection.rtl : TextDirection.ltr,
                 minLines: 1,
                 maxLines: 4,
                 textInputAction: TextInputAction.send,
                 onSubmitted: _send,
                 decoration: InputDecoration(
-                  hintText: busy ? 'Waiting for the answer…' : 'Ask a legal question',
+                  hintText: busy ? 'Write your next question while you wait' : 'Ask a legal question',
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(24)),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                 ),
+              ),
               ),
             ),
             const SizedBox(width: 8),
@@ -401,6 +583,61 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         ),
       );
 }
+
+/// Whether a text's first letter is of the Arabic script, so it is laid out from the right (docs/08 §6.2)
+bool startsInUrdu(String text) => RegExp(r'^[^A-Za-z\u0600-\u06FF]*[\u0600-\u06FF]').hasMatch(text);
+
+/// One of the four readers, on the Ask screen (D-432): who picks it, and what their answers look like.
+class ReaderChoice extends StatelessWidget {
+  final ReadingMode mode;
+  final bool selected;
+  final VoidCallback onChoose;
+  const ReaderChoice(this.mode, {super.key, required this.selected, required this.onChoose});
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final accent = theme.colorScheme.secondary;
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Material(
+          color: selected ? solidTint(context, .16) : Colors.transparent,
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: BorderSide(color: selected ? accent : theme.dividerColor, width: selected ? 1.6 : 1)),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: onChoose,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+              child: Row(children: [
+                Icon(switch (mode) {
+                  ReadingMode.everyday => Icons.person_outline,
+                  ReadingMode.student => Icons.school_outlined,
+                  ReadingMode.lawyer => Icons.work_outline,
+                  ReadingMode.judge => Icons.gavel_outlined,
+                }, color: selected ? accent : null),
+                const SizedBox(width: 12),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(mode.askingAs, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 2),
+                  Text(mode.answerShape, style: theme.textTheme.bodySmall),
+                ])),
+                if (selected) Icon(Icons.check_circle, color: accent, size: 20),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// D-427: what happens to a question, said before one is asked. The server deletes at 30 days (migration 0163).
+const savedQuestionsNotice = 'Your question and its answer are saved on our server for 30 days, so an answer can be '
+    'checked, then deleted. Leave out names, phone numbers and CNIC numbers; the law does not need them.';
 
 /// the found sections shown: the first five, and any section the writer has cited beyond them (D-399)
 List<Map<String, dynamic>> shownFound(Map<String, dynamic>? found, Map<String, dynamic>? drafting) {

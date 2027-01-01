@@ -10,16 +10,21 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import httpx
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from .config import Settings
 from .monitoring import ExecutionMonitor
+from .speech_reader import SpeechReader, SpeechResult, sounds_empty, spoken_call
 from . import speech_chunks
+from .accent import in_devanagari
+from .court_language import CourtLanguage
+from .live_voice import LiveVoice
+from .voice_pack import VoicePack
 from .urdu_numbers import spell_out_numbers
-from .voice_cast import KOKORO, URDU_FEMALE, URDU_MALE, add_room, casting_for, is_urdu, shift_pitch, speakable
+from .voice_cast import KOKORO, URDU_FEMALE, URDU_MALE, add_room, blend, casting_for, is_urdu, shift_pitch, speakable
 
 
 class TtsRequest(BaseModel):
@@ -27,12 +32,53 @@ class TtsRequest(BaseModel):
     text: str = Field(min_length=1, max_length=6000)
     voice: str = Field(min_length=1, max_length=128)
     language: str = Field(default="en-PK", max_length=32)
+    whole: bool = False   # the whole line, if it was recorded; otherwise nothing, and the client asks by sentence (D-434)
+
+
+def to_wav(audio, rate: int) -> bytes:
+    """Mono float samples as a 16-bit WAV."""
+    import numpy as np
+
+    output = io.BytesIO()
+    with wave.open(output, "wb") as wav:
+        wav.setframerate(rate)
+        wav.setsampwidth(2)
+        wav.setnchannels(1)
+        wav.writeframes((np.clip(audio, -1.0, 1.0) * 32767.0).astype("<i2").tobytes())
+    return output.getvalue()
+
+
+def wav_samples(audio: bytes, rate: int = 16000):
+    """A PCM WAV as mono float samples at the recogniser's rate. Read here rather than by faster-whisper, whose own reader
+    stopped working when PyAV changed its interface (D-429: every recording failed with a TypeError)."""
+    import numpy as np
+
+    try:
+        with wave.open(io.BytesIO(audio)) as wav:
+            channels, width, source = wav.getnchannels(), wav.getsampwidth(), wav.getframerate()
+            frames = wav.readframes(wav.getnframes())
+    except (wave.Error, EOFError) as exc:
+        raise ValueError("not a WAV recording") from exc
+    if width != 2:
+        raise ValueError("expected 16-bit PCM")
+    samples = np.frombuffer(frames, dtype="<i2").astype(np.float32) / 32768.0
+    if channels > 1:
+        samples = samples[: samples.size // channels * channels].reshape(-1, channels).mean(axis=1)
+    if source != rate and samples.size:
+        if source > rate:   # take out what the lower rate cannot hold, so it does not fold back as noise
+            size = 1 << (samples.size - 1).bit_length()
+            spectrum = np.fft.rfft(samples, size)
+            spectrum[int(size * (rate / 2) / source):] = 0
+            samples = np.fft.irfft(spectrum, size)[: samples.size]
+        wanted = int(samples.size * rate / source)
+        samples = np.interp(np.arange(wanted) * source / rate, np.arange(samples.size), samples).astype(np.float32)
+    return samples
 
 
 @dataclass
 class LocalVoiceService:
     settings: Settings
-    _whisper: object | None = None
+    tongue: CourtLanguage | None = None   # how the court's Roman Urdu captions are said (D-435)
     _piper: dict[str, object] = field(default_factory=dict)
     _kokoro: object | None = None
     _lock: threading.Lock = field(default_factory=threading.Lock)
@@ -40,6 +86,14 @@ class LocalVoiceService:
     _fixed: frozenset[tuple[str, str]] = frozenset()                       # (part, piece) the case file fixes (D-415)
     _making: dict[str, threading.Event] = field(default_factory=dict)       # pieces being made now, by cache key
     _making_lock: threading.Lock = field(default_factory=threading.Lock)
+    _warming: int = 0                                                      # the thread that warms, while it does
+
+    def __post_init__(self) -> None:
+        self.reader = SpeechReader(self.settings)
+        self.pack = VoicePack(self.settings.voice_pack_dir)
+        speakers = {part: voice["speaker"] for part, voice in self.pack.manifest.get("voices", {}).items() if voice.get("speaker")}
+        self.live = LiveVoice(self.settings.voice_dir / "mio", self.settings.voice_live_server, speakers,
+                              far=self.settings.voice_live_url, token=self.settings.voice_stt_token)
 
     @property
     def default_voice_path(self) -> Path:
@@ -49,10 +103,15 @@ class LocalVoiceService:
         return {
             "enabled": self.settings.voice_enabled,
             "stt_model": self.settings.voice_stt_model,
-            "stt_model_loaded": self._whisper is not None,
+            "stt_model_loaded": self.reader.loaded,
+            "stt_language": self.settings.voice_stt_language,
+            "stt_gpu_configured": bool(self.settings.voice_stt_url),
             "tts_default_voice_present": self.default_voice_path.is_file(),
             "tts_english_cast_present": all((self.settings.voice_dir / name).is_file() for name in (f"{KOKORO}.onnx", "voices-v1.0.bin")),
             "voice_dir": str(self.settings.voice_dir),
+            "recorded_lines": len(self.pack),
+            "live_voice": self.live.ready("judge_01"),
+            "live_voice_gpu": self.live.on_gpu,
             "urdu_tts_configured": bool(self.settings.elevenlabs_api_key),
             "urdu_tts_offline": all((self.settings.voice_dir / f"{model}.onnx").is_file() for model in (URDU_MALE, URDU_FEMALE)),
         }
@@ -66,32 +125,37 @@ class LocalVoiceService:
         """Loads the English voice, then makes every sentence of the fixed lines not yet kept, in the order a hearing
         reaches them, so the court never waits for one (D-415). A missing voice is left for the first request to report."""
         counts = {"pieces": 0, "made": 0}
+        self._warming = threading.get_ident()   # what this thread makes gives way to a line somebody is waiting for
+        try:   # the recogniser first: loading it costs several seconds, and the first thing counsel says should not wait (D-431)
+            self.reader.model()
+        except Exception:  # noqa: BLE001 - not installed or not downloaded: the first recording reports it
+            pass
         try:
-            self._render_cast(TtsRequest(characterId="judge_01", voice="cast", text="The court is in session."), False)
+            self._render_cast(TtsRequest(characterId="judge_01", voice="cast", text="Tashreef rakhiye." if self.tongue else "The court is in session."), False)
             for part, text in lines:
+                if self.pack.has(part, text):
+                    continue   # recorded: nothing to make (D-434)
                 for piece in speech_chunks.split(text):
                     counts["pieces"] += 1
                     counts["made"] += self._kept(TtsRequest(characterId=part, voice="cast", text=piece), False)[1]
         except FileNotFoundError:
             pass
+        finally:
+            self._warming = 0
         return counts
 
-    def transcribe(self, audio: bytes) -> str:
+    def transcribe(self, audio: bytes, language: str | None = None, partial: bool = False) -> SpeechResult:
         if not audio:
             raise ValueError("empty audio")
-        model = self._get_whisper()
-        path: Path | None = None
-        try:
-            with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as temporary:
-                temporary.write(audio)
-                path = Path(temporary.name)
-            segments, _ = model.transcribe(
-                str(path), language=self.settings.voice_stt_language, beam_size=1, best_of=1, vad_filter=True
-            )
-            return " ".join(segment.text.strip() for segment in segments).strip()
-        finally:
-            if path is not None:
-                path.unlink(missing_ok=True)
+        return self.reader.read(audio, wav_samples(audio), language or self.settings.voice_stt_language, partial)
+
+    def recorded(self, request: TtsRequest) -> bytes | None:
+        """The line's recording from the pack, with the part's share of the room, or None (D-434)."""
+        found = self.pack.samples(request.characterId, request.text)
+        if found is None:
+            return None
+        samples, rate = found
+        return to_wav(add_room(samples, rate, casting_for(request.characterId, False).room), rate)
 
     def synthesize(self, request: TtsRequest, urdu: bool = False) -> bytes:
         # A request naming an installed voice file gets that voice as it is; otherwise the part's casting (D-411).
@@ -127,9 +191,10 @@ class LocalVoiceService:
 
         # the key is everything that shapes the sound: the casting (model, speaker, pace, pitch, room), the language, and
         # the words as said, so a change to how a number or a name is read makes that line again
-        casting = casting_for(request.characterId, urdu)
-        said = spell_out_numbers(request.text) if urdu else speakable(request.text)
-        key = hashlib.sha256(json.dumps([dataclasses.asdict(casting), urdu, said], sort_keys=True).encode("utf-8")).hexdigest()
+        roman = self._roman(request.text, urdu)
+        casting = casting_for(request.characterId, urdu or roman)
+        said = self.tongue.spoken(request.text) if roman else spell_out_numbers(request.text) if urdu else speakable(request.text)
+        key = hashlib.sha256(json.dumps([dataclasses.asdict(casting), urdu, said] + (["live"] if self.live.ready(request.characterId) else []), sort_keys=True).encode("utf-8")).hexdigest()
         path = self.settings.voice_cache_dir / f"{key}.wav"
         while True:
             if path.is_file():
@@ -156,9 +221,19 @@ class LocalVoiceService:
         import numpy as np
         from piper import SynthesisConfig
 
-        casting = casting_for(request.characterId, urdu)
+        roman = self._roman(request.text, urdu)
+        casting = casting_for(request.characterId, urdu or roman)
+        if self.live.ready(request.characterId):   # the voice the part's recorded lines have (D-434)
+            try:   # Roman Urdu and English are both given to it in Devanagari: in Latin letters it loses the accent (accent.py)
+                said = self.tongue.spoken(request.text) if roman else spell_out_numbers(request.text) if urdu else in_devanagari(speakable(request.text, respell=False))
+                samples, rate = self.live.say(request.characterId, said, ahead=threading.get_ident() == self._warming)
+                return to_wav(add_room(samples, rate, casting.room), rate)
+            except (ValueError, RuntimeError, OSError, httpx.HTTPError):
+                pass   # it did not start, or did not say the line: the voices that need less
         if casting.model == KOKORO:
             return self._render_kokoro(request, casting)
+        if roman:   # the older Urdu voices read only Urdu script
+            request, urdu = request.model_copy(update={"text": self.tongue.in_script(request.text)}), True
         if urdu and self._voice_file(casting.model) is None:
             raise FileNotFoundError(f"Urdu voice model is missing: {casting.model}")  # never read Urdu with an English voice
         voice = self._get_piper(casting.model)
@@ -171,13 +246,11 @@ class LocalVoiceService:
             raise ValueError("no speech audio generated")
         rate = chunks[0].sample_rate
         audio = add_room(shift_pitch(np.concatenate([chunk.audio_float_array for chunk in chunks]), casting.semitones), rate, casting.room)
-        output = io.BytesIO()
-        with wave.open(output, "wb") as wav:
-            wav.setframerate(rate)
-            wav.setsampwidth(2)
-            wav.setnchannels(1)
-            wav.writeframes((np.clip(audio, -1.0, 1.0) * 32767.0).astype("<i2").tobytes())
-        return output.getvalue()
+        return to_wav(audio, rate)
+
+    def _roman(self, text: str, urdu: bool) -> bool:
+        """Whether the line is one of the court's Roman Urdu captions."""
+        return not urdu and self.tongue is not None and self.tongue.is_spoken_urdu(text)
 
     def _render_kokoro(self, request: TtsRequest, casting) -> bytes:
         """An English line in the part's Kokoro voice (D-415): paced by the casting, shifted only where it asks, with
@@ -186,19 +259,15 @@ class LocalVoiceService:
 
         kokoro = self._get_kokoro()
         ratio = 2.0 ** (casting.semitones / 12.0)
+        voices = blend(casting.speaker)
+        voice = voices[0][0] if len(voices) == 1 else sum(kokoro.get_voice_style(name) * share for name, share in voices)
         language = "en-gb" if casting.speaker.startswith("b") else "en-us"   # Kokoro's British voices read British
         with self._kokoro_lock:
-            samples, rate = kokoro.create(speakable(request.text), voice=casting.speaker, speed=1.0 / (casting.length_scale * ratio), lang=language)
+            samples, rate = kokoro.create(speakable(request.text), voice=voice, speed=1.0 / (casting.length_scale * ratio), lang=language)
         if samples is None or len(samples) == 0:
             raise ValueError("no speech audio generated")
         audio = add_room(shift_pitch(np.asarray(samples, dtype=np.float32), casting.semitones), rate, casting.room)
-        output = io.BytesIO()
-        with wave.open(output, "wb") as wav:
-            wav.setframerate(rate)
-            wav.setsampwidth(2)
-            wav.setnchannels(1)
-            wav.writeframes((np.clip(audio, -1.0, 1.0) * 32767.0).astype("<i2").tobytes())
-        return output.getvalue()
+        return to_wav(audio, rate)
 
     def _get_kokoro(self):
         with self._lock:
@@ -254,15 +323,6 @@ class LocalVoiceService:
             mp3_path.unlink(missing_ok=True)
             wav_path.unlink(missing_ok=True)
 
-    def _get_whisper(self):
-        with self._lock:
-            if self._whisper is None:
-                from faster_whisper import WhisperModel
-
-                # ponytail: CPU INT8 is the deliberate laptop ceiling; upgrade by setting a CUDA model only after measurement.
-                self._whisper = WhisperModel(self.settings.voice_stt_model, device="cpu", compute_type="int8", cpu_threads=4)
-            return self._whisper
-
     def _get_piper(self, requested_voice: str):
         with self._lock:
             voice_name = requested_voice if requested_voice.endswith(".onnx") else f"{requested_voice}.onnx"
@@ -289,7 +349,9 @@ def create_voice_router(service: LocalVoiceService, monitor: ExecutionMonitor) -
         return state
 
     @router.post("/stt")
-    async def stt(request: Request) -> dict[str, str]:
+    async def stt(request: Request, language: str = Query(default="", pattern="^(auto|en|ur|)$"), partial: bool = False, judge: bool = False, ground: bool = False) -> dict[str, object]:
+        """The words of a recording, the language heard, and the objection or ruling it calls out, if it is one (D-431).
+        `partial` is a recording still being made: quick, dropped when the recogniser is busy, and never an error."""
         if not service.settings.voice_enabled:
             monitor.record("voice.listen.rejected", reason="voice_disabled")
             raise HTTPException(503, "Local voice is disabled")
@@ -300,26 +362,31 @@ def create_voice_router(service: LocalVoiceService, monitor: ExecutionMonitor) -
         if len(audio) > service.settings.voice_max_audio_bytes:
             monitor.record("voice.listen.rejected", reason="audio_too_large", audio_bytes=len(audio))
             raise HTTPException(413, "Audio exceeds local voice limit")
-        model_was_loaded = service._whisper is not None
-        monitor.record("voice.listen.started", audio_bytes=len(audio), language=service.settings.voice_stt_language, model=service.settings.voice_stt_model, model_preloaded=model_was_loaded)
+        model_was_loaded = service.reader.loaded
+        monitor.record("voice.listen.started", audio_bytes=len(audio), partial=partial, language=language or service.settings.voice_stt_language, model=service.settings.voice_stt_model, model_preloaded=model_was_loaded)
         if not model_was_loaded:
             monitor.record("voice.listen.model_load.started", model=service.settings.voice_stt_model, device="cpu", compute_type="int8")
         monitor.record("voice.listen.transcription.started", audio_bytes=len(audio), vad_filter=True, beam_size=1)
         try:
-            text = await run_in_threadpool(service.transcribe, audio)
+            heard = await run_in_threadpool(service.transcribe, audio, language or None, partial)
+            text = "" if sounds_empty(heard.text) else heard.text
         except ValueError as exc:
             monitor.record("voice.listen.failed", reason="no_speech", error=str(exc))
             raise HTTPException(422, "No speech was received") from exc
         except Exception as exc:
             monitor.record("voice.listen.failed", reason="recognition_unavailable", error=f"{type(exc).__name__}: {exc}")
+            if partial:
+                return {"text": "", "language": "", "engine": "", "seconds": 0, "call": ""}
             raise HTTPException(503, "Speech recognition is unavailable") from exc
         if not model_was_loaded:
             monitor.record("voice.listen.model_load.completed", model=service.settings.voice_stt_model)
-        details: dict[str, object] = {"text_length": len(text), "word_count": len(text.split()), "model_loaded": service._whisper is not None}
+        details: dict[str, object] = {"text_length": len(text), "word_count": len(text.split()), "model_loaded": service.reader.loaded, "language": heard.language, "engine": heard.engine, "seconds": round(heard.seconds, 2)}
         if monitor.include_voice_text:
             details["text"] = text
         monitor.record("voice.listen.completed", **details)
-        return {"text": text}
+        # Urdu is shown as the captions show it, in Roman letters (D-435); what was heard is kept beside it
+        return {"text": service.tongue.in_roman(text) if service.tongue else text, "script": text, "language": heard.language, "engine": heard.engine, "seconds": round(heard.seconds, 2),
+                "call": "" if partial else spoken_call(text, judge, ground)}
 
     @router.post("/tts", response_class=Response)
     async def tts(request: TtsRequest) -> Response:
@@ -328,10 +395,18 @@ def create_voice_router(service: LocalVoiceService, monitor: ExecutionMonitor) -
             raise HTTPException(503, "Local voice is disabled")
         # Urdu, by the request's language or by the line's own script, is read by Piper's Urdu voices offline
         # (D-411); ElevenLabs is used instead only when its key is configured (config.py).
-        urdu = is_urdu(request.text, request.language)
+        urdu = is_urdu(request.text)   # by its script: the captions' Roman Urdu is told apart by its words
+        if not urdu or request.whole:
+            recording = await run_in_threadpool(service.recorded, request)
+            if recording is not None:
+                monitor.record("voice.speak.completed", audio_bytes=len(recording), voice=request.voice, engine="recorded")
+                return Response(content=recording, media_type="audio/wav")
+            if request.whole:   # not an error: the client asks for it a sentence at a time
+                return Response(status_code=204)
         is_urdu_cloud = urdu and bool(service.settings.elevenlabs_api_key)
         named_file = service._voice_file(request.voice) is not None
-        engine = "elevenlabs" if is_urdu_cloud else "kokoro" if not named_file and casting_for(request.characterId, urdu).model == KOKORO else "piper"
+        engine = ("elevenlabs" if is_urdu_cloud else "piper" if named_file else "live" if service.live.ready(request.characterId)
+                  else "kokoro" if casting_for(request.characterId, urdu or service._roman(request.text, urdu)).model == KOKORO else "piper")
         monitor.record("voice.speak.started", character_id=request.characterId, voice=request.voice, language=request.language, text_length=len(request.text), engine=engine)
         monitor.record("voice.speak.synthesis.started", voice=request.voice, engine=engine, default_voice_present=service.default_voice_path.is_file())
         try:

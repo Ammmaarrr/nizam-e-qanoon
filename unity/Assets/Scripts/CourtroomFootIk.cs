@@ -19,7 +19,7 @@ namespace NizamEQanoon.Unity
         private void Place(AvatarIKGoal foot)
         {
             var origin = animator.GetIKPosition(foot) + Vector3.up * .35f;
-            if (!Physics.Raycast(origin, Vector3.down, out var hit, .8f)) { SetWeight(foot, 0); return; }
+            if (!Physics.Raycast(origin, Vector3.down, out var hit, .8f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) { SetWeight(foot, 0); return; }
             animator.SetIKPositionWeight(foot, 1); animator.SetIKRotationWeight(foot, 1);
             animator.SetIKPosition(foot, hit.point + Vector3.up * .03f);
             animator.SetIKRotation(foot, Quaternion.FromToRotation(Vector3.up, hit.normal) * transform.rotation);

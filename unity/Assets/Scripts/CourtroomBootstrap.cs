@@ -19,16 +19,19 @@ namespace NizamEQanoon.Unity
         public const int FocusedFrameRate = 60, BackgroundFrameRate = 20;
         private void OnApplicationFocus(bool focused) { if (!Application.isEditor) Application.targetFrameRate = focused ? FocusedFrameRate : BackgroundFrameRate; }
 
-        private void Start()
+        private IEnumerator Start()
         {
+            var arrival = new CourtroomArrival(!Application.isEditor);
+            if (!Application.isEditor) { yield return null; yield return null; } // so that the card is on the screen before the long frame
             Application.runInBackground = true;
             if (!Application.isEditor) { QualitySettings.vSyncCount = 0; Application.targetFrameRate = Application.isFocused ? FocusedFrameRate : BackgroundFrameRate; }
+            CourtroomQuality.FitPhone();
+            if (Application.isMobilePlatform) Screen.sleepTimeout = SleepTimeout.NeverSleep; // a hearing is listened to for minutes without a touch
             var camera = Camera.main ?? new GameObject("Main Camera", typeof(Camera)).GetComponent<Camera>(); camera.tag = "MainCamera"; camera.fieldOfView = 38.89f; camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(.04f, .055f, .075f); camera.transform.position = new Vector3(0, 2.85f, -5.2f); camera.transform.LookAt(new Vector3(0, 2.35f, 3.5f));
             camera.allowHDR = true; camera.renderingPath = RenderingPath.DeferredShading; QualitySettings.shadows = ShadowQuality.All; QualitySettings.shadowResolution = ShadowResolution.High; QualitySettings.shadowDistance = 35f; QualitySettings.shadowCascades = 2; // 0 is not a valid cascade count and silently disables all directional shadows.
             var listener = FindFirstObjectByType<AudioListener>() ?? camera.gameObject.AddComponent<AudioListener>(); listener.enabled = true;
             // A stopped/restarted Editor session can retain a paused or zeroed listener even when Game-view audio is unmuted.
             AudioListener.pause = false; AudioListener.volume = 1f;
-            ConfigureLighting();
             if (camera.GetComponent<CourtroomSceneFinish>() == null) camera.gameObject.AddComponent<CourtroomSceneFinish>();
             var positions = gameObject.AddComponent<CourtroomPositions>();
             // Feet on the platform behind the bench (1.71 m); the chair cushion is centred ~6.1 m deep. The earlier
@@ -60,9 +63,13 @@ namespace NizamEQanoon.Unity
             positions.SetPlacement(CourtroomPositionId.CrossExamination, new Vector3(3.70f, 0f, 1.50f), false);
             positions.Create(CourtroomPositionId.Rostrum, new Vector3(0f, 0f, .95f));
             positions.SetPlacement(CourtroomPositionId.Rostrum, bench, false);
-            CreateEnvironment();
+            CreateEnvironment(); arrival.Built("room");
             // Set dressing is added before the NavMesh bake so the rostrum is carved as an obstacle.
-            CourtroomSetDressing.Apply();
+            CourtroomSetDressing.Apply(); arrival.Built("furniture");
+            CourtroomSurfaces.Apply(); // after the furniture, so every piece of it is finished (D-430)
+            arrival.Built("surfaces");
+            CourtroomLighting.Build();
+            CourtroomProps.Build(); arrival.Built("light and small things");
             var deskSurface = GameObject.Find("Approved_CounselDesk_Left_LOD0");
             var evidencePosition = new Vector3(-2.05f, 1.05f, -.35f);
             if (deskSurface != null)
@@ -76,6 +83,8 @@ namespace NizamEQanoon.Unity
             positions.Get(CourtroomPositionId.EvidencePresentation).position = evidencePosition;
             CreatePakistanFlag(new Vector3(1.17f, 1.71f, 6.30f)); // on the dais beside the presiding judge, draping over the side bay
             var navigation = gameObject.AddComponent<CourtroomNavigation>(); navigation.Build(); positions.ValidateWalkable();
+            CourtroomSurfaces.Batch(); // last: a combined mesh can no longer be asked for its own shape
+            arrival.Built("floor plan");
             var choreography = gameObject.AddComponent<CourtroomChoreographyController>();
             CreateAudience(choreography);
             // The court reader (naib court) sits at the clerk's desk below the bench, facing the court, in shalwar kameez and
@@ -87,6 +96,15 @@ namespace NizamEQanoon.Unity
             var defence = CreatePerson("Defence Lawyer - Student Counsel", CourtroomCharacterIds.Defence, CourtroomCharacterRole.DefenceLawyer, positions, CourtroomPositionId.DefenceStanding, new Color(.1f, .17f, .35f));
             var witness = CreatePerson("Witness", CourtroomCharacterIds.Witness, CourtroomCharacterRole.Witness, positions, CourtroomPositionId.WitnessStand, new Color(.3f, .3f, .3f));
             var accused = CreatePerson("Accused", CourtroomCharacterIds.Accused, CourtroomCharacterRole.Accused, positions, CourtroomPositionId.AccusedSeat, new Color(.25f, .25f, .25f));
+            // The other witnesses of a longer hearing (D-429). They wait outside the court until they are called.
+            var others = new[]
+            {
+                CreateWitness("Complainant", CourtroomCharacterIds.WitnessComplainant, "Accused", new Color(.62f, .70f, .60f), positions),
+                CreateWitness("Medical officer", CourtroomCharacterIds.WitnessDoctor, "Prosecutor", Color.white, positions),
+                CreateWitness("Investigating officer", CourtroomCharacterIds.WitnessOfficer, "PoliceOfficer", Color.white, positions),
+                CreateWitness("Defence witness", CourtroomCharacterIds.WitnessDefence, "Accused", new Color(.86f, .74f, .55f), positions)
+            };
+            if (others[1] != null) CourtroomAdvocateGown.Dress(others[1].transform, new Color(.90f, .91f, .90f), "White Coat");
             if (witness != null) witness.localScale *= 1.05f; // matched to the old 1.56 m model; reads small in the raised box
             CourtroomAdvocateGown.Dress(prosecutor); CourtroomAdvocateGown.Dress(defence); // open black gown over the black coat
             foreach (var clasped in new[] { defence, witness, judge }) // sculpted with hands joined: keep the arms exactly as sculpted
@@ -96,6 +114,7 @@ namespace NizamEQanoon.Unity
             RegisterAt(choreography, witness, positions, CourtroomPositionId.WitnessStand, CourtroomAnimationAction.Stand);
             // The accused sits behind defence counsel, his custody escort standing beside him.
             RegisterAt(choreography, accused, positions, CourtroomPositionId.AccusedSeat, CourtroomAnimationAction.Sit);
+            arrival.Built("people");
             StageAtEntrance(prosecutor, 1.1f); StageAtEntrance(defence, -.35f); StageAtEntrance(witness, .35f); StageAtEntrance(accused, 0f);
             var judgeView = CreateAnchor("Camera Judge", new Vector3(0, 2.85f, -5.2f));
             var defenceView = CreateAnchor("Camera Defence", new Vector3(-4.65f, 2.15f, -1.2f));
@@ -116,11 +135,22 @@ namespace NizamEQanoon.Unity
             cameraController.SetEvidenceTarget(positions.Get(CourtroomPositionId.EvidencePresentation));
             presentation.ConfigureCamera(cameraController);
             var dispatcher = gameObject.AddComponent<CourtroomEventDispatcher>(); dispatcher.Initialize(simulation, animations, cameraController, presentation); dispatcher.SetChoreography(choreography);
+            dispatcher.SetWitnesses(FindObjectsByType<CourtroomCharacterController>(FindObjectsSortMode.None));
+            foreach (var other in others) if (other != null) other.gameObject.SetActive(false);
             var playerMovement = defence.gameObject.AddComponent<CourtroomPlayerMovementController>(); playerMovement.Initialize(cameraController); dispatcher.SetPlayerMovement(playerMovement);
+            CourtroomPlayerMovementController prosecutorMovement = null; CourtroomVoiceController playerVoice = null;
+            dispatcher.PlayerSeated += id => // whose eyes, and whose steps, are the player's (D-429)
+            {
+                cameraController.SetPlayer(id == CourtroomCharacterIds.Judge ? judge : id == CourtroomCharacterIds.Prosecution ? prosecutor : defence);
+                presentation.RefreshCameraLabel();
+                playerMovement.enabled = id == CourtroomCharacterIds.Defence;
+                if (id == CourtroomCharacterIds.Prosecution && prosecutorMovement == null) { prosecutorMovement = prosecutor.gameObject.AddComponent<CourtroomPlayerMovementController>(); prosecutorMovement.Initialize(cameraController); prosecutorMovement.SetVoice(playerVoice); }
+                dispatcher.SetPlayerMovement(id == CourtroomCharacterIds.Prosecution ? prosecutorMovement : playerMovement);
+            };
             var audio = gameObject.AddComponent<CourtroomAudioManager>(); audio.Initialize(); presentation.ConfigureAudio(audio);
             var trial = backend.TrialMode ? gameObject.AddComponent<CourtroomTrialController>() : null;
             if (trial != null) gameObject.AddComponent<CourtroomTutorial>().Initialize(presentation, trial);
-            var voice = gameObject.AddComponent<CourtroomVoiceController>(); voice.Initialize(simulation, dispatcher, presentation, animations, audio, trial == null ? null : () => trial.CanCaptureText); playerMovement.SetVoice(voice); presentation.ConfigureVoice(voice);
+            var voice = gameObject.AddComponent<CourtroomVoiceController>(); voice.Initialize(simulation, dispatcher, presentation, animations, audio, trial == null ? null : () => trial.CanCaptureText, trial); playerMovement.SetVoice(voice); playerVoice = voice; presentation.ConfigureVoice(voice);
             gameObject.AddComponent<EvidencePresentationController>().Initialize(simulation, dispatcher, positions);
             gameObject.AddComponent<CourtroomDeveloperPanel>().Initialize(dispatcher, voice);
             gameObject.AddComponent<CourtroomUrduLabels>(); // English + Urdu on fixed UI labels
@@ -134,9 +164,11 @@ namespace NizamEQanoon.Unity
                 else StartCoroutine(simulation.LoadCase());
             }, choreography);
             presentation.ConfigureMode(backend.TrialMode);
+            presentation.WantsTrialFile = () => StartCoroutine(backend.GetTrialStory(presentation.UseTrialStory, _ => presentation.TrialFileUnavailable()));
             presentation.ConfigureCaseDiary();
             presentation.SetConnectionRetry(() => StartCoroutine(BeginWhenReady(backend, simulation, presentation, opening)));
             presentation.ConfigureCaseNavigation(() => StartCoroutine(BeginWhenReady(backend, simulation, presentation, opening)));
+            arrival.Built("screen"); arrival.Done();
         }
 
         private IEnumerator BeginWhenReady(BackendClient backend, CourtroomSimulation simulation, CourtroomPresentation presentation, CourtroomOpeningSequence opening)
@@ -156,8 +188,12 @@ namespace NizamEQanoon.Unity
             }
             else yield return backend.GetTrialStory(story => { opening.UseStory(story); presentation.UseTrialStory(story); },
                 error => Debug.LogWarning($"No prologue: {error}")); // D-412; D-414: the trial's own case file
+            // A saved hearing the service no longer holds is a new one: it is told and charged from the start, never "resumed" (D-441).
+            const string saved = "NizamEQanoon.TrialSession";
+            if (backend.TrialMode && PlayerPrefs.HasKey(saved))
+                yield return backend.LoadTrial(PlayerPrefs.GetString(saved), _ => { }, error => { if (error == "Trial session not found") { PlayerPrefs.DeleteKey(saved); presentation.RefreshSetup(); } }); // the menu then says "Begin"
             // A hearing saved by an earlier run is resumed, not begun again (D-414); the controller starts after the opening.
-            if (backend.TrialMode && PlayerPrefs.HasKey("NizamEQanoon.TrialSession")) opening.Resuming();
+            if (backend.TrialMode && PlayerPrefs.HasKey(saved)) opening.Resuming();
             opening.Begin();
         }
 
@@ -170,6 +206,17 @@ namespace NizamEQanoon.Unity
             if (prefab != null) person.transform.localScale = assetRole == "DefenceLawyer" || assetRole == "Prosecutor" || assetRole == "Witness" || assetRole == "Accused" ? Vector3.one : Vector3.one * .01f;
             var controller = (person.TryGetComponent<CourtroomCharacterController>(out var foundCourtroomCharacterController) ? foundCourtroomCharacterController : person.AddComponent<CourtroomCharacterController>());
             controller.Initialize(id, role, positions, start); controller.Play(CourtroomAnimationAction.Stand); return person.transform;
+        }
+
+        private static CourtroomCharacterController CreateWitness(string name, string id, string asset, Color cloth, CourtroomPositions positions)
+        {
+            var prefab = Resources.Load<GameObject>("Prefabs/Characters/" + asset + "Prefab");
+            if (prefab == null) return null;
+            var person = Instantiate(prefab); person.name = name; person.transform.localScale = Vector3.one;
+            if (cloth != Color.white) foreach (var renderer in person.GetComponentsInChildren<Renderer>()) foreach (var material in renderer.materials) material.color *= cloth;
+            var controller = person.TryGetComponent<CourtroomCharacterController>(out var found) ? found : person.AddComponent<CourtroomCharacterController>();
+            controller.Initialize(id, CourtroomCharacterRole.Witness, positions, CourtroomPositionId.CourtEntrance); controller.Play(CourtroomAnimationAction.Stand);
+            return controller;
         }
 
         private static Transform CreateJudge(CourtroomPositions positions)
@@ -390,7 +437,7 @@ namespace NizamEQanoon.Unity
                 if (renderer.name.StartsWith("Approved_CounselDesk", System.StringComparison.Ordinal))
                 {
                     renderer.sharedMaterial.shader = doubleSided;
-                    renderer.sharedMaterial.enableInstancing = true;
+                    renderer.sharedMaterial.enableInstancing = CourtroomQuality.ManyAtOnce;
                     continue;
                 }
                 var materials = renderer.materials;
@@ -497,58 +544,9 @@ namespace NizamEQanoon.Unity
             if (material.HasProperty("_Glossiness")) material.SetFloat("_Glossiness", glossiness);
         }
 
-        private static void ConfigureLighting()
-        {
-            RenderSettings.ambientMode = AmbientMode.Trilight; RenderSettings.ambientSkyColor = new Color(.27f, .30f, .35f); RenderSettings.ambientEquatorColor = new Color(.18f, .16f, .14f); RenderSettings.ambientGroundColor = new Color(.10f, .08f, .06f); RenderSettings.fog = false;
-            var key = FindFirstObjectByType<Light>() ?? new GameObject("Courtroom Key Light", typeof(Light)).GetComponent<Light>(); key.type = LightType.Directional; key.color = new Color(1f, .95f, .88f); key.intensity = 1.1f; key.shadows = LightShadows.Soft; key.transform.rotation = Quaternion.Euler(28, -65, 0);
-            CreateAccentLight("Window Fill Left", new Vector3(-9.5f, 6.8f, -2f), new Color(.78f, .86f, 1f), 22, 1f);
-            CreateAccentLight("Window Fill Right", new Vector3(9.5f, 6.8f, -2f), new Color(.78f, .86f, 1f), 22, 1f);
-            CreateAccentLight("Bench Warmth", new Vector3(0, 4.4f, 3.4f), new Color(1f, .78f, .56f), 10, .65f);
-            CreateAccentLight("Gallery Fill", new Vector3(0, 3.6f, -3.8f), new Color(1f, .78f, .58f), 12, .55f);
-            // The directional key is blocked by the ceiling, so interior contact shadows come from ceiling-mounted spots.
-            CreateShadowSpot("Bench Spot", new Vector3(0f, 9.3f, 1.2f), new Vector3(0f, 1.8f, 6.0f), 48f, 1.6f);
-            // Low side spots rake across the bench panelling so its mouldings and gloss read (shadowless: fill only).
-            CreateShadowSpot("Panelling Rake Left", new Vector3(-5.8f, 6.2f, 2.2f), new Vector3(-.6f, 3.2f, 6.4f), 38f, .9f).shadows = LightShadows.None;
-            CreateShadowSpot("Panelling Rake Right", new Vector3(5.8f, 6.2f, 2.2f), new Vector3(.6f, 3.2f, 6.4f), 38f, .9f).shadows = LightShadows.None;
-            CreateShadowSpot("Bench Front Glow", new Vector3(0f, 3.4f, -1.6f), new Vector3(0f, 1.3f, 4.6f), 50f, .55f).shadows = LightShadows.None;
-            // Broad fill over the well; shadowless because its wide cone gives only soft, costly pew shadows.
-            CreateShadowSpot("Well Spot", new Vector3(0f, 9.3f, -.6f), new Vector3(0f, 0f, 1.0f), 58f, .55f).shadows = LightShadows.None;
-            CreateShadowSpot("Witness Spot", new Vector3(1.6f, 9.2f, -2.4f), new Vector3(3.8f, 1.2f, 1.5f), 36f, 1.0f);
-            // Separation lights: a cool-neutral rim from behind each principal lifts dark hair, gowns and coats off the
-            // brown woodwork without brightening the room. Narrow and shadowless.
-            CreateRimLight("Judge Rim", new Vector3(0f, 4.5f, 6.35f), new Vector3(0f, 2.55f, 5.85f), 34f, 1.1f);
-            CreateRimLight("Witness Rim", new Vector3(5.4f, 3.3f, 2.6f), new Vector3(3.7f, 1.95f, 1.5f), 28f, 1.0f);
-            CreateRimLight("Defence Rim", new Vector3(-2.2f, 3.6f, 3.4f), new Vector3(-2.55f, 1.55f, .65f), 26f, .8f);
-            CreateRimLight("Prosecution Rim", new Vector3(2.2f, 3.6f, 3.4f), new Vector3(2.55f, 1.55f, .65f), 26f, .8f);
-            CreateRimLight("Accused Rim", new Vector3(-3.3f, 3.2f, .2f), new Vector3(-3.3f, 1.0f, -2.4f), 26f, .7f);
-            // ponytail: one room probe captures the static chamber once; moving-room reflections would need refresh scheduling.
-            var probe = new GameObject("Courtroom architectural reflection", typeof(ReflectionProbe)).GetComponent<ReflectionProbe>();
-            probe.transform.position = new Vector3(0, 4.5f, -3f); probe.size = new Vector3(24, 12, 32);
-            probe.mode = ReflectionProbeMode.Realtime; probe.refreshMode = ReflectionProbeRefreshMode.OnAwake;
-            probe.timeSlicingMode = ReflectionProbeTimeSlicingMode.AllFacesAtOnce; probe.resolution = 128;
-            probe.boxProjection = true; probe.intensity = .65f; probe.shadowDistance = 0f;
-        }
-
-        private static void CreateRimLight(string name, Vector3 position, Vector3 target, float angle, float intensity)
-        {
-            var light = new GameObject(name, typeof(Light)).GetComponent<Light>(); light.type = LightType.Spot;
-            light.transform.SetPositionAndRotation(position, Quaternion.LookRotation(target - position));
-            light.spotAngle = angle; light.innerSpotAngle = angle * .5f; light.range = Vector3.Distance(position, target) + 1.5f;
-            light.intensity = intensity; light.color = new Color(.92f, .95f, 1f); light.shadows = LightShadows.None;
-        }
-
         private static void CreateAccentLight(string name, Vector3 position, Color color, float range, float intensity)
         {
             var light = new GameObject(name, typeof(Light)).GetComponent<Light>(); light.type = LightType.Point; light.transform.position = position; light.color = color; light.range = range; light.intensity = intensity; light.shadows = LightShadows.None;
-        }
-
-        private static Light CreateShadowSpot(string name, Vector3 position, Vector3 target, float angle, float intensity)
-        {
-            var light = new GameObject(name, typeof(Light)).GetComponent<Light>(); light.type = LightType.Spot;
-            light.transform.SetPositionAndRotation(position, Quaternion.LookRotation(target - position));
-            light.spotAngle = angle; light.innerSpotAngle = angle * .55f; light.range = 18f; light.intensity = intensity; light.color = new Color(1f, .93f, .84f);
-            light.shadows = LightShadows.Soft; light.shadowStrength = .72f; light.shadowResolution = LightShadowResolution.High; light.shadowBias = .03f; light.shadowNormalBias = .25f;
-            return light;
         }
 
         private static void CreateGallery(string name, float x, Color wood, Color upholstery)

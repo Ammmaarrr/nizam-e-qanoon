@@ -6,7 +6,7 @@ of the linked official source; this is a regression suite, not legal advice.
 from __future__ import annotations
 
 from pathlib import Path
-import shutil
+import os
 import yaml
 
 PACKET_VERSION = "0.13.7-candidate"
@@ -79,6 +79,17 @@ CASES = (
 )
 
 
+def _put(path: Path, content: bytes) -> None:
+    """Writes a packet file whole or not at all, and only when it differs: another process reading the same folder never
+    finds half a file (D-429)."""
+    if path.is_file() and path.read_bytes() == content:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_name(f"{path.name}.{os.getpid()}.part")
+    partial.write_bytes(content)
+    os.replace(partial, path)
+
+
 def materialize(root: Path) -> dict[str, Path]:
     """Write validated temporary packet folders for local/Kaggle evaluation only."""
     out: dict[str, Path] = {}
@@ -89,7 +100,9 @@ def materialize(root: Path) -> dict[str, Path]:
             # The service may be constructed repeatedly against the same runtime
             # directory (tests and restart recovery).  The source packet is fixed,
             # so refreshing it in place is safe and avoids a needless startup crash.
-            shutil.copytree(folder, destination, dirs_exist_ok=True)
+            for source in folder.rglob("*"):
+                if source.is_file():
+                    _put(destination / source.relative_to(folder), source.read_bytes())
             out[case["case_id"]] = destination
             continue
         case_id = case["case_id"]; authority_id, title, citation, proposition, url = case["authority"]
@@ -97,12 +110,12 @@ def materialize(root: Path) -> dict[str, Path]:
         issue = {"id": "merits", "question": "Does the packet support the relief or position advanced?", "evidentiary_limits": [case["fact"]], "record_refs": ["record.fact"], "authority_refs": [authority_id]}
         state = {"id": "respond", "when_to_use": "The opposing party advances a proposition beyond the packet.", "text": f"[{authority_id}] supplies only the proposition in this packet. The opposing submission must be tested against the fixed record.", "authority_refs": [authority_id]}
         rounds = {name: ["merits"] for name in ("opening", "grounds", "bench", "response_rebuttal", "closing_order")}
-        (folder / "overview.md").write_text(f"# {case_id}\n\nFictional {case['track']} evaluation packet.\n", encoding="utf-8")
-        (folder / "agreed_record.md").write_text(f"- [record.fact] {case['fact']}\n", encoding="utf-8")
+        _put(folder / "overview.md", (f"# {case_id}\n\nFictional {case['track']} evaluation packet.\n").encode("utf-8"))
+        _put(folder / "agreed_record.md", (f"- [record.fact] {case['fact']}\n").encode("utf-8"))
         dump = lambda value: yaml.safe_dump(value, sort_keys=False, allow_unicode=True)
-        (folder / "authorities.yaml").write_text(dump({"case_id": case_id, "version": PACKET_VERSION, "authorities": [{"id": authority_id, "title": title, "citation": citation, "court": "Pakistan Code", "aliases": [citation], "source_url": url, "proposition": proposition, "kind": "statute"}]}), encoding="utf-8")
-        (folder / "disputed_issues.yaml").write_text(dump({"case_id": case_id, "version": PACKET_VERSION, "issues": [issue], "state_arguments": [state], "round_issues": rounds}), encoding="utf-8")
-        (folder / "burden_map.yaml").write_text(dump({"case_id": case_id, "version": PACKET_VERSION, "standing_burden": {"bearer": "Party asserting relief", "rule": "Each side must remain within the fixed record and listed authority.", "authority_refs": [authority_id]}, "issues": {"merits": {"must_establish": "The asserted proposition is supported by the packet.", "failure_consequence": "The court must not adopt a proposition outside the packet."}}}), encoding="utf-8")
-        (folder / "reviewer_signoff.md").write_text("# Legal reviewer sign-off\n\n- Approved for baseline measurement: No\n", encoding="utf-8")
+        _put(folder / "authorities.yaml", (dump({"case_id": case_id, "version": PACKET_VERSION, "authorities": [{"id": authority_id, "title": title, "citation": citation, "court": "Pakistan Code", "aliases": [citation], "source_url": url, "proposition": proposition, "kind": "statute"}]})).encode("utf-8"))
+        _put(folder / "disputed_issues.yaml", (dump({"case_id": case_id, "version": PACKET_VERSION, "issues": [issue], "state_arguments": [state], "round_issues": rounds})).encode("utf-8"))
+        _put(folder / "burden_map.yaml", (dump({"case_id": case_id, "version": PACKET_VERSION, "standing_burden": {"bearer": "Party asserting relief", "rule": "Each side must remain within the fixed record and listed authority.", "authority_refs": [authority_id]}, "issues": {"merits": {"must_establish": "The asserted proposition is supported by the packet.", "failure_consequence": "The court must not adopt a proposition outside the packet."}}})).encode("utf-8"))
+        _put(folder / "reviewer_signoff.md", ("# Legal reviewer sign-off\n\n- Approved for baseline measurement: No\n").encode("utf-8"))
         out[case_id] = folder
     return out

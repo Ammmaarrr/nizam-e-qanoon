@@ -12,10 +12,14 @@ namespace NizamEQanoon.Unity
     // mic buffer, and shrinking the mic window starved the STT/TTS timeout - so they are split here.
     [Serializable] public class VoiceConfig { public string sttUrl; public string ttsUrl; public string language; public string sttModel; public string ttsModel; public int timeoutSeconds; public int recordingSeconds; public VoiceProfile[] characterVoices; }
     [Serializable] public class VoiceProfile { public string characterId; public string voice; public float rate = 1f; public float pitch = 1f; }
-    [Serializable] public class SpeechText { public string text; }
-    [Serializable] public class SpeechRequest { public string characterId; public string text; public string voice; public string language; }
-    public interface ISpeechToTextService { System.Collections.IEnumerator Transcribe(byte[] wav, Action<string> success, Action<string> failure); }
-    // Successful synthesis transfers ownership of the generated clip to the caller.
+    // What was heard (D-431): the words, en or ur, where it was read (gpu | local), and the objection or ruling it calls out.
+    [Serializable] public class SpeechText { public string text; public string language; public string engine; public float seconds; public string call; }
+    /// <summary>How a recording is to be read. Partial: counsel is still speaking. Ground: the Court has just asked for one.</summary>
+    public struct SpeechAsk { public string Language; public bool Partial, Judge, Ground; }
+    [Serializable] public class SpeechRequest { public string characterId; public string text; public string voice; public string language; public bool whole; }
+    public interface ISpeechToTextService { System.Collections.IEnumerator Transcribe(byte[] wav, SpeechAsk ask, Action<SpeechText> success, Action<string> failure); }
+    // Successful synthesis transfers ownership of the generated clip to the caller. A whole line that was never recorded succeeds
+    // with no clip: the caller then asks for it a sentence at a time (D-434).
     public interface ITextToSpeechService { IEnumerator Speak(SpeechRequest request, Action<AudioClip> success, Action<string> failure); }
     public interface ISpeechAnimationController { void StartSpeech(string characterId); void StopSpeech(string characterId); }
     public static class CourtroomVoiceConfig
@@ -45,15 +49,16 @@ namespace NizamEQanoon.Unity
     {
         private readonly string endpoint; private readonly string model; private readonly int timeoutSeconds;
         public HttpSpeechToTextService(string value, string selectedModel, int timeout) { endpoint = value; model = selectedModel; timeoutSeconds = timeout; }
-        public IEnumerator Transcribe(byte[] wav, Action<string> success, Action<string> failure)
+        public IEnumerator Transcribe(byte[] wav, SpeechAsk ask, Action<SpeechText> success, Action<string> failure)
         {
-            using (var request = new UnityWebRequest(endpoint, UnityWebRequest.kHttpVerbPOST))
+            var address = $"{endpoint}{(endpoint.Contains("?") ? "&" : "?")}language={(string.IsNullOrEmpty(ask.Language) ? "auto" : ask.Language)}{(ask.Partial ? "&partial=true" : "")}{(ask.Judge ? "&judge=true" : "")}{(ask.Ground ? "&ground=true" : "")}";
+            using (var request = new UnityWebRequest(address, UnityWebRequest.kHttpVerbPOST))
             {
                 request.uploadHandler = new UploadHandlerRaw(wav); request.downloadHandler = new DownloadHandlerBuffer(); request.SetRequestHeader("Content-Type", "audio/wav"); if (!string.IsNullOrWhiteSpace(model)) request.SetRequestHeader("X-Nizam-Speech-Model", model); request.timeout = timeoutSeconds;
                 yield return request.SendWebRequest();
                 if (request.result != UnityWebRequest.Result.Success) { failure(request.error); yield break; }
                 var response = JsonUtility.FromJson<SpeechText>(request.downloadHandler.text);
-                if (response == null || string.IsNullOrWhiteSpace(response.text)) failure("empty transcript"); else success(response.text.Trim());
+                if (response == null || string.IsNullOrWhiteSpace(response.text)) failure("empty transcript"); else { response.text = response.text.Trim(); success(response); }
             }
         }
     }
@@ -69,7 +74,7 @@ namespace NizamEQanoon.Unity
                 request.uploadHandler = new UploadHandlerRaw(System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(speech))); request.downloadHandler = new DownloadHandlerAudioClip(endpoint, AudioType.WAV); request.SetRequestHeader("Content-Type", "application/json"); if (!string.IsNullOrWhiteSpace(model)) request.SetRequestHeader("X-Nizam-Speech-Model", model); request.timeout = timeoutSeconds;
                 yield return request.SendWebRequest();
                 if (request.result != UnityWebRequest.Result.Success) { failure(request.error); yield break; }
-                success(DownloadHandlerAudioClip.GetContent(request));
+                success(request.responseCode == 204 ? null : DownloadHandlerAudioClip.GetContent(request));
             }
         }
     }

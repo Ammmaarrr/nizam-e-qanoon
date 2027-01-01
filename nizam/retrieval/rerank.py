@@ -128,6 +128,7 @@ def rerank(r: LexicalResult, reranker=None, connect_fn=None, within=None) -> Lex
     r.candidates = [replace(c, rank=i) for i, c in enumerate(cited + rest + tail, 1)]
     r.trace["rerank"] = {"model": info.model, "revision": info.revision, "kind": info.kind, "device": info.device,
                          "precision": getattr(info, "precision", "fp16"),
+                         **({"packing": p} if (p := getattr(rr, "packing", None)) else {}),
                          "passage_chars": chars, "depth": depth, "scored": len(head),
                          "passages_ms": round((t1 - t0) * 1000), "score_ms": round((t2 - t1) * 1000),
                          "scores": {c.unit_id: c.rerank_score for c in scored}}

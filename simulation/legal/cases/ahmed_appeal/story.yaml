@@ -19,7 +19,7 @@ beats:
   - kicker: "THE WITNESS"
     text: "Against him stands one witness, Sana Tariq, a neighbour, who saw a man leave the building in the dark. The next morning she told the police she could not see his face. Today, under oath, she will point at Ahmed Khan in the dock."
   - kicker: "THE CHARGE"
-    text: "The charge is qatl-i-amd, under {PPC-302}. The State says the circumstances fit together. If they do, your client may be sentenced to death."
+    text: "The charge is qatl-i-amd, under {PPC-302}. The State says the circumstances fit together. If they do, Ahmed Khan may be sentenced to death."
   - kicker: "YOU ARE THE DEFENCE"
     text: "If one link breaks, he walks free. You are counsel for the defence. Find the broken link."
 clerk: "Order! The court is in session. All rise."
@@ -44,5 +44,15 @@ briefing:
     - "The morning after, Sana told the police that poor light kept her from seeing the man's face. No identification parade was held; she identifies the accused for the first time in court."
     - "The knife came from a shared storeroom; its blood is unmatched and it bears no fingerprints."
     - "The tower covers a broad area that includes the accused's own home: it does not place him in the office."
-  witness: "Sana Tariq (PW-1), a neighbour, saw a man of the accused's general build leave the building in the dark. Her statement to the police the next morning says the light was too poor to see his face. The State examines her first; then she is yours to cross-examine."
+  witness: "Sana Tariq (PW-1), a neighbour, saw a man of the accused's general build leave the building in the dark. Her statement to the police the next morning says the light was too poor to see his face. The State examines her first; then the defence cross-examines her."
   task: "You appear for the accused. Object when the State's questions break the rules of evidence, cross-examine the witness, and reply to the State's summing up. The judgment turns on what you draw out of the evidence and what you argue."
+# D-429: what changes in the prologue, the opening and the case file when the player is not the defence. The facts are the same.
+roles:
+  prosecution:
+    beat: {kicker: "YOU ARE THE STATE", text: "You prosecute. The burden is yours from the first word to the last, and it never moves. Build the chain, and keep every link in it."}
+    plea_recorded: "The plea is recorded under {CRPC-265E}, and the trial proceeds. Mr. Prosecutor, your first witness."
+    task: "You appear for the State. Examine your witnesses without leading them, object when the defence breaks the rules of evidence, and sum up. You must prove the charge beyond reasonable doubt, by lawful evidence."
+  judge:
+    beat: {kicker: "YOU ARE THE JUDGE", text: "Two counsel will argue before you, and neither will tell you everything. Rule on what they object to. Ask what they leave out. Then decide, and give your reasons."}
+    plea_recorded: "The plea is recorded under {CRPC-265E}, and the trial proceeds. Is the State ready?"
+    task: "You preside. Rule on objections, put the Court's own questions, put to the accused every circumstance you may use against him, hear both sides, and pronounce judgment with reasons. A higher court will read it."

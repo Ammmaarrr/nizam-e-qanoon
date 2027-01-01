@@ -1049,9 +1049,8 @@ namespace NizamEQanoon.Unity.Tests
             var voice = root.AddComponent<CourtroomVoiceController>();
             var allowed = true;
             voice.Initialize(simulation, root.AddComponent<CourtroomEventDispatcher>(), ui,
-                root.AddComponent<CourtroomAnimationController>(), root.AddComponent<CourtroomAudioManager>(), () => allowed);
+                root.AddComponent<CourtroomAnimationController>(), Audio(root), () => allowed);
             var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
-            var transcribe = typeof(CourtroomVoiceController).GetMethod("Transcribe", flags);
             var input = GameObject.Find("Courtroom UI").transform.Find("Student Input").GetComponent<TMP_InputField>(); // hidden until there is something to write (D-410)
             for (var scenario = 0; scenario < 4; scenario++)
             {
@@ -1059,18 +1058,88 @@ namespace NizamEQanoon.Unity.Tests
                 ui.SetTrialStage("examination"); ui.SetTrialPrompt("Ask a question."); input.text = "Original draft";
                 var provider = new DelayedTranscription();
                 typeof(CourtroomVoiceController).GetField("stt", flags).SetValue(voice, provider);
-                var routine = voice.StartCoroutine((IEnumerator)transcribe.Invoke(voice, new object[] { new byte[0] }));
-                yield return null;
+                CourtroomVoiceController.RecordedInstead = Tone(1f);
+                voice.ToggleRecording();
+                Assert.IsTrue(voice.IsRecording, "Speaking starts at once.");
+                yield return new WaitForSecondsRealtime(.6f);
+                voice.ToggleRecording();
+                Assert.IsTrue(voice.IsReading);
                 if (scenario == 0) input.text = "My typed correction";
                 if (scenario == 1) { allowed = false; ui.SetTrialStage("complete"); }
                 if (scenario == 3) { voice.enabled = false; voice.enabled = true; }
                 provider.Release = true;
-                yield return routine;
-                Assert.AreEqual(scenario == 0 ? "My typed correction" : scenario == 2 ? "Recognized speech" : "Original draft", input.text);
+                yield return null; yield return null; yield return null;
+                Assert.IsFalse(voice.IsReading);
+                Assert.AreEqual(scenario == 0 ? "My typed correction" : scenario == 2 ? "Original draft Recognized speech" : "Original draft", input.text, $"scenario {scenario}");
                 if (scenario == 1) Assert.IsFalse(input.interactable);
             }
             Object.Destroy(root);
             yield return null;
+        }
+
+        private static CourtroomAudioManager Audio(GameObject root) { var audio = root.AddComponent<CourtroomAudioManager>(); audio.Initialize(); return audio; }
+        // A voice for the recogniser to be given: half-second bursts at a speaking level.
+        private static float[] Tone(float seconds, float after = 0f)
+        {
+            var samples = new float[(int)((seconds + after) * SpeechActivity.Rate)];
+            for (var index = 0; index < seconds * SpeechActivity.Rate; index++) samples[index] = .2f * Mathf.Sin(index * .12f);
+            return samples;
+        }
+
+        private sealed class ScriptedTranscription : ISpeechToTextService
+        {
+            public readonly System.Collections.Generic.List<SpeechAsk> Asked = new System.Collections.Generic.List<SpeechAsk>();
+            public IEnumerator Transcribe(byte[] wav, SpeechAsk ask, System.Action<SpeechText> success, System.Action<string> failure)
+            {
+                Asked.Add(ask); yield return null;
+                success(new SpeechText { text = ask.Partial ? "Was the lamp" : "Was the lamp lit?", language = "en", engine = "gpu" });
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator SpokenWordsAppearWhileSpeakingAndTheMicrophoneClosesItself()
+        {
+            var root = new GameObject("Live dictation");
+            var ui = root.AddComponent<CourtroomPresentation>(); var simulation = new CourtroomSimulation(new NoopBackend()); ui.Initialize(simulation);
+            string sent = null; ui.ConfigureTrial(text => sent = text);
+            var voice = root.AddComponent<CourtroomVoiceController>(); var audio = Audio(root);
+            voice.Initialize(simulation, root.AddComponent<CourtroomEventDispatcher>(), ui, root.AddComponent<CourtroomAnimationController>(), audio, () => true);
+            ui.ConfigureVoice(voice); ui.SetTrialStage("examination"); ui.SetTrialPrompt("Ask a question.");
+            var provider = new ScriptedTranscription();
+            typeof(CourtroomVoiceController).GetField("stt", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(voice, provider);
+            var level = audio.VoiceVolume; var channel = GameObject.Find("Audio Voice").GetComponent<AudioSource>();
+            CourtroomVoiceController.RecordedInstead = Tone(2.2f, 4f);
+            voice.ToggleRecording();
+            yield return new WaitForSecondsRealtime(1.8f);
+            Assert.IsTrue(voice.IsRecording);
+            Assert.AreEqual("Was the lamp", ui.Draft, "The words appear while they are being said.");
+            Assert.Greater(voice.Level, .3f);
+            Assert.Less(channel.volume, level * .2f, "The Court is quieter while the player speaks.");
+            var deadline = Time.realtimeSinceStartup + 4f;
+            while ((voice.IsRecording || voice.IsReading) && Time.realtimeSinceStartup < deadline) yield return null;
+            yield return null;
+            Assert.IsFalse(voice.IsRecording, "The microphone closes when the player stops.");
+            Assert.AreEqual("Was the lamp lit?", ui.Draft);
+            Assert.AreEqual(level, channel.volume, .001f);
+            Assert.AreEqual("auto", provider.Asked[0].Language);
+            Assert.AreEqual(1, provider.Asked.FindAll(ask => !ask.Partial).Count, "What was read at the pause is used; it is not read again.");
+            Assert.IsNull(sent, "Nothing is said to the court until the player sends it.");
+            Object.Destroy(root); yield return null;
+        }
+
+        [Test]
+        public void UrduInTheDraftIsShownJoinedAndRightToLeft()
+        {
+            var root = new GameObject("Urdu draft");
+            var ui = root.AddComponent<CourtroomPresentation>(); ui.Initialize(new CourtroomSimulation(new NoopBackend())); ui.ConfigureTrial(_ => { });
+            var field = GameObject.Find("Courtroom UI").transform.Find("Student Input").GetComponent<TMP_InputField>(); var reading = field.transform.Find("Urdu Reading").GetComponent<TMP_Text>();
+            const string urdu = "\u06a9\u06cc\u0627 \u0631\u0648\u0634\u0646\u06cc \u062a\u06be\u06cc\u061f";
+            field.text = urdu;
+            Assert.IsTrue(reading.gameObject.activeSelf); Assert.AreEqual(0f, field.textComponent.alpha);
+            Assert.AreNotEqual(urdu, reading.text, "The letters are joined for display."); Assert.AreEqual(urdu, field.text, "What is sent is what was written.");
+            field.text = "Was it lit?";
+            Assert.IsFalse(reading.gameObject.activeSelf); Assert.AreEqual(1f, field.textComponent.alpha);
+            Object.DestroyImmediate(root);
         }
 
         [UnityTest]
@@ -1135,9 +1204,9 @@ namespace NizamEQanoon.Unity.Tests
         private sealed class CapturedTranscription : ISpeechToTextService
         {
             public byte[] Audio;
-            public IEnumerator Transcribe(byte[] wav, System.Action<string> success, System.Action<string> failure)
+            public IEnumerator Transcribe(byte[] wav, SpeechAsk ask, System.Action<SpeechText> success, System.Action<string> failure)
             {
-                Audio = wav; success("Captured fixture"); yield break;
+                Audio = wav; success(new SpeechText { text = "Captured fixture" }); yield break;
             }
         }
 
@@ -1271,10 +1340,10 @@ namespace NizamEQanoon.Unity.Tests
         private sealed class DelayedTranscription : ISpeechToTextService
         {
             public bool Release;
-            public IEnumerator Transcribe(byte[] wav, System.Action<string> success, System.Action<string> failure)
+            public IEnumerator Transcribe(byte[] wav, SpeechAsk ask, System.Action<SpeechText> success, System.Action<string> failure)
             {
                 while (!Release) yield return null;
-                success("Recognized speech");
+                success(new SpeechText { text = "Recognized speech" });
             }
         }
 

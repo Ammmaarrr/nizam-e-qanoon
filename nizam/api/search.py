@@ -226,10 +226,15 @@ def register(app, resolved, ranked_fn=None) -> None:
             return dict(query=body.q, kind='law_discovery', scope=scope, mode=dict(searched=False),
                         refer_to='precedent' if finding.kind == 'source' else None,
                         note=findings[0]['reason'], scope_findings=findings, results=[])
+        from nizam.api.answers import ModelsDown, models_check
+        if ranked_fn is None:
+            try:
+                models_check(("search",))                 # D-427
+            except ModelsDown as exc:
+                raise HTTPException(503, detail=exc.detail()) from exc
         r = (ranked_fn or ranked)(spec, f, max(body.limit, SLATE_K))
         if r.degraded:
             # D-364 (owner, 15 Dec 2026): no lexical-only or unreranked results while a GPU model is down; say so
-            from nizam.api.answers import ModelsDown
             raise HTTPException(503, detail=ModelsDown("search", r.degraded).detail())
         head = r.candidates[:body.limit]
         with unit_search.session(r.filters) as s:

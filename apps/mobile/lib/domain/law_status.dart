@@ -25,8 +25,18 @@ StatusWording lawStatusWording({
   String? commencedOn,
 }) {
   switch (currency) {
+    case 'not_yet':
+      // D-427: the date chosen is before the law was made, or before it commenced
+      return reason == 'not_yet_commenced'
+          ? StatusWording(Standing.notLaw, 'Not yet in force',
+              'On the date chosen this law had been made but had not commenced'
+              '${commencedOn == null ? '' : '. It came into force on $commencedOn'}.')
+          : const StatusWording(Standing.notLaw, 'Not yet made', 'This law did not exist on the date chosen.');
     case 'current':
       switch (reason) {
+        case 'in_force_then':
+          return StatusWording(Standing.inForce, 'In force then',
+              'It was law on the date chosen. It stopped being law later${_on(repealedOn ?? notCurrentFrom)}.');
         case 'owner_presumption_in_force':
           return const StatusWording(
             Standing.presumed,

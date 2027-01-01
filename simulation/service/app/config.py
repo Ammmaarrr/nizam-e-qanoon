@@ -39,11 +39,19 @@ class Settings:
     request_timeout_seconds: float = float(os.getenv("NQ_LLM_TIMEOUT", "650"))
     voice_enabled: bool = os.getenv("NQ_VOICE_ENABLED", "true").lower() == "true"
     voice_stt_model: str = os.getenv("NQ_VOICE_STT_MODEL", "base")
-    voice_stt_language: str = os.getenv("NQ_VOICE_STT_LANGUAGE", "en")
+    voice_stt_language: str = os.getenv("NQ_VOICE_STT_LANGUAGE", "auto")   # auto | en | ur (D-431)
+    voice_stt_url: str = os.getenv("NQ_SPEECH_URL", "")                    # a GPU recogniser's address; empty: this machine
+    voice_stt_token: str = os.getenv("NQ_SPEECH_TOKEN", "")
+    voice_stt_court_words: bool = os.getenv("NQ_VOICE_STT_COURT_WORDS", "true").lower() == "true"
     voice_max_audio_bytes: int = int(os.getenv("NQ_VOICE_MAX_AUDIO_BYTES", str(10 * 1024 * 1024)))
     voice_dir: Path = SIMULATION_ROOT / "service" / "voice_models"
     # D-415: the spoken audio of lines fixed by the case file (TrialStore.fixed_lines), kept so a hearing does not make them again
     voice_cache_dir: Path = SIMULATION_ROOT / "service" / "voice_models" / "cache"
+    voice_pack_dir: Path = Path(os.getenv("NQ_VOICE_PACK_DIR") or SIMULATION_ROOT / "voice_pack")   # the case's recorded lines (D-434)
+    # the live voice for lines nobody could record (D-434): llama.cpp's server, by path or by address; none installed, none used
+    voice_live_server: str = os.getenv("NQ_LIVE_VOICE", str(SIMULATION_ROOT / "service" / "voice_models" / "mio" / "llama" / "llama-server"))
+    # D-454: a GPU session that also writes the live voice's codes (the recogniser's own, same token); empty: made on this machine
+    voice_live_url: str = os.getenv("NQ_LIVE_VOICE_URL", "")
     # D-415: load the English voice in the background when the service starts, so the first line spoken does not wait
     voice_warm_on_start: bool = os.getenv("NQ_VOICE_WARM", "true").lower() == "true"
     # Urdu TTS: Piper (the English voice) has no Urdu voice at all, and the free local MMS-TTS model read Urdu with a

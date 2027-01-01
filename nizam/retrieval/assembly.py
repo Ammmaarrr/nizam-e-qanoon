@@ -340,6 +340,7 @@ def _frame(s, live, units: dict, text_of: dict, asked: set, cov: dict) -> list[_
     under it is heard (law_frame reads the headings and the words). cov['frame'] names them for the reply."""
     order = list(dict.fromkeys(units[b.unit_id].instrument_id for b in live))[:LF.FRAME_LAWS]
     rows = s.frame_units(order, LF.APPLIES_HEADING, LF.PROCEDURE_HEADING)
+    divs = s.division_units(order, LF.DIVISION_TEXT)
     size = {iid: n for iid, _u, _a, _p, n in rows}
     governing = {iid: [b.unit_id for b in live if units[b.unit_id].instrument_id == iid] for iid in order}
     naming: dict[str, None] = {}
@@ -348,13 +349,14 @@ def _frame(s, live, units: dict, text_of: dict, asked: set, cov: dict) -> list[_
     for dst, x in named:
         if x in src and src[x][0] != dst:
             naming.setdefault(src[x][0])
-    got = s.units([u for u in dict.fromkeys([r[1] for r in rows] + list(naming)) if u not in units])
+    got = s.units([u for u in dict.fromkeys([r[1] for r in rows] + [d[1] for d in divs] + list(naming)) if u not in units])
     have = {**got, **units}
     # on_subject: governing units whose heading shares a content word with the question, so a law the writer did not
     # use can still be named to the reader with what it applies to (a cantonment has its own rent law)
     frame: dict[str, list] = {"applies": [], "procedure": [],
                               "on_subject": [u for iid in order for u in governing[iid]
-                                             if _stems(units[u].heading or "") & asked]}
+                                             if _stems(units[u].heading or "") & asked],
+                              "division": {}}         # D-447: {the unit: the governing units its Part or Chapter holds}
     out: list[_Cand] = []
 
     def add(kind: str, uid: str, reason: str):
@@ -363,9 +365,19 @@ def _frame(s, live, units: dict, text_of: dict, asked: set, cov: dict) -> list[_
         frame[kind].append(uid)
         out.append(_Cand(uid, uid, u.instrument_id, "reference", reason, u.nodes, u.path))
     for k, iid in enumerate(order):
+        # D-447: what the governing rule's own Part or Chapter reaches, before what the whole law does
+        for i, uid, at in divs:
+            if i != iid or uid not in have:
+                continue
+            kinds = {kind for kind, _x in LF.division_lines(render(have[uid].nodes, have[uid].path))}
+            under = [g for g in governing[iid] if g != uid and any(
+                at.get(kind) and (units[g].path or "").startswith(at[kind] + ".") for kind in kinds)]
+            if under and sum(have[x].instrument_id == iid for x in frame["division"]) < LF.DIVISIONS_PER_LAW:
+                frame["division"][uid] = under
+                add("applies", uid, "says what the Part or Chapter of this rule applies to")
         n = 0
         for i, uid, applies, _p, _n in rows:
-            if i == iid and applies and uid in have and n < LF.APPLIES_PER_LAW \
+            if i == iid and applies and uid in have and uid not in frame["division"] and n < LF.APPLIES_PER_LAW \
                     and LF.scope_lines(render(have[uid].nodes, have[uid].path)):
                 add("applies", uid, "says what this law applies to")
                 n += 1

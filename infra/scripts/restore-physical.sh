@@ -124,5 +124,6 @@ wait_ready nizam-postgres
 printf 'ALTER ROLE :"u" PASSWORD :%s;\n' "'pw'" \
   | docker exec -i nizam-postgres psql -U "$USER_" -d postgres -q -v u="$USER_" -v pw="$POSTGRES_PASSWORD"
 echo "restore-physical: cluster replaced in $(( $(date +%s) - started ))s; password set from infra/.env"
+bash scripts/api-role.sh      # the copied cluster holds another machine's password for the API's login (D-428)
 install_encoder "$DIR" | sed 's/^/restore-physical: /' || die "encoder not installed"
 check_signature nizam-postgres

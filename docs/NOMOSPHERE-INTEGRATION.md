@@ -45,6 +45,10 @@ Choose the model in `service/.env` (the repository does not contain any keys):
   relay `http://127.0.0.1:8899`, the token from `~/.nq/`) and starts the service on `0.0.0.0:8100`. The original
   Qwen3-14B launcher (`ml/courtroom_corpus/kaggle/live_backend/README.md`) is kept. The token never goes in the
   repository.
+- **The speech recogniser (optional, D-431, D-442):** `KG_ACCOUNT=n bash tools/kaggle/nq_live.sh speechpush` serves
+  whisper-large-v3-turbo in 8 bits on one Kaggle T4; `KG_SPEECH_ACCOUNT=n` before `nq_connect.sh` connects it. Without it
+  dictation is read on this machine, which is good enough for English only. On an account that also holds the private datasets
+  `nq-llama-server` (`serverput`) and `nq-mio-voice` (`voiceput`), the same session makes the court's live voices (D-454).
 
 ## 2. Build and install the courtroom app (Android)
 
@@ -70,6 +74,12 @@ with Unity's automatic choice the player took Vulkan, and it crashed 16 s after 
 With no file configured the tab says the courtroom is not available yet. Android asks the reader once to allow this
 app to install apps. A Google Play release cannot use that permission; there the courtroom gets its own listing and
 the button opens it.
+
+**On a phone (D-439).** A tap on the court hurries the speaker, a finger drawn across it looks about, and a finger that
+began on a button does neither (`unity/Assets/Scripts/CourtroomTouch.cs`). The scene starts on Low detail and is drawn at 720
+lines (900 on Medium, 1080 on High) whatever the screen has; Settings offers all three. Many papers are one shape there rather
+than one shape drawn many times, because OpenGL ES promises a vertex shader only 256 vectors. The interface starts at 125%. The
+recorded voices are not in the app: the courtroom service sends them, so a phone hears a new pack without an update.
 
 **Its address.** The Nizam app opens the courtroom with the courtroom service's address (`NOMOSPHERE_BASE_URL`, the
 intent extra `nq_backend_url`), and the courtroom's voice routes follow it (`unity/Assets/Scripts/LaunchSettings.cs`).
@@ -101,5 +111,6 @@ its size. Off Android the tab says the courtroom runs as its own Android app.
 ## Known limits
 
 - The Nizam app and the courtroom app are two Android apps. The Nizam app does not log the user in to the courtroom.
-- The courtroom has been run on one Samsung phone and on Windows. It has not been run on other devices.
+- The courtroom has been run on one Samsung phone (an earlier build), on Windows and on an Android 16 emulator. The build
+  with touch controls (0.2.1, D-439, D-441) has not yet been run on a real phone.
 - The legal packet has not had a lawyer's sign-off, and the hearing says so on screen.

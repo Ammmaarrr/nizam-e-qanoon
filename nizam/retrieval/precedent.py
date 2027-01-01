@@ -254,7 +254,8 @@ def choose_paragraphs(conn, question: str, best: dict, qbits: str, reranker, tra
             out[jid] = (type(best[jid][0])(p) if not isinstance(best[jid][0], str) else p, best[jid][1])
             moved += 1
     trace["paragraph_chooser"] = {"used": True, "model": f"{reranker.info.model}@{reranker.info.revision[:12]}",
-                                  "pairs": len(flat), "moved": moved, "ms": round((time.time() - t) * 1000)}
+                                  "pairs": len(flat), "moved": moved, "ms": round((time.time() - t) * 1000),
+                                  **({"packing": p} if (p := getattr(reranker, "packing", None)) else {})}
     return out
 
 

@@ -59,5 +59,17 @@ namespace NizamEQanoon.Unity.Tests
             StringAssert.Contains("<b>شناخت</b>\nشناخت ثابت نہیں ہوئی۔", text);
             StringAssert.Contains("<b>FEEDBACK</b>\n<b>رائے</b>", text);
         }
+
+        [Test]
+        public void EnglishLineQuotingAnUrduTermStaysLeftAligned()
+        {
+            // Article 71's own text quotes two terms in Arabic script; the law card once drew the whole Article right-aligned.
+            var drawn = UrduText.ForPanel("Oral evidence must be direct (شہادت) in all cases whatever.", text => text.Length, 20);
+            Assert.IsFalse(drawn.Contains(UrduText.RightAligned));
+            Assert.IsFalse(UrduText.HasUrdu(drawn));
+            StringAssert.StartsWith("Oral evidence must be direct (", drawn);
+            StringAssert.EndsWith(") in all cases whatever.", drawn);
+            StringAssert.StartsWith(UrduText.RightAligned, UrduText.ForPanel("گواہ نے CDR کا حوالہ دیا۔", text => text.Length, 200));
+        }
     }
 }

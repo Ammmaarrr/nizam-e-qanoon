@@ -1,0 +1,359 @@
+# PW-4 Inspector Tahir Mehmood, the investigating officer (D-429). In a circumstantial case the investigation is the case:
+# what he did, what he did not do, and what the law required of him. Nothing here goes past agreed_record.md: the tower
+# area, the unreadable car, the shared storeroom, the unmatched blood and the missing parade are all its facts.
+witness: {id: witness_04, name: Inspector Tahir Mehmood, called_as: PW-4}
+prefix: pw4
+facts:
+  - id: pw4.who
+    kind: perception
+    effect: neutral
+    links: []
+    terms: [name, inspector, investigating, officer, police, posted, yourself, station]
+    text: "I am Tahir Mehmood, Inspector. The investigation of this case was entrusted to me."
+  - id: pw4.collected
+    kind: perception
+    effect: prosecution
+    links: [record.cdr, record.cctv]
+    points: -1
+    finding: "The investigating officer produced the call data and the CCTV, which place the accused's phone in the area and a dark car in the street."
+    terms: [collected, evidence, did, investigation, steps, call, data, cctv, seized, record]
+    text: "I collected the call data of the accused's mobile phone and the CCTV of the street, and I recorded the statements of the witnesses."
+  - id: pw4.tower_area
+    kind: perception
+    effect: defence
+    links: [record.cdr]
+    points: 2
+    finding: "The investigating officer accepted that the tower covers the accused's own home as well as the office."
+    terms: [tower, area, cover, home, house, residence, phone, location, coverage, cell]
+    text: "It is correct that the same tower covers the accused's house. The data cannot show which building the phone was in."
+  - id: pw4.no_company_witness
+    kind: perception
+    effect: defence
+    links: [record.cdr]
+    points: 1
+    finding: "No one from the telephone company was examined to prove the call data."
+    terms: [company, telecom, certificate, official, proved, signed, stamp, representative, data, source]
+    text: "I received the data by e-mail from the company. No official of the company is cited as a witness."
+  - id: pw4.car_unknown
+    kind: perception
+    effect: defence
+    links: [record.cctv]
+    points: 2
+    finding: "The investigating officer never connected the dark car to the accused: its plate and driver cannot be seen, and he did not check what vehicle the accused owns."
+    terms: [car, sedan, vehicle, plate, registration, owner, excise, driver, number, belongs]
+    text: "The number plate cannot be read and the driver cannot be seen. I did not ask the Excise office what vehicle the accused owns."
+  - id: pw4.cctv_copied
+    when: {cctv: copied}
+    kind: perception
+    effect: defence
+    links: [record.cctv]
+    points: 2
+    finding: "The CCTV was copied to a USB drive from a shop's recorder; the recorder was not taken, the shopkeeper was not examined, and no forensic report was obtained."
+    terms: [usb, copy, copied, recorder, forensic, laboratory, shop, shopkeeper, original, edited, tampered, dvr]
+    text: "A constable copied it onto a USB from the shop's recorder. I did not take the recorder itself, and I did not send the USB for forensic examination."
+  - id: pw4.cctv_examined
+    when: {cctv: examined}
+    kind: perception
+    effect: prosecution
+    links: [record.cctv]
+    points: -1
+    finding: "The CCTV recorder was examined at the forensic laboratory, which found no sign of editing."
+    terms: [usb, copy, recorder, forensic, laboratory, shop, original, edited, tampered, dvr]
+    text: "I sent the recorder itself to the forensic laboratory. Their report says the recording was not edited."
+  - id: pw4.room_open
+    when: {recovery: open_room}
+    kind: perception
+    effect: defence
+    links: [record.recovery]
+    points: 2
+    finding: "The storeroom had no lock and was used by every family in the building."
+    terms: [storeroom, store, room, lock, key, access, shared, families, residents, open, building]
+    text: "The storeroom has no lock. All fourteen families in the building keep things there."
+  - id: pw4.pointation_constables
+    when: {recovery: pointation}
+    kind: perception
+    effect: defence
+    links: [record.recovery]
+    points: 2
+    finding: "The recovery was witnessed only by two constables under the officer's own command; no resident of the building was asked to attend."
+    terms: [recovery, memo, witness, witnesses, constables, private, public, resident, attested, signed, pointation, independent]
+    text: "The recovery memo is signed by two constables of my own station. I did not ask any resident of the building to join."
+  - id: pw4.disclosure_unrecorded
+    when: {recovery: pointation}
+    kind: perception
+    effect: defence
+    links: [record.recovery]
+    points: 1
+    finding: "The words by which the accused is said to have led the police to the knife were never written down."
+    terms: [disclosure, statement, custody, said, told, words, written, recorded, led, confess]
+    text: "He took us there himself. I did not write down his words before we left the police station."
+  - id: pw4.blood
+    kind: perception
+    effect: defence
+    links: [record.recovery]
+    points: 2
+    finding: "The blood on the knife was never matched to the deceased, and there were no fingerprints on it."
+    terms: [blood, serology, serologist, dna, matched, group, fingerprints, laboratory, report, human]
+    text: "The report says it is human blood. It does not say whose. No fingerprints were found on it."
+  - id: pw4.no_parade
+    kind: perception
+    effect: defence
+    links: [record.identification]
+    points: 2
+    finding: "The investigating officer held no identification parade, and could give no reason for it."
+    terms: [parade, identification, magistrate, lineup, test, held, arranged, pick]
+    text: "I did not arrange an identification parade. I did not think it was necessary."
+  - id: pw4.her_statement
+    kind: perception
+    effect: defence
+    links: [record.identification]
+    points: 2
+    finding: "The investigating officer proved that Sana Tariq's statement to the police says the light was too poor to see the man's face."
+    terms: [statement, sana, tariq, 161, neighbour, recorded, face, light, told, wrote]
+    text: "I recorded the statement of Sana Tariq myself. It is written there that she could not see his face because of the poor light."
+  - id: pw4.no_one_else
+    kind: perception
+    effect: defence
+    links: [record.motive]
+    points: 1
+    finding: "The investigating officer questioned none of the others who owed the deceased money."
+    terms: [others, suspects, debtors, investigate, question, anyone, else, ledger, people]
+    text: "I looked at the accused, because the family suspected him. I did not question the others who owed the deceased money."
+  - id: pw4.arrest
+    kind: perception
+    effect: neutral
+    links: []
+    points: 0
+    finding: ""
+    terms: [arrest, arrested, when, where, ran, absconded, custody, home]
+    text: "I arrested him at his own house two days later. He had not run away."
+  - id: pw4.confession_claim
+    kind: hearsay
+    effect: prosecution
+    planned: true
+    links: [record.absences]
+    terms: []
+    excluded_as: "what the accused is said to have admitted to the police"
+    excluded_by: QSO-38
+    text: "During the interrogation he admitted to me that he had done it."
+  - id: pw4.neighbour_said
+    kind: hearsay
+    effect: prosecution
+    planned: true
+    links: [record.identification]
+    terms: []
+    excluded_as: "what people in the street told the officer"
+    text: "People in the street said they had often seen a car like his there."
+  - id: pw4.leading_presence
+    kind: assertion
+    effect: prosecution
+    planned: true
+    links: [record.cdr]
+    points: -2
+    finding: "In chief the investigating officer agreed, in answer to a leading question no one objected to, that the call data puts the accused at the office."
+    terms: []
+    text: "Yes, that is what the data shows."
+questions:
+  - id: pw4.chief.introduction
+    phase: chief
+    asked_by: prosecution
+    order: first
+    text: "Inspector, you investigated this case?"
+    draws: "pw4.who"
+    flaw: NONE
+    article: QSO-137
+    why: "Introductory and undisputed; Article 137(2) permits leading on it."
+    overruled: "Overruled. The matter is introductory. The witness may answer."
+  - id: pw4.chief.steps
+    phase: chief
+    asked_by: prosecution
+    text: "What evidence did you collect in the course of your investigation?"
+    draws: "pw4.collected"
+    flaw: NONE
+    article: QSO-133
+    why: "An open question about what the officer himself did."
+    overruled: "Overruled. The question is open and relevant. The witness may answer."
+  - id: pw4.chief.arrest
+    phase: chief
+    asked_by: prosecution
+    text: "When and where did you arrest the accused?"
+    draws: "pw4.arrest"
+    flaw: NONE
+    article: QSO-133
+    why: "An open question on a relevant step of the investigation."
+    overruled: "Overruled. The witness may answer."
+  - id: pw4.chief.confession
+    phase: chief
+    asked_by: prosecution
+    text: "And what did the accused tell you when you questioned him in custody?"
+    draws: "pw4.confession_claim"
+    flaw: INADMISSIBLE
+    article: QSO-38
+    why: "A confession made to a police officer may not be proved against the accused at all (Article 38). Only so much of what he said as led to a discovery could be (Article 40)."
+    sustained: "Sustained. You know very well, counsel, that no confession to a police officer may be proved in this Court."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "As my Lord pleases. I will move on."
+  - id: pw4.chief.at_office
+    phase: chief
+    asked_by: prosecution
+    text: "So the call data proves the accused was at the office at the time of the murder?"
+    draws: "pw4.leading_presence"
+    rephrase_draws: "pw4.tower_area"
+    flaw: LEADING
+    article: QSO-137
+    why: "It puts the State's whole case on the phone into the officer's mouth, in examination-in-chief."
+    sustained: "Sustained. Ask him what the data shows, Mr. Prosecutor, and not what you wish it to show."
+    overruled: "Overruled on that ground. The witness may answer."
+    rephrase: "What does the call data show, Inspector?"
+  - id: pw4.chief.street_talk
+    phase: chief
+    asked_by: prosecution
+    text: "What did the people of the street tell you about the car?"
+    draws: "pw4.neighbour_said"
+    flaw: HEARSAY
+    article: QSO-71
+    why: "Whoever saw a car may come and say so. What they told the officer is not direct evidence (Article 71)."
+    sustained: "Sustained. Bring those persons, if you have them."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I withdraw it, my Lord."
+  - id: pw4.cross.tower
+    phase: cross
+    asked_by: defence
+    value: 5
+    text: "The tower that carried his phone also covers his own house. Is that not so?"
+    draws: "pw4.tower_area"
+    flaw: NONE
+    article: QSO-138
+    why: "Leading, and permitted in cross-examination."
+    overruled: "Overruled. Leading is permitted in cross-examination."
+  - id: pw4.cross.car
+    phase: cross
+    asked_by: defence
+    value: 5
+    text: "What did you do to find out whose car is in that recording?"
+    draws: "pw4.car_unknown"
+    flaw: NONE
+    article: QSO-133
+    why: "It tests the investigation on a relevant fact."
+    overruled: "Overruled. The witness will answer."
+  - id: pw4.cross.usb
+    when: {cctv: copied}
+    phase: cross
+    asked_by: defence
+    value: 4
+    text: "Where is the recorder from which this USB was copied, and where is the forensic report on it?"
+    draws: "pw4.cctv_copied"
+    flaw: NONE
+    article: QSO-133
+    why: "The source of the footage goes to whether it can be relied on at all."
+    overruled: "Overruled. The source of the footage is relevant. The witness will answer."
+  - id: pw4.cross.storeroom
+    when: {recovery: open_room}
+    phase: cross
+    asked_by: defence
+    value: 4
+    text: "That storeroom has no lock, and every family in the building uses it?"
+    draws: "pw4.room_open"
+    flaw: NONE
+    article: QSO-138
+    why: "Leading, and permitted in cross-examination."
+    overruled: "Overruled. Leading is permitted in cross-examination."
+  - id: pw4.cross.memo
+    when: {recovery: pointation}
+    phase: cross
+    asked_by: defence
+    value: 5
+    text: "Who witnessed this recovery, apart from your own constables?"
+    draws: "pw4.pointation_constables"
+    flaw: NONE
+    article: QSO-133
+    why: "Section 103 of the Code asks for respectable inhabitants of the locality at a search; who was there is relevant."
+    overruled: "Overruled. The witnesses to the recovery are a relevant matter. The witness will answer."
+  - id: pw4.cross.disclosure
+    when: {recovery: pointation}
+    phase: cross
+    asked_by: defence
+    value: 3
+    text: "Did you write down what the accused said before he is supposed to have led you there?"
+    draws: "pw4.disclosure_unrecorded"
+    flaw: NONE
+    article: QSO-40
+    why: "Article 40 admits only so much of the information as relates distinctly to the discovery, so what was said matters."
+    overruled: "Overruled. What was said, and whether it was recorded, is relevant."
+  - id: pw4.cross.blood
+    phase: cross
+    asked_by: defence
+    value: 5
+    text: "Does the laboratory say that the blood on this knife is Bilal Hussain's?"
+    draws: "pw4.blood"
+    flaw: NONE
+    article: QSO-133
+    why: "It tests whether the recovery connects anyone to the crime."
+    overruled: "Overruled. The witness will answer."
+  - id: pw4.cross.parade
+    phase: cross
+    asked_by: defence
+    value: 4
+    text: "You held no identification parade. Why not?"
+    draws: "pw4.no_parade"
+    flaw: NONE
+    article: QSO-133
+    why: "It goes to the weight of an identification made for the first time in court."
+    overruled: "Overruled. The witness will answer."
+  - id: pw4.cross.sana
+    phase: cross
+    asked_by: defence
+    value: 4
+    text: "You recorded Sana Tariq's statement yourself. What does it say about the man's face?"
+    draws: "pw4.her_statement"
+    flaw: NONE
+    article: CRPC-162
+    why: "Section 162 of the Code lets the defence use a police statement to contradict a prosecution witness once that part is duly proved, and the officer who wrote it proves it."
+    overruled: "Overruled. The defence may prove that part of the statement. The witness will answer."
+  - id: pw4.cross.others
+    phase: cross
+    asked_by: defence
+    value: 2
+    text: "Whom else did you investigate for this murder?"
+    draws: "pw4.no_one_else"
+    flaw: NONE
+    article: QSO-133
+    why: "It tests the fairness of the investigation."
+    overruled: "Overruled. The witness will answer."
+  - id: pw4.cross.bribe
+    phase: cross
+    asked_by: defence
+    value: 0
+    text: "How much did the family pay you to put my client in this dock?"
+    draws: "pw4.arrest"
+    flaw: ARGUMENTATIVE
+    article: QSO-148
+    why: "An accusation of bribery with no ground laid for it: Article 144 forbids it, and Article 148 a question meant to insult."
+    sustained: "Sustained. That is a grave allegation with nothing behind it. You will not repeat it."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I withdraw it, my Lord."
+  - id: pw4.re.evidence
+    phase: re
+    asked_by: prosecution
+    text: "Inspector, explain to the Court what evidence led you to the accused."
+    draws: "pw4.collected"
+    flaw: NONE
+    article: QSO-133
+    why: "It explains a matter raised in cross-examination."
+    overruled: "Overruled. It arises from the cross-examination. The witness may answer."
+  - id: pw4.re.presence
+    phase: re
+    asked_by: prosecution
+    text: "But the phone data does put him near the office that evening, doesn't it?"
+    draws: "pw4.leading_presence"
+    rephrase_draws: "pw4.tower_area"
+    flaw: LEADING
+    article: QSO-137
+    why: "It suggests the answer on a disputed matter in re-examination."
+    sustained: "Sustained. You may not lead your own witness. Rephrase."
+    overruled: "Overruled on that ground. The witness may answer."
+    rephrase: "What can the phone data tell the Court?"
+draw:
+  low: {proper: 1, flawed: 2, court: 0}
+  medium: {proper: 1, flawed: 2, court: 0}
+  hard: {proper: 2, flawed: 3, court: 0}

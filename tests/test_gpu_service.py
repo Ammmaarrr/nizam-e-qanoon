@@ -118,7 +118,11 @@ def test_rerank_returns_every_index_best_first_and_the_client_maps_them_back(tmp
         RemoteReranker(directory=tmp_path, url="http://svc", post=_post_to(nf4), get=lambda p: nf4.get(p).json())
     (tmp_path / "reranker.json").write_text(json.dumps({**info, "precision": "nf4"}), encoding="utf-8")
     rr = RemoteReranker(directory=tmp_path, url="http://svc", post=_post_to(nf4), get=lambda p: nf4.get(p).json())
-    assert rr.info.precision == "nf4"
+    assert rr.info.precision == "nf4" and rr.packing is None
+    # D-450: the service names how it groups the sections, and the client keeps it for the answer's record
+    rr = RemoteReranker(directory=tmp_path, url="http://svc", post=_post_to(nf4),
+                        get=lambda p: {"reranker": {"precision": "nf4", "packing": "runs-5+shared-opening"}})
+    assert rr.packing == "runs-5+shared-opening"
 
 
 def test_a_missing_model_is_a_503_and_limits_hold(encoder_bundle):

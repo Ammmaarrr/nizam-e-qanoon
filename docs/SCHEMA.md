@@ -1921,8 +1921,8 @@ One run per **non-anonymous** request. An anonymous request writes nothing; `niz
 | `answer_claim_evidence` | each support relation: handle, role, kind, the node or paragraph id, the pinned version ids, the span |
 | `verification_result` | every verdict in order: claim, tier (`render`, `T1`; later T2–T4), pass or reject, reason |
 
-- **Sensitive tier** (docs/11): the question and prompt are the user's words. Row-level security is **forced with no
-  policy**, so only a superuser reads or writes until L6 adds identity and policies.
+- **Sensitive tier** (docs/11): the question and prompt are the user's words. Row-level security is **forced**:
+  since 0163 the API's role may read and add; nobody but a superuser may change or delete.
 - **Append-only:** a trigger refuses every UPDATE, and refuses DELETE unless the transaction sets
   `nzq.erasure = 'approved'` (the erasure procedure a deletion request runs).
 - **No foreign key into the corpus:** a stored answer must outlive a prune of retired revisions, and judgment
@@ -1931,6 +1931,18 @@ One run per **non-anonymous** request. An anonymous request writes nothing; `niz
 
 - **The reader's audience (0156, D-308):** `generation_run.reading_level` is `citizen`, `lawyer`, `judge` or
   `student`; runs recorded before D-308 keep `plain` / `professional` and replay with the prompt they were compiled with.
+
+### The API's login and the 30-day rule (0163, D-427, D-428)
+
+**`nizam_api`** is the role the API logs in as. It reads every table except `job`, and it can add to, but never change or
+delete from, the seven tables an answer writes (`prompt_artifact`, `generation_run`, `provider_completion`, `answer_claim`,
+`answer_claim_evidence`, `verification_result`, `situation_label`). Row-level security, forced on those tables since
+0151 and 0158, now applies, because the role is no superuser. `infra/scripts/api-role.sh` gives it its password from
+`infra/.env`; a restore runs it again, since a role belongs to the cluster and not to a dump.
+
+**`erase_old_questions(days)`** is the only way a saved question is deleted. It refuses fewer than 30 days, touches only the
+task `legal_answer`, and writes a row to `question_erasure`: when, the cutoff, and how many runs and prompts, with no words.
+INV-3 holds for those 30 days.
 
 ### Stored judgment summaries (0153–0155, D-293, D-295)
 

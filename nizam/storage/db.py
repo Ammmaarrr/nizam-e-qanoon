@@ -45,8 +45,19 @@ def dsn() -> str:
         f"dbname={os.environ.get('POSTGRES_DB', 'nizam_clean')} "
         f"user={os.environ.get('POSTGRES_USER', 'nizam')} "
         f"password={os.environ.get('POSTGRES_PASSWORD', '')} "
+        f"application_name={os.environ.get('NIZAM_DB_APP', 'nizam')} "
         f"options='-c plan_cache_mode=force_custom_plan'"
     )
+
+
+def pool_limits() -> dict:
+    """A reader's connection pool: how many statements run at once, how many requests may wait, and how long (D-427).
+    With 3 connections and 12 waiting, 10 of 40 requests arriving together were refused. A tap opens several requests
+    at once, so the queue must hold a crowd; the statement limit (12 s) still bounds each one."""
+    _load_env()
+    env = os.environ.get
+    return dict(min_size=0, max_size=int(env("NIZAM_POOL_SIZE", "10")),
+                max_waiting=int(env("NIZAM_POOL_WAITING", "400")), timeout=float(env("NIZAM_POOL_WAIT_S", "15")))
 
 
 @contextmanager
@@ -69,6 +80,7 @@ def connect(autocommit: bool = False):
 # never part of the corpus, so recording an answer does not count as the law changing.
 RUN_TABLES = ("prompt_artifact", "generation_run", "provider_completion", "answer_claim", "answer_claim_evidence",
               "verification_result", "job", "judgment_summary",
+              "question_erasure",  # D-427
               "situation_label")   # D-391: the judge's remembered labels are written by answers, not the corpus
 
 

@@ -27,7 +27,7 @@ namespace NizamEQanoon.Unity.Tests
         {
             var clip = default(UnityEngine.AudioClip);
             string error = null;
-            var voice = new HttpTextToSpeechService("http://127.0.0.1:8100/voice/tts", "piper-local", 30);
+            var voice = new HttpTextToSpeechService((System.Environment.GetEnvironmentVariable("NQ_UNITY_BACKEND_URL") ?? "http://127.0.0.1:8100") + "/voice/tts", "piper-local", 30);
 
             yield return voice.Speak(
                 new SpeechRequest { characterId = "judge_01", text = "Unity audio contract check.", voice = "en_US-lessac-medium", language = "en-PK" },

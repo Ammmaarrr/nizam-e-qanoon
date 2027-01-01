@@ -141,7 +141,7 @@ detail answers and pages show. It changes density only, never the law shown.
   courtroom app (Unity) can be installed beside it.
 - **Application server:** Linux with Docker. PostgreSQL 17 (with pgvector, pg_search, ltree, btree_gist and pg_trgm),
   the Nizam API (Python 3.12, FastAPI) and the Nomosphere service. In testing this runs on a Windows laptop under WSL2.
-- **GPU host:** runs the embedding model, the reranker and the writer. Testing uses Kaggle sessions with two NVIDIA T4
+- **GPU host:** runs the embedding model, the reranker, the writer and the speech recogniser. Testing uses Kaggle sessions with two NVIDIA T4
   GPUs. Production will use cloud GPU servers or the team's own hardware (TBD-2).
 
 ## Design and Implementation Constraints
@@ -192,6 +192,7 @@ Models in service:
 | Judgment paragraph chooser | Qwen3-Reranker-8B | as the reranker | Right paragraph .654 to .769 (D-176) |
 | Evidence gate | Calibrated classifier over retrieval signals, with scope vetoes | Server | 170 of 195 test questions answered at .941 precision; unanswerable questions refused .952 (D-175) |
 | Lexical search and citations | BM25 (pg_search) and a citation grammar | Database | 224 of 224 golden citations resolved, none wrong |
+| Speech recogniser (courtroom, spoken questions) | whisper-large-v3-turbo | 8-bit (int8_float16), faster-whisper, GPU host | On 32 court lines read by synthetic voices, 2.7% of English and 9.3% of Urdu words wrong, against 2.7% and 9.9% in 16-bit; on real recorded Urdu 25.1% (D-442) |
 | Scanned pages | Tesseract 5, Surya-2, Qwen3-VL-8B; transcription packets read by GPT and Claude; hand reading | Batch, never on a request | A page is released only after it is checked against the image |
 
 Models tested and not chosen:
@@ -269,7 +270,7 @@ Nomosphere, the practice courtroom, opens from the Simulation tab as its own lan
   space for the laws downloaded (TBD-3).
 - The server needs about 15 GB of disk for the database and, as a planning figure, about 14 GB of RAM.
 - The GPU host needs CUDA GPUs. In testing, one session with two 16 GB T4s runs the writer at 4-bit and a second
-  runs the two 8B retrieval models, one per GPU.
+  runs the two 8B retrieval models, one per GPU. A third, optional, runs the speech recogniser in 8 bits on one T4.
 
 ## Software Interfaces
 
@@ -278,6 +279,7 @@ Nomosphere, the practice courtroom, opens from the Simulation tab as its own lan
 | PostgreSQL 17 | SQL through psycopg | Laws, provisions, versions, judgments, vectors, answer records |
 | GPU host: retrieval | HTTP, OpenAI-compatible and custom endpoints | Question text in; 8B vectors and reranker scores out |
 | GPU host: writer | HTTP, OpenAI-compatible chat API (llama.cpp) | Sealed evidence packet in; structured answer with identifiers out |
+| GPU host: speech recogniser | HTTP, custom endpoint | Recording in (Ogg Opus or WAV), never stored; words and language out |
 | LibreOffice (optional) | Command line | Word document in; PDF and preview images out |
 | Nomosphere service | HTTP JSON (/ready, /diaries, /turns, /verdict) | Submissions in; judge and counsel turns out |
 | Unity courtroom (optional) | Android intent | Opens the 3D courtroom app |
@@ -584,7 +586,7 @@ remedy is more annotated test data, never a lower threshold.
 - **Testability:** the server and app have automated tests; the app's tests compare screens with reference images.
 - **Portability:** the database moves between machines by dump or byte-exact copy (./nz export and ./nz restore).
 - **Usability:** touch targets at least 48 dp; light and dark themes; reduced motion is honoured. The app's own text
-  is in English (an Urdu interface is TBD-8) and questions are typed (spoken questions are TBD-7).
+  is in English (an Urdu interface is TBD-8). Questions are typed, or spoken when the speech recogniser is connected.
 
 ## Business Rules
 
@@ -667,7 +669,8 @@ remedy is more annotated test data, never a lower threshold.
 5. **TBD-5:** Urdu and mixed-direction typesetting of documents (XeLaTeX or an equally tested engine).
 6. **TBD-6:** Urdu answers: how verified English claims are rendered in Urdu (by the writer or a translation model),
    shown beside the enacted English text and labelled as explanation, and checked by a native Urdu reader first.
-7. **TBD-7:** spoken questions: on-device speech-to-text for Urdu and Roman Urdu; the engine is not chosen.
+7. **TBD-7:** closed 28 Dec 2026: spoken questions are read on the server by whisper-large-v3-turbo, served in 8 bits
+   (D-437, D-442).
 8. **TBD-8:** an Urdu user interface (the app's own text is in English today).
 9. **TBD-9:** release of the 874 AJK and 151 Gilgit-Baltistan laws held only as scans, once their OCR is checked.
 

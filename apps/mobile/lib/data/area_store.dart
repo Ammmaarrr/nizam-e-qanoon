@@ -59,3 +59,30 @@ class AnswerLanguageStore {
     } catch (_) {}
   }
 }
+
+/// Who the reader said answers are for (D-432), kept like the area: the mode's name in one small file, nothing else.
+class ReadingModeStore {
+  static Future<File?> _file() async {
+    try {
+      return File('${(await getApplicationSupportDirectory()).path}/reading_mode.txt');
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// null when the reader has never chosen, or the device cannot remember
+  static Future<String?> load() async {
+    try {
+      final f = await _file();
+      return f != null && await f.exists() ? (await f.readAsString()).trim() : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<void> save(String mode) async {
+    try {
+      await (await _file())?.writeAsString(mode);
+    } catch (_) {}
+  }
+}

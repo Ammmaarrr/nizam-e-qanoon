@@ -8,7 +8,10 @@ namespace NizamEQanoon.Unity
     {
         private AudioSource voice; private AudioSource music; private AudioSource sfx; private AudioSource ambient;
         public bool IsVoicePlaying => voice != null && voice.isPlaying;
-        public float VoiceVolume { get => voice.volume; set => SetVolume(voice, value); }
+        // The Court is heard more quietly while the player speaks, so the microphone hears the player (D-431). The saved level is kept.
+        private float voiceLevel = 1f, voiceGain = 1f;
+        public float VoiceVolume { get => voiceLevel; set { voiceLevel = Mathf.Clamp01(value); PlayerPrefs.SetFloat("NizamEQanoon." + voice.name, voiceLevel); PlayerPrefs.Save(); voice.volume = voiceLevel * voiceGain; } }
+        public void LowerVoice(bool lowered) { voiceGain = lowered ? .12f : 1f; if (voice != null) voice.volume = voiceLevel * voiceGain; }
         // The player's music level (Settings) times the scene's own gain, so a fade never touches the saved setting (D-414).
         private float musicLevel = 1f, musicGain;
         private Coroutine musicFade;
@@ -51,7 +54,7 @@ namespace NizamEQanoon.Unity
         public void Initialize()
         {
             voice = CreateChannel("Voice"); music = CreateChannel("Music"); sfx = CreateChannel("SFX"); ambient = CreateChannel("Ambient");
-            musicLevel = music.volume; music.volume = 0f; // silent until a scene asks for music
+            voiceLevel = voice.volume; musicLevel = music.volume; music.volume = 0f; // silent until a scene asks for music
         }
         public void PlayVoice(AudioClip clip, float pitch)
         {

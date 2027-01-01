@@ -1,0 +1,54 @@
+{
+ "decision": "D-452",
+ "date": "2026-12-31",
+ "inputs": 203,
+ "readable_in_all_four": 199,
+ "parallel": 4,
+ "servers": {
+  "today": "kept llama-server (D-451), base writer, LoRA 0",
+  "drafting": "llama.cpp b13852 + DFlash2 Q8_0, n-max 7, p-min 0.5, LoRA 0"
+ },
+ "label_differs": {
+  "today|today": 8,
+  "today|drafting": [
+   9,
+   9,
+   11,
+   9
+  ],
+  "drafting|drafting": 12
+ },
+ "shown_differs": {
+  "today|today": 6,
+  "today|drafting": [
+   8,
+   6,
+   10,
+   6
+  ],
+  "drafting|drafting": 10
+ },
+ "same_situation": {
+  "today": [
+   36,
+   34
+  ],
+  "drafting": [
+   36,
+   34
+  ]
+ },
+ "consistent_in_each_but_different_between": 0,
+ "took_s": {
+  "today": [
+   845,
+   846
+  ],
+  "drafting": [
+   832,
+   858
+  ]
+ },
+ "unanswered": "today's server returned HTTP 500 for the same 4 inputs in both runs: one input of 196,273 characters filled the 65,536-token cache and the three read beside it failed too",
+ "note": "labels differ on inputs read by the same server too, so the comparison is against that variation"
+}

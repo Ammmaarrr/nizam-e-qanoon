@@ -1,0 +1,2861 @@
+{
+ "what": "whisper-large-v3-turbo at several precisions on the 32 court lines (evals/voice/court_lines.jsonl, synthetic voices) and 60 clips of ASLP-lab/UrduSpeech (CC BY 4.0, revision 16dd380c, seed 28122026)",
+ "decision": "D-442",
+ "metric": "words wrong / words said, evals/voice/score_asr.py normalisation; wer_capped counts a clip as at most fully wrong, so one reading that falls into a loop does not decide a set",
+ "clips": {
+  "r00": "benchmark/US-benchmark-Std/short/FILM/audio/SPEAKER_019_FILM_0166.WAV",
+  "r01": "benchmark/US-benchmark-Std/short/COMEDYSHOW/audio/SPEAKER_016_COMEDYSHOW_0458.WAV",
+  "r02": "benchmark/US-benchmark-Std/short/PROSES/audio/SPEAKER_000_PROSES_0219.wav",
+  "r03": "benchmark/US-benchmark-Std/short/DRAMA/audio/SPEAKER_005_DRAMA_0041.wav",
+  "r04": "benchmark/US-benchmark-Std/short/PROSES/audio/SPEAKER_000_PROSES_0484.wav",
+  "r05": "benchmark/US-benchmark-Std/short/PROSES/audio/SPEAKER_000_PROSES_0336.wav",
+  "r06": "benchmark/US-benchmark-Std/short/PROSES/audio/SPEAKER_000_PROSES_0272.wav",
+  "r07": "benchmark/US-benchmark-Std/short/PROSES/audio/SPEAKER_000_PROSES_0146.wav",
+  "r08": "benchmark/US-benchmark-Std/short/ROADSIDE/audio/SPEAKER_008_ROADSIDE_INTERVIEW_0219.wav",
+  "r09": "benchmark/US-benchmark-Std/short/DRAMA/audio/SPEAKER_013_DRAMA_0244.wav",
+  "r10": "benchmark/US-benchmark-Std/short/ROADSIDE/audio/SPEAKER_014_ROADSIDE_INTERVIEW_0414.wav",
+  "r11": "benchmark/US-benchmark-Std/short/ROADSIDE/audio/SPEAKER_002_ROADSIDE_INTERVIEW_0029.wav",
+  "r12": "benchmark/US-benchmark-Std/short/DRAMA/audio/SPEAKER_002_DRAMA_0125.wav",
+  "r13": "benchmark/US-benchmark-Std/short/DRAMA/audio/SPEAKER_009_DRAMA_0058.wav",
+  "r14": "benchmark/US-benchmark-Std/short/YOUTUBEREVIEWS/audio/SPEAKER_001_YOUTUBEREVIEWS_0311.WAV",
+  "r15": "benchmark/US-benchmark-Std/short/DRAMA/audio/SPEAKER_008_DRAMA_0162.wav",
+  "r16": "benchmark/US-benchmark-Std/short/COMEDYSHOW/audio/SPEAKER_006_COMEDYSHOW_0179.WAV",
+  "r17": "benchmark/US-benchmark-Std/short/FILM/audio/SPEAKER_035_FILM_0294.WAV",
+  "r18": "benchmark/US-benchmark-Std/short/COMEDYSHOW/audio/SPEAKER_012_COMEDYSHOW_0323.WAV",
+  "r19": "benchmark/US-benchmark-Std/short/FILM/audio/SPEAKER_041_FILM_0427.WAV",
+  "r20": "benchmark/US-benchmark-Std/short/FILM/audio/SPEAKER_028_FILM_0253.WAV",
+  "r21": "benchmark/US-benchmark-Std/short/ROADSIDE/audio/SPEAKER_008_ROADSIDE_INTERVIEW_0176.wav",
+  "r22": "benchmark/US-benchmark-Std/short/COMEDYSHOW/audio/SPEAKER_004_COMEDYSHOW_0094.WAV",
+  "r23": "benchmark/US-benchmark-Std/short/NEWS/audio/SPEAKER_020_NEWS_0201.WAV",
+  "r24": "benchmark/US-benchmark-Std/short/ROADSIDE/audio/SPEAKER_010_ROADSIDE_INTERVIEW_0248.wav",
+  "r25": "benchmark/US-benchmark-Std/short/YOUTUBEREVIEWS/audio/SPEAKER_005_YOUTUBEREVIEWS_0856.WAV",
+  "r26": "benchmark/US-benchmark-Std/short/Podcast/audio/SPEAKER_003_Podcast_0399.wav",
+  "r27": "benchmark/US-benchmark-Std/short/COMEDYSHOW/audio/SPEAKER_017_COMEDYSHOW_0489.WAV",
+  "r28": "benchmark/US-benchmark-Std/short/FILM/audio/SPEAKER_037_FILM_0318.WAV",
+  "r29": "benchmark/US-benchmark-Std/short/YOUTUBEREVIEWS/audio/SPEAKER_004_YOUTUBEREVIEWS_0647.WAV",
+  "r30": "benchmark/US-benchmark-CS/short/VLOG/audio/SPEAKER_002_VLOG_0028.wav",
+  "r31": "benchmark/US-benchmark-CS/short/YOUTUBEREVIEWS/audio/SPEAKER_001_YOUTUBEREVIEWS_0427.WAV",
+  "r32": "benchmark/US-benchmark-CS/short/COMEDYSHOW/audio/SPEAKER_004_COMEDYSHOW_0126.WAV",
+  "r33": "benchmark/US-benchmark-CS/short/ROADSIDE/audio/SPEAKER_010_ROADSIDE_INTERVIEW_0242.wav",
+  "r34": "benchmark/US-benchmark-CS/short/YOUTUBEREVIEWS/audio/SPEAKER_005_YOUTUBEREVIEWS_0767.WAV",
+  "r35": "benchmark/US-benchmark-CS/short/YOUTUBEREVIEWS/audio/SPEAKER_001_YOUTUBEREVIEWS_0516.WAV",
+  "r36": "benchmark/US-benchmark-CS/short/ROADSIDE/audio/SPEAKER_014_ROADSIDE_INTERVIEW_0398.wav",
+  "r37": "benchmark/US-benchmark-CS/short/VLOG/audio/SPEAKER_002_VLOG_0076.wav",
+  "r38": "benchmark/US-benchmark-CS/short/COMEDYSHOW/audio/SPEAKER_012_COMEDYSHOW_0327.WAV",
+  "r39": "benchmark/US-benchmark-CS/short/ROADSIDE/audio/SPEAKER_004_ROADSIDE_INTERVIEW_0068.wav",
+  "r40": "benchmark/US-benchmark-CS/short/ROADSIDE/audio/SPEAKER_004_ROADSIDE_INTERVIEW_0083.wav",
+  "r41": "benchmark/US-benchmark-CS/short/ROADSIDE/audio/SPEAKER_002_ROADSIDE_INTERVIEW_0018.wav",
+  "r42": "benchmark/US-benchmark-CS/short/PROSES/audio/SPEAKER_000_PROSES_0084.wav",
+  "r43": "benchmark/US-benchmark-CS/short/Podcast/audio/SPEAKER_002_Podcast_0209.wav",
+  "r44": "benchmark/US-benchmark-CS/short/FILM/audio/SPEAKER_038_FILM_0360.WAV",
+  "r45": "benchmark/US-benchmark-CS/short/YOUTUBEREVIEWS/audio/SPEAKER_001_YOUTUBEREVIEWS_0579.WAV",
+  "r46": "benchmark/US-benchmark-CS/short/YOUTUBEREVIEWS/audio/SPEAKER_001_YOUTUBEREVIEWS_0263.WAV",
+  "r47": "benchmark/US-benchmark-CS/short/FILM/audio/SPEAKER_044_FILM_0459.WAV",
+  "r48": "benchmark/US-benchmark-CS/short/PODCAST/audio/SPEAKER_001_PODCAST_0082.WAV",
+  "r49": "benchmark/US-benchmark-CS/short/NEWS/audio/SPEAKER_006_NEWS_0041.WAV",
+  "r50": "benchmark/US-benchmark-CS/short/FILM/audio/SPEAKER_024_FILM_0214.WAV",
+  "r51": "benchmark/US-benchmark-CS/short/Podcast/audio/SPEAKER_003_Podcast_0570.wav",
+  "r52": "benchmark/US-benchmark-CS/short/PODCAST/audio/SPEAKER_001_PODCAST_0159.WAV",
+  "r53": "benchmark/US-benchmark-CS/short/COMEDYSHOW/audio/SPEAKER_015_COMEDYSHOW_0440.WAV",
+  "r54": "benchmark/US-benchmark-CS/short/COMEDYSHOW/audio/SPEAKER_012_COMEDYSHOW_0378.WAV",
+  "r55": "benchmark/US-benchmark-CS/short/Podcast/audio/SPEAKER_002_Podcast_0252.wav",
+  "r56": "benchmark/US-benchmark-CS/short/COMEDYSHOW/audio/SPEAKER_006_COMEDYSHOW_0212.WAV",
+  "r57": "benchmark/US-benchmark-CS/short/DRAMA/audio/SPEAKER_008_DRAMA_0143.wav",
+  "r58": "benchmark/US-benchmark-CS/short/DRAMA/audio/SPEAKER_008_DRAMA_0474.wav",
+  "r59": "benchmark/US-benchmark-CS/short/FILM/audio/SPEAKER_028_FILM_0252.WAV"
+ },
+ "runs": {
+  "service 8-bit (laptop, int8)": {
+   "sets": {
+    "court-en": {
+     "clips": 16,
+     "wer": 0.0273,
+     "wer_capped": 0.0273,
+     "clips_looping_past_their_length": 0
+    },
+    "court-ur": {
+     "clips": 16,
+     "wer": 0.0926,
+     "wer_capped": 0.0926,
+     "clips_looping_past_their_length": 0
+    },
+    "real-Std": {
+     "clips": 30,
+     "wer": 0.2505,
+     "wer_capped": 0.2505,
+     "clips_looping_past_their_length": 0
+    },
+    "real-CS": {
+     "clips": 30,
+     "wer": 0.4509,
+     "wer_capped": 0.3873,
+     "clips_looping_past_their_length": 2
+    }
+   },
+   "errors_and_words_per_clip": {
+    "en01": [
+     0,
+     4
+    ],
+    "en02": [
+     0,
+     2
+    ],
+    "en03": [
+     0,
+     12
+    ],
+    "en04": [
+     0,
+     19
+    ],
+    "en05": [
+     0,
+     6
+    ],
+    "en06": [
+     0,
+     17
+    ],
+    "en07": [
+     0,
+     18
+    ],
+    "en08": [
+     0,
+     15
+    ],
+    "en09": [
+     0,
+     12
+    ],
+    "en10": [
+     1,
+     17
+    ],
+    "en11": [
+     0,
+     5
+    ],
+    "en12": [
+     1,
+     6
+    ],
+    "en13": [
+     0,
+     16
+    ],
+    "en14": [
+     3,
+     15
+    ],
+    "en15": [
+     0,
+     9
+    ],
+    "en16": [
+     0,
+     10
+    ],
+    "ur01": [
+     0,
+     10
+    ],
+    "ur02": [
+     0,
+     7
+    ],
+    "ur03": [
+     1,
+     12
+    ],
+    "ur04": [
+     1,
+     17
+    ],
+    "ur05": [
+     2,
+     8
+    ],
+    "ur06": [
+     3,
+     14
+    ],
+    "ur07": [
+     1,
+     15
+    ],
+    "ur08": [
+     0,
+     12
+    ],
+    "ur09": [
+     2,
+     10
+    ],
+    "ur10": [
+     0,
+     10
+    ],
+    "ur11": [
+     0,
+     8
+    ],
+    "ur12": [
+     1,
+     8
+    ],
+    "ur13": [
+     2,
+     8
+    ],
+    "ur14": [
+     1,
+     8
+    ],
+    "ur15": [
+     0,
+     7
+    ],
+    "ur16": [
+     1,
+     8
+    ],
+    "r00": [
+     1,
+     12
+    ],
+    "r01": [
+     6,
+     14
+    ],
+    "r02": [
+     0,
+     11
+    ],
+    "r03": [
+     3,
+     16
+    ],
+    "r04": [
+     2,
+     5
+    ],
+    "r05": [
+     2,
+     25
+    ],
+    "r06": [
+     0,
+     22
+    ],
+    "r07": [
+     1,
+     17
+    ],
+    "r08": [
+     1,
+     19
+    ],
+    "r09": [
+     4,
+     24
+    ],
+    "r10": [
+     4,
+     5
+    ],
+    "r11": [
+     5,
+     6
+    ],
+    "r12": [
+     11,
+     13
+    ],
+    "r13": [
+     1,
+     14
+    ],
+    "r14": [
+     8,
+     31
+    ],
+    "r15": [
+     4,
+     27
+    ],
+    "r16": [
+     4,
+     10
+    ],
+    "r17": [
+     1,
+     3
+    ],
+    "r18": [
+     5,
+     34
+    ],
+    "r19": [
+     4,
+     5
+    ],
+    "r20": [
+     3,
+     9
+    ],
+    "r21": [
+     4,
+     5
+    ],
+    "r22": [
+     4,
+     11
+    ],
+    "r23": [
+     1,
+     16
+    ],
+    "r24": [
+     13,
+     16
+    ],
+    "r25": [
+     5,
+     25
+    ],
+    "r26": [
+     2,
+     12
+    ],
+    "r27": [
+     11,
+     19
+    ],
+    "r28": [
+     2,
+     26
+    ],
+    "r29": [
+     6,
+     19
+    ],
+    "r30": [
+     15,
+     52
+    ],
+    "r31": [
+     1,
+     28
+    ],
+    "r32": [
+     6,
+     26
+    ],
+    "r33": [
+     13,
+     17
+    ],
+    "r34": [
+     9,
+     9
+    ],
+    "r35": [
+     3,
+     22
+    ],
+    "r36": [
+     10,
+     15
+    ],
+    "r37": [
+     6,
+     8
+    ],
+    "r38": [
+     3,
+     15
+    ],
+    "r39": [
+     48,
+     14
+    ],
+    "r40": [
+     6,
+     5
+    ],
+    "r41": [
+     6,
+     14
+    ],
+    "r42": [
+     3,
+     14
+    ],
+    "r43": [
+     7,
+     11
+    ],
+    "r44": [
+     1,
+     8
+    ],
+    "r45": [
+     10,
+     10
+    ],
+    "r46": [
+     1,
+     13
+    ],
+    "r47": [
+     6,
+     30
+    ],
+    "r48": [
+     19,
+     23
+    ],
+    "r49": [
+     4,
+     20
+    ],
+    "r50": [
+     6,
+     14
+    ],
+    "r51": [
+     4,
+     26
+    ],
+    "r52": [
+     9,
+     32
+    ],
+    "r53": [
+     3,
+     7
+    ],
+    "r54": [
+     5,
+     10
+    ],
+    "r55": [
+     5,
+     18
+    ],
+    "r56": [
+     16,
+     33
+    ],
+    "r57": [
+     5,
+     5
+    ],
+    "r58": [
+     4,
+     23
+    ],
+    "r59": [
+     14,
+     28
+    ]
+   }
+  },
+  "service 32-bit (laptop, real speech only)": {
+   "sets": {
+    "real-Std": {
+     "clips": 30,
+     "wer": 0.2293,
+     "wer_capped": 0.2293,
+     "clips_looping_past_their_length": 0
+    },
+    "real-CS": {
+     "clips": 30,
+     "wer": 0.3927,
+     "wer_capped": 0.3909,
+     "clips_looping_past_their_length": 1
+    }
+   },
+   "errors_and_words_per_clip": {
+    "r00": [
+     1,
+     12
+    ],
+    "r01": [
+     6,
+     14
+    ],
+    "r02": [
+     0,
+     11
+    ],
+    "r03": [
+     4,
+     16
+    ],
+    "r04": [
+     2,
+     5
+    ],
+    "r05": [
+     2,
+     25
+    ],
+    "r06": [
+     0,
+     22
+    ],
+    "r07": [
+     1,
+     17
+    ],
+    "r08": [
+     1,
+     19
+    ],
+    "r09": [
+     4,
+     24
+    ],
+    "r10": [
+     4,
+     5
+    ],
+    "r11": [
+     4,
+     6
+    ],
+    "r12": [
+     6,
+     13
+    ],
+    "r13": [
+     1,
+     14
+    ],
+    "r14": [
+     4,
+     31
+    ],
+    "r15": [
+     4,
+     27
+    ],
+    "r16": [
+     3,
+     10
+    ],
+    "r17": [
+     1,
+     3
+    ],
+    "r18": [
+     5,
+     34
+    ],
+    "r19": [
+     4,
+     5
+    ],
+    "r20": [
+     3,
+     9
+    ],
+    "r21": [
+     4,
+     5
+    ],
+    "r22": [
+     5,
+     11
+    ],
+    "r23": [
+     0,
+     16
+    ],
+    "r24": [
+     10,
+     16
+    ],
+    "r25": [
+     7,
+     25
+    ],
+    "r26": [
+     2,
+     12
+    ],
+    "r27": [
+     12,
+     19
+    ],
+    "r28": [
+     2,
+     26
+    ],
+    "r29": [
+     6,
+     19
+    ],
+    "r30": [
+     18,
+     52
+    ],
+    "r31": [
+     1,
+     28
+    ],
+    "r32": [
+     8,
+     26
+    ],
+    "r33": [
+     12,
+     17
+    ],
+    "r34": [
+     9,
+     9
+    ],
+    "r35": [
+     10,
+     22
+    ],
+    "r36": [
+     10,
+     15
+    ],
+    "r37": [
+     6,
+     8
+    ],
+    "r38": [
+     4,
+     15
+    ],
+    "r39": [
+     11,
+     14
+    ],
+    "r40": [
+     6,
+     5
+    ],
+    "r41": [
+     4,
+     14
+    ],
+    "r42": [
+     4,
+     14
+    ],
+    "r43": [
+     7,
+     11
+    ],
+    "r44": [
+     1,
+     8
+    ],
+    "r45": [
+     10,
+     10
+    ],
+    "r46": [
+     1,
+     13
+    ],
+    "r47": [
+     6,
+     30
+    ],
+    "r48": [
+     18,
+     23
+    ],
+    "r49": [
+     4,
+     20
+    ],
+    "r50": [
+     5,
+     14
+    ],
+    "r51": [
+     1,
+     26
+    ],
+    "r52": [
+     9,
+     32
+    ],
+    "r53": [
+     3,
+     7
+    ],
+    "r54": [
+     5,
+     10
+    ],
+    "r55": [
+     5,
+     18
+    ],
+    "r56": [
+     16,
+     33
+    ],
+    "r57": [
+     5,
+     5
+    ],
+    "r58": [
+     4,
+     23
+    ],
+    "r59": [
+     13,
+     28
+    ]
+   }
+  },
+  "service 16-bit (Kaggle T4, court lines only)": {
+   "sets": {
+    "court-en": {
+     "clips": 16,
+     "wer": 0.0273,
+     "wer_capped": 0.0273,
+     "clips_looping_past_their_length": 0
+    },
+    "court-ur": {
+     "clips": 16,
+     "wer": 0.0988,
+     "wer_capped": 0.0988,
+     "clips_looping_past_their_length": 0
+    }
+   },
+   "errors_and_words_per_clip": {
+    "en01": [
+     0,
+     4
+    ],
+    "en02": [
+     0,
+     2
+    ],
+    "en03": [
+     0,
+     12
+    ],
+    "en04": [
+     0,
+     19
+    ],
+    "en05": [
+     0,
+     6
+    ],
+    "en06": [
+     0,
+     17
+    ],
+    "en07": [
+     0,
+     18
+    ],
+    "en08": [
+     0,
+     15
+    ],
+    "en09": [
+     0,
+     12
+    ],
+    "en10": [
+     1,
+     17
+    ],
+    "en11": [
+     0,
+     5
+    ],
+    "en12": [
+     1,
+     6
+    ],
+    "en13": [
+     0,
+     16
+    ],
+    "en14": [
+     3,
+     15
+    ],
+    "en15": [
+     0,
+     9
+    ],
+    "en16": [
+     0,
+     10
+    ],
+    "ur01": [
+     0,
+     10
+    ],
+    "ur02": [
+     0,
+     7
+    ],
+    "ur03": [
+     1,
+     12
+    ],
+    "ur04": [
+     1,
+     17
+    ],
+    "ur05": [
+     1,
+     8
+    ],
+    "ur06": [
+     3,
+     14
+    ],
+    "ur07": [
+     2,
+     15
+    ],
+    "ur08": [
+     1,
+     12
+    ],
+    "ur09": [
+     2,
+     10
+    ],
+    "ur10": [
+     0,
+     10
+    ],
+    "ur11": [
+     0,
+     8
+    ],
+    "ur12": [
+     1,
+     8
+    ],
+    "ur13": [
+     2,
+     8
+    ],
+    "ur14": [
+     1,
+     8
+    ],
+    "ur15": [
+     0,
+     7
+    ],
+    "ur16": [
+     1,
+     8
+    ]
+   }
+  },
+  "whisper.cpp f16": {
+   "sets": {
+    "court-ur": {
+     "clips": 16,
+     "wer": 0.0988,
+     "wer_capped": 0.0988,
+     "clips_looping_past_their_length": 0
+    },
+    "court-en": {
+     "clips": 16,
+     "wer": 0.0383,
+     "wer_capped": 0.0383,
+     "clips_looping_past_their_length": 0
+    },
+    "real-Std": {
+     "clips": 30,
+     "wer": 0.2505,
+     "wer_capped": 0.2505,
+     "clips_looping_past_their_length": 0
+    },
+    "real-CS": {
+     "clips": 30,
+     "wer": 0.6127,
+     "wer_capped": 0.4182,
+     "clips_looping_past_their_length": 2
+    }
+   },
+   "errors_and_words_per_clip": {
+    "ur01": [
+     0,
+     10
+    ],
+    "ur02": [
+     1,
+     7
+    ],
+    "ur03": [
+     1,
+     12
+    ],
+    "ur04": [
+     1,
+     17
+    ],
+    "ur05": [
+     1,
+     8
+    ],
+    "ur06": [
+     3,
+     14
+    ],
+    "ur07": [
+     1,
+     15
+    ],
+    "ur08": [
+     0,
+     12
+    ],
+    "ur09": [
+     2,
+     10
+    ],
+    "ur10": [
+     0,
+     10
+    ],
+    "ur11": [
+     1,
+     8
+    ],
+    "ur12": [
+     1,
+     8
+    ],
+    "ur13": [
+     2,
+     8
+    ],
+    "ur14": [
+     1,
+     8
+    ],
+    "ur15": [
+     0,
+     7
+    ],
+    "ur16": [
+     1,
+     8
+    ],
+    "en01": [
+     0,
+     4
+    ],
+    "en02": [
+     0,
+     2
+    ],
+    "en03": [
+     0,
+     12
+    ],
+    "en04": [
+     0,
+     19
+    ],
+    "en05": [
+     0,
+     6
+    ],
+    "en06": [
+     0,
+     17
+    ],
+    "en07": [
+     0,
+     18
+    ],
+    "en08": [
+     3,
+     15
+    ],
+    "en09": [
+     0,
+     12
+    ],
+    "en10": [
+     1,
+     17
+    ],
+    "en11": [
+     0,
+     5
+    ],
+    "en12": [
+     0,
+     6
+    ],
+    "en13": [
+     0,
+     16
+    ],
+    "en14": [
+     3,
+     15
+    ],
+    "en15": [
+     0,
+     9
+    ],
+    "en16": [
+     0,
+     10
+    ],
+    "r00": [
+     1,
+     12
+    ],
+    "r01": [
+     7,
+     14
+    ],
+    "r02": [
+     0,
+     11
+    ],
+    "r03": [
+     3,
+     16
+    ],
+    "r04": [
+     1,
+     5
+    ],
+    "r05": [
+     2,
+     25
+    ],
+    "r06": [
+     0,
+     22
+    ],
+    "r07": [
+     1,
+     17
+    ],
+    "r08": [
+     0,
+     19
+    ],
+    "r09": [
+     6,
+     24
+    ],
+    "r10": [
+     2,
+     5
+    ],
+    "r11": [
+     5,
+     6
+    ],
+    "r12": [
+     12,
+     13
+    ],
+    "r13": [
+     1,
+     14
+    ],
+    "r14": [
+     6,
+     31
+    ],
+    "r15": [
+     4,
+     27
+    ],
+    "r16": [
+     4,
+     10
+    ],
+    "r17": [
+     1,
+     3
+    ],
+    "r18": [
+     5,
+     34
+    ],
+    "r19": [
+     4,
+     5
+    ],
+    "r20": [
+     1,
+     9
+    ],
+    "r21": [
+     4,
+     5
+    ],
+    "r22": [
+     11,
+     11
+    ],
+    "r23": [
+     1,
+     16
+    ],
+    "r24": [
+     7,
+     16
+    ],
+    "r25": [
+     9,
+     25
+    ],
+    "r26": [
+     2,
+     12
+    ],
+    "r27": [
+     10,
+     19
+    ],
+    "r28": [
+     2,
+     26
+    ],
+    "r29": [
+     6,
+     19
+    ],
+    "r30": [
+     18,
+     52
+    ],
+    "r31": [
+     1,
+     28
+    ],
+    "r32": [
+     9,
+     26
+    ],
+    "r33": [
+     9,
+     17
+    ],
+    "r34": [
+     9,
+     9
+    ],
+    "r35": [
+     65,
+     22
+    ],
+    "r36": [
+     10,
+     15
+    ],
+    "r37": [
+     6,
+     8
+    ],
+    "r38": [
+     2,
+     15
+    ],
+    "r39": [
+     9,
+     14
+    ],
+    "r40": [
+     5,
+     5
+    ],
+    "r41": [
+     4,
+     14
+    ],
+    "r42": [
+     3,
+     14
+    ],
+    "r43": [
+     7,
+     11
+    ],
+    "r44": [
+     1,
+     8
+    ],
+    "r45": [
+     10,
+     10
+    ],
+    "r46": [
+     1,
+     13
+    ],
+    "r47": [
+     6,
+     30
+    ],
+    "r48": [
+     87,
+     23
+    ],
+    "r49": [
+     4,
+     20
+    ],
+    "r50": [
+     4,
+     14
+    ],
+    "r51": [
+     2,
+     26
+    ],
+    "r52": [
+     9,
+     32
+    ],
+    "r53": [
+     3,
+     7
+    ],
+    "r54": [
+     5,
+     10
+    ],
+    "r55": [
+     7,
+     18
+    ],
+    "r56": [
+     18,
+     33
+    ],
+    "r57": [
+     5,
+     5
+    ],
+    "r58": [
+     3,
+     23
+    ],
+    "r59": [
+     15,
+     28
+    ]
+   }
+  },
+  "whisper.cpp q8_0": {
+   "sets": {
+    "court-ur": {
+     "clips": 16,
+     "wer": 0.1111,
+     "wer_capped": 0.1111,
+     "clips_looping_past_their_length": 0
+    },
+    "court-en": {
+     "clips": 16,
+     "wer": 0.0383,
+     "wer_capped": 0.0383,
+     "clips_looping_past_their_length": 0
+    },
+    "real-Std": {
+     "clips": 30,
+     "wer": 0.2548,
+     "wer_capped": 0.2548,
+     "clips_looping_past_their_length": 0
+    },
+    "real-CS": {
+     "clips": 30,
+     "wer": 0.6073,
+     "wer_capped": 0.4127,
+     "clips_looping_past_their_length": 2
+    }
+   },
+   "errors_and_words_per_clip": {
+    "ur01": [
+     0,
+     10
+    ],
+    "ur02": [
+     1,
+     7
+    ],
+    "ur03": [
+     1,
+     12
+    ],
+    "ur04": [
+     1,
+     17
+    ],
+    "ur05": [
+     2,
+     8
+    ],
+    "ur06": [
+     3,
+     14
+    ],
+    "ur07": [
+     1,
+     15
+    ],
+    "ur08": [
+     0,
+     12
+    ],
+    "ur09": [
+     2,
+     10
+    ],
+    "ur10": [
+     1,
+     10
+    ],
+    "ur11": [
+     1,
+     8
+    ],
+    "ur12": [
+     1,
+     8
+    ],
+    "ur13": [
+     2,
+     8
+    ],
+    "ur14": [
+     1,
+     8
+    ],
+    "ur15": [
+     0,
+     7
+    ],
+    "ur16": [
+     1,
+     8
+    ],
+    "en01": [
+     0,
+     4
+    ],
+    "en02": [
+     0,
+     2
+    ],
+    "en03": [
+     0,
+     12
+    ],
+    "en04": [
+     0,
+     19
+    ],
+    "en05": [
+     0,
+     6
+    ],
+    "en06": [
+     0,
+     17
+    ],
+    "en07": [
+     0,
+     18
+    ],
+    "en08": [
+     3,
+     15
+    ],
+    "en09": [
+     0,
+     12
+    ],
+    "en10": [
+     1,
+     17
+    ],
+    "en11": [
+     0,
+     5
+    ],
+    "en12": [
+     0,
+     6
+    ],
+    "en13": [
+     0,
+     16
+    ],
+    "en14": [
+     3,
+     15
+    ],
+    "en15": [
+     0,
+     9
+    ],
+    "en16": [
+     0,
+     10
+    ],
+    "r00": [
+     1,
+     12
+    ],
+    "r01": [
+     8,
+     14
+    ],
+    "r02": [
+     0,
+     11
+    ],
+    "r03": [
+     3,
+     16
+    ],
+    "r04": [
+     1,
+     5
+    ],
+    "r05": [
+     2,
+     25
+    ],
+    "r06": [
+     0,
+     22
+    ],
+    "r07": [
+     1,
+     17
+    ],
+    "r08": [
+     0,
+     19
+    ],
+    "r09": [
+     6,
+     24
+    ],
+    "r10": [
+     2,
+     5
+    ],
+    "r11": [
+     5,
+     6
+    ],
+    "r12": [
+     12,
+     13
+    ],
+    "r13": [
+     1,
+     14
+    ],
+    "r14": [
+     6,
+     31
+    ],
+    "r15": [
+     4,
+     27
+    ],
+    "r16": [
+     4,
+     10
+    ],
+    "r17": [
+     1,
+     3
+    ],
+    "r18": [
+     5,
+     34
+    ],
+    "r19": [
+     4,
+     5
+    ],
+    "r20": [
+     1,
+     9
+    ],
+    "r21": [
+     4,
+     5
+    ],
+    "r22": [
+     11,
+     11
+    ],
+    "r23": [
+     1,
+     16
+    ],
+    "r24": [
+     7,
+     16
+    ],
+    "r25": [
+     9,
+     25
+    ],
+    "r26": [
+     2,
+     12
+    ],
+    "r27": [
+     11,
+     19
+    ],
+    "r28": [
+     2,
+     26
+    ],
+    "r29": [
+     6,
+     19
+    ],
+    "r30": [
+     18,
+     52
+    ],
+    "r31": [
+     1,
+     28
+    ],
+    "r32": [
+     9,
+     26
+    ],
+    "r33": [
+     9,
+     17
+    ],
+    "r34": [
+     9,
+     9
+    ],
+    "r35": [
+     65,
+     22
+    ],
+    "r36": [
+     10,
+     15
+    ],
+    "r37": [
+     6,
+     8
+    ],
+    "r38": [
+     3,
+     15
+    ],
+    "r39": [
+     11,
+     14
+    ],
+    "r40": [
+     5,
+     5
+    ],
+    "r41": [
+     4,
+     14
+    ],
+    "r42": [
+     3,
+     14
+    ],
+    "r43": [
+     7,
+     11
+    ],
+    "r44": [
+     1,
+     8
+    ],
+    "r45": [
+     74,
+     10
+    ],
+    "r46": [
+     1,
+     13
+    ],
+    "r47": [
+     6,
+     30
+    ],
+    "r48": [
+     18,
+     23
+    ],
+    "r49": [
+     4,
+     20
+    ],
+    "r50": [
+     4,
+     14
+    ],
+    "r51": [
+     1,
+     26
+    ],
+    "r52": [
+     9,
+     32
+    ],
+    "r53": [
+     3,
+     7
+    ],
+    "r54": [
+     5,
+     10
+    ],
+    "r55": [
+     7,
+     18
+    ],
+    "r56": [
+     18,
+     33
+    ],
+    "r57": [
+     5,
+     5
+    ],
+    "r58": [
+     3,
+     23
+    ],
+    "r59": [
+     15,
+     28
+    ]
+   }
+  },
+  "whisper.cpp q5_0": {
+   "sets": {
+    "court-ur": {
+     "clips": 16,
+     "wer": 0.1111,
+     "wer_capped": 0.1111,
+     "clips_looping_past_their_length": 0
+    },
+    "court-en": {
+     "clips": 16,
+     "wer": 0.0437,
+     "wer_capped": 0.0437,
+     "clips_looping_past_their_length": 0
+    },
+    "real-Std": {
+     "clips": 30,
+     "wer": 0.2611,
+     "wer_capped": 0.2611,
+     "clips_looping_past_their_length": 0
+    },
+    "real-CS": {
+     "clips": 30,
+     "wer": 0.5509,
+     "wer_capped": 0.4382,
+     "clips_looping_past_their_length": 1
+    }
+   },
+   "errors_and_words_per_clip": {
+    "ur01": [
+     0,
+     10
+    ],
+    "ur02": [
+     1,
+     7
+    ],
+    "ur03": [
+     1,
+     12
+    ],
+    "ur04": [
+     1,
+     17
+    ],
+    "ur05": [
+     1,
+     8
+    ],
+    "ur06": [
+     3,
+     14
+    ],
+    "ur07": [
+     2,
+     15
+    ],
+    "ur08": [
+     0,
+     12
+    ],
+    "ur09": [
+     2,
+     10
+    ],
+    "ur10": [
+     1,
+     10
+    ],
+    "ur11": [
+     1,
+     8
+    ],
+    "ur12": [
+     1,
+     8
+    ],
+    "ur13": [
+     2,
+     8
+    ],
+    "ur14": [
+     1,
+     8
+    ],
+    "ur15": [
+     0,
+     7
+    ],
+    "ur16": [
+     1,
+     8
+    ],
+    "en01": [
+     0,
+     4
+    ],
+    "en02": [
+     0,
+     2
+    ],
+    "en03": [
+     0,
+     12
+    ],
+    "en04": [
+     0,
+     19
+    ],
+    "en05": [
+     0,
+     6
+    ],
+    "en06": [
+     0,
+     17
+    ],
+    "en07": [
+     0,
+     18
+    ],
+    "en08": [
+     3,
+     15
+    ],
+    "en09": [
+     0,
+     12
+    ],
+    "en10": [
+     1,
+     17
+    ],
+    "en11": [
+     0,
+     5
+    ],
+    "en12": [
+     1,
+     6
+    ],
+    "en13": [
+     0,
+     16
+    ],
+    "en14": [
+     3,
+     15
+    ],
+    "en15": [
+     0,
+     9
+    ],
+    "en16": [
+     0,
+     10
+    ],
+    "r00": [
+     1,
+     12
+    ],
+    "r01": [
+     6,
+     14
+    ],
+    "r02": [
+     0,
+     11
+    ],
+    "r03": [
+     3,
+     16
+    ],
+    "r04": [
+     1,
+     5
+    ],
+    "r05": [
+     2,
+     25
+    ],
+    "r06": [
+     0,
+     22
+    ],
+    "r07": [
+     1,
+     17
+    ],
+    "r08": [
+     0,
+     19
+    ],
+    "r09": [
+     9,
+     24
+    ],
+    "r10": [
+     4,
+     5
+    ],
+    "r11": [
+     5,
+     6
+    ],
+    "r12": [
+     12,
+     13
+    ],
+    "r13": [
+     0,
+     14
+    ],
+    "r14": [
+     7,
+     31
+    ],
+    "r15": [
+     4,
+     27
+    ],
+    "r16": [
+     3,
+     10
+    ],
+    "r17": [
+     1,
+     3
+    ],
+    "r18": [
+     6,
+     34
+    ],
+    "r19": [
+     4,
+     5
+    ],
+    "r20": [
+     1,
+     9
+    ],
+    "r21": [
+     4,
+     5
+    ],
+    "r22": [
+     11,
+     11
+    ],
+    "r23": [
+     1,
+     16
+    ],
+    "r24": [
+     7,
+     16
+    ],
+    "r25": [
+     9,
+     25
+    ],
+    "r26": [
+     2,
+     12
+    ],
+    "r27": [
+     11,
+     19
+    ],
+    "r28": [
+     2,
+     26
+    ],
+    "r29": [
+     6,
+     19
+    ],
+    "r30": [
+     23,
+     52
+    ],
+    "r31": [
+     1,
+     28
+    ],
+    "r32": [
+     8,
+     26
+    ],
+    "r33": [
+     14,
+     17
+    ],
+    "r34": [
+     9,
+     9
+    ],
+    "r35": [
+     84,
+     22
+    ],
+    "r36": [
+     10,
+     15
+    ],
+    "r37": [
+     6,
+     8
+    ],
+    "r38": [
+     4,
+     15
+    ],
+    "r39": [
+     13,
+     14
+    ],
+    "r40": [
+     5,
+     5
+    ],
+    "r41": [
+     4,
+     14
+    ],
+    "r42": [
+     2,
+     14
+    ],
+    "r43": [
+     7,
+     11
+    ],
+    "r44": [
+     1,
+     8
+    ],
+    "r45": [
+     10,
+     10
+    ],
+    "r46": [
+     1,
+     13
+    ],
+    "r47": [
+     6,
+     30
+    ],
+    "r48": [
+     18,
+     23
+    ],
+    "r49": [
+     5,
+     20
+    ],
+    "r50": [
+     3,
+     14
+    ],
+    "r51": [
+     1,
+     26
+    ],
+    "r52": [
+     10,
+     32
+    ],
+    "r53": [
+     3,
+     7
+    ],
+    "r54": [
+     5,
+     10
+    ],
+    "r55": [
+     8,
+     18
+    ],
+    "r56": [
+     17,
+     33
+    ],
+    "r57": [
+     5,
+     5
+    ],
+    "r58": [
+     4,
+     23
+    ],
+    "r59": [
+     16,
+     28
+    ]
+   }
+  },
+  "whisper.cpp q4_0": {
+   "sets": {
+    "court-ur": {
+     "clips": 16,
+     "wer": 0.1235,
+     "wer_capped": 0.1235,
+     "clips_looping_past_their_length": 0
+    },
+    "court-en": {
+     "clips": 16,
+     "wer": 0.0328,
+     "wer_capped": 0.0328,
+     "clips_looping_past_their_length": 0
+    },
+    "real-Std": {
+     "clips": 30,
+     "wer": 0.3461,
+     "wer_capped": 0.2951,
+     "clips_looping_past_their_length": 1
+    },
+    "real-CS": {
+     "clips": 30,
+     "wer": 0.4618,
+     "wer_capped": 0.4036,
+     "clips_looping_past_their_length": 1
+    }
+   },
+   "errors_and_words_per_clip": {
+    "ur01": [
+     0,
+     10
+    ],
+    "ur02": [
+     1,
+     7
+    ],
+    "ur03": [
+     1,
+     12
+    ],
+    "ur04": [
+     1,
+     17
+    ],
+    "ur05": [
+     2,
+     8
+    ],
+    "ur06": [
+     3,
+     14
+    ],
+    "ur07": [
+     1,
+     15
+    ],
+    "ur08": [
+     2,
+     12
+    ],
+    "ur09": [
+     2,
+     10
+    ],
+    "ur10": [
+     0,
+     10
+    ],
+    "ur11": [
+     1,
+     8
+    ],
+    "ur12": [
+     1,
+     8
+    ],
+    "ur13": [
+     2,
+     8
+    ],
+    "ur14": [
+     1,
+     8
+    ],
+    "ur15": [
+     1,
+     7
+    ],
+    "ur16": [
+     1,
+     8
+    ],
+    "en01": [
+     0,
+     4
+    ],
+    "en02": [
+     0,
+     2
+    ],
+    "en03": [
+     0,
+     12
+    ],
+    "en04": [
+     0,
+     19
+    ],
+    "en05": [
+     0,
+     6
+    ],
+    "en06": [
+     0,
+     17
+    ],
+    "en07": [
+     0,
+     18
+    ],
+    "en08": [
+     2,
+     15
+    ],
+    "en09": [
+     0,
+     12
+    ],
+    "en10": [
+     1,
+     17
+    ],
+    "en11": [
+     0,
+     5
+    ],
+    "en12": [
+     0,
+     6
+    ],
+    "en13": [
+     0,
+     16
+    ],
+    "en14": [
+     3,
+     15
+    ],
+    "en15": [
+     0,
+     9
+    ],
+    "en16": [
+     0,
+     10
+    ],
+    "r00": [
+     1,
+     12
+    ],
+    "r01": [
+     8,
+     14
+    ],
+    "r02": [
+     1,
+     11
+    ],
+    "r03": [
+     2,
+     16
+    ],
+    "r04": [
+     1,
+     5
+    ],
+    "r05": [
+     2,
+     25
+    ],
+    "r06": [
+     0,
+     22
+    ],
+    "r07": [
+     0,
+     17
+    ],
+    "r08": [
+     1,
+     19
+    ],
+    "r09": [
+     6,
+     24
+    ],
+    "r10": [
+     4,
+     5
+    ],
+    "r11": [
+     5,
+     6
+    ],
+    "r12": [
+     10,
+     13
+    ],
+    "r13": [
+     4,
+     14
+    ],
+    "r14": [
+     8,
+     31
+    ],
+    "r15": [
+     4,
+     27
+    ],
+    "r16": [
+     5,
+     10
+    ],
+    "r17": [
+     1,
+     3
+    ],
+    "r18": [
+     7,
+     34
+    ],
+    "r19": [
+     4,
+     5
+    ],
+    "r20": [
+     2,
+     9
+    ],
+    "r21": [
+     4,
+     5
+    ],
+    "r22": [
+     3,
+     11
+    ],
+    "r23": [
+     0,
+     16
+    ],
+    "r24": [
+     12,
+     16
+    ],
+    "r25": [
+     49,
+     25
+    ],
+    "r26": [
+     2,
+     12
+    ],
+    "r27": [
+     11,
+     19
+    ],
+    "r28": [
+     2,
+     26
+    ],
+    "r29": [
+     4,
+     19
+    ],
+    "r30": [
+     14,
+     52
+    ],
+    "r31": [
+     2,
+     28
+    ],
+    "r32": [
+     6,
+     26
+    ],
+    "r33": [
+     10,
+     17
+    ],
+    "r34": [
+     9,
+     9
+    ],
+    "r35": [
+     4,
+     22
+    ],
+    "r36": [
+     13,
+     15
+    ],
+    "r37": [
+     5,
+     8
+    ],
+    "r38": [
+     1,
+     15
+    ],
+    "r39": [
+     10,
+     14
+    ],
+    "r40": [
+     5,
+     5
+    ],
+    "r41": [
+     7,
+     14
+    ],
+    "r42": [
+     3,
+     14
+    ],
+    "r43": [
+     7,
+     11
+    ],
+    "r44": [
+     3,
+     8
+    ],
+    "r45": [
+     10,
+     10
+    ],
+    "r46": [
+     2,
+     13
+    ],
+    "r47": [
+     6,
+     30
+    ],
+    "r48": [
+     55,
+     23
+    ],
+    "r49": [
+     4,
+     20
+    ],
+    "r50": [
+     4,
+     14
+    ],
+    "r51": [
+     3,
+     26
+    ],
+    "r52": [
+     9,
+     32
+    ],
+    "r53": [
+     3,
+     7
+    ],
+    "r54": [
+     4,
+     10
+    ],
+    "r55": [
+     12,
+     18
+    ],
+    "r56": [
+     18,
+     33
+    ],
+    "r57": [
+     5,
+     5
+    ],
+    "r58": [
+     4,
+     23
+    ],
+    "r59": [
+     16,
+     28
+    ]
+   }
+  },
+  "whisper.cpp q4_k": {
+   "sets": {
+    "court-ur": {
+     "clips": 16,
+     "wer": 0.1049,
+     "wer_capped": 0.1049,
+     "clips_looping_past_their_length": 0
+    },
+    "court-en": {
+     "clips": 16,
+     "wer": 0.0437,
+     "wer_capped": 0.0437,
+     "clips_looping_past_their_length": 0
+    },
+    "real-Std": {
+     "clips": 30,
+     "wer": 0.3864,
+     "wer_capped": 0.2718,
+     "clips_looping_past_their_length": 1
+    },
+    "real-CS": {
+     "clips": 30,
+     "wer": 0.4273,
+     "wer_capped": 0.4273,
+     "clips_looping_past_their_length": 0
+    }
+   },
+   "errors_and_words_per_clip": {
+    "ur01": [
+     0,
+     10
+    ],
+    "ur02": [
+     1,
+     7
+    ],
+    "ur03": [
+     1,
+     12
+    ],
+    "ur04": [
+     1,
+     17
+    ],
+    "ur05": [
+     2,
+     8
+    ],
+    "ur06": [
+     3,
+     14
+    ],
+    "ur07": [
+     2,
+     15
+    ],
+    "ur08": [
+     0,
+     12
+    ],
+    "ur09": [
+     1,
+     10
+    ],
+    "ur10": [
+     0,
+     10
+    ],
+    "ur11": [
+     1,
+     8
+    ],
+    "ur12": [
+     1,
+     8
+    ],
+    "ur13": [
+     2,
+     8
+    ],
+    "ur14": [
+     1,
+     8
+    ],
+    "ur15": [
+     0,
+     7
+    ],
+    "ur16": [
+     1,
+     8
+    ],
+    "en01": [
+     0,
+     4
+    ],
+    "en02": [
+     0,
+     2
+    ],
+    "en03": [
+     0,
+     12
+    ],
+    "en04": [
+     0,
+     19
+    ],
+    "en05": [
+     0,
+     6
+    ],
+    "en06": [
+     0,
+     17
+    ],
+    "en07": [
+     0,
+     18
+    ],
+    "en08": [
+     3,
+     15
+    ],
+    "en09": [
+     0,
+     12
+    ],
+    "en10": [
+     1,
+     17
+    ],
+    "en11": [
+     0,
+     5
+    ],
+    "en12": [
+     1,
+     6
+    ],
+    "en13": [
+     0,
+     16
+    ],
+    "en14": [
+     3,
+     15
+    ],
+    "en15": [
+     0,
+     9
+    ],
+    "en16": [
+     0,
+     10
+    ],
+    "r00": [
+     1,
+     12
+    ],
+    "r01": [
+     7,
+     14
+    ],
+    "r02": [
+     0,
+     11
+    ],
+    "r03": [
+     3,
+     16
+    ],
+    "r04": [
+     2,
+     5
+    ],
+    "r05": [
+     0,
+     25
+    ],
+    "r06": [
+     0,
+     22
+    ],
+    "r07": [
+     1,
+     17
+    ],
+    "r08": [
+     0,
+     19
+    ],
+    "r09": [
+     10,
+     24
+    ],
+    "r10": [
+     4,
+     5
+    ],
+    "r11": [
+     5,
+     6
+    ],
+    "r12": [
+     10,
+     13
+    ],
+    "r13": [
+     1,
+     14
+    ],
+    "r14": [
+     4,
+     31
+    ],
+    "r15": [
+     4,
+     27
+    ],
+    "r16": [
+     4,
+     10
+    ],
+    "r17": [
+     1,
+     3
+    ],
+    "r18": [
+     4,
+     34
+    ],
+    "r19": [
+     4,
+     5
+    ],
+    "r20": [
+     1,
+     9
+    ],
+    "r21": [
+     4,
+     5
+    ],
+    "r22": [
+     11,
+     11
+    ],
+    "r23": [
+     1,
+     16
+    ],
+    "r24": [
+     70,
+     16
+    ],
+    "r25": [
+     8,
+     25
+    ],
+    "r26": [
+     2,
+     12
+    ],
+    "r27": [
+     11,
+     19
+    ],
+    "r28": [
+     3,
+     26
+    ],
+    "r29": [
+     6,
+     19
+    ],
+    "r30": [
+     17,
+     52
+    ],
+    "r31": [
+     2,
+     28
+    ],
+    "r32": [
+     11,
+     26
+    ],
+    "r33": [
+     12,
+     17
+    ],
+    "r34": [
+     9,
+     9
+    ],
+    "r35": [
+     12,
+     22
+    ],
+    "r36": [
+     13,
+     15
+    ],
+    "r37": [
+     6,
+     8
+    ],
+    "r38": [
+     2,
+     15
+    ],
+    "r39": [
+     9,
+     14
+    ],
+    "r40": [
+     5,
+     5
+    ],
+    "r41": [
+     6,
+     14
+    ],
+    "r42": [
+     2,
+     14
+    ],
+    "r43": [
+     6,
+     11
+    ],
+    "r44": [
+     1,
+     8
+    ],
+    "r45": [
+     10,
+     10
+    ],
+    "r46": [
+     2,
+     13
+    ],
+    "r47": [
+     6,
+     30
+    ],
+    "r48": [
+     21,
+     23
+    ],
+    "r49": [
+     5,
+     20
+    ],
+    "r50": [
+     5,
+     14
+    ],
+    "r51": [
+     4,
+     26
+    ],
+    "r52": [
+     9,
+     32
+    ],
+    "r53": [
+     3,
+     7
+    ],
+    "r54": [
+     5,
+     10
+    ],
+    "r55": [
+     11,
+     18
+    ],
+    "r56": [
+     17,
+     33
+    ],
+    "r57": [
+     5,
+     5
+    ],
+    "r58": [
+     4,
+     23
+    ],
+    "r59": [
+     15,
+     28
+    ]
+   }
+  }
+ }
+}

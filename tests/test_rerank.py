@@ -136,6 +136,17 @@ def test_the_gpu_failing_falls_back_to_the_cpu_marked_only_when_cpu_models_are_a
     assert r.degraded == "rerank_cpu" and "connection refused" in r.trace["degraded_stages"][0]["reason"]
 
 
+def test_the_trace_says_how_the_service_grouped_the_sections(monkeypatch):
+    """D-450: the scores move by 16-bit rounding with the grouping, so the answer's record names it (INV-3), for the
+    reranker the profile loads as for an injected one"""
+    monkeypatch.setenv("NIZAM_RERANK_PROFILE", "gpu")
+    rr = Fixed({f"u{i}": float(i) for i in range(1, 6)})
+    monkeypatch.setattr(R, "_load", lambda device: rr)
+    assert "packing" not in R.rerank(_result()).trace["rerank"]
+    rr.packing = "runs-5+shared-opening"
+    assert R.rerank(_result()).trace["rerank"]["packing"] == "runs-5+shared-opening"
+
+
 def test_the_gpu_failing_never_loads_the_cpu_reranker_when_cpu_models_are_off(monkeypatch):
     """the owner's rule (D-338): with NIZAM_CPU_MODELS=off a GPU failure is marked unreranked, and no laptop model is
     loaded in its place"""
@@ -287,3 +298,11 @@ def test_court_names_are_read_and_recorded_by_default_and_can_be_turned_off(monk
     monkeypatch.setenv("NIZAM_RERANK_COURT_NAMES", "maybe")
     with pytest.raises(ValueError):
         R.court_names_on()
+
+
+def test_the_answers_record_names_the_reranker_and_its_reading():
+    """INV-3: the run kept in the database, not only the trace, says what made its scores"""
+    from nizam.generation.record import reranker_of
+    t = {"rerank": {"model": "m", "revision": "r", "precision": "nf4", "packing": "runs-5+shared-opening", "scores": {"u1": 1.0}}}
+    assert reranker_of(t) == {"reranker": {"model": "m", "revision": "r", "precision": "nf4", "packing": "runs-5+shared-opening"}}
+    assert reranker_of({}) == {} == reranker_of({"rerank": None})

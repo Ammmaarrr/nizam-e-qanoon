@@ -43,10 +43,9 @@ namespace NizamEQanoon.Unity
                 if (!isTarget) continue;
                 if (plaster == null)
                 {
-                    plaster = new Material(Shader.Find("Standard")) { color = new Color(.80f, .76f, .68f) };
-                    plaster.SetFloat("_Glossiness", .12f);
+                    plaster = CourtroomSurfaces.Plaster(new Color(.80f, .76f, .68f));
                 }
-                renderer.material = plaster;
+                renderer.sharedMaterial = plaster;
                 matched++;
             }
             if (matched >= TargetNames.Length)

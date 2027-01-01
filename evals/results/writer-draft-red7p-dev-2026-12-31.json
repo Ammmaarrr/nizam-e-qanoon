@@ -1,0 +1,112 @@
+{
+ "runs": {
+  "served": {
+   "replies": 268,
+   "verified": 249,
+   "clean": 191,
+   "withheld": 0,
+   "fails": {
+    "no verified short_answer claim": 7,
+    "C7": 2,
+    "no verified short_answer claim; qualification C6 failed veri": 2,
+    "C11": 1,
+    "qualification C7 failed verification": 1,
+    "C8": 1,
+    "C6": 1,
+    "no verified short_answer claim; qualification C4 failed veri": 1,
+    "no verified rule claim": 1,
+    "C2": 1,
+    "no verified short_answer claim; qualification C5 failed veri": 1
+   }
+  },
+  "new:red7p": {
+   "replies": 268,
+   "verified": 250,
+   "clean": 195,
+   "withheld": 0,
+   "fails": {
+    "no verified short_answer claim": 8,
+    "C11": 1,
+    "no verified short_answer claim; qualification C7 failed veri": 1,
+    "qualification C5 failed verification": 1,
+    "no verified short_answer claim; qualification C5 failed veri": 1,
+    "no verified short_answer claim; qualification C4 failed veri": 1,
+    "qualification C7 failed verification": 1,
+    "qualification C6 failed verification": 1,
+    "C6": 1,
+    "C2": 1,
+    "no verified short_answer claim; qualification C6 failed veri": 1
+   }
+  }
+ },
+ "against_served": {
+  "new:red7p": {
+   "questions": 268,
+   "base": 249,
+   "new": 250,
+   "lost": [
+    "S6-P05",
+    "S6-R07",
+    "S7-X02",
+    "S8-R06",
+    "S2-C14",
+    "S5-P10",
+    "S6-R05"
+   ],
+   "won": [
+    "S10-U01",
+    "S10-U04",
+    "S3-C19",
+    "S4-C17",
+    "S7-C05",
+    "S9-P12",
+    "S3-C08",
+    "S9-C07"
+   ],
+   "p": 1.0
+  }
+ },
+ "failures": {
+  "served": {
+   "S1-R04": "T0 SUPPORT_INVALID C11: the quoted words are not in E3; C11: a rule claim must first quote the words it rests on",
+   "S10-U01": "T0 FORBIDDEN_CONTENT C7: law_title_with_year: 'Rules of 2017'",
+   "S10-U04": "ANSWER_INCOMPLETE_AFTER_VERIFICATION qualification C7 failed verification: T1_LAWNAME: the claim names 'Gilgit-Baltistan Act', which the evidence does not hold",
+   "S3-C19": "T0 SUPPORT_INVALID C7: a quote of fewer than 3 words",
+   "S4-C06": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim",
+   "S4-C17": "T0 SUPPORT_INVALID C8: a quote of fewer than 3 words; C8: a qualification claim must first quote the words it rests on",
+   "S5-C17": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim",
+   "S6-C14": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim; qualification C6 failed verification: T1_EXCLUSIVE: the claim says only/solely/exclusively where its sources state no such limit; qualification C7 failed verification: T1_MODALITY: the cla",
+   "S7-C05": "T0 SUPPORT_INVALID C6: a quote of fewer than 3 words; C6: a rule claim must first quote the words it rests on",
+   "S8-C18": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim; qualification C4 failed verification: CITATION_DRIFT: E1",
+   "S8-P10": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim",
+   "S9-P12": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim",
+   "S10-R06": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim",
+   "S10-X02": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim",
+   "S3-C08": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified rule claim",
+   "S7-C08": "T0 SUPPORT_INVALID C2: the quoted words are not in E14; C8: the quoted words are not in E14",
+   "S8-C07": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim; qualification C5 failed verification: CITATION_DRIFT: E14",
+   "S9-C07": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim; qualification C6 failed verification: T1_EXCLUSIVE: the claim says only/solely/exclusively where its sources state no such limit",
+   "S9-R01": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim"
+  },
+  "new:red7p": {
+   "S1-R04": "T0 SUPPORT_INVALID C11: the quoted words are not in E3; C11: a rule claim must first quote the words it rests on",
+   "S4-C06": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim; qualification C7 failed verification: CITATION_DRIFT: E1",
+   "S5-C17": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim",
+   "S6-C14": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim",
+   "S6-P05": "ANSWER_INCOMPLETE_AFTER_VERIFICATION qualification C5 failed verification: T1_CONDITION: the claim drops the quoted sentence's 'otherwise than'",
+   "S6-R07": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim; qualification C5 failed verification: CITATION_DRIFT: E8; qualification C6 failed verification: CITATION_DRIFT: E8",
+   "S7-X02": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim",
+   "S8-C18": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim; qualification C4 failed verification: CITATION_DRIFT: E1",
+   "S8-P10": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim",
+   "S8-R06": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim",
+   "S10-R06": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim",
+   "S10-X02": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim",
+   "S2-C14": "ANSWER_INCOMPLETE_AFTER_VERIFICATION qualification C7 failed verification: T1_CONDITION: the claim drops the quoted sentence's 'save where'",
+   "S5-P10": "ANSWER_INCOMPLETE_AFTER_VERIFICATION qualification C6 failed verification: T1_EXCLUSIVE: the claim says only/solely/exclusively where its sources state no such limit",
+   "S6-R05": "T0 SUPPORT_INVALID C6: the quoted words are not in E7; C6: a rule claim must first quote the words it rests on",
+   "S7-C08": "T0 SUPPORT_INVALID C2: the quoted words are not in E14",
+   "S8-C07": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim; qualification C6 failed verification: CITATION_DRIFT: E14",
+   "S9-R01": "ANSWER_INCOMPLETE_AFTER_VERIFICATION no verified short_answer claim"
+  }
+ }
+}

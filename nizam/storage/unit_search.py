@@ -337,13 +337,20 @@ class Session:
         q = fold(text)
         if not q.strip():
             return [], []
+        # D-445: a "pre-" name is asked the other way round too: "bail before arrest" is pre-arrest bail. Live, that
+        # wording never had s.498 in its slate, and the answer gave a right to it from s.497
+        def said(phrase: str) -> bool:
+            if fold(phrase) in q:
+                return True
+            m = re.fullmatch(r"pre-(\w+) (\w+)", phrase)
+            return bool(m) and re.search(rf" {m.group(2)}s? before (?:\w+ ){{0,3}}{m.group(1)}", q) is not None
         self.cur.execute("""
             SELECT n.provision_id::text, n.phrase FROM provision_court_name n
               JOIN provision p ON p.id = n.provision_id
               JOIN mv_instrument_serving m ON m.instrument_id = p.instrument_id
              WHERE (%(j)s::text[] IS NULL OR m.jurisdiction::text = ANY(%(j)s::text[]))
              ORDER BY n.judgments DESC, n.phrase, n.provision_id""", dict(j=self.juris))
-        hits = [(pid, ph) for pid, ph in self.cur.fetchall() if fold(ph) in q]
+        hits = [(pid, ph) for pid, ph in self.cur.fetchall() if said(ph)]
         if not hits:
             return [], []
         units = self.units_of([pid for pid, _ in hits])

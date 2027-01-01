@@ -19,6 +19,8 @@ namespace NizamEQanoon.Unity
         [Serializable] private sealed class UiState { public List<UiItem> buttons = new List<UiItem>(); public List<UiItem> inputs = new List<UiItem>(); public List<UiItem> texts = new List<UiItem>(); }
         [Serializable] private sealed class UiItem { public string path; public string text; public bool interactable; }
 
+        /// <summary>The player is being driven from files, so a window that is not in front still hears the case (D-429).</summary>
+        public static bool Active { get; private set; }
         private string requests, responses, captures;
         private bool busy;
 
@@ -36,7 +38,7 @@ namespace NizamEQanoon.Unity
         {
             requests = Path.Combine(folder, "requests"); responses = Path.Combine(folder, "responses"); captures = Path.Combine(folder, "captures");
             Directory.CreateDirectory(requests); Directory.CreateDirectory(responses); Directory.CreateDirectory(captures);
-            Application.runInBackground = true;
+            Application.runInBackground = Active = true;
             Debug.Log("Courtroom automation reading " + requests);
         }
 
@@ -50,6 +52,14 @@ namespace NizamEQanoon.Unity
             try { request = JsonUtility.FromJson<Request>(File.ReadAllText(file)); File.Delete(file); }
             catch (IOException) { return; } // still being written; read it next frame
             StartCoroutine(Execute(request ?? new Request { id = Path.GetFileNameWithoutExtension(file) }));
+        }
+
+        private static float[] ReadWav(string path)
+        {
+            var bytes = File.ReadAllBytes(path); var step = BitConverter.ToInt32(bytes, 24) / (float)SpeechActivity.Rate; var held = (bytes.Length - 44) / 2;
+            var samples = new float[Mathf.Max(0, (int)(held / step))];
+            for (var index = 0; index < samples.Length; index++) samples[index] = BitConverter.ToInt16(bytes, 44 + Mathf.Min(held - 1, (int)(index * step)) * 2) / 32768f;
+            return samples;
         }
 
         private IEnumerator Execute(Request request)
@@ -87,13 +97,29 @@ namespace NizamEQanoon.Unity
                     case "hud": // text: on | off - hide the interface to judge a camera framing
                         foreach (var canvas in FindObjectsByType<Canvas>(FindObjectsSortMode.None)) if (canvas.isRootCanvas) canvas.enabled = request.text != "off";
                         response.result = request.text; break;
+                    case "view": // text: Director | ThirdPerson | FirstPerson
+                        if (!Enum.TryParse<CourtroomCameraController.ViewMode>(request.text, out var viewMode)) throw new ArgumentException("view unknown: " + request.text);
+                        FindFirstObjectByType<CourtroomCameraController>().SetMode(viewMode); response.result = request.text; break;
+                    case "state": response.result = JsonUtility.ToJson(FindFirstObjectByType<CourtroomTrialController>()?.CurrentState ?? new TrialState()); break;
+                    case "scene": response.result = CourtroomLook.Describe(request.text); break; // text: part of a renderer's name, or empty for all
+                    case "tune": response.result = CourtroomLook.Tune(request.text); break; // text: name=value;name=value - the scene's look, live (D-430)
+                    case "perf": perfSeconds = float.TryParse(request.text, out var seconds) ? Mathf.Clamp(seconds, 1f, 20f) : 4f; break;
                     case "navprobe": response.result = NavProbe(); break;
-                    case "skip": FindFirstObjectByType<CourtroomTrialController>()?.SkipBeat(); break;
+                    case "skip": FindFirstObjectByType<CourtroomTrialController>()?.SkipBeat(); FindFirstObjectByType<CourtroomOpeningSequence>()?.HurryLine(); break;
+                    case "say": // text: a mono 16-bit WAV, heard through the player's microphone as it was spoken (D-431)
+                        CourtroomVoiceController.RecordedInstead = ReadWav(request.text);
+                        var ear = FindFirstObjectByType<CourtroomVoiceController>();
+                        if (ear == null || ear.IsRecording) throw new InvalidOperationException("no voice controller, or it is already recording");
+                        ear.ToggleRecording(); break;
+                    case "heard":
+                        var heard = FindFirstObjectByType<CourtroomVoiceController>();
+                        response.result = $"recording={heard.IsRecording} reading={heard.IsReading} ms={heard.SttMilliseconds} words={heard.Transcript}"; break;
                     case "directing": response.result = (FindFirstObjectByType<CourtroomTrialController>()?.IsDirecting ?? false) ? "true" : "false"; break;
                     default: throw new ArgumentException("unknown command: " + request.command);
                 }
             }
             catch (Exception exception) { response.ok = false; response.error = exception.Message; }
+            if (perfSeconds > 0f && response.ok) { yield return Measure(perfSeconds, value => response.result = value); perfSeconds = 0f; }
             if (capturePath != null && response.ok)
             {
                 var deadline = Time.realtimeSinceStartup + 10f;
@@ -107,6 +133,19 @@ namespace NizamEQanoon.Unity
             if (File.Exists(target)) File.Delete(target);
             File.Move(target + ".tmp", target);
             busy = false;
+        }
+
+        // Frame time with the cap off, so two versions of the room can be compared (D-430).
+        private float perfSeconds;
+        private static IEnumerator Measure(float seconds, Action<string> done)
+        {
+            var cap = Application.targetFrameRate; Application.targetFrameRate = -1; QualitySettings.vSyncCount = 0;
+            for (var warm = 0; warm < 10; warm++) yield return null;
+            var times = new List<float>(); var end = Time.realtimeSinceStartup + seconds;
+            while (Time.realtimeSinceStartup < end) { yield return null; times.Add(Time.unscaledDeltaTime * 1000f); }
+            Application.targetFrameRate = cap; times.Sort();
+            var sum = 0f; foreach (var time in times) sum += time;
+            done(string.Format(System.Globalization.CultureInfo.InvariantCulture, "frames={0} mean={1:F1}ms median={2:F1}ms p95={3:F1}ms size={4}x{5} detail={6}", times.Count, sum / times.Count, times[times.Count / 2], times[(int)(times.Count * .95f)], Screen.width, Screen.height, CourtroomQuality.Level));
         }
 
         // Which courtroom marks lie on the walkable surface, and which carved furniture covers each one that does not.

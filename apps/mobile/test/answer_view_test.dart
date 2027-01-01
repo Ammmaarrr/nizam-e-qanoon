@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nizam_app/domain/reading_mode.dart';
 import 'package:nizam_app/presentation/answer_view.dart';
 
 /// D-354..D-357: an answer names each provision's source in the sentence (the record's label, once per run of claims),
@@ -111,7 +113,7 @@ void main() {
 
   testWidgets('a lapsed law says so in its source line', (t) async {
     await _pump(t, _answer(status: 'lapsed', currency: 'not_current'));
-    expect(_all(t), contains('Recorded as lapsed on 2026-12-14: check its standing before relying on it'));
+    expect(_all(t), contains('Recorded as lapsed, as at 2026-12-14: check its standing before relying on it'));
   });
 
   testWidgets('no judgment found is a plain note with what was searched, never an error', (t) async {
@@ -370,5 +372,105 @@ void main() {
     await t.tap(find.text('Not yet'));
     expect(asked, 'Has the charge been framed?');
     expect(tapped, 'Not yet');
+  });
+
+  // D-432: four readers, one record
+  test('every reader is shown every part a reply can carry, each once', () {
+    for (final m in ReadingMode.values) {
+      final keys = [for (final (k, _) in m.answerParts) k];
+      expect(keys.toSet(), replyParts, reason: m.name);
+      expect(keys.length, replyParts.length, reason: m.name);
+    }
+    expect({for (final m in ReadingMode.values) m.apiLevel}, {'citizen', 'student', 'lawyer', 'judge'});
+  });
+
+  Map<String, dynamic> full() {
+    final a = withReply();
+    (a['reply'] as Map).addAll(<String, Object?>{
+      'times': [
+        {'text': 'within fifteen days of the notice', 'citations': ['E1'], 'by': 'record'}
+      ],
+      'changes_if': [
+        {'text': 'It is different before the charge.', 'citations': ['E1'], 'by': 'reply'}
+      ],
+      'procedure': [
+        {'text': 'The Court shall hear the prosecutor.', 'citations': ['E1'], 'by': 'record'}
+      ],
+    });
+    return a;
+  }
+
+  Future<String> shown(WidgetTester t, ReadingMode m) async {
+    await t.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: AnswerBody(full(), key: ValueKey(m), mode: m)))));
+    return _all(t);
+  }
+
+  testWidgets('a mode moves and renames the parts and never drops a word of the answer', (t) async {
+    const words = [
+      'The court can acquit you at any stage.', 'Only if there is no chance you will be convicted.',
+      'The law lets you ask the court for this.', 'It is different before the charge.',
+      'within fifteen days of the notice', 'The Court shall hear the prosecutor.',
+      'Provided that the Court shall record its reasons.', 'The court held the power may be used',
+      'The laws found do not say how long the court may take.',
+    ];
+    for (final m in ReadingMode.values) {
+      final text = await shown(t, m);
+      for (final w in words) {
+        expect(text, contains(w), reason: '${m.name}: $w');
+      }
+      expect(text.indexOf(words.first), lessThan(text.indexOf(words[1])), reason: m.name);
+      for (final (k, title) in m.answerParts) {
+        if (const {'times', 'next_steps', 'changes_if', 'limits', 'procedure', 'not_found'}.contains(k)) {
+          expect(find.text(title!), findsOneWidget, reason: '${m.name}: $k');
+        }
+      }
+      expect(t.takeException(), isNull);
+    }
+  });
+
+  testWidgets('the advocate reads the time limit first, the judge the provisos before the powers', (t) async {
+    final l = await shown(t, ReadingMode.lawyer);
+    expect(l.indexOf('within fifteen days'), lessThan(l.indexOf('Only if there is no chance')));
+    final j = await shown(t, ReadingMode.judge);
+    expect(j.indexOf('Provided that the Court'), lessThan(j.indexOf('The law lets you ask')));
+  });
+
+  testWidgets('the advocate and the judge see the date, place and standing above the answer, and copy the citations', (t) async {
+    String? copied;
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (c) async {
+      if (c.method == 'Clipboard.setData') copied = (c.arguments as Map)['text'] as String;
+      return null;
+    });
+    addTearDown(() => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    final text = await shown(t, ReadingMode.judge);
+    expect(find.byType(RecordPanel), findsOneWidget);
+    expect(find.text('Law read as at 2026-12-14, for Punjab, with federal law'), findsOneWidget);
+    expect(find.text('Code of Criminal Procedure, 1898, s. 265K: In force on 2026-12-14 (as recorded)'), findsOneWidget);
+    expect(text.indexOf('Law read as at'), lessThan(text.indexOf('The court can acquit you')));
+    await t.ensureVisible(find.text('Copy citations'));
+    await t.tap(find.text('Copy citations'));
+    await t.pump();
+    expect(copied, contains('Code of Criminal Procedure, 1898, s. 265K'));
+    expect(copied, contains('A. v. The State'));
+    await shown(t, ReadingMode.everyday);
+    expect(find.byType(RecordPanel), findsNothing);
+    expect(find.text('Copy citations'), findsNothing);
+  });
+
+  testWidgets('the student revises from the provision itself, its quoted words behind a tap', (t) async {
+    await shown(t, ReadingMode.student);
+    expect(find.textContaining('Revise:'), findsOneWidget);
+    await shown(t, ReadingMode.lawyer);
+    expect(find.textContaining('Revise:'), findsNothing);
+  });
+
+  test('a law in force only by presumption is never called in force, and a repeal is named (D-432)', () {
+    String line(String status, String currency, String reason) => lawStatusLine(
+        {'status': status, 'currency': currency, 'currency_reason': reason, 'as_of': '2026-12-14'})!;
+    expect(line('in_force', 'current', 'owner_presumption_in_force'), startsWith('Treated as in force on 2026-12-14: no repeal recorded'));
+    expect(line('in_force', 'current', 'commences_at_once'), 'In force on 2026-12-14 (as recorded)');
+    expect(line('unknown', 'not_current', 'repealed_date_not_established'), startsWith('Not law as at 2026-12-14 (repealed): check'));
+    expect(line('in_force', 'not_current', 'replaced_by_later_act'), startsWith('Not law as at 2026-12-14 (replaced)'));
+    expect(line('unknown', 'historical', 'pre_1947_text_not_in_official_consolidation'), startsWith('Historical text'));
   });
 }

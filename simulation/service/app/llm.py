@@ -195,24 +195,30 @@ class ScriptedClient(LLMClient):
                 data = WitnessReplyData(answer="I don't know.", answerable=False, record_refs=["case.scope"])
         elif schema.__name__ == "ClosingAnglesData":
             # The demo bench reads a closing by cue words (D-412); live, the model reads it sentence by sentence.
-            from .trial_judgment import cue_angles
-            found = cue_angles([item["text"] for item in payload["sentences"]])
+            from .trial_judgment import ANGLES, STATE_ANGLES, cue_angles
+            offered = {item["id"] for item in payload["angles"]}
+            found = cue_angles([item["text"] for item in payload["sentences"]], {key: rule for key, rule in (ANGLES | STATE_ANGLES).items() if key in offered})
             data = schema.model_validate({"angles": [{"angle": angle, "sentences": numbers} for angle, numbers in found.items()]})
-        elif schema.__name__ == "StateObjectionData":
+        elif schema.__name__ in {"StateObjectionData", "ChiefObjectionData"}:
             # Deterministic demo prosecutor: objects only to the plain forms of the three grounds a cross question can bear.
             question = payload["question"].casefold()
             ground = ("HEARSAY" if re.search(r"\b(told you|tell you|said to you|did (?:he|she|they|anyone|someone) (?:say|tell)|heard from)\b", question)
                       else "SPECULATION" if re.search(r"\b(why do you think|do you think|guess|imagine)\b", question)
-                      else "ARGUMENTATIVE" if re.search(r"\b(liar|lying|ashamed)\b", question) else "NONE")
-            line = {"HEARSAY": "Objection, my Lord; counsel is asking for hearsay.", "SPECULATION": "Objection, my Lord; that calls for speculation.",
+                      else "ARGUMENTATIVE" if re.search(r"\b(liar|lying|ashamed)\b", question)
+                      else "LEADING" if schema.__name__ == "ChiefObjectionData" and re.search(r"(n't (?:it|he|she|they|you|there)|\bright|\bcorrect|is that so)\s*\?$", question) else "NONE")
+            line = {"LEADING": "Objection, my Lord; counsel is leading the witness.", "HEARSAY": "Objection, my Lord; counsel is asking for hearsay.", "SPECULATION": "Objection, my Lord; that calls for speculation.",
                     "ARGUMENTATIVE": "Objection, my Lord; counsel is badgering the witness."}.get(ground, "")
             data = schema.model_validate({"objects": ground != "NONE", "ground": ground, "line": line})
         elif schema.__name__ == "ObjectionRulingData":
             ground = payload["objection"]["ground"]
-            article = {"HEARSAY": "QSO-71", "SPECULATION": "QSO-71", "IRRELEVANT": "QSO-133", "ARGUMENTATIVE": "QSO-148"}[ground]
+            article = {"LEADING": "QSO-137", "HEARSAY": "QSO-71", "SPECULATION": "QSO-71", "IRRELEVANT": "QSO-133", "ARGUMENTATIVE": "QSO-148"}[ground]
             data = schema.model_validate({"sustained": True, "ruling": "Sustained. Put your question another way, counsel.",
                                           "reason": f"The question falls under the ground taken, so the witness will not answer it [{article}].",
                                           "authority_ids": [article]})
+        elif schema.__name__ == "StrategyData":
+            # The demo adviser says back the two strongest points it was given, each beside a law it was given.
+            points = payload["points_for"][:2] or ["Nothing helpful is on the record yet, so the next question matters most."]
+            data = schema.model_validate({"steps": [{"text": point, "law_ids": [payload["laws"][number % len(payload["laws"])]["id"]]} for number, point in enumerate(points)]})
         elif schema is ConsistencyCheckData:
             # Scripted mode is a deterministic demo, not a live consistency check - never flags.
             data = ConsistencyCheckData(contradicts=False, explanation="")

@@ -303,6 +303,26 @@ namespace NizamEQanoon.Unity.Tests
         }
 
         [Test]
+        public void TheTrialsOwnCaseFileIsShownThoughItCameBeforeThePanelWasFirstOpened()
+        {
+            var root = new GameObject("Presentation regression");
+            var ui = root.AddComponent<CourtroomPresentation>();
+            try
+            {
+                ui.Initialize(new CourtroomSimulation(null));
+                ui.ConfigureCaseNavigation(() => { });
+                ui.ConfigureMode(true); // from here the appeal's file must never be what a trial shows
+                GameObject.Find("Courtroom UI/Case File Home/Open Case File").GetComponent<Button>().onClick.Invoke();
+                StringAssert.Contains("Reading the trial's case file", GameObject.Find("Courtroom UI/Case File Panel/Record Viewport/Record").GetComponent<TMP_Text>().text);
+                ui.UseTrialStory(new TrialStory { title = "THE STATE v. AHMED KHAN", court = "SESSIONS COURT", briefing = new TrialBriefing { summary = "He stands charged.", witness = "PW-1.", task = "Defend him." } });
+                var text = GameObject.Find("Courtroom UI/Case File Panel/Record Viewport/Record").GetComponent<TMP_Text>().text;
+                StringAssert.Contains("He stands charged.", text);
+                StringAssert.DoesNotContain("CRIMINAL APPEAL", text);
+            }
+            finally { DestroyPresentation(root); }
+        }
+
+        [Test]
         public void CaseFileShowsBackendScoresAndReturnsToHome()
         {
             var root = new GameObject("Presentation regression");

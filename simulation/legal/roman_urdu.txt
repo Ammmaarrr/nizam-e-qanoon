@@ -1,0 +1,1551 @@
+# Roman Urdu as the captions spell it | the same word in Devanagari, which is what the voices read | in Urdu script (D-435).
+# Tab-separated. Where a word has more than one row, the first is the one used.
+
+# the words of the case's own lines
+aa	आ	آ
+aadmi	आदमी	آدمی
+aagay	आगे	آگے
+aage	आगे	آگے
+aaid	आइद	عائد
+aaj	आज	آج
+aakhir	आख़िर	آخر
+aakhri	आख़िरी	آخری
+aam	आम	عام
+aana	आना	آنا
+aane	आने	آنے
+aap	आप	آپ
+aapka	आपका	آپ کا
+aapke	आपके	آپ کے
+aapki	आपकी	آپ کی
+aapko	आपको	آپ کو
+aata	आता	آتا
+aatay	आते	آتے
+aath	आठ	آٹھ
+aati	आती	آتی
+aaya	आया	آیا
+aaye	आए	آئے
+aayi	आई	آئی
+ab	अब	اب
+ada	अदा	ادا
+adalat	अदालत	عدالت
+afsar	अफ़सर	افسر
+afsos	अफ़सोस	افسوس
+agar	अगर	اگر
+agarchay	अगरचे	اگرچہ
+agli	अगली	اگلی
+ahmed	अहमद	احمد
+aisa	ऐसा	ایسا
+aise	ऐसे	ایسے
+aisi	ऐसी	ایسی
+aitbaar	ऐतबार	اعتبار
+aitraaz	ऐतराज़	اعتراض
+aitraazaat	ऐतराज़ात	اعتراضات
+aksar	अक्सर	اکثر
+alag	अलग	الگ
+alfaaz	अल्फ़ाज़	الفاظ
+amal	अमल	عمل
+andar	अंदर	اندر
+andaza	अंदाज़ा	اندازہ
+andazay	अंदाज़े	اندازے
+andheray	अंधेरे	اندھیرے
+apna	अपना	اپنا
+apne	अपने	اپنے
+apni	अपनी	اپنی
+aqalmand	अक़्लमंद	عقل مند
+arz	अर्ज़	عرض
+asal	असल	اصل
+athawan	अट्ठावन	اٹھاون
+aur	और	اور
+auron	औरों	اوروں
+awaaz	आवाज़	آواز
+azaad	आज़ाद	آزاد
+baad	बाद	بعد
+baala	बाला	بالا
+baaqi	बाक़ी	باقی
+baar	बार	بار
+baarah	बारह	بارہ
+baare	बारे	بارے
+baat	बात	بات
+baatein	बातें	باتیں
+baaton	बातों	باتوں
+baayin	बाईं	بائیں
+bachao	बचाओ	بچاؤ
+badal	बदल	بدل
+badaliye	बदलिए	بدلیے
+baghair	बग़ैर	بغیر
+bahar	बाहर	باہر
+baith	बैठ	بیٹھ
+baithay	बैठे	بیٹھے
+baj	बज	بج
+baji	बाजी	باجی
+bajne	बजने	بجنے
+banaam	बनाम	بنام
+banaiye	बनाइए	بنائیے
+banani	बनानी	بنانی
+banate	बनाते	بناتے
+banati	बनाती	بناتی
+banaya	बनाया	بنایا
+band	बंद	بند
+barah-e-raast	बराह-ए-रास्त	براہِ راست
+baramad	बरामद	برآمد
+baramadgi	बरामदगी	برآمدگی
+baray	बड़े	بڑے
+barhne	बढ़ने	بڑھنے
+barhta	बढ़ता	بڑھتا
+bariyat	बरीयत	بریت
+barson	बरसों	برسوں
+bas	बस	بس
+bata	बता	بتا
+bataiye	बताइए	بتائیے
+bataya	बताया	بتایا
+bataye	बताए	بتائے
+batayega	बताएगा	بتائے گا
+batayein	बताएँ	بتائیں
+batayi	बताई	بتائی
+batti	बत्ती	بتی
+bawarchi-khanay	बावर्चीख़ाने	باورچی خانے
+bayalis	बयालीस	بیالیس
+bayan	बयान	بیان
+bayan-e-ibtidai	बयान-ए-इब्तिदाई	بیانِ ابتدائی
+bayanaat	बयानात	بیانات
+be-gunah	बेगुनाह	بے گناہ
+be-izzati	बेइज़्ज़ती	بے عزتی
+bees	बीस	بیس
+behen	बहन	بہن
+behes	बहस	بحث
+beti	बेटी	بیٹی
+bewa	बेवा	بیوہ
+bhaagtay	भागते	بھاگتے
+bhabhi	भाभी	بھابھی
+bhai	भाई	بھائی
+bhar	भर	بھر
+bharosa	भरोसा	بھروسا
+bheji	भेजी	بھیجی
+bhi	भी	بھی
+bhijwaya	भिजवाया	بھجوایا
+bibi	बीबी	بی بی
+bilal	बिलाल	بلال
+bilkul	बिल्कुल	بالکل
+biwi	बीवी	بیوی
+bohat	बहुत	بہت
+bojh	बोझ	بوجھ
+bol	बोल	بول
+bolne	बोलने	بولنے
+bulaiye	बुलाइए	بلائیے
+bulata	बुलाता	بلاتا
+bulati	बुलाती	بلاتی
+bulaya	बुलाया	بلایا
+bulayein	बुलाएँ	بلائیں
+bunyad	बुनियाद	بنیاد
+buzurg	बुज़ुर्ग	بزرگ
+chaadar	चादर	چادر
+chaar	चार	چار
+chacha-zaad	चचाज़ाद	چچا زاد
+chahein	चाहें	چاہیں
+chahiye	चाहिए	چاہیے
+chahta	चाहता	چاہتا
+chahte	चाहते	چاہتے
+chahti	चाहती	چاہتی
+chai	चाय	چائے
+chal	चल	چل
+chala	चला	چلا
+chalane	चलाने	چلانے
+chalate	चलाते	چلاتے
+chalees	चालीस	چالیس
+chali	चली	چلی
+chaliye	चलिए	چلیے
+chalne	चलने	چلنے
+chalta	चलता	چلتا
+chalti	चलती	چلتی
+chaqu	चाक़ू	چاقو
+charhane	चढ़ाने	چڑھانے
+chaudah	चौदह	چودہ
+chauray	चौड़े	چوڑے
+cheekh	चीख़	چیخ
+cheet	चीत	چیت
+chehra	चेहरा	چہرہ
+chehray	चेहरे	چہرے
+chhabbees	छब्बीस	چھبیس
+chhe	छह	چھ
+chhor	छोड़	چھوڑ
+chhoriye	छोड़िए	چھوڑیے
+chhota	छोटा	چھوٹا
+chhuri	छुरी	چھری
+chhuriyan	छुरियाँ	چھریاں
+chowkidar	चौकीदार	چوکیدار
+chuka	चुका	چکا
+chuki	चुकी	چکی
+chunte	चुनते	چنتے
+daairay	दायरे	دائرے
+daaliye	डालिए	ڈالیے
+daawa	दावा	دعویٰ
+dafa	दफ़ा	دفعہ
+daftar	दफ़्तर	دفتر
+dalail	दलाइल	دلائل
+dam	दम	دم
+darj	दर्ज	درج
+darmiyan	दरमियान	درمیان
+darwazay	दरवाज़े	دروازے
+das	दस	دس
+dastakhat	दस्तख़त	دستخط
+dauraan	दौरान	دوران
+dawa	दवा	دوا
+dawaakhana	दवाख़ाना	دواخانہ
+dawaakhanay	दवाख़ाने	دواخانے
+de	दे	دے
+dega	देगा	دے گا
+degi	देगी	دے گی
+dein	दें	دیں
+dekh	देख	دیکھ
+dekha	देखा	دیکھا
+dekhi	देखी	دیکھی
+dena	देना	دینا
+dene	देने	دینے
+der	देर	دیر
+deta	देता	دیتا
+dete	देते	دیتے
+deti	देती	دیتی
+dhaar	धार	دھار
+dhamki	धमकी	دھمکی
+dhoondiye	ढूँढिए	ڈھونڈیے
+di	दी	دی
+dijiye	दीजिए	دیجیے
+dikha	दिखा	دکھا
+dikhaiye	दिखाइए	دکھائیے
+dikhana	दिखाना	دکھانا
+dikhata	दिखाता	دکھاتا
+dikhati	दिखाती	دکھاتی
+dikhaya	दिखाया	دکھایا
+dikhayi	दिखाई	دکھائی
+dil	दिल	دل
+dilatay	दिलाते	دلاتے
+dilati	दिलाती	دلاتی
+dilaya	दिलाया	دلایا
+din	दिन	دن
+dinon	दिनों	دنوں
+diya	दिया	دیا
+diye	दिए	دیے
+do	दो	دو
+dobara	दोबारा	دوبارہ
+dohrayein	दोहराएँ	دہرائیں
+dono	दोनों	دونوں
+door	दूर	دور
+doosray	दूसरे	دوسرے
+doosri	दूसरी	دوسری
+dopahar	दोपहर	دوپہر
+dost	दोस्त	دوست
+dukaan	दुकान	دکان
+dukaandaar	दुकानदार	دکاندار
+durust	दुरुस्त	درست
+dushmani	दुश्मनी	دشمنی
+ek	एक	ایک
+faaslay	फ़ासले	فاصلے
+faida	फ़ायदा	فائدہ
+faisla	फ़ैसला	فیصلہ
+faraar	फ़रार	فرار
+fard-e-baramadgi	फ़र्द-ए-बरामदगी	فردِ برآمدگی
+fard-e-jurm	फ़र्द-ए-जुर्म	فردِ جرم
+farhan	फ़रहान	فرحان
+farq	फ़र्क़	فرق
+foran	फ़ौरन	فوراً
+gaari	गाड़ी	گاڑی
+gali	गली	گلی
+galiyan	गलियाँ	گلیاں
+gawah	गवाह	گواہ
+gawahi	गवाही	گواہی
+gawahon	गवाहों	گواہوں
+gaya	गया	گیا
+gaye	गए	گئے
+gayi	गई	گئی
+gayin	गईं	گئیں
+ge	गे	گے
+gehray	गहरे	گہرے
+ghaib	ग़ायब	غائب
+ghair	ग़ैर	غیر
+ghalat	ग़लत	غلط
+ghantay	घंटे	گھنٹے
+ghanton	घंटों	گھنٹوں
+ghar	घर	گھر
+ghari	घड़ी	گھڑی
+ghaur	ग़ौर	غور
+ghussay	ग़ुस्से	غصے
+gi	गी	گی
+giraftaar	गिरफ़्तार	گرفتار
+giraftaari	गिरफ़्तारी	گرفتاری
+godaam	गोदाम	گودام
+guzaara	गुज़ारा	گزارا
+guzarish	गुज़ारिश	گزارش
+gyarah	ग्यारह	گیارہ
+haath	हाथ	ہاتھ
+haathon	हाथों	ہاتھوں
+haftay	हफ़्ते	ہفتے
+hai	है	ہے
+hain	हैं	ہیں
+halaanke	हालाँकि	حالانکہ
+halaat	हालात	حالات
+halaat-o-waqiat	हालात-ओ-वाक़ियात	حالات و واقعات
+halaf	हलफ़	حلف
+hamara	हमारा	ہمارا
+hamare	हमारे	ہمارے
+hamesha	हमेशा	ہمیشہ
+hamla	हमला	حملہ
+haq	हक़	حق
+har	हर	ہر
+hasil	हासिल	حاصل
+haspatal	हस्पताल	ہسپتال
+hathyaar	हथियार	ہتھیار
+hatta	हटता	ہٹتا
+hazaar	हज़ार	ہزار
+hazaaron	हज़ारों	ہزاروں
+hazir	हाज़िर	حاضر
+hi	ही	ہی
+hirasat	हिरासत	حراست
+hissa	हिस्सा	حصہ
+ho	हो	ہو
+hoga	होगा	ہوگا
+hogi	होगी	ہوگی
+hone	होने	ہونے
+honi	होनी	ہونی
+hoon	हूँ	ہوں
+hota	होता	ہوتا
+hote	होते	ہوتے
+hoti	होती	ہوتی
+hua	हुआ	ہوا
+hue	हुए	ہوئے
+hui	हुई	ہوئی
+hujoom	हुजूम	ہجوم
+hukm	हुक्म	حکم
+hulya	हुलिया	حلیہ
+hum	हम	ہم
+humein	हमें	ہمیں
+hussain	हुसैन	حسین
+ichhra	इछरा	اچھرہ
+idhar	इधर	ادھر
+ijazat	इजाज़त	اجازت
+ikhtilaf	इख़्तिलाफ़	اختلاف
+ikkees	इक्कीस	اکیس
+ilaqay	इलाक़े	علاقے
+ilzaam	इल्ज़ाम	الزام
+imarat	इमारत	عمارت
+imran	इमरान	عمران
+in	इन	ان
+inkaar	इनकार	انکار
+insani	इंसानी	انسانی
+iqbal-e-jurm	इक़बाल-ए-जुर्म	اقبالِ جرم
+is	इस	اس
+isay	इसे	اسے
+ishara	इशारा	اشارہ
+isi	इसी	اسی
+iska	इसका	اس کا
+iske	इसके	اس کے
+iski	इसकी	اس کی
+istemal	इस्तेमाल	استعمال
+istighasa	इस्तिग़ासा	استغاثہ
+itna	इतना	اتنا
+itni	इतनी	اتنی
+izafa	इज़ाफ़ा	اضافہ
+ja	जा	جا
+jaan	जान	جان
+jaana	जाना	جانا
+jaane	जाने	جانے
+jaante	जानते	جانتے
+jaanti	जानती	جانتی
+jab	जब	جب
+jagah	जगह	جگہ
+jahan	जहाँ	جہاں
+jail	जेल	جیل
+jaisa	जैसा	جیسا
+jaisi	जैसी	جیسی
+jaiye	जाइए	جائیے
+jama	जमा	جمع
+janab	जनाब	جناب
+janab-e-wala	जनाब-ए-वाला	جنابِ والا
+jani	जानी	جانی
+jante	जानते	جانتے
+jasamat	जसामत	جسامت
+jata	जाता	جاتا
+jatay	जाते	جاتے
+jati	जाती	جاتی
+jawab	जवाब	جواب
+jaye	जाए	جائے
+jayega	जाएगा	جائے گا
+jayegi	जाएगी	جائے گی
+jayein	जाएँ	جائیں
+jee	जी	جی
+jhagarte	झगड़ते	جھگڑتے
+jhagra	झगड़ा	جھگڑا
+jhagray	झगड़े	جھگڑے
+jhoot	झूट	جھوٹ
+jhoota	झूटा	جھوٹا
+jhuka	झुका	جھکا
+jhukaye	झुकाए	جھکائے
+jin	जिन	جن
+jinhon	जिन्हों	جنہوں
+jinki	जिनकी	جن کی
+jirah	जिरह	جرح
+jis	जिस	جس
+jiske	जिसके	جس کے
+jiski	जिसकी	جس کی
+jitna	जितना	جتنا
+jo	जो	جو
+jor	जोड़	جوڑ
+jorti	जोड़ती	جوڑتی
+jur	जुड़	جڑ
+jura	जुड़ा	جڑا
+jurm	जुर्म	جرم
+jurti	जुड़ती	جڑتی
+ka	का	کا
+kaali	काली	کالی
+kaam	काम	کام
+kab	कब	کب
+kabhi	कभी	کبھی
+kaghzaat	काग़ज़ात	کاغذات
+kaha	कहा	کہا
+kahan	कहाँ	کہاں
+kahin	कहीं	کہیں
+kaise	कैसे	کیسے
+kaisi	कैसी	کیسی
+kam	कम	کم
+kameez	क़मीज़	قمیض
+kamran	कामरान	کامران
+kandhay	कंधे	کندھے
+kandhon	कंधों	کندھوں
+kapray	कपड़े	کپڑے
+kar	कर	کر
+karane	कराने	کرانے
+karaya	कराया	کرایا
+karayi	कराई	کرائی
+kare	करे	کرے
+karega	करेगा	کرے گا
+karegi	करेगी	کرے گی
+karein	करें	کریں
+kari	कड़ी	کڑی
+kariyan	कड़ियाँ	کڑیاں
+karna	करना	کرنا
+karne	करने	کرنے
+karni	करनी	کرنی
+karobar	कारोबार	کاروبار
+karta	करता	کرتا
+kartay	करते	کرتے
+karte	करते	کرتے
+karti	करती	کرتی
+karwai	कार्रवाई	کارروائی
+katehray	कटहरे	کٹہرے
+kaun	कौन	کون
+kaunsi	कौनसी	کونسی
+ke	के	کے
+keh	कह	کہہ
+kehna	कहना	کہنا
+kehta	कहता	کہتا
+kehte	कहते	کہتے
+kehti	कहती	کہتی
+kha	खा	کھا
+khaansi	खाँसी	کھانسی
+khabron	ख़बरों	خبروں
+khamosh	ख़ामोश	خاموش
+khan	ख़ान	خان
+khandan	ख़ानदान	خاندان
+khara	खड़ा	کھڑا
+kharay	खड़े	کھڑے
+khareedari	ख़रीदारी	خریداری
+khareedi	ख़रीदी	خریدی
+khari	खड़ी	کھڑی
+khatam	ख़त्म	ختم
+khata	खाता	کھاتا
+khati	खाती	کھاتی
+khayal	ख़याल	خیال
+khilaf	ख़िलाफ़	خلاف
+khokhay	खोखे	کھوکھے
+khoob	ख़ूब	خوب
+khoon	ख़ून	خون
+khud	ख़ुद	خود
+khul	खुल	کھل
+khula	खुला	کھلا
+khulasa	ख़ुलासा	خلاصہ
+khush	ख़ुश	خوش
+ki	की	کی
+kijiye	कीजिए	کیجیے
+kis	किस	کس
+kisi	किसी	کسی
+kitna	कितना	کتنا
+kitne	कितने	کتنے
+kitni	कितनी	کتنی
+kiya	किया	کیا
+kiye	किए	کیے
+ko	को	کو
+koi	कोई	کوئی
+kuch	कुछ	کچھ
+kya	क्या	کیا
+kyun	क्यों	کیوں
+kyunke	क्योंकि	کیونکہ
+laash	लाश	لاش
+lafz	लफ़्ज़	لفظ
+lag	लग	لگ
+laga	लगा	لگا
+lagana	लगाना	لگانا
+lagaya	लगाया	لگایا
+lagayein	लगाएँ	لگائیں
+lagne	लगने	لگنے
+lagta	लगता	لگتا
+lagwaya	लगवाया	لگوایا
+lahore	लाहौर	لاہور
+laiye	लाइए	لائیے
+lakh	लाख	لاکھ
+lamba	लंबा	لمبا
+larai	लड़ाई	لڑائی
+larkiyon	लड़कियों	لڑکیوں
+larna	लड़ना	لڑنا
+larte	लड़ते	لڑتے
+le	ले	لے
+lein	लें	لیں
+lekin	लेकिन	لیکن
+len-den	लेन-देन	لین دین
+lene	लेने	لینے
+leta	लेता	لیتا
+leti	लेती	لیتی
+li	ली	لی
+likh	लिख	لکھ
+likha	लिखा	لکھا
+likhay	लिखे	لکھے
+likhi	लिखी	لکھی
+likhne	लिखने	لکھنے
+likhwaya	लिखवाया	لکھوایا
+liya	लिया	لیا
+liye	लिए	لیے
+log	लोग	لوگ
+logon	लोगों	لوگوں
+maahir	माहिर	ماہر
+maamlay	मामले	معاملے
+maana	माना	مانا
+maang	माँग	مانگ
+maangi	माँगी	مانگی
+maangne	माँगने	مانگنے
+maangti	माँगती	مانگتی
+maante	मानते	مانتے
+maanti	मानती	مانتی
+maara	मारा	مارا
+maatehat	मातहत	ماتحت
+mabni	मबनी	مبنی
+mafaad	मफ़ाद	مفاد
+magar	मगर	مگر
+maheena	महीना	مہینہ
+maheenon	महीनों	مہینوں
+mail	मेल	میل
+main	मैं	میں
+majboor	मजबूर	مجبور
+maloom	मालूम	معلوم
+mamooli	मामूली	معمولی
+manzil	मंज़िल	منزل
+manzoor	मंज़ूर	منظور
+maqool	माक़ूल	معقول
+marhoom	मरहूम	مرحوم
+mashwara	मशवरा	مشورہ
+mat	मत	مت
+matlab	मतलब	مطلب
+matloob	मतलूब	مطلوب
+maujood	मौजूद	موجود
+mauqa	मौक़ा	موقع
+mauqay	मौक़े	موقعے
+maut	मौत	موت
+mehfooz	महफ़ूज़	محفوظ
+mehmood	महमूद	محمود
+mein	में	میں
+mera	मेरा	میرا
+mere	मेरे	میرے
+meri	मेरी	میری
+mil	मिल	مل
+mila	मिला	ملا
+milay	मिले	ملے
+milaya	मिलाया	ملایا
+mili	मिली	ملی
+milti	मिलती	ملتی
+madam	मैडम	میڈم
+mohtarma	मोहतरमा	محترمہ
+muakkil	मुवक्किल	مؤکل
+muawza	मुआवज़ा	معاوضہ
+muddai	मुद्दई	مدعی
+mujh	मुझ	مجھ
+mujhe	मुझे	مجھے
+mujrim	मुजरिम	مجرم
+mukammal	मुकम्मल	مکمل
+mukhtasar	मुख़्तसर	مختصر
+mulzim	मुल्ज़िम	ملزم
+munasib	मुनासिब	مناسب
+munh	मुँह	منہ
+muntaqil	मुंतक़िल	منتقل
+muqadma	मुक़दमा	مقدمہ
+muqadmay	मुक़दमे	مقدمے
+mur	मुड़	مڑ
+mushtarka	मुश्तरका	مشترکہ
+mustarad	मुस्तरद	مسترد
+mutabiq	मुताबिक़	مطابق
+mutalliq	मुताल्लिक़	متعلق
+mutalliqa	मुताल्लिक़ा	متعلقہ
+na	ना	نہ
+na-maloom	नामालूम	نامعلوم
+naakhunon	नाख़ुनों	ناخنوں
+naam	नाम	نام
+nadia	नादिया	نادیہ
+nahi	नहीं	نہیں
+nakaam	नाकाम	ناکام
+nateeja	नतीजा	نتیجہ
+nau	नौ	نو
+nazar	नज़र	نظر
+ne	ने	نے
+neeche	नीचे	نیچے
+nikaal	निकाल	نکال
+nikaalin	निकालीं	نکالیں
+nikali	निकली	نکلی
+nikalne	निकलने	نکلنے
+nikaltay	निकलते	نکلتے
+nikalti	निकलती	نکلتی
+nikla	निकला	نکلا
+nikli	निकली	نکلی
+nishaan	निशान	نشان
+oonchi	ऊँची	اونچی
+paanch	पाँच	پانچ
+paas	पास	پاس
+pachees	पच्चीस	پچیس
+paida	पैदा	پیدا
+paintees	पैंतीस	پینتیس
+paisay	पैसे	پیسے
+paison	पैसों	پیسوں
+pakki	पक्की	پکی
+pandrah	पंद्रह	پندرہ
+par	पर	پر
+para	पड़ा	پڑا
+parchi	पर्ची	پرچی
+parha	पढ़ा	پڑھا
+parhati	पढ़ाती	پڑھاتی
+parhi	पढ़ी	پڑھی
+parkha	परखा	پرکھا
+parosan	पड़ोसन	پڑوسن
+pata	पता	پتا
+peechhay	पीछे	پیچھے
+pehchana	पहचाना	پہچانا
+pehchaniye	पहचानिए	پہچانیے
+pehchanne	पहचानने	پہچاننے
+pehchanti	पहचानती	پہچانتی
+pehla	पहला	پہلا
+pehle	पहले	پہلے
+pehli	पहली	پہلی
+pesh	पेश	پیش
+phaansi	फाँसी	پھانسی
+phansaya	फँसाया	پھنسایا
+phir	फिर	پھر
+pichhlay	पिछले	پچھلے
+pohnch	पहुँच	پہنچ
+pohncha	पहुँचा	پہنچا
+poochh	पूछ	پوچھ
+poochh-gachh	पूछगछ	پوچھ گچھ
+poochha	पूछा	پوچھا
+poochhe	पूछे	پوچھے
+poochhi	पूछी	پوچھی
+poochhiye	पूछिए	پوچھیے
+poochhna	पूछना	پوچھنا
+poochhoon	पूछूँ	پوچھوں
+poora	पूरा	پورا
+poori	पूरी	پوری
+pukaar	पुकार	پکار
+pura	पूरा	پورا
+puranay	पुराने	پرانے
+qabool	क़बूल	قبول
+qabzay	क़ब्ज़े	قبضے
+qaid	क़ैद	قید
+qaida	क़ायदा	قاعدہ
+qalamband	क़लमबंद	قلمبند
+qanoon	क़ानून	قانون
+qanoon-e-shahadat	क़ानून-ए-शहादत	قانونِ شہادت
+qarar	क़रार	قرار
+qareeb	क़रीब	قریب
+qarz	क़र्ज़	قرض
+qasam	क़सम	قسم
+qatl	क़त्ल	قتل
+qatl-e-amd	क़त्ल-ए-अम्द	قتلِ عمد
+qayas	क़यास	قیاس
+qism	क़िस्म	قسم
+qudrati	क़ुदरती	قدرتی
+raat	रात	رات
+raaye	राय	رائے
+rad-o-badal	रद्द-ओ-बदल	رد و بدل
+raha	रहा	رہا
+rahe	रहे	رہے
+rahi	रही	رہی
+rahiye	रहिए	رہیے
+rakh	रख	رکھ
+rakha	रखा	رکھا
+rakhegi	रखेगी	رکھے گی
+rakhi	रखी	رکھی
+rakhiye	रखिए	رکھیے
+rakhne	रखने	رکھنے
+rakhtay	रखते	رکھتے
+rang	रंग	رنگ
+raseed	रसीद	رسید
+rehna	रहना	رہنا
+rehne	रहने	رہنے
+rehta	रहता	رہتا
+rehti	रहती	رہتی
+riha	रिहा	رہا
+rishta	रिश्ता	رشتہ
+rishtay	रिश्ते	رشتے
+rishtedaar	रिश्तेदार	رشتہ دار
+riyayat	रियायत	رعایت
+roke	रोके	روکے
+roshni	रोशनी	روشنی
+rubina	रुबीना	روبینہ
+ruki	रुकी	رکی
+rupay	रुपए	روپے
+saaf	साफ़	صاف
+saal	साल	سال
+saaman	सामान	سامان
+saamna	सामना	سامنا
+saamne	सामने	سامنے
+saans	साँस	سانس
+saaray	सारे	سارے
+saarhay	साढ़े	ساڑھے
+saari	सारी	ساری
+saat	सात	سات
+saath	साथ	ساتھ
+sab	सब	سب
+sabit	साबित	ثابت
+saboot	सुबूत	ثبوت
+sach	सच	سچ
+sadiq	सादिक़	صادق
+safai	सफ़ाई	صفائی
+sahib	साहब	صاحب
+sahiba	साहिबा	صاحبہ
+saka	सका	سکا
+sake	सके	سکے
+sakein	सकें	سکیں
+sakht	सख़्त	سخت
+saki	सकी	سکی
+sakin	सकीं	سکیں
+sakta	सकता	سکتا
+sakte	सकते	سکتے
+sakti	सकती	سکتی
+sama'at	समाअत	سماعت
+samajhdaar	समझदार	سمجھدار
+sambhaal	संभाल	سنبھال
+samjha	समझा	سمجھا
+samjhaiye	समझाइए	سمجھائیے
+sana	सना	ثنا
+sangeen	संगीन	سنگین
+sar	सर	سر
+sardiyon	सर्दियों	سردیوں
+sarkar	सरकार	سرکار
+sarkari	सरकारी	سرکاری
+sawal	सवाल	سوال
+saza	सज़ा	سزا
+saza-e-maut	सज़ा-ए-मौत	سزائے موت
+se	से	سے
+seenay	सीने	سینے
+seerhiyon	सीढ़ियों	سیڑھیوں
+shaadi	शादी	شادی
+shaam	शाम	شام
+shahadat	शहादत	شہادت
+shak	शक	شک
+shakal	शक्ल	شکل
+shakhs	शख़्स	شخص
+shakook	शुकूक	شکوک
+shalwar	शलवार	شلوار
+shamil	शामिल	شامل
+shanakht	शनाख़्त	شناخت
+sharbat	शरबत	شربت
+shohar	शौहर	شوہر
+shuda	शुदा	شدہ
+shumaar	शुमार	شمار
+shuru	शुरू	شروع
+si	सी	سی
+siddiqui	सिद्दीक़ी	صدیقی
+sipahi	सिपाही	سپاہی
+sipahiyon	सिपाहियों	سپاہیوں
+sirf	सिर्फ़	صرف
+siwa	सिवा	سوا
+siwaye	सिवाए	سوائے
+sochi	सोची	سوچی
+sochte	सोचते	سوچتے
+subah	सुबह	صبح
+sujha	सुझा	سجھا
+sujhaiye	सुझाइए	سجھائیے
+sujhanay	सुझाने	سجھانے
+sujhaya	सुझाया	سجھایا
+sun	सुन	سن
+suna	सुना	سنا
+sunai	सुनाई	سنائی
+sunaiye	सुनाइए	سنائیے
+sunana	सुनाना	سنانا
+sunati	सुनाती	سناتی
+suni	सुनी	سنی
+suniye	सुनिए	سنیے
+supurd	सुपुर्द	سپرد
+surmai	सुरमई	سرمئی
+ta'alluqaat	ताल्लुक़ात	تعلقات
+ta'arufi	तआरुफ़ी	تعارفی
+taake	ताकि	تاکہ
+taala	ताला	تالا
+taalluq	ताल्लुक़	تعلق
+taazeer	ताज़ीर	تعزیر
+taazeerat-e-pakistan	ताज़ीरात-ए-पाकिस्तान	تعزیراتِ پاکستان
+taeed	ताईद	تائید
+tafseel	तफ़सील	تفصیل
+tafteesh	तफ़्तीश	تفتیش
+tafteeshi	तफ़्तीशी	تفتیشی
+tahir	ताहिर	طاہر
+tak	तक	تک
+talab	तलब	طلب
+tameez	तमीज़	تمیز
+tang	तंग	تنگ
+tanqeeh	तनक़ीह	تنقیح
+taqatwar	ताक़तवर	طاقتور
+taqreeban	तक़रीबन	تقریباً
+taraf	तरफ़	طرف
+tarah	तरह	طرح
+tareekh	तारीख़	تاریخ
+tariq	तारिक़	طارق
+tashreef	तशरीफ़	تشریف
+tasveer	तस्वीर	تصویر
+tatimma	ततिम्मा	تتمہ
+taur	तौर	طور
+tauseeq	तौसीक़	توثیق
+tayyar	तैयार	تیار
+teen	तीन	تین
+teeno	तीनों	تینوں
+tehat	तहत	تحت
+tehreer	तहरीर	تحریر
+tez	तेज़	تیز
+tha	था	تھا
+thana	थाना	تھانہ
+thanay	थाने	تھانے
+thay	थे	تھے
+theek	ठीक	ٹھیک
+thehra	ठहरा	ٹھہرا
+thehri	ठहरी	ٹھہری
+thein	थीं	تھیں
+thi	थी	تھی
+thora	थोड़ा	تھوڑا
+thori	थोड़ी	تھوڑی
+tibbi	तिब्बी	طبی
+toot	टूट	ٹوٹ
+tooti	टूटी	ٹوٹی
+tootti	टूटती	ٹوٹتی
+tor	तोड़	توڑ
+torta	तोड़ता	توڑتا
+tou	तो	تو
+udhar	उधर	ادھر
+umar	उम्र	عمر
+un	उन	ان
+ungliyon	उंगलियों	انگلیوں
+unhein	उन्हें	انہیں
+unhi	उन्हीं	انہی
+unhon	उन्हों	انہوں
+unka	उनका	ان کا
+unke	उनके	ان کے
+unki	उनकी	ان کی
+untalees	उनतालीस	انتالیس
+us	उस	اس
+usay	उसे	اسے
+usi	उसी	اسی
+uska	उसका	اس کا
+uske	उसके	اس کے
+uski	उसकी	اس کی
+utaar	उतार	اتار
+utaari	उतारी	اتاری
+utha	उठा	اٹھا
+uthatay	उठाते	اٹھاتے
+uthati	उठाती	اٹھاتی
+uthaya	उठाया	اٹھایا
+uthaye	उठाए	اٹھائے
+uthi	उठी	اٹھی
+utna	उतना	اتنا
+waar	वार	وار
+waardaat	वारदात	واردات
+wahan	वहाँ	وہاں
+wahin	वहीं	وہیں
+waise	वैसे	ویسے
+wajah	वजह	وجہ
+wajah-e-inaad	वजह-ए-इनाद	وجہِ عناد
+wajib	वाजिब	واجب
+wajoohaat	वुजूहात	وجوہات
+wakeel	वकील	وکیل
+wakeel-e-safai	वकील-ए-सफ़ाई	وکیلِ صفائی
+wala	वाला	والا
+wale	वाले	والے
+wali	वाली	والی
+wapas	वापस	واپس
+waqt	वक़्त	وقت
+warison	वारिसों	وارثوں
+wazahat	वज़ाहत	وضاحت
+wazan	वज़न	وزن
+woh	वो	وہ
+wohi	वही	وہی
+ya	या	یا
+yaad	याद	یاد
+yaani	यानी	یعنی
+yahan	यहाँ	یہاں
+yahin	यहीं	یہیں
+yaqeen	यक़ीन	یقین
+yeh	ये	یہ
+yehi	यही	یہی
+zabani	ज़बानी	زبانی
+zabta-e-faujdari	ज़ाब्ता-ए-फ़ौजदारी	ضابطہ فوجداری
+zakhm	ज़ख़्म	زخم
+zameen	ज़मीन	زمین
+zanjeer	ज़ंजीर	زنجیر
+zara	ज़रा	ذرا
+zaraye	ज़राए	ذرائع
+zaroorat	ज़रूरत	ضرورت
+zaroori	ज़रूरी	ضروری
+zehan	ज़ेहन	ذہن
+zikr	ज़िक्र	ذکر
+zimmedar	ज़िम्मेदार	ذمہ دار
+zor	ज़ोर	زور
+zyada	ज़्यादा	زیادہ
+
+# other words counsel, witnesses and a model use
+aadha	आधा	آدھا
+aadmiyon	आदमियों	آدمیوں
+aaiye	आइए	آئیے
+aala	आला	آلہ
+aali	आली	عالی
+aankhein	आँखें	آنکھیں
+aankhon	आँखों	آنکھوں
+aao	आओ	آؤ
+abhi	अभी	ابھی
+acha	अच्छा	اچھا
+ache	अच्छे	اچھے
+achi	अच्छी	اچھی
+adalat-e-aliya	अदालत-ए-आलिया	عدالتِ عالیہ
+adalati	अदालती	عدالتی
+adawat	अदावत	عداوت
+ahalkaar	अहलकार	اہلکار
+ahliya	अहलिया	اہلیہ
+aitraaf	ऐतराफ़	اعتراف
+akela	अकेला	اکیلا
+akele	अकेले	اکیلے
+akhbar	अख़बार	اخبار
+alaikum	अलैकुम	علیکم
+allah	अल्लाह	اللہ
+andaze	अंदाज़े	اندازے
+andhera	अंधेरा	اندھیرا
+asar	असर	اثر
+asliyat	असलियत	اصلیت
+assalam	अस्सलाम	السلام
+aurat	औरत	عورت
+awaazein	आवाज़ें	آوازیں
+awami	अवामी	عوامی
+awar	आवर	آور
+baap	बाप	باپ
+bacha	बच्चा	بچہ
+bachay	बच्चे	بچے
+badtameezi	बदतमीज़ी	بدتمیزی
+bahut	बहुत	بہت
+baitha	बैठा	بیٹھا
+baithe	बैठे	بیٹھے
+baithi	बैठी	بیٹھی
+baje	बजे	بجے
+balke	बल्कि	بلکہ
+banda	बंदा	بندہ
+baqi	बाक़ी	باقی
+bara	बड़ा	بڑا
+baras	बरस	برس
+barhati	बढ़ाती	بڑھاتی
+bari	बड़ी	بڑی
+bari	बरी	بری
+baron	बड़ों	بڑوں
+barqarar	बरक़रार	برقرار
+batata	बताता	بتاتا
+batate	बताते	بتاتے
+batati	बताती	بتاتی
+be-bunyad	बेबुनियाद	بے بنیاد
+be-qasoor	बेक़ुसूर	بے قصور
+behan	बहन	بہن
+beta	बेटा	بیٹا
+betay	बेटे	بیٹے
+bhaag	भाग	بھاگ
+bhaaga	भागा	بھاگا
+bheja	भेजा	بھیجا
+bilkul	बिल्कुल	بلکل
+bola	बोला	بولا
+bole	बोले	بولے
+boli	बोली	بولی
+boliye	बोलिए	بولیے
+budh	बुध	بدھ
+bura	बुरा	برا
+buzurgon	बुज़ुर्गों	بزرگوں
+chaabi	चाबी	چابی
+chaal	चाल	چال
+chacha	चचा	چچا
+chaha	चाहा	چاہا
+chahe	चाहे	چاہے
+chahiye	चाहिए	چاہئے
+chahiyen	चाहिएँ	چاہئیں
+chalay	चले	چلے
+chaqu	चाक़ू	چاکو
+cheekhein	चीख़ें	چیخیں
+cher-chhaar	छेड़-छाड़	چھیڑ چھاڑ
+chhajjay	छज्जे	چھجے
+chhay	छह	چھ
+chhoo	छू	چھو
+chhotay	छोटे	چھوٹے
+chhoti	छोटी	چھوٹی
+chot	चोट	چوٹ
+chuna	चुना	چنا
+chunancha	चुनांचे	چنانچہ
+chup	चुप	چپ
+daal	डाल	ڈال
+daarhi	दाढ़ी	داڑھی
+daari	दारी	داری
+dafa	दफ़ा	دفع
+dafaat	दफ़ाआत	دفعات
+daleel	दलील	دلیل
+dar	डर	ڈر
+daraya	डराया	ڈرایا
+darkhwast	दरख़्वास्त	درخواست
+darwaza	दरवाज़ा	دروازہ
+dastavez	दस्तावेज़	دستاویز
+dastavezaat	दस्तावेज़ात	دستاویزات
+daur	दौड़	دوڑ
+dawai	दवाई	دوائی
+dawaiyon	दवाइयों	دوائیوں
+dekhein	देखें	دیکھیں
+dekhiye	देखिए	دیکھیے
+dekhne	देखने	دیکھنے
+dekho	देखो	دیکھو
+dekhta	देखता	دیکھتا
+dekhte	देखते	دیکھتے
+dekhti	देखती	دیکھتی
+dhamkaya	धमकाया	دھمکایا
+dhamkiyan	धमकियाँ	دھمکیاں
+difa	दिफ़ा	دفاع
+dikhai	दिखाई	دکھائی
+dikhayein	दिखाएँ	دکھائیں
+dikhta	दिखता	دکھتا
+dilchaspi	दिलचस्पी	دلچسپی
+diyay	दिए	دئیے
+diye	दिए	دئے
+doori	दूरी	دوری
+doosron	दूसरों	دوسروں
+dopehar	दोपहर	دوپہر
+dosti	दोस्ती	دوستی
+dukaan	दुकान	دوکان
+dushman	दुश्मन	دشمن
+eima	ईमा	ایما
+faasla	फ़ासला	فاصلہ
+faida	फ़ायदा	فایدہ
+faislay	फ़ैसले	فیصلے
+fatwa	फ़तवा	فتویٰ
+faut	फ़ौत	فوت
+fehrist	फ़ेहरिस्त	فہرست
+ga	गा	گا
+gaah	गाह	گاہ
+gahak	गाहक	گاہک
+gawahiyan	गवाहियाँ	گواہیاں
+ghair-hazir	ग़ैरहाज़िर	غیر حاضر
+ghalat-fehmi	ग़लतफ़हमी	غلط فہمی
+ghalti	ग़लती	غلطی
+ghanta	घंटा	گھنٹہ
+gharyaal	घड़ियाल	گھڑیال
+ghonpa	घोंपा	گھونپا
+ghussa	ग़ुस्सा	غصہ
+gunah	गुनाह	گناہ
+gunahgaar	गुनाहगार	گناہگار
+haan	हाँ	ہاں
+hadsa	हादसा	حادثہ
+hafta	हफ़्ता	ہفتہ
+halaati	हालाती	حالاتی
+halanke	हालाँकि	حالاں کہ
+halfi	हलफ़ी	حلفی
+hamein	हमें	ہمیں
+hamla-awar	हमलावर	حملہ آور
+hamsaya	हमसाया	ہمسایہ
+hamsaye	हमसाये	ہمسائے
+haqeeqat	हक़ीक़त	حقیقت
+harasaan	हरासाँ	ہراساں
+haspatal	हस्पताल	اسپتال
+hatmi	हत्मी	حتمی
+hazf	हज़्फ़	حذف
+hifazat	हिफ़ाज़त	حفاظت
+hon	हों	ہوں گے
+honge	होंगे	ہونگے
+hongi	होंगी	ہوں گی
+hua	हुआ	ہُوا
+hukumat	हुकूमत	حکومت
+huye	हुए	ہوے
+huzoor	हुज़ूर	حضور
+ikattha	इकट्ठा	اکٹھا
+ikatthay	इकट्ठे	اکٹھے
+ikhtiyari	इख़्तियारी	اختیاری
+ilaqa	इलाक़ा	علاقہ
+ilzaamaat	इल्ज़ामात	الزامات
+inkishaf	इन्किशाफ़	انکشاف
+insaan	इंसान	انسان
+insaf	इंसाफ़	انصاف
+intezar	इंतज़ार	انتظار
+irada	इरादा	ارادہ
+irade	इरादे	ارادے
+isharati	इशारती	اشارتی
+isliye	इसलिए	اس لیے
+istedua	इस्तिदआ	استدعا
+ittefaq	इत्तिफ़ाक़	اتفاق
+ittelaai	इत्तिलाई	اطلاعی
+itwaar	इतवार	اتوار
+jaali	जाली	جعلی
+jaanta	जानता	جانتا
+jaata	जाता	جاتا
+janab-e-aali	जनाब-ए-आली	جنابِ عالی
+janibdaar	जानिबदार	جانبدار
+jao	जाओ	جاؤ
+jayen	जाएँ	جائیں
+jhalak	झलक	جھلک
+jhootay	झूटे	جھوٹے
+jhootha	झूठा	جھوٹھا
+jhooti	झूटी	جھوٹی
+jism	जिस्म	جسم
+jol	जोल	جول
+julta	जुलता	جلتا
+jumeraat	जुमेरात	جمعرات
+jumma	जुमा	جمعہ
+jurmana	जुर्माना	جرمانہ
+kaafi	काफ़ी	کافی
+kaghaz	काग़ज़	کاغذ
+kahein	कहें	کہیں
+kahi	कही	کہی
+kahiye	कहिए	کہیے
+kaisa	कैसा	کیسا
+kal	कल	کل
+kamzor	कमज़ोर	کمزور
+karenge	करेंगे	کریں گے
+kariye	करिए	کریے
+kariyon	कड़ियों	کڑیوں
+karo	करो	کرو
+karoon	करूँ	کروں
+karun	करूँ	کروں
+karwai	करवाई	کروائی
+karwaya	करवाया	کروایا
+karwayi	करवाई	کروائی
+kashmakash	कश्मकश	کشمکش
+katehra	कटहरा	کٹہرا
+ke	के	کہ
+keh	कह	کہ دیا
+khaala	ख़ाला	خالہ
+khaali	ख़ाली	خالی
+khaata	खाता	کھاتہ
+khabar	ख़बर	خبر
+khabrein	ख़बरें	خبریں
+khamba	खंबा	کھمبا
+khambay	खंबे	کھمبے
+khamoshi	ख़ामोशी	خاموشی
+khandanon	ख़ानदानों	خاندانوں
+khanjar	ख़ंजर	خنجر
+kharab	ख़राब	خراب
+khareed	ख़रीद	خرید
+khareeda	ख़रीदा	خریدا
+kharij	ख़ारिज	خارج
+khauf	ख़ौफ़	خوف
+khawand	ख़ाविंद	خاوند
+khola	खोला	کھولا
+khole	खोले	کھولے
+khoobi	ख़ूबी	خوبی
+khuda	ख़ुदा	خدا
+khudkushi	ख़ुदकुशी	خودکشی
+kidhar	किधर	کدھر
+kinhon	किन्हों	کنہوں
+kisay	किसे	کسے
+kiska	किसका	کس کا
+kiske	किसके	کس کے
+kiski	किसकी	کس کی
+kothri	कोठड़ी	کوٹھڑی
+kum	कम	کم
+kyunke	क्योंकि	کیوں کہ
+la	ला	لا
+lagay	लगे	لگے
+lagaye	लगाए	لگائے
+lagi	लगी	لگی
+lagte	लगते	لگتے
+lagti	लगती	لگتی
+lambay	लंबे	لمبے
+lamha	लम्हा	لمحہ
+lamhay	लम्हे	لمحے
+lao	लाओ	لاؤ
+larka	लड़का	لڑکا
+larki	लड़की	لڑکی
+laya	लाया	لایا
+laye	लाए	لائے
+layi	लाई	لائی
+libaas	लिबास	لباس
+lihaza	लिहाज़ा	لہٰذا
+liye	लिए	لئے
+maa	माँ	ماں
+maah	माह	ماہ
+maalik	मालिक	مالک
+maamu	मामू	ماموں
+maan	मान	مان
+maangta	माँगता	مانگتا
+maaqool	माक़ूल	معقول
+maare	मारे	مارے
+maari	मारी	ماری
+maarne	मारने	مارنے
+maaro	मारो	مارو
+mafroor	मफ़रूर	مفرور
+mahaz	महज़	محض
+maheenay	महीने	مہینے
+majboori	मजबूरी	مجبوری
+makaan	मकान	مکان
+makeen	मकीन	مکین
+manfi	मनफ़ी	منفی
+mangal	मंगल	منگل
+maqam	मक़ाम	مقام
+maqboozgi	मक़बूज़गी	مقبوضگی
+maqrooz	मक़रूज़	مقروض
+maqsad	मक़सद	مقصد
+maqtool	मक़तूल	مقتول
+mara	मरा	مرا
+mard	मर्द	مرد
+marhalay	मरहले	مرحلے
+mari	मरी	مری
+marne	मरने	مرنے
+martaba	मर्तबा	مرتبہ
+marzi	मर्ज़ी	مرضی
+mashkook	मशकूक	مشکوک
+mauqe	मौक़े	موقع
+mazboot	मज़बूत	مضبوط
+mel	मेल	میل
+milaa	मिला	ملا
+mile	मिले	ملے
+milein	मिलें	ملیں
+milkiyat	मिल्कियत	ملکیت
+milta	मिलता	ملتا
+miqdaar	मिक़दार	مقدار
+mohar	मोहर	مہر
+mojood	मौजूद	موجود
+muaina	मुआइना	معائنہ
+mudakhlat	मुदाख़लत	مداخلت
+muharrik	मुहर्रिक	محرک
+muhtaram	मोहतरम	محترم
+mujrimana	मुजरिमाना	مجرمانہ
+mulk	मुल्क	ملک
+munaqid	मुनअक़िद	منعقد
+muqadmaat	मुक़दमात	مقدمات
+musalman	मुसलमान	مسلمان
+mushaba	मुशाबा	مشابہ
+mushawarat	मुशावरत	مشاورت
+mutalliq	मुतअल्लिक़	متعلّق
+mutmain	मुतमइन	مطمئن
+muzahamat	मुज़ाहमत	مزاحمت
+na-manzoor	नामंज़ूर	نامنظور
+na-qaabil	ना-क़ाबिल	نا قابل
+na-qaabil	नाक़ाबिल	ناقابل
+naakhun	नाख़ुन	ناخن
+nahin	नहीं	نہیں
+naqal	नक़ल	نقل
+narmi	नरमी	نرمی
+naujawan	नौजवान	نوجوان
+naya	नया	نیا
+nayi	नई	نئی
+nazdeek	नज़दीक	نزدیک
+niji	निजी	نجی
+nikal	निकल	نکل
+nishaandahi	निशानदेही	نشاندہی
+nishanaat	निशानात	نشانات
+niyat	नीयत	نیت
+niyyat	नीयत	نیّت
+nukaat	नुकात	نکات
+oopar	ऊपर	اوپر
+paisa	पैसा	پیسہ
+pakka	पक्का	پکا
+parcha	पर्चा	پرچہ
+pareshan	परेशान	پریشان
+parosi	पड़ोसी	پڑوسی
+parson	परसों	پرسوں
+parta	पड़ता	پڑتا
+pata	पता	پتہ
+peer	पीर	پیر
+pehan	पहन	پہن
+pehchan	पहचान	پہچان
+pehchante	पहचानते	پہچانتے
+pehna	पहना	پہنا
+pehne	पहने	پہنے
+pohnche	पहुँचे	پہنچے
+pohnchi	पहुँची	پہنچی
+poore	पूरे	پورے
+purana	पुराना	پرانا
+purani	पुरानी	پرانی
+qabil-e-qabool	क़ाबिल-ए-क़बूल	قابلِ قبول
+qad	क़द	قد
+qaidi	क़ैदी	قیدی
+qaim	क़ायम	قائم
+qanooni	क़ानूनी	قانونی
+qareebi	क़रीबी	قریبی
+qarza	क़र्ज़ा	قرضہ
+qarzdaron	क़र्ज़दारों	قرضداروں
+qasoor	क़ुसूर	قصور
+qatil	क़ातिल	قاتل
+qatilana	क़ातिलाना	قاتلانہ
+qayas-aarai	क़यास-आराई	قیاس آرائی
+raaz	राज़	راز
+radd-o-badal	रद्द-ओ-बदल	ردّ و بدل
+rakhein	रखें	رکھیں
+ranjish	रंजिश	رنجش
+raqam	रक़म	رقم
+rasai	रसाई	رسائی
+reh	रह	رہ
+rehaish	रिहाइश	رہائش
+rehaishi	रिहाइशी	رہائشی
+reham	रहम	رحم
+rehte	रहते	رہتے
+riha	रिहा	رِہا
+rishtedari	रिश्तेदारी	رشتہ داری
+rokta	रोकता	روکتا
+roz	रोज़	روز
+saalon	सालों	سالوں
+sacha	सच्चा	سچا
+sachai	सच्चाई	سچائی
+salah	सलाह	صلاح
+sama'ee	समाई	سماعی
+samajh	समझ	سمجھ
+samjh	समझ	سمجھ
+samjhta	समझता	سمجھتا
+samjhte	समझते	سمجھتے
+samne	सामने	سامنے
+sarak	सड़क	سڑک
+sawalat	सवालात	سوالات
+sawalon	सवालों	سوالوں
+seena	सीना	سینہ
+seerhiyan	सीढ़ियाँ	سیڑھیاں
+shaamil	शामिल	شامل
+shadi	शादी	شادی
+sham	शाम	شام
+shanakhti	शनाख़्ती	شناختی
+shayad	शायद	شاید
+sheher	शहर	شہر
+shor	शोर	شور
+shubha	शुब्हा	شبہ
+shukriya	शुक्रिया	شکریہ
+socha	सोचा	سوچا
+sochiye	सोचिए	سوچیے
+soorat	सूरत	صورت
+sunayi	सुनाई	سنائی
+suno	सुनो	سنو
+sunta	सुनता	سنتا
+sunte	सुनते	سنتے
+sunti	सुनती	سنتی
+ta'aruf	तआरुफ़	تعارف
+taareekh	तारीख़	تاریخ
+tabdeeli	तब्दीली	تبدیلی
+tafseelaat	तफ़सीलात	تفصیلات
+takheer	ताख़ीर	تاخیر
+takraar	तकरार	تکرار
+talqeeni	तलक़ीनी	تلقینی
+taluq	ताल्लुक़	تعلّق
+tamaam	तमाम	تمام
+tanaza	तनाज़ा	تنازع
+tanazia	तनाज़ा	تنازعہ
+tareek	तारीक	تاریک
+tareeki	तारीकी	تاریکی
+tareeqa	तरीक़ा	طریقہ
+tareeqay	तरीक़े	طریقے
+tark	तर्क	ترک
+tasdeeq	तस्दीक़	تصدیق
+tauheen	तौहीन	توہین
+tazaad	तज़ाद	تضاد
+tazaadaat	तज़ादात	تضادات
+tek	टेक	ٹیک
+thori	ठोड़ी	ٹھوڑی
+to	तो	تُو
+tum	तुम	تم
+tumhara	तुम्हारा	تمہارا
+tumhare	तुम्हारे	تمہارے
+tumhari	तुम्हारी	تمہاری
+tumhein	तुम्हें	تمہیں
+udhaar	उधार	ادھار
+upar	ऊपर	اوپر
+ustaad	उस्ताद	استاد
+wajib-ul-ada	वाजिब-उल-अदा	واجب الادا
+walid	वालिद	والد
+walida	वालिदा	والدہ
+walon	वालों	والوں
+waqai	वाक़ई	واقعی
+waqia	वाक़िया	واقعہ
+waqooa	वुक़ूआ	وقوعہ
+warna	वर्ना	ورنہ
+wazeh	वाज़ेह	واضح
+yaqeenan	यक़ीनन	یقیناً
+yaqeeni	यक़ीनी	یقینی
+zakhmon	ज़ख़्मों	زخموں
+zamanat	ज़मानत	ضمانت
+zariye	ज़रिए	ذریعے
+zaroor	ज़रूर	ضرور
+zeena	ज़ीना	زینہ
+zid	ज़िद	ضد
+zimni	ज़िम्नी	ضمنی
+zulm	ज़ुल्म	ظلم
+gira	गिरा	گرا
+rahega	रहेगा	رہے گا
+ikhtiyar	इख़्तियार	اختیار
+istighasay	इस्तिग़ासे	استغاثے
+agla	अगला	اگلا
+jari	जारी	جاری
+
+# English words as a recogniser writes them inside Urdu speech: no Devanagari, since a voice is given the English word
+argumentative		آرگیومینٹیٹو
+arrest		اریسٹ
+balcony		بالکونی
+balcony		بالکنی
+benefit of doubt		بینیفٹ آف ڈاؤٹ
+bill		بل
+blood		بلڈ
+building		بلڈنگ
+bulb		بلب
+burden		برڈن
+call		کال
+camera		کیمرہ
+camera		کیمرا
+cameras		کیمرے
+car		کار
+case		کیس
+CCTV		سی سی ٹی وی
+CDR		سی ڈی آر
+charge		چارج
+chief		چیف
+client		کلائنٹ
+company		کمپنی
+confession		کنفیشن
+constable		کانسٹیبل
+copy		کاپی
+counsel		کونسل
+court		کورٹ
+cousin		کزن
+cover		کور
+cross		کراس
+CrPC		سی آر پی سی
+data		ڈیٹا
+defence		ڈیفنس
+DNA		ڈی این اے
+doctor		ڈاکٹر
+doubt		ڈاؤٹ
+driver		ڈرائیور
+edit		ایڈٹ
+evidence		ایویڈنس
+examination		ایگزامینیشن
+excise		ایکسائز
+fingerprint		فنگر پرنٹ
+fingerprints		فنگر پرنٹس
+FIR		ایف آئی آر
+flat		فلیٹ
+footage		فوٹیج
+forensic		فرانزک
+gang		گینگ
+garden		گارڈن
+gate		گیٹ
+gym		جم
+hearsay		ہیئر سے
+hearsay		ہیرسے
+hearsay		ہیر سے
+High Court		ہائی کورٹ
+identification		آئیڈنٹیفیکیشن
+inspector		انسپکٹر
+investigating officer		انویسٹیگیٹنگ آفیسر
+investigation		انویسٹیگیشن
+irrelevant		اریلیونٹ
+January		جنوری
+judge		جج
+kitchen		کچن
+knife		نائف
+lab		لیب
+laboratory		لیبارٹری
+lamp		لیمپ
+leading		لیڈنگ
+light		لائٹ
+location		لوکیشن
+Lord		لارڈ
+magistrate		مجسٹریٹ
+media		میڈیا
+medical		میڈیکل
+memo		میمو
+meter		میٹر
+minute		منٹ
+mobile		موبائل
+motive		موٹیو
+murder		مرڈر
+my Lord		مائی لارڈ
+my Lord		مائے لارڈ
+my Lord		مائی لورڈ
+news		نیوز
+no		نو سر
+number		نمبر
+objection		آبجیکشن
+objection		اوبجیکشن
+objection		ابجیکشن
+office		آفس
+office		آفیس
+officer		آفیسر
+officer		افیسر
+okay		اوکے
+overruled		اوور رولڈ
+overruled		اوورولڈ
+overruled		اووررولڈ
+parade		پریڈ
+party		پارٹی
+pharmacy		فارمیسی
+phone		فون
+photo		فوٹو
+plate		پلیٹ
+please		پلیز
+police		پولیس
+post-mortem		پوسٹ مارٹم
+PPC		پی پی سی
+proof		پروف
+prosecution		پراسیکیوشن
+prosecutor		پراسیکیوٹر
+question		کوئسچن
+question		کویسچن
+reasonable doubt		ریزن ایبل ڈاؤٹ
+receipt		رسیٹ
+record		ریکارڈ
+recorder		ریکارڈر
+recording		ریکارڈنگ
+records		ریکارڈز
+recovery		ریکوری
+register		رجسٹر
+relevant		ریلیونٹ
+rephrase		ری فریز
+report		رپورٹ
+school		سکول
+school		اسکول
+scope		اسکوپ
+scope		سکوپ
+second		سیکنڈ
+section		سیکشن
+sedan		سیڈان
+shawl		شال
+sir		سر جی
+sorry		سوری
+speculation		سپیکولیشن
+speculation		اسپیکولیشن
+statement		اسٹیٹمنٹ
+statement		سٹیٹمنٹ
+store		سٹور
+store		اسٹور
+storeroom		اسٹور روم
+storeroom		سٹور روم
+storeroom		سٹورروم
+storeroom		اسٹورروم
+storeroom		سٹور
+street		اسٹریٹ
+street		سٹریٹ
+Supreme Court		سپریم کورٹ
+sustained		سسٹینڈ
+sustained		سسٹینڈڈ
+teacher		ٹیچر
+television		ٹیلی ویژن
+thank you		تھینک یو
+time		ٹائم
+tower		ٹاور
+towers		ٹاورز
+TV		ٹی وی
+TV news		ٹی وی نیوز
+USB		یو ایس بی
+video		ویڈیو
+witness		وٹنس
+yes		یس
+your Honour		یور آنر

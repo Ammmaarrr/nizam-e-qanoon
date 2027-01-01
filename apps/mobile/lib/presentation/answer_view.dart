@@ -1,7 +1,10 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../design/components.dart';
+import '../domain/law_status.dart';
+import '../domain/reading_mode.dart';
 
 /// The provinces and territories an answer can be scoped to (the scope band's own values).
 const answerTerritories = <String, String>{
@@ -41,6 +44,9 @@ const _blockHeading = <String, String>{
   'coverage_limit': 'What this answer does not cover',
 };
 
+/// a verified block's heading, for the shared text too (D-436); null: the block carries none
+String? blockHeading(String kind) => _blockHeading[kind];
+
 /// One outcome of POST /v1/answers (D-334), the same in search and chat.
 ///
 /// D-336: an answer reads like prose, the way a person explains it: the short answer first in bold, then paragraphs,
@@ -56,7 +62,11 @@ class AnswerBody extends StatelessWidget {
   final void Function(String question, [String? tapped])? onAnswerFact;
   /// D-386: after a decline, the reader's question goes back into the box to be asked in other words
   final void Function()? onRephrase;
-  const AnswerBody(this.answer, {super.key, this.onPickTerritory, this.onAnswerFact, this.onRephrase});
+  /// D-432: whose view this is: the order and the names of the parts, the record panel, the revision list. Never what is
+  /// shown: every part the reply carries appears in every mode
+  final ReadingMode mode;
+  const AnswerBody(this.answer,
+      {super.key, this.onPickTerritory, this.onAnswerFact, this.onRephrase, this.mode = ReadingMode.everyday});
 
   @override
   Widget build(BuildContext context) =>
@@ -163,7 +173,8 @@ class AnswerBody extends StatelessWidget {
       }
     }
 
-    final body = theme.textTheme.bodyLarge?.copyWith(fontSize: 16, height: 1.55) ?? const TextStyle(fontSize: 16, height: 1.55);
+    final size = mode.compact ? 15.0 : 16.0;
+    final body = theme.textTheme.bodyLarge?.copyWith(fontSize: size, height: 1.55) ?? TextStyle(fontSize: size, height: 1.55);
     final marker = TextStyle(fontSize: 11, color: theme.colorScheme.secondary, fontWeight: FontWeight.w700);
     final inline = TextStyle(fontSize: 13, color: theme.colorScheme.primary, height: 1.55);
     final small = theme.textTheme.bodySmall?.copyWith(fontSize: 13, height: 1.45) ?? const TextStyle(fontSize: 13);
@@ -355,34 +366,31 @@ class AnswerBody extends StatelessWidget {
         }
       }
 
-      for (final x in rows('short')) {
-        line(x, bold: true);
-      }
-      // D-425: a time limit in a line the answer rests on that no sentence tells, before the rest (docs/13: the deadline first)
-      part('times', 'Time limits the law sets');
-      for (final s in rows('sections')) {
-        heading('${s['heading']}');
-        for (final x in [for (final y in (s['lines'] as List)) y as Map]) {
-          line(x, bullet: true);
+      void sections() {
+        for (final s in rows('sections')) {
+          heading('${s['heading']}');
+          for (final x in [for (final y in (s['lines'] as List)) y as Map]) {
+            line(x, bullet: true);
+          }
         }
       }
-      part('next_steps', 'What the law allows next');
-      part('procedure', 'How an application is heard');
-      part('changes_if', 'This changes if');
+
       // D-424: every list the answer draws on, whole, in the law's words and order, from its record
-      for (final l in rows('lists')) {
-        final h = '${l['citation']}';
-        if (citations[h] == null) continue;
-        heading('The full list in the law');
-        paragraph([TextSpan(text: '${l['opener']}'), ...lawLinks([h])], false, bottom: 4);
-        widgets.add(LawListItems([for (final i in (l['items'] as List)) i as Map],
-            [for (final t in ((l['tail'] as List?) ?? const [])) '$t'], body));
+      void lists(String title) {
+        for (final l in rows('lists')) {
+          final h = '${l['citation']}';
+          if (citations[h] == null) continue;
+          heading(title);
+          paragraph([TextSpan(text: '${l['opener']}'), ...lawLinks([h])], false, bottom: 4);
+          widgets.add(LawListItems([for (final i in (l['items'] as List)) i as Map],
+              [for (final t in ((l['tail'] as List?) ?? const [])) '$t'], body));
+        }
       }
-      part('applies', 'Who and what this law covers');
-      part('limits', 'Conditions the law sets');
-      final others = rows('other_laws').where((o) => citations['${o['citation']}'] != null).toList();
-      if (others.isNotEmpty) {
-        heading('Another law may cover you instead');
+
+      void otherLaws(String title) {
+        final others = rows('other_laws').where((o) => citations['${o['citation']}'] != null).toList();
+        if (others.isEmpty) return;
+        heading(title);
         for (final o in others) {
           final h = '${o['citation']}';
           final name = (citations[h] as Map)['heading'];
@@ -392,18 +400,41 @@ class AnswerBody extends StatelessWidget {
           }
         }
       }
-      final missing = [for (final t in ((r['not_found'] as List?) ?? const [])) '$t'];
-      if (missing.isNotEmpty) {
-        heading('Not found in the laws searched');
+
+      void notFound(String title) {
+        final missing = [for (final t in ((r['not_found'] as List?) ?? const [])) '$t'];
+        if (missing.isEmpty) return;
+        heading(title);
         for (final t in missing) {
           widgets.add(Padding(padding: const EdgeInsets.only(bottom: 4), child: Text(t, style: small)));
+        }
+      }
+
+      for (final x in rows('short')) {
+        line(x, bold: true);
+      }
+      // D-432: the parts in this reader's order, under this reader's headings. Everyone's list holds every part; for the
+      // everyday reader and the advocate a time limit no sentence tells comes first (D-425, docs/13: the deadline first)
+      for (final (key, title) in mode.answerParts) {
+        switch (key) {
+          case 'sections':
+            sections();
+          case 'lists':
+            lists(title!);
+          case 'other_laws':
+            otherLaws(title!);
+          case 'not_found':
+            notFound(title!);
+          case 'judgments':
+            blocksIn(false, keep: (k) => k == 'interpretation');
+          default:
+            part(key, title!);
         }
       }
     }
 
     if (reply != null) {
       replyIn(reply);
-      blocksIn(false, keep: (k) => k == 'interpretation');
     } else {
       blocksIn(urduAnswer);
     }
@@ -474,6 +505,7 @@ class AnswerBody extends StatelessWidget {
               'which says where it applies. Choose your area for an answer about your own.',
               icon: Icons.public),
         ),
+      if (mode.showRecordPanel) RecordPanel(a),
       ...widgets,
       // D-423: the reply asks at most one question, the one whose answer would change it most, with tap answers
       if (reply != null && reply['question'] is Map) ...[
@@ -530,8 +562,25 @@ class AnswerBody extends StatelessWidget {
             ),
           ),
       ],
+      if (mode.showRevision) RevisionList([
+        for (final h in order)
+          if ((quoted[h] ?? const []).isNotEmpty) (label: '${(citations[h] as Map)['label']}',
+              heading: (citations[h] as Map)['heading'] as String?, words: quoted[h]!.toSet().toList()),
+      ]),
       const SizedBox(height: 12),
-      Text('Sources', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+      Row(children: [
+        Expanded(child: Text(mode.showRecordPanel ? 'Authorities' : 'Sources',
+            style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700))),
+        if (mode.copyCitation && order.isNotEmpty)
+          TextButton.icon(
+            onPressed: () {
+              Clipboard.setData(ClipboardData(text: citationList([for (final h in order) citations[h] as Map])));
+              ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(content: Text('Citations copied')));
+            },
+            icon: const Icon(Icons.copy_all_outlined, size: 18),
+            label: const Text('Copy citations'),
+          ),
+      ]),
       for (final h in order) _source(context, order.indexOf(h) + 1, citations[h] as Map, quoted[h], marker, small),
       const SizedBox(height: 10),
       Text('Legal information, not legal advice. Check the sources; for your own matter, consult an advocate.',
@@ -645,6 +694,91 @@ class AnswerBody extends StatelessWidget {
   }
 }
 
+/// The answer's authorities as an advocate pastes them: one to a line, each the server's own record label with its paragraph (INV-1), a
+/// judgment with its reported citations and a law with its standing when that is not simply in force.
+String citationList(Iterable<Map> citations) => [
+      for (final c in citations)
+        [
+          if (c['judgment'] is Map && (c['judgment'] as Map)['parties'] != null) '${(c['judgment'] as Map)['parties']}, ',
+          '${c['label']}',
+          if (c['kind'] == 'provision' && c['heading'] != null) ': ${c['heading']}',
+          if (c['judgment'] is Map && ((c['judgment'] as Map)['reported_as'] as List? ?? const []).isNotEmpty)
+            ' (reported as ${((c['judgment'] as Map)['reported_as'] as List).join('; ')})',
+        ].join(),
+    ].join('\n');
+
+/// D-432, for the advocate and the judge: the date and place the law was read for, and the standing of every law cited,
+/// from the records, before a word of the answer.
+class RecordPanel extends StatelessWidget {
+  final Map<String, dynamic> answer;
+  const RecordPanel(this.answer, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final small = theme.textTheme.bodySmall?.copyWith(fontSize: 13, height: 1.45);
+    final scope = answer['scope'] is Map ? answer['scope'] as Map : const {};
+    final place = scope['territory'] is String && '${scope['territory']}'.isNotEmpty
+        ? '${answerTerritories[scope['territory']] ?? scope['territory']}, with federal law' : 'every area found';
+    final laws = <String, String>{};   // each law once, then laws of the same standing together
+    for (final c in (answer['citations'] as Map).values) {
+      if (c is! Map || c['kind'] != 'provision' || c['law'] is! Map) continue;
+      final status = lawStatusLine(c['law'] as Map);
+      final name = '${c['law_title'] ?? c['label']}';
+      if (status != null) laws.putIfAbsent(name, () => status);
+    }
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        border: Border.all(color: theme.dividerColor),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Law read as at ${scope['as_of'] ?? 'the date above'}, for $place',
+            style: small?.copyWith(fontWeight: FontWeight.w700)),
+        for (final standing in laws.values.toSet()) Padding(
+          padding: const EdgeInsets.only(top: 3),
+          child: Text('${[for (final l in laws.entries) if (l.value == standing) l.key].join('; ')}: $standing', style: small),
+        ),
+      ]),
+    );
+  }
+}
+
+/// D-432, for the student: each source as a card to revise from. The heading asks; the law's own quoted words answer,
+/// behind a tap. Nothing here is written by the model.
+class RevisionList extends StatelessWidget {
+  final List<({String label, String? heading, List<String> words})> cards;
+  const RevisionList(this.cards, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    if (cards.isEmpty) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Revise: what does each source say?', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+        for (final c in cards)
+          Theme(
+            data: theme.copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              childrenPadding: const EdgeInsets.only(left: 12, bottom: 8),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              title: Text(c.heading ?? c.label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+              subtitle: c.heading == null ? null : Text(c.label, style: theme.textTheme.bodySmall),
+              children: [for (final w in c.words) Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text('“$w”', style: const TextStyle(fontSize: 14, height: 1.5, fontStyle: FontStyle.italic)),
+              )],
+            ),
+          ),
+      ]),
+    );
+  }
+}
+
 /// D-424: the items of a list the law prints, in its order and nesting, with the law's own labels. A long list opens with
 /// its first items and says how many there are; nothing is left out of it.
 class LawListItems extends StatefulWidget {
@@ -710,7 +844,22 @@ String authorityLine(String authority) => switch (authority) {
 String? lawStatusLine(Map? law) {
   if (law == null || law['status'] == null) return null;
   final on = law['as_of'] == null ? '' : ' on ${law['as_of']}';
+  final asAt = law['as_of'] == null ? '' : ' as at ${law['as_of']}';
   final status = '${law['status']}';
+  final reason = law['currency_reason'] as String?;
+  if (reason != null) {
+    // D-432: the same words as the law's own page (docs/13: never overstate). Most laws are in force by the owner's
+    // presumption, and an answer that called those "in force (as recorded)" said more than the record does
+    final w = lawStatusWording(currency: law['currency'] as String?, reason: reason, commencedOn: law['commenced_on'] as String?);
+    return switch (w.standing) {
+      Standing.inForce => '${w.title}$on (as recorded)',
+      Standing.presumed => '${w.title}$on: no repeal recorded; not checked against an official source',
+      Standing.unknown => '${w.title}: check its standing before relying on it',
+      // "as at", so the date answered for is never read as the day of the repeal
+      Standing.historical => '${w.title}${asAt.isEmpty ? '' : ',$asAt'}: check its standing before relying on it',
+      Standing.notLaw => 'Not law$asAt (${w.title.toLowerCase()}): check its standing before relying on it',
+    };
+  }
   if (status == 'in_force' && law['currency'] == 'current') return 'In force$on (as recorded)';
   final word = switch (status) {
     'lapsed' => 'Recorded as lapsed',
@@ -718,7 +867,7 @@ String? lawStatusLine(Map? law) {
     'in_force' => 'Recorded as in force, but not current',
     _ => 'Status recorded as ${status.replaceAll('_', ' ')}',
   };
-  return '$word$on: check its standing before relying on it';
+  return '$word${asAt.isEmpty ? '' : ',$asAt'}: check its standing before relying on it';
 }
 
 /// The name a reader knows a cited judgment by, from its record card: parties as displayed, else the case as printed,

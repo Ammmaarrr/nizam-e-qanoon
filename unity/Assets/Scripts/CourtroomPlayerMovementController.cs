@@ -21,9 +21,12 @@ namespace NizamEQanoon.Unity
             if (IsLocked && voice != null && voice.IsPlayerTurn && character != null && !character.IsMoving) SetLocked(false);
             if (!IsLocked && voice != null && voice.IsNpcSpeaking) { SetLocked(true); return; }
             if (IsLocked || agent == null || !agent.isOnNavMesh) return;
-            var input = Application.isFocused ? new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical")) : Vector3.zero; // WASD typed elsewhere stays there
+            var writing = UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject; // letters typed into the draft are words, not steps (D-429)
+            var typing = writing != null && writing.TryGetComponent<TMPro.TMP_InputField>(out var field) && field.isFocused;
+            var input = Application.isFocused && !typing ? new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical")) : Vector3.zero; // WASD typed elsewhere stays there
             if (input.sqrMagnitude < .01f) { agent.isStopped = true; return; }
-            cameraController?.BeginPlayerFollow(transform);
+            if (cameraController != null && cameraController.Mode != CourtroomCameraController.ViewMode.Director && Camera.main != null) input = Quaternion.Euler(0f, Camera.main.transform.eulerAngles.y, 0f) * input;
+            else cameraController?.BeginPlayerFollow(transform);
             agent.isStopped = false; agent.Move(input.normalized * agent.speed * Time.deltaTime);
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(input), Time.deltaTime * 12f);
         }

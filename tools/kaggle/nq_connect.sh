@@ -3,6 +3,8 @@
 #   KG_WRITER_ACCOUNT (default 9)  the session that writes the grounded answers   -> relay :8899 -> the API
 #   KG_COURT_ACCOUNT  (default = the writer's) the session for Nomosphere          -> relay :8898 -> the courtroom
 #   KG_GPU_ACCOUNT    (default 8) the GPU retrieval service, 8B encoder + reranker -> relay :8897 -> the API (D-338)
+#   KG_SPEECH_ACCOUNT (none)       the speech recogniser, D-431, D-437              -> relay :8896 -> the courtroom, Ask by voice
+#                                  (without one, dictation is read on this machine: good in English, weak in Urdu)
 # The laptop's own encoder and reranker are never used (owner, D-338: NIZAM_CPU_MODELS=off).
 # Two accounts let an answer and a hearing run at the same time without waiting for each other. For each session:
 # its tunnel URL from the job log, a local relay (tunnel_relay.py: skips an unreachable Cloudflare edge), then the
@@ -52,23 +54,46 @@ else
   echo "account $G: the GPU retrieval service is not up yet (nq_live.sh gpustages): search, judgment search and answers say the models are down until it is (D-364, D-416)"
 fi
 
+# the courtroom's recogniser (D-431), if a session holds one
+SURL= STOKEN= VURL= S=${KG_SPEECH_ACCOUNT:-}
+if [ -n "$S" ]; then
+  KG_ACCOUNT=$S bash $ROOT/tools/kaggle/nq_live.sh speechurl < /dev/null > $ROOT/logs/.nq_speech_url 2>/dev/null || true
+  STUNNEL=$(head -1 $ROOT/logs/.nq_speech_url)
+  if [ -n "$STUNNEL" ]; then
+    STOKEN=$(python3 -c "import json;print(json.load(open('/mnt/c/Users/bilaa/.nq/speech-acc$S.json'))['token'])")
+    SURL=http://127.0.0.1:8896
+    pkill -f "tunnel_relay.py .* --port 8896" 2>/dev/null || true
+    (cd $ROOT/ml/courtroom_corpus/kaggle/live_backend && setsid nohup python3 tunnel_relay.py "$STUNNEL" --port 8896 \
+       >> $ROOT/logs/tunnel_relay_8896.log 2>&1 < /dev/null &)
+    sleep 2
+    echo "account $S -> relay :8896 -> $STUNNEL : /health $(curl -s -o /dev/null -w %{http_code} -m 60 -H "Authorization: Bearer $STOKEN" $SURL/health || true)"
+    # the same session may write the court's live voice (D-454)
+    if curl -s -m 60 -H "Authorization: Bearer $STOKEN" $SURL/health | grep -q '"voice":true'; then VURL=$SURL; fi
+    echo "the live voice is made $([ -n "$VURL" ] && echo "on that session" || echo "on this machine")"
+  else
+    echo "account $S: the recogniser is not up yet (nq_live.sh speechstages): the courtroom reads dictation on this machine, and Ask takes typed questions only"
+  fi
+fi
+
 cd $ROOT
 # the laptop's own encoder and reranker are never used (owner, D-338)
 NIZAM_WRITER_URL=http://127.0.0.1:8899 NIZAM_WRITER_TOKEN=$(token $W) NIZAM_WRITER_MODEL=qwen4-35b-a3b-q4km \
 NIZAM_CPU_MODELS=off NIZAM_DENSE_PROFILE=gpu NIZAM_RERANK_PROFILE=gpu \
 NIZAM_GPU_ENCODER_URL=http://127.0.0.1:8897 NIZAM_GPU_RERANKER_URL=http://127.0.0.1:8897 NIZAM_GPU_TOKEN=$GTOKEN \
 NIZAM_GPU_ENCODER_DIR=/mnt/e/nizam-data/models/encoder-gpu-nf4 NIZAM_GPU_RERANKER_DIR=/mnt/e/nizam-data/models/reranker-gpu-nf4 \
-NIZAM_GPU_ENCODER_TIMEOUT=30 NIZAM_GPU_RERANKER_TIMEOUT=120 \
+NIZAM_GPU_ENCODER_TIMEOUT=30 NIZAM_GPU_RERANKER_TIMEOUT=120 NIZAM_SPEECH_URL=$SURL NIZAM_SPEECH_TOKEN=$STOKEN \
   ./nz api restart < /dev/null | tail -2
 
 CTOKEN=$(token $([ "$CPORT" = 8898 ] && echo $C || echo $W))
 cd $ROOT/simulation
-python3 - "$CTOKEN" "$CPORT" <<'P'
+python3 - "$CTOKEN" "$CPORT" "$SURL" "$STOKEN" "$VURL" <<'P'
 import pathlib, sys
-env = pathlib.Path("service/.env"); keys = {"NQ_LLM_MODE", "NQ_KAGGLE_TUNNEL_URL", "NQ_KAGGLE_TUNNEL_TOKEN", "NQ_KAGGLE_MODEL", "NQ_LAW_LIBRARY_URL", "NQ_TUNNEL_HOST"}
+env = pathlib.Path("service/.env"); keys = {"NQ_LLM_MODE", "NQ_KAGGLE_TUNNEL_URL", "NQ_KAGGLE_TUNNEL_TOKEN", "NQ_KAGGLE_MODEL", "NQ_LAW_LIBRARY_URL", "NQ_TUNNEL_HOST", "NQ_SPEECH_URL", "NQ_SPEECH_TOKEN", "NQ_LIVE_VOICE_URL"}
 keep = [l for l in (env.read_text().splitlines() if env.exists() else []) if l.split("=")[0].strip() not in keys]
 env.write_text("\n".join(keep + ["NQ_LLM_MODE=kaggle_tunnel", f"NQ_KAGGLE_TUNNEL_URL=http://127.0.0.1:{sys.argv[2]}",
-    f"NQ_KAGGLE_TUNNEL_TOKEN={sys.argv[1]}", "NQ_KAGGLE_MODEL=Qwen/Qwen4-35B-A3B", "NQ_LAW_LIBRARY_URL=http://127.0.0.1:8080", "NQ_TUNNEL_HOST=kaggle"]) + "\n")
+    f"NQ_KAGGLE_TUNNEL_TOKEN={sys.argv[1]}", "NQ_KAGGLE_MODEL=Qwen/Qwen4-35B-A3B", "NQ_LAW_LIBRARY_URL=http://127.0.0.1:8080", "NQ_TUNNEL_HOST=kaggle"]
+    + ([f"NQ_SPEECH_URL={sys.argv[3]}", f"NQ_SPEECH_TOKEN={sys.argv[4]}"] if sys.argv[3] else [])
+    + ([f"NQ_LIVE_VOICE_URL={sys.argv[5]}"] if sys.argv[5] else [])) + "\n")
 P
 [ -x ~/simvenv/bin/python ] || { uv venv -q -p 3.12 ~/simvenv && uv pip install -q --python ~/simvenv/bin/python -r service/requirements.txt; }
 pkill -f "service.app.main:app" 2>/dev/null || true; sleep 1

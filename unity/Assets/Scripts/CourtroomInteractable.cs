@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 namespace NizamEQanoon.Unity
 {
@@ -25,7 +24,10 @@ namespace NizamEQanoon.Unity
         }
 
         public void Interact() { onInteract?.Invoke(); }
-        private void OnMouseDown() { if (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()) Interact(); }
+        /// <summary>Whether someone is speaking in court: a click on the room then hurries them (D-410) and must not also do this.</summary>
+        public static Func<bool> Speaking;
+        private void OnMouseDown() { if (!CourtroomTouch.On && !CourtroomTouch.MouseOverControl && Speaking?.Invoke() != true) Interact(); }
+        private void OnMouseUpAsButton() { if (CourtroomTouch.On && CourtroomTouch.PressedCourt && Speaking?.Invoke() != true) Interact(); }
         private void OnMouseEnter() { if (targetRenderer != null) targetRenderer.material.color = Color.Lerp(originalColor, Color.white, .08f); }
         private void OnMouseExit() { if (targetRenderer != null) targetRenderer.material.color = originalColor; }
     }

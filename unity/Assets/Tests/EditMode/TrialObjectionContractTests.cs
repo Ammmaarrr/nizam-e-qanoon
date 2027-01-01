@@ -38,6 +38,19 @@ namespace NizamEQanoon.Unity.Tests
             + "\"beats\":[{\"kicker\":\"THE WITNESS\",\"text\":\"One witness.\"}],\"clerk\":\"Order!\",\"opening\":\"Please be seated.\"},"
             + "\"events\":[{\"type\":\"Verdict\",\"speaker_id\":\"judge_01\",\"text\":\"Acquitted.\",\"metadata\":{\"outcome\":\"acquitted\",\"headline\":\"Not guilty: acquitted\",\"doubt\":\"10\"}}]}";
 
+        // The player's own words are shown and spoken as they are sent (D-454), so the reply must not say them a second time.
+        [Test]
+        public void ThePlayersOwnLineIsFoundInTheReplyAndNothingElseIs()
+        {
+            TrialEvent Line(string type, string speaker, string text) => new TrialEvent { type = type, speaker_id = speaker, text = text };
+            var own = Line("StudentSpeak", "defence_01", "Did you see his face?");
+            var reply = new[] { Line("SystemNotice", "system", "Noted."), Line("StudentSpeak", "defence_01", " Did you see his face? "), Line("WitnessSpeak", "witness_01", "No.") };
+            Assert.AreEqual(1, CourtroomTrialController.SaidAlready(reply, own));
+            Assert.AreEqual(-1, CourtroomTrialController.SaidAlready(reply, null));
+            Assert.AreEqual(-1, CourtroomTrialController.SaidAlready(reply, Line("StudentSpeak", "defence_01", "Was it dark?")));
+            Assert.AreEqual(-1, CourtroomTrialController.SaidAlready(new[] { Line("LawyerSpeak", "prosecution_01", own.text) }, own));
+        }
+
         [Test]
         public void TheJudgmentAndThePrologueArriveIntact()
         {
@@ -82,36 +95,82 @@ namespace NizamEQanoon.Unity.Tests
         {
             var urduKeys = File.ReadAllLines(Path.Combine(Application.dataPath, "Scripts", "CourtroomUrduLabels.cs"))
                 .Select(line => Regex.Match(line, "^\\s*\\[\"(.+?)\"\\] = ")).Where(match => match.Success).Select(match => match.Groups[1].Value).ToList();
-            foreach (var ground in new[] { "LEADING", "HEARSAY", "SPECULATION", "IRRELEVANT", "ARGUMENTATIVE", "BEYOND_SCOPE" })
+            foreach (var ground in new[] { "LEADING", "HEARSAY", "SPECULATION", "IRRELEVANT", "ARGUMENTATIVE", "BEYOND_SCOPE", "INADMISSIBLE" })
             {
                 var label = CourtroomTrialController.GroundLabel(ground);
                 Assert.AreNotEqual(ground, label, ground);
-                CollectionAssert.Contains(urduKeys, $"Objection: {label}", ground);
+                CollectionAssert.Contains(urduKeys, label, ground);
             }
             CollectionAssert.Contains(urduKeys, "LET IT STAND");
         }
 
+        // The live hearing (D-429): what the service sends for a role, a length, a ruling asked of the Judge and a law named.
+        private const string LiveJson = "{\"session_id\":\"s1\",\"stage\":\"examination\",\"role\":\"judge\",\"length\":\"long\",\"witness_id\":\"witness_03\","
+            + "\"cast\":[{\"id\":\"witness_03\",\"name\":\"Dr. Farhan Siddiqui\",\"called_as\":\"PW-3\",\"side\":\"prosecution\",\"state\":\"in_box\"}],"
+            + "\"ruling_request\":{\"by\":\"defence_01\",\"ground\":\"HEARSAY\",\"line\":\"Objection, my lord.\",\"question_id\":\"q1\"},"
+            + "\"law_cards\":[{\"id\":\"QSO-71\",\"title\":\"Oral evidence must be direct\",\"detail\":\"Article\",\"text\":\"Words.\",\"record_id\":\"r1\"}],"
+            + "\"available_actions\":[{\"type\":\"RULE\",\"subtypes\":[\"SUSTAINED\",\"OVERRULED\"],\"enabled\":true},{\"type\":\"STRIKE\",\"enabled\":false,\"note\":\"Nothing to strike.\"}]}";
+
         [Test]
-        public void ThePlayersObjectionWindowRunsFromThreeSecondsToNoLimit()
+        public void ALiveHearingArrivesWithItsRoleCastRulingAndLaw()
         {
-            Assert.AreEqual(3, CourtroomPresentation.ObjectionSecondsFor(0f));
-            Assert.AreEqual(30, CourtroomPresentation.ObjectionSecondsFor(.95f));
-            Assert.AreEqual(30, CourtroomPresentation.ObjectionSecondsFor(.97f));
-            Assert.AreEqual(0, CourtroomPresentation.ObjectionSecondsFor(1f)); // no limit: the clock waits for the player
-            Assert.AreEqual("No limit", CourtroomPresentation.ObjectionWindowLabel(0));
-            foreach (var seconds in new[] { 3, 6, 12, 30 })
-                Assert.AreEqual(seconds, CourtroomPresentation.ObjectionSecondsFor(CourtroomPresentation.ObjectionSliderValue(seconds)), seconds.ToString());
-            Assert.AreEqual(0, CourtroomPresentation.ObjectionSecondsFor(CourtroomPresentation.ObjectionSliderValue(0)));
-            var had = PlayerPrefs.HasKey(CourtroomPresentation.ObjectionSecondsKey); var kept = PlayerPrefs.GetInt(CourtroomPresentation.ObjectionSecondsKey, 0);
+            var state = JsonUtility.FromJson<TrialState>(LiveJson);
+            Assert.IsTrue(state.IsJudge); Assert.AreEqual("long", state.length);
+            Assert.AreEqual(CourtroomCharacterIds.Judge, state.PlayerId);
+            Assert.IsTrue(state.HasRulingRequest); Assert.AreEqual("HEARSAY", state.ruling_request.ground);
+            Assert.AreEqual("r1", state.law_cards[0].record_id);
+            CollectionAssert.AreEqual(new[] { "SUSTAINED", "OVERRULED" }, state.Option("RULE").subtypes);
+            Assert.IsFalse(state.Option("STRIKE").enabled); Assert.AreEqual("Nothing to strike.", state.Option("STRIKE").note);
+            Assert.IsNull(state.Option("PRONOUNCE"));
+            // JsonUtility fills absent objects, so nothing asked must still read as nothing asked.
+            var quiet = JsonUtility.FromJson<TrialState>("{\"session_id\":\"s1\",\"stage\":\"examination\"}");
+            Assert.IsFalse(quiet.HasRulingRequest); Assert.IsFalse(quiet.IsJudge);
+            Assert.AreEqual(CourtroomCharacterIds.Defence, quiet.PlayerId);
+        }
+
+        [Test]
+        public void YouAreWhicheverPartYouTakeAndWitnessesGoByTheirNames()
+        {
             try
             {
-                PlayerPrefs.DeleteKey(CourtroomPresentation.ObjectionSecondsKey);
-                Assert.AreEqual(6, CourtroomPresentation.ObjectionSeconds(6), "the default is six seconds");
-                Assert.AreEqual(0, CourtroomPresentation.ObjectionSeconds(0), "a question sent without a window stays without one");
-                PlayerPrefs.SetInt(CourtroomPresentation.ObjectionSecondsKey, 20);
-                Assert.AreEqual(20, CourtroomPresentation.ObjectionSeconds(6), "the player's setting wins");
+                CourtroomCharacterIds.UseCast(JsonUtility.FromJson<TrialState>(LiveJson).cast);
+                Assert.AreEqual("DR. FARHAN SIDDIQUI, PW-3", CourtroomCharacterIds.DisplayName(CourtroomCharacterIds.WitnessDoctor));
+                Assert.IsTrue(CourtroomCharacterIds.IsWitness("witness_05")); Assert.IsFalse(CourtroomCharacterIds.IsWitness(null));
+                foreach (var role in TrialSetup.Roles)
+                {
+                    CourtroomCharacterIds.Player = CourtroomCharacterIds.ForRole(role);
+                    var named = new[] { CourtroomCharacterIds.Judge, CourtroomCharacterIds.Prosecution, CourtroomCharacterIds.Defence }.Select(CourtroomCharacterIds.DisplayName).ToArray();
+                    Assert.AreEqual(1, named.Count(name => name == "YOU"), role);
+                    Assert.AreEqual("YOU", CourtroomCharacterIds.DisplayName(CourtroomCharacterIds.Player), role);
+                }
+                CourtroomCharacterIds.Player = CourtroomCharacterIds.Prosecution;
+                Assert.AreEqual("DEFENCE COUNSEL", CourtroomCharacterIds.DisplayName(CourtroomCharacterIds.Defence));
             }
-            finally { if (had) PlayerPrefs.SetInt(CourtroomPresentation.ObjectionSecondsKey, kept); else PlayerPrefs.DeleteKey(CourtroomPresentation.ObjectionSecondsKey); }
+            finally { CourtroomCharacterIds.Player = CourtroomCharacterIds.Defence; CourtroomCharacterIds.UseCast(null); }
+        }
+
+        [Test]
+        public void ASetupThatIsNotOfferedFallsBackToTheFirst()
+        {
+            var had = PlayerPrefs.HasKey(TrialSetup.RoleKey); var kept = PlayerPrefs.GetString(TrialSetup.RoleKey, "");
+            try
+            {
+                PlayerPrefs.SetString(TrialSetup.RoleKey, "judge"); Assert.AreEqual("judge", TrialSetup.SelectedRole);
+                PlayerPrefs.SetString(TrialSetup.RoleKey, "juror"); Assert.AreEqual("defence", TrialSetup.SelectedRole);
+            }
+            finally { if (had) PlayerPrefs.SetString(TrialSetup.RoleKey, kept); else PlayerPrefs.DeleteKey(TrialSetup.RoleKey); }
+        }
+
+        [Test]
+        public void SceneDetailIsSuggestedFromTheGraphicsMemory()
+        {
+            Assert.AreEqual(new Vector2Int(1600, 720), CourtroomQuality.PhoneSize(new Vector2Int(2400, 1080), 0));
+            Assert.AreEqual(new Vector2Int(2400, 1080), CourtroomQuality.PhoneSize(new Vector2Int(2400, 1080), 2));
+            Assert.AreEqual(new Vector2Int(1280, 720), CourtroomQuality.PhoneSize(new Vector2Int(1280, 720), 2), "never more than the screen has");
+            Assert.AreEqual(0, CourtroomQuality.Suggested(512, "any"));
+            Assert.AreEqual(1, CourtroomQuality.Suggested(2048, "any"));
+            Assert.AreEqual(2, CourtroomQuality.Suggested(8192, "NVIDIA GeForce RTX 3060"));
+            Assert.AreEqual(1, CourtroomQuality.Suggested(7862, "AMD Radeon(TM) Graphics"), "a processor's own graphics borrows the computer's memory");
         }
 
         [Test]

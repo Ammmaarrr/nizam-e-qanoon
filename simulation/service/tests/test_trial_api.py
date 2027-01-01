@@ -88,7 +88,7 @@ def test_after_the_evidence_the_court_examines_the_accused_and_the_state_sums_up
         _to_cross(client, session_id)
         events = _conclude(client, session_id)["events"]
         speakers = [(event["type"], event["speaker_id"]) for event in events]
-        returned = speakers.index(("WitnessReturned", "witness_01"))
+        returned = speakers.index(("WitnessReturned", "narrator_01"))
         accused = [index for index, item in enumerate(speakers) if item[1] == "accused_01"]
         assert len(accused) >= 8 and accused[0] > returned  # six circumstances, the oath and the defence evidence
         assert all(speakers[index - 1] == ("JudgeSpeak", "judge_01") for index in accused)  # each answers the Court's question
@@ -229,8 +229,8 @@ def test_unavailable_witness_model_does_not_advance_or_persist_action(tmp_path):
     with TestClient(create_app(settings, _UnavailableWitnessClient())) as client:
         session_id = client.post("/sessions").json()["session_id"]
         action_url = f"/sessions/{session_id}/actions"
-        before = client.post(action_url, json={"type": "CALL_WITNESS"}).json()
-        response = client.post(action_url, json={"type": "NO_OBJECTION"})
+        before = _to_cross(client, session_id)  # State counsel's questions are answered from the file, with no model (D-429)
+        response = client.post(action_url, json={"type": "ASK_QUESTION", "text": "Could you see his face?"})
         after = client.get(f"/sessions/{session_id}").json()
     assert response.status_code == 503
     assert after["pending_question"] == before["pending_question"]

@@ -372,7 +372,7 @@ void main() {
         ],
       );
       addTearDown(container.dispose);
-      container.read(readingModeProvider.notifier).state = ReadingMode.judge;
+      container.read(readingModeProvider.notifier).choose(ReadingMode.judge);
       const root = '05f26c6b-5ea0-419c-8da9-ad37bacf5a27';
       const leaf = 'c0a426c4-c42b-4d73-85b6-8f21d51b2750';
       container.read(routerProvider).go('/provision/$root');

@@ -4,8 +4,17 @@ TextMeshPro does not join Arabic-script letters, so each Urdu label is shaped he
 into presentation forms in visual order. Edit PAIRS and re-run:  python unity/Tools/gen_urdu_labels.py
 """
 import os
+import re
 import arabic_reshaper
 from bidi.algorithm import get_display
+
+SHAPER = arabic_reshaper.ArabicReshaper({"delete_harakat": False})  # keep the zer of an izafat, as UrduText does (3.1.0 drops it)
+
+
+def shaped(urdu):
+    # Turned round, a vowel mark comes before its letter; TextMeshPro draws it on the letter it follows (as UrduText does).
+    return re.sub("([\u064b-\u0652\u0670]+)(.)", r"\2\1", get_display(SHAPER.reshape(urdu)))
+
 
 PAIRS = {
     "HEARING ADJOURNED": "سماعت ملتوی ہو گئی",
@@ -17,6 +26,7 @@ PAIRS = {
     "HEARING TRANSCRIPT": "سماعت کی کارروائی", "CASE OUTCOME": "مقدمے کا نتیجہ",
     "THE COURT IS CONVENING": "عدالت کا اجلاس شروع ہو رہا ہے", "HEARING COMPLETE": "سماعت مکمل ہو گئی",
     "YOUR TURN": "آپ کی باری", "COURT SPEAKING": "عدالت بول رہی ہے", "CONNECTION REQUIRED": "رابطہ درکار ہے",
+    "REQUEST FAILED": "درخواست ناکام رہی",
     "Close": "بند کریں", "PRESENT YOUR OWN EXHIBIT": "اپنا ثبوت پیش کریں",
     "CLOSE": "بند کریں", "SUMMARY": "خلاصہ", "EVIDENCE": "شواہد", "WITNESSES": "گواہ",
     "FEEDBACK": "رائے", "PRACTICE HISTORY": "مشق کی تاریخ", "CONTINUE CASE": "مقدمہ جاری رکھیں",
@@ -48,10 +58,24 @@ PAIRS = {
     "HEARING REPORT": "سماعت کی رپورٹ", "KEY MOMENTS": "اہم لمحات", "PROCEDURE POINTS": "ضابطے کے نمبر", "Questioning": "سوالات", "Evidence Handling": "شواہد", "Procedure": "ضابطہ", "Argumentation": "دلائل", "MISSED": "اعتراض نہیں اٹھایا",
     # The judgment and the trial's prologue and opening of court (D-412).
     "JUDGMENT": "فیصلہ", "HEARING": "سماعت", "DOUBT RAISED": "پیدا کیا گیا شک", "WHAT DECIDED IT": "فیصلہ کن نکات", "AUTHORITIES": "حوالہ جات", "COURT OF THE ADDITIONAL SESSIONS JUDGE, LAHORE": "عدالت ایڈیشنل سیشن جج، لاہور", "SESSIONS TRIAL · TRAINING CASE · QATL-I-AMD  ·  THE STATE v. AHMED KHAN": "سیشن ٹرائل — تربیتی مقدمہ — قتلِ عمد — سرکار بنام احمد خان", "ORDER! THE COURT IS IN SESSION. ALL RISE.": "خاموش! عدالت کی کارروائی شروع ہے، سب کھڑے ہو جائیں",
+    # The live courtroom (D-429): objections and rulings always in view, notes, the law panel, the parts and lengths.
+    "Inadmissible": "ناقابلِ قبول شہادت", "OBJECT": "اعتراض", "YOUR RULING": "آپ کا حکم",
+    "Sustain": "اعتراض منظور", "Overrule": "اعتراض مسترد", "Disallow it": "سوال کی اجازت نہیں", "Strike it out": "کارروائی سے حذف",
+    "TOO LATE": "دیر ہو گئی", "STRUCK OUT": "کارروائی سے حذف", "DISALLOWED": "اجازت نہیں", "No objection": "کوئی اعتراض نہیں",
+    "YOUR NOTES": "آپ کے نوٹس", "QUESTIONS IN YOUR FILE": "آپ کی فائل کے سوالات", "THE COURT MAY ASK": "عدالت پوچھ سکتی ہے",
+    "THE ADVISER'S PLAN": "مشیر کی تجویز", "WHAT THE LAW ALLOWS": "قانون کیا اجازت دیتا ہے", "STILL TO DO": "باقی کام",
+    "YOUR JUDGMENT": "آپ کا فیصلہ", "THE ACCUSED IS EXAMINED": "ملزم کا بیان", "Acquit": "بری", "Convict: life": "عمر قید", "Convict: death": "سزائے موت",
+    "Put them to the accused": "ملزم کے سامنے رکھیں", "ON APPEAL": "اپیل میں", "On Appeal": "اپیل میں",
+    "YOUR PART": "آپ کا کردار", "THE HEARING": "سماعت", "THE COURT SPEAKS": "عدالت کی زبان", "Defence counsel": "وکیلِ صفائی", "State counsel": "سرکاری وکیل", "The Judge": "جج",
+    "Short": "مختصر", "Medium": "درمیانی", "Long": "طویل", "Notes": "نوٹس", "Law": "قانون", "Transcript": "کارروائی", "Exit": "باہر", "Ask": "سوال کریں",
+    "End cross-examination": "جرح مکمل", "Close the examination-in-chief": "بیان مکمل", "No further questions": "مزید سوال نہیں",
+    "Move for acquittal now": "بریت کی درخواست", "Lead no evidence": "شہادت نہیں دیں گے", "Examine the accused": "ملزم کا بیان لیں",
+    "Pronounce judgment": "فیصلہ سنائیں", "Call your first witness": "پہلا گواہ بلائیں", "THE WITNESS ANSWERS": "گواہ کا جواب",
 }
 
 # Single-line banners: the Urdu goes on the same line after a separator instead of underneath.
-INLINE = {"OBJECT?", "YOUR TURN", "YOUR MOVE", "COURT SPEAKING", "HEARING COMPLETE", "HEARING ADJOURNED", "THE COURT IS CONVENING"}
+INLINE = {"OBJECT?", "YOUR TURN", "YOUR MOVE", "COURT SPEAKING", "HEARING COMPLETE", "HEARING ADJOURNED", "THE COURT IS CONVENING",
+          "THE WITNESS ANSWERS", "REQUEST FAILED"}
 
 TEMPLATE = '''using System.Collections.Generic;
 using TMPro;
@@ -100,7 +124,7 @@ def escape(text):
     return "".join(c if ord(c) < 128 else "\\u%04x" % ord(c) for c in text)
 
 
-rows = ['            ["%s"] = "%s", // %s' % (en, escape(get_display(arabic_reshaper.reshape(ur))), ur) for en, ur in PAIRS.items()]
+rows = ['            ["%s"] = "%s", // %s' % (en, escape(shaped(ur)), ur) for en, ur in PAIRS.items()]
 target = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Assets", "Scripts", "CourtroomUrduLabels.cs")
 with open(target, "w", encoding="utf-8") as handle: handle.write(TEMPLATE % ("\n".join(rows), ", ".join('"%s"' % key for key in sorted(INLINE))))
 print("generated", len(rows), "labels ->", os.path.normpath(target))

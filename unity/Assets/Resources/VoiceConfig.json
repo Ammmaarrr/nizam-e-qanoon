@@ -13,6 +13,10 @@
     { "characterId": "witness_01", "voice": "cast", "rate": 1.0, "pitch": 1.0 },
     { "characterId": "narrator_01", "voice": "cast", "rate": 1.0, "pitch": 1.0 },
     { "characterId": "clerk_01", "voice": "cast", "rate": 1.0, "pitch": 1.0 },
-    { "characterId": "accused_01", "voice": "cast", "rate": 1.0, "pitch": 1.0 }
+    { "characterId": "accused_01", "voice": "cast", "rate": 1.0, "pitch": 1.0 },
+    { "characterId": "witness_02", "voice": "cast", "rate": 1.0, "pitch": 1.0 },
+    { "characterId": "witness_03", "voice": "cast", "rate": 1.0, "pitch": 1.0 },
+    { "characterId": "witness_04", "voice": "cast", "rate": 1.0, "pitch": 1.0 },
+    { "characterId": "witness_05", "voice": "cast", "rate": 1.0, "pitch": 1.0 }
   ]
 }

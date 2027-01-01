@@ -25,6 +25,7 @@ package "API server (FastAPI)" {
   component "Law library API\n/v1/law" as LawAPI
   component "Precedent API\n/v1/precedent" as PrecAPI
   component "Documents API\n/v1/documents" as DocAPI
+  component "Speech API\n/v1/speech" as SpAPI
   component "Accounts API\n(planned)" as AccAPI #F3EFE6
 }
 
@@ -40,9 +41,11 @@ database "PostgreSQL" as DB
 folder "Template files" as TF
 component "GPU inference\nencoder + reranker" as GPU #D7E8E1
 component "Writer\nOpenAI-compatible" as W #D7E8E1
+component "Speech recogniser\nWhisper turbo, 8-bit" as SR #D7E8E1
 
 Chat --> AnsAPI
 Chat --> SearchAPI
+Chat --> SpAPI
 Lib --> LawAPI
 Off --> LawAPI
 Jud --> PrecAPI
@@ -63,5 +66,7 @@ PrecAPI --> DB
 AccAPI --> DB
 Gen --> W
 Nom --> W : judge, counsel
+Nom --> SR : dictation
+SpAPI --> SR
 DocSvc --> TF
 @enduml

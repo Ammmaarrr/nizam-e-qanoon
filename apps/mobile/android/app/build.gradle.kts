@@ -25,7 +25,7 @@ android {
         applicationId = "pk.nizam.nizam_app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        minSdk = 23          // Android 6: the microphone package needs it (D-437)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

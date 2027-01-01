@@ -302,10 +302,12 @@ class OpenAICompatProvider:
 
 def _usage(d: dict) -> dict:
     """the reply's token counts, and (D-366) the server's own timings when it reports them (llama.cpp: prompt_n,
-    prompt_ms, predicted_n, predicted_ms, cache_n), so the INV-3 record says how long reading and writing took"""
+    prompt_ms, predicted_n, predicted_ms, cache_n), so the INV-3 record says how long reading and writing took. A writer
+    that drafts ahead (D-452) also reports draft_n and draft_n_accepted: a record holding them was written that way"""
     u = dict(d.get("usage") or {})
     tm = d.get("timings")
     if isinstance(tm, dict):
-        u["timings"] = {k: tm[k] for k in ("prompt_n", "prompt_ms", "predicted_n", "predicted_ms", "cache_n")
+        u["timings"] = {k: tm[k] for k in ("prompt_n", "prompt_ms", "predicted_n", "predicted_ms", "cache_n", "draft_n",
+                                          "draft_n_accepted")
                         if isinstance(tm.get(k), (int, float))}
     return u

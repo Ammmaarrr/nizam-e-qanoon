@@ -1,0 +1,154 @@
+# What defence counsel puts to PW-1 Sana Tariq when the defence is not the player's (D-429): the questions a competent
+# defence would ask, with a few an impatient one would. Same form as ../examination.yaml.
+questions:
+  - id: cross.face
+    phase: cross
+    asked_by: defence
+    value: 5
+    text: "You did not see that man's face, did you?"
+    draws: "witness.no_face"
+    flaw: NONE
+    article: QSO-138
+    why: "Leading, but this is cross-examination, where Article 138 allows it."
+    overruled: "Overruled. Leading questions may be asked in cross-examination."
+  - id: cross.police
+    phase: cross
+    asked_by: defence
+    value: 5
+    text: "The next morning you told the police that the light was poor and that you could not see his face. That is what your statement says?"
+    draws: "witness.police_statement"
+    flaw: NONE
+    article: QSO-140
+    why: "Her attention must be called to the part of her earlier statement that contradicts her; this does exactly that (Article 140)."
+    overruled: "Overruled. Her attention may be drawn to her earlier statement. She will answer."
+  - id: cross.photo
+    phase: cross
+    asked_by: defence
+    value: 5
+    text: "Before you came to this Court, had you seen the accused's photograph on the television news?"
+    draws: "witness.photo"
+    flaw: NONE
+    article: QSO-133
+    why: "It tests how she came to identify him."
+    overruled: "Overruled. It goes to the identification. She will answer."
+  - id: cross.parade
+    phase: cross
+    asked_by: defence
+    value: 4
+    text: "Were you ever asked to pick him out at an identification parade?"
+    draws: "witness.no_parade"
+    flaw: NONE
+    article: QSO-133
+    why: "It goes to the weight of an identification made for the first time in court."
+    overruled: "Overruled. The witness will answer."
+  - id: cross.light
+    phase: cross
+    asked_by: defence
+    value: 3
+    text: "What light was there at the gate that night?"
+    draws: "witness.lighting"
+    flaw: NONE
+    article: QSO-133
+    why: "It tests her opportunity to see."
+    overruled: "Overruled. The witness will answer."
+  - id: cross.seconds
+    phase: cross
+    asked_by: defence
+    value: 2
+    text: "For how long did you see him before he was gone?"
+    draws: "witness.duration"
+    flaw: NONE
+    article: QSO-133
+    why: "It tests her opportunity to see."
+    overruled: "Overruled. The witness will answer."
+  - id: cross.family
+    phase: cross
+    asked_by: defence
+    value: 3
+    text: "The widow of the deceased is a relation of your husband's, isn't she?"
+    draws: "witness.relationship"
+    flaw: NONE
+    article: QSO-138
+    why: "It goes to interest, and leading is allowed in cross-examination."
+    overruled: "Overruled. Her connection with the family is relevant. She will answer."
+  - id: cross.teastall
+    phase: cross
+    asked_by: defence
+    value: 1
+    text: "Did the man at the tea stall not tell you he had seen someone else run from that gate?"
+    draws: "witness.no_noise"
+    flaw: HEARSAY
+    article: QSO-71
+    why: "What the tea-stall owner saw is for him to say; oral evidence must be direct (Article 71). The rule binds both sides."
+    sustained: "Sustained. If the man at the tea stall saw something, let him come and say so."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I will not press it, my Lord."
+  - id: cross.why_no_parade
+    phase: cross
+    asked_by: defence
+    value: 1
+    text: "Why do you think the police never held a parade?"
+    draws: "witness.no_parade"
+    flaw: SPECULATION
+    article: QSO-71
+    why: "She cannot speak to the reasons of the police (Article 71). The investigating officer can."
+    sustained: "Sustained. Ask the investigating officer that, not this witness."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I shall ask him, my Lord."
+  - id: cross.liar
+    phase: cross
+    asked_by: defence
+    value: 0
+    text: "You are lying to this Court to please your husband's family, aren't you?"
+    draws: "witness.no_enmity"
+    flaw: ARGUMENTATIVE
+    article: QSO-148
+    why: "It is put to insult her, not to draw out a fact (Article 148). Her connection with the family can be put properly."
+    sustained: "Sustained. Counsel will not call a witness a liar in my Court. Put a proper question."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I withdraw it, my Lord."
+# What State counsel may also ask her in chief when the prosecution is the player's: open questions whose answers help the State.
+  - id: chief.knew_him
+    phase: chief
+    asked_by: prosecution
+    order: player
+    value: 4
+    text: "Had you ever seen the accused before that evening?"
+    draws: "witness.knew_ahmed"
+    flaw: NONE
+    article: QSO-133
+    why: "An open question about what she herself knows, and it bears on her identification."
+    overruled: "Overruled. It bears on the identification. The witness may answer."
+  - id: chief.in_court
+    phase: chief
+    asked_by: prosecution
+    order: player
+    value: 4
+    text: "Do you see in this Court today the man you saw that evening?"
+    draws: "witness.court_identification"
+    flaw: NONE
+    article: QSO-22
+    why: "She may be asked whether she can identify the man; how much a first identification in the dock is worth is for argument."
+    overruled: "Overruled. She may be asked. What it is worth is for argument. The witness may answer."
+  - id: chief.dealings_heard
+    phase: chief
+    asked_by: prosecution
+    order: player
+    value: 3
+    text: "Did you yourself ever hear anything pass between the accused and the deceased?"
+    draws: "witness.quarrel_heard"
+    flaw: NONE
+    article: QSO-21
+    why: "Motive is a relevant fact, and she is asked only what she herself heard."
+    overruled: "Overruled. Motive is relevant, and she is asked what she heard herself. The witness may answer."
+  - id: chief.no_enmity
+    phase: chief
+    asked_by: prosecution
+    order: player
+    value: 2
+    text: "On what terms are you with the accused and his family?"
+    draws: "witness.no_enmity"
+    flaw: NONE
+    article: QSO-133
+    why: "An open question that bears on whether she has a reason to speak against him."
+    overruled: "Overruled. The witness may answer."

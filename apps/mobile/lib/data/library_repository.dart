@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import '../contracts/library_models.g.dart';
 import 'sse.dart';
@@ -260,6 +261,39 @@ class LibraryRepository {
         if (followUp != null) 'follow_up': followUp,
       }, const Duration(minutes: 10));
 
+  /// Whether a spoken question can be written down now (D-437). No reply means no: the reader types, as before.
+  Future<bool> speechAvailable() async {
+    try {
+      final r = await _client.get(Uri.parse('$baseUrl/v1/speech')).timeout(const Duration(seconds: 12));
+      return r.statusCode == 200 && (jsonDecode(r.body) as Map)['available'] == true;
+    } on Exception {
+      return false;
+    }
+  }
+
+  /// The words in a recording, '' when nobody spoke. They are for the reader to check: nothing is asked or searched.
+  Future<String> spokenWords(Uint8List recording, String kind) async {
+    final http.Response r;
+    try {
+      r = await _client.post(Uri.parse('$baseUrl/v1/speech'), headers: {'Content-Type': kind}, body: recording)
+          .timeout(const Duration(seconds: 40));
+    } on TimeoutException {
+      throw const LibraryFailure('This is taking longer than expected. Please try again, or type your question.');
+    } on http.ClientException {
+      throw const LibraryFailure('The library cannot be reached. Check the connection and try again.', offline: true);
+    }
+    Object? body;
+    try {
+      body = jsonDecode(utf8.decode(r.bodyBytes));
+    } on FormatException {
+      body = null;
+    }
+    if (r.statusCode == 200 && body is Map) return '${body['text'] ?? ''}'.trim();
+    final detail = body is Map ? body['detail'] : null;
+    throw LibraryFailure(detail is Map && detail['message'] != null ? '${detail['message']}'
+        : detail is String ? detail : 'Your question could not be taken by voice. Please type it.');
+  }
+
   /// The same answer, step by step as the server takes them (D-358): `scope`, then `found` (the sections that passed
   /// the gate, from the records), `precedent` (what the judgment search found) and `answer` last, the checked
   /// outcome; or `error` if the stream broke after it opened. Nothing the writer wrote arrives before the checks have
@@ -304,20 +338,25 @@ class LibraryRepository {
       }
       throw const LibraryFailure('The library could not complete this request. Please try again.');
     }
+    // yield* and handlers, not a loop: stopping the answer closes the connection at once (D-436)
     var ended = false;
-    try {
-      await for (final e in parseSse(sseLines(response.stream)).timeout(const Duration(minutes: 10))) {
-        yield e;
-        if (e.event == 'answer' || e.event == 'error') ended = true;
-      }
-    } on TimeoutException {
-      throw const LibraryFailure('This is taking longer than expected. Please try again.');
-    } on http.ClientException {
-      throw const LibraryFailure('The connection was lost before the answer arrived. Please try again.', offline: true);
-    }
-    if (!ended) {
-      throw const LibraryFailure('The connection was lost before the answer arrived. Please try again.');
-    }
+    yield* parseSse(sseLines(response.stream)).timeout(const Duration(minutes: 10)).transform(StreamTransformer.fromHandlers(
+        handleData: (e, sink) {
+          if (e.event == 'answer' || e.event == 'error') ended = true;
+          sink.add(e);
+        },
+        handleError: (e, trace, sink) => sink.addError(
+            switch (e) {
+              TimeoutException() => const LibraryFailure('This is taking longer than expected. Please try again.'),
+              http.ClientException() =>
+                const LibraryFailure('The connection was lost before the answer arrived. Please try again.', offline: true),
+              _ => e,
+            },
+            trace),
+        handleDone: (sink) {
+          if (!ended) sink.addError(const LibraryFailure('The connection was lost before the answer arrived. Please try again.'));
+          sink.close();
+        }));
   }
 
   /// Judgments bearing on a question (discovery, not an answer: no gate is passed).

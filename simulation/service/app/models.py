@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator
 
 
 RoundId = Literal["opening", "grounds", "bench", "response_rebuttal", "closing_order"]
@@ -51,8 +51,15 @@ class CounselRequest(BaseModel):
     transcript: list[TranscriptTurn] = Field(min_length=1, max_length=60)
 
 
+# Whom the player is in the trial (D-429): counsel for either side, or the Judge, before whom two AI counsel argue.
+Role = Literal["defence", "prosecution", "judge"]
+HearingLength = Literal["short", "medium", "long"]
+
+
 class CreateSessionRequest(BaseModel):
     difficulty: Difficulty = "medium"
+    role: Role = "defence"
+    length: HearingLength = "short"
 
 
 class Citation(BaseModel):
@@ -183,7 +190,10 @@ class Readiness(BaseModel):
     host: str | None = None                        # D-419: where a tunnelled GPU session runs ("kaggle" or "modal")
 
 
-ActionType = Literal["CALL_WITNESS", "ASK_QUESTION", "OBJECTION", "NO_OBJECTION", "PRESENT_EVIDENCE", "EXAMINE_EVIDENCE", "END_EXAMINATION", "SUBMIT_CLOSING", "PRESENT_CUSTOM_EXHIBIT"]
+ActionType = Literal["CALL_WITNESS", "ASK_QUESTION", "OBJECTION", "NO_OBJECTION", "PRESENT_EVIDENCE", "EXAMINE_EVIDENCE", "END_EXAMINATION", "SUBMIT_CLOSING", "PRESENT_CUSTOM_EXHIBIT",
+                     # D-429: the wider trial. RULE and PUT_CIRCUMSTANCES and PRONOUNCE are the Judge's.
+                     "NEXT_WITNESS", "GIVE_UP_WITNESS", "MOVE_ACQUITTAL", "CALL_DEFENCE_WITNESS", "NO_DEFENCE_EVIDENCE",
+                     "RULE", "PUT_CIRCUMSTANCES", "PRONOUNCE"]
 
 # Grounds State counsel may take against a defence question in cross-examination. LEADING is absent on
 # purpose: leading questions may be asked in cross-examination (Qanun-e-Shahadat Order, Art. 138; D-409).
@@ -197,6 +207,14 @@ class StateObjectionData(BaseModel):
     line: str = Field(default="", max_length=300)
 
 
+class ChiefObjectionData(BaseModel):
+    """Opposing counsel's decision on a question the player puts to the player's own witness (D-429): there a leading
+    question may be objected to (Articles 136 and 137), so the grounds differ from cross-examination's."""
+    objects: bool
+    ground: Literal["NONE", "LEADING", "HEARSAY", "SPECULATION", "IRRELEVANT", "ARGUMENTATIVE"]
+    line: str = Field(default="", max_length=300)
+
+
 class ObjectionRulingData(BaseModel):
     """The bench's live ruling on State counsel's objection. `reason` cites only as [QSO-n] markers."""
     sustained: bool
@@ -205,14 +223,103 @@ class ObjectionRulingData(BaseModel):
     authority_ids: list[str] = Field(min_length=1, max_length=3)
 
 
+Party = Literal["prosecution", "defence", "judge"]
+
+
 class PendingQuestion(BaseModel):
-    """A question put to the witness by State counsel or the Court, waiting on the player's objection or silence."""
+    """A question an AI counsel or the Court has put to the witness and she has not yet answered. There is no clock
+    (D-429): she answers when the question has been heard, and an objection may be taken at any moment, before the
+    answer or after it."""
     id: str
-    asked_by: Literal["prosecution", "judge"]
-    phase: Literal["chief", "re"]
+    asked_by: Party
+    phase: Literal["chief", "cross", "re"]
     text: str
-    # Seconds the client gives the player to object before it sends NO_OBJECTION; 0 means no clock.
+    witness_id: str = "witness_01"
+    # Kept for saved hearings and older clients; always 0 since D-429.
     window_seconds: int = 0
+
+
+class AnsweredQuestion(BaseModel):
+    """The last question answered, so an objection that comes after the answer can still be ruled on (D-429)."""
+    id: str
+    phase: Literal["chief", "cross", "re"]
+    witness_id: str
+    fact_ids: list[str] = Field(default_factory=list)
+    flaw: str = "NONE"       # what lay against it, never shown before the time to object has passed
+    objected: bool = False   # the player's objection to it has been ruled on
+
+
+class RulingRequest(BaseModel):
+    """An AI counsel's objection waiting on the player's ruling, when the player is the Judge (D-429)."""
+    by: Party
+    ground: str
+    line: str
+    question_id: str
+
+
+class CastMember(BaseModel):
+    id: str
+    name: str
+    called_as: str
+    side: Literal["prosecution", "defence"]
+    who: str = ""
+    voice: Literal["female", "male"] = "female"
+    state: Literal["waiting", "in_box", "done", "given_up"] = "waiting"
+
+
+class SuggestedQuestion(BaseModel):
+    """A question the player's own file holds for this witness: put as it stands, it needs no model (D-429)."""
+    id: str
+    text: str
+
+
+class LawCard(BaseModel):
+    """A law named in court, in its own words, for the panel at the side of the screen (D-429). From records only."""
+    id: str
+    title: str
+    detail: str = ""
+    text: str
+    kind: Literal["provision", "judgment"] = "provision"
+    record_id: str = ""
+    named_by: str = ""
+
+
+class Hint(BaseModel):
+    """What the law allows at this moment and what it is good for (D-429); the laws are records."""
+    id: str
+    title: str
+    text: str
+    law: list[LawCard] = Field(default_factory=list)
+    question: SuggestedQuestion | None = None
+
+
+class HintSheet(BaseModel):
+    hints: list[Hint] = Field(default_factory=list)
+    by_model: bool = False
+
+
+class StrategyStep(BaseModel):
+    text: str = Field(min_length=1, max_length=500)
+    law_ids: list[str] = Field(min_length=1, max_length=4)
+
+
+class StrategyData(BaseModel):
+    steps: list[StrategyStep] = Field(min_length=1, max_length=4)
+
+
+class CaseVariable(BaseModel):
+    """What this hearing drew, in the words of the player's case file (D-429)."""
+    id: str
+    value: str
+    text: str
+
+
+class AppealReview(BaseModel):
+    """What a High Court would do with the player's own judgment, when the player is the Judge (D-429)."""
+    outcome: Literal["upheld", "altered", "set_aside", "remanded"]
+    headline: str
+    paragraphs: list[str] = Field(default_factory=list)
+    authorities: list[str] = Field(default_factory=list)
 
 
 class ObjectionEntry(BaseModel):
@@ -220,10 +327,11 @@ class ObjectionEntry(BaseModel):
     question_id: str
     question: str
     phase: Literal["chief", "cross", "re"]
-    by: Literal["defence", "prosecution"]
+    by: Literal["defence", "prosecution", "judge"]
     ground: str
-    outcome: Literal["sustained", "overruled", "wrong_ground", "missed", "reserved"]
+    outcome: Literal["sustained", "overruled", "wrong_ground", "missed", "reserved", "too_late", "struck"]
     authority_id: str = ""
+    correct: bool | None = None  # the Judge's own rulings: whether the law bears them out (D-429)
 
 
 class ClosingAngle(BaseModel):
@@ -241,6 +349,7 @@ class JudgmentFinding(BaseModel):
     effect: Literal["defence", "prosecution", "neutral", "excluded"]
     points: int = 0
     source: Literal["testimony", "exhibit", "closing"] = "testimony"
+    witness: str = ""
 
 
 class JudgmentAuthority(BaseModel):
@@ -300,6 +409,8 @@ class TestimonyEntry(BaseModel):
     """A fact of the witness's account that is now in evidence (D-412): what she said, in which part of her examination."""
     fact_id: str
     phase: Literal["chief", "cross", "re"]
+    witness_id: str = "witness_01"
+    by: Literal["", "prosecution", "defence", "judge"] = ""  # who drew it out (D-429); empty in hearings saved before
 
 
 class PlayerAction(BaseModel):
@@ -307,6 +418,11 @@ class PlayerAction(BaseModel):
     text: str | None = Field(default=None, max_length=2000)
     subtype: str | None = Field(default=None, max_length=64)
     evidence_id: str | None = Field(default=None, max_length=64)
+    # D-429. ASK_QUESTION: a question from the player's own file. OBJECTION: the question objected to, so one taken while
+    # the answer is being given is ruled on as late, not against the question that came next.
+    question_id: str | None = Field(default=None, max_length=80)
+    # PUT_CIRCUMSTANCES: the circumstances the Judge puts to the accused. PRONOUNCE: the grounds of the judgment.
+    choices: list[str] = Field(default_factory=list, max_length=20)
     # PRESENT_CUSTOM_EXHIBIT only: the filename the player picked from the CaseUploads folder.
     # Only the name travels here - the file's bytes/content are never read or transmitted.
     filename: str | None = Field(default=None, max_length=260)
@@ -355,6 +471,10 @@ class ActionOption(BaseModel):
     type: ActionType
     label: str
     subtypes: list[str] = Field(default_factory=list)
+    # Offered on screen but not usable at this moment, with why (D-429): the objections stay in view all through a witness.
+    enabled: bool = True
+    note: str = ""
+    choices: list[SuggestedQuestion] = Field(default_factory=list)
 
 
 class TrialState(BaseModel):
@@ -388,10 +508,36 @@ class TrialState(BaseModel):
     # Record passages the player's cross-examination reached: re-examination may explain only these.
     cross_topics: list[str] = Field(default_factory=list)
     objection_record: list[ObjectionEntry] = Field(default_factory=list)
+    # ---- the wider trial (D-429) ----
+    role: Role = "defence"
+    length: HearingLength = "short"
+    variables: list[CaseVariable] = Field(default_factory=list)
+    witness_id: str = "witness_01"
+    cast: list[CastMember] = Field(default_factory=list)
+    asked: list[str] = Field(default_factory=list)
+    last_question: AnsweredQuestion | None = None
+    ruling_request: RulingRequest | None = None
+    suggestions: list[SuggestedQuestion] = Field(default_factory=list)
+    law_cards: list[LawCard] = Field(default_factory=list)
+    struck: list[str] = Field(default_factory=list)          # facts ordered not to be read in evidence
+    pressed: list[str] = Field(default_factory=list)         # questions a guarded witness has turned aside once
+    warnings: int = 0                                        # how often the Bench has lost patience with the player
+    defence_evidence: bool = False
+    circumstances_put: list[str] = Field(default_factory=list)
+    appeal: AppealReview | None = None
     # The witness's account as it came out, fact by fact (D-412): the record the hearing's judgment is written on.
     testimony: list[TestimonyEntry] = Field(default_factory=list)
     judgment: TrialJudgment | None = None
     story: TrialStory | None = None
+    # Lines written during this hearing as the court's language says them (D-435), by "language|english"; never sent to the client.
+    renderings: dict[str, str] = Field(default_factory=dict)
+    # Lines already put to the model for the court's language in this act, so one it could not say is not asked for twice (D-454); never saved.
+    _say_tried: set[str] = PrivateAttr(default_factory=set)
+
+    @property
+    def say_tried(self) -> set[str]:
+        return self._say_tried
+    language: Literal["mixed", "ur", "en"] = "en"   # what the court spoke when the player last acted
 
 
 COUNSEL_NOTICE = ("AI practice opponent. Its citations are limited to the case packet and its factual claims are checked against the record by rules, "

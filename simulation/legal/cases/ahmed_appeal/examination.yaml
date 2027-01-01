@@ -165,8 +165,9 @@ questions:
     overruled: "Overruled. The matter was raised in cross-examination. The witness may answer."
     withdraw: "I withdraw the question, my Lord."
 
-# How many questions each difficulty puts in chief, besides the introduction (which always comes first).
+# How many questions each difficulty puts in chief, besides the introduction (which always comes first). There is no clock
+# since D-429: the witness answers when the question has been heard, and an objection may be taken at any moment.
 draw:
-  low: {proper: 1, flawed: 2, court: 0, window_seconds: 6}
-  medium: {proper: 1, flawed: 2, court: 1, window_seconds: 6}
-  hard: {proper: 2, flawed: 3, court: 1, window_seconds: 6}
+  low: {proper: 1, flawed: 2, court: 0}
+  medium: {proper: 1, flawed: 2, court: 1}
+  hard: {proper: 2, flawed: 3, court: 1}

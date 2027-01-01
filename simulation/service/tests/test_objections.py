@@ -99,15 +99,16 @@ def test_objecting_on_the_ground_that_lies_is_always_sustained_and_proper_questi
     with TestClient(_app(tmp_path)) as client:
         session_id = client.post("/sessions", json={"difficulty": "hard"}).json()["session_id"]
         state = _act(client, session_id, type="CALL_WITNESS").json()
-        assert state["pending_question"]["window_seconds"] == PLAN.window_seconds("hard")
-        sustained = 0
+        assert state["pending_question"]["window_seconds"] == 0  # no clock: she answers when the question has been heard (D-429)
+        sustained, let_stand = 0, 0
         while state["pending_question"] is not None:
             question = PLAN.questions[state["pending_question"]["id"]]
             flaw = PLAN.effective(question, state["cross_topics"])[0]
             if flaw == "NONE":
+                # What lay is said only when it can no longer be taken, so the note comes with the next act (D-429).
                 state = _act(client, session_id, type="NO_OBJECTION").json()
-                assert state["feedback"]["text"].startswith("Rightly let it stand")
-                assert state["feedback"]["metadata"]["score_delta"] == "0"
+                assert state["last_question"]["id"] == question.id
+                let_stand += 1
                 continue
             state = _act(client, session_id, type="OBJECTION", subtype=flaw).json()
             kinds = [event["type"] for event in state["events"]]
@@ -120,9 +121,11 @@ def test_objecting_on_the_ground_that_lies_is_always_sustained_and_proper_questi
             assert kinds[2] == "LawyerSpeak"
             assert ("WitnessSpeak" in kinds) == bool(question.rephrase)
             sustained += 1
-        assert state["examination_phase"] == "cross" and sustained == PLAN.draw_rules["hard"]["flawed"]
+        assert state["examination_phase"] == "cross" and sustained == PLAN.draw_rules["hard"]["flawed"] and let_stand
+        assert not any(entry["outcome"] == "missed" for entry in state["objection_record"])
         assert next(item for item in state["objectives"] if item["id"] == "objection")["complete"] is True
-        assert {action["type"] for action in state["available_actions"]} == {"ASK_QUESTION", "EXAMINE_EVIDENCE", "PRESENT_CUSTOM_EXHIBIT", "END_EXAMINATION"}
+        assert {action["type"] for action in state["available_actions"]} == {
+            "OBJECTION", "ASK_QUESTION", "EXAMINE_EVIDENCE", "PRESENT_EVIDENCE", "PRESENT_CUSTOM_EXHIBIT", "END_EXAMINATION"}
 
 
 def test_a_leading_question_let_pass_on_hard_costs_a_point_and_is_recorded_as_missed(tmp_path):
@@ -135,10 +138,12 @@ def test_a_leading_question_let_pass_on_hard_costs_a_point_and_is_recorded_as_mi
                 question = PLAN.questions[state["pending_question"]["id"]]
                 state = _act(client, session_id, type="NO_OBJECTION").json()
                 if question.flaw == "LEADING":
+                    assert state["feedback"] is None or "An objection lay" not in state["feedback"]["text"] or question.why not in state["feedback"]["text"]  # not given away while it can still be taken
+                    assert "WitnessSpeak" in [event["type"] for event in state["events"]]
+                    state = _act(client, session_id, type="NO_OBJECTION" if state["pending_question"] else "END_EXAMINATION").json()
                     assert state["feedback"]["metadata"]["score_delta"] == "-1"
                     assert "silence let it in" in state["feedback"]["text"]
                     assert state["objection_record"][-1]["outcome"] == "missed"
-                    assert "WitnessSpeak" in [event["type"] for event in state["events"]]
                     return
     pytest.fail("forty hard sessions drew no leading question")  # pragma: no cover
 

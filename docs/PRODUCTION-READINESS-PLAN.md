@@ -238,6 +238,7 @@ question (English, Urdu, Roman Urdu)
 | Embedder, CPU | bge-m3 | int8 ONNX | Best CPU-sized model (D-224) |
 | Reranker, GPU | Qwen3-Reranker-8B | **4-bit NF4 (default, D-232)** | NF4 dev NDCG@10 +0.5 [−1.4, +2.3] against fp16; test once 167 passed at .934 against fp16's 168 at .941 (D-180, D-182) |
 | Reranker, CPU | mMiniLM, distilled | int8 | Test NDCG@10 +2.2 over off-the-shelf (D-181) |
+| Speech recogniser | whisper-large-v3-turbo (owner, D-431, D-442) | **8-bit** (`int8_float16`), faster-whisper; about 0.8 GB of weights against 1.6 in 16 bits | Court lines: English 2.7% of words wrong and Urdu 9.3%, against 2.7% and 9.9% in 16 bits; real Urdu 25.1% against 22.9% in full precision, no significant loss on 60 clips (MODEL-EVALUATIONS §8c). Used by the courtroom and by Ask by voice |
 | T2 checker | none (mDeBERTa off) | — | Rejected correct claims (D-201, D-211) |
 | Urdu helper | none | — | The writer reads Urdu as well as English on the same evidence (D-216, D-219) |
 
@@ -300,8 +301,8 @@ decoding reads every weight once per token):
 
 **Speculative decoding** (T4): the official repository also ships a multi-token-prediction head (`mtp-…Q8_0.gguf`,
 3.2 GB) and a small draft model (`dflash-…`, 1.1–2.1 GB). Either could raise writing speed with identical output.
-Whether the pinned llama.cpp uses them, and how much they gain on our JSON replies, is to be measured. It is not
-assumed.
+Measured 31 Dec (D-452, SPEED-PARALLEL-AND-RERANKER §18): with a newer llama.cpp a draft model writes our JSON replies about 65% faster; the
+wording changes, and golden dev verifies the same (250 of 268 against 249).
 
 ## 9. Decisions the owner is asked for
 

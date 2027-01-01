@@ -300,12 +300,15 @@ simulation/**/android/local.properties
 simulation/models/
 simulation/voices/
 simulation/service/voice_models/
+# D-434: the court's recorded lines; made again with tools/voices/build_pack.py (docs/COURT-VOICES.md)
+simulation/voice_pack/
 simulation/service/runtime/
 simulation/evaluation/legal_review_bundle.zip
 ml/courtroom_corpus/kaggle/live_backend/live_build/
 ml/courtroom_corpus/kaggle/live_backend/live_build_qwen4/
 unity/Library/
 unity/Temp/
+unity/.utmp/
 unity/Logs/
 unity/obj/
 unity/Builds/
@@ -314,6 +317,7 @@ unity/TestResults/
 unity/TripoInbox/upload/
 unity/TripoInbox/download/
 tools/kaggle/live_build_gpu_retrieval/
+tools/kaggle/live_build_speech/
 
 # merge/patch backups (git mergetool, patch)
 *.orig

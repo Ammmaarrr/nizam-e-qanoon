@@ -12,6 +12,7 @@ from service.app.main import SCRIPTED_BANNER, _prompt_payload, create_app
 from service.app.models import AgentReplyData, SessionRequest
 from service.app.packet import CasePacket
 from service.app.voice import LocalVoiceService
+from service.app.speech_reader import SpeechResult
 
 
 REQUEST = {
@@ -291,7 +292,7 @@ def test_scripted_state_response_is_rendered_from_packet_argument():
 
 
 def test_runtime_monitor_records_courtroom_and_voice_events(tmp_path, monkeypatch):
-    monkeypatch.setattr(LocalVoiceService, "transcribe", lambda self, audio: "I heard the witness clearly")
+    monkeypatch.setattr(LocalVoiceService, "transcribe", lambda self, audio, language=None, partial=False: SpeechResult("I heard the witness clearly", "en", "local", .1))
     settings = Settings(
         llm_mode="scripted",
         voice_enabled=True,

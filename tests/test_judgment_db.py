@@ -152,8 +152,8 @@ def test_a_named_section_reaches_the_judgments_that_cite_it(repo):
                forum=Subordinate("punjab"))
     if not r.cited_provisions:
         pytest.skip("section 497 CrPC not resolved")
-    if not any("cited" in h.generators for h in r.hits):
-        pytest.skip("links not built yet")
+    # the links give the search candidates whether or not one of them makes the first ten
+    assert r.trace["generators"].get("cited"), r.trace["generators"]
     # a Punjab subordinate court today is bound by the Supreme Court (Art. 189) and by the Lahore High Court
     # (Art. 201), never by another High Court: a Peshawar judgment reaches it as not binding (recorded rules)
     for h in r.hits:
@@ -359,9 +359,9 @@ def test_a_lahore_citation_is_filed_under_the_punjab_copy_only_where_it_is_the_s
     text), so judgments on the federal s.376 are never filed under it."""
     repo = case_repo
     with repo.transaction() as conn:
-        if conn.execute("SELECT count(*) AS n FROM judgment_statute_reference WHERE cardinality(alternates) > 0 "
-                        "AND linker = 'nizam.judgment_links/7'").fetchone()["n"] == 0:
-            pytest.skip("links not rebuilt under /7")
+        if conn.execute("SELECT count(*) AS n FROM judgment_statute_reference WHERE cardinality(alternates) > 0"
+                        ).fetchone()["n"] == 0:
+            pytest.skip("links with alternates not built")
         units = {r["label"]: r["id"] for r in conn.execute("""
             SELECT p.label, p.id FROM provision p JOIN instrument i ON i.id = p.instrument_id
              WHERE i.document_id = 4458 AND p.is_active AND p.kind::text = 'section' AND p.label IN ('34', '376')""")}

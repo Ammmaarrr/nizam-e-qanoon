@@ -65,6 +65,45 @@ def court_lora(value: str | None = None) -> tuple[str, str]:
         raise SystemExit("NQ_COURT_LORA must be FILE.gguf@SHA256 (D-401)")
     return file, sha.lower()
 
+# D-451: llama-server as a session of 31 Dec built it from LLAMA_CPP with the job's own flags, so a session need not spend
+# 39 minutes building it again. NQ_KEPT_SERVER=1 attaches the account's private dataset <user>/nq-llama-server, which holds
+# this one file (a gzipped tar under a name Kaggle does not unpack). It is used only when its sha256 is this one, the
+# machine's processor has the instructions it was built for and it finds the graphics cards; anything else builds as before.
+KEPT_DATASET = "nq-llama-server"
+KEPT_FILE = "llama-server-t4.bin"
+KEPT_SHA256 = "f6bec8248e96e37169cb5012631c4dc8076fa6e2f8135d46530420bc2711b7c1"
+KEPT_COMMIT = "8b8de44c287ae2390adbb7a6d7e251f514602c43"
+
+
+def kept_sha() -> str:
+    """the kept build's digest when it is asked for and was built from the pinned commit; "" builds in the session"""
+    if os.environ.get("NQ_KEPT_SERVER", "") != "1":
+        return ""
+    if KEPT_COMMIT != LLAMA_CPP:
+        raise SystemExit("the kept llama-server is of another commit than LLAMA_CPP: build and keep a new one (D-451)")
+    return KEPT_SHA256
+
+# D-452: the writer drafts several words ahead with a small second model and keeps the ones it would have written itself
+# (llama.cpp's speculative decoding): about 65% faster writing on two T4s, 250 of 268 golden-dev answers verified against
+# 249. It needs a newer llama.cpp than LLAMA_CPP, so the release's own ready-made CUDA build is fetched, each file checked by
+# sha256. NQ_WRITER_DRAFT=1 asks for it; anything that does not check out serves as before, and the log says why.
+DRAFT_TAG = "b13852"
+DRAFT_BUILD = {f"llama-{DRAFT_TAG}-bin-ubuntu-cuda-12.8-x64.tar.gz": "5d131e9ef4618f0e8334c305fc9ea32943e5b6d5959710a86186b27a1c148a90",
+               f"cudart-llama-{DRAFT_TAG}-bin-ubuntu-cuda-12.8-x64.tar.gz": "3bf04dfe667a33d22ac579fb8292cb13f0b6c9064034b7c9bec57e720855e236"}
+DRAFT_REPO, DRAFT_REV = "hmm-kanmimimu/Qwen4-35B-A3B-speculator.dflash2-GGUF", "25946caa1c81b17d9215bb484765e847af219988"
+DRAFT_FILE = "Qwen4-35B-A3B-DFlash2-Q8_0.gguf"
+DRAFT_FLAGS = " -ngld 999 -devd CUDA1 --spec-type draft-dflash2 --spec-draft-n-max 7 --spec-draft-p-min 0.5"
+
+
+def drafting() -> bool:
+    """whether this session is asked to draft (NQ_WRITER_DRAFT=1); never beside a benchmark, which measures the pinned build"""
+    if os.environ.get("NQ_WRITER_DRAFT", "") != "1":
+        return False
+    if BENCH_PROMPTS:
+        raise SystemExit("NQ_WRITER_DRAFT and NQ_BENCH_PROMPTS are not used together (D-452)")
+    return True
+
+
 JOB = r'''
 import os, pathlib, re, subprocess, sys, threading, time, traceback, urllib.request
 os.environ["PYTHONIOENCODING"] = "utf-8"
@@ -77,10 +116,62 @@ def sh(cmd):
 print("NQ_STAGE=installing", flush=True)
 sh(sys.executable + " -m pip install -q fastapi uvicorn 'pydantic>=2' 'huggingface_hub>=0.25'")
 sh("wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -O /kaggle/working/cloudflared && chmod +x /kaggle/working/cloudflared")
-print("NQ_STAGE=building_llama_cpp", flush=True)
-sh("git clone -q https://github.com/ggml-org/llama.cpp /kaggle/tmp/llama.cpp && git -C /kaggle/tmp/llama.cpp checkout -q @LLAMA_CPP@")
+DRAFT_DIR, draft_model = "/kaggle/tmp/draft-server", ""
+def draft_server():
+    """D-452: the release's build and the drafting model ("" when both are in place), or the reason to serve without them"""
+    import hashlib
+    global draft_model
+    if "@DRAFTING@" != "1":
+        return "not asked for"
+    try:
+        os.makedirs(DRAFT_DIR, exist_ok=True)
+        for name, want in @DRAFT_BUILD@.items():
+            at = "/kaggle/tmp/" + name
+            sh("wget -q -O " + at + " https://github.com/ggml-org/llama.cpp/releases/download/@DRAFT_TAG@/" + name)
+            if hashlib.sha256(open(at, "rb").read()).hexdigest() != want:
+                return "another sha256: " + name
+            sh("tar xzf " + at + " -C " + DRAFT_DIR + " --strip-components=1")
+        r = subprocess.run([DRAFT_DIR + "/llama-server", "--list-devices"], capture_output=True, text=True,
+                           env=dict(os.environ, LD_LIBRARY_PATH=DRAFT_DIR + ":" + os.environ.get("LD_LIBRARY_PATH", "")))
+        if r.returncode or "CUDA1" not in r.stdout + r.stderr:
+            return "it does not find both cards: " + (r.stdout + r.stderr)[-200:]
+        from huggingface_hub import hf_hub_download
+        draft_model = hf_hub_download("@DRAFT_REPO@", "@DRAFT_FILE@", revision="@DRAFT_REV@", local_dir="/kaggle/tmp/draft-model")
+    except Exception as exc:
+        return "not fetched: " + repr(exc)[:200]
+    return ""
+why_no_draft = draft_server()
+print("NQ_WRITER_DRAFT=" + (re.sub(r"\s+", "_", why_no_draft) or "used"), flush=True)
+def kept_server():
+    """D-451: the build an earlier session kept ("" when it is in place), or the reason to build here"""
+    import glob, hashlib
+    if not "@KEPT_SHA256@":
+        return "not asked for"
+    if any(c.split(":")[-1].split("*")[0] == "vmm" for c in "@BENCH_CONFIGS@".split(",") if c):
+        return "the vmm benchmark needs the source"
+    files = glob.glob("/kaggle/input/**/@KEPT_FILE@", recursive=True)
+    if not files:
+        return "no kept file attached"
+    if hashlib.sha256(open(files[0], "rb").read()).hexdigest() != "@KEPT_SHA256@":
+        return "another sha256"
+    has = set(re.search(r"^flags\s*:(.*)$", open("/proc/cpuinfo").read(), re.M).group(1).split())
+    lacks = {"avx512f", "avx512cd", "avx512bw", "avx512dq", "avx512vl", "avx2", "fma", "f16c", "bmi2"} - has
+    if lacks:
+        return "the processor lacks " + " ".join(sorted(lacks))
+    os.makedirs("/kaggle/tmp/llama.cpp/build", exist_ok=True)
+    sh("tar xzf " + files[0] + " -C /kaggle/tmp/llama.cpp/build")
+    r = subprocess.run(["/kaggle/tmp/llama.cpp/build/bin/llama-server", "--list-devices"], capture_output=True, text=True)
+    if r.returncode or "CUDA0" not in r.stdout + r.stderr:
+        sh("rm -r /kaggle/tmp/llama.cpp")
+        return "it does not start here: " + (r.stdout + r.stderr)[-200:]
+    return ""
+why_built = kept_server() if why_no_draft else ""
+print("NQ_KEPT_SERVER=" + ("not_needed" if not why_no_draft else why_built.replace(" ", "_") or "used"), flush=True)
+if why_built:
+  print("NQ_STAGE=building_llama_cpp", flush=True)
+  sh("git clone -q https://github.com/ggml-org/llama.cpp /kaggle/tmp/llama.cpp && git -C /kaggle/tmp/llama.cpp checkout -q @LLAMA_CPP@")
 # Kaggle's image has the CUDA toolkit but no linkable driver library: VMM off, the toolkit's link stubs on the path
-sh("cd /kaggle/tmp/llama.cpp && cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DGGML_CUDA_NO_VMM=ON "
+  sh("cd /kaggle/tmp/llama.cpp && cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DGGML_CUDA_NO_VMM=ON "
    "-DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_LIBRARY_PATH=/usr/local/cuda/lib64/stubs > /dev/null "
    "&& cmake --build build -j 4 --target llama-server > /dev/null")
 # D-396: a second build with llama.cpp's CUDA VMM memory pool, only when the benchmark asks for "vmm". The legacy pool
@@ -150,6 +241,9 @@ BASE_CMD = ("exec /kaggle/tmp/llama.cpp/build/bin/llama-server -m " + paths[0] +
             "-c @CTX@ -np @SLOTS@ -kvu --host 127.0.0.1 --port 8080 --jinja -ot per_layer_token_embd=CPU "
             "--lazy-mode off --load-mode none "
             "--chat-template-kwargs '{\"enable_thinking\": false}'" + lora_arg)
+if not why_no_draft:
+    BASE_CMD = (BASE_CMD.replace("exec /kaggle/tmp/llama.cpp/build/bin/llama-server", "exec env LD_LIBRARY_PATH=" + DRAFT_DIR + ":$LD_LIBRARY_PATH "
+                                 + DRAFT_DIR + "/llama-server") + " -md " + draft_model + "@DRAFT_FLAGS@")
 # D-394: the writer-speed techniques measured in the session's benchmark, by name; each is only flags on the same
 # model, the same LoRA, the same context and slots. "ple-gpu" keeps the per-layer token embeddings on the GPUs
 TECH = {"default": "", "lm-none": " --load-mode none", "lm-mlock": " --load-mode mmap+mlock", "ple-gpu": "",
@@ -482,7 +576,9 @@ def bench_blob(path: str) -> str:
 def job_source(token: str, lora: bool = True) -> str:
     """The kernel script: carries the shim's source and the token's digest, never the token."""
     shim = (HERE / "serve_qwen4.py").read_text(encoding="utf-8")
-    values = {"@TOKEN_SHA256@": hashlib.sha256(token.encode()).hexdigest(), "@SERVER@": repr(shim),
+    values = {"@DRAFTING@": "1" if drafting() else "", "@DRAFT_BUILD@": repr(DRAFT_BUILD), "@DRAFT_TAG@": DRAFT_TAG,
+              "@DRAFT_REPO@": DRAFT_REPO, "@DRAFT_FILE@": DRAFT_FILE, "@DRAFT_REV@": DRAFT_REV, "@DRAFT_FLAGS@": DRAFT_FLAGS,
+              "@KEPT_SHA256@": kept_sha(), "@KEPT_FILE@": KEPT_FILE, "@TOKEN_SHA256@": hashlib.sha256(token.encode()).hexdigest(), "@SERVER@": repr(shim),
               "@LLAMA_CPP@": LLAMA_CPP, "@REPO@": REPO, "@REV@": REV, "@FILES@": repr(FILES), "@ALIAS@": ALIAS,
               "@CTX@": str(CTX), "@SLOTS@": str(SLOTS), "@LORA_FILE@": LORA_FILE if lora else "", "@LORA_SHA256@": LORA_SHA256,
               "@COURT_LORA_FILE@": court_lora()[0], "@COURT_LORA_SHA256@": court_lora()[1],
@@ -530,7 +626,8 @@ def main() -> None:
         "id": args.kernel, "title": args.kernel.rsplit("/", 1)[-1], "code_file": "run_job.py",
         "language": "python", "kernel_type": "script", "is_private": True, "enable_gpu": True,
         "enable_internet": True, "dataset_sources": ([] if args.no_lora else [f"{user}/{LORA_DATASET}"])
-                                                    + ([f"{user}/{COURT_LORA_DATASET}"] if court_lora()[0] else []),
+                                                    + ([f"{user}/{COURT_LORA_DATASET}"] if court_lora()[0] else [])
+                                                    + ([f"{user}/{KEPT_DATASET}"] if kept_sha() else []),
         "competition_sources": [], "kernel_sources": [],
         "model_sources": [],
     }, indent=2), encoding="utf-8")

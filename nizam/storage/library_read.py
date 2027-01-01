@@ -24,7 +24,8 @@ from uuid import UUID
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
-from nizam.storage.db import dsn
+from nizam.storage.db import dsn, pool_limits
+from nizam.storage.standing import standing_at
 
 # The instrument-level as_of gate (0064). A plain instrument has no row in
 # v_instrument_historical and passes at every date.
@@ -36,10 +37,22 @@ _INSTRUMENT_COLUMNS = """
     i.status::text, i.source_url, i.document_id, i.source_sha256 AS source_hash,
     h.instrument_id IS NOT NULL AS historical,
     h.valid_from::text AS valid_from, h.valid_to::text AS valid_to,
-    (SELECT m.currency FROM mv_instrument_serving m WHERE m.instrument_id = i.id) AS currency,
-    (SELECT m.currency_reason FROM mv_instrument_serving m WHERE m.instrument_id = i.id) AS currency_reason,
+    (SELECT jsonb_build_object('currency', m.currency, 'reason', m.currency_reason, 'year', m.instrument_year,
+                               'enacted_on', m.enacted_on, 'commenced_on', m.commenced_on,
+                               'not_current_from', m.not_current_from, 'repealed_on', m.law_repealed_on)
+       FROM mv_instrument_serving m WHERE m.instrument_id = i.id) AS serving,
     (SELECT c.cited_by_laws FROM law_citation_count c
       WHERE c.document_id = i.document_id AND c.expression_ordinal = i.expression_ordinal) AS cited_by_laws"""
+
+
+
+def _stand(row: dict | None, as_of: date) -> dict | None:
+    """the row's `serving` record read at `as_of` as `currency` and `currency_reason` (D-427)"""
+    if row is not None:
+        s = row.pop('serving', None)
+        row['currency'], row['currency_reason'] = standing_at(as_of, **s) if s else (None, None)
+    return row
+
 
 # How much the rest of the corpus relies on a law (migration 0107, D-075): laws citing it by title, plus three for
 # each law linked to it by a recorded amends / repeals / empowers edge. The editorial shelf (collections.POPULAR) is
@@ -50,8 +63,7 @@ RELIANCE = """(coalesce(c.cited_by_laws, 0) + 3 * coalesce(c.edges_in, 0)
 
 class LibraryRead:
     def __init__(self):
-        self.pool = ConnectionPool(dsn(), min_size=0, max_size=3, max_waiting=12,
-                                   timeout=3, open=False,
+        self.pool = ConnectionPool(dsn(), **pool_limits(), open=False,
                                    kwargs={"row_factory": dict_row})
 
     def open(self):
@@ -173,8 +185,9 @@ class LibraryRead:
     def instruments(self, *, q: str, jurisdiction: str, kind: str,
                     after: list | None, limit: int, as_of: date, shelf: list[int] | None = None):
         with self.transaction() as conn:
-            return self._instruments(conn, q=q, jurisdiction=jurisdiction, kind=kind,
-                                     after=after, limit=limit, as_of=as_of, shelf=shelf)
+            return [_stand(r, as_of) for r in
+                    self._instruments(conn, q=q, jurisdiction=jurisdiction, kind=kind,
+                                      after=after, limit=limit, as_of=as_of, shelf=shelf)]
 
     @staticmethod
     def _instrument(conn, instrument_id: UUID, as_of: date, *, resolve_current: bool = False):
@@ -185,12 +198,12 @@ class LibraryRead:
                         WHERE c.source_observation_id = h.current_source_observation_id
                           AND c.expression_ordinal = h.current_expression_ordinal)"""
                    if resolve_current else "NULL::uuid")
-        return conn.execute(f"""
+        return _stand(conn.execute(f"""
             SELECT {_INSTRUMENT_COLUMNS}, {current} AS current_instrument_id
               FROM v_release_instrument i
               LEFT JOIN v_instrument_historical h ON h.instrument_id = i.id
              WHERE i.id = %(id)s AND {HISTORICAL_GATE}
-        """, dict(id=instrument_id, as_of=as_of)).fetchone()
+        """, dict(id=instrument_id, as_of=as_of)).fetchone(), as_of)
 
     @staticmethod
     def _historical_window(conn, instrument_id: UUID):
@@ -333,6 +346,17 @@ class LibraryRead:
               FROM mv_instrument_serving WHERE instrument_id = %s
         """, (instrument_id,)).fetchone()
 
+    @staticmethod
+    def _law_at(law: dict | None, instrument: dict, as_of: date) -> dict | None:
+        """the serving record with its standing at `as_of` (D-427); the reason codes above read the record itself"""
+        if law is None:
+            return None
+        currency, reason = standing_at(as_of, currency=law['currency'], reason=law['currency_reason'],
+                                       year=instrument.get('year'), enacted_on=law['enacted_on'],
+                                       commenced_on=law['commenced_on'], not_current_from=law['not_current_from'],
+                                       repealed_on=law['repealed_on'])
+        return dict(law, currency=currency, currency_reason=reason)
+
     def _unit_text(self, conn, provision_id: UUID, *, as_of: date, territory: str | None):
         # the head carries identity, ancestors and the instrument; its words come from the served nodes below
         head = self._provision(conn, provision_id, as_of=as_of, with_version=False)
@@ -356,6 +380,7 @@ class LibraryRead:
         # served when anything under it is; only an empty subtree needs a reason
         if not rows:
             not_served, not_served_from = self._why_not_served(conn, head, root['path'], law, as_of, territory)
+        law = self._law_at(law, head.get('instrument') or {}, as_of)
         return dict(item=head, law=law, nodes=rows[:self.UNIT_NODE_LIMIT],
                     truncated=len(rows) > self.UNIT_NODE_LIMIT,
                     not_served=not_served, not_served_from=not_served_from)
@@ -447,7 +472,7 @@ class LibraryRead:
               FROM provision WHERE instrument_id = %s AND is_active
         """, (instrument_id,)).fetchall()}
         served = {r['path']: r for r in rows}
-        law = self._law_status(conn, instrument_id)
+        law = self._law_at(self._law_status(conn, instrument_id), inst, as_of)
         # pass 1: the outermost section-level units that have anything served under them -- and, inside a schedule
         # that numbers Articles (the Limitation Act's First Schedule, D-185), each Article too: they are what a
         # citation names ('Article 181 of the Limitation Act')
@@ -518,12 +543,12 @@ class LibraryRead:
     def instruments_by_document(self, document_ids: list[int], *, as_of: date):
         """Released instruments of the given documents readable at `as_of` (for editorial collections)."""
         with self.transaction() as conn:
-            return conn.execute(f"""
+            return [_stand(r, as_of) for r in conn.execute(f"""
                 SELECT {_INSTRUMENT_COLUMNS}, NULL::uuid AS current_instrument_id
                   FROM v_release_instrument i
                   LEFT JOIN v_instrument_historical h ON h.instrument_id = i.id
                  WHERE i.document_id = ANY(%(docs)s) AND {HISTORICAL_GATE}
-            """, dict(docs=list(document_ids), as_of=as_of)).fetchall()
+            """, dict(docs=list(document_ids), as_of=as_of)).fetchall()]
 
     def constitution_family(self, *, documents: list[int], title_pattern: str, constitution_document: int,
                             as_of: date):
@@ -547,7 +572,7 @@ class LibraryRead:
                  GROUP BY 1
             """, (targets, [r['id'] for r in rows])).fetchall()} if targets else {}
         for r in rows:
-            r['amends_units'] = counts.get(r['id'], 0)
+            _stand(r, as_of)['amends_units'] = counts.get(r['id'], 0)
         return rows
 
     def neighbours(self, provision_id: UUID, *, as_of: date, territory: str | None = None):

@@ -1172,6 +1172,534 @@ only
 - Where: nizam/retrieval/aliases.py (`_LAY_TABLE`, `lay_gloss`, the rishwat row), nizam/retrieval/query.py;
   tests/test_aliases.py.
 
+### D-454 · 2027-01-01 · The courtroom answers in seconds: the player is heard at once, the court works in parallel, the voices on a GPU
+Area: Nomosphere (D-412, D-431, D-434, D-435) · Status: standing (owner, 1 Jan: fix the weak spots a played hearing showed)
+- **Found by playing a hearing to its judgment as the defence:** a typed question took 35 to 44 s to be answered; the court said
+  "does not agree with what she said before" of answers that did; "sir" was said to a woman; the recorder's phrase for letting a
+  witness go was ungrammatical and came in the witness's own voice.
+- **The player's words are shown and spoken as they are sent**, while the reply is prepared. The reply's copy of them is not
+  played again; if the court cannot answer, the words stay in the draft. The next line's first sentence is fetched while the
+  line before it is ending, which the director's one-at-a-time lines had prevented.
+- **The steps of a question run together:** State counsel's objection is screened while the witness answers, and the answer is
+  checked while it is put into the court's language. An answer to a question the Court disallows is dropped and leaves no trace.
+- **The live voice's codes are written on the GPU session that holds the recogniser** (Indic-Mio, llama.cpp, the kept build of
+  D-451, second T4), behind the same token; only the codec runs on the laptop. If it does not answer, the laptop makes the line
+  as before and tries the GPU again after a minute. With it connected the laptop no longer holds the voice's model (about 1 GB).
+- **The consistency check says what is not a contradiction** (an added detail, a repetition, "I don't know", an answer on another
+  matter). On 15 written cases: false alarms 3 of 8 before and 1 of 8 after; missed contradictions 1 of 7 before, 0 and 1 in two
+  runs after. A small set, written by us. The Court's remark is now one fixed sentence.
+- **Forms of address** follow who is spoken to (`trial.addressed`); the witness is let go in a neutral form, by the narrator.
+- **Measured live, 1 Jan**, same laptop and writer: from pressing Ask to the witness's voice ready, 9.9 s (English) and 6.1 s (Roman Urdu,
+  an answer that had a recording), against 35 to 44 s. A live line takes 1.7 to 2.2 s to make (4 to 6 s of speech) against 8
+  to 16 s. Dictation on the GPU, spoken by our own voices: 0.8 to 1.1 s; English exact, one of two Urdu lines exact, the other
+  with two words misheard. Not yet tried with a person at a microphone.
+- **Also:** the menu says "Begin hearing" when the saved hearing is no longer held.
+- Not judged: how the voices sound. That is for a person's ear, and the Urdu lines still wait for a Pakistani advocate's reading.
+- Where: unity CourtroomTrialController.cs (`SayOwn`, `SaidAlready`), CourtroomVoiceController.cs (`Expect`); simulation/service/app
+  trial.py, trial_flow.py, live_voice.py, speech_server.py (`/completion`); tools/kaggle/launch_speech.py (`--voice`), nq_live.sh
+  (`speechpush`, `voiceput`), nq_connect.sh; tests in test_question_turn.py, test_voice_cast.py, test_speech_reader.py,
+  test_launch_speech.py, TrialObjectionContractTests.cs.
+
+### D-453 · 2026-12-31 · A judgment claim that is only cut off, or holds a stray foreign character, is withheld alone
+Area: generation, checks (D-395, D-306) · Status: standing (owner: yes, 31 Dec); narrows D-395 for these two faults
+- **Decision:** when a judgment claim's only fault is that the decoder cut it at its limit, or that it holds a stray Chinese, Japanese or
+  Korean character, that claim is withheld and the judgment's other claims stand. Before, every claim about that judgment went (D-395).
+- **What still goes with it:** another claim about the same judgment that points back ("It also held", "the act", "such a person"). A
+  misquote, or any other fault in what is said, still takes the whole judgment. What is left must cross T0 untouched.
+- **The reader is told:** where the judgment is still shown, the note says that part of what was said about it is left out.
+- **Not changed:** a cut or stray-character claim about the LAW still refuses the whole reply.
+- **Measured:** 215 stored replies whose packets hold judgments (82 golden dev, 133 live) grade as before, 78 and 117 verified: none holds
+  such a judgment claim. The two stored replies that failed for a cut claim (31 Dec, "bail before arrest") had it in a `conflict` claim
+  about the law, which this rule does not touch; what to do there is open.
+- Where: nizam/generation/t0.py (`withhold`, t0/6), nizam/api/answers.py (`withheld_out`); tests/test_judgment_drop.py;
+  evals/results/judgment-drop-d453-2026-12-31.json.
+
+### D-452 · 2026-12-31 · A writer that drafts ahead is built and checked, and stays off until timed live
+Area: serving, generation (D-333, D-388, D-394, D-449) · Status: standing; off by default
+- **Decision:** `NQ_WRITER_DRAFT=1` at launch starts the writer on llama.cpp b13852 with a DFlash2 draft model (Q8_0, Apache 2.0), which guesses
+  up to 7 tokens that the writer then checks. Every file is pinned by sha256; if one fails, the session starts today's server and its log
+  says why. Without the setting nothing changes.
+- **Corrects D-394,** which rejected drafting because the writer's file holds no MTP layers. They are separate files, never loaded then.
+- **Measured on two T4s** (`docs/SPEED-PARALLEL-AND-RERANKER.md` §18): 68.9 tokens a second written against 41.5 on the same server without
+  it, one request at a time; reading about a tenth slower. The wording changes, with the newer server alone too, so it was graded, not compared.
+- **Golden dev, 268 questions:** 250 verified against 249 (7 lost, 8 won, p 1.0).
+- **The situation judge, 203 stored inputs, two runs on each server:** labels differ on 9 to 11 of 199 between the servers, 8 when today's
+  reads twice and 12 when drafting does. No time saved there (832 and 858 s against 845 and 846).
+- **Why still off:** whole live answers, the courtroom and the reader's rewrite (D-423) have not been run on it.
+- Where: ml/courtroom_corpus/kaggle/live_backend/launch_live_qwen4.py (`drafting`, `DRAFT_*`), nizam/generation/providers/openai_compat.py
+  (drafted and kept counts in the record), tools/kaggle/writer_draft_bench.py, evals/writer_draft_grade.py; tests/test_writer_draft_bench.py,
+  tests/test_writer_adapter_ship.py; evals/results/writer-draft-{red7p-dev,judge}-2026-12-31.json.
+
+### D-451 · 2026-12-31 · A writer session starts with a server built earlier, not one it builds
+Area: serving, operations (D-333, D-449) · Status: standing on Kaggle
+- **Decision:** the llama-server a session of 31 Dec built (the pinned commit, the job's own flags) is kept, 67 MB, and an account that holds
+  it as the private dataset `nq-llama-server` starts from it. `nq_live.sh push` finds it by itself; `NQ_KEPT_SERVER=0` builds as before;
+  `nq_live.sh serverput` puts it on another account, once.
+- **When it is not used:** another sha256, a processor without the AVX-512 instructions it was built with, or no graphics card found. The
+  session then builds its own and its log says why. A new LLAMA_CPP commit stops the launch until a new build is kept.
+- **Measured:** a session was ready about 7 minutes after it was submitted, where building alone takes 39. On the twelve golden-dev prompts of
+  D-449 its text is the same as the fresh build's, 12 of 12, at the same speed (916 to 964 tokens a second read, 38 written).
+- Where: ml/courtroom_corpus/kaggle/live_backend/launch_live_qwen4.py (`kept_server`), tools/kaggle/nq_live.sh;
+  tests/test_writer_adapter_ship.py; the file in E:/nizam-data/models/llama-server-t4.
+
+### D-450 · 2026-12-31 · The law's 50 sections are read in five runs, the shared opening once
+Area: serving, retrieval (D-101, D-388, D-444; INV-2, INV-3) · Status: standing on Kaggle's T4s
+- **Decision:** the reranker sends its sections in five runs of like length, not batches filled to 16,000 tokens, and reads the opening
+  every pair shares once. A run never holds more than a batch did, so long sections take more runs. On in `launch_gpu_retrieval.py`;
+  `NQ_RERANK_GROUPS=""` goes back. The gate's threshold and calibration are untouched.
+- **Why it may be served:** all 305 golden-dev questions were recorded live, and their 280 reranker calls were scored again by the
+  service's own code. No answer-or-refuse decision moved, the needed sections are in the first ten for 267 questions before and
+  after, and 278 of 280 give the writer the same ten. The largest change in the gate's probability is 0.0065. The old reading, scored
+  again as a control, gave the live scores exactly.
+- **Judgments:** the same service chooses the paragraph each judgment shows. Old and new were asked the same 102 dev questions
+  (`evals/chooser_packed_check.py`): 0 of 1,020 judgments show another paragraph.
+- **What it saves:** a 50-section call takes a median 10.1 s against 17.9 s in that check, and 6.5 GiB at its peak against 8.3. A whole answer gains
+  less, since writing is two thirds of it: six live questions, asked one at a time, median 89.4 s against 93.9 s.
+- **Record:** `/health` names the reading, and `generation_run.retrieval` now keeps `reranker` (model, revision, precision, reading) for every
+  answer. It kept only the profile's name before. Read back from a live answer.
+- **Not covered:** the L40S and AMD versions keep the old reading until it is timed there. The golden test split was not used.
+- Where: nizam/inference/gpu_service.py (`score_packed`), evals/rerank_packed_gate.py, tools/kaggle/rerank_packing.py;
+  docs/SPEED-PARALLEL-AND-RERANKER.md §17; results in E:/nizam-data/t4rerank and t4rrgate.
+
+### D-449 · 2026-12-31 · The writer's two T4s already work together: no setting changes
+Area: serving (D-392, D-397, D-444) · Status: standing for the writer; the reranker's half is running again
+- **Measured** on two Kaggle T4s, twelve golden-dev prompts: dropping `-ot per_layer_token_embd=CPU`, alone, with `-b 8192` or with
+  `--no-host`, reads at 871 tokens a second against 870 to 879 as served. Text identical, 12 of 12 each time.
+- **Decision:** the serving command stays as it is. D-444's estimate of 1.6 to 1.9 times assumed the cards take turns; both draw
+  close to full power while reading in every setting, so that was most likely wrong.
+- **Still open:** the reranker's packing (0.60 of the tokens by count), and a kept llama-server that could save the 39-minute build.
+- Where: docs/SPEED-PARALLEL-AND-RERANKER.md §17; tools/kaggle/t4_speed_bench.py; results in E:/nizam-data/t4speed.
+
+### D-448 · 2026-12-31 · Two faithful wordings the claim checks refused
+Area: generation (D-307, D-316, D-384) · Status: standing
+- **Found live.** Two of five questions got no answer although every claim was right.
+  - CrPC s. 165 bars a search of bank records "except ... with the prior permission in writing of a Sessions Judge; and ... of
+    the High Court". The claim said "may not search ... without prior written permission from a Sessions Judge or the High
+    Court", and was refused for having no "except".
+  - Hindu Women's Rights to Property Act 1937, s. 3: the widow takes a son's share "subject to the provisions of sub-section (3)".
+    The claim did not repeat those words; the next claim stated sub-section (3) itself (a limited interest).
+- **Decision (t1/10).** A ban said with "without P" keeps "except with P" when P is what the exception names, read only as far as
+  the rule's own verb. "Subject to sub-section (n)" is told when another standing claim of the same section quotes that
+  sub-section; a pointer to another section is still never excused.
+- **Measured.** The 268 stored golden-dev replies: 249 verified before and after, no claim changed. A first version let one through
+  wrongly (Guardians and Wards Act s. 26, a claim that drops "unless he is the Collector"); it is now a test.
+- Where: nizam/generation/t1.py (`_without_what_it_excepts`, `qualifier_disclosed`); tests/test_d448_faithful_refusals.py.
+
+### D-447 · 2026-12-31 · What a rule's own Part covers is shown with the rule; no liability a cited law does not name
+Area: retrieval, generation (D-424, D-425) · Status: standing
+- **Found live.** "My sister was not given her share of our late father's land" was answered with the Succession Act 1925's equal
+  shares. That rule stands in Part V, and s. 29 says the Part "shall not apply ... to the property of any Hindu, Muslim, Buddhist,
+  Sikh or Jaina". The corpus holds s. 29, and s. 2 of the Muslim Personal Law (Shariat) Application Act 1962; neither had
+  reached the writer.
+- **Decision.**
+  - Assembly brings the section that says what the governing rule's own Part or Chapter applies to, read from its words
+    ("this Part shall not apply", "nothing in this Chapter shall apply"): 127 such sections in 77 laws. "Application of the ...
+    Law" is now a scope heading, and "in all questions regarding ... the rule of decision" a scope line.
+  - The reply puts that line, in the law's words, straight after the first sentence resting on the rule, unless a sentence there
+    already cites it.
+- **A made-up right.** "The officer shall pay for any damage caused by breaking open" came from "Provided that he shall pay for the
+  same", which is about the owner paying for a copy of the record (CrPC s. 165(5)). A proviso that points back is now shown with
+  the line it points to, or not at all; and a sentence that names a payment, loss or punishment found in no claim, cited law or
+  the question is refused (`REPLY_LIABILITY`). Over 306 stored answers it refuses that one line and no other.
+- **After it, live:** the same question, and a house in Sindh with no will, both say first that it depends on whether the father was a
+  Muslim, that the Succession Act then does not apply, and that the detailed Shariat shares are not in the laws found.
+- **Not covered:** those shares themselves. No statute we hold sets them out; the Judgments tab may.
+- Where: nizam/retrieval/law_frame.py, nizam/retrieval/assembly.py, nizam/storage/evidence_read.py (`division_units`),
+  nizam/generation/reply.py (`reach_of`, `_with_reach`, `_liability_added`); tests/test_d447_scope_and_liability.py.
+
+### D-446 · 2026-12-31 · An Urdu fine-tune of our speech model reads real mixed speech far better; not adopted yet
+Area: speech recognition (D-431, D-442; docs/MODEL-EVALUATIONS.md) · Status: open; the owner's choice, recommended after one more check
+- **The queued test finished** (Kaggle T4, five models, 382 clips). `Hami23/hamnawa-ears-urdu-v4` is a fine-tune of the
+  whisper-large-v3-turbo we serve: the same size and about the same speed. Words wrong, told the language, against turbo:
+  mixed Urdu and English 17.1% against 45.1%; plain Urdu 18.3% against 29.2%; Pakistani English 9.8% against 13.2%.
+- **Why it is not adopted on that.** Those three sets come from UrduSpeech, which its author lists among its training data and
+  warns about; its references write English words in Latin letters, which turbo does not, so part of the mixed gap is spelling.
+  On our own 32 court lines, which it never saw, prompted as served: Urdu 7.4% against 8.6%, English 3.8% against 2.7%.
+  Sixteen lines a language cannot settle differences that small.
+- **What would settle it:** people reading court lines into a real microphone, scored blind for both. Its licence is CC BY-SA 4.0
+  (credit is owed). It also stays silent on coughs and noise by its author's figures, which we have not measured.
+- Where: tools/kaggle/asr_kernel.py, evals/voice/score_asr.py; results in E:/nizam-data/embed/out-asr1/out/asr.jsonl.
+
+### D-445 · 2026-12-31 · Live answers read line by line: a shop's ruling told to a house's tenant, bail before arrest without its section, sentences cut short
+Area: retrieval, precedent, generation (D-395, D-420, D-423, D-432) · Status: standing
+- **How it was found.** The first Kaggle session in days: three questions asked as each of the four readers, twelve replies. The
+  test's own checks passed all twelve, two of which had refused to answer; reading them found the faults.
+- **The law the wrong way round.** Asked about a rented house wanted for the landlord's son, the answer said a son's need is no
+  ground. Its authority (Lahore High Court, F.A.O. No.80 of 2018) is about a shop, and itself says that for a residential
+  building the need of a family member, "including the husband and son", is one. Now:
+  - a judgment about the other kind of premises does not join an answer about letting a home or a shop (`situation_gate`,
+    recorded as `other_premises`), and
+  - a claim or sentence resting on one that does not say so is refused (`T1_PREMISES`, `REPLY_PREMISES`).
+- **Bail before arrest.** D-420's name for s.498 CrPC, "pre-arrest bail", was matched only word for word. "Bail before arrest" now
+  matches it too. The writer is also told the name the question used, as a fact of the record (`courts_call_it`): without it the
+  citizen's answer still gave the right from s.497. No question in the statute golden dev set uses the new wording, so no
+  gate decision there can move (INV-2).
+- **Cut sentences.** The reply's sentences stopped at 320 characters ("punishable with death or imr"), and went on in the next point.
+  The limit is now a claim's own, 400; a sentence that still reaches it is not shown, nor is what goes on from it, and the
+  verified claim stands in its place. A choice cut short is not offered. "Death or imprisonment" for the law's "death or
+  imprisonment for life" is refused (`REPLY_PUNISHMENT`).
+- **The test tool** (`tools/e2e/ask_live.py`) counted a refused request and a failed answer as clean. Both are failures now.
+- **Checked.** The new checks over all 292 stored answers that replay flag four, each of them one of these faults. Asked again
+  live: six of six answered, s.498 first in every pre-arrest answer, the family member's need stated for the house.
+- **Left as it is, for the owner:** one law claim cut at its limit, or holding a stray Chinese character, still refuses the whole answer
+  (D-395 withholds judgment claims only, because a dropped law claim can hide an exception). It took two of the twelve.
+- **Also seen, not fixed:** for that house the answer speaks of cantonments first and shows the Punjab Rented Premises Act only
+  under other laws; in the courtroom, a hearsay question about the tea stall draws an answer about noise (pw1_cross.yaml).
+- Where: nizam/shared/premises.py, nizam/domain/precedent/situation.py, nizam/generation/{t1,reply,packet,prompt,record}.py,
+  nizam/retrieval/lexical.py, nizam/storage/unit_search.py; tests/test_d445_live_reading.py, tests/test_situation_gate.py.
+
+### D-444 · 2026-12-31 · Two speed-ups for the Kaggle T4 pair found, built as a test and queued; nothing served has changed
+Area: writer serving, reranker (docs/SPEED-PARALLEL-AND-RERANKER.md §17; D-364, D-389, D-394, D-397) · Status: open; queued on Kaggle, not yet measured
+- **Owner asked** whether the present setup can be fast enough to use on Kaggle's T4s.
+- **The writer's two cards take turns when they could overlap.** The pinned llama.cpp overlaps two cards while it reads a
+  prompt only if no tensor override is given (src/llama-context.cpp: `!model.has_tensor_overrides()`). Our command gives one,
+  `-ot per_layer_token_embd=CPU`, for a tensor llama.cpp keeps in host memory anyway (llama-model.cpp: the input layer is always the
+  CPU's). Ideal gain in reading: 1.6 times at the default batch, 1.9 at `-b 8192`; the micro-batch stays 512, so the text
+  should not change. D-394's "ple-gpu" was this change, tried when every read still waited for the disk (D-397).
+- **Two fifths of the law reranker's reading is waste.** Over 60 golden-dev questions of 50 sections, the median request is about
+  15,900 tokens as served; about 9,500 once the shared opening (80 tokens) is read once and the sections go in four groups of like length.
+  `tools/kaggle/rerank_packing.py` does this; on a small model its scores equal one-at-a-time scoring to 1e-4.
+- **Before either is served:** the writer's text must be identical, and every golden-dev gate decision must stand. The threshold never moves (INV-2).
+- **The test** (`tools/kaggle/t4_speed_bench.py`) is one private session that serves nothing. It also keeps the built llama-server,
+  because building it takes about 39 minutes of every live session. It edits only its own copy of the live job.
+- **Kaggle's queue is the larger obstacle.** Our sessions have waited since 28 Dec, and Kaggle's own forum has threads about T4 queues since
+  2–3 Dec. No change of ours shortens that.
+- Where: tools/kaggle/rerank_packing.py, tools/kaggle/t4_speed_bench.py, tests/test_t4_speed_bench.py.
+
+### D-443 · 2026-12-31 · An AMD version of the model server, in its own folder; not yet run on an AMD card
+Area: hosting (D-338, D-364, D-418, D-420, D-442) · Status: built; its laptop side tested; the image not built, no AMD card used
+- **Owner asked** for an AMD version that leaves the working setup alone. It is `tools/amd/`, for one MI300X (192 GB, `gfx942`). No existing
+  file was changed, and the working setup's files are copied into its image as they are.
+- **The same models, revisions and flags** as `tools/modal/live_l40s.py`; a test fails if they ever differ. llama.cpp is built with HIP at the same
+  commit; the encoder and reranker run on PyTorch 2.7.1 for ROCm 7.2.4 with bitsandbytes 0.51.0, which ships a library for this card.
+- **Speech runs on the machine's processor** (`int8_float32`): CTranslate2 does not list the MI300X.
+- **It runs beside the working setup:** SSH only, no open port, a second API on 8180 and a second courtroom on 8200 from a copy with its own
+  hearings. It never writes `service/.env` and stops only processes it started. Both were started on the laptop beside the working pair.
+- **It may answer nobody until `check` passes:** the clients' reference checks, then all 305 golden-dev decisions equal to an NVIDIA run's, under
+  the frozen threshold. The 25 Dec baseline predates D-422's repeals, so a fresh one is needed first.
+- **TPUs are not pursued:** D-264 ran the previous writer there and it failed (2 of 99 replies verified against 75).
+- Where: tools/amd/ (README.md), tests/test_amd_setup.py.
+
+### D-442 · 2026-12-29 · The speech recogniser is served in 8 bits
+Area: owner ruling, inference, courtroom service, L6 API (D-431, D-437, D-438) · Status: standing; not yet run on a GPU
+- **Owner's ruling (28 Dec).** whisper-large-v3-turbo runs in 8 bits, and the architecture documents say so. It ran in 16 bits.
+- **What changed.** `speech_server.py` loads it as `int8_float16`: 8-bit weights, 16-bit sums. The Kaggle job names no precision
+  of its own, so the server's default is what runs; a model it converts is converted to the same. The weights take about
+  0.8 GB instead of 1.6. The card must have CUDA compute capability 7.0 or later (T4, L4, L40S).
+- **Measured in the server's own code** (words wrong). 32 court lines: English 2.7%, Urdu 9.3%, against 2.7% and 9.9% in 16 bits
+  on the GPU. 60 clips of real speech: Urdu 25.1% against 22.9% in full precision, Urdu mixed with English 38.7% against 39.1%.
+  Together +0.8 points, 95% interval −1.6 to +3.2: no loss shown, a small one not ruled out.
+- **Why not 4-bit.** In whisper.cpp it was worse than 16-bit on 26 and 19 of 76 Urdu clips (two kinds) and better on 12 and 12;
+  8-bit on 6 and 2. It also needs another engine, and saves about 0.4 GB more.
+- **Real speech is much harder than the court lines**, at any precision. The reader checking the words before sending (D-437) is
+  therefore a needed step, not a courtesy.
+- **Not measured:** 8-bit on a GPU, its speed and memory there, and all four models on one card. The figures above are the
+  laptop's (`int8_float32`).
+- Where: simulation/service/app/speech_server.py (`COMPUTE_TYPE`), tools/kaggle/launch_speech.py; test test_launch_speech.py;
+  docs 01, 05, 06, 07, 08, 09a, 09b, 10, 11, 13; docs/MODEL-EVALUATIONS.md §8c; docs/srs/SRS.md and its four diagrams;
+  evals/results/speech-precision-2026-12-29.json.
+
+### D-441 · 2026-12-28 · A saved hearing the service no longer holds opens as a new one, and the Windows player has its own name
+Area: Unity client, courtroom service (D-410, D-414, D-434) · Status: standing
+- **A lost hearing was "resumed".** The game keeps the id of the last hearing. If the service no longer had it, the player got a
+  new trial with no story, no charge and no plea, under the Judge's words that the hearing goes on from where it stopped. The
+  game now asks for the saved hearing before the court opens, and forgets it only when the service answers that there is none; a
+  service that cannot be reached never costs a player their hearing.
+- **The Windows player is "Nomosphere" on purpose.** The Android build renames the project, so a Windows build made after it
+  changed its name by accident, and with it the place where the player's settings and practice record are kept. The Windows
+  build now sets the name itself. A record kept under the old name ("unity") stays there and is not moved by the game; this
+  laptop's was copied by hand.
+- **Nothing on the case menu lies under a button on a wide phone.** The line "not legal advice" ran across CHOOSE CASE, and the note
+  about a saved hearing fell off the screen. Both now stand under the cards on the right.
+- Where: unity/Assets/Scripts/{CourtroomBootstrap,CourtroomPresentation,CourtroomPresentation.Live}.cs,
+  unity/Assets/Editor/BuildNomosphereWindows.cs. Checked in the built player
+  with an id the service did not hold; the client's 130 tests pass. Phone build 0.2.1.
+
+### D-440 · 2026-12-28 · Three faults that only a hearing played at its own pace showed
+Area: courtroom service (D-412, D-429, D-434) · Status: standing
+- **Why.** Hearings had been checked by hurrying through them. Watched at normal speed from the bench and from the State's side,
+  three things were wrong.
+- **The AI defence put its exhibits in before the State had called anyone.** It now does so when it first rises to cross-examine.
+  What a judgment makes of them is unchanged.
+- **State counsel and the Judge were told "your client may be sentenced to death".** The prologue now names Ahmed Khan, for
+  everyone, and the case file says that the defence cross-examines the witness, not "you".
+- **A line somebody was waiting for could wait behind lines made ahead of need**, 24 to 36 seconds in the log, because the warming
+  thread took the voice back at once each time. A line made ahead now gives way; the longest wait is the one line being made.
+- **The tests no longer use a voice pack that happens to be installed.** With one present they loaded the real live voice, over
+  2 GB, and on 28 Dec that ran WSL out of memory.
+- Where: simulation/service/app/{trial_flow,live_voice,voice}.py, simulation/legal/cases/ahmed_appeal/{story,spoken}.yaml;
+  service/tests/{test_trial_roles,test_voice_cast,conftest}.py.
+
+### D-439 · 2026-12-28 · The courtroom is made to be used with a finger, and drawn for a phone
+Area: Unity client, installer (extends D-421, D-429, D-430) · Status: standing
+- **Why.** Readers reach the courtroom from the app, on Android, and the build the API served them was two days older than the
+  live trial. Run on an Android 16 emulator, the new one had three faults a desktop does not show.
+- **Drawing.** Things drawn many at a time (GPU instancing) did not draw at all on the emulator's software OpenGL ES: 118
+  shaders would not link, because the standard promises a vertex shader only 256 vectors. On phones each is now an ordinary
+  mesh, and the loose papers and pens are joined into one shape each. A phone starts on Low detail, drawn at 720, 900 or
+  1080 lines by detail level whatever its screen has; the interface starts at 125% and the screen does not sleep.
+- **Touch.** A tap on the court hurries the speaker, a drag looks about, and a finger that began on a button does neither.
+- **The room opens nothing by accident.** The desks, the bench and the door could be clicked to open the case file, the actions
+  or the way out. All are buttons at the top of the screen now, so a tap meant for the speaker did two things at once; they are
+  no longer clickable. The exhibits and the witness box still are, when nobody is speaking.
+- **A fault found on the way, on every platform.** A trial's Case File panel showed the appeal's file: building the panel
+  overwrote the trial's own (D-414), and from the menu the trial's had not been asked for. It is asked for now, the panel says
+  so while it waits, and the appeal's file never stands in for it. With a test.
+- **Starting.** The room is built in one frame, which left a blank screen. A card now says that the court is being made ready,
+  and the log says how long each part took: 2.1 s on the laptop. The emulator took 42 to 66 s, almost all of it loading the
+  room's textures, so it cannot say how long a phone takes.
+- **Smaller.** The notes end where the dialogue begins (at 125% they met when there was something to write), and the narrator's
+  line is no longer printed twice.
+- Where: unity/Assets/Scripts/{CourtroomTouch,CourtroomQuality,CourtroomProps,CourtroomInteractable,CourtroomTrialController,
+  CourtroomPresentation,CourtroomArrival}.cs; docs/NOMOSPHERE-INTEGRATION.md.
+- **Not settled.** Seen on an emulator only, not on a real phone. There, once in about six starts, the app closed inside
+  Android's own display library (libgui) just after the long first frame; nothing of ours or Unity's was on that thread.
+
+### D-438 · 2026-12-28 · Recordings go to the recogniser compressed, and a late GPU no longer holds up English
+Area: courtroom service, Kaggle (extends D-431) · Status: standing
+- **Compressed.** A recording is sent as Ogg Opus at 64 kbit/s, about a sixth of a WAV. The laptop's uplink is uneven (300 KB
+  took between 0.4 and 8.4 s in a plain upload), so size was most of the wait. Over the live tunnel, 32 court lines took 0.78 s
+  at the median, 0.84 s at the 90th percentile and 1.94 s at most, against 1.01, 1.94 and 2.33 s as WAV.
+- **What it costs.** Urdu words wrong: 8.6% as WAV, 9.3% at 64 kbit/s, 9.9% at 32 kbit/s. English stayed at 2.7%.
+- **Late.** If the GPU has not answered in 2.5 s the laptop reads the clip too, and its reading is used only if it is English,
+  because its Urdu is not good enough (26.5% wrong). An older recogniser that refuses Opus is sent WAV and remembered.
+- **A fault fixed.** An Urdu recording of eleven seconds or more was refused outright, on the GPU and on the laptop: the hint of
+  court words and the length allowed together passed the model's limit of 448. The 32 lines measured were all shorter. The
+  length allowed is now 300 in thirty seconds (Urdu runs to about eight a second). It was found by asking a question aloud in
+  the app, in the Android emulator.
+- Where: simulation/service/app/{speech_reader,speech_server}.py; tests test_speech_reader.py.
+
+### D-437 · 2026-12-28 · A question can be asked aloud: the words are written into the box, and the reader checks and sends them
+Area: L6 API, Flutter client (docs/08 §7, docs/13 §10, docs/11; D-431, D-436) · Status: standing; tested in the Android emulator with a played recording, not yet with a person at a phone
+- **The words are the reader's to check.** A recording comes back as text in the question box, beside anything already typed.
+  Nothing is searched or asked until the reader sends it. Urdu is laid out from the right.
+- **Offered only when it will be read.** `GET /v1/speech` says whether the recogniser answers, and with none the app shows no
+  microphone. The recogniser is the courtroom's own GPU server (D-431). There is no fallback (D-364).
+- **What happens to the voice is said while they speak:** it goes to our server to be written down, and is not kept. The
+  phone's one temporary file is deleted as soon as it has been read into memory, and one left by a crash is deleted when the
+  next recording starts. The server neither stores nor logs the recording or its words. docs/11 turns this server route off in
+  an anonymous mode; the owner has ruled that mode out (28 Dec), so the notice at the moment of use stands in its place.
+- **Ending it.** Done, or two and a half seconds of quiet after speech, or one minute. Cancel, and leaving the page, send nothing.
+- **Size.** Android 10 and later record Ogg Opus at 64 kbit/s, about a sixth of a WAV; older phones send a WAV. The server
+  refuses anything past 4 MB as it arrives.
+- Where: nizam/api/speech.py, nizam/inference/{speech,liveness}.py, tools/kaggle/nq_connect.sh, tests/test_speech_route.py (4);
+  apps/mobile/lib/platform/voice_recorder.dart, lib/presentation/{voice_question,chat}.dart, lib/data/library_repository.dart,
+  test/voice_question_test.dart (10; the suite 141 passed); docs/API-LOGS.md.
+
+### D-436 · 2026-12-28 · In the app an answer belongs to the conversation: it survives leaving the page, can be stopped, asked again and shared
+Area: Flutter client (D-336, D-358, D-398, D-432; docs/13) · Status: standing; not yet seen on a phone with live models
+- **The fault.** An answer takes a minute or two, and the page that sent the question also held the asking and its clock. A
+  reader who went back and opened Ask again found it frozen on "Waiting for the answer" until they touched something. The
+  asking now belongs to the conversation (`ChatNotifier`), and any page that shows it shows it live.
+- **The reader is told.** If they are on another page when the answer comes, a short notice says so, with Open.
+- **Where the page stands.** A new answer opens at its first line; before, the page ran to its last source. A reader who
+  has scrolled up to read a found section is left there. Coming back to Ask opens the latest question, not the first.
+- **Stop, Ask this again, New conversation.** Stop closes the connection at once; the event reader was a loop that heard of a
+  stop only when the next event came. A failed or stopped question can be sent again exactly as it was. The next question can be
+  written while the reader waits.
+- **Share.** An answer goes out as plain text through the phone's own share sheet, only when the reader taps it. The
+  text says what the screen says, in the same order: the date and place, what is at stake, every part of the reply, what was
+  withheld or not found, and the numbered sources with their standing, all from the records (INV-1). It ends with the
+  legal-information line. It carries no links, because the app has no public address for a section.
+- Nothing asked is written to the device, as before (D-427): the conversation is still kept in memory only.
+- Where: apps/mobile/lib/presentation/{chat,answer_text}.dart, lib/platform/share_text.dart, lib/data/{sse,library_repository}.dart,
+  lib/main.dart; test/chat_test.dart (7 tests; the suite 131 passed).
+
+### D-435 · 2026-12-28 · The court speaks bilingually by default; the player may choose full Urdu or English
+Area: owner ruling, courtroom service, Unity client (D-406, D-407, D-408, D-412) · Status: standing; lines a model writes live not yet read on a live model
+- **Owner's ruling (28 Dec).** The court speaks as Pakistani courts do, Urdu and English together. The player may choose full
+  Urdu or English only. Urdu is captioned in Roman letters, and what counsel dictates in Urdu is written the same way.
+- **What it rests on.** Proceedings in the district courts mix Urdu, English and regional languages; in June 2025 the Lahore
+  High Court ordered witness statements to be recorded in both ([Daily Times](https://dailytimes.com.pk/1319362/lhc-orders-dual-language-recording-of-witness-statements-for-better-justice/),
+  [Dunya News](https://dunyanews.tv/en/Pakistan/890318-lhc-orders-witness-statements-to-be-recorded-in-both-english-and-urdu),
+  [Tribune](https://tribune.com.pk/story/342487/the-language-of-justice)).
+- **The hearing is still decided in English, the language of its record.** The court's language is the last step before a line
+  is shown or spoken (`court_language.present`). So it can be changed at any moment and no question, ruling, score or
+  judgment moves. The written judgment, the law cards, the exhibits and the coaching notes stay in English.
+- **Every fixed line is written by hand, not translated while a hearing runs:** 598 lines, each in the bilingual form and in
+  court Urdu. A citation is a mark in those lines, filled from the record (INV-1). One test plays whole hearings on every
+  side and length, another lists every sentence the judgment's rules can write; both fail if one has no Urdu.
+- **A line a model writes during the hearing** is rendered by the same model and checked: Roman letters only, no number
+  changed, a question still a question, mostly Urdu words. A line that fails stays in English.
+- **The voice is given Devanagari, not Roman Urdu.** Roman spelling does not say which t or how long an a. A list of 1,360
+  words gives each word's sound; English words are spelled as they are said here (D-434).
+- **The appeal's words changed slightly** so that each sentence can be said on its own: evidence left out is quoted as its own
+  sentence, and a count is a word ("Two of the trial Judge's rulings").
+- **The client** sends `X-Court-Language` with every request about a hearing. The choice is on the case menu and in Settings. A
+  request that names no language is answered in English, as before.
+- Where: simulation/service/app/{court_language,accent,delivery,trial,voice,appeal}.py, prompts/say_in_court_v1.txt,
+  simulation/legal/roman_urdu.txt, simulation/legal/cases/ahmed_appeal/spoken.yaml, tools/voices/court_lines.py;
+  unity/Assets/Scripts/{BackendClient,CourtroomPresentation.Live,CourtroomPresentation.Speech,CourtroomTrialController}.cs;
+  service/tests/test_court_language.py.
+
+### D-434 · 2026-12-28 · The court's people speak in recorded South Asian voices, and a live voice in the same character says the rest
+Area: owner ruling, courtroom service, Unity client (D-411, D-412, D-415) · Status: standing; the owner's ear has not judged it yet
+- **Owner's ruling (28 Dec).** The voices were slow, uneven and sounded generated. They are to sound like real people from here,
+  with authority, wisdom, pace and expression, as in *Maamla Legal Hai*, *Suits* and *Actor in Law*.
+- **What was chosen.** Every line the case file fixes is performed ahead of time by VoxCPM2 on a GPU and kept (`simulation/voice_pack`,
+  not in git). A line that a question or a model brings is said by Indic-Mio on the laptop, in the same character's voice. The
+  voices of D-411 and D-415 stay behind them.
+- **What made the difference was measured, not guessed.** An accent classifier gave the old cast 0.42 and voices designed speaking
+  Hindi or Urdu 1.00. The live voice went from 0.00 to 0.95 when English was spelled to it in Devanagari. A bigger model alone
+  changed neither. Naturalness scores are no guide here: UTMOS gives real court recordings 2.2.
+- **Each part has a manner and each line a moment** (`delivery.py`): State counsel presses, defence counsel is quiet and exact,
+  the Judge rules in a few words. The pattern was read from reviews and from those who teach advocacy; no acoustic study of the
+  shows was found. The direction never changes a word.
+- **No voice copies a real person.** Each was designed from a written description.
+- **A recording is used only if it said its line.** Its transcript is compared by sound and number by number
+  (`tools/voices/heard.py`), its voice with the part's own, its pace with speech. A recording refused for a doubtful transcript is
+  heard again by the court's own recogniser (`listen_again.py`), and a person decides; the reasons are kept with the keys.
+- **A list of what the court can say must be read from the code, not from play.** Hearings played by script never struck an answer
+  out, objected late or too often, gave a witness up or asked for an early acquittal, so those rulings had no Urdu and no
+  recording: in a bilingual court the Judge spoke English after a wait. They are now worded and listed (`TrialStore._seldom`), and
+  a test reads the code for any other.
+- **A pause is as long as its moment allows.** Defence counsel's objections held a silence of up to 1.6 s after "my Lord!". The
+  pack builder now shortens a silence inside a line from its middle: to about 0.35 s in an objection, 0.6 s in a ruling, and only
+  past 1 s where the pause carries the meaning (a concession, the accused's denial, the question that matters).
+- **A name is evidence of neither language.** "Call Sana Tariq to the witness stand." was taken for Urdu because the names are in
+  the list of Urdu words, so 11 English lines were sent to the Urdu reading and "DW-1" came out "DW ek" in a hearing held in
+  English. Names are left out of the count (`is_spoken_urdu`).
+- **An owner's "s" is said by the sound before it.** "The State's evidence" was given to the voice with a z and heard as "the
+  status evidence" in every take, because the rule looked at the last letter of the word and not its last sound (`accent.word`).
+- **Figures.** 1,773 lines recorded (177 minutes, 73 MB), at 2.8 words a second (State counsel 3.0, defence counsel 2.6, the
+  Judge 2.8); UTMOS 3.88 on average, lower than the 4.17–4.36 of the voices they were made from. In 243 hearings played by script
+  the court said 1,753 different lines, all but a handful recorded. A recorded line starts in about 0.1 s, a live one in 1.5–2.5 s.
+- **The live voice's model now stops with the service.** Stopped by a signal, the web server never reaches Python's exit hooks,
+  so each restart left a model of about 1 GB running (three were found). It is now stopped as the service shuts down.
+- Where: simulation/service/app/{voice,voice_pack,live_voice,delivery,accent,trial}.py, simulation/service/setup_local_voice.py,
+  tools/voices/, tools/kaggle/voice_{design,score,render}_kernel.py, docs/COURT-VOICES.md;
+  service/tests/{test_voice_cast,test_court_language}.py, tests/test_voice_heard.py.
+
+### D-433 · 2026-12-28 · Counsel may put a question in Urdu or Roman Urdu and be understood without a model
+Area: owner ruling, courtroom service (D-406, D-407, D-429) · Status: standing; whole Urdu hearings on a live model not yet run
+- **Owner's ruling (28 Dec).** The hearing works in Urdu, in Roman Urdu and in English.
+- **What was wrong.** The witness's facts, the points of a closing and the objections are matched on English words. A
+  question in Urdu found no fact at all.
+- **Two readings together.** A lexicon of courtroom words (235 lines) gives the English behind Urdu words at once and
+  offline; when the court's model is up it also renders the question, checked as every rendering is. Roman Urdu has no fixed
+  spelling, so words are folded to a rough sound. A reading only chooses which facts a question is about: the transcript
+  keeps counsel's own words, and the facts are fixed.
+- **Measured.** Questions that put the right fact first: 0 before. On a blind set of 40, 33 first and 39 in the first two. The
+  misses were then fixed, so today's 40 of 40 on that set and 58 of 62 on the development set are not blind figures.
+- Where: simulation/legal/urdu_lexicon.txt, simulation/service/app/{gloss,trial,bilingual}.py,
+  simulation/evaluation/urdu_questions_{dev,test}.txt; service/tests/test_urdu_questions.py.
+
+### D-432 · 2026-12-28 · Four readers: the public, students, advocates and judges each get their own prompt and their own view
+Area: owner ruling, generation, client (docs/05, docs/13) · Status: standing; the four prompts not yet read on a live writer
+- **Owner's ruling (28 Dec).** The common reader, the lawyer, the judge and the student each have a different view and a
+  different system prompt.
+- **What was missing.** The reader's level changed only the hidden claims prompt (D-308). The reply the reader actually sees
+  (D-423) had one prompt, the ordinary reader's, and the app drew it one way.
+- **The prompt.** The reply policy now has a version for each reader (`aud/1`): a student is told how the parts of the rule
+  fit and what its terms mean; an advocate reads elements, provisos, forum and time; a judge reads what must be shown,
+  exceptions and jurisdiction, neutrally and in the third person. The ordinary reader's prompt is byte for byte what it
+  was. The same checks judge every sentence, and the stored policy name lets a replay use the right one (INV-3).
+- **The view.** Each reader has an order and headings for the same eleven parts. A test holds that every part is in every
+  view, so a view can move a condition but never drop one. Advocates and judges also get a record panel (date, place, each
+  law's standing) and citations to copy; students get a list to revise from, the law's own words behind a tap. The choice is
+  asked on the Ask screen, remembered on the device, and an answer can be written again for another reader. It claims no
+  identity and unlocks nothing (docs/13 §00).
+- **Two faults found while looking.** An answer called a law "In force (as recorded)" when it is only presumed so (6,001 laws,
+  the owner's presumption of 16 Nov); it now says "Treated as in force", as the law's own page does, and "as at" for a law
+  that has ended, so the date is not read as the day of repeal. A proviso that opens a list was shown twice, as a condition
+  and as the list: 4 of 42 recorded answers; now once, and nothing else in the 42 changed (check /11).
+- Evidence for the shapes: a bench memorandum states the elements, whether they are cumulative or alternative, in a neutral
+  tone ([Georgetown](https://www.law.georgetown.edu/wp-content/uploads/2020/01/The-Trial-Court-Bench-Memorandum.pdf)).
+- Where: nizam/generation/{reply,generate}.py, apps/mobile/lib/{domain/reading_mode,presentation/answer_view,
+  presentation/chat,presentation/search,state/library_state,data/area_store}.dart; tests/test_reply.py,
+  apps/mobile/test/answer_view_test.dart.
+
+### D-431 · 2026-12-28 · Counsel speaks at any moment; Urdu is recognised on a GPU, English on the laptop as well
+Area: owner ruling, courtroom service, Unity client, Kaggle (D-406, D-415) · Status: standing; the larger model test is still queued on Kaggle
+- **Owner's ruling (28 Dec).** Voice input must be quick and exact, and part of play, in Urdu, Roman Urdu and English.
+- **One key.** Hold F8 and speak, or press it to start and stop. An objection or a ruling said aloud is acted on at once,
+  with its ground if one was named; "Objection!" alone waits for the ground. Anything else goes to the draft, to check or to
+  send, as the player has set.
+- **Where it is recognised.** whisper-large-v3-turbo on one Kaggle T4 (`tools/kaggle/launch_speech.py`) through relay :8896.
+  When no session is up the laptop's own model is used, and the choice is made for each clip.
+- **Measured on 32 court lines** (words wrong): English 2.7% on the GPU against 1.6% on the laptop. Urdu 8.6% on the GPU
+  against 26.5% with the laptop's base model and 22.8% with its small one. The language was right in 32 of 32. A clip took
+  0.9–1.3 s on the GPU. The clips are synthetic voices, so real microphones will do somewhat worse. Urdu by voice therefore
+  needs the GPU session.
+- **Models not used:** urdu-sukhan-asr-v1 is gated and non-commercial. Two Urdu fine-tunes (hamnawa-ears-urdu-v4,
+  qwen3-asr-0.6b-urdu) are in the test still queued.
+- Where: simulation/service/app/{speech_reader,speech_server,voice}.py, tools/kaggle/{launch_speech.py,nq_live.sh,nq_connect.sh},
+  unity/Assets/Scripts/{CourtroomVoiceController,CourtroomPresentation.Speech}.cs; tests test_speech_reader.py, test_launch_speech.py.
+
+### D-430 · 2026-12-28 · The court looks like a room: surfaces, light, air, water and small things, in three levels of detail
+Area: owner ruling, Unity client (D-413, D-414) · Status: standing
+- **Owner's ruling (28 Dec).** Procedural noise, a softbox key light, bump mapping, scattered instances, roughness variation,
+  water refraction, practical lights, volumetric steam, depth of field, bloom and a colour grade.
+- **What was built.** One surface shader for wood, stone, plaster, cloth, paper and metal, whose grain, wear and roughness come
+  from noise in world space, so no texture was added; a sun really cut by the window frames, a softbox key and lit lamps; air in
+  the shafts with instanced dust; water that bends what is behind it; steam over the tea; law reports, loose sheets, pens and
+  files on the tables; a back wall where the authored room had none. The bump follows Mikkelsen's surface-gradient method
+  ([JCGT 2020](https://jcgt.org/published/0009/03/04/paper.pdf)).
+- **Linear colour.** The player now runs in linear space, which light and bloom need. The interface was drawn for gamma space,
+  so its own shader keeps every panel as docs/12 has it.
+- **Focus goes to the person a shot is of,** never in a view of the whole court. The camera stays on its side of the line
+  between two speakers.
+- **Cost, on the project's laptop at 1280 x 720** (wide, witness, bench): Low 24, 18, 24 ms; Medium 29, 21, 27; High 35, 23, 31;
+  before, about 24. The level is read from the graphics card the first time, and the player may change it.
+- Where: unity/Assets/Scripts/Courtroom{Surfaces,Lighting,Look,Quality,Props,Shafts,InterfaceColor}.cs, CourtroomSetDressing.Rear.cs,
+  unity/Assets/Resources/Art/Environment/Shaders/.
+
+### D-429 · 2026-12-28 · The courtroom runs live: no objection clock, three parts to play, five witnesses, the law shown as it is named
+Area: owner ruling, courtroom service, Unity client (D-409, D-410, D-412) · Status: standing
+- **Owner's rulings (28 Dec).** No timed pause for an objection: the choices are always on screen and may be pressed at any
+  moment. A law named by anyone appears at the right without stopping the hearing. The player may be either counsel or the
+  Judge. Hints say which law could be used and how. Short, medium and long hearings.
+- **A late objection follows the law, not the game.** After the answer, an objection to the form of a question is waived;
+  evidence the law shuts out may still be objected to and struck out. Read from a Lahore High Court paragraph and Article
+  137 (`courtroom_law.yaml`). Supersedes the objection window of D-410 and D-412.
+- **Five witnesses, seven things that vary.** Each hearing draws how the FIR was lodged, the recovery, the CCTV, State
+  counsel's seniority, the Judge's patience, PW-1's composure and the alibi from its session id, so it can be replayed.
+- **The Judge's judgment is reviewed.** The player pronounces on points taken from the record; a High Court review says
+  whether it stands, leaving out what the law excludes and what was never put to the accused under s.342.
+- **The law comes from the corpus.** 73 provisions and 23 judgment paragraphs with their record ids; any other provision
+  is read on request. No number is typed by hand or by a model (INV-1).
+- **Fairness, scripted players, 16 games a cell:** careful play wins 81-100% as defence, 56-100% as State counsel, and is
+  upheld 100% as Judge; doing nothing wins 0-6%. No person has been measured.
+- Where: simulation/service/app/{trial,trial_flow,trial_case,law_cards,hints,appeal,trial_judgment}.py,
+  simulation/legal/build_courtroom_law.py, simulation/legal/cases/ahmed_appeal/trial/, simulation/LIVE-TRIAL.md,
+  unity/Assets/Scripts/CourtroomTrialController.cs, CourtroomPresentation.Live.cs, CourtroomCameraController.cs.
+
+### D-428 · 2026-12-28 · The API has its own database login and its own request log
+Area: security, process (docs/11) · Status: standing
+- **Decision.** The API logs in as `nizam_api`, not as the superuser that owns every table. It can read the corpus and add
+  a record; it cannot change a law, delete a record or read the job queue. Requests are logged one JSON line each to
+  `logs/api-requests.jsonl`, kept 14 days (the operational-log window docs/11 §5 fixes), with the request's id returned to
+  the app; bodies are never logged.
+- **Why.** As the superuser, the row-level security forced on the record tables never applied to the API, and a fault in one
+  route could have changed the law. The old access lines were mixed with tracebacks in a file that never ended.
+- **A dump carries no grants.** Found while writing this: a database restored from `./nz export` would have refused the
+  API every table, and on a machine without the role the restore itself would have stopped at the first policy. The
+  grants are now a file run again after every restore. Proved on a scratch copy of the schema: no rights before, the live
+  database's rights after.
+- **Plain `./nz api start` no longer loads the laptop's search models** (D-338 had been broken by the default).
+- Where: migration 0163, infra/postgres/api-role.sql, infra/scripts/{api-role,restore,restore-physical}.sh, nz,
+  nizam/api/request_log.py, docs/API-LOGS.md; tests/test_server_faults_d427.py.
+
+### D-427 · 2026-12-28 · Four server faults fixed; saved questions are deleted after 30 days; a law is never shown in force before it was made
+Area: owner ruling, serving, client (docs/07, docs/11, INV-3, INV-5) · Status: standing
+- **Owner's rulings (28 Dec).** Delete saved questions after 30 days. No private mode. Keep search words in the request log.
+  Logins and usage limits: not yet.
+- **Models off is said in about 4 seconds, not 243.** Each kind of model is asked if it is there before any search starts;
+  the reply is remembered for 45 s when up and 4 s when down. Nothing is used in its place (D-364). A question the library
+  cannot answer anyway still gets its scope reply. Timed through a dead tunnel: search 4.1 s, answer 4.5 s, stream 3.6 s.
+- **Many readers at once wait instead of being refused.** 40 library requests at once had 10 refused. Now 40, 100 and 200 at
+  once are all served (median 0.7, 2.4 and 6.2 s on the laptop): up to 400 wait for one of 10 connections, 15 s each.
+- **A law is shown as it stood on the date asked.** The list said the 1973 Constitution was in force in 1950. A date before a
+  law was made now reads "Not yet made", before it commenced "Not yet in force", and a law since repealed reads "In force
+  then" at a date it was law. An end date is used only where the record of it can be trusted. *Left:* a law whose day of
+  commencement is not recorded reads in force from the start of its year (the Constitution, at June 1973).
+- **INV-3 now holds for 30 days.** An answer can be replayed until its record is deleted. The app says so before a question
+  is asked. Judgment summaries hold no reader's words and are kept.
+- **Three packages with published faults** were raised: pypdf 7.4.2, filelock 4.7.0, certifi 2026.11.20.
+- Where: nizam/inference/liveness.py, nizam/storage/{db,standing,retention,library_read,judgment_read}.py, migration 0163,
+  apps/mobile/lib/domain/law_status.dart, apps/mobile/lib/presentation/chat.dart, docs/API-LOGS.md, docs/11 §5;
+  tests/test_server_faults_d427.py, apps/mobile/test/law_status_test.dart, tools/e2e/load_library.py.
+
 ### D-426 · 2026-12-27 · Correction to D-424: the writer's prompt cache was reused, by the short requests; it stays off to save memory
 Area: hosting (D-390, D-424) · Status: standing
 - **Correction.** D-424 says the 8 GB prompt cache "was filled and not reused". That holds only for the answer's own long
@@ -14121,3 +14649,12 @@ These were found and deliberately left open. Each will become an entry when it i
   later paragraph numbers. 6 are outside the Supreme Court (FSC 2, LHC 1, SHC 3) and 5 are in it. Their summaries
   are refused (`PARAGRAPH_TOO_LONG`), never cut, and their paragraph citations are coarse. To decide: re-parse them in
   L1 (a parser rule for the missed numbering, proved per judgment), or record a reviewed split.
+- **An oversized judgment stops the judge (found with D-452).** The situation judge reads a judgment's first three paragraphs with no limit
+  on length. 137 released judgments hold over 40,000 characters there and 6 over 100,000 (the longest 138,121); D-295's
+  unsplit paragraphs are among the likely causes, not checked. The matched paragraph has no limit either. The writer's four slots share 65,536 tokens: one input of 196,273 characters filled them, and the server refused it and the
+  three read beside it, in both runs. Live, that failure reads as "the models are down". To decide: cut what the judge reads at a length above
+  every measured input that was answered (75,485 characters; recommended; other judgments' inputs and remembered labels stay as they are), or re-parse them in L1.
+- **A cut-off statement about the law (D-453).** Today it refuses the whole reply, as docs/05 §T0 has it. Two live
+  replies on 31 Dec ("bail before arrest") were lost to one `conflict` claim cut at 400 characters. To decide: withhold
+  such a claim and tell the reader, except where it is the short answer or states a condition or conflict the kept
+  claims rest on; or ask the writer for that one claim again, shorter; or keep refusing.

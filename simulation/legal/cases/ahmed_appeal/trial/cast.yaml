@@ -1,0 +1,42 @@
+# The trial's cast, its lengths and what changes from one hearing to the next (D-429).
+#
+# Fictional, and never contradicting agreed_record.md. A hearing draws one value for each variable from its session id, so
+# no two hearings need be the same and any hearing can be replayed. `brief` is what the player's case file says when that
+# value is drawn: counsel always knows the record before court sits; nobody is ambushed by the file.
+#
+# The order of a Sessions trial is the Code's: State evidence (s.265-F), the accused examined (s.342), the defence asked
+# whether it leads evidence (s.265-F(4)), the summing up in the order s.265-G sets, judgment (s.265-H).
+case_id: ahmed_appeal
+version: 1.0.0
+witnesses:
+  - {id: witness_01, file: witness_pw1.yaml, name: Sana Tariq, called_as: PW-1, side: prosecution, who: "a neighbour", voice: female}
+  - {id: witness_02, file: trial/witness_pw2.yaml, name: Kamran Hussain, called_as: PW-2, side: prosecution, who: "the complainant, brother of the deceased", voice: male}
+  - {id: witness_03, file: trial/witness_pw3.yaml, name: Dr. Farhan Siddiqui, called_as: PW-3, side: prosecution, who: "the medical officer who held the post-mortem", voice: male}
+  - {id: witness_04, file: trial/witness_pw4.yaml, name: Inspector Tahir Mehmood, called_as: PW-4, side: prosecution, who: "the investigating officer", voice: male}
+  - {id: witness_05, file: trial/witness_dw1.yaml, name: Imran Sadiq, called_as: DW-1, side: defence, who: "a pharmacist near the accused's home", voice: male}
+lengths:
+  short: {witnesses: [witness_01], defence_witness: false, about: "One witness. About ten minutes."}
+  medium: {witnesses: [witness_01, witness_04], defence_witness: true, about: "The neighbour and the investigating officer. About twenty-five minutes."}
+  long: {witnesses: [witness_01, witness_02, witness_03, witness_04], defence_witness: true, about: "The whole trial: four State witnesses, and your own if you call him. About an hour."}
+variables:
+  fir:
+    prompt_unnamed: "The FIR was lodged at 9:50 p.m. that night against an unknown person. The complainant named the accused two days later, in a supplementary statement."
+    delayed_named: "The FIR was lodged at 11:40 the next morning, some fifteen hours after the occurrence, and names the accused."
+  recovery:
+    open_room: "The recovery memo says the knife lay behind some paint tins in the storeroom. The storeroom has no lock."
+    pointation: "The recovery memo says the accused, in custody, led the police to the knife. Its only witnesses are two constables."
+  cctv:
+    copied: "The CCTV was copied onto a USB drive from a shop's recorder. No forensic report on it is on the file."
+    examined: "The CCTV recorder was sent to the forensic laboratory, which found no sign of editing. The number plate still cannot be read."
+  prosecutor:
+    junior: "State counsel is new to Sessions work."
+    senior: "State counsel has twenty years of murder trials behind him."
+  bench:
+    patient: "The Judge is known to let counsel develop a point."
+    strict: "The Judge is known to have little patience for repetition or idle objections."
+  composure:
+    steady: "Sana Tariq is calm in the box."
+    guarded: "Sana Tariq is guarded, and answers a question that hurts the State only when pressed."
+  alibi:
+    receipt: "Imran Sadiq, a pharmacist near the accused's home, says the accused was at his shop at about 8:20 p.m. He has the till receipt, which bears no name."
+    memory: "Imran Sadiq, a pharmacist near the accused's home, says the accused was at his shop at about 8:20 p.m. He has no receipt, and never told the police."

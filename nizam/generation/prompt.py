@@ -443,7 +443,8 @@ class PromptArtifact:
 # facts were 8,000-35,000 characters of a 52,000-106,000 character prompt: noise that costs latency and attention.
 MODEL_FACTS = ("kind", "year", "jurisdiction", "status", "currency", "enacted_on", "commenced_on", "text_known_from",
                "court", "decided_on", "decided_no_later_than", "authority_for_this_forum", "names_withheld",
-               "reads_provisions_in_this_packet", "decided_on_an_earlier_text")   # the last: judgments only (D-285)
+               "reads_provisions_in_this_packet", "decided_on_an_earlier_text",   # these two: judgments only (D-285)
+               "courts_call_it")                    # only where the question used the courts' name for it (D-445)
 
 
 def model_facts(facts: tuple) -> str:

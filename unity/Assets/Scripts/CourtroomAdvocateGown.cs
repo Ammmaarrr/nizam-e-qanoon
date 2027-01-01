@@ -10,7 +10,10 @@ namespace NizamEQanoon.Unity
         private const int Rings = 14, Segments = 28;
         private const float OpenFrontDegrees = 100f; // the gown hangs open over the coat
 
-        public static void Dress(Transform character)
+        public static void Dress(Transform character) => Dress(character, new Color(.035f, .035f, .04f), "Advocate Gown");
+
+        /// <summary>The same drape in another cloth: a doctor's white coat for the medical witness (D-429).</summary>
+        public static void Dress(Transform character, Color colour, string name)
         {
             var animator = character.GetComponentInChildren<Animator>();
             if (animator == null || !animator.isHuman) return;
@@ -52,7 +55,7 @@ namespace NizamEQanoon.Unity
             var mesh = new Mesh { name = "Advocate gown", vertices = vertices, uv = uv, triangles = triangles };
             mesh.RecalculateNormals(); mesh.RecalculateBounds();
 
-            var gown = new GameObject("Advocate Gown", typeof(MeshFilter), typeof(MeshRenderer));
+            var gown = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
             gown.transform.SetParent(chest, false); gown.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
             gown.transform.localScale = new Vector3(1f / chest.lossyScale.x, 1f / chest.lossyScale.y, 1f / chest.lossyScale.z);
             // Mesh was built in world space; re-express it in the chest's space so it rides the chest bone.
@@ -61,7 +64,7 @@ namespace NizamEQanoon.Unity
             mesh.vertices = local; mesh.RecalculateNormals(); mesh.RecalculateBounds();
             gown.GetComponent<MeshFilter>().sharedMesh = mesh;
             var shader = Shader.Find("Courtroom/DoubleSidedStandard") ?? Shader.Find("Standard");
-            var cloth = new Material(shader) { name = "Advocate gown cloth", color = new Color(.035f, .035f, .04f) };
+            var cloth = new Material(shader) { name = "Advocate gown cloth", color = colour };
             cloth.SetFloat("_Glossiness", .22f);
             var renderer = gown.GetComponent<MeshRenderer>(); renderer.sharedMaterial = cloth;
         }

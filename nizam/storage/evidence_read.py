@@ -320,6 +320,27 @@ class EvidenceSession:
                          (list(set(instrument_ids)), applies, procedure, applies, procedure))
         return self.cur.fetchall()
 
+    def division_units(self, instrument_ids, pattern: str) -> list[tuple]:
+        """[(instrument, unit, {kind: path of the Part or Chapter it stands in})]: the sections and articles whose words
+        say what their own Part or Chapter applies to (D-447), printed order. Whether a unit is law at as_of is the
+        caller's to ask (units)."""
+        if not instrument_ids:
+            return []
+        self.cur.execute("""
+            SELECT DISTINCT p.instrument_id::text, u.id::text, u.ordinal, d.kind::text, d.path::text, nlevel(d.path)
+              FROM provision p
+              JOIN provision_version v ON v.provision_id = p.id
+              JOIN provision u ON u.instrument_id = p.instrument_id AND u.is_active AND u.path @> p.path
+                              AND u.kind::text IN ('section', 'article')
+              JOIN provision d ON d.instrument_id = p.instrument_id AND d.is_active AND d.path @> u.path
+                              AND d.kind::text IN ('part', 'chapter')
+             WHERE p.instrument_id = ANY(%s::uuid[]) AND p.is_active AND v.text_en ~* %s
+             ORDER BY 1, 3, 2, 6""", (list(set(instrument_ids)), pattern))
+        out: dict[tuple, dict] = {}
+        for iid, uid, _o, kind, path, _n in self.cur.fetchall():
+            out.setdefault((iid, uid), {})[kind] = path          # the innermost of its kind
+        return [(iid, uid, at) for (iid, uid), at in out.items()]
+
     def definitions_of(self, instrument_ids) -> list[dict]:
         """the definitions of these laws (provision_definition), each with its scope's path"""
         if not instrument_ids:

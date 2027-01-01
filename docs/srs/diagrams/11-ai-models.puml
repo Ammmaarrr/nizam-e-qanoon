@@ -23,7 +23,10 @@ component "Abstention\n(says what is missing)" as ABS
 
 component "**Corpus building** (once per law)\ntext layer: PyMuPDF\nscans: Tesseract 5, Surya-2,\nQwen3-VL-8B, GPT / Claude\nvectors: Qwen3-Embedding-8B" as BUILD #F3EFE6
 
+component "**Speech recogniser**\nwhisper-large-v3-turbo, 8-bit\n(spoken question to text)" as SR #D7E8E1
+
 BUILD -right-> DB : law text\nand vectors
+SR -down-> Q : words, checked\nby the reader
 Q -right-> ENC
 ENC --> DB : question vector\n+ keywords
 DB --> RR : top 50 passages
@@ -37,6 +40,7 @@ legend right
   |<back:#D7E8E1>      </back>| model on the GPU host |
   |<back:#FFFFFF>      </back>| rules on the API server |
   |<back:#F3EFE6>      </back>| offline, before serving |
-  The courtroom (Nomosphere) uses the same Qwen4.
+  The courtroom (Nomosphere) uses the same Qwen4
+  and the same speech recogniser.
 endlegend
 @enduml

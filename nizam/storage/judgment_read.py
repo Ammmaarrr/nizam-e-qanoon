@@ -21,7 +21,7 @@ from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
 from nizam.storage import privacy as PV
-from nizam.storage.db import dsn
+from nizam.storage.db import dsn, pool_limits
 from nizam.storage.library_read import render_citation
 
 
@@ -65,7 +65,7 @@ _COURTS: dict = {}          # courts() per release fingerprint (D-184)
 
 class JudgmentRead:
     def __init__(self, pool: ConnectionPool | None = None):
-        self.pool = pool or ConnectionPool(dsn(), min_size=0, max_size=3, max_waiting=12, timeout=3, open=False,
+        self.pool = pool or ConnectionPool(dsn(), **pool_limits(), open=False,
                                            kwargs={"row_factory": dict_row})
 
     def open(self):

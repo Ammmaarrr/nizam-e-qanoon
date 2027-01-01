@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace NizamEQanoon.Unity
@@ -14,6 +16,9 @@ namespace NizamEQanoon.Unity
         private CourtroomChoreographyController choreography;
 
         public event Action<CourtroomEvent> Dispatched;
+        public event Action<string> PlayerSeated;
+        /// <summary>The hearing says whose part the player takes (D-429).</summary>
+        public void SeatPlayer(string characterId) => PlayerSeated?.Invoke(characterId);
 
         public void Initialize(CourtroomSimulation value, CourtroomAnimationController animations, CourtroomCameraController camera, CourtroomPresentation presentation)
         {
@@ -43,6 +48,47 @@ namespace NizamEQanoon.Unity
             animationController.Move(CourtroomCharacterIds.Accused, examined ? CourtroomPositionId.AccusedStanding : CourtroomPositionId.AccusedSeat,
                 examined ? CourtroomAnimationAction.Stand : CourtroomAnimationAction.Sit);
         }
+        // ---- the witnesses, each in turn (D-429) -------------------------------------------------------------------
+        private readonly Dictionary<string, CourtroomCharacterController> witnesses = new Dictionary<string, CourtroomCharacterController>();
+        private string inBox = CourtroomCharacterIds.Witness;
+        public void SetWitnesses(IEnumerable<CourtroomCharacterController> values) { foreach (var value in values) if (value != null && CourtroomCharacterIds.IsWitness(value.CharacterId)) witnesses[value.CharacterId] = value; }
+        public bool WitnessWalking => witnesses.TryGetValue(inBox ?? string.Empty, out var walking) && walking.IsMoving;
+
+        private void CallWitness(string id)
+        {
+            foreach (var pair in witnesses) if (pair.Key != id && pair.Value.gameObject.activeSelf) Leave(pair.Value); // witnesses not under examination wait outside the court
+            inBox = id;
+            if (!witnesses.TryGetValue(id, out var called)) { animationController.Move(id, CourtroomPositionId.WitnessStand, CourtroomAnimationAction.Stand); return; }
+            if (!called.gameObject.activeSelf) { called.gameObject.SetActive(true); called.SetNavigationEnabled(true); called.PlaceAt(new Vector3(1.15f, 0f, -3.9f)); }
+            called.MoveTo(CourtroomPositionId.WitnessStand, CourtroomAnimationAction.Stand);
+            cameraController.SetWitness(called.transform);
+        }
+        private void ReturnWitness(string id)
+        {
+            if (id == CourtroomCharacterIds.Witness || !witnesses.TryGetValue(id, out var done)) { animationController.Move(id, CourtroomPositionId.WitnessSeat, CourtroomAnimationAction.Sit); return; }
+            Leave(done);
+        }
+        private void Leave(CourtroomCharacterController who) { if (isActiveAndEnabled) StartCoroutine(WalkOut(who)); else who.gameObject.SetActive(false); }
+        private IEnumerator WalkOut(CourtroomCharacterController who)
+        {
+            who.MoveToWorld(new Vector3(.9f, 0f, -6.4f));
+            yield return null;
+            for (var waited = 0f; waited < 12f && who.IsMoving; waited += Time.deltaTime) yield return null;
+            if (who.CharacterId != inBox || Stage == "complete") who.gameObject.SetActive(false);
+        }
+        /// <summary>A hearing resumed: the witness under examination in the box, the first witness seated if not yet called, the rest outside.</summary>
+        public void SettleWitnesses(TrialState state)
+        {
+            var examined = state.witness_state == "under_examination" ? string.IsNullOrEmpty(state.witness_id) ? CourtroomCharacterIds.Witness : state.witness_id : null;
+            foreach (var pair in witnesses)
+            {
+                var waitsInCourt = pair.Key == CourtroomCharacterIds.Witness && (examined == null || examined == pair.Key);
+                pair.Value.gameObject.SetActive(pair.Key == examined || waitsInCourt);
+                if (pair.Key == examined) { pair.Value.SettleAtPosition(CourtroomPositionId.WitnessStand); cameraController.SetWitness(pair.Value.transform); inBox = examined; }
+                else if (waitsInCourt) pair.Value.SettleAtPosition(CourtroomPositionId.WitnessSeat);
+            }
+        }
+
         private CourtroomPositionId AdvocatePlace(string speakerId)
         {
             if (Closing) return CourtroomPositionId.Rostrum;
@@ -65,13 +111,18 @@ namespace NizamEQanoon.Unity
 
         public void BeginAdvocateTurn()
         {
+            var player = CourtroomCharacterIds.Player; // counsel for either side (D-429)
+            if (player == CourtroomCharacterIds.Judge) { cameraController.SnapFocus(CourtroomCameraTarget.WideCourtroom); dialogue.RefreshCameraLabel(); return; }
             playerMovement?.SetLocked(true);
-            if (Closing) animationController.Move(CourtroomCharacterIds.Prosecution, CourtroomPositionId.ProsecutorStanding, CourtroomAnimationAction.Listen);
-            animationController.Move(CourtroomCharacterIds.Defence, AdvocatePlace(CourtroomCharacterIds.Defence), CourtroomAnimationAction.Speak);
-            ClearTheLine(CourtroomCharacterIds.Defence);
-            cameraController.SnapFocus(CourtroomCameraTarget.Defence);
+            if (Closing) animationController.Move(Opponent(player), OwnPlace(Opponent(player)), CourtroomAnimationAction.Listen);
+            animationController.MoveIfElsewhere(player, AdvocatePlace(player), CourtroomAnimationAction.Speak);
+            ClearTheLine(player);
+            cameraController.SnapFocus(player == CourtroomCharacterIds.Prosecution ? CourtroomCameraTarget.Prosecution : CourtroomCameraTarget.Defence);
             dialogue.RefreshCameraLabel();
         }
+
+        private static string WitnessOf(CourtroomEvent item) => item.metadata != null && item.metadata.TryGetValue("witness_id", out var id) ? id
+            : CourtroomCharacterIds.IsWitness(item.speakerId) ? item.speakerId : CourtroomCharacterIds.Witness;
 
         public void Dispatch(CourtroomEvent courtroomEvent)
         {
@@ -79,9 +130,9 @@ namespace NizamEQanoon.Unity
             CourtroomRuntimeMonitor.RecordCourtroomEvent(courtroomEvent);
             StageAccused(courtroomEvent);
             if (courtroomEvent.type == CourtroomEventType.WitnessCalled)
-                animationController.Move(CourtroomCharacterIds.Witness, CourtroomPositionId.WitnessStand, CourtroomAnimationAction.Stand);
+                CallWitness(WitnessOf(courtroomEvent));
             else if (courtroomEvent.type == CourtroomEventType.WitnessReturned)
-                animationController.Move(CourtroomCharacterIds.Witness, CourtroomPositionId.WitnessSeat, CourtroomAnimationAction.Sit);
+                ReturnWitness(WitnessOf(courtroomEvent));
             else if (courtroomEvent.type == CourtroomEventType.Objection)
                 animationController.Move(courtroomEvent.speakerId, OwnPlace(courtroomEvent.speakerId), CourtroomAnimationAction.Gesture); // on their feet where they stand
             else if (courtroomEvent.type == CourtroomEventType.LawyerSpeak || courtroomEvent.type == CourtroomEventType.StudentSpeak)

@@ -213,7 +213,7 @@ class ScopeBand extends ConsumerWidget {
         PopupMenuButton<ReadingMode>(
           tooltip: 'Reading mode',
           initialValue: ref.watch(readingModeProvider),
-          onSelected: (m) => ref.read(readingModeProvider.notifier).state = m,
+          onSelected: (m) => ref.read(readingModeProvider.notifier).choose(m),
           itemBuilder: (context) => [
             for (final m in ReadingMode.values)
               PopupMenuItem(
