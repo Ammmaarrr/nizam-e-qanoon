@@ -25,15 +25,16 @@ namespace NizamEQanoon.Unity
             if (!Application.isEditor) { QualitySettings.vSyncCount = 0; Application.targetFrameRate = Application.isFocused ? FocusedFrameRate : BackgroundFrameRate; }
             var camera = Camera.main ?? new GameObject("Main Camera", typeof(Camera)).GetComponent<Camera>(); camera.tag = "MainCamera"; camera.fieldOfView = 38.89f; camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(.04f, .055f, .075f); camera.transform.position = new Vector3(0, 2.85f, -5.2f); camera.transform.LookAt(new Vector3(0, 2.35f, 3.5f));
             camera.allowHDR = true; camera.renderingPath = RenderingPath.DeferredShading; QualitySettings.shadows = ShadowQuality.All; QualitySettings.shadowResolution = ShadowResolution.High; QualitySettings.shadowDistance = 35f; QualitySettings.shadowCascades = 2; // 0 is not a valid cascade count and silently disables all directional shadows.
+            CourtroomRenderProbe.ApplyToCamera(camera); // no effect unless the diagnostic file exists on the device
             var listener = FindFirstObjectByType<AudioListener>() ?? camera.gameObject.AddComponent<AudioListener>(); listener.enabled = true;
             // A stopped/restarted Editor session can retain a paused or zeroed listener even when Game-view audio is unmuted.
             AudioListener.pause = false; AudioListener.volume = 1f;
             ConfigureLighting();
             if (camera.GetComponent<CourtroomSceneFinish>() == null) camera.gameObject.AddComponent<CourtroomSceneFinish>();
             var positions = gameObject.AddComponent<CourtroomPositions>();
-            // Feet on the platform behind the bench (1.71 m); the chair cushion is centred ~6.1 m deep. The earlier
+            // Feet on the platform behind the bench (CourtroomLayout.JudgePlatformY); the chair cushion is centred ~6 m deep. The earlier
             // 1.34 m anchor suited the old judge model, whose seated pose was sculpted into the mesh.
-            positions.Create(CourtroomPositionId.JudgeSeat, new Vector3(0, 1.71f, 6.05f));
+            positions.Create(CourtroomPositionId.JudgeSeat, new Vector3(0, CourtroomLayout.JudgePlatformY, 6.05f + CourtroomLayout.ChairShiftBack));
             positions.Create(CourtroomPositionId.DefenceSeat, new Vector3(-2.55f, 0f, -1.45f));
             positions.Create(CourtroomPositionId.ProsecutorSeat, new Vector3(2.55f, 0f, -1.45f));
             positions.Create(CourtroomPositionId.WitnessSeat, new Vector3(5.90f, .84f, 1.50f));
@@ -63,6 +64,7 @@ namespace NizamEQanoon.Unity
             CreateEnvironment();
             // Set dressing is added before the NavMesh bake so the rostrum is carved as an obstacle.
             CourtroomSetDressing.Apply();
+            CourtroomRenderProbe.ApplyToScene(); // no effect unless the diagnostic file exists on the device
             var deskSurface = GameObject.Find("Approved_CounselDesk_Left_LOD0");
             var evidencePosition = new Vector3(-2.05f, 1.05f, -.35f);
             if (deskSurface != null)
@@ -74,7 +76,7 @@ namespace NizamEQanoon.Unity
                 if (collider.Raycast(new Ray(new Vector3(-2.05f, 3f, -.35f), Vector3.down), out var hit, 3f)) evidencePosition = hit.point + Vector3.up * .015f;
             }
             positions.Get(CourtroomPositionId.EvidencePresentation).position = evidencePosition;
-            CreatePakistanFlag(new Vector3(1.17f, 1.71f, 6.30f)); // on the dais beside the presiding judge, draping over the side bay
+            CreatePakistanFlag(new Vector3(2.15f, CourtroomLayout.JudgePlatformY, 6.15f)); // on the platform to the right of the right-hand chair (free from x 1.83), cloth streaming away from the judge
             var navigation = gameObject.AddComponent<CourtroomNavigation>(); navigation.Build(); positions.ValidateWalkable();
             var choreography = gameObject.AddComponent<CourtroomChoreographyController>();
             CreateAudience(choreography);
@@ -516,7 +518,9 @@ namespace NizamEQanoon.Unity
             CreateShadowSpot("Witness Spot", new Vector3(1.6f, 9.2f, -2.4f), new Vector3(3.8f, 1.2f, 1.5f), 36f, 1.0f);
             // Separation lights: a cool-neutral rim from behind each principal lifts dark hair, gowns and coats off the
             // brown woodwork without brightening the room. Narrow and shadowless.
-            CreateRimLight("Judge Rim", new Vector3(0f, 4.5f, 6.35f), new Vector3(0f, 2.55f, 5.85f), 34f, 1.1f);
+            CreateRimLight("Judge Rim", new Vector3(0f, 4.5f, 6.35f), new Vector3(0f, 2.55f - CourtroomLayout.JudgeDrop, 5.85f + CourtroomLayout.ChairShiftBack), 34f, 1.1f);
+            // One soft, shadowless light on the presiding judge's face so it stays readable from every head angle and camera.
+            CreateFaceLight("Judge Face Fill", new Vector3(0f, 3.5f, 2.9f), new Vector3(0f, 2.7f - CourtroomLayout.JudgeDrop, 6.05f + CourtroomLayout.ChairShiftBack), 46f, CourtroomRenderProbe.TryNumber("facelight", out var faceIntensity) ? faceIntensity : 1.2f);
             CreateRimLight("Witness Rim", new Vector3(5.4f, 3.3f, 2.6f), new Vector3(3.7f, 1.95f, 1.5f), 28f, 1.0f);
             CreateRimLight("Defence Rim", new Vector3(-2.2f, 3.6f, 3.4f), new Vector3(-2.55f, 1.55f, .65f), 26f, .8f);
             CreateRimLight("Prosecution Rim", new Vector3(2.2f, 3.6f, 3.4f), new Vector3(2.55f, 1.55f, .65f), 26f, .8f);
@@ -535,6 +539,14 @@ namespace NizamEQanoon.Unity
             light.transform.SetPositionAndRotation(position, Quaternion.LookRotation(target - position));
             light.spotAngle = angle; light.innerSpotAngle = angle * .5f; light.range = Vector3.Distance(position, target) + 1.5f;
             light.intensity = intensity; light.color = new Color(.92f, .95f, 1f); light.shadows = LightShadows.None;
+        }
+
+        private static void CreateFaceLight(string name, Vector3 position, Vector3 target, float angle, float intensity)
+        {
+            var light = new GameObject(name, typeof(Light)).GetComponent<Light>(); light.type = LightType.Spot;
+            light.transform.SetPositionAndRotation(position, Quaternion.LookRotation(target - position));
+            light.spotAngle = angle; light.innerSpotAngle = angle * .3f; light.range = Vector3.Distance(position, target) + 1.5f;
+            light.intensity = intensity; light.color = new Color(1f, .93f, .84f); light.shadows = LightShadows.None;
         }
 
         private static void CreateAccentLight(string name, Vector3 position, Color color, float range, float intensity)
@@ -633,16 +645,7 @@ namespace NizamEQanoon.Unity
         // Photo/layout and Cabinet Division construction references: QA/flags-20260924/README.md.
         private static void CreatePakistanFlag(Vector3 basePosition)
         {
-            var dais = GameObject.Find("Approved_JudgeDais_LOD0");
-            if (dais != null)
-            {
-                var surface = dais.GetComponent<MeshCollider>();
-                if (surface == null) surface = dais.AddComponent<MeshCollider>();
-                surface.sharedMesh = dais.GetComponent<MeshFilter>().sharedMesh;
-                Physics.SyncTransforms();
-                if (surface.Raycast(new Ray(new Vector3(basePosition.x, 3f, basePosition.z), Vector3.down), out var hit, 4f))
-                    basePosition.y = hit.point.y + .003f;
-            }
+            basePosition.y += .003f; // the platform is a flat box at a known height (CourtroomLayout), so no surface lookup
             var brass = new Material(Shader.Find("Standard")) { name = "Flag stand brass", color = new Color(.48f, .35f, .12f) };
             brass.SetFloat("_Metallic", .75f); brass.SetFloat("_Glossiness", .42f);
             var stand = GameObject.CreatePrimitive(PrimitiveType.Cylinder); stand.name = "Pakistan Flag Stand";

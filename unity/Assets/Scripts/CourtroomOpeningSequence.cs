@@ -16,8 +16,8 @@ namespace NizamEQanoon.Unity
         private const string CaseCaption = "CRIMINAL APPEAL No. 247/2026  ·  AHMED KHAN v. THE STATE";
 
         // Judge's entrance along the dais in front of the chairs (feet hidden by the bench front), then the seat.
-        private static readonly Vector3 JudgeEntry = new Vector3(-3.45f, 1.71f, 5.5f);
-        private static readonly Vector3 JudgeArrival = new Vector3(0f, 1.71f, 5.5f);
+        private static readonly Vector3 JudgeEntry = new Vector3(-3.45f, CourtroomLayout.JudgePlatformY, 5.5f);
+        private static readonly Vector3 JudgeArrival = new Vector3(0f, CourtroomLayout.JudgePlatformY, 5.5f);
         private static readonly Vector3 Offstage = new Vector3(-3.45f, -20f, 5.5f); // below the floor, out of every shot
         private static readonly Vector3 AccusedRisen = new Vector3(-3.28f, 0f, -1.88f); // as AccusedStanding: clear of the chair (D-414)
 
@@ -162,8 +162,19 @@ namespace NizamEQanoon.Unity
             if (cinematic && !skipRequested)
             {
                 presentation.SetOpeningCaption(null, null);
-                cameraController.HardLock(new Vector3(0f, 2.6f, .9f), new Vector3(0f, 2.25f, 5.95f));
-                yield return Hold(1.6f);
+                // End on the hearing view's own framing (head-based), so the portrait is never cut and the camera does not jump when the lock clears.
+                var benchPosition = CourtroomCameraController.JudgeBenchPosition;
+                var judgeAnimator = judge != null ? judge.GetComponentInChildren<Animator>() : null;
+                var judgeHead = judgeAnimator != null && judgeAnimator.isHuman ? judgeAnimator.GetBoneTransform(HumanBodyBones.Head) : null;
+                var holdBegan = Time.realtimeSinceStartup;
+                while (Time.realtimeSinceStartup - holdBegan < 1.6f && !skipRequested)
+                {
+                    var benchLook = judgeHead != null && Camera.main != null
+                        ? CourtroomCameraController.FaceFramingLook(benchPosition, judgeHead.position, Camera.main.fieldOfView, CourtroomCameraController.JudgeFaceHeightOffset)
+                        : CourtroomCameraController.JudgeBenchLook;
+                    cameraController.HardLock(benchPosition, benchLook);
+                    yield return null;
+                }
                 yield return Letterbox(1f, 0f, .5f);
             }
             if (cinematic) { cameraController.ClearHardLock(); presentation.SetCinematic(false); }
