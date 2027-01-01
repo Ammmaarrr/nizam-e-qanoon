@@ -2,6 +2,37 @@
 
 Newest at the top. Written only by the builder. See LOOP.md for what to include and what must never be committed.
 
+## 2027-01-01 - Phase 1, round 1 - run 3 (phone proof finished; ready for review)
+
+**State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`).
+
+**Owner's four requests**
+1. *Portrait bottom still visible behind the top bar.* Cause: the judge's J1 preset does not use `j1look` as its target; `PresetLookAt` re-aims at the judge's head minus a fixed
+   0.24 of half the frame height, so moving `j1look` changed nothing (I tried 2.55, 2.4 and 1.5: identical frames). New judge-only offset `FaceHeightOffset` = 0.46
+   (other speakers keep 0.24), probe key `j1offset`. Result on the phone: the portrait is fully out of frame, the judge sits clearly above the bench and below the top bar. Files: `after/final/cam-judge-J1-bench.jpg`, `04-court-convenes.jpg`.
+2. *After screenshots with the hearing running and the screen awake* (screen timeout set to 30 min), same views as `before`: `phase-1/after/final/` has front page, opening shot, court convenes,
+   Judge J1, Judge J2, Full Court Centre, Full Court Side. The "before" set came from the Bilal case and the appeal mode; the after set is the Ahmed Khan trial-practice mode because that is the current default, so the
+   text and cast differ slightly, not the camera views. Centre and Side were taken in the calm "Your turn" state (the tutorial panel covers their lower left); those two views are authored, not affected by this change.
+3. *Bench close-up to prove the dashes are gone:* `after/final/bench-closeup-no-dashes.jpg`, final build, no probe file except a camera position (`j1pos`, `j1offset`) to get close. The panels and raised side pillars have clean edges, no white dashes. It is dark
+   because the camera is close and low; I did not add light for it.
+4. *Judge clips re-recorded* in `phase-1/video/after/` (1280x576, 15 s, 4.4 to 4.5 MB): `01-court-convenes-walk-in.mp4`, `02-judge-takes-bench-and-sits.mp4`, `03-judge-seated-speaks-opening-j1.mp4`.
+   What they show: the judge walks behind the bench and sits; then, in the new J1 framing, he sits with his head bowed and the mouth still while the bench line plays, then the title card and the cut to counsel. Still wrong in them:
+   the mouth never moves (Phase 6), the seat pose sinks him low into the chair and the lap is hidden by the book rests, the first 2 s of clip 01 are the front page.
+   **Not re-recorded:** the old clips 02a, 03, 04 (judge idle / speaks after a submission / submit from Full Court Centre). In today's default flow a submission leads to a witness-examination turn, the judge never appears on the J1 camera, and my taps
+   on the keyboard and Case File were unreliable, so the clips did not show the judge. The "before" versions of these stay in `phase-1/video/`. The opening sequence is the only time the J1 camera is reliably on the judge.
+
+**Frame rate (second run, final build):** 361 frames in 20 s = 18.0 fps. Same as before Phase 1 (18.1 and 15.0) and the first after run (18.0). No change.
+
+**Tests on the final build:** EditMode 49/49, PlayMode 45/45. Restored the files Unity re-saves (Judge/animation assets, ProjectSettings, fonts) before committing.
+
+**Setup notes.** The phone was connected over wireless debugging through a laptop hotspot (USB and the shared Wi-Fi both failed). I set `ADB_MDNS_AUTO_CONNECT=0` so adb does not list the phone twice. Courtroom service ran in scripted mode.
+
+**Files changed this run:** `CourtroomCameraController.cs` (judge `FaceHeightOffset`, probe `j1offset`); docs and proof files only otherwise.
+
+**Not done or not checked:** the old 02a/03/04 submission clips (see 4); no witness or counsel-standing clip (same reasons as run 1); no desktop (Windows/Editor) screenshot, so I did not check that the judge's 0.46 offset also looks right in the desktop aspect ratio.
+
+**Privacy check:** pictures and clips show the app only. No tokens, addresses or personal data in the files or in this log.
+
 ## 2027-01-01 - Phase 1, round 1 - run 2 (code done; phone proof partly missing)
 
 **State:** `turn: builder`, `state: work`. Not handed over yet: see "Not done or not checked".
@@ -55,7 +86,7 @@ Note: these were not taken from `HardLock` but from the normal flow, so the came
 
 **Files changed:** `CourtroomRenderProbe.cs` (new), `CourtroomBootstrap.cs`, `CourtroomCameraController.cs`, `CourtroomOpeningSequence.cs`, `CourtroomSceneFinish.cs`, `CourtroomSetDressing.cs`, `RenderProbeTests.cs` (new).
 
-**Not done or not checked (phone went offline):**
+**Not done or not checked (phone went offline; resolved in run 3 above):**
 - A second "after" frame-rate run.
 - Final "after" screenshots of the build with the baked defaults in the same views as the "before" set (wide centre, side, J2, front page). The pictures in `phase-1/after/` come from the probe-tuned builds, which match the baked J1 camera; the bevel-free wood was last looked at on the phone in the probe tests, not again in the final build's wide views.
 - The mobile path was confirmed only through the `bevel=0` probe test, not yet by a capture of the final build's bench on the phone.
