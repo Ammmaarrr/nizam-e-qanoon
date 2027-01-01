@@ -10,8 +10,19 @@ namespace NizamEQanoon.Unity
 
         private void Awake() => animator = GetComponent<Animator>();
 
+        private float walkPace = -1f;
+
+        // Plays the entrance walk at the pace the judge is really being moved, so his feet do not slide.
+        public void SetWalkPace(float worldSpeed)
+        {
+            if (animator == null) return;
+            if (walkPace < 0f) walkPace = CourtroomWalkPace.Measure(animator, "Walk", name);
+            if (walkPace > 0f && worldSpeed > .05f) animator.speed = Mathf.Clamp(worldSpeed / walkPace, .5f, 1.6f);
+        }
+
         public void Play(CourtroomAnimationAction action)
         {
+            if (animator != null) animator.speed = 1f;
             LastClipName = action == CourtroomAnimationAction.Speak ? "Judge_Speak"
                 : action == CourtroomAnimationAction.Listen ? "Judge_Listen"
                 : action == CourtroomAnimationAction.Stand ? "Judge_Stand"

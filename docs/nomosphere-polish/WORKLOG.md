@@ -2,6 +2,18 @@
 
 Newest at the top. Written only by the builder. See LOOP.md for what to include and what must never be committed.
 
+## 2027-01-02 - Phase 2b, round 2 - code done, phone proof still to record (NOT ready for review)
+
+**State:** still `turn: builder`. Code for all four review items is pushed; the clips and frame count need the phone, which is not connected.
+
+- *Head look direction:* `CourtroomHeadLook` now takes the body's facing from the hips (left and right upper-leg bones), not the root transform, and aims the face at the wanted direction itself, so the judge's 180 degree model turn and a bowed head no longer send it the wrong way. 5 new EditMode tests (`CourtroomHeadLookTests`): root facing away from the face; target on his left, on his right, lower, and the limits.
+- *Foot sliding:* the walk clips carry no root motion (root speed 0.00 m/s), so `CourtroomWalkPace` measures the pace from the stance foot's travel. Logged: court officer 0.84, defence counsel 0.83, prosecution counsel 0.82, witness 0.73, accused 0.59, judge 0.81 m/s (clip length 2.33 s). Agents move at 1.5 m/s, so the animator speed cap went from 1.4 to 2.2. The judge's entrance (3.45 m in 4.2 s, 0.82 m/s) now plays the walk at that pace through `JudgeAnimationBinding.SetWalkPace`.
+- *Opening camera:* opening lines now cut to the speaker (`SnapFocus`) like the hearing, instead of gliding through the bench.
+
+**Tests:** EditMode 77/77. PlayMode 48/49; the one failure is `LocalTtsContractDownloadsAndDecodesAnAudioClip` (request timeout: the scripted service has no voice model), not related to this change; to be rerun with a voice-capable backend.
+
+**Not done or not checked:** the judge-speaking clip (defence) and the one with the prosecution or witness; the counsel-submitting and witness-called clips before and after; a close walking clip of counsel; the 20-second frame count. All need the phone. The APK is built (unity/Builds, not committed). The 4-minute Kaggle-then-scripted step has not been run for this round yet.
+
 ## 2027-01-02 - Phase 2b, round 1 - character movement (ready for review)
 
 **State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`).

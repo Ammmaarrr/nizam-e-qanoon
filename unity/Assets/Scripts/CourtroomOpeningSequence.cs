@@ -142,6 +142,7 @@ namespace NizamEQanoon.Unity
                     judge.transform.SetPositionAndRotation(JudgeEntry, Quaternion.LookRotation(JudgeEntry - JudgeArrival)); // model is authored facing -z
                     judge.Play(CourtroomAnimationAction.Walk);
                     const float walkSeconds = 4.2f; var began = Time.realtimeSinceStartup;
+                    judge.GetComponent<JudgeAnimationBinding>()?.SetWalkPace(Vector3.Distance(JudgeEntry, JudgeArrival) / walkSeconds); // feet keep pace with the body
                     while (Time.realtimeSinceStartup - began < walkSeconds && !skipRequested)
                     {
                         var t = (Time.realtimeSinceStartup - began) / walkSeconds;
@@ -217,6 +218,7 @@ namespace NizamEQanoon.Unity
         {
             if (first) preparingShown = false;
             dispatcher.Dispatch(line);
+            if (cameraController != null) cameraController.SnapFocus(line.camera); // cut to the speaker like the hearing does; a glide here sweeps through the bench
             yield return new WaitForSeconds(first ? 1.8f : .6f);
             var waitStarted = Time.realtimeSinceStartup; var deadline = waitStarted + 40f;
             while (voice != null && voice.IsNpcSpeaking && Time.realtimeSinceStartup < deadline)

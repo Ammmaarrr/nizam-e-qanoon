@@ -27,8 +27,7 @@ namespace NizamEQanoon.Unity
             if (walkClipSpeed >= 0f) return walkClipSpeed;
             walkClipSpeed = 0f;
             if (animator == null || animator.runtimeAnimatorController == null) return walkClipSpeed;
-            foreach (var clip in animator.runtimeAnimatorController.animationClips)
-                if (clip != null && clip.name.IndexOf("Walk", System.StringComparison.OrdinalIgnoreCase) >= 0 && clip.averageSpeed.magnitude > .1f) { walkClipSpeed = clip.averageSpeed.magnitude; break; }
+            walkClipSpeed = CourtroomWalkPace.Measure(animator, "Walk", name);
             return walkClipSpeed;
         }
 
@@ -37,7 +36,7 @@ namespace NizamEQanoon.Unity
         {
             SetLocomotion(normalizedSpeed);
             var clipSpeed = WalkClipSpeed();
-            if (animator != null && clipSpeed > 0f && worldSpeed > .05f) animator.speed = Mathf.Clamp(worldSpeed / clipSpeed, .6f, 1.4f);
+            if (animator != null && clipSpeed > 0f && worldSpeed > .05f) animator.speed = Mathf.Clamp(worldSpeed / clipSpeed, .6f, 2.2f);
         }
 
         public void SetLocomotion(float normalizedSpeed)
