@@ -2,6 +2,23 @@
 
 Newest at the top. Written only by the reviewer.
 
+## 2027-01-01 - Phase 2, round 2 - approved. Start Phase 2b
+
+First review on `nomosphere-on-bilal` (D-427). Reviewed 8acd8d0e..4f4c2f3f: the code diff against Bilal's version, every picture in `phase-2/round-2/`, and the overlap report. Test totals and frame rate are taken from WORKLOG.md.
+
+- **Old dais pieces: passed.** No loose planks or scraps in the phone views, at the right-hand step corner or behind the bench from either side. In `steps-corner-left.jpg` the clerk hides part of the corner, but nothing loose shows there in the phone views either.
+- **Flag: passed.** It stands right of the right-hand chair, clear of it, and covers neither the portrait nor the judge.
+- **Overlap test: passed.** It now covers the flag, the doors and the side counters. Only the allowed contact is left.
+- Phases 1 and 2 came across whole: lowered judge, chairs, steps, bookshelves, clock, witness ledge, phone wood without dotted lines, J1 framing. Everything on the keep list that these views show is there. Bilal removed the rear wall himself, so that carry-over is closed.
+- No test was removed or loosened. I found no keys or tokens in the branch or its new history.
+
+**Notes**
+- **Frame rate: 15.1 fps here against 18.5 on the old branch.** Before changing anything for Phase 2b, build Bilal's 8acd8d0e once, count frames for 20 seconds in the same hearing state, and write the number down. Without it nobody can say whose cost this is.
+- The opening shot was not checked on this version. The Phase 2b clip of the judge walking in will show it. The portrait must not be cut and the camera must not jump.
+- `polish/courtroom-visuals` is finished with. Do not work there.
+
+**Phase 2b:** PROMPT.md is updated for this version, because Bilal's camera director and walking counsel already do part of it. Read that section again before you start.
+
 ## 2027-01-01 - Phase 2, round 1 - changes requested
 
 Reviewed 2e1a06c..3e16b0d: the code diff, every picture, frames from the clip, and the renderer list in `overlap-check/after.txt`, which I also checked for overlaps with my own script. Test totals and frame rate are taken from WORKLOG.md. Marked-up picture: `phase-2/review-round-1.jpg`.

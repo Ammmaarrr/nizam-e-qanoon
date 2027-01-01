@@ -14128,3 +14128,11 @@ Area: process / Unity client · Status: accepted by the owner
 - Phases 1 and 2 of the courtroom polish (the earlier branch `polish/courtroom-visuals`, its decisions D-280 to D-282 there) were re-applied on top of `bilal/main` as one commit. One conflict: Bilal removed the rear wall, so that code is gone; his version is kept.
 - Phase 1: no bevels on phone wood plus narrow-face shading, the judge's face light, the J1 camera and the matching opening shot. Phase 2: the judges' platform lowered from 1.71 to 1.33 (`CourtroomLayout.cs`), chairs, steps, bookshelves, clock, witness ledge and book rest resized; the authored dais is no longer drawn (its collider stays); the flag stands right of the right-hand chair; `FurnitureOverlapTests` fails on overlaps over 1 cm.
 - Tests on the merged code: EditMode 72/72, PlayMode 49/49.
+
+### D-428 · 2027-01-01 · The courtroom polish's character movement phase (2b) works inside Bilal's camera director
+Area: process / Unity client · Status: accepted by the owner (the phase); scope set in review
+- The owner asked for a character movement phase on 1 January. It was added on the earlier branch `polish/courtroom-visuals`
+  (D-281 there) and comes over with D-427, after furniture (Phase 2) and before daylight (Phase 3).
+- D-410 and D-414 already give a camera director and counsel who walk, so 2b keeps those and changes only the bodies: blended
+  clips, the judge looking at the person he speaks to, no sliding feet, idle movement. No new animation files without the
+  owner. Recorded in `docs/nomosphere-polish/PROMPT.md`.
