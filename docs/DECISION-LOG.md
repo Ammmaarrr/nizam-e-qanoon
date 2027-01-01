@@ -14150,3 +14150,10 @@ Area: Unity client · Status: accepted by the owner
   line is now to be held as the prologue's cards are: words / 2.6, between 3.5 and 16 seconds, and the player can skip it.
 - A voiced line keeps its timing. No wording and nothing after the opening changes. Built in Phase 2b, round 2
   (`docs/nomosphere-polish/REVIEW.md`).
+
+### D-431 · 2027-01-02 · The test phone is kept connected on a fixed port, and the owner is not asked for the pairing code again
+Area: process · Status: accepted by the owner
+- The Samsung A07 kept dropping during the polish loop and the owner had to pair it again each time. `ADB_MDNS_AUTO_CONNECT=0`,
+  set in Phase 1, had switched off adb's automatic reconnect to paired devices.
+- That setting goes. The builder uses `adb tcpip 5555`, a keep-alive script and a fixed list of steps when the phone drops, and
+  works on what needs no phone meanwhile. Recorded in `docs/nomosphere-polish/LOOP.md`, "Keeping the phone connected".
