@@ -2,8 +2,8 @@
 
 phase: 2
 round: 2
-state: changes-requested
-turn: builder
+state: ready-for-review
+turn: reviewer
 question: none
 
 States: work, ready-for-review, changes-requested, needs-owner, done.

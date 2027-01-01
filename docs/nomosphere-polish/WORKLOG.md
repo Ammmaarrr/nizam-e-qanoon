@@ -2,6 +2,28 @@
 
 Newest at the top. Written only by the builder. See LOOP.md for what to include and what must never be committed.
 
+## 2027-01-01 - Phase 2, round 2 - on Bilal's version (ready for review)
+
+**State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`). **Branch change:** this work is on `nomosphere-on-bilal`, not `polish/courtroom-visuals` (owner's decision, D-427). It is Bilal's `main` (8acd8d0e) with Phases 1 and 2 re-applied and the three round 2 fixes below. His restyle changes the whole look of the room, the interface and the hearing flow, so please judge the pictures as the new baseline. The rear wall code is gone (he removed it), so the reviewer's carry-in about the rear wall has nothing left to check, and there is no Accused A1 view in the camera cycle of this version.
+
+**Round 2 fixes.**
+1. **Broken pieces of the old dais.** The authored `Approved_JudgeDais_LOD*` renderers are no longer drawn (`forceRenderingOff`; the LOD group, object name, mesh bounds and the trimmed collider stay, because tests and scripts use them; a first try with an emptied mesh failed `LodAssetsHaveOneCorrectlyScopedLodGroupEach`, so I used the flag). Editor pictures of both step corners and of the platform from the left and right show no scraps. Decorations of the keep list that the authored dais carried (its own chair upholstery) were already replaced by the remodelled chairs in round 1.
+2. **Flag.** Moved from x 1.17 to x 2.15, z 6.15, to the right of the right-hand chair (free from 1.83) and clear of the back pilaster (first try at z 6.30 overlapped a pilaster by 4 cm; the test caught it). The base height no longer comes from a raycast onto the dais collider. Cloth streams away from the judge and does not cover the portrait in any view I took.
+3. **Overlap test.** It now includes the flag (stand, pole, finial, cloth), both judges' doors with their frames, and both side counters. Result: one overlap over 1 cm, the allowed one (bench returns pass through the platform). Report: `phase-2/round-2/overlap-check-after-round-2.txt`.
+
+**Proof** (`phase-2/round-2/`). Phone (A07, build from this branch, not dimmed): Judge J1 while the judge speaks, Judge J2, Full Court Centre (at the judge's line and in "Your turn"), Full Court Side, Wide and Defence D1 in "Your turn". Editor (desktop renderer, camera placed by hand): both front step corners, the platform from the left and from the right, the flag beside the right chair.
+
+**Tests on this branch.** EditMode 72/72, PlayMode 49/49 (includes the overlap test and all of Bilal's).
+
+**Frame count.** 302 frames in 20 s = **15.1 fps** on the A07, after 45 s in the hearing (Phase 1 and 2 on the old version: 18.5). The scene state differs (his interface and trial flow, a witness on screen), so this is not a like-for-like drop from my changes; I did not measure his version without my changes.
+
+**Not done or not checked.**
+- Accused A1 (not in this version's camera cycle), and the phone was not used to check the back-wall shading since that wall is gone.
+- Judge J2 was taken once; the bookshelf feet and the clock are visible in Full Court Centre/Side at phone size, not in close-up this round.
+- The old judge-walks-in clip was not re-recorded; the judge's entry height follows `CourtroomLayout` and the judge sits correctly in the J1 picture.
+- The phone picture of the opening shot was not re-compared with the hearing view on this version.
+- Bare dais, gap, torn lap: none seen in the pictures above.
+
 ## 2027-01-01 - Phase 2, round 1 - furniture (ready for review)
 
 **State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`).
