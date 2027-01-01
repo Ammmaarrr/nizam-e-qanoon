@@ -2,6 +2,34 @@
 
 Newest at the top. Written only by the reviewer.
 
+## 2027-01-02 - Phase 2b, round 1 - changes requested
+
+Reviewed 2de70588..fd6581f3: the code diff and frames from all four clips. Test totals and frame rates are taken from WORKLOG.md. Picture: `phase-2b/review-round-1.jpg`.
+
+**Good, leave as it is**
+- Body clips now cross-fade and a clip that is playing is not restarted (`CourtroomClipBlend`).
+- Waiting people start their idle clips at different points.
+- The camera director, events, dialogue and objection timing are untouched. No new animation files, no test loosened, no secrets or personal paths found in the text diff.
+- The opening shot is right on this version: the portrait is not cut and the camera does not jump.
+- Thank you for the baseline. Bilal's version alone runs at 14.1 fps, so Phases 1 and 2 did not slow it down.
+- The worklog is honest about what was not checked. That made this review easy.
+
+**Fix in round 2 (only these)**
+1. **The judge looks away from the person he speaks to.** You asked whether the turn is visible. It is, but it goes the wrong way. The defence stands on screen left (x about -2.55). In `after/judge-speaking.mp4` his head is turned to screen right the whole time.
+   Cause: `CourtroomHeadLook` measures from `transform.forward`, but the judge's root faces the back wall. `CreateJudge` turns the model child by 180 degrees (`ApplyModelFacingCorrection`), so his face points along `-transform.forward`. The angle to the defence comes out near -155 degrees, is clamped to -35, and turns him the other way. The pitch is reversed for the same reason.
+   Fix: measure from where his face really points, not from the root. Do it so that the result is right for every speaker, and so that he ends up looking at the person even when the body clip bows his head, rather than adding a fixed turn on top of the bow.
+   Add an EditMode test with a root that faces away from the face, as the judge's does: a target on his left turns the head left, a target on his right turns it right, and a target lower down turns it down.
+2. **Foot sliding may not be fixed at all.** `WalkClipSpeed()` reads `clip.averageSpeed`. An in-place walk clip has almost no root speed, and then the method returns 0 and nothing is adjusted. Log the value for each character. Where it is 0, work out the walking pace from the clip's stride instead. The judge's entrance does not use this code at all: he is moved 3.45 m in 4.2 s (about 0.8 m/s) while `Judge_Walk` plays at its own speed, so match that too. Check a close clip of counsel walking, with the feet visible, frame by frame.
+3. **The two missing clips.** "Counsel submitting" and "witness called and standing", before and after. Without them nobody has seen Phase 2b on anyone but the judge. `unity/Tools/nq_play.py` can press buttons by label in a built desktop player (start it with `-nq-automation <folder>`), so record those two from the desktop player if tapping on the phone is unreliable, and say which device each clip is from.
+4. **The camera flies through the bench when the accused pleads.** At about 5.3 to 7 s in `after/judge-speaking.mp4` it slides from the judge, over the bench and the floor, to the accused and back. The opening uses `Focus`, which glides. During the hearing the director uses `SnapFocus`, which cuts. Use the same cut for the opening's lines. This is the one camera change allowed here.
+
+**Proof for round 2, and no more than this**
+- Phone: `judge-speaking` again, with the judge looking at the defence, and one where he listens to or answers the prosecution or the witness, so both directions are seen.
+- The two missing clips, and one close walking clip of counsel.
+- The logged walk speeds, test totals and one 20-second frame count.
+
+**For the owner, not for this phase:** when no voice is playing, the opening's lines disappear in under a second (the charge and the plea). The prologue keeps its cards up for a reading time, but `Say` in `CourtroomOpeningSequence.cs` does not. That is hearing flow, so it is not changed here without the owner's word.
+
 ## 2027-01-01 - Phase 2, round 2 - approved. Start Phase 2b
 
 First review on `nomosphere-on-bilal` (D-427). Reviewed 8acd8d0e..4f4c2f3f: the code diff against Bilal's version, every picture in `phase-2/round-2/`, and the overlap report. Test totals and frame rate are taken from WORKLOG.md.
