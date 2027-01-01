@@ -214,15 +214,29 @@ namespace NizamEQanoon.Unity
         // freshly started backend) can take 20-30+ seconds on this hardware, far longer than a silent wait looks
         // intentional, so the first line swaps to a visible "preparing" message rather than leaving the court frozen.
         private bool preparingShown;
+
+        // How long a line that is not spoken stays on screen: the same reading-time rule as the prologue cards.
+        public static float ReadingSeconds(string text)
+        {
+            var words = (text ?? string.Empty).Split((char[])null, StringSplitOptions.RemoveEmptyEntries).Length;
+            return Mathf.Clamp(words / 2.6f, 3.5f, 16f);
+        }
+
+        // Seconds still to wait for an unvoiced line that has been on screen for "shownFor" seconds; none once skipped.
+        public static float RemainingHold(string text, float shownFor, bool skipRequested) => skipRequested ? 0f : Mathf.Max(0f, ReadingSeconds(text) - shownFor);
+
         private IEnumerator Say(CourtroomEvent line, bool first)
         {
             if (first) preparingShown = false;
+            var shownAt = Time.realtimeSinceStartup;
             dispatcher.Dispatch(line);
             if (cameraController != null) cameraController.SnapFocus(line.camera); // cut to the speaker like the hearing does; a glide here sweeps through the bench
-            yield return new WaitForSeconds(first ? 1.8f : .6f);
+            var spoke = false; var settle = first ? 1.8f : .6f;
+            while (Time.realtimeSinceStartup - shownAt < settle) { spoke |= voice != null && voice.IsNpcSpeaking; yield return null; }
             var waitStarted = Time.realtimeSinceStartup; var deadline = waitStarted + 40f;
             while (voice != null && voice.IsNpcSpeaking && Time.realtimeSinceStartup < deadline)
             {
+                spoke = true;
                 if (first && !preparingShown && voice.CurrentLine == null && Time.realtimeSinceStartup - waitStarted > 1.5f) // still being synthesised
                 {
                     preparingShown = true;
@@ -231,6 +245,8 @@ namespace NizamEQanoon.Unity
                 yield return null;
             }
             if (voice != null && voice.IsNpcSpeaking) Debug.LogWarning("Opening voice did not complete in time; continuing the hearing so player controls are not blocked.");
+            else if (!spoke) // never spoken (voice off, muted or failed): hold it for its reading time; the player can skip
+                while (RemainingHold(line.text, Time.realtimeSinceStartup - shownAt, skipRequested) > 0f) yield return null;
             if (first && preparingShown) presentation.SetOpeningOverlay(0f, string.Empty);
         }
 

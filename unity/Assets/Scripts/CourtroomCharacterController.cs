@@ -17,12 +17,23 @@ namespace NizamEQanoon.Unity
         private NavMeshAgent agent;
         private CourtroomFootIk footIk;
         public bool IsMoving { get; private set; }
+        private bool paceApplied;
+
+        // People walk at about 1.4 times the pace their walking clip carries, but never faster than a measured stroll (0.8 to 1.2 m/s),
+        // so the clip plays a little quicker than authored rather than hurried, and the feet keep to the floor.
+        public static float TravelSpeedFor(float clipPace) => Mathf.Clamp(clipPace * 1.4f, .8f, 1.2f);
 
         private void Update()
         {
             if (!IsMoving) return;
             var binding = GetComponent<CourtroomAnimationBinding>();
             if (binding == null) return;
+            if (!paceApplied && agent != null)
+            {
+                var pace = binding.WalkPace;
+                if (pace > 0f) { agent.speed = TravelSpeedFor(pace); Debug.Log($"Travel speed {name}: {agent.speed:0.00} m/s for a walk pace of {pace:0.00} m/s"); }
+                paceApplied = true;
+            }
             var speed = agent != null && agent.isOnNavMesh ? agent.velocity.magnitude / Mathf.Max(agent.speed, .01f) : 1f;
             binding.SetLocomotion(speed, agent != null && agent.isOnNavMesh ? agent.velocity.magnitude : 3f);
         }

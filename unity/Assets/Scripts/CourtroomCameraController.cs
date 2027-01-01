@@ -151,8 +151,12 @@ namespace NizamEQanoon.Unity
 
         // How far above screen centre the face sits, as a share of half the frame height. The judge's bench view
         // sits higher so the portrait behind the bench falls out of frame (it used to show its bottom edge under the top bar).
-        private float FaceHeightOffset => CurrentTarget == CourtroomCameraTarget.Judge ? JudgeFaceHeightOffset : .24f;
-        public static float JudgeFaceHeightOffset => CourtroomRenderProbe.TryNumber("j1offset", out var n) ? n : .46f;
+        // In the hearing the tutorial panel (lower edge about y 165 of 720) and the dialogue panel (upper edge about y 490) bound the
+        // picture, so the judge's whole head has to sit between them: lower than the opening's last shot (D-438 round 3).
+        private float FaceHeightOffset => CurrentTarget == CourtroomCameraTarget.Judge ? JudgeHearingFaceHeightOffset : CounselFaceHeightOffset;
+        public static float JudgeFaceHeightOffset => CourtroomRenderProbe.TryNumber("j1offset", out var n) ? n : .46f; // the opening's last shot
+        public static float JudgeHearingFaceHeightOffset => CourtroomRenderProbe.TryNumber("j1hearing", out var n) ? n : .33f;
+        public static float CounselFaceHeightOffset => CourtroomRenderProbe.TryNumber("counseloffset", out var n) ? n : .20f;
 
         // Where a camera at cameraPosition must look so that the head sits `offset` (share of half the frame height) above centre.
         // The hearing view and the opening sequence's last shot both use it, so the opening ends exactly where the hearing view starts.

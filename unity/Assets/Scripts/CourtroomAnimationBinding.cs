@@ -21,6 +21,7 @@ namespace NizamEQanoon.Unity
         }
 
         private float walkClipSpeed = -1f;
+        public float WalkPace => WalkClipSpeed(); // metres per second the walk clip carries its feet (0 when unknown)
         // The walking clip's own forward speed (metres per second of root travel); zero when the clip carries none.
         private float WalkClipSpeed()
         {
@@ -36,7 +37,7 @@ namespace NizamEQanoon.Unity
         {
             SetLocomotion(normalizedSpeed);
             var clipSpeed = WalkClipSpeed();
-            if (animator != null && clipSpeed > 0f && worldSpeed > .05f) animator.speed = Mathf.Clamp(worldSpeed / clipSpeed, .6f, 2.2f);
+            if (animator != null && clipSpeed > 0f && worldSpeed > .05f) animator.speed = Mathf.Clamp(worldSpeed / clipSpeed, .6f, 1.6f);
         }
 
         public void SetLocomotion(float normalizedSpeed)
