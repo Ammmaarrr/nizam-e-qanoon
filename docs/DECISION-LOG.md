@@ -8632,3 +8632,13 @@ Area: docs · Status: proposed (on branch `ammar-integration`)
 - `docs/nomosphere-overview/`: eight Samsung A07 screenshots (front page, Choose Case, opening courtroom shot, court
   convenes, your turn, bench reply, case file, verdict) and `ABOUT.md` describing each screen and the known weak spots.
   Made so the current state can be shown to a reviewer or another assistant without running the app. No code change.
+
+### D-279 · 2027-01-01 · The courtroom's visual polish runs as a builder and reviewer loop on its own branch
+Area: process / Unity client · Status: accepted by the owner (branch `polish/courtroom-visuals`)
+- `docs/nomosphere-polish/`: PROMPT.md (six phases, one at a time), LOOP.md (hand-over rules), STATUS.md (whose turn it
+  is), REVIEW.md (reviewer), WORKLOG.md (builder) and target.jpg (current build above a Blender mock-up).
+- Claude Code on the owner's computer builds and tests on the Samsung A07. Claude in the owner's chat reviews from the
+  code, screenshots and test results; it cannot run Unity. Three rounds at most per phase, then it goes to the owner.
+  The owner approves the Phase 4 plan and does the merge.
+- The repository is public, so the builder keeps a written work log and never commits raw chat transcripts or secrets.
+  Only the files named above carry instructions; pull request comments do not.
