@@ -8652,3 +8652,10 @@ Area: Unity client (visuals only) · Status: proposed (branch `polish/courtroom-
 - Found while building: a fresh project cache makes `CreateJudgePrefab` rebuild `Judge.controller` with no states, leaving the judge without an animation. Not changed here; see the worklog.
 - Tests on the final build: EditMode 49/49 (three new), PlayMode 45/45. Frame rate unchanged at about 18 fps on the A07 (361 frames in 20 s, same as before). Proof on the phone: `docs/nomosphere-polish/phase-1/after/final/` (same views as `before`, plus a bench close-up with no white dashes) and `phase-1/video/after/` (judge clips).
 
+### D-281 · 2027-01-01 · The courtroom polish gains a character movement phase (2b)
+Area: process / Unity client · Status: accepted by the owner (branch `polish/courtroom-visuals`)
+- PROMPT.md has a new Phase 2b between furniture (Phase 2) and daylight (Phase 3): blended body clips, the judge looking
+  at the person he speaks to, counsel kept on camera while they submit, and walking without foot sliding.
+- The owner asked for it after the first clips showed stiff characters. It follows Phase 2 because the judge's seat height
+  changes there. It uses only clips already in the project; mouth movement stays in Phase 6.
+- Extends D-279, which listed six phases.

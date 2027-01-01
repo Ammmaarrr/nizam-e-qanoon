@@ -56,6 +56,26 @@ Keep every object. Only move or resize it. Values that worked in the mock-up, as
 - Witness ledge: shorten to about 0.8 so it stays within the box.
 - Add an automatic check that lists any furniture pieces overlapping by more than 1 cm, with an allowed list for deliberate contacts. Run it before and after.
 
+### Phase 2b: character movement (asked for by the owner on 1 January 2027)
+Do this after Phase 2, because the judge's seat height changes there, and before Phase 3. Use only the animation clips already in the project. If a new clip is needed, hand over to the owner with the source and licence. Do not change what anyone says, the hearing logic or the order of events.
+
+Seen in the clips in `phase-1/video/`:
+- Counsel are never shown arguing: the camera cuts to the judge as soon as Submit is pressed.
+- The judge looks down and hardly moves while he speaks.
+- The change from walking to sitting is hidden by a camera cut.
+- The mouth never moves. That stays in Phase 6.
+
+Seen in the code: `JudgeAnimationBinding.Play` and `CourtroomAnimationBinding.Play` start every body clip with `animator.Play(name, 0, 0f)`, which has no blending, so poses can snap. Only the gesture layer and the start of walking cross-fade.
+
+Tasks:
+- Cross-fade between body clips (about 0.2 to 0.3 s) and do not restart a clip that is already playing. Check that sitting and standing still end in the right place.
+- While the judge speaks, he looks towards the person he is addressing and lifts his head, with small gestures from the existing clips. While he listens, he looks at the speaker. Small head movements only, no fast turns.
+- After Submit, keep the camera on counsel while they start their submission (about 2 to 3 seconds), then cut to the judge. This must not delay the backend call or the reply.
+- Match walking speed to the walk clip so feet do not slide, for the judge and for counsel. Nobody may walk through furniture or stop in a walking pose.
+- People who are waiting should breathe and shift slightly, and not all in step.
+
+Proof: A07 clips of about 15 s each of the judge walking in and sitting, the judge speaking, counsel submitting, and the witness being called and standing. Name them the same before and after. If a clip cannot be recorded, say which one and why.
+
 ### Phase 3: daylight and colour (A, B)
 - Cut real openings for the six windows. Do not re-export the 39 MB `CourtroomModern.fbx`. Make a small separate FBX with only the two side walls cut open, load it the way `CourtroomWindowReveals` is loaded, and hide the two original walls. Note that the environment root is scaled (-1, 1, -1).
 - `CourtroomWallFinish.cs` looks for the names `SideWall_-1` and `SideWall_1`. Keep it working.
