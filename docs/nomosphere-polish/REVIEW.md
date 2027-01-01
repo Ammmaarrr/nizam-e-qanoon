@@ -28,7 +28,11 @@ Reviewed 2de70588..fd6581f3: the code diff and frames from all four clips. Test 
 - The two missing clips, and one close walking clip of counsel.
 - The logged walk speeds, test totals and one 20-second frame count.
 
-**For the owner, not for this phase:** when no voice is playing, the opening's lines disappear in under a second (the charge and the plea). The prologue keeps its cards up for a reading time, but `Say` in `CourtroomOpeningSequence.cs` does not. That is hearing flow, so it is not changed here without the owner's word.
+**Added on 2 January, 00:52, with the owner's yes (D-430)**
+
+5. **Keep the opening's lines up long enough to read when no voice is playing.** The judge's first line, the charge, the plea and the recorded plea disappear in under a second without a voice. In `Say` (`CourtroomOpeningSequence.cs`), when a line was not voiced, hold it for a reading time. Use the same rule as the prologue: words divided by 2.6, at least 3.5 and at most 16 seconds. With a voice, keep today's timing. The player must be able to skip the wait. Change no wording and nothing after the opening. Show it in one clip with the voice off.
+
+If you had already started round 2 when this was pushed, commit your work and rebase it onto this commit. Only this file and the decision log changed.
 
 ## 2027-01-01 - Phase 2, round 2 - approved. Start Phase 2b
 
