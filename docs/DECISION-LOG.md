@@ -14184,3 +14184,11 @@ Area: Unity client · Status: accepted in review after the owner's remark
 - The judge, witness and defence lawyer were modelled with their hands joined, so any arm movement tears the fingers. Their arms
   stay locked, as `CourtroomSculptedArms` already does. Remaking them with the arms apart is left to the owner.
 - Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2c.
+
+### D-435 · 2027-01-02 · The witness's burnt-looking clothes and the defence lawyer's dirty hands are cleaned in the textures, in Phase 2c
+Area: Unity client · Status: asked for by the owner
+- The owner saw that the lawyer's hands look abnormal and the witness's clothes look burnt. Checked in Blender: the brown blotches and
+  the dark smears are painted into the base colour textures and show without any lighting. A clean-up tried on copies removed most of both.
+- Cleaned textures are saved as new files and the originals are kept. The 4096 textures have the same marks, so they are not the fix.
+- The lawyer's hands were also modelled joined together (D-434), which a texture cannot change.
+- Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2c.

@@ -115,7 +115,22 @@ Fix, tested in Blender (no pair opened by more than 1 mm afterwards, in the same
 - Add a test that poses each character in the clips the game really uses (stand, walk, sit, speak, listen) and fails if a pair opens by more than 1 mm. Also report every edge that grows to more than 3 times its length, by body part, before and after. The fix must not make that number worse.
 - Remaking these three characters with their arms apart would cure it properly. That needs new models, so it is the owner's decision and not part of this phase.
 
-**Proof.** Phone: Witness W1, Judge J2 and Full Court Centre, before and after. One clip of the witness being called, walking in and standing, and one of her sitting. Close desktop frames of her shawl and of the judge's lap, before and after, in the same pose. Desktop close-ups of the box from the front, the back and above. The before and after lists, test totals and one 20-second frame count.
+**Burnt-looking clothes and dirty hands (asked for by the owner on 2 January 2027).** Picture: `phase-2c/painted-marks-before-after.jpg`.
+
+Cause: the marks are painted into the base colour textures (`<Name>Rigged_BaseColor.png`). The same marks show with no lighting at all, so no light or shader change will remove them.
+- Witness: brown blotches over the beige kameez and shalwar, and pale brown flecks along the shawl's border, which read as scorch marks.
+- Defence lawyer: dark purple-black smears between the fingers and at the cuffs, and skin colour spilled on the edge of the sleeve.
+
+Fix, tried on copies in Blender and good enough to follow:
+- Work only inside the area of the texture that this character's own triangles use. Each texture is a sheet shared by several people, and the witness uses 13.5% of hers, the lawyer 8.1% of his.
+- Beige cloth: replace the large soft colour changes with their local average (Gaussian of about 14 px at 2048, counted only over beige cloth) and keep about 80% of the fine weave. Leave out the skin of her forearms, which my test wrongly included, and keep the embroidery at the neck.
+- Hands: where a pixel is much darker than the skin around it (below about 86% of the local average), lift it towards about 84% of that average. This leaves a soft shadow between the fingers instead of a black smear.
+- My test did not touch the shawl's border or the spilled skin colour on the sleeve. Do both: calm the flecks so the border reads as a woven pattern, and give the sleeve edge the suit's colour.
+- Save the result as new files and point the `*RiggedHero` materials at them. Keep the original textures. Commit the script that makes them, so it can be run again.
+- Look at the judge, the prosecutor, the accused and the police officer in the same way and report what you find. Clean only what shows in the game's own views.
+- `<Name>_BaseColor.png` (4096) has the same layout and is a little sharper, but it has the same marks. Do not switch to it here: it costs four times the memory. Packing each person's own part into a smaller texture belongs to Phase 5.
+
+**Proof.** Phone: Witness W1, Judge J2 and Full Court Centre, before and after. One clip of the witness being called, walking in and standing, and one of her sitting. Close desktop frames of her shawl and of the judge's lap, before and after, in the same pose. The same for the witness's kameez and the defence lawyer's hands. Desktop close-ups of the box from the front, the back and above. The before and after lists, test totals and one 20-second frame count.
 
 ### Phase 2d: less boxy furniture (the owner's remark on 2 January 2027)
 The room's added pieces are plain boxes with one even wood. Phase 1 also took the 8 mm rounded edges off on the phone, because they were thinner than a pixel and broke into white dashes. That was right for the dashes, but it left the phone version with perfectly sharp corners.
