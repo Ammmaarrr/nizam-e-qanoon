@@ -26,8 +26,8 @@ namespace NizamEQanoon.Unity
             Hide("JudgeFlute", "DoorAcousticSlat", "UpperWallReveal", "Approved_Chandelier");
             if (sign != null) { Hide("CourtIdentityTitle", "CourtIdentityDisclosure"); CreatePicture("Court Sign Bilingual", sign, new Vector3(0f, 7.25f, 7.962f), new Vector2(5.1f, .787f), .25f); }
             CreateNichePanels();
-            CreateLawReportShelves(-7.45f, 11);
-            CreateLawReportShelves(7.45f, 23);
+            CreateLawReportShelves(-7.93f, 11);
+            CreateLawReportShelves(7.93f, 23);
             foreach (var point in new[] { new Vector2(-3.4f, -.2f), new Vector2(3.4f, -.2f), new Vector2(-3.4f, -6.6f), new Vector2(3.4f, -6.6f) }) CreateCeilingFan(new Vector3(point.x, 0f, point.y));
             CreateRostrum(new Vector3(0f, 0f, 1.55f));
             RemodelBench();
@@ -39,7 +39,7 @@ namespace NizamEQanoon.Unity
             ReplaceWitnessMicrophone();
             CreatePlainChair("Accused Chair", new Vector3(-3.30f, 0f, -2.38f), -1f);
             CreatePlainChair("Reader Chair", new Vector3(-3.10f, 0f, 2.92f), 1f);
-            CreateWallClock(new Vector3(-7.45f, 3.3f, 7.93f));
+            CreateWallClock(new Vector3(-7.93f, 3.3f, 7.93f));
             DeepenBenchWood();
             FinishFloorMapping();
             CreateRearWall();
@@ -56,33 +56,33 @@ namespace NizamEQanoon.Unity
             var body = WoodMat(new Color(.50f, .34f, .21f), .20f); var trim = WoodMat(new Color(.34f, .21f, .12f), .34f); var field = WoodMat(new Color(.60f, .42f, .26f), .18f);
             var brass = Mat(new Color(.58f, .36f, .10f), .55f, .8f);
             Box("Rear Wall Plaster", root, new Vector3(0f, height / 2f, face - .15f), new Vector3(half * 2f, height, .3f), plaster);
-            WoodBox("Rear Wainscot", root, new Vector3(0f, dado / 2f, face + .03f), new Vector3(half * 2f, dado, .06f), body);
-            WoodBox("Rear Dado Rail", root, new Vector3(0f, dado + .03f, face + .07f), new Vector3(half * 2f, .08f, .07f), trim);
-            WoodBox("Rear Skirting", root, new Vector3(0f, .09f, face + .07f), new Vector3(half * 2f, .18f, .05f), trim);
-            WoodBox("Rear Cornice", root, new Vector3(0f, height - .4f, face + .1f), new Vector3(half * 2f, .4f, .2f), trim);
+            WoodBox("Rear Wainscot", root, new Vector3(0f, dado / 2f, face + .03f), new Vector3(half * 2f, dado, .06f), body, front: Vector3.forward);
+            WoodBox("Rear Dado Rail", root, new Vector3(0f, dado + .03f, face + .07f), new Vector3(half * 2f, .08f, .07f), trim, front: Vector3.forward);
+            WoodBox("Rear Skirting", root, new Vector3(0f, .09f, face + .07f), new Vector3(half * 2f, .18f, .05f), trim, front: Vector3.forward);
+            WoodBox("Rear Cornice", root, new Vector3(0f, height - .4f, face + .1f), new Vector3(half * 2f, .4f, .2f), trim, front: Vector3.forward);
             for (var x = -9.9f; x <= 9.95f; x += 1.65f)
                 if (Mathf.Abs(x) > 2.2f) PanelFacingBench(root, new Vector3(x, 1.4f, face + .06f), new Vector2(1.35f, 1.9f), trim, field);
             const float leaf = .78f, doorTop = 4.2f;
             foreach (var side in new[] { -1f, 1f })
             {
-                WoodBox("Rear Door Leaf", root, new Vector3(side * leaf / 2f, doorTop / 2f, face + .1f), new Vector3(leaf - .02f, doorTop, .08f), body);
+                WoodBox("Rear Door Leaf", root, new Vector3(side * leaf / 2f, doorTop / 2f, face + .1f), new Vector3(leaf - .02f, doorTop, .08f), body, front: Vector3.forward);
                 PanelFacingBench(root, new Vector3(side * leaf / 2f, 3.05f, face + .14f), new Vector2(leaf - .22f, 1.7f), trim, field);
                 PanelFacingBench(root, new Vector3(side * leaf / 2f, 1.05f, face + .14f), new Vector2(leaf - .22f, 1.3f), trim, field);
                 Box("Rear Door Handle", root, new Vector3(side * .09f, 1.6f, face + .18f), new Vector3(.03f, .26f, .04f), brass);
-                WoodBox("Rear Door Architrave", root, new Vector3(side * (leaf + .09f), (doorTop + .2f) / 2f, face + .12f), new Vector3(.18f, doorTop + .2f, .1f), trim);
+                WoodBox("Rear Door Architrave", root, new Vector3(side * (leaf + .09f), (doorTop + .2f) / 2f, face + .12f), new Vector3(.18f, doorTop + .2f, .1f), trim, front: Vector3.forward);
             }
-            WoodBox("Rear Door Head", root, new Vector3(0f, doorTop + .2f, face + .12f), new Vector3(leaf * 2f + .36f, .22f, .12f), trim);
+            WoodBox("Rear Door Head", root, new Vector3(0f, doorTop + .2f, face + .12f), new Vector3(leaf * 2f + .36f, .22f, .12f), trim, front: Vector3.forward);
         }
 
         private static void PanelFacingBench(Transform root, Vector3 faceCenter, Vector2 size, Material moulding, Material field)
         {
             // RaisedPanel mouldings stand proud towards the gallery (-z); on the rear wall they face the bench (+z).
             const float bead = .045f, proud = .022f;
-            WoodBox("Rear Panel Field", root, faceCenter + new Vector3(0, 0, .012f), new Vector3(size.x - bead * 2f, size.y - bead * 2f, .024f), field);
-            WoodBox("Rear Panel Moulding", root, faceCenter + new Vector3(0, size.y / 2f, proud / 2f), new Vector3(size.x, bead, proud), moulding);
-            WoodBox("Rear Panel Moulding", root, faceCenter + new Vector3(0, -size.y / 2f, proud / 2f), new Vector3(size.x, bead, proud), moulding);
-            WoodBox("Rear Panel Moulding", root, faceCenter + new Vector3(size.x / 2f, 0, proud / 2f), new Vector3(bead, size.y + bead, proud), moulding);
-            WoodBox("Rear Panel Moulding", root, faceCenter + new Vector3(-size.x / 2f, 0, proud / 2f), new Vector3(bead, size.y + bead, proud), moulding);
+            WoodBox("Rear Panel Field", root, faceCenter + new Vector3(0, 0, .012f), new Vector3(size.x - bead * 2f, size.y - bead * 2f, .024f), field, front: Vector3.forward);
+            WoodBox("Rear Panel Moulding", root, faceCenter + new Vector3(0, size.y / 2f, proud / 2f), new Vector3(size.x, bead, proud), moulding, front: Vector3.forward);
+            WoodBox("Rear Panel Moulding", root, faceCenter + new Vector3(0, -size.y / 2f, proud / 2f), new Vector3(size.x, bead, proud), moulding, front: Vector3.forward);
+            WoodBox("Rear Panel Moulding", root, faceCenter + new Vector3(size.x / 2f, 0, proud / 2f), new Vector3(bead, size.y + bead, proud), moulding, front: Vector3.forward);
+            WoodBox("Rear Panel Moulding", root, faceCenter + new Vector3(-size.x / 2f, 0, proud / 2f), new Vector3(bead, size.y + bead, proud), moulding, front: Vector3.forward);
         }
 
         private static void FinishFloorMapping()
@@ -149,7 +149,7 @@ namespace NizamEQanoon.Unity
         {
             // Bound law reports (PLD, SCMR, YLR-style volumes) flanking the bench against the back wall.
             var root = new GameObject("Law Report Shelves " + (x < 0 ? "Left" : "Right")).transform;
-            const float width = 1.9f, height = 2.6f, depth = .38f; var z = 7.97f - depth / 2f;
+            const float width = 1.12f, height = 2.6f, depth = .38f; var z = 7.97f - depth / 2f; // 1.12 m wide at x +/-7.93: on the lower floor between the deck and the wall pilaster (base edge at 8.54)
             var wood = Mat(Walnut * 1.15f, .3f);
             Box("Back", root, new Vector3(x, height / 2f, 7.96f), new Vector3(width, height, .02f), Mat(Walnut * .8f, .2f));
             foreach (var side in new[] { -1f, 1f }) Box("Side", root, new Vector3(x + side * (width / 2f - .02f), height / 2f, z), new Vector3(.04f, height, depth), wood);
@@ -237,8 +237,11 @@ namespace NizamEQanoon.Unity
             var root = new GameObject("Remodel Judge Bench").transform;
             var body = WoodMat(new Color(.34f, .17f, .10f), .46f); var trim = WoodMat(new Color(.22f, .11f, .06f), .54f); var field = WoodMat(new Color(.40f, .21f, .12f), .44f); // polished sheesham: the darkest, glossiest wood
             // Steps (chamfered plans traced from the authored dais), then the bench on the upper step.
-            Prism("Remodel Dais Step Lower", root, new[] { new Vector2(-4.58f, 4.67f), new Vector2(-3.28f, 3.68f), new Vector2(3.28f, 3.68f), new Vector2(4.58f, 4.67f), new Vector2(4.58f, 7.82f), new Vector2(-4.58f, 7.82f) }, 0f, .405f, body);
-            Prism("Remodel Dais Step Upper", root, new[] { new Vector2(-4.03f, 4.98f), new Vector2(-3.03f, 4.14f), new Vector2(3.03f, 4.14f), new Vector2(4.03f, 4.98f), new Vector2(4.03f, 7.82f), new Vector2(-4.03f, 7.82f) }, .405f, .72f, body);
+            // Narrower than the authored dais (x +/-3.80 lower, +/-3.66 upper, ending near z 7.3) so they clear the doors and the side counter.
+            Prism("Remodel Dais Step Lower", root, new[] { new Vector2(-3.80f, 4.42f), new Vector2(-3.05f, 3.68f), new Vector2(3.05f, 3.68f), new Vector2(3.80f, 4.42f), new Vector2(3.80f, 7.3f), new Vector2(-3.80f, 7.3f) }, 0f, .405f, body);
+            Prism("Remodel Dais Step Upper", root, new[] { new Vector2(-3.66f, 4.88f), new Vector2(-2.95f, 4.14f), new Vector2(2.95f, 4.14f), new Vector2(3.66f, 4.88f), new Vector2(3.66f, 7.3f), new Vector2(-3.66f, 7.3f) }, .405f, .72f, body);
+            // The judges' platform: a clean surface at the lowered height, replacing the authored dais floor (trimmed out of the dais mesh below).
+            WoodBox("Remodel Judge Platform", root, new Vector3(0f, (.72f + CourtroomLayout.JudgePlatformY) / 2f, 5.67f), new Vector3(6.8f, CourtroomLayout.JudgePlatformY - .72f, 1.74f), body);
             WoodBox("Remodel Bench Plinth", root, new Vector3(0f, .79f, 4.69f), new Vector3(6.62f, .14f, .34f), trim);
             WoodBox("Remodel Bench Front", root, new Vector3(0f, 1.335f, 4.70f), new Vector3(6.54f, 1.23f, .28f), body);
             WoodBox("Remodel Bench Frieze", root, new Vector3(0f, 1.85f, 4.545f), new Vector3(6.62f, .10f, .07f), trim);
@@ -248,7 +251,7 @@ namespace NizamEQanoon.Unity
             foreach (var side in new[] { -1f, 1f })
             {
                 // Angled returns from the front corners back towards the judges' doors.
-                var from = new Vector2(3.27f * side, 4.60f); var to = new Vector2(3.52f * side, 6.55f);
+                var from = new Vector2(3.27f * side, 4.60f); var to = new Vector2(3.52f * side, 6.30f);
                 var mid = (from + to) / 2f; var length = Vector2.Distance(from, to); var yaw = Mathf.Atan2(to.x - from.x, to.y - from.y) * Mathf.Rad2Deg;
                 WoodBox("Remodel Bench Return", root, new Vector3(mid.x, 1.335f, mid.y), new Vector3(.22f, 1.23f, length), body).transform.rotation = Quaternion.Euler(0f, yaw, 0f);
                 WoodBox("Remodel Bench Return Top", root, new Vector3(mid.x + .02f * side, 1.985f, mid.y), new Vector3(.36f, .06f, length + .06f), trim).transform.rotation = Quaternion.Euler(0f, yaw, 0f);
@@ -280,15 +283,17 @@ namespace NizamEQanoon.Unity
                 var materials = filter.GetComponent<Renderer>().sharedMaterials;
                 for (var sub = 0; sub < mesh.subMeshCount; sub++)
                 {
-                    // Chair upholstery also drapes flat onto the platform (y 1.71), so fabric is trimmed down to floor level.
-                    var fabric = sub < materials.Length && materials[sub] != null && materials[sub].name.Contains("Wine");
-                    var bottom = fabric ? 1.60f : 1.74f;
+                    // The authored platform floor (y 1.71) and the chair upholstery that drapes onto it come out, so the
+                    // lowered platform (CourtroomLayout.JudgePlatformY) is the only floor behind the bench.
+                    var bottom = CourtroomLayout.JudgePlatformY + .03f;
                     var triangles = mesh.GetTriangles(sub); var kept = new List<int>(triangles.Length);
                     for (var t = 0; t < triangles.Length; t += 3)
                     {
                         var c = (world[triangles[t]] + world[triangles[t + 1]] + world[triangles[t + 2]]) / 3f;
                         var inChairZone = c.z > 5.55f && c.z < 6.68f && c.y > bottom && c.y < 3.05f && Mathf.Abs(c.x) < 2.6f;
-                        if (!inChairZone) { kept.Add(triangles[t]); kept.Add(triangles[t + 1]); kept.Add(triangles[t + 2]); }
+                        var inOldFloor = c.z > 4.75f && c.z < 6.68f && c.y > bottom && c.y < CourtroomLayout.OldJudgePlatformY + .09f && Mathf.Abs(c.x) < 3.9f;
+                        var outsideSteps = Mathf.Abs(c.x) > 3.7f && c.y < .8f; // the authored base is wider than the narrower remodelled steps
+                        if (!inChairZone && !inOldFloor && !outsideSteps) { kept.Add(triangles[t]); kept.Add(triangles[t + 1]); kept.Add(triangles[t + 2]); }
                     }
                     mesh.SetTriangles(kept, sub);
                 }
@@ -298,9 +303,9 @@ namespace NizamEQanoon.Unity
             var root = new GameObject("Remodel Bench Chairs").transform;
             var wood = WoodMat(new Color(.17f, .09f, .05f), .62f);
             var leather = Mat(new Color(.30f, .045f, .04f), .68f); // buttoned oxblood leather: tight specular sheen
-            JudgeChair(root, 0f, 3.22f, .86f, wood, leather);     // presiding judge: tall back
-            JudgeChair(root, -1.75f, 2.78f, .72f, wood, leather); // puisne judges
-            JudgeChair(root, 1.75f, 2.78f, .72f, wood, leather);
+            JudgeChair(root, "Judge Chair Presiding", 0f, CourtroomLayout.JudgeSeatTopY + 1.12f, .78f, wood, leather);     // presiding judge: tall back
+            JudgeChair(root, "Judge Chair Left", -1.47f, CourtroomLayout.JudgeSeatTopY + .68f, .66f, wood, leather); // puisne judges, centred in their wall bays
+            JudgeChair(root, "Judge Chair Right", 1.47f, CourtroomLayout.JudgeSeatTopY + .68f, .66f, wood, leather);
         }
 
         private static void DeepenWindowViews()
@@ -316,7 +321,7 @@ namespace NizamEQanoon.Unity
         {
             // The authored back wall (front face z 6.54, cornice to z 6.40) is soft AI geometry with curtain-like flutes.
             // A crisp panelled backboard 1 cm in front of it hides that surface; the chairs stand against it.
-            const float face = 6.53f, floor = 1.71f, top = 4.88f, half = 3.58f;
+            const float face = 6.53f, floor = CourtroomLayout.JudgePlatformY, top = 4.88f, half = 3.58f;
             var root = new GameObject("Remodel Bench Back Panelling").transform;
             var body = WoodMat(new Color(.50f, .34f, .21f), .20f); var trim = WoodMat(new Color(.34f, .21f, .12f), .34f); var field = WoodMat(new Color(.60f, .42f, .26f), .18f); // oiled walnut: lighter, low sheen
             WoodBox("Backboard", root, new Vector3(0f, (floor + top) / 2f, face + .035f), new Vector3(half * 2f, top - floor, .07f), body);
@@ -340,9 +345,10 @@ namespace NizamEQanoon.Unity
             WoodBox("Centre Crest", root, new Vector3(0f, 4.72f, face - .05f), new Vector3(1.1f, .14f, .08f), trim);
         }
 
-        private static void JudgeChair(Transform root, float x, float backTop, float width, Material wood, Material leather)
+        private static void JudgeChair(Transform bench, string chairName, float x, float backTop, float width, Material wood, Material leather)
         {
-            const float floor = 1.71f, seatTop = 2.10f, front = 5.74f, back = 6.40f;
+            var root = new GameObject(chairName).transform; root.SetParent(bench, false); // one object per chair, so the overlap check can treat it as a single piece of furniture
+            const float floor = CourtroomLayout.JudgePlatformY, seatTop = CourtroomLayout.JudgeSeatTopY, front = 5.74f + CourtroomLayout.ChairShiftBack, back = 6.40f + CourtroomLayout.ChairShiftBack;
             var depth = back - front; var centreZ = (front + back) / 2f;
             WoodBox("Chair Base", root, new Vector3(x, (floor + seatTop - .1f) / 2f, centreZ), new Vector3(width - .06f, seatTop - .1f - floor, depth - .06f), wood);
             WoodBox("Chair Seat Frame", root, new Vector3(x, seatTop - .07f, centreZ), new Vector3(width, .06f, depth), wood);
@@ -417,7 +423,7 @@ namespace NizamEQanoon.Unity
         // A wood box with 8 mm rounded (bevelled, smooth-shaded) edges so exposed edges catch light like real joinery,
         // UVs scaled to its real dimensions (grain along each face's longer side, so wood never stretches), and a
         // per-piece grain offset so neighbouring boards don't repeat the same figure.
-        private static GameObject WoodBox(string name, Transform parent, Vector3 center, Vector3 size, Material material, float bevelSize = .008f)
+        private static GameObject WoodBox(string name, Transform parent, Vector3 center, Vector3 size, Material material, float bevelSize = .008f, Vector3? front = null)
         {
             const float metresPerRepeat = .5f;
             var item = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer)); item.transform.SetParent(parent, false); item.transform.position = center;
@@ -444,11 +450,12 @@ namespace NizamEQanoon.Unity
             // On a phone the narrow top, bottom and side faces of thin pieces (mouldings, caps, rails) are thinner than a pixel and, lit differently from the front face,
             // show as dotted lines. There they are shaded with the front face's normal so the whole piece reads as one surface. Desktop keeps true normals.
             var narrowShading = CourtroomRenderProbe.TryFlag("narrow", out var narrowOn) ? narrowOn : CourtroomRenderProbe.MobileQuality;
+            var frontFace = front ?? Vector3.back; // the face the cameras see: -z for the bench side of the room, +z for pieces that face it (rear wall)
             var narrowMax = CourtroomRenderProbe.TryNumber("narrowmax", out var narrowLimit) ? narrowLimit : .15f;
             foreach (var f in faces) // flat faces, inset by the bevel
             {
                 var c = Vector3.Scale(f.n, h); float eu = Mathf.Abs(Vector3.Dot(f.u, inner)), ev = Mathf.Abs(Vector3.Dot(f.v, inner));
-                var faceShade = narrowShading && f.n != Vector3.back && f.n != Vector3.forward && Mathf.Min(eu, ev) * 2f < narrowMax ? Vector3.back : f.n;
+                var faceShade = narrowShading && f.n != frontFace && f.n != -frontFace && Mathf.Min(eu, ev) * 2f < narrowMax ? frontFace : f.n;
                 int a = Vertex(c - f.u * eu - f.v * ev, f.n, faceShade), b = Vertex(c + f.u * eu - f.v * ev, f.n, faceShade), d = Vertex(c + f.u * eu + f.v * ev, f.n, faceShade), e = Vertex(c - f.u * eu + f.v * ev, f.n, faceShade);
                 Triangle(a, b, d, f.n); Triangle(a, d, e, f.n);
             }
@@ -535,10 +542,10 @@ namespace NizamEQanoon.Unity
             // Raised book rest in front of the presiding judge; it also screens the seated gown's lap folds (which the
             // Tripo mesh tears at the knees) from the well-side cameras.
             var wood = WoodMat(new Color(.22f, .11f, .06f), .5f);
-            WoodBox("Book Rest Riser", root, benchTop + new Vector3(0f, .09f, 0f), new Vector3(1.3f, .18f, .34f), wood);
-            var board = WoodBox("Book Rest Board", root, benchTop + new Vector3(0f, .2f, 0f), new Vector3(1.36f, .03f, .38f), wood).transform;
+            WoodBox("Book Rest Riser", root, benchTop + new Vector3(0f, .05f, 0f), new Vector3(1.0f, .10f, .30f), wood);
+            var board = WoodBox("Book Rest Board", root, benchTop + new Vector3(0f, .12f, 0f), new Vector3(1.06f, .03f, .34f), wood).transform;
             board.rotation = Quaternion.Euler(10f, 0f, 0f); // slopes down towards the judge
-            Box("Book Rest Leather", root, benchTop + new Vector3(0f, .217f, 0f), new Vector3(1.1f, .004f, .3f), Mat(new Color(.06f, .16f, .10f), .55f)).transform.rotation = board.rotation;
+            Box("Book Rest Leather", root, benchTop + new Vector3(0f, .137f, 0f), new Vector3(.86f, .004f, .26f), Mat(new Color(.06f, .16f, .10f), .55f)).transform.rotation = board.rotation;
         }
 
         private static void Bundles(Transform root, Vector3 top, int count, float yaw)
@@ -582,7 +589,7 @@ namespace NizamEQanoon.Unity
             var root = new GameObject("Witness Reading Ledge").transform;
             var wood = WoodMat(new Color(.66f, .46f, .28f), .42f);
             // The box's front rail runs along z at x ~3.27 (where the authored mic stood); she stands behind it at z 1.5.
-            const float ledge = .18f, x = 3.27f, z = 1.5f, length = 1.2f, depth = .2f;
+            const float ledge = .18f, x = 3.27f, z = 1.5f, length = .8f, depth = .2f;
             WoodBox("Ledge Block", root, new Vector3(x, railTop + ledge / 2f, z), new Vector3(depth, ledge, length), wood);
             WoodBox("Ledge Cap", root, new Vector3(x, railTop + ledge + .02f, z), new Vector3(depth + .05f, .04f, length + .05f), wood);
             Microphone(root, new Vector3(x, railTop + ledge + .04f, z - .38f), Quaternion.Euler(0f, 0f, -40f));

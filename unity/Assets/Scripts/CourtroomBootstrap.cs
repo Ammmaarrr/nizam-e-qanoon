@@ -26,9 +26,9 @@ namespace NizamEQanoon.Unity
             ConfigureLighting();
             if (camera.GetComponent<CourtroomSceneFinish>() == null) camera.gameObject.AddComponent<CourtroomSceneFinish>();
             var positions = gameObject.AddComponent<CourtroomPositions>();
-            // Feet on the platform behind the bench (1.71 m); the chair cushion is centred ~6.1 m deep. The earlier
+            // Feet on the platform behind the bench (CourtroomLayout.JudgePlatformY); the chair cushion is centred ~6 m deep. The earlier
             // 1.34 m anchor suited the old judge model, whose seated pose was sculpted into the mesh.
-            positions.Create(CourtroomPositionId.JudgeSeat, new Vector3(0, 1.71f, 6.05f));
+            positions.Create(CourtroomPositionId.JudgeSeat, new Vector3(0, CourtroomLayout.JudgePlatformY, 6.05f + CourtroomLayout.ChairShiftBack));
             positions.Create(CourtroomPositionId.DefenceSeat, new Vector3(-2.55f, 0f, -1.45f));
             positions.Create(CourtroomPositionId.ProsecutorSeat, new Vector3(2.55f, 0f, -1.45f));
             positions.Create(CourtroomPositionId.WitnessSeat, new Vector3(5.90f, .84f, 1.50f));
@@ -64,7 +64,7 @@ namespace NizamEQanoon.Unity
                 if (collider.Raycast(new Ray(new Vector3(-2.05f, 3f, -.35f), Vector3.down), out var hit, 3f)) evidencePosition = hit.point + Vector3.up * .015f;
             }
             positions.Get(CourtroomPositionId.EvidencePresentation).position = evidencePosition;
-            CreatePakistanFlag(new Vector3(1.17f, 1.71f, 6.30f)); // on the dais beside the presiding judge, draping over the side bay
+            CreatePakistanFlag(new Vector3(1.17f, CourtroomLayout.JudgePlatformY, 6.30f)); // on the dais beside the presiding judge, draping over the side bay
             var navigation = gameObject.AddComponent<CourtroomNavigation>(); navigation.Build(); positions.ValidateWalkable();
             var choreography = gameObject.AddComponent<CourtroomChoreographyController>();
             CreateAudience(choreography);
@@ -501,9 +501,9 @@ namespace NizamEQanoon.Unity
             CreateShadowSpot("Witness Spot", new Vector3(1.6f, 9.2f, -2.4f), new Vector3(3.8f, 1.2f, 1.5f), 36f, 1.0f);
             // Separation lights: a cool-neutral rim from behind each principal lifts dark hair, gowns and coats off the
             // brown woodwork without brightening the room. Narrow and shadowless.
-            CreateRimLight("Judge Rim", new Vector3(0f, 4.5f, 6.35f), new Vector3(0f, 2.55f, 5.85f), 34f, 1.1f);
+            CreateRimLight("Judge Rim", new Vector3(0f, 4.5f, 6.35f), new Vector3(0f, 2.55f - CourtroomLayout.JudgeDrop, 5.85f + CourtroomLayout.ChairShiftBack), 34f, 1.1f);
             // One soft, shadowless light on the presiding judge's face so it stays readable from every head angle and camera.
-            CreateFaceLight("Judge Face Fill", new Vector3(0f, 3.5f, 2.9f), new Vector3(0f, 2.7f, 6.05f), 46f, CourtroomRenderProbe.TryNumber("facelight", out var faceIntensity) ? faceIntensity : 1.2f);
+            CreateFaceLight("Judge Face Fill", new Vector3(0f, 3.5f, 2.9f), new Vector3(0f, 2.7f - CourtroomLayout.JudgeDrop, 6.05f + CourtroomLayout.ChairShiftBack), 46f, CourtroomRenderProbe.TryNumber("facelight", out var faceIntensity) ? faceIntensity : 1.2f);
             CreateRimLight("Witness Rim", new Vector3(5.4f, 3.3f, 2.6f), new Vector3(3.7f, 1.95f, 1.5f), 28f, 1.0f);
             CreateRimLight("Defence Rim", new Vector3(-2.2f, 3.6f, 3.4f), new Vector3(-2.55f, 1.55f, .65f), 26f, .8f);
             CreateRimLight("Prosecution Rim", new Vector3(2.2f, 3.6f, 3.4f), new Vector3(2.55f, 1.55f, .65f), 26f, .8f);

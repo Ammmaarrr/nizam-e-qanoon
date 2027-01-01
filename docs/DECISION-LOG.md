@@ -8661,3 +8661,10 @@ Area: process / Unity client · Status: accepted by the owner (branch `polish/co
   changes there. It uses only clips already in the project; mouth movement stays in Phase 6.
 - Extends D-279, which listed six phases.
 - Opening shot fix (round 2): the last opening shot and the hearing view now share `FaceFramingLook`, so the portrait is never cut and the camera does not jump. Proof in `docs/nomosphere-polish/phase-1/round-2/` and `video/round-2/`.
+
+### D-282 · 2027-01-01 · Phase 2 of the courtroom polish: furniture heights, sizes and an overlap check
+Area: Unity client · Status: candidate (branch `polish/courtroom-visuals`)
+- The judges' platform drops from y 1.71 to 1.33 (seat 0.45 above it); shared heights live in `CourtroomLayout.cs`. Chairs, steps, bookshelves, clock, witness ledge and book rest are moved or resized as in PROMPT.md; no object was removed.
+- `FurnitureOverlapTests` (PlayMode) fails on furniture overlaps deeper than 1 cm; the only allowed contact is the bench returns passing through the platform.
+- `WoodBox` takes a `front` direction so rear-wall narrow faces are shaded from the side that faces the bench.
+- Tests: EditMode 50/50, PlayMode 46/46; 18.5 fps on the A07. Proof: `docs/nomosphere-polish/phase-2/`.

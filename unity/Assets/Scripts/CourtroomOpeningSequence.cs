@@ -16,8 +16,8 @@ namespace NizamEQanoon.Unity
         private const string CaseCaption = "CRIMINAL APPEAL No. 247/2026  ·  AHMED KHAN v. THE STATE";
 
         // Judge's entrance along the dais in front of the chairs (feet hidden by the bench front), then the seat.
-        private static readonly Vector3 JudgeEntry = new Vector3(-3.45f, 1.71f, 5.5f);
-        private static readonly Vector3 JudgeArrival = new Vector3(0f, 1.71f, 5.5f);
+        private static readonly Vector3 JudgeEntry = new Vector3(-3.45f, CourtroomLayout.JudgePlatformY, 5.5f);
+        private static readonly Vector3 JudgeArrival = new Vector3(0f, CourtroomLayout.JudgePlatformY, 5.5f);
         private static readonly Vector3 Offstage = new Vector3(-3.45f, -20f, 5.5f); // below the floor, out of every shot
         private static readonly Vector3 AccusedRisen = new Vector3(-3.25f, 0f, -2.0f);
 

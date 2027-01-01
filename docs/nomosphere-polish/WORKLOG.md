@@ -2,6 +2,31 @@
 
 Newest at the top. Written only by the builder. See LOOP.md for what to include and what must never be committed.
 
+## 2027-01-01 - Phase 2, round 1 - furniture (ready for review)
+
+**State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`).
+
+**Done (nothing deleted, everything only moved or resized).**
+- Judge platform lowered from y 1.71 to 1.33, seat 0.45 above it. Heights now live in one file, `CourtroomLayout.cs`; the judge seat, flag, `Judge Face Fill` and `Judge Rim` targets, `JudgeEntry`/`JudgeArrival` and the chair and back-panelling floors all read it. The authored dais floor band and chair upholstery are trimmed out of the dais mesh and a clean `Remodel Judge Platform` box is the only floor behind the bench. Back panelling now starts at the new floor.
+- Chairs 10 cm further forward; widths 0.78 (presiding) and 0.66 (side); side chairs at x +/-1.47; back heights lowered with the seat. Each chair is now one object.
+- Dais steps x +/-3.80 lower and +/-3.66 upper, ending at z 7.3; the authored dais base wider than that is trimmed. Bench returns shortened so they clear the back pilasters.
+- Bookshelves 1.12 m wide at x +/-7.93 on the lower floor; clock centred above the left one. Witness ledge 0.8 m. Book rest slimmer and lower.
+- Reviewer's carry-ins: `WoodBox` takes a `front` direction; the rear wall and its panels pass `Vector3.forward`, so narrow faces there use the face that looks at the bench. The judge lights and the J1 camera aim were re-checked after the drop (J1 below).
+
+**Overlap check.** New PlayMode test `FurnitureOverlapTests` (per-renderer boxes, fails over 1 cm, allowed list with reasons; writes a report). Before (`overlap-check/before.txt`, coarse group boxes, unmodified scene): back panelling x chairs 15 cm, chairs x bench joinery 30.5 cm, steps/joinery/chairs x authored dais. After (`overlap-check/after.txt`): the test passes; one allowed contact, the bench returns standing on the lower step through the platform. The before and after runs used different comparison rules (the test was refined after the first run), so they show the direction, not a like-for-like count.
+
+**Tests.** EditMode 50/50. PlayMode 46/46 (45 old + the new one). My first run of the new test left its scene behind and broke the window test after it; it now cleans up.
+
+**Phone (A07, build from this commit).** 369 frames in 20 s = 18.5 fps, same as Phase 1. `phone/` has the front page, opening, the four camera views (Judge J1, Judge J2, Full Court Centre and Side); `video/p2-judge-walks-in.mp4` (+ contact sheet) shows the judge walking in and sitting. In J1 the face is above the dialogue panel and the portrait is clear of the frame; in J2 the bookshelves stand on the floor and the clock is over the left one.
+
+**Close-ups are from the desktop editor, not the phone** (`editor-closeups/`): the three chairs, both bookshelf feet, the witness ledge and a side view of the dais. The phone has no free camera, so I placed the desktop camera by hand. They show the desktop renderer, not the phone's.
+
+**Not done or not checked.**
+- Bare dais, gaps, torn lap: I saw none in the views above. In the presiding-chair close-up the judge's robe hangs over the front of the seat; it reads as a seated pose, but I did not check the lap from every side.
+- The phone J1 offset was not re-tuned; the existing values gave a good frame.
+- Right-hand bookshelf and ledge only checked on the desktop.
+- A fresh `unity/.utmp/` folder is not committed. `BuildNomosphereAndroid.cs.meta` is included (it was missing).
+
 ## 2027-01-01 - Phase 1, round 2 - run 4 (reviewer's three fixes; ready for review)
 
 **State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`).
