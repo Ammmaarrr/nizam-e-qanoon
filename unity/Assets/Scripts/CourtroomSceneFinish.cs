@@ -62,6 +62,12 @@ namespace NizamEQanoon.Unity
             occlusion.radius.Override(.35f);
             occlusion.ambientOnly.Override(false);
 
+            // Diagnostic switches; no effect unless the probe file exists on the device (see CourtroomRenderProbe).
+            if (CourtroomRenderProbe.TryFlag("ao", out var aoOn)) occlusion.enabled.Override(aoOn);
+            if (CourtroomRenderProbe.TryFlag("smaa", out var smaaOn))
+                layer.antialiasingMode = smaaOn ? PostProcessLayer.Antialiasing.SubpixelMorphologicalAntialiasing : PostProcessLayer.Antialiasing.None;
+            if (CourtroomRenderProbe.TryFlag("postfx", out var postOn) && !postOn) { enabled = false; Destroy(layer); return; }
+
             var holder = new GameObject("Courtroom scene finish") { layer = VolumeLayer };
             holder.transform.SetParent(transform, false);
             volume = holder.AddComponent<PostProcessVolume>();

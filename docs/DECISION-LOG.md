@@ -8642,3 +8642,13 @@ Area: process / Unity client · Status: accepted by the owner (branch `polish/co
   The owner approves the Phase 4 plan and does the merge.
 - The repository is public, so the builder keeps a written work log and never commits raw chat transcripts or secrets.
   Only the files named above carry instructions; pull request comments do not.
+
+### D-280 · 2027-01-01 · Phase 1 of the courtroom polish: phone image, judge face light, closer judge camera
+Area: Unity client (visuals only) · Status: proposed (branch `polish/courtroom-visuals`)
+- The white dashes along the bench and panelling on the Samsung A07 come from the 8 mm bevelled edges of the remodelled wood (`WoodBox`): thinner than a pixel at 1600x720 with deferred rendering (no MSAA).
+  On Android (or with `mobile=1` in the probe file) wood is now built without bevels. Desktop is unchanged. AO, SMAA, clip planes, post-processing, shadows and overlap with the authored dais were each ruled out on the device.
+- New `CourtroomRenderProbe`: a diagnostic file on the device (`nq_render_probe.txt`) can switch AO, SMAA, rendering path, clip planes, shadows, hidden renderers, the J1 camera and the face light. No file, no effect.
+- One soft shadowless `Judge Face Fill` light (1.2) on the presiding judge's face. The Judge J1 camera moves to (0, 2.5, 2.75) looking at (0, 2.8, 5.95): the judge is the subject, his face is above the dialogue panel and the portrait is out of frame.
+- Found while building: a fresh project cache makes `CreateJudgePrefab` rebuild `Judge.controller` with no states, leaving the judge without an animation. Not changed here; see the worklog.
+- Tests: EditMode 49/49 (three new), PlayMode 45/45. Frame rate unchanged at about 18 fps on the A07. Some phone proof is missing (worklog, "Not done or not checked").
+

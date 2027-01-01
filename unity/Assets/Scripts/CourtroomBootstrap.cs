@@ -19,6 +19,7 @@ namespace NizamEQanoon.Unity
             Application.runInBackground = true;
             var camera = Camera.main ?? new GameObject("Main Camera", typeof(Camera)).GetComponent<Camera>(); camera.tag = "MainCamera"; camera.fieldOfView = 38.89f; camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(.04f, .055f, .075f); camera.transform.position = new Vector3(0, 2.85f, -5.2f); camera.transform.LookAt(new Vector3(0, 2.35f, 3.5f));
             camera.allowHDR = true; camera.renderingPath = RenderingPath.DeferredShading; QualitySettings.shadows = ShadowQuality.All; QualitySettings.shadowResolution = ShadowResolution.High; QualitySettings.shadowDistance = 35f; QualitySettings.shadowCascades = 2; // 0 is not a valid cascade count and silently disables all directional shadows.
+            CourtroomRenderProbe.ApplyToCamera(camera); // no effect unless the diagnostic file exists on the device
             var listener = FindFirstObjectByType<AudioListener>() ?? camera.gameObject.AddComponent<AudioListener>(); listener.enabled = true;
             // A stopped/restarted Editor session can retain a paused or zeroed listener even when Game-view audio is unmuted.
             AudioListener.pause = false; AudioListener.volume = 1f;
@@ -51,6 +52,7 @@ namespace NizamEQanoon.Unity
             CreateEnvironment();
             // Set dressing is added before the NavMesh bake so the rostrum is carved as an obstacle.
             CourtroomSetDressing.Apply();
+            CourtroomRenderProbe.ApplyToScene(); // no effect unless the diagnostic file exists on the device
             var deskSurface = GameObject.Find("Approved_CounselDesk_Left_LOD0");
             var evidencePosition = new Vector3(-2.05f, 1.05f, -.35f);
             if (deskSurface != null)
@@ -500,6 +502,8 @@ namespace NizamEQanoon.Unity
             // Separation lights: a cool-neutral rim from behind each principal lifts dark hair, gowns and coats off the
             // brown woodwork without brightening the room. Narrow and shadowless.
             CreateRimLight("Judge Rim", new Vector3(0f, 4.5f, 6.35f), new Vector3(0f, 2.55f, 5.85f), 34f, 1.1f);
+            // One soft, shadowless light on the presiding judge's face so it stays readable from every head angle and camera.
+            CreateFaceLight("Judge Face Fill", new Vector3(0f, 3.5f, 2.9f), new Vector3(0f, 2.7f, 6.05f), 46f, CourtroomRenderProbe.TryNumber("facelight", out var faceIntensity) ? faceIntensity : 1.2f);
             CreateRimLight("Witness Rim", new Vector3(5.4f, 3.3f, 2.6f), new Vector3(3.7f, 1.95f, 1.5f), 28f, 1.0f);
             CreateRimLight("Defence Rim", new Vector3(-2.2f, 3.6f, 3.4f), new Vector3(-2.55f, 1.55f, .65f), 26f, .8f);
             CreateRimLight("Prosecution Rim", new Vector3(2.2f, 3.6f, 3.4f), new Vector3(2.55f, 1.55f, .65f), 26f, .8f);
@@ -518,6 +522,14 @@ namespace NizamEQanoon.Unity
             light.transform.SetPositionAndRotation(position, Quaternion.LookRotation(target - position));
             light.spotAngle = angle; light.innerSpotAngle = angle * .5f; light.range = Vector3.Distance(position, target) + 1.5f;
             light.intensity = intensity; light.color = new Color(.92f, .95f, 1f); light.shadows = LightShadows.None;
+        }
+
+        private static void CreateFaceLight(string name, Vector3 position, Vector3 target, float angle, float intensity)
+        {
+            var light = new GameObject(name, typeof(Light)).GetComponent<Light>(); light.type = LightType.Spot;
+            light.transform.SetPositionAndRotation(position, Quaternion.LookRotation(target - position));
+            light.spotAngle = angle; light.innerSpotAngle = angle * .3f; light.range = Vector3.Distance(position, target) + 1.5f;
+            light.intensity = intensity; light.color = new Color(1f, .93f, .84f); light.shadows = LightShadows.None;
         }
 
         private static void CreateAccentLight(string name, Vector3 position, Color color, float range, float intensity)

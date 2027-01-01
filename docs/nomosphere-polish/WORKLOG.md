@@ -2,6 +2,65 @@
 
 Newest at the top. Written only by the builder. See LOOP.md for what to include and what must never be committed.
 
+## 2027-01-01 - Phase 1, round 1 - run 2 (code done; phone proof partly missing)
+
+**State:** `turn: builder`, `state: work`. Not handed over yet: see "Not done or not checked".
+
+**Findings A to I.** Confirmed from the code in this run: B (Gamma colour space with HDR grading mode), I.1 (judge platform y 1.71, seat y 2.10, bench top y 2.015),
+C's suspects exist (deferred set in code, SMAA High, AO on, no clip planes set). Not yet measured against the FBX geometry: A and I.2 to I.5. They belong to Phases 2 and 3.
+
+**Finding C: cause found on the A07 (one switch at a time, same camera, screenshots in `phase-1/probe/`).**
+A build with a diagnostic file (`nq_render_probe.txt` in the app's files folder; absent file = no change) let me flip one suspect per run:
+| Switch | White dashes along the bench and panelling |
+|---|---|
+| baseline | yes |
+| ambient occlusion off | still there |
+| SMAA off | still there |
+| near 0.5 / far 300 | still there |
+| all post-processing off | still there |
+| shadows off | still there |
+| hide authored dais renderers | still there |
+| hide the remodelled bench | gone (authored bench underneath is clean) |
+| forward instead of deferred | cannot judge: the room goes almost black (per-pixel light limit) |
+| normal map off only / gloss 0.3 only | still there |
+| **bevel 0 on the wood boxes** | **mostly gone** |
+| bevel 0 + normal map off + gloss 0.3 | cleanest |
+Cause: `WoodBox` builds 8 mm bevelled edges so joinery "catches light". On the A07 (1600x720, deferred, so no MSAA) each bevel strip is thinner than a pixel and
+breaks into white dashes. The desktop capture is higher resolution, which is why it looked clean there. It is not z-fighting with the authored model, not depth precision, not AO or SMAA.
+**Fix:** `CourtroomRenderProbe.MobileQuality` (true on Android, or `mobile=1`); `WoodBox` builds with no bevel on that path (and skips the bevel strips and corner caps). Desktop unchanged.
+
+**Torn robe (D).** Looked at the judge in the J1 close view on the phone (`phase-1/after/`). A lighter, ragged patch is still visible around the lap and hands. I did not find a separate cause (no z-fighting
+visible, pose is the seated sculpt clip), so I treat it as baked into the mesh and leave it for Phase 2, as PROMPT.md says. Not confirmed by a hidden-object test.
+
+**Face light.** `Judge Face Fill`: one soft spot, no shadows, 46 degrees, from (0, 3.5, 2.9) at the judge's face, intensity 1.2 (tested 0 / 0.8 / 1.6 via the probe file; 1.6 also washed out the chair back).
+Effect is modest but the face is clearer with the head bowed.
+
+**J1 camera (E).** Moved from (0, 2.6, 0.9) looking at (0, 2.25, 5.95) to (0, 2.5, 2.75) looking at (0, 2.8, 5.95). The judge fills the middle of the frame, his face is above the dialogue panel, the portrait is fully out of frame
+(no longer cut by the top bar). Tested (0, 2.45, 3.3) too: face fine, but the body is cut off by the panel, so not used. Default field of view unchanged. The opening sequence's last shot uses the same values (shared properties).
+The old position is kept by `j1pos` / `j1look` in the probe file for comparison. The "after" pictures were taken with the old camera, the new camera, and face light off/1.6.
+
+**Important side finding (not fixed, not in scope): a fresh project cache breaks the judge.** `CreateJudgePrefab` rebuilds `Judge.controller` whenever the judge model is imported. In a fresh checkout's first import it
+produced a controller with 0 animation states (the committed one has 16). Every APK I built from this fresh worktree before I noticed showed the judge as a head above the bench. After restoring the committed
+controller, prefab, animations and material from git, the next builds kept 16 states and the judge shows normally. Anyone building from a fresh clone needs the same restore. I did not change the postprocessor.
+
+**Other setup notes.** The disk holding the repo ran out of space during a build; I moved this worktree's regenerable Unity cache (`Library`) to another drive and linked it back. Nothing else was touched.
+
+**Tests.** Baseline (before changes): EditMode 46/46, PlayMode 45/45. After: EditMode 49/49 (three new tests for the probe and the J1 defaults), PlayMode 45/45 (run before the three tests were added; PlayMode code is unchanged since).
+
+**Frame rate on the A07** (same procedure each time: relaunch, Begin Hearing, wait 45 s, count presented frames in 20 s from SurfaceFlinger timestats; the device presents at 30 Hz at best):
+- before (older build of the main checkout, D-276 era): 361 frames = 18.1 fps, and 300 frames = 15.0 fps.
+- after (this branch, Phase 1): 359 frames = 18.0 fps (one run). The second run did not happen because the phone went offline.
+So: no measurable change; it stays well below 30 fps. Phase 1 did not make it slower or faster; the scene's cost is elsewhere (about 20 realtime lights, 55,000 triangle characters: Phases 4 and 5).
+Note: these were not taken from `HardLock` but from the normal flow, so the camera view was not identical between runs; treat as rough.
+
+**Files changed:** `CourtroomRenderProbe.cs` (new), `CourtroomBootstrap.cs`, `CourtroomCameraController.cs`, `CourtroomOpeningSequence.cs`, `CourtroomSceneFinish.cs`, `CourtroomSetDressing.cs`, `RenderProbeTests.cs` (new).
+
+**Not done or not checked (phone went offline):**
+- A second "after" frame-rate run.
+- Final "after" screenshots of the build with the baked defaults in the same views as the "before" set (wide centre, side, J2, front page). The pictures in `phase-1/after/` come from the probe-tuned builds, which match the baked J1 camera; the bevel-free wood was last looked at on the phone in the probe tests, not again in the final build's wide views.
+- The mobile path was confirmed only through the `bevel=0` probe test, not yet by a capture of the final build's bench on the phone.
+- Movement clips were not re-recorded (no animation code changed; the judge's light and camera changed, so the J1 clips would differ).
+
 ## 2027-01-01 - Phase 1, round 1 - run 1 (before-record only; no code changed yet)
 
 **State:** `turn: builder`, `state: work`. This run only made the "before" record (screenshots and movement videos).
