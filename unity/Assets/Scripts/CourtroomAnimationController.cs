@@ -24,6 +24,17 @@ namespace NizamEQanoon.Unity
             if (characters.TryGetValue(characterId, out var character)) character.Play(action);
         }
 
+        // Has one character look at another (null target: look ahead again). Only the judge is given a head look, and only
+        // where the rig is humanoid; the turn itself is small and slow (CourtroomHeadLook).
+        public void Attend(string characterId, string targetId)
+        {
+            if (!characters.TryGetValue(characterId, out var character)) return;
+            var animator = character.GetComponent<Animator>();
+            if (animator == null || !animator.isHuman) return;
+            var look = character.GetComponent<CourtroomHeadLook>() ?? character.gameObject.AddComponent<CourtroomHeadLook>();
+            look.Target = targetId != null && targetId != characterId && characters.TryGetValue(targetId, out var target) ? target.transform : null;
+        }
+
         public void Move(string characterId, CourtroomPositionId destination, CourtroomAnimationAction arrival = CourtroomAnimationAction.Idle)
         {
             if (characters.TryGetValue(characterId, out var character)) character.MoveTo(destination, arrival);

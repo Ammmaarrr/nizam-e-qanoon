@@ -63,12 +63,27 @@ namespace NizamEQanoon.Unity
                 animationController.MoveIfElsewhere(CourtroomCharacterIds.Defence, CourtroomPositionId.DefenceStanding, CourtroomAnimationAction.Listen);
         }
 
+        // The judge looks at whoever is speaking, and while he speaks himself at the advocate or witness last heard.
+        private string lastHeard = CourtroomCharacterIds.Defence;
+        private void DirectJudgesGaze(CourtroomEvent courtroomEvent)
+        {
+            var speaker = courtroomEvent.speakerId;
+            if (string.IsNullOrEmpty(speaker) || courtroomEvent.type == CourtroomEventType.SystemNotice) return;
+            if (speaker == CourtroomCharacterIds.Judge) animationController.Attend(CourtroomCharacterIds.Judge, lastHeard);
+            else if (speaker == CourtroomCharacterIds.Defence || speaker == CourtroomCharacterIds.Prosecution || speaker == CourtroomCharacterIds.Witness)
+            {
+                lastHeard = speaker;
+                animationController.Attend(CourtroomCharacterIds.Judge, speaker);
+            }
+        }
+
         public void BeginAdvocateTurn()
         {
             playerMovement?.SetLocked(true);
             if (Closing) animationController.Move(CourtroomCharacterIds.Prosecution, CourtroomPositionId.ProsecutorStanding, CourtroomAnimationAction.Listen);
             animationController.Move(CourtroomCharacterIds.Defence, AdvocatePlace(CourtroomCharacterIds.Defence), CourtroomAnimationAction.Speak);
             ClearTheLine(CourtroomCharacterIds.Defence);
+            animationController.Attend(CourtroomCharacterIds.Judge, CourtroomCharacterIds.Defence); // the Court listens to the advocate
             cameraController.SnapFocus(CourtroomCameraTarget.Defence);
             dialogue.RefreshCameraLabel();
         }
@@ -92,6 +107,7 @@ namespace NizamEQanoon.Unity
             }
             var startsMovement = courtroomEvent.type == CourtroomEventType.WitnessCalled || courtroomEvent.type == CourtroomEventType.WitnessReturned || courtroomEvent.type == CourtroomEventType.Objection || courtroomEvent.type == CourtroomEventType.LawyerSpeak || courtroomEvent.type == CourtroomEventType.StudentSpeak;
             if (!startsMovement) animationController.Play(courtroomEvent.speakerId, courtroomEvent.animation);
+            DirectJudgesGaze(courtroomEvent);
             if (courtroomEvent.type != CourtroomEventType.SystemNotice)
                 cameraController.Focus(courtroomEvent.camera);
             if (courtroomEvent.type == CourtroomEventType.CourtAdjourned && choreography != null)

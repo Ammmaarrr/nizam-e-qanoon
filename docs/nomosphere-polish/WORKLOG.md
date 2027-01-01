@@ -2,6 +2,33 @@
 
 Newest at the top. Written only by the builder. See LOOP.md for what to include and what must never be committed.
 
+## 2027-01-02 - Phase 2b, round 1 - character movement (ready for review)
+
+**State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`).
+
+**Baseline the reviewer asked for.** Bilal's unmodified `main` (8acd8d0e), built once and counted on the A07 in the same hearing state: **281 frames in 20 s = 14.1 fps**. The branch after Phases 1 and 2 measured 15.1 fps, so those phases did not cost frame rate. After Phase 2b: **327 frames in 20 s = 16.4 fps**. The hearing state was not identical between the three runs (each resumed the saved session at a slightly different moment), so treat the differences as noise, not a gain.
+
+**What I confirmed, and what I changed** (no new clips, no change to events, dialogue, order or objection timing, and the camera director is untouched).
+- *No blending:* confirmed. Both `JudgeAnimationBinding.Play` and `CourtroomAnimationBinding.Play` used `animator.Play(name, 0, 0f)`. Both now call `CourtroomClipBlend.Play`: a 0.25 s cross-fade from the current pose, and a clip that is already playing is left alone (a finished one-shot plays again). A state the animator does not have keeps the old behaviour.
+- *Judge looks down and hardly moves:* confirmed. New `CourtroomHeadLook` (judge only, humanoid rigs only) turns head and a little neck after the body clip, at most 35 degrees sideways and 8 up or 18 down, faded over 0.6 s. `CourtroomEventDispatcher.DirectJudgesGaze`: he looks at whoever speaks (defence, prosecution, witness); while he speaks he looks at the person last heard; on the player's turn he looks at the defence.
+- *Walking to sitting hidden by a cut:* not changed; the cross-fade softens it but I did not re-time the camera.
+- *Mouth:* untouched (Phase 6).
+- *Counsel visible before the cut when the player submits:* left alone; I did not change the director.
+- *Foot sliding:* `CourtroomAnimationBinding.SetLocomotion(speed, worldSpeed)` plays the walk at the agent's actual speed divided by the walk clip's own root speed, clamped 0.6 to 1.4, and resets to 1 on any other clip. Agent speed is still 1.5 m/s; I did not change navigation or routes.
+- *People who wait:* idle and listen clips now start at a random point (0 to 3 s), so they do not breathe in step.
+
+**Tests.** EditMode 72/72, PlayMode 49/49.
+
+**Proof** (`phase-2b/`): A07 clips, about 15 s each, before and after, same names: `judge-walks-in-and-sits` and `judge-speaking`. Before = unmodified Bilal `main` (the phone had resumed session data), after = this build from a fresh install with app data cleared, so the after clip starts from the prologue and the cuts fall at different times. The judge walks in, sits at the lowered platform, and speaks in the J1 view in the after clip; opening shot and hearing view match, no jump, the portrait is not cut.
+
+**Not done or not checked.**
+- **Two of the four clips are missing:** "counsel submitting" and "witness being called and standing". They need a scripted run through the interface that I did not get to; I did not guess.
+- The head turn is small. At phone size in the J1 view I cannot tell the look-at from the idle pose, so I cannot claim it is visible. Please look at `after/judge-speaking.mp4` and say if it needs to be larger.
+- Foot sliding was changed by calculation, not measured on the phone; I did not check the feet frame by frame.
+- Whether the random idle offsets visibly break up the row of waiting people was not checked.
+- The clip timing differs between before and after, as said above.
+- The service ran in scripted mode: the Kaggle live backend was tried for 4 minutes and was still queued.
+
 ## 2027-01-01 - Phase 2, round 2 - on Bilal's version (ready for review)
 
 **State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`). **Branch change:** this work is on `nomosphere-on-bilal`, not `polish/courtroom-visuals` (owner's decision, D-427). It is Bilal's `main` (8acd8d0e) with Phases 1 and 2 re-applied and the three round 2 fixes below. His restyle changes the whole look of the room, the interface and the hearing flow, so please judge the pictures as the new baseline. The rear wall code is gone (he removed it), so the reviewer's carry-in about the rear wall has nothing left to check, and there is no Accused A1 view in the camera cycle of this version.

@@ -21,7 +21,7 @@ namespace NizamEQanoon.Unity
                 : action == CourtroomAnimationAction.Walk ? "Judge_Walk" : "Judge_Idle";
             // The entrance walk exists only on the Tripo re-rig; older rigs stand instead.
             if (action == CourtroomAnimationAction.Walk && animator != null && !animator.HasState(0, Animator.StringToHash(LastClipName))) LastClipName = "Judge_Stand";
-            if (animator != null) animator.Play(LastClipName, 0, 0f);
+            CourtroomClipBlend.Play(animator, LastClipName);
             CourtroomGestureLayer.Play(animator, LastClipName);
         }
     }

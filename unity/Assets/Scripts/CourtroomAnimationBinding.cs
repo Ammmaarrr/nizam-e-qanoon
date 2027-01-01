@@ -13,10 +13,31 @@ namespace NizamEQanoon.Unity
         public void Play(CourtroomAnimationAction action)
         {
             locomoting = false;
+            if (animator != null) animator.speed = 1f;
             var suffix = action == CourtroomAnimationAction.Speak ? "Speak" : action == CourtroomAnimationAction.Listen ? "Listen" : action == CourtroomAnimationAction.Stand ? "Stand" : action == CourtroomAnimationAction.Sit ? "Sit" : action == CourtroomAnimationAction.Walk ? "Walk" : action == CourtroomAnimationAction.Gesture ? "Gesture" : "Idle";
             LastClipName = clipPrefix + "_" + suffix;
-            if (animator != null) animator.Play(LastClipName, 0, 0f);
+            CourtroomClipBlend.Play(animator, LastClipName);
             CourtroomGestureLayer.Play(animator, LastClipName);
+        }
+
+        private float walkClipSpeed = -1f;
+        // The walking clip's own forward speed (metres per second of root travel); zero when the clip carries none.
+        private float WalkClipSpeed()
+        {
+            if (walkClipSpeed >= 0f) return walkClipSpeed;
+            walkClipSpeed = 0f;
+            if (animator == null || animator.runtimeAnimatorController == null) return walkClipSpeed;
+            foreach (var clip in animator.runtimeAnimatorController.animationClips)
+                if (clip != null && clip.name.IndexOf("Walk", System.StringComparison.OrdinalIgnoreCase) >= 0 && clip.averageSpeed.magnitude > .1f) { walkClipSpeed = clip.averageSpeed.magnitude; break; }
+            return walkClipSpeed;
+        }
+
+        // Plays the walk at the pace the body actually travels, so the feet do not slide (clamped so a stop or start does not look odd).
+        public void SetLocomotion(float normalizedSpeed, float worldSpeed)
+        {
+            SetLocomotion(normalizedSpeed);
+            var clipSpeed = WalkClipSpeed();
+            if (animator != null && clipSpeed > 0f && worldSpeed > .05f) animator.speed = Mathf.Clamp(worldSpeed / clipSpeed, .6f, 1.4f);
         }
 
         public void SetLocomotion(float normalizedSpeed)

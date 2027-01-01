@@ -24,7 +24,7 @@ namespace NizamEQanoon.Unity
             var binding = GetComponent<CourtroomAnimationBinding>();
             if (binding == null) return;
             var speed = agent != null && agent.isOnNavMesh ? agent.velocity.magnitude / Mathf.Max(agent.speed, .01f) : 1f;
-            binding.SetLocomotion(speed);
+            binding.SetLocomotion(speed, agent != null && agent.isOnNavMesh ? agent.velocity.magnitude : 3f);
         }
 
         public void Initialize(string characterId, CourtroomCharacterRole role, CourtroomPositions positionMap, CourtroomPositionId initialPosition)

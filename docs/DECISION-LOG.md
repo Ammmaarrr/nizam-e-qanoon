@@ -14136,3 +14136,10 @@ Area: process / Unity client · Status: accepted by the owner (the phase); scope
 - D-410 and D-414 already give a camera director and counsel who walk, so 2b keeps those and changes only the bodies: blended
   clips, the judge looking at the person he speaks to, no sliding feet, idle movement. No new animation files without the
   owner. Recorded in `docs/nomosphere-polish/PROMPT.md`.
+
+### D-429 · 2027-01-02 · Phase 2b of the courtroom polish: blended body clips, the judge's gaze, walking pace, staggered idles
+Area: Unity client · Status: candidate (branch `nomosphere-on-bilal`)
+- `CourtroomClipBlend` cross-fades body clips (0.25 s) and does not restart a clip already playing; `CourtroomHeadLook` turns the judge's head, at most 35 degrees, towards the speaker or the person last heard; the walk plays at the agent's real speed; idle and listen clips start at random offsets.
+- The camera director, the events, the dialogue and the objection timing are unchanged.
+- Baseline measured: Bilal's `main` 14.1 fps, this branch 16.4 fps on the A07 (different hearing states). EditMode 72/72, PlayMode 49/49.
+- Two of four proof clips were not recorded; see WORKLOG.md.
