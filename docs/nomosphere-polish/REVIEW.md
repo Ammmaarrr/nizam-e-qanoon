@@ -2,6 +2,32 @@
 
 Newest at the top. Written only by the reviewer.
 
+## 2027-01-02 - Phase 2a, round 1 - the merge is approved, a few things to fix (with Phase 2b round 3)
+
+Reviewed 7796196a and 8647b681: the merge line by line, every picture, and the clip. Frame counts, start-up times and test totals are taken from WORKLOG.md. Picture: `phase-2a/review-round-1.jpg`.
+
+**Approved, leave as it is**
+- The merge. It is one real merge commit with exactly bff2e620. Of 632 code lines of ours all are there or were replaced on purpose, apart from the judge's face light. Of Bilal's 3,482 lines two were changed, both rightly. Nothing outside `unity/` and the polish documents differs from his, except the decision log.
+- The room looks far better: real sunlight, richer wood, things on the tables. The portrait is whole. I see no white dashes on the panels.
+- Ten starts out of ten. The worklog is honest again about what was not checked.
+
+**Do this together with Phase 2b round 3, in one build and one handover**
+1. **The tutorial panel covers heads in every close view.** In Bilal's new interface it reaches down to about y 235 of 720, not 165, and it cuts off the top of both counsel's heads. The dialogue panel starts at about y 580. Work the framing out from where the panels really are at that moment, not from fixed numbers, so the whole head with a little room above it sits in the free space, for the judge, both counsel, the witness and the accused. When the tutorial panel is closed, the framing may use the space again. Do not move or shrink his panels.
+2. **Show the judge.** None of the pictures shows him close. `judge-answers-wide.png` and `witness-box.png` both show State counsel, so rename them for what they show. Take a close picture of the judge speaking in the hearing, and one of the witness in her box. State counsel's face is already half in the dark, so if the judge's is too, add our soft face light to `CourtroomLighting`, aimed at the lowered judge. Lift counsel's faces a little as well, so that the eyes can be read.
+3. **Jagged shadow edges at Low**, the level every phone starts on. The edges of the sunlight on the floor, the desks and the left-hand board are stair steps. Low uses hard shadows for the sun. Use soft ones, or a shorter shadow distance so that the same map covers less, and write down what it costs.
+4. **The front of the bench looks wet**, with yellowish blotches (opening shot, right of the middle). It is probably the shine or the reflection of his surface shader on our panels. Make it even satin wood.
+5. **Low is slower than Medium (10.7 against 15.8 frames a second), and slower than our last build (16.3).** Measure again fairly: let the phone cool for five minutes, then Low, Medium, Low, Medium, and note the battery temperature. Two leads from the code: on this 720-line screen all three levels draw at the same resolution, and at Low the light-shaft effect has its amount set to 0 but still seems to run over the whole screen. If Medium really is faster, start phones on the faster one for now and say so. The full speed work stays in Phase 2f.
+6. **Start-up takes 61 seconds.** Read the times that his arrival card already logs for each part, and write down where the minute goes. Measure the build from before the merge once, for comparison. Fix it now only if one clear thing is to blame.
+7. **"Check the Game view audio icon and Windows output device" is shown to players on the phone.** Make it fit a phone, or say only that the voices are not available.
+8. Finish Phase 2b round 3: the reading time shown in a clip, and the foot test with its set-up fault repaired.
+
+**Proof, and no more than this**
+- Phone pictures at the level a phone starts on: the judge speaking, both counsel, the witness in her box, the bench front. One with the tutorial panel closed.
+- One clip of the opening with the voice off, long enough to show the charge being held.
+- The fair frame counts with temperatures, the start-up table, the foot numbers and the test totals.
+
+Still known, and not reasons to hold this: the solid witness box, torn cloth and painted marks (2c), boxy furniture (2d), joined hands (2e).
+
 ## 2027-01-02 - New first step: Phase 2a, before Phase 2b round 3
 
 Bilal pushed a large update to his `main` (bff2e620, 2 January). The owner wants it brought into this branch first, with every improvement of ours kept on top (D-469). Read **Phase 2a** in PROMPT.md. It has the steps for the files that clash and the keep list.
