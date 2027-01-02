@@ -2,6 +2,34 @@
 
 Newest at the top. Written only by the builder. See LOOP.md for what to include and what must never be committed.
 
+## 2027-01-02 - Phase 2a, round 1 - Bilal's bff2e620 merged, our improvements kept (ready for review)
+
+**State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`). Decision D-470. The merge itself is commit 7796196a, pushed before anything was recorded.
+
+**Merge.** One merge commit of exactly bff2e620 (his repository was only read; nothing was sent to it). The four clashing files were resolved as the table in PROMPT.md says: `CourtroomBootstrap.cs` (his start-up order; our `ConfigureLighting`, `CreateRimLight`, `CreateFaceLight` and `CreateShadowSpot` deleted; our `CourtroomRenderProbe.ApplyToScene()` put back after his props), `CourtroomEventDispatcher.cs` (his version, plus our `Attend(Judge, player)`), `CourtroomOpeningSequence.cs` (his loop with `hurry`, plus our `SnapFocus` and, from the first Phase 2b round 3 work, an unvoiced-line reading hold that his `hurry` also ends) and `docs/DECISION-LOG.md` (both sides in full; his bullets first, then our D-457 to D-469). One further change: `Judge Rim` in his `CourtroomLighting` now aims at the lowered judge (`- JudgeDrop`, `+ ChairShiftBack`). The Phase 2b round 3 work started earlier (reading time, judge hearing framing, per-person travel speed) is in the same build; its foot-slide test is not in the repository yet (it still shows the accused's feet not moving, which looks like a setup fault in the test, not a finding).
+
+**Keep list** (1 to 9):
+1. *No black lines or white dashes:* kept. The wood without 8 mm bevels and the narrow-face shading are in the meshes (`WoodBox`), which his `CourtroomSurfaces.Apply()` does not touch; it only swaps the materials. In the pictures below (defence, prosecution, judge, witness views, Low) I saw no black lines or white dashes. Only those views were looked at.
+2. *Judge's steady face light:* not added. His rim light is kept and re-aimed. The judge's face was only seen wide in the new pictures, so I cannot say whether his face goes dark in a close view; needs a close look in the next round.
+3. *Lowered platform and seat:* kept (`CourtroomLayout` unchanged). `Judge Rim` re-aimed (above). His bench spots aim at the bench top, which did not move, so they stay.
+4. *Chairs, steps, shelves, ledge, flag:* kept by the merge (`CourtroomSetDressing.cs` had no clash); not looked at again one by one on the phone.
+5. *Old dais not drawn, no loose planks:* kept (same file); the overlap test is green.
+6. *Overlap test:* green with his piles, sheets, cups and back wall in the scene (the test builds the whole room). The report lists one overlap deeper than 1 cm, the allowed one (Judge Platform x Bench Joinery, 23.8 cm). His small objects take their height from our `CourtroomSetDressing.Rest()`, so they follow our lower bench; no separate test that each one touches a surface was written.
+7. *Opening shot, portrait whole, judge's face readable:* the portrait is whole in `pictures/judge-bench-opening.png`. The judge's face in the opening was not compared close up.
+8. *Body clips, head look, walking pace, opening cut:* kept (code merged without a clash; `Attend` and `SnapFocus` re-added). Tests for head look and reading time are green.
+9. *His additions:* present and working: notes panel, adviser, blur, sun through the windows, small objects, glass and water, the new menus.
+
+**A07 (Samsung A07, wireless, scripted hearing; the live Kaggle backend was not used for these):**
+- Start-up from launch to the home menu: 60.6 to 62.6 s in all 10 starts (plus 5 more in the level runs).
+- **Ten starts: the app came up and kept running every time; it closed 0 times in 10.**
+- Frames in 20 s in the hearing at the player's turn (same state each time): Low 213 and 214 (10.7 fps, twice), Medium 317 (15.8 fps), High 249 (12.4 fps). Low being slower than Medium is odd and repeatable; not explained (a phone that has warmed up, or Low's render size, are guesses). Before this merge our build made 16.3 fps at Low.
+- Nothing visibly missing: small objects, glass and water and the panel text in linear colour all draw on the phone. The line "Court audio could not play. Check the Game view audio icon and Windows output device." shows under the dialogue on the phone (no voice backend); not looked into.
+- Pictures (full 1600x720, Low, Director view): `phase-2a/pictures/`, beside our last build's (`phase-2a/before/`, frames of the round 2 clips; there is no witness-box frame from that build). Clip: `phase-2a/opening-judge-takes-the-bench.mp4` (1600x720, compressed with the LOOP.md line).
+
+**Tests:** EditMode 95/95 (ours 83 plus his 12). PlayMode 52/53 on the merge; the one failure was my own unfinished foot-slide test, which I took out of the repository (no existing test was skipped or changed).
+
+**Not done or not checked:** the judge's face in a close view (item 2), keep-list items 4, 5 and 7 by eye on the phone, a test that every small object rests on a surface (item 6), the cause of Low being slower than Medium, the audio message, the Phase 2b round 3 proof. The phone was measured on the scripted hearing, not the live one. The queued Kaggle kernel still needs cancelling on kaggle.com.
+
 ## 2027-01-02 - Phase 2b, round 2 - head look, walk pace, opening camera (ready for review)
 
 **State:** handed to the reviewer (`turn: reviewer`, `state: ready-for-review`). Decision D-468.

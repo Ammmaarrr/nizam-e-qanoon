@@ -14825,3 +14825,9 @@ Area: Unity client, process · Status: accepted by the owner
 - The polish decisions first numbered D-427 to D-438 are now D-457 to D-468 (add 30), because Bilal had used those numbers. Older
   commit messages keep the old numbers.
 - Recorded in `docs/nomosphere-polish/PROMPT.md`, Phase 2a.
+
+### D-470 · 2027-01-02 · Phase 2a done: Bilal's version is the base, our improvements are kept
+Area: Unity client · Status: done, with the reviewer
+- Bilal's bff2e620 is merged into `nomosphere-on-bilal` (7796196a). His start-up order, lighting, surfaces and props are the base; our render probe, lowered judge, head look, reading hold and opening cut are added to them.
+- On the A07: 10 of 10 starts ran, about 61 s to the home menu; the hearing makes 10.7 (Low), 15.8 (Medium) and 12.4 (High) frames a second. Low slower than Medium is unexplained.
+- Open: the judge's face light (his lights have no face light), close-up checks, and one question of speed. See WORKLOG.md.
