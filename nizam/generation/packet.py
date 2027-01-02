@@ -198,6 +198,18 @@ def _scalar_facts(d: dict | None) -> tuple:
     return tuple(out)
 
 
+def asked_by_name(trace) -> dict:
+    """{unit id: the courts' name for it} where the question used that name (D-420's names, D-445), wherever the search
+    left it in its trace (a question searched in parts nests one trace per part)"""
+    out: dict = {}
+    for k, v in (trace.items() if isinstance(trace, dict) else enumerate(trace) if isinstance(trace, (list, tuple)) else ()):
+        if k == "court_names_units" and isinstance(v, dict):
+            out.update({str(u): n for u, n in v.items() if n})
+        elif isinstance(v, (dict, list, tuple)):
+            out.update(asked_by_name(v))
+    return out
+
+
 def from_grounding(context: GroundingContext, extra_items: tuple = (), precedent_coverage: tuple = ()
                    ) -> EvidencePacket:
     """The packet for a passing statute context, with any judgment paragraphs L5 hands in. TypeError for anything
@@ -207,6 +219,9 @@ def from_grounding(context: GroundingContext, extra_items: tuple = (), precedent
     if not context.evidence:
         raise ValueError("the context passed its gate but holds no evidence: nothing to generate from")
     items = []
+    # D-445: "bail before arrest" brought s.498 CrPC to the writer, whose words never say "before arrest", so it gave the
+    # right from s.497 instead. The name the question used is told as a fact of the record; it is not law and never cited
+    names = asked_by_name(getattr(context, "trace", None))
     for e in context.evidence:
         pinned = [(n[0], n[1]) for n in e.nodes if len(n) > 1 and n[1]]
         src = dict(e.source or {})
@@ -214,7 +229,8 @@ def from_grounding(context: GroundingContext, extra_items: tuple = (), precedent
         items.append(PacketItem(
             kind="provision", role=e.role, key=e.provision_id, label=e.citation, text=e.text, heading=e.heading,
             unit_id=e.unit_id, version_ids=tuple(v for _, v in pinned), node_ids=tuple(p for p, _ in pinned),
-            facts=_scalar_facts(e.law), notes=tuple(e.amendments),
+            facts=_scalar_facts(e.law) + ((("courts_call_it", names[e.unit_id]),) if names.get(e.unit_id) else ()),
+            notes=tuple(e.amendments),
             source=_scalar_facts({**src, "page_first": pages[0], "page_last": pages[-1]}),
             divisions=_divisions(getattr(e, "divisions", ()))))
     for x in extra_items:

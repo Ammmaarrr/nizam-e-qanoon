@@ -40,6 +40,8 @@ namespace NizamEQanoon.Unity
             accused = accusedTarget; wide = wideCamera; evidence = judgeCamera;
             judgeView = judgeCamera; defenceView = defenceCamera; prosecutionView = prosecutionCamera; witnessView = witnessCamera; accusedView = accusedCamera;
         }
+        /// <summary>The witness now in the box (D-429): the shots of the box follow whoever takes it.</summary>
+        public void SetWitness(Transform value) { if (value == null || value == witness) return; if (subjectActor == witness) subjectActor = value; witness = value; if (CurrentTarget == CourtroomCameraTarget.Witness) Focus(CurrentTarget); }
         public void SetEvidenceTarget(Transform target) => evidence = target;
         public void SetFramingTargets(Transform judgeTarget, Transform wideTarget, Transform defenceTarget = null) { judgeFraming = judgeTarget; wideFraming = wideTarget; defenceFraming = defenceTarget; }
         private Transform judgeView;
@@ -71,9 +73,96 @@ namespace NizamEQanoon.Unity
         public void HardLock(Vector3 position, Vector3 lookAt) { hardLocked = true; lockPosition = position; lockLookAt = lookAt; }
         public void ClearHardLock() => hardLocked = false;
 
+        // ---- the player's own eyes (D-429) ------------------------------------------------------------------------------
+        // Director: the court is cut as a film is. Third person: over the player's shoulder. First person: from their own eyes.
+        // In the last two the camera never cuts; it turns to whoever speaks, and the right mouse button looks around.
+        public enum ViewMode { Director, ThirdPerson, FirstPerson }
+        public const string ViewKey = "NizamEQanoon.View";
+        public ViewMode Mode { get; private set; } = ViewMode.Director;
+        public string ModeLabel => Mode == ViewMode.FirstPerson ? "First person" : Mode == ViewMode.ThirdPerson ? "Third person" : "Director";
+        private Transform player, playerHead; private Renderer[] playerBody; private float eyeHeight;
+        private Vector3 subject; private bool hasSubject; private Vector2 glance; private Vector3 eye; private bool eyePlaced;
+
+        /// <summary>Whose eyes the first and third person views use: the player's own part in this hearing.</summary>
+        public void SetPlayer(Transform value)
+        {
+            ShowPlayer(true);
+            player = value; playerHead = null; eyePlaced = false; playerBody = player == null ? System.Array.Empty<Renderer>() : player.GetComponentsInChildren<Renderer>();
+            var animator = player == null ? null : player.GetComponentInChildren<Animator>();
+            if (animator != null && animator.isHuman) playerHead = animator.GetBoneTransform(HumanBodyBones.Head);
+            SetMode((ViewMode)Mathf.Clamp(PlayerPrefs.GetInt(ViewKey, 0), 0, 2));
+        }
+        public void NextMode() { SetMode((ViewMode)(((int)Mode + 1) % 3)); PlayerPrefs.SetInt(ViewKey, (int)Mode); PlayerPrefs.Save(); }
+        public void SetMode(ViewMode value) { ShowPlayer(true); Mode = player == null ? ViewMode.Director : value; eyePlaced = false; glance = Vector2.zero; if (Mode == ViewMode.Director) SnapFocus(CurrentTarget); ShowPlayer(Mode != ViewMode.FirstPerson); }
+        // In the first person the player's body still casts its shadow and is not drawn, so no one looks out through their own face.
+        private void ShowPlayer(bool visible) { foreach (var part in playerBody ?? System.Array.Empty<Renderer>()) if (part != null) part.shadowCastingMode = visible ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly; }
+
+        private static Vector3 HeadOf(Transform actor)
+        {
+            var animator = actor.GetComponentInChildren<Animator>();
+            var head = animator != null && animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.Head) : null;
+            return head != null ? head.position + Vector3.up * .06f : actor.position + Vector3.up * 1.55f;
+        }
+        private Transform ActorFor(CourtroomCameraTarget target) => target == CourtroomCameraTarget.Defence ? defence : target == CourtroomCameraTarget.Prosecution ? prosecution : target == CourtroomCameraTarget.Witness ? witness
+            : target == CourtroomCameraTarget.Accused ? accused : target == CourtroomCameraTarget.Judge ? judge : null;
+        private void Attend(CourtroomCameraTarget target)
+        {
+            var actor = ActorFor(target);
+            if (actor != null && actor != player) { subjectActor = actor; hasSubject = true; }  // when the player speaks, they go on looking at whom they address
+        }
+        private Transform subjectActor;
+
+        private void Embody(Transform view)
+        {
+            var head = playerHead != null ? playerHead.position : player.position + Vector3.up * 1.55f;
+            eye = eyePlaced ? Vector3.Lerp(eye, head, 1f - Mathf.Exp(-Time.deltaTime * 9f)) : head; // the walk and the breath, without the jitter of the bone
+            var target = hasSubject && subjectActor != null ? HeadOf(subjectActor) : new Vector3(0f, 2.4f, 5.5f);
+            subject = eyePlaced ? Vector3.Lerp(subject, target, 1f - Mathf.Exp(-Time.deltaTime * 4.5f)) : target;
+            var typing = UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
+            if (Application.isFocused && Input.GetMouseButton(1) && !typing) { glance.x = Mathf.Clamp(glance.x + Input.GetAxis("Mouse X") * 2.4f, -120f, 120f); glance.y = Mathf.Clamp(glance.y - Input.GetAxis("Mouse Y") * 2.0f, -35f, 35f); }
+            else if (CourtroomTouch.Looking) { var look = CourtroomTouch.Look; glance.x = Mathf.Clamp(glance.x - look.x * 110f, -120f, 120f); glance.y = Mathf.Clamp(glance.y + look.y * 70f, -35f, 35f); } // the court follows the finger
+            else if (!Input.GetMouseButton(1)) glance = Vector2.MoveTowards(glance, Vector2.zero, Time.deltaTime * 45f);
+            var gaze = subject - eye; if (gaze.sqrMagnitude < .01f) gaze = Vector3.forward;
+            var turn = Quaternion.LookRotation(gaze); var flat = Quaternion.Euler(0f, turn.eulerAngles.y + glance.x, 0f);
+            if (Mode == ViewMode.FirstPerson)
+            {
+                view.position = eye + flat * new Vector3(0f, .07f, .10f);
+                view.rotation = flat * Quaternion.Euler(Mathf.DeltaAngle(0f, turn.eulerAngles.x) + glance.y + 3.5f, 0f, 0f); // a little down, so faces sit above the dialogue
+            }
+            else
+            {
+                if (player == judge) { AlongTheBench(view); eyePlaced = true; return; }
+                var behind = new Vector3(.62f, .34f, -1.75f);
+                var place = eye + flat * behind; place.x = Mathf.Clamp(place.x, -6.4f, 6.4f); place.y = Mathf.Clamp(place.y, .8f, 5f); place.z = Mathf.Clamp(place.z, -11f, 6.75f);
+                view.position = place;
+                var look = Vector3.Lerp(eye + flat * new Vector3(0f, 0f, 3f), subject, Mathf.Abs(glance.x) < 1f ? 1f : 0f);
+                view.rotation = Quaternion.LookRotation(look - place) * Quaternion.Euler(glance.y + 4f, 0f, 0f);
+            }
+            eyePlaced = true;
+        }
+
+        // The bench stands against its panelling, so there is no shoulder to look over: the Judge is seen in profile from the far end
+        // of the bench, with whoever speaks beyond them (D-430). The camera changes ends only when the speaker is plainly on the other side.
+        private float benchEnd = -1f;
+        private void AlongTheBench(Transform view)
+        {
+            if (subject.x < -.8f) benchEnd = 1f; else if (subject.x > .3f || !eyePlaced) benchEnd = -1f;
+            var place = new Vector3(eye.x + benchEnd * 3.1f, eye.y + .28f, eye.z - .35f); view.position = place;
+            var toJudge = eye - place; var toSubject = subject - place;
+            var near = Mathf.Atan2(toJudge.x, toJudge.z) * Mathf.Rad2Deg; var far = near + Mathf.DeltaAngle(near, Mathf.Atan2(toSubject.x, toSubject.z) * Mathf.Rad2Deg);
+            var aim = Mathf.MoveTowards(near, far, Mathf.Max(Mathf.Min(Mathf.Abs(far - near) * .38f, 17f), Mathf.Abs(far - near) - 32f)); // clear of the notes, and the speaker never out of frame
+            view.rotation = Quaternion.Euler(9f + glance.y, aim + glance.x, 0f);
+        }
+
         private void LateUpdate()
         {
             if (Camera.main == null) return;
+            if (Mode != ViewMode.Director && player != null && !hardLocked)
+            {
+                Camera.main.fieldOfView = (Mode == ViewMode.FirstPerson ? Mathf.Lerp(72f, 40f, Zoom) : Mathf.Lerp(player == judge ? 54f : 64f, 34f, Zoom)) - punch * .4f; punch = Mathf.MoveTowards(punch, 0f, Time.deltaTime * 9f);
+                Embody(Camera.main.transform);
+                return;
+            }
             Camera.main.fieldOfView = Mathf.Lerp(ZoomedOutFieldOfView, ZoomedInFieldOfView, Zoom) - punch;
             punch = Mathf.MoveTowards(punch, 0f, Time.deltaTime * 9f);
             if (hardLocked)
@@ -100,8 +189,18 @@ namespace NizamEQanoon.Unity
             if (focus != null) Camera.main.transform.rotation = Quaternion.Slerp(Camera.main.transform.rotation, Quaternion.LookRotation(focus.position - Camera.main.transform.position), Time.deltaTime * 4f);
         }
 
+        /// <summary>Where the lens is focused (D-430): the person the shot is of, or nothing in a view of the whole court.</summary>
+        public bool FocusPoint(out Vector3 point)
+        {
+            point = Vector3.zero; if (hardLocked || playerFollow != null) return false;
+            if (Mode != ViewMode.Director && player != null) { point = subject; return eyePlaced && hasSubject; }
+            if (!hasPreset || presetIndex != 0 || portraitHead == null && CurrentTarget != CourtroomCameraTarget.Evidence && (portraitRenderers == null || portraitRenderers.Length == 0)) return false;
+            point = portraitHead != null ? portraitHead.position : PresetLookAt(); return true;
+        }
+
         public void Focus(CourtroomCameraTarget target)
         {
+            Attend(target);
             if (hardLocked) return;
             CurrentTarget = target;
             presets = PresetsFor(target); presetIndex = 0; hasPreset = presets.Length > 0; CurrentViewLabel = hasPreset ? presets[0].label : "Camera";
@@ -128,7 +227,7 @@ namespace NizamEQanoon.Unity
 
         public void CycleView()
         {
-            if (hardLocked) return;
+            if (hardLocked || Mode != ViewMode.Director) return;
             EndPlayerFollow();
             if (presets == null || presets.Length == 0) Focus(CurrentTarget);
             else
@@ -223,7 +322,7 @@ namespace NizamEQanoon.Unity
         public void Punch(float degrees) => punch = Mathf.Max(punch, degrees);
         public void Frame(string label, Vector3 position, Vector3 lookAt, bool drift)
         {
-            if (hardLocked) return;
+            if (hardLocked || Mode != ViewMode.Director) return;
             EndPlayerFollow();
             presets = WithUniversal(new CameraPreset(label, position, lookAt)); presetIndex = 0; hasPreset = true; CurrentViewLabel = label;
             portraitHead = null; portraitRenderers = null;
@@ -235,7 +334,7 @@ namespace NizamEQanoon.Unity
             if (hardLocked) return;
             EndPlayerFollow();
             Focus(target);
-            if (Camera.main == null) return;
+            if (Camera.main == null || Mode != ViewMode.Director) return;
             if (hasPreset) { Place(drift); return; }
             if (desiredCamera != null) Camera.main.transform.position = desiredCamera.position;
             if (focus != null) Camera.main.transform.rotation = Quaternion.LookRotation(focus.position - Camera.main.transform.position);

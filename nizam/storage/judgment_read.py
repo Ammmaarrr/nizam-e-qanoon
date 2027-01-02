@@ -21,8 +21,8 @@ from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
 from nizam.storage import privacy as PV
-from nizam.storage.db import dsn
-from nizam.storage.library_read import render_citation
+from nizam.storage.db import dsn, pool_limits
+from nizam.storage.unit_citation import unit_citations
 
 
 def render_judgment_citation(court_name: str, case_no_printed: str, decided_on: date | None,
@@ -65,7 +65,7 @@ _COURTS: dict = {}          # courts() per release fingerprint (D-184)
 
 class JudgmentRead:
     def __init__(self, pool: ConnectionPool | None = None):
-        self.pool = pool or ConnectionPool(dsn(), min_size=0, max_size=3, max_waiting=12, timeout=3, open=False,
+        self.pool = pool or ConnectionPool(dsn(), **pool_limits(), open=False,
                                            kwargs={"row_factory": dict_row})
 
     def open(self):
@@ -339,7 +339,7 @@ class JudgmentRead:
         conn.execute("SELECT set_config('nzq.as_of', %s, true)", (as_of.isoformat(),))
         rows = conn.execute("""
             SELECT r.judgment_id, r.dst_provision_id, r.dst_version_id, r.version_basis, r.role, r.raw,
-                   p.label, p.kind::text AS kind, i.short_title, i.year, i.kind::text AS instrument_kind,
+                   p.label, p.kind::text AS kind, coalesce(nullif(i.display_title, ''), i.short_title) AS short_title, i.year, i.kind::text AS instrument_kind,
                    (SELECT op.version_id FROM operative_provision op WHERE op.provision_id = r.dst_provision_id
                      LIMIT 1) AS operative_version,
                    EXISTS (SELECT 1 FROM operative_provision op WHERE op.instrument_id = p.instrument_id
@@ -350,6 +350,7 @@ class JudgmentRead:
               JOIN instrument i ON i.id = p.instrument_id
              WHERE r.judgment_id = ANY(%s::uuid[]) AND r.resolution = 'resolved'
              ORDER BY r.judgment_id, r.char_start""", (list(judgment_ids),)).fetchall()
+        cites = unit_citations(conn, list({str(r["dst_provision_id"]) for r in rows}))    # (D-455)
         out: dict = {}
         for r in rows:
             seen = out.setdefault(r["judgment_id"], {})
@@ -357,7 +358,7 @@ class JudgmentRead:
             if key in seen:
                 seen[key]["mentions"] += 1
                 continue
-            r["citation"] = render_citation(r["short_title"], r["year"], r["kind"], r["label"], r["instrument_kind"])
+            r["citation"] = cites.get(str(r["dst_provision_id"]))
             if not r["served_now"]:
                 r["status_now"] = "not_operative"            # repealed, uncommenced or out of extent on as_of
             elif r["dst_version_id"] and r["operative_version"] != r["dst_version_id"]:

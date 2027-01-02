@@ -18,7 +18,7 @@ namespace NizamEQanoon.Unity
         private static readonly Regex SentenceEnd = new Regex(@"(?<=[.!?۔؟])[""'”’)]*\s+", RegexOptions.Compiled);
         private static readonly HashSet<string> Abbreviations = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase)
         {
-            "mr.", "mrs.", "ms.", "dr.", "no.", "nos.", "s.", "ss.", "art.", "arts.", "v.", "vs.", "st.", "rs.", "pw.", "cr.",
+            "mr.", "mrs.", "ms.", "mst.", "dr.", "no.", "nos.", "s.", "ss.", "art.", "arts.", "v.", "vs.", "st.", "rs.", "pw.", "cr.",
             "p.c.", "cr.p.c.", "i.e.", "e.g.", "etc.", "para.", "paras.", "sub.", "cl.", "ord.", "sec.", "o.", "r.", "j.", "c.j.",
         };
 

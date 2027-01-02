@@ -25,6 +25,7 @@ Every role is decided (D-224). "Served precision" is what production runs; each 
 | Precedent paragraph chooser | Qwen3-Reranker-8B | as the GPU reranker | GPU host | test .654 → .769 (D-176) | **kept** |
 | Claim checker (T2) | — (mDeBERTa-v3 XNLI built, **off**) | — | — | rejected correct legal claims; int8 broken (D-201, D-211) | off; ModernBERT-large-zeroshot if it returns (C3) |
 | Urdu helper | **none** | — | — | asked in Urdu 9/12 verified against 10/12 for a faithful English translation, same evidence (D-216, D-219); no translator helped search (§8) | **none by default** (C1); Hy-MT3-7B ruled out (it misread *zamanat*) |
+| **Speech recogniser** (courtroom, Ask by voice) | whisper-large-v3-turbo | **8-bit** (`int8_float16`, owner, D-442), faster-whisper | GPU host | court lines: English 2.7% of words wrong, Urdu 9.3%, against 2.7% and 9.9% in 16-bit; real Urdu speech 25.1% against 22.9% in full precision (§8c) | **served when a speech session runs** (D-431, D-437) |
 | OCR | Google Document AI + Tesseract cross-read | — | cloud + CPU | a page is released only where the two agree (D-114) | kept |
 
 Tested and not chosen (details in §1–§8): bge-m3 and five others as GPU embedders; Qwen3-Reranker-0.6B/4B,
@@ -69,7 +70,7 @@ Each row is a change the evidence calls for, kept here until it is applied. When
     first two cases. |
 | C12 | **The writer's precision: 4-bit, 6-bit or 8-bit** (owner, 1 Dec: "8-bit or 4-bit, whichever suits, if nothing is affected much") | Q4_K_M 19.4 GB, Q6_K 22.0 GB, Q8_0 28.6 GB; writing speed falls with size (decoding reads every weight once per token); the cache is only about 2 GB at 32k, because 16 of 64 layers have attention (D-230) | the serving build (FINETUNE-PLAN §4 quantises the tuned model to the same choice); PRODUCTION-READINESS §8 | **running: `quantcmp` (account 2), the 39 prompts. Rule: 4-bit stays unless 6- or 8-bit verifies clearly more** |
 | C13 | **Training-set coverage**: 0 Urdu or Roman Urdu questions, 0 situations, 0 judgment packets, GB 22 (D-229) | §5.2 of PRODUCTION-READINESS; LIMA and RAFT: the count teaches form, the coverage teaches the cases | `tools/finetune/rewrite_export.py`, `rewrite_import.py` (D-230) | **running: `rewrite1` (account 4), 600 seeds → situation, Urdu, Roman Urdu. Precedent examples wait for the precedent context in the packet** |
-| C14 | **Speculative decoding** | the official GGUF repository ships an MTP head (`mtp-…Q8_0`, 3.2 GB) and a draft model (`dflash-…`, 1.1–2.1 GB) | serving host (docs/09b) | **to measure:** does the pinned llama.cpp use them, and the speed gain with identical output |
+| C14 | **Speculative decoding** | the official GGUF repository ships an MTP head (`mtp-…Q8_0`, 3.2 GB) and a draft model (`dflash-…`, 1.1–2.1 GB) | serving host (docs/09b) | **measured 31 Dec (D-452):** a DFlash2 draft writes about 65% faster on two T4s with other wording; 250 of 268 golden dev verified against 249 |
 | C15 | **A judge for risk-tagged claims** (A2) | the leading vendors verify support separately (Shepard's Verify); T2's NLI failed on legal text | docs/05 §5 strict tier | **to build after the oracle set exists**; adopted only if its false rejects are ≤ 5% |
 | C16 | **One bounded second retrieval for what the evidence refers to** (A3) | 22 of 35 citation refusals were references to provisions not in the packet (D-228); IRCoT | L3 assembly / orchestrator; never a model tool (D-187) | **to build and measure on dev** |
 
@@ -736,6 +737,59 @@ Whisper large-v3 reading its audio back:
 
 Kokoro runs through `kokoro-onnx` on the laptop CPU at about 0.5× real time (about 0.9× while the Unity player renders);
 its fp16 and int8 exports were no faster.
+
+## 8c. The speech recogniser's precision (D-442)
+
+whisper-large-v3-turbo was chosen in D-431. On 28 Dec 2026 the owner chose to serve it in 8 bits. Two sets of clips: the 32
+court lines (`evals/voice/court_lines.jsonl`, synthetic voices) and 60 clips of real speech from
+[UrduSpeech](https://huggingface.co/datasets/ASLP-lab/UrduSpeech) (CC BY 4.0), 30 in Urdu and 30 mixing Urdu and English.
+Figures are words wrong. A recogniser sometimes falls into a loop; such a clip counts here as wholly wrong and no more, so
+that one clip does not decide a set. Per clip and uncapped: `evals/results/speech-precision-2026-12-29.json`.
+
+**In our own server's code** (`speech_server.read_words`, faster-whisper), which is what decides:
+
+| | Court, English (16) | Court, Urdu (16) | Real Urdu (30) | Real mixed (30) |
+|---|---|---|---|---|
+| Higher precision | 2.7% (16-bit, T4) | 9.9% (16-bit, T4) | 22.9% (32-bit, laptop) | 39.1% (32-bit, laptop) |
+| **8-bit** (laptop) | 2.7% | 9.3% | 25.1% | 38.7% |
+
+Over the 60 real clips 8-bit is 0.8 points worse (95% interval −1.6 to +3.2): worse on 13, better on 9. It looped on 2 clips
+against 1. So no loss was shown, and a small one on real Urdu cannot be ruled out with this few clips.
+
+**Every precision, in whisper.cpp** (same clips, laptop):
+
+| | File | Court, English | Court, Urdu | Real Urdu | Real mixed |
+|---|---|---|---|---|---|
+| 16-bit | 1.62 GB | 3.8% | 9.9% | 25.1% | 41.8% |
+| 8-bit (q8_0) | 0.87 GB | 3.8% | 11.1% | 25.5% | 41.3% |
+| 5-bit (q5_0) | 0.57 GB | 4.4% | 11.1% | 26.1% | 43.8% |
+| 4-bit (q4_k) | 0.47 GB | 4.4% | 10.5% | 27.2% | 42.7% |
+| 4-bit (q4_0) | 0.47 GB | 3.3% | 12.3% | 29.5% | 40.4% |
+
+Of the 76 Urdu clips 8-bit was worse than 16-bit on 6 and better on 2; q4_0 on 26 and 12; q4_k on 19 and 12. 4-bit would also
+need another engine: [CTranslate2](https://opennmt.net/CTranslate2/quantization.html), which faster-whisper runs on, lists no
+4-bit type for it. It would save about 0.4 GB more.
+
+**Not measured:** 8-bit on a GPU (its speed and memory there, `int8_float16`), a person at a microphone, and all four models on
+one card. The laptop ran `int8_float32`: the same 8-bit weights with the rest in 32 bits.
+
+## 8d. The larger speech test: an Urdu fine-tune against the model we serve (D-446, 31 Dec 2026)
+
+One Kaggle T4, 16-bit, words wrong. The first three sets are real speech from UrduSpeech; the court lines are our own.
+"Prompted" is how the courtroom is served; the real sets are shown with the language told and no prompt.
+
+| | Real mixed (110) | Real Urdu (110) | Pakistani English (130) | Court, Urdu, prompted (16) | Court, English, prompted (16) |
+|---|---|---|---|---|---|
+| **whisper-large-v3-turbo** (served) | 45.1% | 29.2% | 13.2% | 8.6% | 2.7% |
+| [hamnawa-ears-urdu-v4](https://huggingface.co/Hami23/hamnawa-ears-urdu-v4) (CC BY-SA 4.0) | **17.1%** | **18.3%** | **9.8%** | **7.4%** | 3.8% |
+| whisper-large-v3 | 38.8% | 25.7% | 13.7% | **6.2%** | **1.6%** |
+| whisper-small | 53.4% | 43.6% | 17.8% | 22.2% | 1.6% |
+| whisper-base | 65.9% | 65.2% | 18.2% | 25.3% | 1.6% |
+
+**Read the first three columns with care.** UrduSpeech is among the fine-tune's own training data, by its author's page, and its
+references write English words in Latin letters, a habit the fine-tune learnt and turbo did not. On the court lines, which it never
+saw, the two are too close to call with 16 lines each. **Not adopted yet:** it is the same size and about as fast (0.49 s against
+0.89 s a mixed clip, where turbo sometimes loops), so what is missing is a blind test on real people reading court lines.
 
 ## 9. Run log (what happened, in order)
 

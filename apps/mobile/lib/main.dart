@@ -78,7 +78,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/simulation', pageBuilder: (context, state) => _stitched(state, const SimulationScreen())),
       GoRoute(path: '/nomosphere', redirect: (context, state) => '/simulation'),
       // precedent (D-184): the Judgments tab, a court's decisions, one judgment, and the decisions citing a law
-      GoRoute(path: '/judgments', pageBuilder: (context, state) => _stitched(state, const PrecedentScreen())),
+      GoRoute(path: '/judgments', pageBuilder: (context, state) => _stitched(state, PrecedentScreen(initial: state.uri.queryParameters['q'] ?? ''))),
       GoRoute(
         path: '/court/:code',
         pageBuilder: (context, state) => _stitched(state, CourtScreen(code: state.pathParameters['code']!)),
@@ -152,10 +152,24 @@ class _AnyPointerScroll extends MaterialScrollBehavior {
   Set<PointerDeviceKind> get dragDevices => PointerDeviceKind.values.toSet();
 }
 
+final _messenger = GlobalKey<ScaffoldMessengerState>();
+
 class NizamApp extends ConsumerWidget {
   const NizamApp({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
+  Widget build(BuildContext context, WidgetRef ref) {
+    // D-436: an answer takes a minute or two and the reader may be reading a section by then; they are told once
+    ref.listen(chatDoneProvider, (_, ex) {
+      final router = ref.read(routerProvider);
+      if (ex == null || router.routerDelegate.currentConfiguration.last.matchedLocation == '/chat') return;
+      _messenger.currentState?.showSnackBar(SnackBar(
+        duration: const Duration(seconds: 8),
+        content: Text(ex.answer?['outcome'] == 'answer' ? 'Your answer is ready.' : 'Your question has a reply.'),
+        action: SnackBarAction(label: 'Open', onPressed: () => router.push('/chat')),
+      ));
+    });
+    return MaterialApp.router(
+        scaffoldMessengerKey: _messenger,
         title: 'Nizam-e-Qanoon',
         debugShowCheckedModeBanner: false,
         scrollBehavior: const _AnyPointerScroll(),
@@ -164,4 +178,5 @@ class NizamApp extends ConsumerWidget {
         themeMode: ref.watch(darkModeProvider) ? ThemeMode.dark : ThemeMode.light,
         routerConfig: ref.watch(routerProvider),
       );
+  }
 }

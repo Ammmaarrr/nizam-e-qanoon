@@ -6,14 +6,14 @@ statutory corpus and judicial precedent of the federation and four provinces, an
 already listed the AJK and GB assemblies as P1 sources. Final Year Project, GIKI FCSE, four developers.
 
 **Where things stand (15 Dec 2026).** Each layer as built; the full history, with every figure, is in
-`docs/DECISION-LOG.md` (D-001 to D-426) and the live counts in `docs/DATABASE-STATE.md`.
+`docs/DECISION-LOG.md` (D-001 to D-456) and the live counts in `docs/DATABASE-STATE.md`.
 
 - **L1 corpus — done.** 10,809 laws released, none held (federal, the four provinces, ICT, AJK, GB), each served as at a
   date and in a territory through `operative_provision`; 64,273 judgments from 12 courts, case records, paragraphs,
   statute citations linked at the decision date (329,628 of 437,377 resolved), appeal chains, treatments, withheld names
   (D-116–D-166). Scans (874 AJK, 151 GB) wait for OCR by owner rule; everything not held is in `docs/PENDING-REGISTER.md`
   and `docs/SOURCES-NOT-HELD-2026-11-26.md`. `./nz audit`: 59 criteria, all pass.
-- **L2 storage — done.** PostgreSQL 17, migrations 0000–0162, chunks as offsets, BM25 (pg_search), two dense spaces
+- **L2 storage — done.** PostgreSQL 17, migrations 0000–0163, chunks as offsets, BM25 (pg_search), two dense spaces
   (bge-m3 `bit(1024)`, Qwen3-Embedding-8B `bit(4096)`), link tables, the INV-3 generation record (0151–0152).
 - **L3 retrieval — closed for the statute book** (`docs/RETRIEVAL-STATE-2026-11-21.md`): `retrieve() ->
   GroundingContext | Abstention`, citation fast path, fusion, rerank, calibrated gate, assembly; precedent search with a
@@ -47,7 +47,7 @@ already listed the AJK and GB assemblies as P1 sources. Final Year Project, GIKI
   server's default; the judge keeps it (D-390). The judge's labels are remembered per exact input, so a question shows the same judgments every time,
   and an encoder or reranker request that stalls is sent once more (D-391). A larger writer batch and an early judge were measured and not adopted: no gain, and a
   larger batch changed the text; an answer still takes ~110 s median (D-392). Speculative decoding, no-mmap and the embeddings on the
-  GPUs were measured and rejected; the model has no MTP layers (D-394); so was the CUDA VMM memory pool (D-396). The writer's server now reads its per-layer token embeddings into RAM at start rather than from disk on first use: reading 1.9× faster, text byte-identical (D-397). While an answer is made, the app lists each finished step with its time and the step at work (D-398); the writer now streams for progress only: how far it has read, points and words drafted, the sections it is citing, never its text (D-399: text byte-identical 12 of 12, ~0.5 s). Writer experts on the CPU were measured and rejected (D-400). A judgment claim that fails T0 is withheld and the law answer
+  GPUs were measured and rejected (D-394; its draft models are separate files, tried since: D-452); so was the CUDA VMM memory pool (D-396). The writer's server now reads its per-layer token embeddings into RAM at start rather than from disk on first use: reading 1.9× faster, text byte-identical (D-397). While an answer is made, the app lists each finished step with its time and the step at work (D-398); the writer now streams for progress only: how far it has read, points and words drafted, the sections it is citing, never its text (D-399: text byte-identical 12 of 12, ~0.5 s). Writer experts on the CPU were measured and rejected (D-400). A judgment claim that fails T0 is withheld and the law answer
   stands, the reader told and the record kept (owner, D-395: dev 74 → 78 of 82).
   An English answer is then written once more for the reader (D-423, `nizam/generation/reply.py`): a short answer, plain
   sections, what the law allows next and one question; every sentence checked by rules, the verified claims kept behind
@@ -90,16 +90,36 @@ already listed the AJK and GB assemblies as P1 sources. Final Year Project, GIKI
   voices (UTMOS 4.4–4.5 against 3.35 for the voices they replace), a line said sentence by sentence while the next is
   made; the case file's own lines are made at start-up and kept, so the story and the charge never wait; section
   numbers and years are read as counsel say them (D-415).
+  **Since 28 Dec** (`simulation/LIVE-TRIAL.md`, `docs/COURT-VOICES.md`): objections are always on screen and the court never
+  stops for them; the player is defence counsel, State counsel or the Judge, over a short, medium or long hearing with up to
+  five witnesses; the text of a law named in court opens at the right; hints are read from the records (D-429). The room has
+  procedural surfaces, softbox and practical lights, air, water and steam, in linear colour (D-430). Counsel speaks at any
+  moment, Urdu read on a GPU session by whisper-large-v3-turbo, served in 8 bits (D-431, D-438, D-442), Urdu questions understood without a model (D-433). The court is bilingual
+  by default, full Urdu or English by choice (D-435). It is played by touch on a phone (D-439).
+  A typed question is now answered aloud in 6 to 10 s, not 35 to 44 (D-454): the player is heard at once, the court's steps run
+  together, and the live voices are made on the speech session's GPU (`speechpush`, `KG_SPEECH_ACCOUNT`).
 - **L6 API:** law library, `/v1/search`, `/v1/citations/resolve`, `/v1/answers` and `/v1/answers/stream` (D-334, D-358; judgments join through the situation gate, D-355; Chapter names and judgment cards from records, D-354, D-356; with an answer and search cache,
   D-336), `/v1/precedent/*`, `/v1/documents/*`.
 - **L7 app (Flutter, `apps/mobile`):** Discover (Ask Nizam chat, Nomosphere intro, Constitution, documents), Library,
   Judgments, Simulation, Documents; header search over the combined retrieval; answers in plain prose with numbered
-  sources; an area filter remembered on the device (D-336, D-337).
+  sources; an area filter remembered on the device (D-336, D-337). Four readers, each with their own view and prompt (D-432); an answer outlives its page, can
+  be stopped, asked again and shared (D-436); a question can be asked aloud and is checked before it is sent (D-437).
 - **Running it live:** `tools/kaggle/nq_live.sh` (push the Qwen4 and GPU-retrieval sessions; two per account allowed)
   and `tools/kaggle/nq_connect.sh` (relays past an unreachable Cloudflare edge, API and courtroom restarted on them,
   D-335). The app is built with `API_BASE_URL=http://<WSL-IP>:8080` and `NOMOSPHERE_BASE_URL=http://<WSL-IP>:8100`.
 - **Open:** golden-set review sheets and κ not yet annotated; G2's exit gate waits for the lawyer-labelled oracle set;
   CPU-only hosting has no gate that answers enough (owner rule above); production hosting not chosen.
+- **AMD (D-443, `tools/amd/README.md`):** the same model server for one MI300X, beside the NVIDIA one; not yet run on an AMD card.
+- **Read live, 31 Dec (D-445):** a ruling about a shop no longer answers about a house, "bail before arrest" finds s.498, no reply line is cut.
+  An inheritance answer now says first that the Succession Act's shares do not cover a Muslim's property (D-447); two faithful
+  wordings the claim checks refused now pass (D-448).
+  An Urdu fine-tune of the speech model looks better and waits for a test on real voices (D-446).
+- **T4 speed (D-444, D-449–D-451):** the reranker reads its 50 sections in five runs, the shared opening once (10.1 s a call against 17.9 s; no
+  golden-dev decision moved); a writer session starts from a kept llama-server in about 7 minutes, not 45. The writer's own settings gave no gain; a draft model does
+  (D-452: 69 tokens a second written against 41, golden dev 250 against 249), on by default since it was timed live: whole answers 104 → 75 s, D-456; `NQ_WRITER_DRAFT=0` turns it off).
+- **Tested as a reader and as a lawyer, 2 Jan (D-455):** typed law names and "Order VII Rule 11 CPC" are found; a refused FIR finds CrPC s.22-A(6); a
+  declined question is offered to the judgment search; the Police Act 1861 is no longer current law in the provinces. Open: about 30
+  footnotes read as sections (CrPC s.497(5) is cited as "s. 3"), and Roman Urdu questions declined where English ones pass.
 
 ---
 
@@ -190,6 +210,8 @@ Layer rule: a layer calls **only** the layer immediately below it, plus the shar
 | `PRODUCTION-READINESS-PLAN.md` | Proposed (D-229): what the field's legal assistants do and the evidence; our gaps in priority order (accuracy, time, memory, production) with fixes and measures; training-data coverage, the learning curve, re-checking examples |
 | `PENDING-REGISTER.md` | Every law and judgment not yet added, with why and what it needs (scans, holds, reprints, recrawls, courts not held); generated by `tools/pending_register.py`, rows in `docs/pending/*.csv` |
 | `DEFERRED-SOURCES.md` | Historical (D-100, 21 Nov): what was held until retrieval was finished; most of it has since landed (D-113–D-166), what is still open is in `PENDING-REGISTER.md`: FBR, SECP, PSX and GB drops, the AJK/GB scans, ~69k judgments, the acquisition exceptions; each with counts, the decision needed and a recommendation |
+| `COURT-VOICES.md` | How the courtroom's people speak (D-434): what the shows and the advocates teach, recorded and live voices, the accent, making the voice pack |
+| `API-LOGS.md` | What the API records about each request and what it never does (D-427) |
 | `corpus-atlas.html` | The project explained with charts (corpus, database structure, search results, what is left), figures as measured 19 Nov 2026; open in a browser |
 | `law-register/` | Every released law by name, one table per place, and `laws.csv` (35 columns per law); generated by `tools/law_register.py`, never edited by hand |
 | `NOMOSPHERE-INTEGRATION.md` | How the courtroom simulation joins the app and its services (D-323 onwards); `simulation/README.md` and `unity/README.md` run it |
@@ -268,7 +290,7 @@ apps/mobile/   the Flutter app
 simulation/    Nomosphere: the courtroom service, case packets, evaluation, its Flutter app; unity/: the 3D courtroom
 ml/            the courtroom's Kaggle live backend (serve_qwen4.py, launch_live_qwen4.py, tunnel_relay.py)
 openapi/       the API contract the app's Dart client is generated from
-infra/         compose file, Postgres image, migrations (0000–0162), scripts (snapshot, export, restore)
+infra/         compose file, Postgres image, migrations (0000–0163), scripts (snapshot, export, restore)
 tools/         audit SQL, recorders, repair kits, finetune/, kaggle/ (nq_live.sh, nq_connect.sh, the training notebook)
 tests/         pure-function and database tests; the segmenter's regressions live here
 evals/golden/  golden sets 1–10 and the precedent sets (build_set*.py, draft JSONL, blank review sheets)

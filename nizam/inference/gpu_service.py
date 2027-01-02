@@ -103,8 +103,81 @@ class EncoderBackend:
             "precision": self.precision, "device": str(self.model.device)}
 
 
+def packing_name(groups: int) -> str:
+    return f"runs-{groups}+shared-opening" if groups else "by-length"
+
+
+def common_prefix(ids: list[list[int]]) -> int:
+    """how many leading tokens every row shares; each row keeps at least one token of its own"""
+    first, n = ids[0], min(len(r) for r in ids) - 1
+    for r in ids[1:]:
+        k = 0
+        while k < n and r[k] == first[k]:
+            k += 1
+        n = k
+    return max(n, 0)
+
+
+def partition(lengths: list[int], groups: int, cap: int | None = None) -> list[list[int]]:
+    """the row numbers in `groups` runs of like length with the least padding there is. No run of two or more rows holds
+    more than `cap` padded tokens; where `groups` runs cannot keep to that, the fewest that can are used"""
+    order = sorted(range(len(lengths)), key=lambda i: lengths[i])
+    n, inf = len(order), float("inf")
+    cost, cuts, g = [0] + [inf] * n, [], 0
+    while g < min(groups, n) or cost[n] == inf:             # n runs of one row always fit, so this ends
+        g += 1
+        row, cut = [inf] * (n + 1), [0] * (n + 1)
+        for j in range(g, n + 1):
+            top = lengths[order[j - 1]]
+            row[j], cut[j] = min((cost[i] + top * (j - i) if j - i == 1 or not cap or top * (j - i) <= cap else inf, i)
+                                 for i in range(g - 1, j))
+        cost = row
+        cuts.append(cut)
+    out, j = [], n
+    for cut in reversed(cuts):
+        out.append(order[cut[j]:j])
+        j = cut[j]
+    return out[::-1]
+
+
+def score_packed(backend, texts: list[str], groups: int, share: bool = True, cap: int | None = None) -> list[float]:
+    """D-450: RerankerBackend.score's numbers with less wasted reading. Every pair opens with the same tokens (the system
+    turn, the instruction, the question): they are read once and their keys and values lent to every pair; the sections go
+    in runs of like length. Each row is read at the positions it had, so the scores differ by 16-bit rounding only.
+    share=False keeps the runs and reads every row whole"""
+    import copy
+    torch = backend.torch
+    ids = [backend._ids(t) for t in texts]
+    with torch.inference_mode():
+        p = common_prefix(ids) if share and len(ids) > 1 else 0
+        rows = [r[p:] for r in ids]
+        pad, dev = backend.tok.pad_token_id, next(backend.model.model.embed_tokens.parameters()).device
+        scores, opening = [0.0] * len(ids), None
+        if p:
+            opening = backend.model.model(input_ids=torch.tensor([ids[0][:p]], device=dev), use_cache=True).past_key_values
+        for batch in partition([len(r) for r in ids], groups, cap):
+            n = max(len(rows[k]) for k in batch)
+            inp = torch.tensor([[pad] * (n - len(rows[k])) + rows[k] for k in batch], device=dev)
+            own = torch.tensor([[0] * (n - len(rows[k])) + [1] * len(rows[k]) for k in batch], device=dev)
+            if p:
+                lent = copy.deepcopy(opening)
+                lent.batch_repeat_interleave(len(batch))
+                h = backend.model.model(
+                    input_ids=inp, past_key_values=lent, use_cache=True,
+                    attention_mask=torch.cat([torch.ones((len(batch), p), dtype=own.dtype, device=dev), own], dim=1),
+                    position_ids=(own.cumsum(-1) - 1).clamp(min=0) + p,
+                    cache_position=torch.arange(p, p + n, device=dev)).last_hidden_state[:, -1, :]
+            else:
+                h = backend.model.model(input_ids=inp, attention_mask=own, use_cache=False).last_hidden_state[:, -1, :]
+            z = h.float().to(backend.w.device) @ backend.w.T
+            for k, v in zip(batch, (z[:, 1] - z[:, 0]).cpu().tolist()):
+                scores[k] = float(v)
+    return scores
+
+
 class RerankerBackend:
     """Qwen3-Reranker-8B: logit(yes) - logit(no) of the card's prompt, as the D-101 bake-off scored it"""
+    groups = 0                                    # D-450: how many runs of like length; 0 fills batches by length
 
     def __init__(self, directory: Path, device: str | None = None, tokens_per_batch: int | None = None):
         import torch
@@ -115,6 +188,7 @@ class RerankerBackend:
         self.cfg, self.torch = cfg, torch
         self.max_tokens = int(cfg["max_tokens"])
         self.tokens_per_batch = int(tokens_per_batch or RERANK_TOKENS_PER_BATCH)
+        self.groups = int(os.environ.get("NIZAM_GPU_SERVICE_RERANK_GROUPS") or 0)
         self.tok = AutoTokenizer.from_pretrained(cfg["model"], revision=cfg["revision"], padding_side="left")
         dev = device or os.environ.get("NIZAM_GPU_SERVICE_RERANKER_DEVICE", "auto")
         # NIZAM_GPU_SERVICE_MAX_MEMORY "0:8GiB,1:15GiB": where "auto" may place layers (two smaller cards; unset on one)
@@ -177,6 +251,9 @@ class RerankerBackend:
 
     def score(self, texts: list[str], shared_stream: bool = False) -> list[float]:
         torch = self.torch
+        if self.groups:
+            with on_stream(torch, None if shared_stream else self.stream):
+                return score_packed(self, texts, self.groups, cap=self.tokens_per_batch)
         ids = [self._ids(t) for t in texts]
         order = sorted(range(len(ids)), key=lambda i: len(ids[i]))
         scores = [0.0] * len(ids)
@@ -205,6 +282,7 @@ class RerankerBackend:
         dev = next(self.model.parameters()).device
         out = {k: self.cfg.get(k) for k in ("model", "revision", "kind", "max_tokens")} | {
             "precision": self.precision, "device": str(dev), "tokens_per_batch": self.tokens_per_batch,
+            "packing": packing_name(self.groups),
             "shared_weights": bool(getattr(self, "shared_weights", False))}
         if dev.type == "cuda":                          # D-388: what the card holds, so a second copy is sized by data
             out["card_memory_gib"] = {"allocated": round(self.torch.cuda.memory_allocated(dev) / 2**30, 2),

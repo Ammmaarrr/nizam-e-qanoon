@@ -1,0 +1,111 @@
+# What the player can be told, on asking, about how the law can be used now (D-429). Each hint names its laws by id; their
+# words are shown from the record (evidence/courtroom_law.yaml, evidence/qso_examination.yaml, sentencing/murder_trial.yaml),
+# never typed here (INV-1). A hint says what the law allows and what it is good for; it does not tell the player what to do.
+#
+# roles: whose hint it is.  at: where in the hearing (preparation, chief, cross, re, between, defence_evidence, statement,
+# closing, judgment).  witness: who is in the box.  when: case variables.  has: any of these facts is on the record.
+# lacks: none of these facts is on the record yet.  ask: a question of the player's own file that does this.
+case_id: ahmed_appeal
+version: 1.0.0
+hints:
+  # ---- defence -----------------------------------------------------------------------------------------------
+  - {id: d.exhibits, roles: [defence], at: [preparation], law: [J-CHAIN],
+     title: "Every link counts", text: "A case built on circumstances needs every link. The call data, the CCTV and the knife are three of them. Put before the Court, each one shows its own gap."}
+  - {id: d.leading, roles: [defence], at: [preparation], law: [QSO-137, J-LEADING],
+     title: "Silence lets it in", text: "A leading question to the State's own witness is barred only if you object, and only in time. The witness answers as soon as the question is out."}
+  - {id: d.face, roles: [defence], at: [cross], witness: witness_01, lacks: [witness.no_face], law: [QSO-138, J-LIGHT], ask: cross.face,
+     title: "What she could see", text: "In cross-examination you may lead. Her opportunity to see is the heart of it: the face, the light, the distance, the seconds."}
+  - {id: d.police, roles: [defence], at: [cross], witness: witness_01, lacks: [witness.police_statement], law: [QSO-140, CRPC-162, J-IMPROVE], ask: cross.police,
+     title: "Her own earlier words", text: "The morning after, she told the police she could not see his face. A police statement can be used to contradict a State witness, and her attention has to be drawn to that part of it."}
+  - {id: d.parade, roles: [defence], at: [cross], witness: witness_01, lacks: [witness.no_parade], law: [QSO-22, J-DOCK], ask: cross.parade,
+     title: "First pointed out in the dock", text: "No identification parade was held. The Supreme Court has said what an identification made for the first time in court is worth."}
+  - {id: d.photo, roles: [defence], at: [cross], witness: witness_01, lacks: [witness.photo], law: [J-DOCK], ask: cross.photo,
+     title: "The face she had seen on the news", text: "If she saw his photograph before she came to court, the dock identification may be of the photograph, not of the man at the gate."}
+  - {id: d.family, roles: [defence], at: [cross], witness: witness_01, lacks: [witness.relationship], law: [J-RELATED, QSO-151], ask: cross.family,
+     title: "A tie with the family", text: "A connection with the deceased's family does not make a witness false. It does mean the Court looks for support from elsewhere."}
+  - {id: d.improve, roles: [defence], at: [cross], witness: witness_01, has: [witness.lighting_conceded], lacks: [witness.police_statement, witness.no_face], law: [J-IMPROVE, QSO-140], ask: cross.police,
+     title: "She has just improved her story", text: "In chief she said she could see him well enough. That is not what she told the police. Put together, the two answers can cost her the Court's trust."}
+  - {id: d.fir_unnamed, roles: [defence], at: [cross], witness: witness_02, when: {fir: prompt_unnamed}, lacks: [pw2.fir_unnamed], law: [CRPC-154, QSO-140], ask: pw2.cross.fir_name,
+     title: "The FIR names no one", text: "The first report is the first account. This one was made the same night and accuses an unknown person."}
+  - {id: d.fir_late, roles: [defence], at: [cross], witness: witness_02, when: {fir: delayed_named}, lacks: [pw2.fir_delay], law: [CRPC-154, J-FIR], ask: pw2.cross.fir_delay,
+     title: "Fifteen hours", text: "Delay in reporting, left unexplained, opens the question of what was discussed in those hours."}
+  - {id: d.motive, roles: [defence], at: [cross], witness: witness_02, lacks: [pw2.others_owed], law: [J-MOTIVE], ask: pw2.cross.others,
+     title: "Motive cuts both ways", text: "A dispute over money can be a reason to kill and a reason to accuse. Others owed him money too."}
+  - {id: d.doctor, roles: [defence], at: [cross], witness: witness_03, lacks: [pw3.cannot_name], law: [QSO-59, J-MEDICAL],
+     title: "What a body cannot say", text: "Medical evidence can tell the wound, the kind of weapon and roughly the time. It cannot tell whose hand it was."}
+  - {id: d.knife_doctor, roles: [defence], at: [cross], witness: witness_03, lacks: [pw3.not_shown_knife], law: [QSO-59],
+     title: "Was he ever shown the knife?", text: "The State says one particular knife did this. The doctor is the person who could have compared it with the wound."}
+  - {id: d.tower, roles: [defence], at: [cross], witness: witness_04, lacks: [pw4.tower_area], law: [J-CDR, QSO-164], ask: pw4.cross.tower,
+     title: "A tower is not an address", text: "Call data shows which tower carried the phone. The Supreme Court has said how little that proves on its own."}
+  - {id: d.usb, roles: [defence], at: [cross], witness: witness_04, when: {cctv: copied}, lacks: [pw4.cctv_copied], law: [J-CCTV, QSO-78A], ask: pw4.cross.usb,
+     title: "Where is the recorder?", text: "Footage is only as good as the proof of where it came from. This copy came off a shop's recorder on a USB drive."}
+  - {id: d.car, roles: [defence], at: [cross], witness: witness_04, lacks: [pw4.car_unknown], law: [J-CHAIN], ask: pw4.cross.car,
+     title: "Whose car?", text: "Neither the plate nor the driver can be seen. If no one checked what car the accused owns, that link hangs in the air."}
+  - {id: d.room, roles: [defence], at: [cross], witness: witness_04, when: {recovery: open_room}, lacks: [pw4.room_open], law: [J-COMMON], ask: pw4.cross.storeroom,
+     title: "A room anyone can enter", text: "A recovery from a place many people use points to no one in particular."}
+  - {id: d.pointation, roles: [defence], at: [cross], witness: witness_04, when: {recovery: pointation}, lacks: [pw4.pointation_constables], law: [CRPC-103, QSO-40, J-ART40], ask: pw4.cross.memo,
+     title: "Who saw the recovery?", text: "Section 103 asks for respectable inhabitants of the place as witnesses to a search, and Article 40 lets in only the words that led to the discovery."}
+  - {id: d.blood, roles: [defence], at: [cross], witness: witness_04, lacks: [pw4.blood], law: [CRPC-510, J-CHAIN], ask: pw4.cross.blood,
+     title: "Human blood, but whose?", text: "The report can be read in evidence without calling the expert. It says human blood, and stops there."}
+  - {id: d.officer_statement, roles: [defence], at: [cross], witness: witness_04, lacks: [pw4.her_statement], law: [CRPC-162, CRPC-161], ask: pw4.cross.sana,
+     title: "The officer who wrote it down", text: "What Sana told the police has to be proved before it can contradict her. The officer who recorded it can prove it."}
+  - {id: d.k, roles: [defence], at: [cross, defence_evidence], law: [CRPC-265K, J-265K], move: true,
+     title: "Acquittal without waiting", text: "The Court may acquit at any stage if there is no probability of conviction. Courts use the power sparingly, and asking too early tells the Judge you have little else."}
+  - {id: d.alibi_receipt, roles: [defence], at: [defence_evidence], when: {alibi: receipt}, law: [QSO-24, CRPC-265G],
+     title: "A witness who puts him elsewhere", text: "That he was somewhere else is relevant. There is a receipt, without a name on it. Calling a witness gives the State the last word."}
+  - {id: d.alibi_memory, roles: [defence], at: [defence_evidence], when: {alibi: memory}, law: [QSO-24, CRPC-265G, QSO-121],
+     title: "A friend with no receipt", text: "He would say the accused was at his shop. He has nothing in writing, and he never told the police. Calling him also gives the State the last word."}
+  - {id: d.own_witness, roles: [defence], at: [chief], witness: witness_05, law: [QSO-136, QSO-137],
+     title: "He is your witness now", text: "The rule against leading binds you with your own witness, just as it bound the State with theirs."}
+  - {id: d.close_id, roles: [defence], at: [closing], has: [witness.no_face, witness.police_statement, witness.no_parade, witness.photo, witness.lighting], law: [J-DOCK, J-LIGHT, SC-ASIA-BIBI-2019],
+     title: "The identification", text: "The Court acts on what is argued. The record already holds answers that weaken the identification, and one reasonable doubt is enough."}
+  - {id: d.close_chain, roles: [defence], at: [closing], law: [J-CHAIN, SC-NAVEED-2021],
+     title: "The broken chain", text: "Where every circumstance must hold, showing one that does not is an argument against the whole."}
+  - {id: d.close_fir, roles: [defence], at: [closing], has: [pw2.fir_unnamed, pw2.fir_delay, pw2.fir_consulted, pw2.fir_source], law: [J-FIR, CRPC-154],
+     title: "How his name came in", text: "The record shows when and how the family came to name him. That is an argument about the whole accusation."}
+  - {id: d.close_recovery, roles: [defence], at: [closing], has: [pw4.room_open, pw4.pointation_constables, pw4.blood], law: [J-COMMON, J-ART40],
+     title: "The knife proves nothing against him", text: "An open room, or no independent witness, and blood no one matched: the recovery can be argued out of the case."}
+  - {id: d.close_withheld, roles: [defence], at: [closing], given_up: true, law: [QSO-129, J-WITHHELD],
+     title: "The witness they gave up", text: "The Court may presume that evidence which could be produced and is not would have gone against the party withholding it."}
+  - {id: d.close_mercy, roles: [defence], at: [closing], law: [J-SENTENCE, PPC-302],
+     title: "If the Court convicts", text: "Murder under section 302(b) carries death or imprisonment for life. A word on sentence may be the difference, though it says nothing for innocence."}
+  # ---- prosecution -------------------------------------------------------------------------------------------
+  - {id: p.burden, roles: [prosecution], at: [preparation], law: [QSO-117, QSO-121, J-CHAIN-STATE],
+     title: "The burden is yours", text: "Circumstances can convict on their own when they form one complete chain. Each witness you call holds a link."}
+  - {id: p.open, roles: [prosecution], at: [chief], law: [QSO-136, QSO-137],
+     title: "Open questions", text: "You may not put the answer into your own witness's mouth on a disputed matter. Who, what, when and where are safe; \"wasn't it\" is not."}
+  - {id: p.direct, roles: [prosecution], at: [chief], law: [QSO-71],
+     title: "Only what the witness saw", text: "Oral evidence must be direct. What others told your witness will be struck out, and the Judge will remember who asked for it."}
+  - {id: p.confession, roles: [prosecution], at: [chief], witness: witness_04, law: [QSO-38, QSO-39, QSO-40],
+     title: "Leave the confession alone", text: "Nothing the accused is said to have admitted to the police can be proved against him, except the words that led to a discovery."}
+  - {id: p.re, roles: [prosecution], at: [re], law: [QSO-133],
+     title: "Repair, and nothing new", text: "Re-examination explains what the cross-examination raised. A new subject needs the Court's leave."}
+  - {id: p.giveup, roles: [prosecution], at: [between], law: [QSO-129, J-WITHHELD],
+     title: "Giving up a witness", text: "A witness you do not call cannot be broken in cross-examination. But the Court may presume the evidence would have hurt you."}
+  - {id: p.object, roles: [prosecution], at: [cross], law: [QSO-138, QSO-148, QSO-144],
+     title: "What the defence may not do", text: "Counsel may lead your witness, so that objection will fail. Hearsay, guesses and insults are still open to objection."}
+  - {id: p.alibi, roles: [prosecution], at: [cross], witness: witness_05, lacks: [dw1.never_told], law: [QSO-141, QSO-151], ask: dw1.cross.silent,
+     title: "Why is the Court hearing this only now?", text: "A friend who kept silent while the accused was in custody can be asked why. His interest goes to his credit."}
+  - {id: p.close_chain, roles: [prosecution], at: [closing], law: [J-CHAIN-STATE],
+     title: "One chain", text: "Read alone, each circumstance is thin. The argument is that together they leave no other reasonable answer."}
+  - {id: p.close_minor, roles: [prosecution], at: [closing], law: [J-MINOR],
+     title: "Small differences", text: "Truthful witnesses differ on small things. The argument is that nothing the defence found goes to the root."}
+  - {id: p.close_id, roles: [prosecution], at: [closing], has: [witness.knew_ahmed, witness.court_identification], law: [J-SOLE],
+     title: "She knew him by sight", text: "The Court may convict on one witness if it finds the evidence trustworthy. That she had seen him before is your best answer on the light."}
+  - {id: p.close_alibi, roles: [prosecution], at: [closing], has: [dw1.friend, dw1.never_told, dw1.clock], law: [QSO-24, QSO-121],
+     title: "The late alibi", text: "What the defence witness conceded can be put to the Court as an afterthought by a friend."}
+  # ---- judge -------------------------------------------------------------------------------------------------
+  - {id: j.rule, roles: [judge], at: [preparation, chief, re], law: [QSO-131, QSO-137, QSO-71],
+     title: "Two questions for every objection", text: "Is it about the form of the question, or about evidence the law shuts out? Form is for the parties to object to. The other kind stays out even if no one objects."}
+  - {id: j.cross, roles: [judge], at: [cross], law: [QSO-138, QSO-143, QSO-148],
+     title: "Cross-examination is wider", text: "Counsel may lead, and may go beyond what was said in chief. Counsel may not insult, or ask for hearsay."}
+  - {id: j.ask, roles: [judge], at: [cross, re], law: [QSO-161],
+     title: "The Court may ask anything", text: "A Judge may put any question, in any form, at any time, to find out the truth. Neither side may object to it."}
+  - {id: j.342, roles: [judge], at: [statement], law: [CRPC-342, J-342],
+     title: "Put everything to him", text: "A circumstance the accused was never asked to explain cannot be used against him."}
+  - {id: j.reasons, roles: [judge], at: [judgment], law: [CRPC-367, J-DOUBT, J-CHAIN],
+     title: "Points, decision, reasons", text: "A judgment names the points for decision, decides them, and says why. One reasonable doubt acquits; a complete chain convicts."}
+  - {id: j.sentence, roles: [judge], at: [judgment], law: [PPC-302, J-SENTENCE, CRPC-374],
+     title: "Life or death", text: "Section 302(b) allows either. Where the motive is not proved, or the case has gaps, the courts have chosen the lesser sentence. A death sentence goes to the High Court before anything else."}
+  - {id: j.excluded, roles: [judge], at: [judgment], law: [QSO-71, QSO-38],
+     title: "Leave out what the law leaves out", text: "Some answers on the list were hearsay, opinion or worse. A judgment that leans on them will be read by a higher court."}

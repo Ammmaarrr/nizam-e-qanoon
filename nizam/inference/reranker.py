@@ -165,6 +165,7 @@ class RemoteReranker:
         self._post = post or self._http_post
         # an injected transport brings its own health (tests); the real one asks the service
         self._get = get or (self._http_get if post is None else None)
+        self.packing = None                # D-450: how our GPU service groups the sections it reads, for the INV-3 record
         self._check_precision()
         ref = json.loads((d / "reference.json").read_text(encoding="utf-8"))
         for g in ref["groups"]:
@@ -184,7 +185,8 @@ class RemoteReranker:
             health = self._get("/health")
         except (OSError, ValueError):
             return
-        got = ((health or {}).get("reranker") or {}).get("precision") if isinstance(health, dict) else None
+        served = ((health or {}).get("reranker") or {}) if isinstance(health, dict) else {}
+        got, self.packing = served.get("precision"), served.get("packing")
         if got is not None and got != self.info.precision:
             raise ValueError(f"the GPU reranker at {self.url} runs {got}, but this bundle is calibrated for "
                              f"{self.info.precision}: install the {got} bundle (models/reranker-gpu"

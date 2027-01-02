@@ -66,3 +66,33 @@ def test_a_statute_only_draft_keeps_its_order_and_verdicts():
     assert [v[0] for v in r.verdicts if v[1] == "T1"] == ["C1", "C2"]
     assert all(v[2] == "pass" for v in r.verdicts if v[1] == "T1")
     json.dumps([list(v) for v in r.verdicts])
+
+
+def _two_prints(first: str, second: str) -> tuple[EvidencePacket, dict]:
+    """the packet with its rule's law printed as `first`, and the unit the judgment reads printed as `second`"""
+    p = _packet()
+    rule = next(i for i in p.items if i.kind == "provision" and i.unit_id == "u161")
+    other = next(i for i in p.items if i.kind == "provision" and i.unit_id == "u171e")
+    items = tuple(replace(i, label=first) if i is rule else replace(i, label=second) if i is other
+                  else replace(i, reads=("u171e",)) if i.kind == "judgment_paragraph" else i for i in p.items)
+    return replace(p, items=items), _reply()
+
+
+def test_a_judgment_linked_to_the_other_print_of_the_same_section_applies():
+    # D-455: the PPC is held in a federal and a Punjab print; the judgment is linked to one, the answer cites the other
+    p, _ = _two_prints("Pakistan Penal Code, 1860, s. 489F", "The Pakistan Penal Code, 1860, 489-F")
+    same = t1._copies(p)
+    assert same["u161"] == same["u171e"]
+
+
+def test_different_units_or_laws_are_never_one_print():
+    for a, b in (("Code of Civil Procedure, 1908, Order VII, Rule 11", "Code of Civil Procedure, 1908, Order VII, Rule 10"),
+                 ("Code of Civil Procedure, 1908, Order VII, Rule 11", "Code of Civil Procedure, 1908, Order VII"),
+                 ("Pakistan Penal Code, 1860, s. 302", "Code of Criminal Procedure, 1898, s. 302"),
+                 ("Limitation Act, 1908, s. 5", "Limitation Act, 1908, s. 15"),
+                 ("Companies Act, 2017, s. 5", "Companies Ordinance, 1984, s. 5")):
+        same = t1._copies(_two_prints(a, b)[0])
+        assert same["u161"] != same["u171e"], (a, b)
+    same = t1._copies(_two_prints("Code of Civil Procedure, 1908, Order VII, Rule 11",
+                                  "The Code of Civil Procedure, 1908, Order VII, Rule 11")[0])
+    assert same["u161"] == same["u171e"]

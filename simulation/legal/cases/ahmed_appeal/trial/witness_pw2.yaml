@@ -1,0 +1,291 @@
+# PW-2 Kamran Hussain, the complainant: the deceased's brother, who lodged the FIR (D-429). Kinds, effects and links as in
+# witness_pw1.yaml. `points` is what the fact is worth to the defence in the judgment, and `finding` how the judgment says it.
+witness: {id: witness_02, name: Kamran Hussain, called_as: PW-2}
+prefix: pw2
+facts:
+  - id: pw2.who
+    kind: perception
+    effect: neutral
+    links: []
+    terms: [name, brother, deceased, work, relation, yourself, introduce]
+    text: "I am Kamran Hussain. Bilal was my younger brother. I run a cloth shop in Ichhra."
+  - id: pw2.called_to_office
+    kind: perception
+    effect: neutral
+    links: [record.death]
+    terms: [found, office, called, phone, body, night, when, reached, arrived, happened]
+    text: "The chowkidar rang me a little before nine. When I reached the office, my brother was on the floor and he was not breathing."
+  - id: pw2.debt
+    kind: perception
+    effect: prosecution
+    links: [record.motive]
+    points: -1
+    finding: "The complainant proved the dispute over PKR 900,000 between the accused and the deceased."
+    terms: [debt, money, loan, owed, dispute, nine, hundred, thousand, ledger, business]
+    text: "Ahmed owed my brother nine hundred thousand rupees. Bilal had shown me the written note, and he was pressing him to pay."
+  - id: pw2.no_threat
+    kind: perception
+    effect: defence
+    links: [record.motive]
+    points: 1
+    finding: "The complainant agreed that he never heard the accused threaten the deceased."
+    terms: [threat, threaten, threatened, heard, violence, before, warned, ever]
+    text: "No. I never heard Ahmed threaten him myself."
+  - id: pw2.not_present
+    kind: perception
+    effect: defence
+    links: [record.identification]
+    points: 1
+    finding: "The complainant was not present, and saw nothing of the occurrence himself."
+    terms: [present, witness, saw, see, there, eyewitness, yourself, scene, occurrence]
+    text: "I was at my shop when it happened. I did not see who did it."
+  - id: pw2.fir_unnamed
+    when: {fir: prompt_unnamed}
+    kind: perception
+    effect: defence
+    links: [record.motive]
+    points: 2
+    finding: "The FIR, lodged that same night, names no one; the accused appears only in a supplementary statement two days later."
+    terms: [fir, report, name, named, unknown, police, first, information, lodged, person, written]
+    text: "I lodged the FIR at ten to ten that night. I wrote that it was an unknown person. I did not name Ahmed in it."
+  - id: pw2.fir_source
+    when: {fir: prompt_unnamed}
+    kind: perception
+    effect: defence
+    links: [record.motive]
+    points: 2
+    finding: "The complainant could give no source for naming the accused two days later except the family's suspicion about the money."
+    terms: [supplementary, statement, later, days, why, source, suspicion, suspect, information, who, told, learn]
+    text: "Two days later we sat together at home, and everyone felt it had to be about the money. After that I gave the police his name."
+  - id: pw2.fir_delay
+    when: {fir: delayed_named}
+    kind: perception
+    effect: defence
+    links: [record.motive]
+    points: 2
+    finding: "The FIR was lodged some fifteen hours after the occurrence, though the police station is ten minutes from the office."
+    terms: [fir, delay, late, time, morning, hours, lodged, police, station, report, distance, far]
+    text: "The FIR was lodged at eleven forty the next morning. The police station is about ten minutes from the office."
+  - id: pw2.fir_consulted
+    when: {fir: delayed_named}
+    kind: perception
+    effect: defence
+    links: [record.motive]
+    points: 2
+    finding: "Before naming the accused in the FIR, the complainant sat with the family and discussed whose name to give."
+    terms: [consult, consulted, family, discussed, sat, name, elders, decided, before, talk, lawyer, night]
+    text: "We sat together that night, the family and some elders, and we talked about who could have done it. In the morning I gave Ahmed's name."
+  - id: pw2.others_owed
+    kind: perception
+    effect: defence
+    links: [record.motive]
+    points: 1
+    finding: "The deceased had disputes over money with others, whom no one investigated."
+    terms: [others, other, people, disputes, enemies, debtors, lent, anyone, else, besides, quarrel]
+    text: "Bilal lent money to many people. Two or three others had also not paid him. I told the police that as well."
+  - id: pw2.grief
+    kind: perception
+    effect: prosecution
+    links: []
+    points: 0
+    finding: ""
+    terms: [lying, false, enmity, grudge, against, innocent, punish]
+    text: "I have no enmity with Ahmed's family. I only want the person who killed my brother to be punished."
+  - id: pw2.widow_told
+    kind: hearsay
+    effect: prosecution
+    planned: true
+    links: [record.motive]
+    terms: []
+    excluded_as: "what the deceased's widow told the complainant"
+    text: "Nadia told me that Ahmed had rung Bilal that afternoon and was very angry."
+  - id: pw2.opinion_guilt
+    kind: opinion
+    effect: prosecution
+    planned: true
+    links: [record.motive]
+    terms: []
+    excluded_as: "the complainant's own view of who was responsible"
+    text: "There is no one else it could be. It has to be Ahmed."
+  - id: pw2.leading_threat
+    kind: assertion
+    effect: prosecution
+    planned: true
+    links: [record.motive]
+    terms: []
+    points: -2
+    finding: "In chief the complainant agreed, in answer to a leading question no one objected to, that the accused had become desperate over the debt."
+    text: "Yes. He had become desperate about it."
+questions:
+  - id: pw2.chief.introduction
+    phase: chief
+    asked_by: prosecution
+    order: first
+    text: "You are Kamran Hussain, the elder brother of the late Bilal Hussain, and you lodged the FIR in this case?"
+    draws: "pw2.who"
+    flaw: NONE
+    article: QSO-137
+    why: "A leading question, but introductory and undisputed, which Article 137(2) permits."
+    overruled: "Overruled. The matter is introductory. The witness may answer."
+  - id: pw2.chief.that_night
+    phase: chief
+    asked_by: prosecution
+    text: "Tell the Court how you came to know of your brother's death."
+    draws: "pw2.called_to_office"
+    flaw: NONE
+    article: QSO-133
+    why: "An open question about what the witness himself did and saw."
+    overruled: "Overruled. The question is open and relevant. The witness may answer."
+  - id: pw2.chief.dealings
+    phase: chief
+    asked_by: prosecution
+    text: "What do you yourself know of any dealings between your brother and the accused?"
+    draws: "pw2.debt"
+    flaw: NONE
+    article: QSO-133
+    why: "An open question on motive, confined to what the witness himself knows."
+    overruled: "Overruled. Motive is relevant, and he is asked only what he himself knows. The witness may answer."
+  - id: pw2.chief.desperate
+    phase: chief
+    asked_by: prosecution
+    text: "The accused had become desperate over this debt, hadn't he?"
+    draws: "pw2.leading_threat"
+    rephrase_draws: "pw2.debt"
+    flaw: LEADING
+    article: QSO-137
+    why: "It puts the accused's state of mind, a disputed matter, into the witness's mouth in examination-in-chief."
+    sustained: "Sustained. Do not lead on a disputed matter. Rephrase."
+    overruled: "Overruled on that ground. The witness may answer."
+    rephrase: "What do you know of the money between them?"
+  - id: pw2.chief.widow
+    phase: chief
+    asked_by: prosecution
+    text: "What did your brother's wife tell you about a telephone call that afternoon?"
+    draws: "pw2.widow_told"
+    flaw: HEARSAY
+    article: QSO-71
+    why: "It asks what the widow told him. She heard the call, if there was one, and she is not in the box; oral evidence must be direct (Article 71)."
+    sustained: "Sustained. If there was such a call, the person who heard it may come and say so."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I will not press it, my Lord."
+  - id: pw2.chief.who_did_it
+    phase: chief
+    asked_by: prosecution
+    text: "Who do you think killed your brother?"
+    draws: "pw2.opinion_guilt"
+    flaw: SPECULATION
+    article: QSO-71
+    why: "It asks for the witness's belief on the very question the Court must decide; he saw nothing of the occurrence (Article 71)."
+    sustained: "Sustained. That is for this Court to decide, not for the witness."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I withdraw it, my Lord."
+  - id: pw2.cross.not_present
+    phase: cross
+    asked_by: defence
+    value: 3
+    text: "You were at your shop when your brother was killed. You saw nothing of it yourself?"
+    draws: "pw2.not_present"
+    flaw: NONE
+    article: QSO-138
+    why: "Leading, but this is cross-examination, where Article 138 allows it."
+    overruled: "Overruled. Leading questions may be asked in cross-examination."
+  - id: pw2.cross.fir_name
+    when: {fir: prompt_unnamed}
+    phase: cross
+    asked_by: defence
+    value: 5
+    text: "You lodged the FIR that same night, and in it you accused an unknown person. You did not name Ahmed Khan. Correct?"
+    draws: "pw2.fir_unnamed"
+    flaw: NONE
+    article: QSO-140
+    why: "A witness may be cross-examined on his own earlier written statement (Article 140)."
+    overruled: "Overruled. Counsel may put his own earlier writing to him."
+  - id: pw2.cross.fir_source
+    when: {fir: prompt_unnamed}
+    phase: cross
+    asked_by: defence
+    value: 4
+    text: "Then what did you learn in those two days that made you give the police his name?"
+    draws: "pw2.fir_source"
+    flaw: NONE
+    article: QSO-133
+    why: "It tests the source of the accusation, which is squarely relevant."
+    overruled: "Overruled. The source of the accusation is relevant. The witness will answer."
+  - id: pw2.cross.fir_delay
+    when: {fir: delayed_named}
+    phase: cross
+    asked_by: defence
+    value: 5
+    text: "The police station is ten minutes from the office. When exactly did you go there to lodge the FIR?"
+    draws: "pw2.fir_delay"
+    flaw: NONE
+    article: QSO-133
+    why: "Delay in lodging the FIR is a relevant fact."
+    overruled: "Overruled. The time of the report is relevant. The witness will answer."
+  - id: pw2.cross.fir_consulted
+    when: {fir: delayed_named}
+    phase: cross
+    asked_by: defence
+    value: 4
+    text: "And in those hours you sat with your family and discussed whose name to give. Is that right?"
+    draws: "pw2.fir_consulted"
+    flaw: NONE
+    article: QSO-138
+    why: "Leading, but permitted in cross-examination."
+    overruled: "Overruled. Leading is permitted in cross-examination."
+  - id: pw2.cross.others
+    phase: cross
+    asked_by: defence
+    value: 3
+    text: "Your brother lent money to other people too, and some of them had not paid him either?"
+    draws: "pw2.others_owed"
+    flaw: NONE
+    article: QSO-138
+    why: "It shows others with the same motive; relevant, and leading is allowed in cross."
+    overruled: "Overruled. It goes to motive. The witness will answer."
+  - id: pw2.cross.threat
+    phase: cross
+    asked_by: defence
+    value: 2
+    text: "Did you ever hear the accused threaten your brother?"
+    draws: "pw2.no_threat"
+    flaw: NONE
+    article: QSO-133
+    why: "It tests the motive the State relies on."
+    overruled: "Overruled. The question is proper. The witness will answer."
+  - id: pw2.cross.insult
+    phase: cross
+    asked_by: defence
+    value: 0
+    text: "You are ready to hang an innocent man just to get your brother's money back, aren't you?"
+    draws: "pw2.grief"
+    flaw: ARGUMENTATIVE
+    article: QSO-148
+    why: "It is meant to insult a bereaved witness, not to draw out a fact (Article 148)."
+    sustained: "Sustained. Counsel will not insult the witness. Put a proper question or move on."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I withdraw it, my Lord, and I regret the form of it."
+  - id: pw2.re.family
+    phase: re
+    asked_by: prosecution
+    text: "Tell the Court whether you have any enmity with the accused's family."
+    draws: "pw2.grief"
+    flaw: NONE
+    article: QSO-133
+    why: "It answers the suggestion of a false accusation made in cross-examination (Article 133(3))."
+    overruled: "Overruled. It arises from the cross-examination. The witness may answer."
+  - id: pw2.re.certain
+    phase: re
+    asked_by: prosecution
+    text: "But you have no doubt at all that it was the accused, have you?"
+    draws: "pw2.opinion_guilt"
+    flaw: LEADING
+    article: QSO-137
+    why: "It suggests the answer on the very point in dispute, in re-examination, where Article 137(1) bars it if objected to."
+    sustained: "Sustained. You may not lead in re-examination, and his belief is not evidence."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "Nothing further, my Lord."
+draw:
+  low: {proper: 1, flawed: 1, court: 0}
+  medium: {proper: 2, flawed: 1, court: 0}
+  hard: {proper: 2, flawed: 2, court: 0}

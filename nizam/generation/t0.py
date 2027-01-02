@@ -310,7 +310,7 @@ def support_errors(draft: dict, packet: EvidencePacket) -> list[str]:
             # the string there, mid-word ("under the Press and Publica-t"): 276 clean training replies held one. A cut
             # claim can lose the very condition that qualifies it ("except under a licence issued"); it is refused
             if _cut_off(c["text"], MAX_CLAIM_CHARS):
-                errs.append(f"{c['claim_id']}: the claim reaches the {MAX_CLAIM_CHARS}-character limit (cut off)")
+                errs.append(f"{c['claim_id']}: the claim reaches the {MAX_CLAIM_CHARS}{CUT_OFF}")
             # D-306: the same claim twice in one reply (22 clean training replies) teaches padding
             norm = " ".join(c["text"].lower().split())
             # D-373 (golden dev S7-P06, S5-U04): a one-rule answer's short answer IS the rule, word for word; that is
@@ -338,7 +338,10 @@ def support_errors(draft: dict, packet: EvidencePacket) -> list[str]:
                             and not _whole_item(q, it.text):
                         errs.append(f"{c['claim_id']}: a quote of fewer than {MIN_QUOTE_WORDS} words")
                     elif locate(q, it.text) is None:
-                        errs.append(f"{c['claim_id']}: the quoted words are not in {s['handle']}")   # invented law
+                        # invented law, or a misprint the writer corrected ("How ever" -> "Whoever"): the record keeps
+                        # the words, so which of the two it was can be told afterwards (D-455)
+                        errs.append(f"{c['claim_id']}: the quoted words are not in {s['handle']}"
+                                    f" ({' '.join(q.split())[:160]!r})")
                     else:
                         quoted = True
                         if s.get("span") is not None and (s["span"]["start"], s["span"]["end"]) != locate(q, it.text):
@@ -504,6 +507,29 @@ def mend_quotes(draft: dict, packet: EvidencePacket):
     return (dict(draft, blocks=blocks) if done else draft), tuple(done)
 
 
+# D-453 (owner, 31 Dec 2026): two faults are of the writing, not of what is said about the judgment: a claim the decoder
+# cut at its limit, and a stray Chinese, Japanese or Korean character. Such a claim is withheld alone.
+CUT_OFF = "-character limit (cut off)"
+_FOREIGN = next(rx for name, rx in _RULES if name == "foreign_script")
+# a claim that points back ("Such a person ...", "The act was ...") may lean on the withheld one (D-394's S2-P05); the
+# court and "that case" are how the policy names any judgment, so they point at the claim's own card
+_POINTS_BACK = re.compile(
+    r"^\W*(?:it|its|he|she|his|her|they|their|also|therefore|thus|hence|so|accordingly|consequently|however|but|further"
+    r"(?:more)?|moreover|similarly|likewise|the\s+(?!(?:supreme|high|federal|shariat|appellate|trial|sessions|same\s+court|"
+    r"courts?|judges?|judgments?|bench|law)\b)\w+)\b"
+    r"|\b(?:such|this|these|those|the same|the said|that)\s+(?!(?:case|court|judgment)\b)(?=(?:an?\s+)?(?:act|person|"
+    r"offence|order|rule|right|conduct|condition|ground|reason|requirement|principle|provision|section|matter|property|"
+    r"agreement|application|bail|accused|party|parties|period|power|view|finding)s?\b)"
+    r"|^\W*(?:such|this|that|these|those)\b(?!\s+(?:case|court|judgment)\b)", re.I)
+
+
+def _fault_of_writing(claim: dict, msgs: list) -> bool:
+    """every T0 error of this claim is a cut at the limit or a foreign character, and nothing else is hidden behind it
+    (forbidden() names only the first rule a text breaks)"""
+    return all(m.endswith(CUT_OFF) or m.startswith(f"{claim['claim_id']}: foreign_script: ") for m in msgs) \
+        and forbidden(_FOREIGN.sub(" ", claim["text"]), about_a_judgment=True) is None
+
+
 def withhold(draft: dict, packet: EvidencePacket, errs: list):
     """(the reply without its failing judgment claims, ((claim id, judgment ids, reason), ...)) when every error is a
     judgment claim's and something is left; None otherwise (the whole reply is rejected, as docs/05 §T0 had it)"""
@@ -525,16 +551,23 @@ def withhold(draft: dict, packet: EvidencePacket, errs: list):
                              if packet.item(s["handle"]).kind == "judgment_paragraph"}))
 
     failing = {cid for cid, _, _ in errs}
-    bad = {j for cid in failing for j in judgments(cid)}
     why = {}
     for cid, _, msg in errs:
         why.setdefault(cid, []).append(msg)
-    out = []
+    # D-453: a judgment is set aside whole only where something said about it was wrong; after a fault of the writing
+    # its other claims stand, except a later one that points back
+    slips = {cid for cid in failing if _fault_of_writing(claims[cid], why[cid])}
+    bad = {j for cid in failing - slips for j in judgments(cid)}
+    slipped, out = set(), []
     for cid in claims:
         if cid in failing:
             out.append((cid, judgments(cid), "; ".join(why[cid])[:300]))
+            if cid in slips:
+                slipped |= set(judgments(cid))
         elif cid in jc and set(judgments(cid)) & bad:
             out.append((cid, judgments(cid), "about the same judgment as a withheld claim"))
+        elif cid in jc and set(judgments(cid)) & slipped and _POINTS_BACK.search(claims[cid]["text"]):
+            out.append((cid, judgments(cid), "points back to a withheld claim about the same judgment"))
     ids = {w[0] for w in out}
     blocks = [dict(b, claims=[c for c in b["claims"] if c["claim_id"] not in ids]) for b in draft["blocks"]]
     kept = dict(draft, blocks=[b for b in blocks if b["claims"]])

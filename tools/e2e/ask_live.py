@@ -2,7 +2,7 @@
 
     python tools/e2e/ask_live.py API_BASE QUESTIONS.json OUT_DIR [--workers 2]
 
-QUESTIONS.json: [{"id", "q", "territory"?, "language"?, "must_cite"?: [law words], "must_not_cite"?: [law words],
+QUESTIONS.json: [{"id", "q", "territory"?, "language"?, "reading_level"?, "must_cite"?: [law words], "must_not_cite"?: [law words],
 "expect"?: "answer" | "abstained" | "any"}]. Each reply is saved whole as OUT_DIR/<id>.json; summary.json holds, per
 question, the outcome, the times, the laws cited and every check that failed. The question file stays outside the
 repository (the repository is public).
@@ -13,6 +13,8 @@ Automatic failures (review §9), on what the reader is shown:
   DUPLICATE        two lines with the same words
   CITED_NOT_FOUND  a citation on a "not found" line
   ASKS_PLACE       a question back about the place the scope gives
+  HTTP_ERROR       the service refused the request or failed
+  NO_ANSWER        the writer's reply did not pass the checks, so the reader got nothing
   MACHINE_WORDS    "the evidence provided", "in accordance with the provisions of that section", and the like
 plus the question's own expectations (must_cite, must_not_cite, expect).
 """
@@ -32,7 +34,7 @@ _PLACE = re.compile(r"\b(?:which|what)\s+(?:province|city|area|territory)\b|\bwh
 
 
 def ask(base: str, item: dict, timeout: float = 900.0) -> tuple[dict, float]:
-    body = dict(q=item["q"], territory=item.get("territory") or "", language=item.get("language", "en"))
+    body = dict(q=item["q"], territory=item.get("territory") or "", language=item.get("language", "en"), reading_level=item.get("reading_level", "citizen"))
     req = urllib.request.Request(base.rstrip("/") + "/v1/answers", data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"}, method="POST")
     t = time.perf_counter()
@@ -89,6 +91,10 @@ def check(item: dict, a: dict) -> dict:
         m = _MACHINE.search(words)
         if m:
             fails.append(f"MACHINE_WORDS: {m.group(0)!r}")
+    if a.get("outcome") == "http_error":
+        fails.append(f"HTTP_ERROR: {a.get('status')}")
+    if a.get("outcome") == "failed":
+        fails.append(f"NO_ANSWER: {a.get('code')}")
     exp = item.get("expect", "any")
     if exp != "any" and a.get("outcome") != exp:
         fails.append(f"EXPECTED_{exp.upper()}: got {a.get('outcome')}")

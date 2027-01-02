@@ -22,7 +22,16 @@ namespace NizamEQanoon.Unity
             Steel = new Color(.64f, .72f, .67f), Quiet = new Color(.62f, .66f, .63f);
 
         public void SetTrialReport(TrialState value) => reportState = value;
-        public void ShowHearingReport() { if (!TryShowHearingReport()) return; if (trialActions != null) trialActions.gameObject.SetActive(false); }
+        public void ShowHearingReport()
+        {
+            if (reportWaiting) return;
+            if (stampMotion != null && isActiveAndEnabled) { StartCoroutine(ReportAfterStamp()); return; } // the verdict is read on its own first
+            OpenHearingReport();
+        }
+        private bool reportWaiting;
+        // The verdict line and its banner arrive in the same frame, in either order: one frame is let pass before looking for the banner.
+        private System.Collections.IEnumerator ReportAfterStamp() { reportWaiting = true; yield return null; while (stampMotion != null) yield return null; reportWaiting = false; OpenHearingReport(); }
+        private void OpenHearingReport() { if (!TryShowHearingReport()) return; if (trialActions != null) trialActions.gameObject.SetActive(false); }
 
         // Clears the finished hearing and starts a new one at once (the scene reloads and begins on load).
         private void PractiseAgain()
@@ -69,13 +78,25 @@ namespace NizamEQanoon.Unity
             RectTransform judgmentPage = null; var judgmentRows = new List<RectTransform>(); var judgmentCounters = new List<(TMP_Text text, int value, bool signed)>();
             if (judgment != null) { judgmentPage = Page(panel.transform, "Judgment Page"); BuildJudgmentPage(judgment, judgmentPage, judgmentRows, judgmentCounters); }
 
+            // The Judge's own judgment is then read by a High Court (D-429), on a page of its own.
+            var appeal = report.IsJudge && report.appeal != null && report.appeal.IsGiven ? report.appeal : null;
+            RectTransform appealPage = null; Button appealTab = null;
+            if (appeal != null) { appealPage = Page(panel.transform, "Appeal Page"); BuildAppealPage(appeal, appealPage); appealPage.gameObject.SetActive(false); }
+
             Button judgmentTab = null, hearingTab = null;
+            void ShowAppeal()
+            {
+                hearingPage.gameObject.SetActive(false); judgmentPage?.gameObject.SetActive(false); appealPage.gameObject.SetActive(true);
+                title.text = "ON APPEAL  <size=70%>" + CourtroomUrduLabels.Shaped("ON APPEAL") + "</size>"; subtitle.text = "What a High Court would do with your judgment, by the rules its reported cases state.";
+                Tab(judgmentTab, false); Tab(hearingTab, false); Tab(appealTab, true);
+            }
             void Show(bool judged)
             {
+                if (appealPage != null) appealPage.gameObject.SetActive(false); if (appealTab != null) Tab(appealTab, false);
                 if (judgmentPage != null) judgmentPage.gameObject.SetActive(judged);
                 hearingPage.gameObject.SetActive(!judged);
                 title.text = judged ? "JUDGMENT  <size=70%>" + CourtroomUrduLabels.Shaped("JUDGMENT") + "</size>" : "HEARING REPORT  <size=70%>" + CourtroomUrduLabels.Shaped("HEARING REPORT") + "</size>";
-                subtitle.text = judged ? "The Court's judgment on what your examination drew out and the case you argued in closing. A training case: the law and the authorities are real."
+                subtitle.text = judged ? report.IsJudge ? "Your judgment, and the points you rested it on. A training case: the law and the authorities are real." : "The Court's judgment on what the examination drew out and the case argued in closing. A training case: the law and the authorities are real."
                     : "A record of procedure in this hearing, from the Court's own record.";
                 if (judgmentTab != null) { Tab(judgmentTab, judged); Tab(hearingTab, !judged); }
                 if (reportMotion != null) StopCoroutine(reportMotion);
@@ -85,6 +106,7 @@ namespace NizamEQanoon.Unity
             {
                 judgmentTab = CreateMenuButton(panel.transform, "Judgment", new Vector2(240, height / 2 - 44), new Vector2(140, 36), TabIdle); judgmentTab.onClick.AddListener(() => Show(true));
                 hearingTab = CreateMenuButton(panel.transform, "Hearing", new Vector2(380, height / 2 - 44), new Vector2(124, 36), TabIdle); hearingTab.onClick.AddListener(() => Show(false));
+                if (appeal != null) { appealTab = CreateMenuButton(panel.transform, "On Appeal", new Vector2(104, height / 2 - 44), new Vector2(124, 36), TabIdle); appealTab.onClick.AddListener(ShowAppeal); }
             }
 
             AddRule(panel.transform, -(height - 68));
@@ -94,6 +116,19 @@ namespace NizamEQanoon.Unity
             var close = CreateMenuButton(panel.transform, "Close", new Vector2(216, buttonsY), new Vector2(150, 40), new Color(0.07f, 0.10f, 0.09f)); close.onClick.AddListener(() => parent.gameObject.SetActive(false));
             Show(judgment != null);
             return panel;
+        }
+
+        private void BuildAppealPage(TrialAppeal appeal, RectTransform page)
+        {
+            var tone = appeal.outcome == "upheld" ? Gain : appeal.outcome == "altered" ? Brass : Loss;
+            var verdict = CreateTextAt(page, "Appeal Verdict", new Vector2(0, 1), Vector2.one, new Vector2(36, -156), new Vector2(-36, -108), TextAnchor.MiddleLeft, CourtroomStyle.SerifStrong ?? DefaultFont(), 30);
+            verdict.text = appeal.headline ?? string.Empty; verdict.color = tone; verdict.enableAutoSizing = true; verdict.fontSizeMin = 18; verdict.fontSizeMax = 30;
+            var body = CreateScrollableTextAt(page, "Appeal Text", Vector2.zero, Vector2.one, new Vector2(36, 78), new Vector2(-30, -168), TextAnchor.UpperLeft, CourtroomStyle.Serif ?? DefaultFont(), 16, out var scroll);
+            body.color = CourtroomStyle.Ink; body.lineSpacing = 4;
+            var text = string.Join("\n\n", (appeal.paragraphs ?? new string[0]).Select(PlainText));
+            var cited = (appeal.authorities ?? new string[0]).Select(id => namedLaws.Find(card => card.id == id)).Where(card => card != null).Select(card => PlainText(card.title) + (string.IsNullOrEmpty(card.detail) ? string.Empty : ", " + PlainText(card.detail))).ToArray();
+            if (cited.Length > 0) text += "\n\n<color=#D4A557>The law it rests on</color>\n" + string.Join("\n", cited);
+            SetScrollableText(body, scroll, text, true);
         }
 
         private static readonly Color TabIdle = new Color(.07f, .10f, .09f), TabActive = new Color(.54f, .38f, .09f);
@@ -140,12 +175,13 @@ namespace NizamEQanoon.Unity
             var needle = new GameObject("Doubt Needle", typeof(Image)).GetComponent<Image>(); needle.transform.SetParent(meter, false); needle.raycastTarget = false; needle.color = new Color(.98f, .96f, .90f);
             var needleRect = needle.rectTransform; needleRect.anchorMin = needleRect.anchorMax = new Vector2(At(judgment.doubt), 0f); needleRect.pivot = new Vector2(.5f, 0f); needleRect.sizeDelta = new Vector2(4f, 34f); needleRect.anchoredPosition = new Vector2(0f, 4f);
             var note = CreateTextAt(page, "Doubt Note", new Vector2(0, 1), Vector2.one, new Vector2(36, -322), new Vector2(-36, -302), TextAnchor.MiddleLeft, font, 11);
-            note.text = "Facts drawn out in cross-examination count in full; an acquittal also needs the doubt argued in closing."; note.color = Quiet;
+            var role = reportState?.role ?? "defence";
+            note.text = role == "judge" ? "The doubt the evidence left standing, whoever drew it out." : role == "prosecution" ? "Every doubt left standing is a doubt you did not answer. Hold it under the first line." : "Facts drawn out in cross-examination count in full; an acquittal also needs the doubt argued in closing."; note.color = Quiet;
 
             var angles = CreateTextAt(page, "Judgment Angles", new Vector2(0, 1), Vector2.one, new Vector2(36, -352), new Vector2(-36, -326), TextAnchor.MiddleLeft, font, 14);
             angles.richText = true;
-            var argued = judgment.angle_labels != null && judgment.angle_labels.Length > 0 ? string.Join("  ·  ", judgment.angle_labels) : "No line of defence was argued.";
-            angles.text = "<color=#8E958E><size=80%>YOUR CLOSING   </size></color>" + argued; angles.textWrappingMode = TextWrappingModes.NoWrap; angles.overflowMode = TextOverflowModes.Ellipsis; animated.Add(angles.rectTransform);
+            var argued = judgment.angle_labels != null && judgment.angle_labels.Length > 0 ? string.Join("  ·  ", judgment.angle_labels) : role == "judge" ? "What counsel put to you is in the transcript." : "No line was argued.";
+            angles.text = "<color=#8E958E><size=80%>" + (role == "judge" ? "THE CASE ARGUED" : role == "prosecution" ? "THE CLOSINGS" : "YOUR CLOSING") + "   </size></color>" + argued; angles.textWrappingMode = TextWrappingModes.NoWrap; angles.overflowMode = TextOverflowModes.Ellipsis; animated.Add(angles.rectTransform);
 
             // Left: what decided it, the weightiest findings first. Right: the authorities, from their records.
             var head = CreateTextAt(page, "Findings Head", new Vector2(0, 1), new Vector2(0, 1), new Vector2(36, -382), new Vector2(560, -360), TextAnchor.MiddleLeft, font, 12);
@@ -231,7 +267,8 @@ namespace NizamEQanoon.Unity
                 var phase = CreateTextAt(row, "Card Phase", new Vector2(0, .5f), new Vector2(0, 1), new Vector2(14, 0), new Vector2(70, -4), TextAnchor.MiddleLeft, font, 10);
                 phase.text = PhaseName(entry.phase); phase.color = Quiet; phase.characterSpacing = 2;
                 var who = CreateTextAt(row, "Card Who", new Vector2(0, .5f), new Vector2(1, 1), new Vector2(72, 0), new Vector2(-150, -4), TextAnchor.MiddleLeft, font, 14);
-                who.text = (entry.by == "defence" ? (entry.outcome == "missed" ? "Let pass" : "You objected") : "State counsel objected") + "  ·  " + CourtroomTrialController.GroundLabel(entry.ground);
+                var own = CourtroomCharacterIds.ForRole(entry.by) == CourtroomCharacterIds.Player;
+                who.text = (entry.outcome == "missed" ? "Let pass" : own ? entry.by == "judge" ? "You ruled" : "You objected" : entry.by == "prosecution" ? "State counsel objected" : entry.by == "defence" ? "Defence counsel objected" : "The Court stepped in") + "  ·  " + CourtroomTrialController.GroundLabel(entry.ground);
                 var question = CreateTextAt(row, "Card Question", Vector2.zero, new Vector2(1, .5f), new Vector2(72, 4), new Vector2(-150, 0), TextAnchor.MiddleLeft, font, 11);
                 question.text = "“" + entry.question + "”"; question.color = Quiet; question.fontStyle = FontStyles.Italic; question.textWrappingMode = TextWrappingModes.NoWrap; question.overflowMode = TextOverflowModes.Ellipsis;
                 var mark = CreateTextAt(row, "Card Stamp", new Vector2(1, 0), Vector2.one, new Vector2(-146, 0), new Vector2(-12, 0), TextAnchor.MiddleRight, font, 13);
@@ -247,12 +284,15 @@ namespace NizamEQanoon.Unity
 
         private static (string stamp, Color tone) Outcome(TrialObjectionEntry entry)
         {
-            var mine = entry.by == "defence";
+            var mine = CourtroomCharacterIds.ForRole(entry.by) == CourtroomCharacterIds.Player;
+            if (entry.by == "judge" && mine) return (entry.outcome == "struck" ? "STRUCK OUT" : entry.outcome.Replace('_', ' ').ToUpperInvariant(), entry.correct ? Gain : Loss); // the Judge's own rulings, by whether the law bears them out
             switch (entry.outcome)
             {
                 case "sustained": return ("SUSTAINED", mine ? Gain : Loss);
                 case "overruled": return ("OVERRULED", mine ? Loss : Gain);
                 case "wrong_ground": return ("WRONG GROUND", Loss);
+                case "struck": return ("STRUCK OUT", mine ? Gain : Loss);
+                case "too_late": return ("TOO LATE", Steel);
                 case "missed": return ("MISSED", Loss);
                 default: return ("RESERVED", Steel);
             }

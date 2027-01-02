@@ -580,13 +580,21 @@ def register(app, repo, resolved) -> None:
                          court: COURTS = '', forum: COURTS = '', forum_territory: TERRITORIES = '',
                          subject: SUBJECTS = '', limit: int = Query(10, ge=1, le=25)):
         day = resolved(as_of)
-        r = P.search(q.strip(), as_of=day, court=court or None, forum=_forum(forum, forum_territory), k=limit,
-                     repo=repo, subject=subject or None)          # subject: an area read from the laws cited (D-163)
+        from nizam.api.answers import ModelsDown, models_check
+        ask = dict(as_of=day, court=court or None, forum=_forum(forum, forum_territory), k=limit, repo=repo,
+                   subject=subject or None)                       # subject: an area read from the laws cited (D-163)
+        r = P.search(q.strip(), named_only=True, **ask)           # a citation is looked up, with no model (D-455)
+        if r is None or not r.hits:
+            try:
+                models_check(("search",))                         # D-427
+            except ModelsDown as exc:
+                raise HTTPException(503, detail=exc.detail()) from exc
+            r = P.search(q.strip(), **ask)
         from nizam.retrieval.candidates import profile
-        if profile() == "gpu" and r.mode != "none":
+        if profile() == "gpu" and r.mode not in ("none", "named_case"):
             # D-364 (owner): while a GPU model is down nothing is used in its place and no reduced list is shown; the
             # same test the answers apply to their judgment search (D-416)
-            from nizam.api.answers import ModelsDown, precedent_path_down
+            from nizam.api.answers import precedent_path_down
             down = precedent_path_down({"search": r.trace})
             if down:
                 raise HTTPException(503, detail=ModelsDown("search", down).detail())

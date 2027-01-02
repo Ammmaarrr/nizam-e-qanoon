@@ -212,13 +212,14 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
         client = OllamaClient(settings.ollama_url, settings.model, settings.request_timeout_seconds, expected_digest)
 
     plan = ExaminationPlan.load(settings.packet_dir, load_articles(settings.evidence_articles))
-    trial_store = TrialStore(settings.trial_runtime_dir, packet, client, monitor, plan)
-    voice_service = LocalVoiceService(settings)
-    voice_service.keep(trial_store.fixed_lines())   # D-415: only the case file's own lines are ever kept as audio
+    trial_store = TrialStore(settings.trial_runtime_dir, packet, client, monitor, plan, library=LawLibraryRag(settings.law_library_url, 30))
+    voice_service = LocalVoiceService(settings, trial_store.tongue)
+    in_every_language = list(dict.fromkeys((part, trial_store.tongue.shown(text, language)) for language in ("mixed", "en", "ur") for part, text in trial_store.fixed_lines()))
+    voice_service.keep(in_every_language)   # D-415: only the case file's own lines are ever kept as audio
 
     def warm_voice() -> None:
         monitor.record("voice.warm.started")
-        monitor.record("voice.warm.completed", **voice_service.warm(trial_store.fixed_lines()))
+        monitor.record("voice.warm.completed", **voice_service.warm(in_every_language))
 
     @asynccontextmanager
     async def lifespan(application: FastAPI):
@@ -229,6 +230,7 @@ def create_app(settings: Settings | None = None, llm_client: LLMClient | None = 
         application.state.monitor = monitor
         monitor.record("service.ready", provider=client.provider, mode=client.mode, packet_version=packet.version)
         yield
+        voice_service.live.close()
         monitor.record("service.stopped")
 
     application = FastAPI(

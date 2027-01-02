@@ -1,5 +1,8 @@
 # The examination of a witness, and objections ruled live (D-409)
 
+> **28 December 2026 (D-429):** there is no longer a clock on an objection, the player may be either counsel or the
+> Judge, and up to five witnesses are called. `LIVE-TRIAL.md` sets that out; the law, the account and the judgment below stand.
+
 The trial exercise (`/sessions`, `service/app/trial.py`, the Unity courtroom) puts a witness through the examination the
 Qanun-e-Shahadat Order, 1984 prescribes, and makes objections a contest with a ruling on the spot. Before D-409 an
 objection was a fixed rule: on medium and hard only SPECULATION was ever sustained, whatever had been asked.

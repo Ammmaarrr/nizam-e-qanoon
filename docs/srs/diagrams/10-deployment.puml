@@ -28,6 +28,10 @@ node "GPU host 2\n(testing: Kaggle 2×T4;\nproduction: cloud GPU or own hardware
   artifact "Qwen3-Embedding-8B (card 1)\nQwen3-Reranker-8B (card 2)" as RET
 }
 
+node "GPU host 3, optional\n(testing: Kaggle, one T4;\nproduction: shares a card)" as G3 {
+  artifact "whisper-large-v3-turbo, 8-bit\n(faster-whisper)" as SR
+}
+
 APK --> API : HTTPS / JSON
 APK --> NOM : HTTPS / JSON
 UNITY --> NOM : HTTP
@@ -37,4 +41,5 @@ API --> RELAY
 NOM --> RELAY
 RELAY --> QW : HTTPS tunnel\n(OpenAI-compatible)
 RELAY --> RET : HTTPS tunnel\n(/v1/embeddings, /rerank)
+RELAY --> SR : HTTPS tunnel\n(/transcribe)
 @enduml

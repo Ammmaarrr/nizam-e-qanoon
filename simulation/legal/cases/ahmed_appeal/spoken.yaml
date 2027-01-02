@@ -1,0 +1,1793 @@
+# Every line the court can say in this case, as it is said in the two ways a Pakistani court speaks (D-435; app/court_language.py):
+# `mixed` is Urdu with English legal words, `ur` is court Urdu (left out where the two are the same). Captions show these words.
+# {braces} hold a run of English, so a voice reads "is" and "us" there as English words. A mark stands for a citation (§1 the first
+# section or Article the English line names, ©1 the first case): the number and the name are filled from the record, never from here.
+- en: Lahore. A winter evening. Somewhere between ten past eight and twenty-five to nine, Bilal Hussain is stabbed once, in his own office. He does not live to name anyone.
+  mixed: Lahore. Sardiyon ki ek shaam. Aath baj kar das minute aur aath baj kar paintees minute ke darmiyan, Bilal Hussain ko apne hi office mein chaqu ka ek waar lagta hai. Woh kisi ka naam lene se pehle dam tor dete hain.
+  ur: Lahore. Sardiyon ki ek shaam. Aath baj kar das minute aur aath baj kar paintees minute ke darmiyan, Bilal Hussain ko apne hi daftar mein chaqu ka ek waar lagta hai. Woh kisi ka naam lene se pehle dam tor dete hain.
+- en: Ahmed Khan owed him nine hundred thousand rupees. That night his phone was somewhere in the neighbourhood, and a dark car came and went from the street, its driver never seen.
+  mixed: Ahmed Khan par unke nau lakh rupay wajib thay. Us raat uska phone isi ilaqay mein tha, aur ek kaali gaari is gali mein aayi, aur chali gayi. Driver ko kisi ne nahi dekha.
+  ur: Ahmed Khan par unke nau lakh rupay wajib thay. Us raat uska phone isi ilaqay mein tha, aur ek kaali gaari is gali mein aayi, aur chali gayi. Chalane wale ko kisi ne nahi dekha.
+- en: Two days later a knife turns up in a storeroom the whole building shares. There is human blood on it, but no one can say whose, and there are no fingerprints.
+  mixed: Do din baad, ek storeroom se chhuri milti hai. Woh storeroom, jo poori building istemal karti hai. Us par insani khoon hai, magar kis ka, yeh koi nahi bata sakta. Aur fingerprints, koi nahi.
+  ur: Do din baad, ek godaam se chhuri milti hai. Woh godaam, jo poori imarat istemal karti hai. Us par insani khoon hai, magar kis ka, yeh koi nahi bata sakta. Aur ungliyon ke nishaan, koi nahi.
+- en: Against him stands one witness, Sana Tariq, a neighbour, who saw a man leave the building in the dark. The next morning she told the police she could not see his face. Today, under oath, she will point at Ahmed Khan in the dock.
+  mixed: Uske khilaf ek hi gawah hai. Sana Tariq, ek parosan, jinhon ne andheray mein ek aadmi ko building se nikaltay dekha. Agli subah unhon ne police ko bataya ke woh chehra nahi dekh sakin. Aaj, halaf utha kar, woh katehray mein kharay Ahmed Khan ki taraf ishara karein gi.
+  ur: Uske khilaf ek hi gawah hai. Sana Tariq, ek parosan, jinhon ne andheray mein ek aadmi ko imarat se nikaltay dekha. Agli subah unhon ne police ko bataya ke woh chehra nahi dekh sakin. Aaj, halaf utha kar, woh katehray mein kharay Ahmed Khan ki taraf ishara karein gi.
+- en: The charge is qatl-i-amd, under §1. The State says the circumstances fit together. If they do, Ahmed Khan may be sentenced to death.
+  mixed: Ilzaam hai qatl-e-amd ka. §1. State kehti hai ke saari kariyan jurti hain. Agar jur gayin, tou Ahmed Khan ko saza-e-maut ho sakti hai.
+  ur: Ilzaam hai qatl-e-amd ka. §1. Istighasa kehta hai ke saari kariyan jurti hain. Agar jur gayin, tou Ahmed Khan ko saza-e-maut ho sakti hai.
+- en: If one link breaks, he walks free. You are counsel for the defence. Find the broken link.
+  mixed: Aur agar ek kari bhi toot gayi, tou woh azaad hai. Aap defence counsel hain. Dhoondiye, woh tooti hui kari.
+  ur: Aur agar ek kari bhi toot gayi, tou woh azaad hai. Aap wakeel-e-safai hain. Dhoondiye, woh tooti hui kari.
+- en: You prosecute. The burden is yours from the first word to the last, and it never moves. Build the chain, and keep every link in it.
+  mixed: Aap prosecution hain. Saboot ka bojh pehle lafz se aakhri lafz tak aap par hai, aur kabhi nahi hatta. Zanjeer banaiye, aur uski har kari sambhaal kar rakhiye.
+  ur: Aap sarkari wakeel hain. Saboot ka bojh pehle lafz se aakhri lafz tak aap par hai, aur kabhi nahi hatta. Zanjeer banaiye, aur uski har kari sambhaal kar rakhiye.
+- en: Two counsel will argue before you, and neither will tell you everything. Rule on what they object to. Ask what they leave out. Then decide, and give your reasons.
+  mixed: Do wakeel aapke saamne behes karein ge, aur dono mein se koi bhi aapko poori baat nahi batayega. Unke objections par ruling dijiye. Jo woh chhor dein, woh poochhiye. Phir faisla kijiye, aur wajah bataiye.
+  ur: Do wakeel aapke saamne behes karein ge, aur dono mein se koi bhi aapko poori baat nahi batayega. Unke aitraazaat par faisla dijiye. Jo woh chhor dein, woh poochhiye. Phir apna faisla sunaiye, aur wajah bataiye.
+- en: Sana Tariq takes the oath and enters the witness box.
+  mixed: Sana Tariq halaf uthati hain, aur witness box mein aa jati hain.
+  ur: Sana Tariq halaf uthati hain, aur gawahon ke katehray mein aa jati hain.
+- en: Kamran Hussain takes the oath and enters the witness box.
+  mixed: Kamran Hussain halaf uthatay hain, aur witness box mein aa jatay hain.
+  ur: Kamran Hussain halaf uthatay hain, aur gawahon ke katehray mein aa jatay hain.
+- en: Dr. Farhan Siddiqui takes the oath and enters the witness box.
+  mixed: Doctor Farhan Siddiqui halaf uthatay hain, aur witness box mein aa jatay hain.
+  ur: Doctor Farhan Siddiqui halaf uthatay hain, aur gawahon ke katehray mein aa jatay hain.
+- en: Inspector Tahir Mehmood takes the oath and enters the witness box.
+  mixed: Inspector Tahir Mehmood halaf uthatay hain, aur witness box mein aa jatay hain.
+  ur: Inspector Tahir Mehmood halaf uthatay hain, aur gawahon ke katehray mein aa jatay hain.
+- en: Imran Sadiq takes the oath and enters the witness box.
+  mixed: Imran Sadiq halaf uthatay hain, aur witness box mein aa jatay hain.
+  ur: Imran Sadiq halaf uthatay hain, aur gawahon ke katehray mein aa jatay hain.
+- en: Order! The court is in session. All rise.
+  mixed: Khamosh! Adalat ki karwai shuru hoti hai. {All rise!}
+  ur: Khamosh! Adalat ki karwai shuru hoti hai. Sab kharay ho jayein!
+- en: Please be seated. The State versus Ahmed Khan. The accused is present, and so is his counsel. A charge has been framed under §1.
+  mixed: Tashreef rakhiye. {The State versus Ahmed Khan.} Mulzim hazir hai, aur unki counsel bhi. §1 ke tehat charge frame ho chuka hai.
+  ur: Tashreef rakhiye. Sarkar banaam Ahmed Khan. Mulzim hazir hai, aur unki wakeel bhi. §1 ke tehat fard-e-jurm aaid ho chuki hai.
+- en: Please be seated. The State versus Ahmed Khan. The accused is present, and so is his counsel. The hearing resumes where it was left.
+  mixed: Tashreef rakhiye. {The State versus Ahmed Khan.} Mulzim hazir hai, aur unki counsel bhi. Hearing wahin se shuru hogi, jahan ruki thi.
+  ur: Tashreef rakhiye. Sarkar banaam Ahmed Khan. Mulzim hazir hai, aur unki wakeel bhi. Sama'at wahin se shuru hogi, jahan ruki thi.
+- en: 'Ahmed Khan, hear the charge. That on the fourteenth of January 2026, between ten past eight and twenty-five to nine in the evening, at his office in Lahore, you committed qatl-i-amd of Bilal Hussain, by inflicting on him a stab wound of which he died: an offence punishable under §1. Do you plead guilty, or have you a defence to make?'
+  mixed: Ahmed Khan, charge suniye. Yeh ke chaudah January do hazaar chhabbees ko, raat aath baj kar das minute aur aath baj kar paintees minute ke darmiyan, aap ne Lahore mein, Bilal Hussain ko unke office mein chhuri ka waar kar ke qatl-e-amd kiya, jis se unki maut hui. Yeh §1 ke tehat jurm hai. Kya aap apna jurm qabool kartay hain, ya defence dena chahte hain?
+  ur: Ahmed Khan, fard-e-jurm suniye. Yeh ke chaudah January do hazaar chhabbees ko, raat aath baj kar das minute aur aath baj kar paintees minute ke darmiyan, aap ne Lahore mein, Bilal Hussain ko unke daftar mein chhuri ka waar kar ke qatl-e-amd kiya, jis se unki maut hui. Yeh §1 ke tehat jurm hai. Kya aap apna jurm qabool kartay hain, ya apni safai dena chahte hain?
+- en: The plea is recorded under §1, and the trial proceeds. Is the State ready? Defence counsel, the record is before you.
+  mixed: Plea §1 ke tehat record kar li gayi hai, aur trial aage barhta hai. Kya State tayyar hai? Defence counsel, record aapke saamne hai.
+  ur: Mulzim ka jawab §1 ke tehat darj kar liya gaya hai, aur muqadma aage barhta hai. Kya istighasa tayyar hai? Wakeel sahiba, record aapke saamne hai.
+- en: The plea is recorded under §1, and the trial proceeds. Mr. Prosecutor, your first witness.
+  mixed: Plea §1 ke tehat record kar li gayi hai, aur trial aage barhta hai. Prosecutor sahib, apna pehla gawah bulaiye.
+  ur: Mulzim ka jawab §1 ke tehat darj kar liya gaya hai, aur muqadma aage barhta hai. Wakeel sahib, apna pehla gawah bulaiye.
+- en: The plea is recorded under §1, and the trial proceeds. Is the State ready?
+  mixed: Plea §1 ke tehat record kar li gayi hai, aur trial aage barhta hai. Kya State tayyar hai?
+  ur: Mulzim ka jawab §1 ke tehat darj kar liya gaya hai, aur muqadma aage barhta hai. Kya istighasa tayyar hai?
+- en: Call Sana Tariq to the witness stand.
+  mixed: Sana Tariq ko witness box mein bulaya jaye.
+  ur: Gawah Sana Tariq ko bulaya jaye.
+- en: Examination-in-chief is closed. Defence counsel, you may cross-examine.
+  mixed: Examination-in-chief khatam hua. Defence counsel, aap cross kar sakti hain.
+  ur: Bayan-e-ibtidai khatam hua. Wakeel sahiba, aap jirah kar sakti hain.
+- en: Cross-examination is closed. Does the State wish to re-examine?
+  mixed: Cross khatam hua. Kya State re-examine karna chahti hai?
+  ur: Jirah khatam hui. Kya istighasa gawah se dobara poochhna chahta hai?
+- en: Overruled. The matter is introductory and undisputed; leading is permitted on it. The witness may answer.
+  mixed: Overruled. Yeh sirf ta'arufi baat hai, is par koi dispute nahi. Leading allowed hai. Gawah jawab dein.
+  ur: Aitraaz mustarad. Yeh sirf ta'arufi baat hai, is par koi ikhtilaf nahi. Is par aisa sawal ho sakta hai. Gawah jawab dein.
+- en: Overruled. That is an open question on a relevant fact. The witness may answer.
+  mixed: Overruled. Yeh khula sawal hai, aur relevant hai. Gawah jawab dein.
+  ur: Aitraaz mustarad. Yeh khula sawal hai, aur muqadmay se mutalliq hai. Gawah jawab dein.
+- en: Sustained. Identity is the point in dispute; counsel will not put the answer into the witness's mouth. Rephrase.
+  mixed: Sustained. Identity hi tou asal dispute hai. Counsel, gawah ke munh mein jawab mat daaliye. Rephrase.
+  ur: Aitraaz manzoor. Shanakht hi tou asal jhagra hai. Wakeel sahib, gawah ke munh mein jawab mat daaliye. Sawal badaliye.
+- en: Overruled on that ground. The witness may answer.
+  mixed: Is ground par overruled. Gawah jawab dein.
+  ur: Is bunyad par aitraaz mustarad. Gawah jawab dein.
+- en: Sustained. The lighting and the face are in dispute; do not lead. Rephrase, Mr. Prosecutor.
+  mixed: Sustained. Roshni aur chehra, dono par dispute hai. Lead mat kijiye. Rephrase, Prosecutor sahib.
+  ur: Aitraaz manzoor. Roshni aur chehra, dono par ikhtilaf hai. Jawab mat sujhaiye. Sawal badaliye, wakeel sahib.
+- en: Sustained. The witness speaks only to what she herself saw or heard, not to what others told her.
+  mixed: Sustained. Gawah sirf woh batayein gi jo unhon ne khud dekha ya suna, woh nahi jo auron ne bataya.
+  ur: Aitraaz manzoor. Gawah sirf woh batayein gi jo unhon ne khud dekha ya suna, woh nahi jo auron ne bataya.
+- en: Sustained. The witness cannot speak to what was in another man's mind. Move on, counsel.
+  mixed: Sustained. Doosray ke dil mein kya tha, yeh gawah nahi bata sakti. Aage chaliye, counsel.
+  ur: Aitraaz manzoor. Doosray ke dil mein kya tha, yeh gawah nahi bata sakti. Aage chaliye, wakeel sahib.
+- en: Sustained. That has no bearing on any fact in issue. Confine yourself to relevant facts, counsel.
+  mixed: Sustained. Iska {fact in issue} se koi taalluq nahi. Relevant baat par rahiye, counsel.
+  ur: Aitraaz manzoor. Iska tanqeeh talab baat se koi taalluq nahi. Matlab ki baat par rahiye, wakeel sahib.
+- en: Overruled. The question is open and relevant. The witness may answer.
+  mixed: Overruled. Sawal khula hai, aur relevant hai. Gawah jawab dein.
+  ur: Aitraaz mustarad. Sawal khula hai, aur muqadmay se mutalliq hai. Gawah jawab dein.
+- en: 'Before counsel continues: Ms. Tariq, did you see the face of the man leaving the building?'
+  mixed: 'Counsel ke aage barhne se pehle: Miss Tariq, building se nikalne wale aadmi ka chehra, aap ne dekha tha?'
+  ur: 'Wakeel sahib ke aage barhne se pehle: Bibi, imarat se nikalne wale aadmi ka chehra, aap ne dekha tha?'
+- en: Overruled. No objection lies to a question from the Court. The witness will answer.
+  mixed: Overruled. Court ke apne sawal par objection nahi ho sakta. Gawah jawab dein gi.
+  ur: Aitraaz mustarad. Adalat ke apne sawal par aitraaz nahi ho sakta. Gawah jawab dein gi.
+- en: Sustained. Identification was not raised in cross-examination; it cannot be opened now without the Court's leave.
+  mixed: Sustained. Identification ki baat cross mein uthi hi nahi. Ab court ki ijazat ke baghair yeh nahi khul sakti.
+  ur: Aitraaz manzoor. Shanakht ki baat jirah mein uthi hi nahi. Ab adalat ki ijazat ke baghair yeh nahi khul sakti.
+- en: Overruled. Re-examination may explain what was raised in cross. The witness may answer.
+  mixed: Overruled. Jo baat cross mein uthi, re-examination mein uski wazahat ho sakti hai. Gawah jawab dein.
+  ur: Aitraaz mustarad. Jo baat jirah mein uthi, dobara bayan mein uski wazahat ho sakti hai. Gawah jawab dein.
+- en: Sustained. Leading questions are not permitted in re-examination. Rephrase.
+  mixed: Sustained. Re-examination mein leading question ki ijazat nahi. Rephrase.
+  ur: Aitraaz manzoor. Dobara bayan mein jawab sujhanay wale sawal ki ijazat nahi. Sawal badaliye.
+- en: Sustained. The phone records were not raised in cross-examination. Re-examination is confined to explaining what was.
+  mixed: Sustained. Phone records ki baat cross mein nahi uthi. Re-examination sirf usi ki wazahat ke liye hai jo cross mein aaya.
+  ur: Aitraaz manzoor. Phone ke record ki baat jirah mein nahi uthi. Dobara bayan sirf usi ki wazahat ke liye hai jo jirah mein aaya.
+- en: Overruled. The matter was raised in cross-examination. The witness may answer.
+  mixed: Overruled. Yeh baat cross mein uthi thi. Gawah jawab dein.
+  ur: Aitraaz mustarad. Yeh baat jirah mein uthi thi. Gawah jawab dein.
+- en: Overruled. Leading questions may be asked in cross-examination.
+  mixed: Overruled. Cross mein leading questions poochhe ja sakte hain.
+  ur: Aitraaz mustarad. Jirah mein jawab sujhanay wale sawal poochhe ja sakte hain.
+- en: Overruled. Her attention may be drawn to her earlier statement. She will answer.
+  mixed: Overruled. Gawah ko unka pehla statement dikhaya ja sakta hai. Woh jawab dein gi.
+  ur: Aitraaz mustarad. Gawah ko unka pehla bayan yaad dilaya ja sakta hai. Woh jawab dein gi.
+- en: Overruled. It goes to the identification. She will answer.
+  mixed: Overruled. Baat identification ki hai. Woh jawab dein gi.
+  ur: Aitraaz mustarad. Baat shanakht ki hai. Woh jawab dein gi.
+- en: Overruled. The witness will answer.
+  mixed: Overruled. Gawah jawab dein gi.
+  ur: Aitraaz mustarad. Gawah jawab dein gi.
+- en: Overruled. Her connection with the family is relevant. She will answer.
+  mixed: Overruled. Family se unka rishta relevant hai. Woh jawab dein gi.
+  ur: Aitraaz mustarad. Khandan se unka rishta matlab ki baat hai. Woh jawab dein gi.
+- en: Sustained. If the man at the tea stall saw something, let him come and say so.
+  mixed: Sustained. Agar chai ke khokhay wale ne kuch dekha hai, tou woh khud aaye, aur bataye.
+  ur: Aitraaz manzoor. Agar chai ke khokhay wale ne kuch dekha hai, tou woh khud aaye, aur bataye.
+- en: Sustained. Ask the investigating officer that, not this witness.
+  mixed: Sustained. Yeh {investigating officer} se poochhiye, is gawah se nahi.
+  ur: Aitraaz manzoor. Yeh tafteeshi afsar se poochhiye, is gawah se nahi.
+- en: Sustained. Counsel will not call a witness a liar in my Court. Put a proper question.
+  mixed: Sustained. Counsel, meri court mein kisi gawah ko jhoota nahi kaha jayega. Theek sawal poochhiye.
+  ur: Aitraaz manzoor. Wakeel sahiba, meri adalat mein kisi gawah ko jhoota nahi kaha jayega. Theek sawal poochhiye.
+- en: Overruled. It bears on the identification. The witness may answer.
+  mixed: Overruled. Iska taalluq identification se hai. Gawah jawab dein.
+  ur: Aitraaz mustarad. Iska taalluq shanakht se hai. Gawah jawab dein.
+- en: Overruled. She may be asked. What it is worth is for argument. The witness may answer.
+  mixed: Overruled. Sawal poochha ja sakta hai. Jawab ka wazan kya hai, yeh arguments ki baat hai. Gawah jawab dein.
+  ur: Aitraaz mustarad. Sawal poochha ja sakta hai. Jawab ka wazan kya hai, yeh behes ki baat hai. Gawah jawab dein.
+- en: Overruled. Motive is relevant, and she is asked what she heard herself. The witness may answer.
+  mixed: Overruled. Motive relevant hai, aur gawah se wohi poochha ja raha hai jo unhon ne khud suna. Gawah jawab dein.
+  ur: Aitraaz mustarad. Wajah-e-inaad matlab ki baat hai, aur gawah se wohi poochha ja raha hai jo unhon ne khud suna. Gawah jawab dein.
+- en: Overruled. The witness may answer.
+  mixed: Overruled. Gawah jawab dein.
+  ur: Aitraaz mustarad. Gawah jawab dein.
+- en: Call Kamran Hussain to the witness stand.
+  mixed: Kamran Hussain ko witness box mein bulaya jaye.
+  ur: Gawah Kamran Hussain ko bulaya jaye.
+- en: Overruled. The matter is introductory. The witness may answer.
+  mixed: Overruled. Yeh sirf ta'arufi baat hai. Gawah jawab dein.
+  ur: Aitraaz mustarad. Yeh sirf ta'arufi baat hai. Gawah jawab dein.
+- en: Overruled. Motive is relevant, and he is asked only what he himself knows. The witness may answer.
+  mixed: Overruled. Motive relevant hai, aur gawah se wohi poochha ja raha hai jo woh khud jante hain. Gawah jawab dein.
+  ur: Aitraaz mustarad. Wajah-e-inaad matlab ki baat hai, aur gawah se wohi poochha ja raha hai jo woh khud jante hain. Gawah jawab dein.
+- en: Sustained. Do not lead on a disputed matter. Rephrase.
+  mixed: Sustained. Jis baat par dispute ho, us par lead mat kijiye. Rephrase.
+  ur: Aitraaz manzoor. Jis baat par ikhtilaf ho, us par jawab mat sujhaiye. Sawal badaliye.
+- en: Sustained. If there was such a call, the person who heard it may come and say so.
+  mixed: Sustained. Agar aisi koi call thi, tou jis ne suni, woh aaye, aur khud bataye.
+  ur: Aitraaz manzoor. Agar aisi koi call thi, tou jis ne suni, woh aaye, aur khud bataye.
+- en: Sustained. That is for this Court to decide, not for the witness.
+  mixed: Sustained. Yeh faisla is court ka hai, gawah ka nahi.
+  ur: Aitraaz manzoor. Yeh faisla is adalat ka hai, gawah ka nahi.
+- en: Overruled. Counsel may put his own earlier writing to him.
+  mixed: Overruled. Counsel gawah ko unki apni pehli tehreer dikha sakti hain.
+  ur: Aitraaz mustarad. Wakeel sahiba gawah ko unki apni pehli tehreer dikha sakti hain.
+- en: Overruled. The source of the accusation is relevant. The witness will answer.
+  mixed: Overruled. Ilzaam aaya kahan se, yeh relevant hai. Gawah jawab dein ge.
+  ur: Aitraaz mustarad. Ilzaam aaya kahan se, yeh matlab ki baat hai. Gawah jawab dein ge.
+- en: Overruled. The time of the report is relevant. The witness will answer.
+  mixed: Overruled. Report kis waqt hui, yeh relevant hai. Gawah jawab dein ge.
+  ur: Aitraaz mustarad. Report kis waqt hui, yeh matlab ki baat hai. Gawah jawab dein ge.
+- en: Overruled. Leading is permitted in cross-examination.
+  mixed: Overruled. Cross mein leading ki ijazat hai.
+  ur: Aitraaz mustarad. Jirah mein aise sawal ki ijazat hai.
+- en: Overruled. It goes to motive. The witness will answer.
+  mixed: Overruled. Baat motive ki hai. Gawah jawab dein ge.
+  ur: Aitraaz mustarad. Baat wajah-e-inaad ki hai. Gawah jawab dein ge.
+- en: Overruled. The question is proper. The witness will answer.
+  mixed: Overruled. Sawal theek hai. Gawah jawab dein ge.
+  ur: Aitraaz mustarad. Sawal theek hai. Gawah jawab dein ge.
+- en: Sustained. Counsel will not insult the witness. Put a proper question or move on.
+  mixed: Sustained. Counsel, gawah ki be-izzati nahi hogi. Theek sawal poochhiye, ya aage chaliye.
+  ur: Aitraaz manzoor. Wakeel sahiba, gawah ki be-izzati nahi hogi. Theek sawal poochhiye, ya aage chaliye.
+- en: Overruled. It arises from the cross-examination. The witness may answer.
+  mixed: Overruled. Yeh baat cross hi se nikli hai. Gawah jawab dein.
+  ur: Aitraaz mustarad. Yeh baat jirah hi se nikli hai. Gawah jawab dein.
+- en: Sustained. You may not lead in re-examination, and his belief is not evidence.
+  mixed: Sustained. Re-examination mein lead nahi kiya ja sakta, aur gawah ka yaqeen evidence nahi hota.
+  ur: Aitraaz manzoor. Dobara bayan mein jawab nahi sujhaya ja sakta, aur gawah ka yaqeen shahadat nahi hota.
+- en: Call Dr. Farhan Siddiqui to the witness stand.
+  mixed: Doctor Farhan Siddiqui ko witness box mein bulaya jaye.
+  ur: Gawah Doctor Farhan Siddiqui ko bulaya jaye.
+- en: Overruled. It is the very matter on which he is an expert.
+  mixed: Overruled. Isi baat ke tou yeh expert hain.
+  ur: Aitraaz mustarad. Isi baat ke tou yeh maahir hain.
+- en: Overruled. He may give his medical opinion.
+  mixed: Overruled. Woh apni medical opinion de sakte hain.
+  ur: Aitraaz mustarad. Woh apni tibbi raaye de sakte hain.
+- en: Sustained. Ask the doctor for his opinion; do not give it to him.
+  mixed: Sustained. Doctor se unki opinion poochhiye, unhein apni mat dijiye.
+  ur: Aitraaz manzoor. Doctor se unki raaye poochhiye, unhein apni mat dijiye.
+- en: Sustained. The doctor speaks to the wound, not to the man.
+  mixed: Sustained. Doctor zakhm ke baare mein bata sakte hain, aadmi ke baare mein nahi.
+  ur: Aitraaz manzoor. Doctor zakhm ke baare mein bata sakte hain, aadmi ke baare mein nahi.
+- en: Overruled. The question is relevant. The witness will answer.
+  mixed: Overruled. Sawal relevant hai. Gawah jawab dein ge.
+  ur: Aitraaz mustarad. Sawal matlab ka hai. Gawah jawab dein ge.
+- en: Overruled. The question is proper.
+  mixed: Overruled. Sawal theek hai.
+  ur: Aitraaz mustarad. Sawal theek hai.
+- en: Sustained. You will not accuse an officer of the hospital without a basis, counsel.
+  mixed: Sustained. Counsel, kisi bunyad ke baghair aap hospital ke officer par ilzaam nahi lagayein gi.
+  ur: Aitraaz manzoor. Wakeel sahiba, kisi bunyad ke baghair aap haspatal ke afsar par ilzaam nahi lagayein gi.
+- en: Sustained. Do not lead the doctor. Rephrase.
+  mixed: Sustained. Doctor ko lead mat kijiye. Rephrase.
+  ur: Aitraaz manzoor. Doctor ko jawab mat sujhaiye. Sawal badaliye.
+- en: Call Inspector Tahir Mehmood to the witness stand.
+  mixed: Inspector Tahir Mehmood ko witness box mein bulaya jaye.
+  ur: Gawah Inspector Tahir Mehmood ko bulaya jaye.
+- en: Sustained. You know very well, counsel, that no confession to a police officer may be proved in this Court.
+  mixed: Sustained. Aap khoob jante hain, counsel, ke police officer ke saamne ka confession is court mein prove nahi ho sakta.
+  ur: Aitraaz manzoor. Aap khoob jante hain, wakeel sahib, ke police afsar ke saamne ka iqbal-e-jurm is adalat mein sabit nahi kiya ja sakta.
+- en: Sustained. Ask him what the data shows, Mr. Prosecutor, and not what you wish it to show.
+  mixed: Sustained. Prosecutor sahib, yeh poochhiye ke data kya dikhata hai. Yeh nahi ke aap us se kya dikhana chahte hain.
+  ur: Aitraaz manzoor. Wakeel sahib, yeh poochhiye ke record kya dikhata hai. Yeh nahi ke aap us se kya dikhana chahte hain.
+- en: Sustained. Bring those persons, if you have them.
+  mixed: Sustained. Woh log hain, tou unhein laiye.
+  ur: Aitraaz manzoor. Woh log hain, tou unhein laiye.
+- en: Overruled. The source of the footage is relevant. The witness will answer.
+  mixed: Overruled. Footage kahan se aayi, yeh relevant hai. Gawah jawab dein ge.
+  ur: Aitraaz mustarad. Footage kahan se aayi, yeh matlab ki baat hai. Gawah jawab dein ge.
+- en: Overruled. The witnesses to the recovery are a relevant matter. The witness will answer.
+  mixed: Overruled. Recovery ke gawah kaun thay, yeh relevant hai. Gawah jawab dein ge.
+  ur: Aitraaz mustarad. Baramadgi ke gawah kaun thay, yeh matlab ki baat hai. Gawah jawab dein ge.
+- en: Overruled. What was said, and whether it was recorded, is relevant.
+  mixed: Overruled. Kya kaha gaya, aur likha gaya ya nahi, yeh relevant hai.
+  ur: Aitraaz mustarad. Kya kaha gaya, aur likha gaya ya nahi, yeh matlab ki baat hai.
+- en: Overruled. The defence may prove that part of the statement. The witness will answer.
+  mixed: Overruled. Defence statement ka woh hissa prove kar sakti hai. Gawah jawab dein ge.
+  ur: Aitraaz mustarad. Safai bayan ka woh hissa sabit kar sakti hai. Gawah jawab dein ge.
+- en: Sustained. That is a grave allegation with nothing behind it. You will not repeat it.
+  mixed: Sustained. Yeh bohat sangeen ilzaam hai, aur iske peechhay kuch nahi. Aap isay dobara nahi dohrayein gi.
+  ur: Aitraaz manzoor. Yeh bohat sangeen ilzaam hai, aur iske peechhay kuch nahi. Aap isay dobara nahi dohrayein gi.
+- en: Sustained. You may not lead your own witness. Rephrase.
+  mixed: Sustained. Apne gawah ko aap lead nahi kar sakte. Rephrase.
+  ur: Aitraaz manzoor. Apne gawah ko aap jawab nahi sujha sakte. Sawal badaliye.
+- en: Call Imran Sadiq to the witness stand.
+  mixed: Imran Sadiq ko witness box mein bulaya jaye.
+  ur: Gawah Imran Sadiq ko bulaya jaye.
+- en: Examination-in-chief is closed. Mr. Prosecutor, you may cross-examine.
+  mixed: Examination-in-chief khatam hua. Prosecutor sahib, aap cross kar sakte hain.
+  ur: Bayan-e-ibtidai khatam hua. Wakeel sahib, aap jirah kar sakte hain.
+- en: Cross-examination is closed. Does the defence wish to re-examine?
+  mixed: Cross khatam hua. Kya defence re-examine karna chahti hai?
+  ur: Jirah khatam hui. Kya safai gawah se dobara poochhna chahti hai?
+- en: Overruled. Where the accused was is relevant. The witness may answer.
+  mixed: Overruled. Mulzim us waqt kahan tha, yeh relevant hai. Gawah jawab dein.
+  ur: Aitraaz mustarad. Mulzim us waqt kahan tha, yeh matlab ki baat hai. Gawah jawab dein.
+- en: 'Sustained. The rule is the same for both sides, counsel: do not lead your own witness.'
+  mixed: Sustained. Rule dono taraf ke liye ek hai, counsel. Apne gawah ko lead mat kijiye.
+  ur: Aitraaz manzoor. Qaida dono taraf ke liye ek hai, wakeel sahiba. Apne gawah ko jawab mat sujhaiye.
+- en: Sustained. Call her, if you wish the Court to hear it.
+  mixed: Sustained. Court ko yeh sunana hai, tou unhein bulaiye.
+  ur: Aitraaz manzoor. Adalat ko yeh sunana hai, tou unhein bulaiye.
+- en: Overruled. Leading is permitted in cross-examination, and his interest is relevant.
+  mixed: Overruled. Cross mein leading ki ijazat hai, aur gawah ka interest relevant hai.
+  ur: Aitraaz mustarad. Jirah mein aise sawal ki ijazat hai, aur gawah ka mafaad matlab ki baat hai.
+- en: Sustained. Put a proper question, Mr. Prosecutor.
+  mixed: Sustained. Theek sawal poochhiye, Prosecutor sahib.
+  ur: Aitraaz manzoor. Theek sawal poochhiye, wakeel sahib.
+- en: Sustained. The witness cannot answer for the accused.
+  mixed: Sustained. Gawah, mulzim ki taraf se jawab nahi de sakta.
+  ur: Aitraaz manzoor. Gawah, mulzim ki taraf se jawab nahi de sakta.
+- en: Objection noted. It will be decided at final arguments; the witness may answer.
+  mixed: Objection noted. Iska faisla final arguments par hoga. Gawah jawab dein.
+  ur: Aitraaz darj kar liya gaya. Iska faisla aakhri behes par hoga. Gawah jawab dein.
+- en: The Court notes, for the record, that this answer does not agree with what the witness said earlier.
+  mixed: Court record par note karti hai, ke yeh jawab gawah ke pehle jawab se mel nahi khata.
+  ur: Adalat record par note karti hai, ke yeh jawab gawah ke pehle jawab se mel nahi khata.
+- en: The witness will answer the question.
+  mixed: Gawah sawal ka jawab dein.
+- en: The witness may step down. The prosecution evidence is closed.
+  mixed: Gawah ko jaane ki ijazat hai. Prosecution evidence is closed.
+  ur: Gawah ko jaane ki ijazat hai. Istighasa ki shahadat khatam hui.
+- en: Ahmed Khan, stand up. Under §1, the Court will now put to you the circumstances that appear in the evidence against you, so that you may explain them. You are not on oath. You may decline to answer, but the Court may draw from that such inference as is just.
+  mixed: Ahmed Khan, kharay ho jaiye. §1 ke tehat, court ab aapke saamne woh circumstances rakhegi jo evidence mein aapke khilaf aaye hain, taake aap unki wazahat kar sakein. Aap halaf par nahi hain. Aap chahein tou jawab na dein, lekin court us se munasib nateeja nikaal sakti hai.
+  ur: Ahmed Khan, kharay ho jaiye. §1 ke tehat, adalat ab aapke saamne woh halaat rakhegi jo shahadat mein aapke khilaf aaye hain, taake aap unki wazahat kar sakein. Aap halaf par nahi hain. Aap chahein tou jawab na dein, lekin adalat us se munasib nateeja nikaal sakti hai.
+- en: It is in evidence that you owed the deceased, Bilal Hussain, nine hundred thousand rupees, and that the two of you were in dispute over it. What do you say?
+  mixed: Evidence mein aaya hai ke aap par marhoom Bilal Hussain ke nau lakh rupay wajib thay, aur aap dono mein is par jhagra tha. Aap kya kehte hain?
+  ur: Shahadat mein aaya hai ke aap par marhoom Bilal Hussain ke nau lakh rupay wajib thay, aur aap dono mein is par jhagra tha. Aap kya kehte hain?
+- en: It is in evidence that between seven fifty-eight and eight forty-two that evening, your mobile phone connected to a tower whose area includes the deceased's office. What do you say?
+  mixed: Evidence mein aaya hai ke us shaam saat baj kar athawan minute se aath baj kar bayalis minute tak, aapka mobile ek aise tower se connect tha jiske area mein marhoom ka office bhi aata hai. Aap kya kehte hain?
+  ur: Shahadat mein aaya hai ke us shaam saat baj kar athawan minute se aath baj kar bayalis minute tak, aapka mobile ek aise tower se jura tha jiske ilaqay mein marhoom ka daftar bhi aata hai. Aap kya kehte hain?
+- en: The CCTV shows a dark car entering the street at six minutes past eight, and leaving at eight thirty-nine. What do you say?
+  mixed: CCTV mein ek kaali gaari aath baj kar chhe minute par gali mein aati hai, aur aath baj kar untalees minute par nikalti hai. Aap kya kehte hain?
+- en: Two days later, a knife bearing human blood was recovered from a storeroom in your building. What do you say?
+  mixed: Do din baad, aapki building ke storeroom se ek chhuri baramad hui, jis par insani khoon tha. Aap kya kehte hain?
+  ur: Do din baad, aapki imarat ke godaam se ek chhuri baramad hui, jis par insani khoon tha. Aap kya kehte hain?
+- en: The witness Sana Tariq has pointed you out in this Court as the man she saw leaving the building. What do you say?
+  mixed: Gawah Sana Tariq ne is court mein aapki taraf ishara kiya hai, ke building se nikalne wala aadmi yehi tha. Aap kya kehte hain?
+  ur: Gawah Sana Tariq ne is adalat mein aapki taraf ishara kiya hai, ke imarat se nikalne wala aadmi yehi tha. Aap kya kehte hain?
+- en: Why has this case been made against you?
+  mixed: Aapke khilaf yeh case kyun banaya gaya?
+  ur: Aapke khilaf yeh muqadma kyun banaya gaya?
+- en: Do you wish to be examined on oath under §1, in disproof of the charge?
+  mixed: Kya aap §1 ke tehat, charge ko ghalat sabit karne ke liye, halaf par bayan dena chahte hain?
+  ur: Kya aap §1 ke tehat, ilzaam ko ghalat sabit karne ke liye, halaf par bayan dena chahte hain?
+- en: Do you wish to produce any evidence in your defence?
+  mixed: Kya aap apne defence mein koi evidence pesh karna chahte hain?
+  ur: Kya aap apni safai mein koi shahadat pesh karna chahte hain?
+- en: The defence leads no evidence. Under §1, the State will sum up its case first, and the defence will reply.
+  mixed: Defence koi evidence pesh nahi kar rahi. §1 ke tehat, pehle State apna case sum up karegi, aur phir defence jawab degi.
+  ur: Safai koi shahadat pesh nahi kar rahi. §1 ke tehat, pehle istighasa apni behes mukammal karega, aur phir safai jawab degi.
+- en: The defence has led evidence. Under §1, the defence will sum up its case first, and the State will reply.
+  mixed: Defence ne evidence pesh ki hai. §1 ke tehat, pehle defence apna case sum up karegi, aur phir State jawab degi.
+  ur: Safai ne shahadat pesh ki hai. §1 ke tehat, pehle safai apni behes mukammal karegi, aur phir istighasa jawab dega.
+- en: Defence counsel, your reply. The last word is yours.
+  mixed: Defence counsel, aapka reply. Aakhri baat aapki hai.
+  ur: Wakeel sahiba, aapka jawab. Aakhri baat aapki hai.
+- en: Mr. Prosecutor, your reply. The last word is the State's.
+  mixed: Prosecutor sahib, aapka reply. Aakhri baat State ki hai.
+  ur: Wakeel sahib, aapka jawab. Aakhri baat istighasa ki hai.
+- en: Defence counsel, your submissions.
+  mixed: Defence counsel, aapki submissions.
+  ur: Wakeel sahiba, apne dalail dijiye.
+- en: Mr. Prosecutor, your submissions.
+  mixed: Prosecutor sahib, aapki submissions.
+  ur: Wakeel sahib, apne dalail dijiye.
+- en: I have heard both sides. The Court will now pronounce its judgment.
+  mixed: Main ne dono taraf ko sun liya hai. Ab court apna judgment sunati hai.
+  ur: Main ne dono taraf ko sun liya hai. Ab adalat apna faisla sunati hai.
+- en: The accused, Ahmed Khan, is charged with the qatl-i-amd of Bilal Hussain at his office in Lahore on the evening of 14 January 2026.
+  mixed: Mulzim Ahmed Khan par charge hai ke chaudah January do hazaar chhabbees ki shaam, unhon ne Lahore mein Bilal Hussain ko unke office mein qatl-e-amd kiya.
+  ur: Mulzim Ahmed Khan par ilzaam hai ke chaudah January do hazaar chhabbees ki shaam, unhon ne Lahore mein Bilal Hussain ko unke daftar mein qatl-e-amd kiya.
+- en: There is no eyewitness to the stabbing; the prosecution rests on motive, the call data, the CCTV, the recovery and the identification by PW-1 Sana Tariq.
+  mixed: Waar hote kisi ne nahi dekha. Prosecution ka case motive, call data, CCTV, recovery, aur PW-1 Sana Tariq ki identification par khara hai.
+  ur: Waar hote kisi ne nahi dekha. Istighasa ka muqadma wajah-e-inaad, phone ke record, CCTV, baramadgi, aur gawah number ek Sana Tariq ki shanakht par khara hai.
+- en: The burden of proving guilt beyond reasonable doubt lies on the prosecution throughout and never shifts ©1.
+  mixed: Jurm ko {beyond reasonable doubt} sabit karna shuru se aakhir tak prosecution ka burden hai, aur yeh kabhi shift nahi hota ©1.
+  ur: Jurm ko har maqool shak se baala sabit karna shuru se aakhir tak istighasa ka bojh hai, aur yeh kabhi muntaqil nahi hota ©1.
+- en: 'The defence established the following:'
+  mixed: 'Defence ne yeh baatein sabit ki hain:'
+  ur: 'Safai ne yeh baatein sabit ki hain:'
+- en: She accepted that the morning after, she told the police she could not see his face because the light was poor.
+  mixed: Unhon ne maana ke agli subah unhon ne police ko bataya tha ke roshni kam thi, aur woh chehra nahi dekh sakin.
+- en: She saw the accused's photograph on the television news before she identified him in court.
+  mixed: Court mein pehchanne se pehle, woh mulzim ki tasveer TV news par dekh chuki thein.
+  ur: Adalat mein pehchanne se pehle, woh mulzim ki tasveer TV ki khabron mein dekh chuki thein.
+- en: No test identification parade was held; she pointed to the accused for the first time in the dock.
+  mixed: Koi {identification parade} nahi hui. Mulzim ki taraf pehli baar ishara, dock mein kharay dekh kar kiya gaya.
+  ur: Koi shanakht parade nahi hui. Mulzim ki taraf pehli baar ishara, katehray mein kharay dekh kar kiya gaya.
+- en: PW-1 Sana Tariq admitted that she did not see the face of the man who left the building.
+  mixed: PW-1 Sana Tariq ne maana ke building se nikalne wale aadmi ka chehra unhon ne nahi dekha.
+  ur: Gawah number ek Sana Tariq ne maana ke imarat se nikalne wale aadmi ka chehra unhon ne nahi dekha.
+- en: She is related by marriage to the deceased's widow, and her evidence must be read with that in mind.
+  mixed: Shaadi ke rishtay se woh marhoom ki bewa ki rishtedaar hain, aur unki evidence isi baat ko zehan mein rakh kar parhi jani chahiye.
+  ur: Shaadi ke rishtay se woh marhoom ki bewa ki rishtedaar hain, aur unki shahadat isi baat ko zehan mein rakh kar parhi jani chahiye.
+- en: The street lamp at the gate was out; the only light was behind the man.
+  mixed: Gate ki street light band thi. Jo roshni thi, woh us aadmi ke peechhay thi.
+  ur: Darwazay ki batti band thi. Jo roshni thi, woh us aadmi ke peechhay thi.
+- en: 'It further established this:'
+  mixed: 'Yeh bhi sabit hua:'
+- en: She saw him for two or three seconds.
+  mixed: Unhon ne usay sirf do teen second ke liye dekha.
+- en: 'The defence put the mobile CDR summary before the Court:'
+  mixed: 'Defence ne mobile CDR ki summary court ke saamne rakhi:'
+  ur: 'Safai ne mobile ke record ka khulasa adalat ke saamne rakha:'
+- en: Ahmed's phone connected to a broad-area tower between 7:58 p.m. and 8:42 p.m.; it does not place him inside Bilal's office.
+  mixed: Ahmed ka phone saat baj kar athawan minute se aath baj kar bayalis minute tak ek baray area wale tower se connect tha. Is se yeh sabit nahi hota ke woh Bilal ke office ke andar thay.
+  ur: Ahmed ka phone saat baj kar athawan minute se aath baj kar bayalis minute tak ek baray ilaqay wale tower se jura tha. Is se yeh sabit nahi hota ke woh Bilal ke daftar ke andar thay.
+- en: 'The defence put the CCTV still description before the Court:'
+  mixed: 'Defence ne CCTV ki tasveer ki tafseel court ke saamne rakhi:'
+  ur: 'Safai ne CCTV ki tasveer ki tafseel adalat ke saamne rakhi:'
+- en: A dark sedan entered at 8:06 p.m. and left at 8:39 p.m.; neither registration nor driver is visible.
+  mixed: Ek kaali sedan aath baj kar chhe minute par aayi, aur aath baj kar untalees minute par gayi. Na number plate nazar aati hai, na driver.
+  ur: Ek kaali gaari aath baj kar chhe minute par aayi, aur aath baj kar untalees minute par gayi. Na number nazar aata hai, na chalane wala.
+- en: 'The defence put the knife recovery report before the Court:'
+  mixed: 'Defence ne chhuri ki recovery report court ke saamne rakhi:'
+  ur: 'Safai ne chhuri ki baramadgi ki report adalat ke saamne rakhi:'
+- en: The knife was recovered from a shared storeroom; human blood was not identified as the deceased's and no usable fingerprints were recovered.
+  mixed: Chhuri ek shared storeroom se mili. Yeh pata nahi chala ke insani khoon marhoom ka tha, aur koi kaam ke fingerprints nahi milay.
+  ur: Chhuri ek mushtarka godaam se mili. Yeh pata nahi chala ke insani khoon marhoom ka tha, aur ungliyon ke koi kaam ke nishaan nahi milay.
+- en: 'Examined under §1, the accused admitted the dispute over money and denied the rest: the tower covers his own home, nothing shows that the car was his or that he was in it, the storeroom is shared by the whole building, and the witness told the police the next morning that she could not see the man''s face.'
+  mixed: '§1 ke tehat apne bayan mein mulzim ne paison ka jhagra maana, aur baaqi har baat se inkaar kiya: tower mein unka apna ghar bhi aata hai, kuch nahi dikhata ke gaari unki thi ya woh us mein thay, storeroom poori building ka hai, aur gawah ne agli subah police ko bataya tha ke woh chehra nahi dekh sakin.'
+  ur: '§1 ke tehat apne bayan mein mulzim ne paison ka jhagra maana, aur baaqi har baat se inkaar kiya: tower mein unka apna ghar bhi aata hai, kuch nahi dikhata ke gaari unki thi ya woh us mein thay, godaam poori imarat ka hai, aur gawah ne agli subah police ko bataya tha ke woh chehra nahi dekh sakin.'
+- en: He did not ask to give evidence on oath and led no evidence in his defence.
+  mixed: Unhon ne halaf par bayan dene ko nahi kaha, aur defence mein koi evidence pesh nahi ki.
+  ur: Unhon ne halaf par bayan dene ko nahi kaha, aur safai mein koi shahadat pesh nahi ki.
+- en: His explanation does not have to be proved; the burden remains on the prosecution.
+  mixed: Mulzim ko apni explanation sabit karne ki zaroorat nahi. Burden prosecution hi par rehta hai.
+  ur: Mulzim ko apni wazahat sabit karne ki zaroorat nahi. Bojh istighasa hi par rehta hai.
+- en: The closing argued that the identification is unsafe, and the record bears it out.
+  mixed: Closing mein kaha gaya ke identification par bharosa nahi kiya ja sakta, aur record iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke shanakht par bharosa nahi kiya ja sakta, aur record iski taeed karta hai.
+- en: The closing argued that the chain of circumstances is broken, and the record bears it out.
+  mixed: Closing mein kaha gaya ke {chain of circumstances} toot chuki hai, aur record iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke halaat ki zanjeer toot chuki hai, aur record iski taeed karta hai.
+- en: The closing argued that the recovery connects no one to the crime, and the record bears it out.
+  mixed: Closing mein kaha gaya ke recovery kisi ko is jurm se nahi jorti, aur record iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke baramadgi kisi ko is jurm se nahi jorti, aur record iski taeed karta hai.
+- en: The closing argued that motive is not proof, and the record bears it out.
+  mixed: Closing mein kaha gaya ke motive proof nahi hota, aur record iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke wajah-e-inaad saboot nahi hoti, aur record iski taeed karta hai.
+- en: The closing argued that PW-1 is an interested witness whose evidence needs independent support, and the record bears it out.
+  mixed: Closing mein kaha gaya ke PW-1 {interested witness} hain, jinki evidence ko independent support chahiye, aur record iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke gawah number ek mafaad rakhne wali gawah hain, jinki shahadat ko alag se taeed chahiye, aur record iski taeed karta hai.
+- en: Circumstantial evidence must form a complete chain, and a missing link makes a conviction unsafe ©1.
+  mixed: '{Circumstantial evidence} ko ek mukammal chain banani hoti hai, aur ek bhi link ghaib ho tou conviction mehfooz nahi rehti ©1.'
+  ur: Halaat-o-waqiat ki shahadat ko ek mukammal zanjeer banani hoti hai, aur ek bhi kari ghaib ho tou saza mehfooz nahi rehti ©1.
+- en: Here the identification, the one circumstance said to tie the accused to the scene, does not survive the evidence.
+  mixed: Yahan identification hi woh ek circumstance thi jo mulzim ko mauqay se jorti thi, aur woh evidence ke saamne nahi thehri.
+  ur: Yahan shanakht hi woh ek kari thi jo mulzim ko mauqay se jorti thi, aur woh shahadat ke saamne nahi thehri.
+- en: A single circumstance that creates reasonable doubt in a prudent mind entitles the accused to its benefit as of right, not as a concession ©1.
+  mixed: Ek bhi circumstance jo aqalmand zehan mein {reasonable doubt} paida kare, uska benefit mulzim ka haq hai, koi riyayat nahi ©1.
+  ur: Ek bhi baat jo aqalmand zehan mein maqool shak paida kare, uska faida mulzim ka haq hai, koi riyayat nahi ©1.
+- en: The prosecution has failed to prove the charge beyond reasonable doubt.
+  mixed: Prosecution charge ko {beyond reasonable doubt} sabit karne mein nakaam rahi hai.
+  ur: Istighasa ilzaam ko har maqool shak se baala sabit karne mein nakaam raha hai.
+- en: Extending the benefit of the doubt, the Court finds the accused not guilty and records his acquittal under §1.
+  mixed: '{Benefit of the doubt} dete hue, court mulzim ko {not guilty} qarar deti hai, aur §1 ke tehat unki acquittal ka hukm deti hai.'
+  ur: Shak ka faida dete hue, adalat mulzim ko be-gunah qarar deti hai, aur §1 ke tehat unki bariyat ka hukm deti hai.
+- en: He shall be released forthwith if not required in any other case.
+  mixed: Agar kisi aur case mein matloob nahi, tou unhein foran riha kiya jaye.
+  ur: Agar kisi aur muqadmay mein matloob nahi, tou unhein foran riha kiya jaye.
+- en: 'For the prosecution:'
+  mixed: 'Prosecution ki taraf se:'
+  ur: 'Istighasa ki taraf se:'
+- en: In chief she said, in answer to a leading question the defence let stand, that she could see him well enough.
+  mixed: Chief mein, ek leading question ke jawab mein jis par defence ne objection nahi kiya, unhon ne kaha ke woh usay theek se dekh sakti thein.
+  ur: Bayan-e-ibtidai mein, ek jawab sujhanay wale sawal par, jis par safai ne aitraaz nahi kiya, unhon ne kaha ke woh usay theek se dekh sakti thein.
+- en: Confronted in cross-examination, her claim in chief that she could see him well enough gave way to her own earlier account that she could not see his face; that improvement weighs against her reliability.
+  mixed: Cross mein jab saamna karaya gaya, tou chief ka yeh daawa ke woh usay theek se dekh sakti thein, unke apne pehle bayan ke aagay nahi thehra, ke woh chehra nahi dekh sakin. Yeh improvement unki reliability ke khilaf jati hai.
+  ur: Jirah mein jab saamna karaya gaya, tou pehle ka yeh daawa ke woh usay theek se dekh sakti thein, unke apne pehle bayan ke aagay nahi thehra, ke woh chehra nahi dekh sakin. Bayan mein yeh izafa unke aitbaar ke khilaf jata hai.
+- en: 'Oral evidence must be direct (§1):'
+  mixed: '{Oral evidence} direct honi chahiye (§1):'
+  ur: 'Zabani shahadat barah-e-raast honi chahiye (§1):'
+- en: Her view of why the accused went to the office is her opinion and is excluded from consideration.
+  mixed: Mulzim office kyun gaye, is par unka khayal sirf unki opinion hai, aur ghaur se bahar rakha jata hai.
+  ur: Mulzim daftar kyun gaye, is par unka khayal sirf unki raaye hai, aur ghaur se bahar rakha jata hai.
+- en: In chief she said, in answer to a leading question the defence let stand, that the man was Ahmed Khan.
+  mixed: Chief mein, ek leading question ke jawab mein jis par defence ne objection nahi kiya, unhon ne kaha ke woh aadmi Ahmed Khan tha.
+  ur: Bayan-e-ibtidai mein, ek jawab sujhanay wale sawal par, jis par safai ne aitraaz nahi kiya, unhon ne kaha ke woh aadmi Ahmed Khan tha.
+- en: Her view of how the deceased ran his business is her opinion and is excluded from consideration.
+  mixed: Marhoom apna business kaise chalate thay, is par unka khayal sirf unki opinion hai, aur ghaur se bahar rakha jata hai.
+  ur: Marhoom apna karobar kaise chalate thay, is par unka khayal sirf unki raaye hai, aur ghaur se bahar rakha jata hai.
+- en: 'The record also shows, though the defence did not draw it out:'
+  mixed: 'Record yeh bhi dikhata hai, agarchay defence ne yeh baat nahi nikali:'
+  ur: 'Record yeh bhi dikhata hai, agarchay safai ne yeh baat nahi nikali:'
+- en: In re-examination she said she was sure of her identification.
+  mixed: Re-examination mein unhon ne kaha ke unhein apni identification par yaqeen hai.
+  ur: Dobara bayan mein unhon ne kaha ke unhein apni shanakht par yaqeen hai.
+- en: The defence did little to test the prosecution's case, and the circumstances, taken together, satisfy the Court of guilt.
+  mixed: Defence ne prosecution ke case ko bohat kam test kiya, aur saari circumstances mil kar court ko jurm ka yaqeen dilati hain.
+  ur: Safai ne istighasa ke muqadmay ko bohat kam parkha, aur saaray halaat mil kar adalat ko jurm ka yaqeen dilatay hain.
+- en: The Court finds the accused guilty and passes sentence under §1.
+  mixed: Court mulzim ko guilty qarar deti hai, aur §1 ke tehat saza sunati hai.
+  ur: Adalat mulzim ko mujrim qarar deti hai, aur §1 ke tehat saza sunati hai.
+- en: Nothing on the record moves the Court from the graver sentence.
+  mixed: Record par koi aisi baat nahi jo court ko sakht saza se roke.
+  ur: Record par koi aisi baat nahi jo adalat ko sakht saza se roke.
+- en: The accused is convicted under §1 and sentenced to death as ta'zir.
+  mixed: Mulzim ko §1 ke tehat convict kiya jata hai, aur taazeer ke taur par saza-e-maut sunai jati hai.
+  ur: Mulzim ko §1 ke tehat mujrim qarar diya jata hai, aur taazeer ke taur par saza-e-maut sunai jati hai.
+- en: He shall pay Rs. 500,000 as compensation to the legal heirs of the deceased under §1.
+  mixed: §1 ke tehat, woh marhoom ke {legal heirs} ko paanch lakh rupay compensation ada karein ge.
+  ur: §1 ke tehat, woh marhoom ke warison ko paanch lakh rupay muawza ada karein ge.
+- en: Under §1, the proceedings shall be submitted to the High Court, and the sentence shall not be executed unless it is confirmed.
+  mixed: §1 ke tehat, karwai High Court ko bheji jayegi, aur jab tak High Court confirm na kare, saza par amal nahi hoga.
+  ur: §1 ke tehat, karwai High Court ko bheji jayegi, aur jab tak High Court tauseeq na kare, saza par amal nahi hoga.
+- en: Her account of what Mrs. Rubina told her is hearsay and is excluded from consideration.
+  mixed: Mrs. Rubina ne unhein kya bataya, yeh hearsay hai, aur ghaur se bahar rakha jata hai.
+  ur: Mohtarma Rubina ne unhein kya bataya, yeh suni sunai baat hai, aur ghaur se bahar rakhi jati hai.
+- en: 'The defence put the CCTV still description before the Court: A dark sedan entered at 8:06 p.m. and left at 8:39 p.m.; neither registration nor driver is visible.'
+  mixed: 'Defence ne CCTV ki tasveer ki tafseel court ke saamne rakhi: ek kaali sedan aath baj kar chhe minute par aayi, aur aath baj kar untalees minute par gayi. Na number plate nazar aati hai, na driver.'
+  ur: 'Safai ne CCTV ki tasveer ki tafseel adalat ke saamne rakhi: ek kaali gaari aath baj kar chhe minute par aayi, aur aath baj kar untalees minute par gayi. Na number nazar aata hai, na chalane wala.'
+- en: The closing argued that PW-1 is an interested witness whose evidence needs independent support, but nothing the defence put on the record supports it, so the argument carries no weight.
+  mixed: Closing mein kaha gaya ke PW-1 {interested witness} hain jinki evidence ko independent support chahiye, magar defence ne record par kuch aisa nahi rakha jo iski taeed kare, is liye is baat ka koi wazan nahi.
+  ur: Aakhri behes mein kaha gaya ke gawah number ek mafaad rakhne wali gawah hain jinki shahadat ko alag se taeed chahiye, magar safai ne record par kuch aisa nahi rakha jo iski taeed kare, is liye is baat ka koi wazan nahi.
+- en: Her claim in chief that she could see him well enough gave way, later in her own evidence, to her account that she could not see his face; that improvement weighs against her reliability.
+  mixed: Chief mein unka yeh daawa ke woh usay theek se dekh sakti thein, baad mein unke apne hi bayan ke aagay nahi thehra, ke woh chehra nahi dekh sakin. Yeh improvement unki reliability ke khilaf jati hai.
+  ur: Bayan-e-ibtidai mein unka yeh daawa ke woh usay theek se dekh sakti thein, baad mein unke apne hi bayan ke aagay nahi thehra, ke woh chehra nahi dekh sakin. Bayan mein yeh izafa unke aitbaar ke khilaf jata hai.
+- en: The closing argued that the identification is unsafe; the record supports that so far as it goes.
+  mixed: Closing mein kaha gaya ke identification par bharosa nahi kiya ja sakta. Record jahan tak jata hai, iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke shanakht par bharosa nahi kiya ja sakta. Record jahan tak jata hai, iski taeed karta hai.
+- en: The closing argued that the chain of circumstances is broken; the record supports that so far as it goes.
+  mixed: Closing mein kaha gaya ke {chain of circumstances} toot chuki hai. Record jahan tak jata hai, iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke halaat ki zanjeer toot chuki hai. Record jahan tak jata hai, iski taeed karta hai.
+- en: 'The Court accepts what the defence drew out about the identification:'
+  mixed: 'Identification ke baare mein defence ne jo baatein nikaalin, court unhein maanti hai:'
+  ur: 'Shanakht ke baare mein safai ne jo baatein nikaalin, adalat unhein maanti hai:'
+- en: PW-1's evidence, standing alone, would not be safe to convict on.
+  mixed: Sirf PW-1 ki evidence par conviction dena mehfooz na hoga.
+  ur: Sirf gawah number ek ki shahadat par saza dena mehfooz na hoga.
+- en: But the prosecution's case does not rest on her alone.
+  mixed: Lekin prosecution ka case sirf unhi par nahi khara.
+  ur: Lekin istighasa ka muqadma sirf unhi par nahi khara.
+- en: 'The CCTV of the dark car and the recovery of a knife bearing human blood stand unchallenged: the defence never put them before the Court or tested them, and though his explanation need not be proved, a denial alone does not break a circumstance the prosecution has proved.'
+  mixed: 'Kaali gaari ki CCTV, aur insani khoon wali chhuri ki recovery, dono unchallenged khari hain: defence ne na unhein court ke saamne rakha, na test kiya. Aur agarchay mulzim ko apni explanation sabit nahi karni, sirf inkaar se woh circumstance nahi tootti jo prosecution sabit kar chuki ho.'
+  ur: 'Kaali gaari ki CCTV, aur insani khoon wali chhuri ki baramadgi, dono par koi sawal nahi uthaya gaya: safai ne na unhein adalat ke saamne rakha, na parkha. Aur agarchay mulzim ko apni wazahat sabit nahi karni, sirf inkaar se woh baat nahi tootti jo istighasa sabit kar chuka ho.'
+- en: Taken with the motive he admits, those circumstances complete a chain that satisfies the Court of guilt; the doubt the defence raised is weighed in the sentence.
+  mixed: Jis motive ko mulzim khud maante hain, uske saath mil kar yeh circumstances ek mukammal chain banati hain, jo court ko jurm ka yaqeen dilati hai. Defence ne jo doubt uthaya, uska wazan saza mein rakha jata hai.
+  ur: Jis jhagray ko mulzim khud maante hain, uske saath mil kar yeh halaat ek mukammal zanjeer banate hain, jo adalat ko jurm ka yaqeen dilati hai. Safai ne jo shak uthaya, uska wazan saza mein rakha jata hai.
+- en: The occurrence was unseen, and the Court weighs that in choosing the sentence.
+  mixed: Waardaat hote kisi ne nahi dekhi, aur court saza chunte waqt is baat ko wazan deti hai.
+  ur: Waardaat hote kisi ne nahi dekhi, aur adalat saza chunte waqt is baat ko wazan deti hai.
+- en: The accused is convicted under §1 and sentenced to imprisonment for life as ta'zir.
+  mixed: Mulzim ko §1 ke tehat convict kiya jata hai, aur taazeer ke taur par umar qaid ki saza sunai jati hai.
+  ur: Mulzim ko §1 ke tehat mujrim qarar diya jata hai, aur taazeer ke taur par umar qaid ki saza sunai jati hai.
+- en: The period he has spent in custody shall count towards his sentence under §1.
+  mixed: §1 ke tehat, jo waqt unhon ne custody mein guzaara, woh saza mein shumaar hoga.
+  ur: §1 ke tehat, jo waqt unhon ne hirasat mein guzaara, woh saza mein shumaar hoga.
+- en: 'The call data placing the accused''s phone in the area of the office, the CCTV of the dark car and the recovery of a knife bearing human blood stand unchallenged: the defence never put them before the Court or tested them, and though his explanation need not be proved, a denial alone does not break a circumstance the prosecution has proved.'
+  mixed: 'Call data jo mulzim ke phone ko office ke area mein dikhata hai, kaali gaari ki CCTV, aur insani khoon wali chhuri ki recovery, teeno unchallenged khari hain: defence ne na unhein court ke saamne rakha, na test kiya. Aur agarchay mulzim ko apni explanation sabit nahi karni, sirf inkaar se woh circumstance nahi tootti jo prosecution sabit kar chuki ho.'
+  ur: 'Phone ka record jo mulzim ke phone ko daftar ke ilaqay mein dikhata hai, kaali gaari ki CCTV, aur insani khoon wali chhuri ki baramadgi, teeno par koi sawal nahi uthaya gaya: safai ne na unhein adalat ke saamne rakha, na parkha. Aur agarchay mulzim ko apni wazahat sabit nahi karni, sirf inkaar se woh baat nahi tootti jo istighasa sabit kar chuka ho.'
+- en: Taken with the motive he admits, those circumstances complete a chain that satisfies the Court of guilt.
+  mixed: Jis motive ko mulzim khud maante hain, uske saath mil kar yeh circumstances ek mukammal chain banati hain, jo court ko jurm ka yaqeen dilati hai.
+  ur: Jis jhagray ko mulzim khud maante hain, uske saath mil kar yeh halaat ek mukammal zanjeer banate hain, jo adalat ko jurm ka yaqeen dilati hai.
+- en: The State examined PW-1 Sana Tariq, a neighbour and PW-4 Inspector Tahir Mehmood, the investigating officer.
+  mixed: 'State ne do gawah pesh kiye: PW-1 Sana Tariq, jo parosan hain, aur PW-4 Inspector Tahir Mehmood, {investigating officer}.'
+  ur: 'Istighasa ne do gawah pesh kiye: gawah number ek Sana Tariq, jo parosan hain, aur gawah number chaar Inspector Tahir Mehmood, tafteeshi afsar.'
+- en: The investigating officer accepted that the tower covers the accused's own home as well as the office.
+  mixed: '{Investigating officer} ne maana ke tower mein mulzim ka apna ghar bhi utna hi aata hai jitna office.'
+  ur: Tafteeshi afsar ne maana ke tower mein mulzim ka apna ghar bhi utna hi aata hai jitna daftar.
+- en: The investigating officer held no identification parade, and could give no reason for it.
+  mixed: '{Investigating officer} ne koi {identification parade} nahi karayi, aur iski koi wajah bhi nahi bata sake.'
+  ur: Tafteeshi afsar ne koi shanakht parade nahi karayi, aur iski koi wajah bhi nahi bata sake.
+- en: 'The investigating officer never connected the dark car to the accused: its plate and driver cannot be seen, and he did not check what vehicle the accused owns.'
+  mixed: '{Investigating officer} kaali gaari ko kabhi mulzim se nahi jor sake: na number plate nazar aati hai, na driver, aur unhon ne yeh bhi check nahi kiya ke mulzim ke paas kaunsi gaari hai.'
+  ur: 'Tafteeshi afsar kaali gaari ko kabhi mulzim se nahi jor sake: na number nazar aata hai, na chalane wala, aur unhon ne yeh bhi maloom nahi kiya ke mulzim ke paas kaunsi gaari hai.'
+- en: The CCTV was copied to a USB drive from a shop's recorder; the recorder was not taken, the shopkeeper was not examined, and no forensic report was obtained.
+  mixed: CCTV ek dukaan ke recorder se USB mein copy ki gayi. Recorder qabzay mein nahi liya gaya, dukaandaar ka bayan nahi hua, aur koi forensic report nahi li gayi.
+  ur: CCTV ek dukaan ke recorder se USB mein utaari gayi. Recorder qabzay mein nahi liya gaya, dukaandaar ka bayan nahi hua, aur koi forensic report nahi li gayi.
+- en: The storeroom had no lock and was used by every family in the building.
+  mixed: Storeroom par koi taala nahi tha, aur building ka har khandan usay istemal karta tha.
+  ur: Godaam par koi taala nahi tha, aur imarat ka har khandan usay istemal karta tha.
+- en: The blood on the knife was never matched to the deceased, and there were no fingerprints on it.
+  mixed: Chhuri ka khoon kabhi marhoom ke khoon se match nahi hua, aur us par koi fingerprints nahi thay.
+  ur: Chhuri ka khoon kabhi marhoom ke khoon se nahi milaya ja saka, aur us par ungliyon ke koi nishaan nahi thay.
+- en: The investigating officer proved that Sana Tariq's statement to the police says the light was too poor to see the man's face.
+  mixed: '{Investigating officer} ne sabit kiya ke Sana Tariq ke police statement mein likha hai ke roshni itni kam thi ke woh chehra nahi dekh sakin.'
+  ur: Tafteeshi afsar ne sabit kiya ke Sana Tariq ke police ko diye gaye bayan mein likha hai ke roshni itni kam thi ke woh chehra nahi dekh sakin.
+- en: The investigating officer questioned none of the others who owed the deceased money.
+  mixed: '{Investigating officer} ne un doosray logon mein se kisi se nahi poochha, jin par marhoom ke paisay wajib thay.'
+  ur: Tafteeshi afsar ne un doosray logon mein se kisi se nahi poochha, jin par marhoom ke paisay wajib thay.
+- en: The closing argued that the investigation looked at no one else and proved its own sources badly, and the record bears it out.
+  mixed: Closing mein kaha gaya ke investigation ne kisi aur ki taraf dekha hi nahi, aur apne sources bhi theek se prove nahi kiye, aur record iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke tafteesh ne kisi aur ki taraf dekha hi nahi, aur apne zaraye bhi theek se sabit nahi kiye, aur record iski taeed karta hai.
+- en: The defence examined DW-1 Imran Sadiq, a pharmacist near the accused's home.
+  mixed: Defence ne DW-1 Imran Sadiq ko pesh kiya, jo mulzim ke ghar ke paas pharmacy chalate hain.
+  ur: Safai ne apne gawah number ek Imran Sadiq ko pesh kiya, jo mulzim ke ghar ke paas dawaakhana chalate hain.
+- en: He agreed that the receipt does not say who bought the medicine.
+  mixed: Unhon ne maana ke receipt par yeh nahi likha ke dawa kis ne khareedi.
+  ur: Unhon ne maana ke raseed par yeh nahi likha ke dawa kis ne khareedi.
+- en: The defence witness said that the accused was at his pharmacy, near his own home, at about 8:20 p.m.
+  mixed: Defence ke gawah ne kaha ke mulzim aath baj kar bees minute ke qareeb unki pharmacy par thay, apne ghar ke paas.
+  ur: Safai ke gawah ne kaha ke mulzim aath baj kar bees minute ke qareeb unke dawaakhanay par thay, apne ghar ke paas.
+- en: He produced a till receipt timed 8:21 p.m. for the same purchase, though it bears no name.
+  mixed: Unhon ne usi khareedari ki receipt pesh ki, jis par aath baj kar ikkees minute ka waqt hai, magar kisi ka naam nahi.
+  ur: Unhon ne usi khareedari ki raseed pesh ki, jis par aath baj kar ikkees minute ka waqt hai, magar kisi ka naam nahi.
+- en: He gave a reason for remembering the day.
+  mixed: Unhon ne wajah batayi ke woh din unhein kyun yaad hai.
+- en: He did not ask to give evidence on oath, and called one witness in his defence.
+  mixed: Unhon ne halaf par bayan dene ko nahi kaha, aur defence mein ek gawah pesh kiya.
+  ur: Unhon ne halaf par bayan dene ko nahi kaha, aur safai mein ek gawah pesh kiya.
+- en: The recovery was witnessed only by two constables under the officer's own command; no resident of the building was asked to attend.
+  mixed: Recovery ke gawah sirf do constable thay, jo khud isi officer ke maatehat hain. Building ke kisi rehne wale ko nahi bulaya gaya.
+  ur: Baramadgi ke gawah sirf do sipahi thay, jo khud isi afsar ke maatehat hain. Imarat ke kisi rehne wale ko nahi bulaya gaya.
+- en: The words by which the accused is said to have led the police to the knife were never written down.
+  mixed: Jin alfaaz par kaha jata hai ke mulzim police ko chhuri tak le gaya, woh kabhi likhay hi nahi gaye.
+- en: 'The defence put the knife recovery report before the Court: The knife was recovered from a shared storeroom; human blood was not identified as the deceased''s and no usable fingerprints were recovered.'
+  mixed: 'Defence ne chhuri ki recovery report court ke saamne rakhi: chhuri ek shared storeroom se mili. Yeh pata nahi chala ke insani khoon marhoom ka tha, aur koi kaam ke fingerprints nahi milay.'
+  ur: 'Safai ne chhuri ki baramadgi ki report adalat ke saamne rakhi: chhuri ek mushtarka godaam se mili. Yeh pata nahi chala ke insani khoon marhoom ka tha, aur ungliyon ke koi kaam ke nishaan nahi milay.'
+- en: 'The defence put the mobile CDR summary before the Court: Ahmed''s phone connected to a broad-area tower between 7:58 p.m. and 8:42 p.m.; it does not place him inside Bilal''s office.'
+  mixed: 'Defence ne mobile CDR ki summary court ke saamne rakhi: Ahmed ka phone saat baj kar athawan minute se aath baj kar bayalis minute tak ek baray area wale tower se connect tha. Is se yeh sabit nahi hota ke woh Bilal ke office ke andar thay.'
+  ur: 'Safai ne mobile ke record ka khulasa adalat ke saamne rakha: Ahmed ka phone saat baj kar athawan minute se aath baj kar bayalis minute tak ek baray ilaqay wale tower se jura tha. Is se yeh sabit nahi hota ke woh Bilal ke daftar ke andar thay.'
+- en: What people in the street told the officer is hearsay and is excluded from consideration.
+  mixed: Gali ke logon ne officer ko kya bataya, yeh hearsay hai, aur ghaur se bahar rakha jata hai.
+  ur: Gali ke logon ne afsar ko kya bataya, yeh suni sunai baat hai, aur ghaur se bahar rakhi jati hai.
+- en: Under §1, evidence of this kind cannot be proved against the accused.
+  mixed: §1 ke tehat, is qism ki evidence mulzim ke khilaf prove nahi ki ja sakti.
+  ur: §1 ke tehat, is qism ki shahadat mulzim ke khilaf sabit nahi ki ja sakti.
+- en: What the accused is said to have admitted to the police is barred by law and is excluded from consideration.
+  mixed: Mulzim ne police ke saamne jo kuch maana bataya jata hai, qanoon uski ijazat nahi deta, aur woh ghaur se bahar rakha jata hai.
+- en: He agreed he had looked at no clock, and that it could have been half past seven or nine.
+  mixed: Unhon ne maana ke unhon ne koi ghari nahi dekhi thi, aur waqt saarhay saat bhi ho sakta tha, ya nau bhi.
+- en: 'The recovery of a knife bearing human blood stands unchallenged: the defence never put it before the Court or tested it, and though his explanation need not be proved, a denial alone does not break a circumstance the prosecution has proved.'
+  mixed: 'Insani khoon wali chhuri ki recovery unchallenged khari hai: defence ne na usay court ke saamne rakha, na test kiya. Aur agarchay mulzim ko apni explanation sabit nahi karni, sirf inkaar se woh circumstance nahi tootti jo prosecution sabit kar chuki ho.'
+  ur: 'Insani khoon wali chhuri ki baramadgi par koi sawal nahi uthaya gaya: safai ne na usay adalat ke saamne rakha, na parkha. Aur agarchay mulzim ko apni wazahat sabit nahi karni, sirf inkaar se woh baat nahi tootti jo istighasa sabit kar chuka ho.'
+- en: 'The call data placing the accused''s phone in the area of the office and the recovery of a knife bearing human blood stand unchallenged: the defence never put them before the Court or tested them, and though his explanation need not be proved, a denial alone does not break a circumstance the prosecution has proved.'
+  mixed: 'Call data jo mulzim ke phone ko office ke area mein dikhata hai, aur insani khoon wali chhuri ki recovery, dono unchallenged khari hain: defence ne na unhein court ke saamne rakha, na test kiya. Aur agarchay mulzim ko apni explanation sabit nahi karni, sirf inkaar se woh circumstance nahi tootti jo prosecution sabit kar chuki ho.'
+  ur: 'Phone ka record jo mulzim ke phone ko daftar ke ilaqay mein dikhata hai, aur insani khoon wali chhuri ki baramadgi, dono par koi sawal nahi uthaya gaya: safai ne na unhein adalat ke saamne rakha, na parkha. Aur agarchay mulzim ko apni wazahat sabit nahi karni, sirf inkaar se woh baat nahi tootti jo istighasa sabit kar chuka ho.'
+- en: But each circumstance the defence put before the Court leaves the others standing, and none of the doubts it raised breaks a link the prosecution's chain needs.
+  mixed: Magar defence ne jo bhi circumstance court ke saamne rakhi, us se baaqi apni jagah khari rehti hain, aur uske uthaye hue doubts mein se koi bhi woh link nahi torta jiski prosecution ki chain ko zaroorat hai.
+  ur: Magar safai ne jo bhi baat adalat ke saamne rakhi, us se baaqi apni jagah khari rehti hain, aur uske uthaye hue shakook mein se koi bhi woh kari nahi torta jiski istighasa ki zanjeer ko zaroorat hai.
+- en: Taken together, the circumstances satisfy the Court of guilt; the doubt the defence raised is weighed in the sentence.
+  mixed: Sab mila kar, yeh circumstances court ko jurm ka yaqeen dilati hain. Defence ne jo doubt uthaya, uska wazan saza mein rakha jata hai.
+  ur: Sab mila kar, yeh halaat adalat ko jurm ka yaqeen dilatay hain. Safai ne jo shak uthaya, uska wazan saza mein rakha jata hai.
+- en: 'The call data placing the accused''s phone in the area of the office and the CCTV of the dark car stand unchallenged: the defence never put them before the Court or tested them, and though his explanation need not be proved, a denial alone does not break a circumstance the prosecution has proved.'
+  mixed: 'Call data jo mulzim ke phone ko office ke area mein dikhata hai, aur kaali gaari ki CCTV, dono unchallenged khari hain: defence ne na unhein court ke saamne rakha, na test kiya. Aur agarchay mulzim ko apni explanation sabit nahi karni, sirf inkaar se woh circumstance nahi tootti jo prosecution sabit kar chuki ho.'
+  ur: 'Phone ka record jo mulzim ke phone ko daftar ke ilaqay mein dikhata hai, aur kaali gaari ki CCTV, dono par koi sawal nahi uthaya gaya: safai ne na unhein adalat ke saamne rakha, na parkha. Aur agarchay mulzim ko apni wazahat sabit nahi karni, sirf inkaar se woh baat nahi tootti jo istighasa sabit kar chuka ho.'
+- en: The closing argued that the investigation looked at no one else and proved its own sources badly, but nothing the defence put on the record supports it, so the argument carries no weight.
+  mixed: Closing mein kaha gaya ke investigation ne kisi aur ki taraf dekha hi nahi, aur apne sources theek se prove nahi kiye, magar defence ne record par kuch aisa nahi rakha jo iski taeed kare, is liye is baat ka koi wazan nahi.
+  ur: Aakhri behes mein kaha gaya ke tafteesh ne kisi aur ki taraf dekha hi nahi, aur apne zaraye theek se sabit nahi kiye, magar safai ne record par kuch aisa nahi rakha jo iski taeed kare, is liye is baat ka koi wazan nahi.
+- en: 'The CCTV of the dark car stands unchallenged: the defence never put it before the Court or tested it, and though his explanation need not be proved, a denial alone does not break a circumstance the prosecution has proved.'
+  mixed: 'Kaali gaari ki CCTV unchallenged khari hai: defence ne na usay court ke saamne rakha, na test kiya. Aur agarchay mulzim ko apni explanation sabit nahi karni, sirf inkaar se woh circumstance nahi tootti jo prosecution sabit kar chuki ho.'
+  ur: 'Kaali gaari ki CCTV par koi sawal nahi uthaya gaya: safai ne na usay adalat ke saamne rakha, na parkha. Aur agarchay mulzim ko apni wazahat sabit nahi karni, sirf inkaar se woh baat nahi tootti jo istighasa sabit kar chuka ho.'
+- en: The State examined PW-1 Sana Tariq, a neighbour, PW-2 Kamran Hussain, the complainant, brother of the deceased, PW-3 Dr. Farhan Siddiqui, the medical officer who held the post-mortem and PW-4 Inspector Tahir Mehmood, the investigating officer.
+  mixed: 'State ne chaar gawah pesh kiye: PW-1 Sana Tariq, jo parosan hain; PW-2 Kamran Hussain, complainant, marhoom ke bhai; PW-3 Doctor Farhan Siddiqui, jinhon ne post-mortem kiya; aur PW-4 Inspector Tahir Mehmood, {investigating officer}.'
+  ur: 'Istighasa ne chaar gawah pesh kiye: gawah number ek Sana Tariq, jo parosan hain; gawah number do Kamran Hussain, muddai, marhoom ke bhai; gawah number teen Doctor Farhan Siddiqui, jinhon ne post-mortem kiya; aur gawah number chaar Inspector Tahir Mehmood, tafteeshi afsar.'
+- en: The complainant could give no source for naming the accused two days later except the family's suspicion about the money.
+  mixed: Do din baad mulzim ka naam kyun liya gaya, complainant iski koi bunyad nahi bata sake, siwaye is ke ke khandan ko paison ki wajah se shak tha.
+  ur: Do din baad mulzim ka naam kyun liya gaya, muddai iski koi bunyad nahi bata sake, siwaye is ke ke khandan ko paison ki wajah se shak tha.
+- en: The FIR, lodged that same night, names no one; the accused appears only in a supplementary statement two days later.
+  mixed: FIR, jo usi raat darj hui, kisi ka naam nahi leti. Mulzim ka naam pehli baar do din baad, supplementary statement mein aata hai.
+  ur: FIR, jo usi raat darj hui, kisi ka naam nahi leti. Mulzim ka naam pehli baar do din baad, tatimma bayan mein aata hai.
+- en: The complainant agreed that he never heard the accused threaten the deceased.
+  mixed: Complainant ne maana ke unhon ne mulzim ko marhoom ko dhamki dete kabhi nahi suna.
+  ur: Muddai ne maana ke unhon ne mulzim ko marhoom ko dhamki dete kabhi nahi suna.
+- en: The complainant was not present, and saw nothing of the occurrence himself.
+  mixed: Complainant mauqay par maujood nahi thay, aur unhon ne khud kuch nahi dekha.
+  ur: Muddai mauqay par maujood nahi thay, aur unhon ne khud kuch nahi dekha.
+- en: The deceased had disputes over money with others, whom no one investigated.
+  mixed: Marhoom ke paison par auron se bhi jhagray thay, jinki investigation kisi ne nahi ki.
+  ur: Marhoom ke paison par auron se bhi jhagray thay, jinki tafteesh kisi ne nahi ki.
+- en: The doctor agreed that any single-edged kitchen knife of ordinary size could have caused the wound.
+  mixed: Doctor ne maana ke aam size ki koi bhi ek dhaar wali kitchen knife yeh zakhm laga sakti thi.
+  ur: Doctor ne maana ke aam size ki koi bhi ek dhaar wali chhuri yeh zakhm laga sakti thi.
+- en: The recovered knife was never shown to the doctor for his opinion.
+  mixed: Jo chhuri baramad hui, woh doctor ko raaye ke liye kabhi dikhayi hi nahi gayi.
+- en: The doctor agreed that nothing in the medical evidence says who caused the wound.
+  mixed: Doctor ne maana ke medical evidence mein kuch aisa nahi jo bataye ke zakhm kis ne lagaya.
+  ur: Doctor ne maana ke tibbi shahadat mein kuch aisa nahi jo bataye ke zakhm kis ne lagaya.
+- en: The doctor accepted that the time of death is an estimate and could be out by an hour or more either way.
+  mixed: Doctor ne maana ke maut ka waqt sirf ek andaza hai, aur ek ghantay ya us se zyada ka farq ho sakta hai, dono taraf.
+- en: The closing argued that the FIR does not support the case now made, and the record bears it out.
+  mixed: Closing mein kaha gaya ke FIR us case ki taeed nahi karti jo ab banaya ja raha hai, aur record is baat ka saath deta hai.
+  ur: Aakhri behes mein kaha gaya ke FIR us muqadmay ki taeed nahi karti jo ab banaya ja raha hai, aur record is baat ka saath deta hai.
+- en: The closing argued that the medical evidence names no one, and the record bears it out.
+  mixed: Closing mein kaha gaya ke medical evidence kisi ka naam nahi leti, aur record iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke tibbi shahadat kisi ka naam nahi leti, aur record iski taeed karta hai.
+- en: The FIR was lodged some fifteen hours after the occurrence, though the police station is ten minutes from the office.
+  mixed: FIR waardaat ke koi pandrah ghantay baad darj hui, halaanke thana office se das minute ke faaslay par hai.
+  ur: FIR waardaat ke koi pandrah ghantay baad darj hui, halaanke thana daftar se das minute ke faaslay par hai.
+- en: Before naming the accused in the FIR, the complainant sat with the family and discussed whose name to give.
+  mixed: FIR mein mulzim ka naam dene se pehle, complainant ne khandan ke saath baith kar mashwara kiya ke kis ka naam diya jaye.
+  ur: FIR mein mulzim ka naam dene se pehle, muddai ne khandan ke saath baith kar mashwara kiya ke kis ka naam diya jaye.
+- en: In chief he agreed, in answer to a leading question no one objected to, that the accused could not have been at the office.
+  mixed: Chief mein, ek leading question ke jawab mein jis par kisi ne objection nahi kiya, unhon ne maana ke mulzim office mein ho hi nahi sakte thay.
+  ur: Bayan-e-ibtidai mein, ek jawab sujhanay wale sawal par, jis par kisi ne aitraaz nahi kiya, unhon ne maana ke mulzim daftar mein ho hi nahi sakte thay.
+- en: The doctor's guess at the attacker's build is an opinion and is excluded from consideration.
+  mixed: Hamla karne wale ki jasamat ke baare mein doctor ka andaza sirf ek opinion hai, aur ghaur se bahar rakha jata hai.
+  ur: Hamla karne wale ki jasamat ke baare mein doctor ka andaza sirf ek raaye hai, aur ghaur se bahar rakha jata hai.
+- en: What the deceased's widow told the complainant is hearsay and is excluded from consideration.
+  mixed: Marhoom ki bewa ne complainant ko kya bataya, yeh hearsay hai, aur ghaur se bahar rakha jata hai.
+  ur: Marhoom ki bewa ne muddai ko kya bataya, yeh suni sunai baat hai, aur ghaur se bahar rakhi jati hai.
+- en: The complainant's own view of who was responsible is an opinion and is excluded from consideration.
+  mixed: Zimmedar kaun tha, is par complainant ka apna khayal sirf ek opinion hai, aur ghaur se bahar rakha jata hai.
+  ur: Zimmedar kaun tha, is par muddai ka apna khayal sirf ek raaye hai, aur ghaur se bahar rakha jata hai.
+- en: The closing argued that the FIR does not support the case now made, but nothing the defence put on the record supports it, so the argument carries no weight.
+  mixed: Closing mein kaha gaya ke FIR us case ki taeed nahi karti jo ab banaya ja raha hai, magar defence ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+  ur: Aakhri behes mein kaha gaya ke FIR us muqadmay ki taeed nahi karti jo ab banaya ja raha hai, magar safai ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+- en: The closing argued that the recovery connects no one to the crime; the record supports that so far as it goes.
+  mixed: Closing mein kaha gaya ke recovery kisi ko is jurm se nahi jorti. Record jahan tak jata hai, iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke baramadgi kisi ko is jurm se nahi jorti. Record jahan tak jata hai, iski taeed karta hai.
+- en: The closing argued that motive is not proof; the record supports that so far as it goes.
+  mixed: Closing mein kaha gaya ke motive proof nahi hota. Record jahan tak jata hai, iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke wajah-e-inaad saboot nahi hoti. Record jahan tak jata hai, iski taeed karta hai.
+- en: The closing argued that the FIR does not support the case now made; the record supports that so far as it goes.
+  mixed: Closing mein kaha gaya ke FIR us case ki taeed nahi karti jo ab banaya ja raha hai. Record jahan tak jata hai, is baat ka saath deta hai.
+  ur: Aakhri behes mein kaha gaya ke FIR us muqadmay ki taeed nahi karti jo ab banaya ja raha hai. Record jahan tak jata hai, is baat ka saath deta hai.
+- en: The closing argued that the medical evidence names no one; the record supports that so far as it goes.
+  mixed: Closing mein kaha gaya ke medical evidence kisi ka naam nahi leti. Record jahan tak jata hai, iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke tibbi shahadat kisi ka naam nahi leti. Record jahan tak jata hai, iski taeed karta hai.
+- en: She had seen the accused at the deceased's office before and knew him by sight.
+  mixed: Unhon ne mulzim ko pehle bhi marhoom ke office mein dekha tha, aur shakal se pehchanti thein.
+  ur: Unhon ne mulzim ko pehle bhi marhoom ke daftar mein dekha tha, aur shakal se pehchanti thein.
+- en: She heard the accused and the deceased arguing about money a month before.
+  mixed: Ek maheena pehle unhon ne mulzim aur marhoom ko paison par jhagarte suna tha.
+- en: She identified the accused in the dock as the man she saw.
+  mixed: Unhon ne dock mein kharay mulzim ko pehchana, ke yehi woh aadmi hai jo unhon ne dekha tha.
+  ur: Unhon ne katehray mein kharay mulzim ko pehchana, ke yehi woh aadmi hai jo unhon ne dekha tha.
+- en: The State argued that the dispute over money gives a proved motive, and the record supports it.
+  mixed: State ne kaha ke paison ka jhagra ek proved motive hai, aur record iski taeed karta hai.
+  ur: Istighasa ne kaha ke paison ka jhagra ek sabit shuda wajah-e-inaad hai, aur record iski taeed karta hai.
+- en: The State argued that the call data, the CCTV and the identification complete one chain, and the record supports it.
+  mixed: State ne kaha ke call data, CCTV aur identification mil kar ek hi chain mukammal karte hain, aur record iski taeed karta hai.
+  ur: Istighasa ne kaha ke phone ka record, CCTV aur shanakht mil kar ek hi zanjeer mukammal karte hain, aur record iski taeed karta hai.
+- en: The State argued that the identification by PW-1 is sound, and the record supports it.
+  mixed: State ne kaha ke PW-1 ki identification pakki hai, aur record iski taeed karta hai.
+  ur: Istighasa ne kaha ke gawah number ek ki shanakht pakki hai, aur record iski taeed karta hai.
+- en: The State argued that the discrepancies are minor and natural, but nothing it put on the record supports that.
+  mixed: State ne kaha ke bayanaat ka farq mamooli aur qudrati hai, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+  ur: Istighasa ne kaha ke bayanaat ka farq mamooli aur qudrati hai, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+- en: The State argued that PW-1 has no enmity with the accused and no reason to lie, and the record supports it.
+  mixed: State ne kaha ke PW-1 ki mulzim se koi dushmani nahi, aur jhoot bolne ki koi wajah nahi, aur record iski taeed karta hai.
+  ur: Istighasa ne kaha ke gawah number ek ki mulzim se koi dushmani nahi, aur jhoot bolne ki koi wajah nahi, aur record iski taeed karta hai.
+- en: The State argued that the discrepancies are minor and natural, and the record supports it.
+  mixed: State ne kaha ke bayanaat ka farq mamooli aur qudrati hai, aur record iski taeed karta hai.
+  ur: Istighasa ne kaha ke bayanaat ka farq mamooli aur qudrati hai, aur record iski taeed karta hai.
+- en: The State argued that PW-1 has no enmity with the accused and no reason to lie, but nothing it put on the record supports that.
+  mixed: State ne kaha ke PW-1 ki mulzim se koi dushmani nahi, aur jhoot bolne ki koi wajah nahi, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+  ur: Istighasa ne kaha ke gawah number ek ki mulzim se koi dushmani nahi, aur jhoot bolne ki koi wajah nahi, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+- en: The closing argued that PW-1 is an interested witness whose evidence needs independent support; the record supports that so far as it goes.
+  mixed: Closing mein kaha gaya ke PW-1 {interested witness} hain, jinki evidence ko independent support chahiye. Record jahan tak jata hai, iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke gawah number ek mafaad rakhne wali gawah hain, jinki shahadat ko alag se taeed chahiye. Record jahan tak jata hai, iski taeed karta hai.
+- en: The State argued that the identification by PW-1 is sound, but nothing it put on the record supports that.
+  mixed: State ne kaha ke PW-1 ki identification pakki hai, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+  ur: Istighasa ne kaha ke gawah number ek ki shanakht pakki hai, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+- en: The State argued that the plea that he was elsewhere is an afterthought by a friend, and the record supports it.
+  mixed: State ne kaha ke kahin aur hone ki baat baad mein sochi gayi hai, ek dost ki taraf se, aur record iski taeed karta hai.
+  ur: Istighasa ne kaha ke kahin aur hone ki baat baad mein sochi gayi hai, ek dost ki taraf se, aur record iski taeed karta hai.
+- en: Taken together, the circumstances satisfy the Court of guilt.
+  mixed: Sab mila kar, yeh circumstances court ko jurm ka yaqeen dilati hain.
+  ur: Sab mila kar, yeh halaat adalat ko jurm ka yaqeen dilatay hain.
+- en: The closing argued that the investigation looked at no one else and proved its own sources badly; the record supports that so far as it goes.
+  mixed: Closing mein kaha gaya ke investigation ne kisi aur ki taraf dekha hi nahi, aur apne sources theek se prove nahi kiye. Record jahan tak jata hai, iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke tafteesh ne kisi aur ki taraf dekha hi nahi, aur apne zaraye theek se sabit nahi kiye. Record jahan tak jata hai, iski taeed karta hai.
+- en: What the accused's wife told the defence witness is hearsay and is excluded from consideration.
+  mixed: Mulzim ki biwi ne defence ke gawah ko kya bataya, yeh hearsay hai, aur ghaur se bahar rakha jata hai.
+  ur: Mulzim ki biwi ne safai ke gawah ko kya bataya, yeh suni sunai baat hai, aur ghaur se bahar rakhi jati hai.
+- en: The closing argued that the accused was at the pharmacy at the time, and the record bears it out.
+  mixed: Closing mein kaha gaya ke mulzim us waqt pharmacy par thay, aur record iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke mulzim us waqt dawaakhanay par thay, aur record iski taeed karta hai.
+- en: The closing argued that the accused was at the pharmacy at the time; the record supports that so far as it goes.
+  mixed: Closing mein kaha gaya ke mulzim us waqt pharmacy par thay. Record jahan tak jata hai, iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke mulzim us waqt dawaakhanay par thay. Record jahan tak jata hai, iski taeed karta hai.
+- en: The question is not irrelevant.
+  mixed: Sawal irrelevant nahi hai.
+  ur: Sawal ghair mutalliqa nahi hai.
+- en: The State argued that the medical evidence supports the State's account of the time and the wound, and the record supports it.
+  mixed: State ne kaha ke waqt aur zakhm ke baare mein medical evidence State ki baat ki taeed karti hai, aur record is ka saath deta hai.
+  ur: Istighasa ne kaha ke waqt aur zakhm ke baare mein tibbi shahadat uski baat ki taeed karti hai, aur record is ka saath deta hai.
+- en: The burden of proof lies on the prosecution throughout ©1.
+  mixed: '{Burden of proof} shuru se aakhir tak prosecution par hai ©1.'
+  ur: Saboot ka bojh shuru se aakhir tak istighasa par hai ©1.
+- en: 'The Court rests its judgment on these points:'
+  mixed: 'Court ka judgment in baaton par mabni hai:'
+  ur: 'Adalat ka faisla in baaton par mabni hai:'
+- en: Reasons.
+  mixed: Reasons.
+  ur: Wajoohaat.
+- en: The Court finds the accused not guilty and records his acquittal under §1.
+  mixed: Court mulzim ko {not guilty} qarar deti hai, aur §1 ke tehat unki acquittal ka hukm deti hai.
+  ur: Adalat mulzim ko be-gunah qarar deti hai, aur §1 ke tehat unki bariyat ka hukm deti hai.
+- en: The Court finds the accused guilty under §1.
+  mixed: Court mulzim ko §1 ke tehat guilty qarar deti hai.
+  ur: Adalat mulzim ko §1 ke tehat mujrim qarar deti hai.
+- en: He is convicted under §1 and sentenced to death as ta'zir.
+  mixed: Unhein §1 ke tehat convict kiya jata hai, aur taazeer ke taur par saza-e-maut sunai jati hai.
+  ur: Unhein §1 ke tehat mujrim qarar diya jata hai, aur taazeer ke taur par saza-e-maut sunai jati hai.
+- en: I think he went to ask for his money again.
+  mixed: Mera khayal hai woh phir apne paisay maangne gaye thay.
+- en: Everyone in the building knew they had quarrelled over it.
+  mixed: Building mein sab ko pata tha ke paison par unka jhagra hua hai.
+  ur: Imarat mein sab ko pata tha ke paison par unka jhagra hua hai.
+- en: He is convicted under §1 and sentenced to imprisonment for life as ta'zir.
+  mixed: Unhein §1 ke tehat convict kiya jata hai, aur taazeer ke taur par umar qaid ki saza sunai jati hai.
+  ur: Unhein §1 ke tehat mujrim qarar diya jata hai, aur taazeer ke taur par umar qaid ki saza sunai jati hai.
+- en: My Lord, the prosecution calls its first witness, Sana Tariq, PW-1.
+  mixed: My Lord, prosecution apna pehla gawah bulati hai. Sana Tariq, PW-1.
+  ur: Janab-e-wala, istighasa apna pehla gawah bulata hai. Sana Tariq, gawah number ek.
+- en: You are Sana Tariq, a neighbour of the late Bilal Hussain. Is that right?
+  mixed: Aap Sana Tariq hain, marhoom Bilal Hussain ki parosan. Theek hai?
+- en: Tell the Court, in your own words, what you saw on the evening of 14 January 2026.
+  mixed: Court ko apne alfaaz mein bataiye, chaudah January do hazaar chhabbees ki shaam, aap ne kya dekha?
+  ur: Adalat ko apne alfaaz mein bataiye, chaudah January do hazaar chhabbees ki shaam, aap ne kya dekha?
+- en: And the man you saw leaving the building was the accused, Ahmed Khan, wasn't it?
+  mixed: Aur building se nikalne wala woh aadmi, mulzim Ahmed Khan hi tha. Hai na?
+  ur: Aur imarat se nikalne wala woh aadmi, mulzim Ahmed Khan hi tha. Hai na?
+- en: Describe the man you saw leaving the building.
+  mixed: Jis aadmi ko aap ne building se nikaltay dekha, uska hulya bataiye.
+  ur: Jis aadmi ko aap ne imarat se nikaltay dekha, uska hulya bataiye.
+- en: I will rephrase, my Lord. Describe the man you saw leaving the building.
+  mixed: '{I will rephrase, my Lord.} Jis aadmi ko aap ne building se nikaltay dekha, uska hulya bataiye.'
+  ur: Sawal badal deta hoon, janab-e-wala. Jis aadmi ko aap ne imarat se nikaltay dekha, uska hulya bataiye.
+- en: Despite the lighting, you could see his face clearly, couldn't you?
+  mixed: Roshni jaisi bhi thi, uska chehra tou aap ko saaf nazar aa raha tha. Hai na?
+- en: What was the lighting like when you saw the man, and what could you see of him?
+  mixed: Jab aap ne us aadmi ko dekha, roshni kaisi thi? Aur aap ko uska kya nazar aaya?
+- en: I will rephrase, my Lord. What was the lighting like when you saw the man, and what could you see of him?
+  mixed: '{I will rephrase, my Lord.} Jab aap ne us aadmi ko dekha, roshni kaisi thi? Aur aap ko uska kya nazar aaya?'
+  ur: Sawal badal deta hoon, janab-e-wala. Jab aap ne us aadmi ko dekha, roshni kaisi thi? Aur aap ko uska kya nazar aaya?
+- en: What did the other residents of the building tell you about who had left that night?
+  mixed: Building ke doosray logon ne aap ko kya bataya, us raat kaun nikla tha?
+  ur: Imarat ke doosray logon ne aap ko kya bataya, us raat kaun nikla tha?
+- en: Leaving aside what anyone told you, what did you yourself see that night?
+  mixed: Logon ne kya bataya, usay chhoriye. Aap ne khud us raat kya dekha?
+- en: I will rephrase, my Lord. Leaving aside what anyone told you, what did you yourself see that night?
+  mixed: '{I will rephrase, my Lord.} Logon ne kya bataya, usay chhoriye. Aap ne khud us raat kya dekha?'
+  ur: Sawal badal deta hoon, janab-e-wala. Logon ne kya bataya, usay chhoriye. Aap ne khud us raat kya dekha?
+- en: Why do you think the accused went to Mr. Bilal's office that evening?
+  mixed: Aap ke khayal mein mulzim us shaam Bilal sahib ke office kyun gaya tha?
+  ur: Aap ke khayal mein mulzim us shaam Bilal sahib ke daftar kyun gaya tha?
+- en: I withdraw the question, my Lord.
+  mixed: '{I withdraw the question, my Lord.}'
+  ur: Main sawal wapas leta hoon, janab-e-wala.
+- en: Did you approve of the way the deceased ran his business?
+  mixed: Marhoom jis tarah apna business chalate thay, kya aap ko theek lagta tha?
+  ur: Marhoom jis tarah apna karobar chalate thay, kya aap ko theek lagta tha?
+- en: How far were you from the man when you saw him?
+  mixed: Jab aap ne us aadmi ko dekha, aap us se kitni door thein?
+- en: You were asked in cross-examination whether you could see the man's face. Explain to the Court what you could see, and from where.
+  mixed: Cross mein aap se poochha gaya ke kya aap ko us aadmi ka chehra nazar aa raha tha. Court ko samjhaiye, aap kya dekh sakti thein, aur kahan se.
+  ur: Jirah mein aap se poochha gaya ke kya aap ko us aadmi ka chehra nazar aa raha tha. Adalat ko samjhaiye, aap kya dekh sakti thein, aur kahan se.
+- en: So your identification of the accused in court is reliable, isn't it?
+  mixed: Yaani court mein mulzim ki jo identification aap ne ki, us par bharosa kiya ja sakta hai. Hai na?
+  ur: Yaani adalat mein mulzim ki jo shanakht aap ne ki, us par bharosa kiya ja sakta hai. Hai na?
+- en: What did you see of the man that evening?
+  mixed: Us shaam aap ne us aadmi ka kya dekha?
+- en: I will rephrase, my Lord. What did you see of the man that evening?
+  mixed: '{I will rephrase, my Lord.} Us shaam aap ne us aadmi ka kya dekha?'
+  ur: Sawal badal deta hoon, janab-e-wala. Us shaam aap ne us aadmi ka kya dekha?
+- en: Tell the Court what you know about the accused's mobile phone records.
+  mixed: Mulzim ke phone records ke baare mein aap jo jaanti hain, court ko bataiye.
+  ur: Mulzim ke phone ke record ke baare mein aap jo jaanti hain, adalat ko bataiye.
+- en: Had you ever seen the accused before that evening?
+  mixed: Kya us shaam se pehle aap ne mulzim ko kabhi dekha tha?
+- en: Do you see in this Court today the man you saw that evening?
+  mixed: Jis aadmi ko aap ne us shaam dekha tha, kya woh aaj is court mein maujood hai?
+  ur: Jis aadmi ko aap ne us shaam dekha tha, kya woh aaj is adalat mein maujood hai?
+- en: Did you yourself ever hear anything pass between the accused and the deceased?
+  mixed: Kya aap ne khud kabhi mulzim aur marhoom ke darmiyan koi baat suni?
+- en: On what terms are you with the accused and his family?
+  mixed: Mulzim aur unke khandan se aap ke ta'alluqaat kaise hain?
+- en: My Lord, the State calls Kamran Hussain, PW-2.
+  mixed: My Lord, State bulati hai Kamran Hussain ko, PW-2.
+  ur: Janab-e-wala, istighasa bulata hai Kamran Hussain ko, gawah number do.
+- en: You are Kamran Hussain, the elder brother of the late Bilal Hussain, and you lodged the FIR in this case?
+  mixed: Aap Kamran Hussain hain, marhoom Bilal Hussain ke baray bhai, aur is case ki FIR aap hi ne darj karayi thi?
+  ur: Aap Kamran Hussain hain, marhoom Bilal Hussain ke baray bhai, aur is muqadmay ki FIR aap hi ne darj karayi thi?
+- en: Tell the Court how you came to know of your brother's death.
+  mixed: Court ko bataiye, aap ko apne bhai ki maut ka kaise pata chala?
+  ur: Adalat ko bataiye, aap ko apne bhai ki maut ka kaise pata chala?
+- en: What do you yourself know of any dealings between your brother and the accused?
+  mixed: Aap ke bhai aur mulzim ke darmiyan len-den ke baare mein aap khud kya jaante hain?
+- en: The accused had become desperate over this debt, hadn't he?
+  mixed: Is qarz ki wajah se mulzim bilkul majboor ho chuka tha. Hai na?
+- en: What do you know of the money between them?
+  mixed: In dono ke darmiyan jo paisay thay, unke baare mein aap kya jaante hain?
+- en: I will rephrase, my Lord. What do you know of the money between them?
+  mixed: '{I will rephrase, my Lord.} In dono ke darmiyan jo paisay thay, unke baare mein aap kya jaante hain?'
+  ur: Sawal badal deta hoon, janab-e-wala. In dono ke darmiyan jo paisay thay, unke baare mein aap kya jaante hain?
+- en: What did your brother's wife tell you about a telephone call that afternoon?
+  mixed: Us dopahar ek phone call aayi thi. Aap ki bhabhi ne aap ko uske baare mein kya bataya?
+- en: Who do you think killed your brother?
+  mixed: Aap ke khayal mein aap ke bhai ko kis ne maara?
+- en: Tell the Court whether you have any enmity with the accused's family.
+  mixed: Court ko bataiye, mulzim ke khandan se aap ki koi dushmani hai?
+  ur: Adalat ko bataiye, mulzim ke khandan se aap ki koi dushmani hai?
+- en: But you have no doubt at all that it was the accused, have you?
+  mixed: Magar aap ko zara bhi shak nahi ke yeh mulzim hi tha. Hai na?
+- en: Nothing further, my Lord.
+  mixed: '{Nothing further, my Lord.}'
+  ur: Aur kuch nahi, janab-e-wala.
+- en: My Lord, the State calls Dr. Farhan Siddiqui, PW-3.
+  mixed: My Lord, State bulati hai Doctor Farhan Siddiqui ko, PW-3.
+  ur: Janab-e-wala, istighasa bulata hai Doctor Farhan Siddiqui ko, gawah number teen.
+- en: Doctor, you are the medical officer who held the post-mortem examination of Bilal Hussain?
+  mixed: Doctor sahib, Bilal Hussain ka post-mortem aap hi ne kiya tha?
+- en: What did you find on the body?
+  mixed: Body par aap ko kya mila?
+  ur: Laash par aap ko kya mila?
+- en: In your opinion, when did he die?
+  mixed: Aap ki opinion mein, unki maut kis waqt hui?
+  ur: Aap ki raaye mein, unki maut kis waqt hui?
+- en: The knife recovered by the police would have caused exactly this wound, wouldn't it?
+  mixed: Police ne jo chhuri baramad ki, yeh zakhm bilkul usi se laga hoga. Hai na?
+- en: Doctor, what kind of weapon could cause such a wound?
+  mixed: Doctor sahib, aisa zakhm kis qism ke hathyaar se lag sakta hai?
+- en: I will rephrase, my Lord. Doctor, what kind of weapon could cause such a wound?
+  mixed: '{I will rephrase, my Lord.} Doctor sahib, aisa zakhm kis qism ke hathyaar se lag sakta hai?'
+  ur: Sawal badal deta hoon, janab-e-wala. Doctor sahib, aisa zakhm kis qism ke hathyaar se lag sakta hai?
+- en: What sort of man do you think did this, Doctor?
+  mixed: Doctor sahib, aap ke khayal mein yeh kaam kis tarah ke aadmi ka hai?
+- en: 'To be clear, Doctor: what was the cause of death?'
+  mixed: Doctor sahib, baat saaf ho jaye. Maut ki wajah kya thi?
+- en: So the recovered knife is consistent with this wound, isn't it?
+  mixed: Yaani baramad hui chhuri is zakhm se mail khati hai. Hai na?
+- en: What kind of knife could cause it?
+  mixed: Kis qism ki chhuri se yeh zakhm lag sakta hai?
+- en: I will rephrase, my Lord. What kind of knife could cause it?
+  mixed: '{I will rephrase, my Lord.} Kis qism ki chhuri se yeh zakhm lag sakta hai?'
+  ur: Sawal badal deta hoon, janab-e-wala. Kis qism ki chhuri se yeh zakhm lag sakta hai?
+- en: My Lord, the State calls Inspector Tahir Mehmood, PW-4.
+  mixed: My Lord, State bulati hai Inspector Tahir Mehmood ko, PW-4.
+  ur: Janab-e-wala, istighasa bulata hai Inspector Tahir Mehmood ko, gawah number chaar.
+- en: Inspector, you investigated this case?
+  mixed: Inspector sahib, is case ki investigation aap ne ki?
+  ur: Inspector sahib, is muqadmay ki tafteesh aap ne ki?
+- en: What evidence did you collect in the course of your investigation?
+  mixed: Investigation ke dauraan aap ne kaun kaun si evidence jama ki?
+  ur: Tafteesh ke dauraan aap ne kaun kaun se saboot jama kiye?
+- en: When and where did you arrest the accused?
+  mixed: Mulzim ko aap ne kab, aur kahan se arrest kiya?
+  ur: Mulzim ko aap ne kab, aur kahan se giraftaar kiya?
+- en: And what did the accused tell you when you questioned him in custody?
+  mixed: Aur jab custody mein aap ne us se poochha, tou mulzim ne aap ko kya bataya?
+  ur: Aur jab hirasat mein aap ne us se poochha, tou mulzim ne aap ko kya bataya?
+- en: As my Lord pleases. I will move on.
+  mixed: '{As my Lord pleases.} Main aage chalta hoon.'
+  ur: Jo hukm, janab-e-wala. Main aage chalta hoon.
+- en: So the call data proves the accused was at the office at the time of the murder?
+  mixed: Yaani call data sabit karta hai ke murder ke waqt mulzim office mein tha?
+  ur: Yaani phone ka record sabit karta hai ke qatl ke waqt mulzim daftar mein tha?
+- en: What does the call data show, Inspector?
+  mixed: Inspector sahib, call data kya dikhata hai?
+  ur: Inspector sahib, phone ka record kya dikhata hai?
+- en: I will rephrase, my Lord. What does the call data show, Inspector?
+  mixed: '{I will rephrase, my Lord.} Inspector sahib, call data kya dikhata hai?'
+  ur: Sawal badal deta hoon, janab-e-wala. Inspector sahib, phone ka record kya dikhata hai?
+- en: What did the people of the street tell you about the car?
+  mixed: Gali ke logon ne aap ko us gaari ke baare mein kya bataya?
+- en: Inspector, explain to the Court what evidence led you to the accused.
+  mixed: Inspector sahib, court ko samjhaiye, kaun si evidence aap ko mulzim tak le gayi?
+  ur: Inspector sahib, adalat ko samjhaiye, kaun se saboot aap ko mulzim tak le gaye?
+- en: But the phone data does put him near the office that evening, doesn't it?
+  mixed: Magar phone ka data us shaam mulzim ko office ke paas tou dikhata hai. Hai na?
+  ur: Magar phone ka record us shaam mulzim ko daftar ke paas tou dikhata hai. Hai na?
+- en: What can the phone data tell the Court?
+  mixed: Phone ka data court ko kya bata sakta hai?
+  ur: Phone ka record adalat ko kya bata sakta hai?
+- en: I will rephrase, my Lord. What can the phone data tell the Court?
+  mixed: '{I will rephrase, my Lord.} Phone ka data court ko kya bata sakta hai?'
+  ur: Sawal badal deta hoon, janab-e-wala. Phone ka record adalat ko kya bata sakta hai?
+- en: You and the accused are old friends, aren't you?
+  mixed: Aap aur mulzim puranay dost hain. Hain na?
+- en: Your friend was in jail for a murder you say he could not have committed. When did you tell the police?
+  mixed: Aap ka dost ek aise murder mein jail mein tha jo aap ke mutabiq woh kar hi nahi sakta tha. Tou aap ne police ko kab bataya?
+  ur: Aap ka dost ek aise qatl mein jail mein tha jo aap ke mutabiq woh kar hi nahi sakta tha. Tou aap ne police ko kab bataya?
+- en: Which clock did you look at, to be so sure of the time?
+  mixed: Aap ko waqt ka itna yaqeen hai. Kaun si ghari dekhi thi aap ne?
+- en: Show the Court where on this receipt it says who bought the medicine.
+  mixed: Court ko dikhaiye, is receipt par kahan likha hai ke dawa kis ne khareedi?
+  ur: Adalat ko dikhaiye, is raseed par kahan likha hai ke dawa kis ne khareedi?
+- en: You would swear to anything for a friend, wouldn't you, true or false?
+  mixed: Dost ke liye tou aap kisi bhi baat ki qasam kha lein ge, sach ho ya jhoot. Hai na?
+- en: Then why do you suppose the accused himself never mentioned your shop to the police?
+  mixed: Tou phir aap ke khayal mein mulzim ne khud police ko aap ki dukaan ka zikr kyun nahi kiya?
+- en: Briefly, my Lord.
+  mixed: '{Briefly, my Lord.}'
+  ur: Mukhtasar arz hai, janab-e-wala.
+- en: Objection, my Lord. Counsel is leading the witness.
+  mixed: '{Objection, my Lord!} Counsel gawah ko lead kar rahe hain.'
+  ur: Aitraaz hai, janab-e-wala! Gawah ko jawab sujhaya ja raha hai.
+- en: Objection, my Lord. Counsel is asking for hearsay.
+  mixed: '{Objection, my Lord!} Yeh tou hearsay maangi ja rahi hai.'
+  ur: Aitraaz hai, janab-e-wala! Yeh tou suni sunai baat poochhi ja rahi hai.
+- en: Objection, my Lord. That calls for a guess.
+  mixed: '{Objection, my Lord!} Yeh tou andaza lagwaya ja raha hai.'
+  ur: Aitraaz hai, janab-e-wala! Yeh tou andaza lagwaya ja raha hai.
+- en: Objection, my Lord. That has nothing to do with this charge.
+  mixed: '{Objection, my Lord!} Iska is charge se koi taalluq nahi.'
+  ur: Aitraaz hai, janab-e-wala! Iska is ilzaam se koi taalluq nahi.
+- en: Objection, my Lord. Counsel is badgering the witness.
+  mixed: '{Objection, my Lord!} Gawah ko tang kiya ja raha hai.'
+  ur: Aitraaz hai, janab-e-wala! Gawah ko tang kiya ja raha hai.
+- en: Objection, my Lord. The law does not allow that to be proved.
+  mixed: '{Objection, my Lord!} Qanoon isay prove karne ki ijazat nahi deta.'
+  ur: Aitraaz hai, janab-e-wala! Qanoon isay sabit karne ki ijazat nahi deta.
+- en: Objection, my Lord. That does not arise out of the cross-examination.
+  mixed: '{Objection, my Lord!} Yeh baat cross mein uthi hi nahi.'
+  ur: Aitraaz hai, janab-e-wala! Yeh baat jirah mein uthi hi nahi.
+- en: That is the State's evidence, my lord.
+  mixed: '{That is the State''s evidence, my Lord.}'
+  ur: Yeh thi istighasa ki shahadat, janab-e-wala.
+- en: 'My Lord, the State asks the Court to read the circumstances together: the debt gives motive, the call data and the CCTV narrow the opportunity, and Sana Tariq saw a man of the accused''s build leave the building. The State bears the burden, and it says that burden is met.'
+  mixed: My Lord, State ki guzarish hai ke circumstances ko mila kar parha jaye. Qarz motive deta hai. Call data aur CCTV mauqa tang karte hain. Aur Sana Tariq ne mulzim hi ki jasamat ke ek aadmi ko building se nikaltay dekha. Burden State par hai, aur State kehti hai, ke woh burden poora hua.
+  ur: Janab-e-wala, istighasa ki guzarish hai ke halaat ko mila kar parha jaye. Qarz wajah-e-inaad deta hai. Phone ka record aur CCTV mauqa tang karte hain. Aur Sana Tariq ne mulzim hi ki jasamat ke ek aadmi ko imarat se nikaltay dekha. Bojh istighasa par hai, aur istighasa kehta hai, ke woh bojh poora hua.
+- en: My Lord, the State asks the Court to read the circumstances together, and not one by one.
+  mixed: My Lord, State ki guzarish hai ke circumstances ko mila kar parha jaye, ek ek kar ke nahi.
+  ur: Janab-e-wala, istighasa ki guzarish hai ke halaat ko mila kar parha jaye, ek ek kar ke nahi.
+- en: The State bears the burden, and it says that burden is met.
+  mixed: Burden State par hai, aur State kehti hai, ke woh burden poora hua.
+  ur: Bojh istighasa par hai, aur istighasa kehta hai, ke woh bojh poora hua.
+- en: Objection, my Lord. The question is leading.
+  mixed: '{Objection, my Lord!} Yeh leading question hai.'
+  ur: Aitraaz hai, janab-e-wala! Yeh jawab sujhanay wala sawal hai.
+- en: 'Objection, my Lord. That answer should not be on the record: it is leading.'
+  mixed: '{Objection, my Lord!} Yeh jawab record par nahi rehna chahiye. Sawal leading tha.'
+  ur: Aitraaz hai, janab-e-wala! Yeh jawab record par nahi rehna chahiye. Sawal jawab sujhanay wala tha.
+- en: Objection, my Lord. The question is hearsay.
+  mixed: '{Objection, my Lord!} Yeh hearsay hai.'
+  ur: Aitraaz hai, janab-e-wala! Yeh suni sunai baat hai.
+- en: 'Objection, my Lord. That answer should not be on the record: it is hearsay.'
+  mixed: '{Objection, my Lord!} Yeh jawab record par nahi rehna chahiye. Yeh hearsay hai.'
+  ur: Aitraaz hai, janab-e-wala! Yeh jawab record par nahi rehna chahiye. Yeh suni sunai baat hai.
+- en: Objection, my Lord. The question is speculative.
+  mixed: '{Objection, my Lord!} Yeh sirf speculation hai.'
+  ur: Aitraaz hai, janab-e-wala! Yeh sirf qayas hai.
+- en: 'Objection, my Lord. That answer should not be on the record: it is speculative.'
+  mixed: '{Objection, my Lord!} Yeh jawab record par nahi rehna chahiye. Yeh sirf speculation hai.'
+  ur: Aitraaz hai, janab-e-wala! Yeh jawab record par nahi rehna chahiye. Yeh sirf qayas hai.
+- en: Objection, my Lord. The question is irrelevant.
+  mixed: '{Objection, my Lord!} Yeh sawal irrelevant hai.'
+  ur: Aitraaz hai, janab-e-wala! Yeh sawal ghair mutalliqa hai.
+- en: 'Objection, my Lord. That answer should not be on the record: it is irrelevant.'
+  mixed: '{Objection, my Lord!} Yeh jawab record par nahi rehna chahiye. Yeh irrelevant hai.'
+  ur: Aitraaz hai, janab-e-wala! Yeh jawab record par nahi rehna chahiye. Yeh ghair mutalliqa hai.
+- en: Objection, my Lord. The question is argumentative.
+  mixed: '{Objection, my Lord!} Yeh sawal nahi, gawah se behes hai.'
+  ur: Aitraaz hai, janab-e-wala! Yeh sawal nahi, gawah se behes hai.
+- en: 'Objection, my Lord. That answer should not be on the record: it is argumentative.'
+  mixed: '{Objection, my Lord!} Yeh jawab record par nahi rehna chahiye. Yeh gawahi nahi, behes hai.'
+  ur: Aitraaz hai, janab-e-wala! Yeh jawab record par nahi rehna chahiye. Yeh gawahi nahi, behes hai.
+- en: Objection, my Lord. The question is barred by law.
+  mixed: '{Objection, my Lord!} Qanoon is sawal ki ijazat nahi deta.'
+  ur: Aitraaz hai, janab-e-wala! Qanoon is sawal ki ijazat nahi deta.
+- en: 'Objection, my Lord. That answer should not be on the record: it is barred by law.'
+  mixed: '{Objection, my Lord!} Yeh jawab record par nahi rehna chahiye. Qanoon iski ijazat nahi deta.'
+  ur: Aitraaz hai, janab-e-wala! Yeh jawab record par nahi rehna chahiye. Qanoon iski ijazat nahi deta.
+- en: Objection, my Lord. The question is beyond the scope of cross-examination.
+  mixed: '{Objection, my Lord!} Yeh sawal cross ke scope se bahar hai.'
+  ur: Aitraaz hai, janab-e-wala! Yeh sawal jirah ke daairay se bahar hai.
+- en: 'Objection, my Lord. That answer should not be on the record: it is beyond the scope of cross-examination.'
+  mixed: '{Objection, my Lord!} Yeh jawab record par nahi rehna chahiye. Yeh cross ke scope se bahar hai.'
+  ur: Aitraaz hai, janab-e-wala! Yeh jawab record par nahi rehna chahiye. Yeh jirah ke daairay se bahar hai.
+- en: The investigating officer produced the call data and the CCTV, which place the accused's phone in the area and a dark car in the street.
+  mixed: '{Investigating officer} ne call data aur CCTV pesh ki, jo mulzim ke phone ko us area mein, aur ek kaali gaari ko us gali mein dikhati hain.'
+  ur: Tafteeshi afsar ne phone ka record aur CCTV pesh ki, jo mulzim ke phone ko us ilaqay mein, aur ek kaali gaari ko us gali mein dikhati hain.
+- en: He never told the police, though he knew his friend was under arrest.
+  mixed: Unhon ne police ko kabhi nahi bataya, halaanke unhein maloom tha ke unka dost arrest ho chuka hai.
+  ur: Unhon ne police ko kabhi nahi bataya, halaanke unhein maloom tha ke unka dost giraftaar ho chuka hai.
+- en: He admitted in cross-examination that he and the accused have been friends for years.
+  mixed: Unhon ne cross mein maana ke woh aur mulzim barson se dost hain.
+  ur: Unhon ne jirah mein maana ke woh aur mulzim barson se dost hain.
+- en: In chief the investigating officer agreed, in answer to a leading question no one objected to, that the call data puts the accused at the office.
+  mixed: Chief mein, ek leading question ke jawab mein jis par kisi ne objection nahi kiya, {investigating officer} ne maana ke call data mulzim ko office mein dikhata hai.
+  ur: Bayan-e-ibtidai mein, ek jawab sujhanay wale sawal par, jis par kisi ne aitraaz nahi kiya, tafteeshi afsar ne maana ke phone ka record mulzim ko daftar mein dikhata hai.
+- en: The complainant proved the dispute over PKR 900,000 between the accused and the deceased.
+  mixed: Complainant ne mulzim aur marhoom ke darmiyan nau lakh rupay ka jhagra sabit kiya.
+  ur: Muddai ne mulzim aur marhoom ke darmiyan nau lakh rupay ka jhagra sabit kiya.
+- en: The medical evidence fits a death on the evening of 14 January, as the prosecution says.
+  mixed: Medical evidence chaudah January ki shaam hone wali maut se mail khati hai, jaisa ke prosecution kehti hai.
+  ur: Tibbi shahadat chaudah January ki shaam hone wali maut se mail khati hai, jaisa ke istighasa kehta hai.
+- en: In chief the complainant agreed, in answer to a leading question no one objected to, that the accused had become desperate over the debt.
+  mixed: Chief mein, ek leading question ke jawab mein jis par kisi ne objection nahi kiya, complainant ne maana ke mulzim is qarz ki wajah se majboor ho chuka tha.
+  ur: Bayan-e-ibtidai mein, ek jawab sujhanay wale sawal par, jis par kisi ne aitraaz nahi kiya, muddai ne maana ke mulzim is qarz ki wajah se majboor ho chuka tha.
+- en: In chief the doctor agreed, in answer to a leading question no one objected to, that the recovered knife could have caused the wound.
+  mixed: Chief mein, ek leading question ke jawab mein jis par kisi ne objection nahi kiya, doctor ne maana ke baramad hui chhuri se yeh zakhm lag sakta tha.
+  ur: Bayan-e-ibtidai mein, ek jawab sujhanay wale sawal par, jis par kisi ne aitraaz nahi kiya, doctor ne maana ke baramad hui chhuri se yeh zakhm lag sakta tha.
+- en: You did not see that man's face, did you?
+  mixed: Aap ne us aadmi ka chehra nahi dekha tha. Hai na?
+- en: The next morning you told the police that the light was poor and that you could not see his face. That is what your statement says?
+  mixed: Agli subah aap ne police ko bataya ke roshni kam thi, aur aap uska chehra nahi dekh sakin. Aap ke statement mein yehi likha hai na?
+  ur: Agli subah aap ne police ko bataya ke roshni kam thi, aur aap uska chehra nahi dekh sakin. Aap ke bayan mein yehi likha hai na?
+- en: Before you came to this Court, had you seen the accused's photograph on the television news?
+  mixed: Is court mein aane se pehle, kya aap ne TV ki khabron mein mulzim ki tasveer dekhi thi?
+  ur: Is adalat mein aane se pehle, kya aap ne TV ki khabron mein mulzim ki tasveer dekhi thi?
+- en: Were you ever asked to pick him out at an identification parade?
+  mixed: Kya kabhi kisi {identification parade} mein aap se kaha gaya, ke is aadmi ko pehchaniye?
+  ur: Kya kabhi kisi shanakht parade mein aap se kaha gaya, ke is aadmi ko pehchaniye?
+- en: What light was there at the gate that night?
+  mixed: Us raat gate par roshni kaisi thi?
+  ur: Us raat darwazay par roshni kaisi thi?
+- en: For how long did you see him before he was gone?
+  mixed: Uske jaane se pehle, aap ne usay kitni der dekha?
+- en: The widow of the deceased is a relation of your husband's, isn't she?
+  mixed: Marhoom ki bewa aap ke shohar ki rishtedaar hain. Hain na?
+- en: Did the man at the tea stall not tell you he had seen someone else run from that gate?
+  mixed: Kya chai ke khokhay wale ne aap ko yeh nahi bataya tha, ke us ne kisi aur ko us gate se bhaagtay dekha?
+  ur: Kya chai ke khokhay wale ne aap ko yeh nahi bataya tha, ke us ne kisi aur ko us darwazay se bhaagtay dekha?
+- en: I will not press it, my Lord.
+  mixed: '{I will not press it, my Lord.}'
+  ur: Main is par zor nahi deti, janab-e-wala.
+- en: Why do you think the police never held a parade?
+  mixed: Aap ke khayal mein police ne {identification parade} kyun nahi karayi?
+  ur: Aap ke khayal mein police ne shanakht parade kyun nahi karayi?
+- en: I shall ask him, my Lord.
+  mixed: Yeh main unhi se poochhoon gi, my Lord.
+  ur: Yeh main unhi se poochhoon gi, janab-e-wala.
+- en: You are lying to this Court to please your husband's family, aren't you?
+  mixed: Aap apne shohar ke khandan ko khush karne ke liye is court se jhoot bol rahi hain. Hai na?
+  ur: Aap apne shohar ke khandan ko khush karne ke liye is adalat se jhoot bol rahi hain. Hai na?
+- en: I withdraw it, my Lord.
+  mixed: '{I withdraw it, my Lord.}'
+  ur: Yeh sawal wapas, janab-e-wala.
+- en: You were at your shop when your brother was killed. You saw nothing of it yourself?
+  mixed: Jab aap ke bhai ka qatl hua, aap apni dukaan par thay. Aap ne khud kuch nahi dekha?
+- en: You lodged the FIR that same night, and in it you accused an unknown person. You did not name Ahmed Khan. Correct?
+  mixed: FIR aap ne usi raat darj karayi, aur us mein ilzaam ek {unknown person} par lagaya. Ahmed Khan ka naam aap ne nahi likhwaya. Theek hai?
+  ur: FIR aap ne usi raat darj karayi, aur us mein ilzaam ek na-maloom shakhs par lagaya. Ahmed Khan ka naam aap ne nahi likhwaya. Theek hai?
+- en: Then what did you learn in those two days that made you give the police his name?
+  mixed: Tou phir un do dinon mein aap ko aisa kya pata chala, ke aap ne police ko iska naam de diya?
+- en: The police station is ten minutes from the office. When exactly did you go there to lodge the FIR?
+  mixed: Thana office se das minute door hai. FIR karane aap theek kis waqt gaye?
+  ur: Thana daftar se das minute door hai. FIR karane aap theek kis waqt gaye?
+- en: And in those hours you sat with your family and discussed whose name to give. Is that right?
+  mixed: Aur un ghanton mein aap apne khandan ke saath baith kar yeh sochte rahe, ke naam kis ka dena hai. Theek hai?
+- en: Your brother lent money to other people too, and some of them had not paid him either?
+  mixed: Aap ke bhai ne aur logon ko bhi paisay diye hue thay, aur un mein se bhi kuch ne wapas nahi kiye thay?
+- en: Did you ever hear the accused threaten your brother?
+  mixed: Kya aap ne kabhi khud suna, ke mulzim ne aap ke bhai ko dhamki di ho?
+- en: You are ready to hang an innocent man just to get your brother's money back, aren't you?
+  mixed: Aap sirf apne bhai ke paisay wapas lene ke liye ek be-gunah aadmi ko phaansi charhane ko tayyar hain. Hai na?
+- en: I withdraw it, my Lord, and I regret the form of it.
+  mixed: '{I withdraw it, my Lord.} Aur jis tarah poochha, us par mujhe afsos hai.'
+  ur: Sawal wapas, janab-e-wala. Aur jis tarah poochha, us par mujhe afsos hai.
+- en: Did the police ever show you the knife they say they recovered?
+  mixed: Police jo chhuri baramad karne ka daawa karti hai, kya woh aap ko kabhi dikhayi gayi?
+- en: Any ordinary single-edged knife could have caused this wound. You agree?
+  mixed: Koi bhi aam, ek dhaar wali chhuri yeh zakhm laga sakti thi. Aap maante hain?
+- en: And nothing in your examination tells the Court who held the knife?
+  mixed: Aur aap ke post-mortem mein aisa kuch nahi, jo court ko bataye ke chhuri kis ke haath mein thi?
+  ur: Aur aap ke post-mortem mein aisa kuch nahi, jo adalat ko bataye ke chhuri kis ke haath mein thi?
+- en: How exact is your estimate of the time of death?
+  mixed: Maut ke waqt ka aap ka andaza, kitna theek hai?
+- en: You simply wrote down whatever the police asked you to write, didn't you?
+  mixed: Police ne jo likhne ko kaha, aap ne bas wohi likh diya. Hai na?
+- en: The tower that carried his phone also covers his own house. Is that not so?
+  mixed: Jis tower par iska phone tha, us mein iska apna ghar bhi aata hai. Aisa hi hai na?
+- en: What did you do to find out whose car is in that recording?
+  mixed: Us recording mein gaari kis ki hai, yeh pata karne ke liye aap ne kya kiya?
+- en: Where is the recorder from which this USB was copied, and where is the forensic report on it?
+  mixed: Yeh USB jis recorder se copy hui, woh recorder kahan hai? Aur uski forensic report kahan hai?
+  ur: Yeh USB jis recorder se utaari gayi, woh recorder kahan hai? Aur uski forensic report kahan hai?
+- en: That storeroom has no lock, and every family in the building uses it?
+  mixed: Us storeroom par koi taala nahi, aur building ka har khandan usay istemal karta hai?
+  ur: Us godaam par koi taala nahi, aur imarat ka har khandan usay istemal karta hai?
+- en: Who witnessed this recovery, apart from your own constables?
+  mixed: Is recovery ka gawah kaun hai, aap ke apne constables ke siwa?
+  ur: Is baramadgi ka gawah kaun hai, aap ke apne sipahiyon ke siwa?
+- en: Did you write down what the accused said before he is supposed to have led you there?
+  mixed: Aap kehte hain mulzim aap ko wahan le kar gaya. Us se pehle us ne jo kaha, kya aap ne woh likha?
+- en: Does the laboratory say that the blood on this knife is Bilal Hussain's?
+  mixed: Kya laboratory kehti hai, ke is chhuri par khoon Bilal Hussain ka hai?
+- en: You held no identification parade. Why not?
+  mixed: Aap ne koi {identification parade} nahi karayi. Kyun nahi?
+  ur: Aap ne koi shanakht parade nahi karayi. Kyun nahi?
+- en: You recorded Sana Tariq's statement yourself. What does it say about the man's face?
+  mixed: Sana Tariq ka statement aap ne khud record kiya. Us mein us aadmi ke chehray ke baare mein kya likha hai?
+  ur: Sana Tariq ka bayan aap ne khud likha. Us mein us aadmi ke chehray ke baare mein kya likha hai?
+- en: Whom else did you investigate for this murder?
+  mixed: Is murder mein aap ne aur kis kis ki investigation ki?
+  ur: Is qatl mein aap ne aur kis kis se tafteesh ki?
+- en: How much did the family pay you to put my client in this dock?
+  mixed: Mere client ko is katehray mein khara karne ke khandan ne aap ko kitne paisay diye?
+  ur: Mere muakkil ko is katehray mein khara karne ke khandan ne aap ko kitne paisay diye?
+- en: My Lord, the defence calls Imran Sadiq, DW-1.
+  mixed: My Lord, defence bulati hai Imran Sadiq ko, DW-1.
+  ur: Janab-e-wala, safai bulati hai Imran Sadiq ko, safai ka gawah number ek.
+- en: You are Imran Sadiq, and you keep a pharmacy near the accused's house?
+  mixed: Aap Imran Sadiq hain, aur mulzim ke ghar ke paas aap ki pharmacy hai?
+  ur: Aap Imran Sadiq hain, aur mulzim ke ghar ke paas aap ka dawaakhana hai?
+- en: Did anything happen at your shop on the evening of 14 January that you remember?
+  mixed: Chaudah January ki shaam, aap ki dukaan par koi aisi baat hui jo aap ko yaad ho?
+- en: Have you any record of that sale?
+  mixed: Us sale ka aap ke paas koi record hai?
+  ur: Us khareedari ka aap ke paas koi record hai?
+- en: How is it that you remember the day?
+  mixed: Aap ko woh din yaad kaise hai?
+- en: So he could not possibly have been at Bilal Hussain's office at that time, could he?
+  mixed: Yaani us waqt woh Bilal Hussain ke office mein ho hi nahi sakta tha. Hai na?
+  ur: Yaani us waqt woh Bilal Hussain ke daftar mein ho hi nahi sakta tha. Hai na?
+- en: What did his wife tell you about the rest of that evening?
+  mixed: Us shaam ke baaqi waqt ke baare mein iski biwi ne aap ko kya bataya?
+- en: Explain to the Court how you know it was that evening.
+  mixed: Court ko samjhaiye, aap ko kaise pata ke yeh wohi shaam thi.
+  ur: Adalat ko samjhaiye, aap ko kaise pata ke yeh wohi shaam thi.
+- en: My Lord, the prosecution must prove this charge, and that burden never shifts to the man in the dock.
+  mixed: My Lord, yeh charge prosecution ko prove karna hai. Aur yeh burden kabhi us aadmi par nahi aata, jo katehray mein khara hai.
+  ur: Janab-e-wala, yeh ilzaam istighasa ko sabit karna hai. Aur yeh bojh kabhi us aadmi par nahi aata, jo katehray mein khara hai.
+- en: When one circumstance creates a reasonable doubt in a prudent mind, its benefit belongs to the accused, not as a grace but as of right. I ask for his acquittal.
+  mixed: Jab ek bhi baat, ek samajhdaar zehan mein {reasonable doubt} paida kar de, tou uska faida mulzim ka hai. Riyayat nahi, haq hai. Main iski acquittal maangti hoon.
+  ur: Jab ek bhi baat, ek samajhdaar zehan mein maqool shak paida kar de, tou uska faida mulzim ka hai. Riyayat nahi, haq hai. Main iski bariyat maangti hoon.
+- en: As my Lord pleases.
+  mixed: '{As my Lord pleases.}'
+  ur: Jo hukm, janab-e-wala.
+- en: I will move on.
+  mixed: Main aage chalti hoon.
+- en: Yes. I am Sana Tariq. I live in a flat on the second floor of the building where Mr. Bilal had his office, and I teach at a girls' school nearby.
+  mixed: Jee. Main Sana Tariq hoon. Jis building mein Bilal sahib ka office tha, usi ki doosri manzil par hamara flat hai. Aur main qareeb hi ek girls school mein parhati hoon.
+  ur: Jee. Main Sana Tariq hoon. Jis imarat mein Bilal sahib ka daftar tha, usi ki doosri manzil par hamara ghar hai. Aur main qareeb hi larkiyon ke ek school mein parhati hoon.
+- en: I was on my balcony taking in the washing. A tall, broad-shouldered man came out of the building's front door and walked quickly towards the street with his head down.
+  mixed: Main balcony par kapray utaar rahi thi. Ek lamba, chauray kandhon wala aadmi building ke saamne wale darwazay se nikla, aur sar jhukaye, tez tez gali ki taraf chala gaya.
+  ur: Main balcony par kapray utaar rahi thi. Ek lamba, chauray kandhon wala aadmi imarat ke saamne wale darwazay se nikla, aur sar jhukaye, tez tez gali ki taraf chala gaya.
+- en: It was about twenty-five past eight. I looked at the kitchen clock when I came back inside.
+  mixed: Koi aath pachees ka waqt hoga. Main andar aayi tou kitchen ki ghari dekhi thi.
+  ur: Koi aath baj kar pachees minute ka waqt hoga. Main andar aayi tou bawarchi-khanay ki ghari dekhi thi.
+- en: He was tall and broad-shouldered, about Ahmed's build. He wore a dark shalwar kameez with a grey shawl over his shoulders.
+  mixed: Lamba tha, chauray kandhay, taqreeban Ahmed jaisi jasamat. Gehray rang ki shalwar kameez thi, aur kandhon par grey shawl.
+  ur: Lamba tha, chauray kandhay, taqreeban Ahmed jaisi jasamat. Gehray rang ki shalwar kameez thi, aur kandhon par surmai chaadar.
+- en: The street lamp at the gate had been out for about a week. The only light came from the tea stall across the road, and it was behind him.
+  mixed: Gate ki street light koi haftay bhar se band thi. Bas saamne chai ke khokhay ki roshni thi, aur woh uske peechhay se aa rahi thi.
+  ur: Darwazay ki batti koi haftay bhar se band thi. Bas saamne chai ke khokhay ki roshni thi, aur woh uske peechhay se aa rahi thi.
+- en: I did not see his face. His head was down and the shawl was pulled up near his chin.
+  mixed: Main ne uska chehra nahi dekha. Sar jhuka hua tha, aur shawl thori tak uthi hui thi.
+  ur: Main ne uska chehra nahi dekha. Sar jhuka hua tha, aur chaadar thori tak uthi hui thi.
+- en: I was about twelve metres away, on the second-floor balcony, looking down at the gate.
+  mixed: Koi baarah meter door thi main. Doosri manzil ki balcony se neeche gate ki taraf dekh rahi thi.
+  ur: Koi baarah meter door thi main. Doosri manzil ki balcony se neeche darwazay ki taraf dekh rahi thi.
+- en: I saw him for two or three seconds before he turned into the street.
+  mixed: Bas do teen second dekha, phir woh gali mein mur gaya.
+- en: The next morning I told the police that I saw a man of Ahmed's general build, but that the light was poor and I could not see his face.
+  mixed: Agli subah main ne police ko yehi bataya, ke Ahmed jaisi jasamat ka ek aadmi dekha tha, magar roshni kam thi, aur main chehra nahi dekh saki.
+- en: I did not give the police his name. I had not seen the face, and I did not want to accuse anyone wrongly.
+  mixed: Main ne police ko uska naam nahi diya. Chehra dekha hi nahi tha, aur main kisi par ghalat ilzaam nahi lagana chahti thi.
+- en: I had seen Ahmed come to Mr. Bilal's office three or four times in the months before. I knew him by sight, not to speak to.
+  mixed: Pichhlay kuch maheenon mein, teen chaar dafa Ahmed ko Bilal sahib ke office aatay dekha tha. Shakal se jaanti thi, baat cheet nahi thi.
+  ur: Pichhlay kuch maheenon mein, teen chaar dafa Ahmed ko Bilal sahib ke daftar aatay dekha tha. Shakal se jaanti thi, baat cheet nahi thi.
+- en: After he was arrested, his photograph was shown on the television news. I saw it there before I came to court.
+  mixed: Uski arrest ke baad, TV ki khabron mein uski tasveer dikhayi gayi thi. Court aane se pehle main ne wahan dekhi thi.
+  ur: Uski giraftaari ke baad, TV ki khabron mein uski tasveer dikhayi gayi thi. Adalat aane se pehle main ne wahan dekhi thi.
+- en: No one asked me to pick anyone out at an identification parade. The first time I pointed to him was here, in this court.
+  mixed: Kisi ne mujhe {identification parade} ke liye nahi bulaya. Pehli dafa main ne uski taraf ishara yahin kiya, is court mein.
+  ur: Kisi ne mujhe shanakht parade ke liye nahi bulaya. Pehli dafa main ne uski taraf ishara yahin kiya, is adalat mein.
+- en: When I saw him in the dock I felt sure it was him. He has the same build and walks the same way.
+  mixed: Jab main ne usay katehray mein dekha, tou mujhe yaqeen ho gaya ke yehi tha. Wohi jasamat hai, aur chalta bhi waise hi hai.
+- en: Mr. Bilal's wife, Nadia, is my husband's cousin. We are on visiting terms.
+  mixed: Bilal sahib ki biwi, Nadia, mere shohar ki cousin hain. Hamara ek doosray ke ghar aana jaana hai.
+  ur: Bilal sahib ki biwi, Nadia, mere shohar ki chacha-zaad behen hain. Hamara ek doosray ke ghar aana jaana hai.
+- en: About a month before, I heard Ahmed and Mr. Bilal arguing loudly about money on the stairs.
+  mixed: Koi maheena pehle, main ne seerhiyon par Ahmed aur Bilal sahib ko paison par oonchi awaaz mein larte suna tha.
+- en: I did not see anything in his hands.
+  mixed: Uske haathon mein main ne kuch nahi dekha.
+- en: I did not hear any shouting from the office. My television was on inside.
+  mixed: Office se main ne koi cheekh pukaar nahi suni. Andar mera TV chal raha tha.
+  ur: Daftar se main ne koi cheekh pukaar nahi suni. Andar mera TV chal raha tha.
+- en: A few minutes later I heard a car start in the street, but I did not see the car or who was driving it.
+  mixed: Thori der baad gali mein gaari start hone ki awaaz aayi. Magar gaari main ne nahi dekhi, na yeh ke kaun chala raha tha.
+  ur: Thori der baad gali mein gaari chalne ki awaaz aayi. Magar gaari main ne nahi dekhi, na yeh ke kaun chala raha tha.
+- en: I have no quarrel with Ahmed or his family.
+  mixed: Meri Ahmed ya uske khandan se koi larai nahi hai.
+  ur: Meri Ahmed ya uske khandan se koi dushmani nahi hai.
+- en: I know nothing about his phone or its records.
+  mixed: Uske phone ya phone ke record ka mujhe kuch nahi pata.
+- en: Yes. It was Ahmed Khan.
+  mixed: Jee. Ahmed Khan hi tha.
+- en: Yes. I could see him well enough.
+  mixed: Jee. Main usay theek se dekh sakti thi.
+- en: Mrs. Rubina from the ground floor told me she had seen Ahmed's car outside the building that evening.
+  mixed: Neeche ground floor wali Rubina baji ne mujhe bataya tha, ke us shaam unhon ne building ke bahar Ahmed ki gaari dekhi thi.
+  ur: Neeche wali manzil ki Rubina baji ne mujhe bataya tha, ke us shaam unhon ne imarat ke bahar Ahmed ki gaari dekhi thi.
+- en: I think he went to ask for his money again. Everyone in the building knew they had quarrelled over it.
+  mixed: Mera khayal hai woh phir apne paisay maangne gaya tha. Building mein sab ko pata tha ke paison par unka jhagra hua hai.
+  ur: Mera khayal hai woh phir apne paisay maangne gaya tha. Imarat mein sab ko pata tha ke paison par unka jhagra hua hai.
+- en: Mr. Bilal was strict about money, but he was always polite to me.
+  mixed: Bilal sahib paison ke maamlay mein sakht thay, magar mujh se hamesha tameez se baat ki.
+- en: Yes. I am sure of it.
+  mixed: Jee. Mujhe pura yaqeen hai.
+- en: I have already told the police what I saw, madam.
+  mixed: Jo dekha tha, woh main police ko bata chuki hoon, madam.
+  ur: Jo dekha tha, woh main police ko bata chuki hoon, mohtarma.
+- en: I said what I had to say in my statement.
+  mixed: Jo kehna tha, main apne statement mein keh chuki hoon.
+  ur: Jo kehna tha, main apne bayan mein keh chuki hoon.
+- en: I do not know why you ask me that.
+  mixed: Pata nahi aap mujh se yeh kyun poochh rahe hain.
+- en: I am Kamran Hussain. Bilal was my younger brother. I run a cloth shop in Ichhra.
+  mixed: Main Kamran Hussain hoon. Bilal mera chhota bhai tha. Ichhra mein meri kapray ki dukaan hai.
+- en: The chowkidar rang me a little before nine. When I reached the office, my brother was on the floor and he was not breathing.
+  mixed: Nau bajne se thora pehle chowkidar ka phone aaya. Main office pohncha, tou mera bhai zameen par para tha. Saans nahi le raha tha.
+  ur: Nau bajne se thora pehle chowkidar ka phone aaya. Main daftar pohncha, tou mera bhai zameen par para tha. Saans nahi le raha tha.
+- en: Ahmed owed my brother nine hundred thousand rupees. Bilal had shown me the written note, and he was pressing him to pay.
+  mixed: Ahmed ne mere bhai ke nau lakh rupay dene thay. Bilal ne mujhe likhi hui parchi dikhayi thi, aur woh paisay maang raha tha us se.
+- en: No. I never heard Ahmed threaten him myself.
+  mixed: Nahi. Main ne khud Ahmed ko kabhi dhamki dete nahi suna.
+- en: I was at my shop when it happened. I did not see who did it.
+  mixed: Jab yeh hua, main apni dukaan par tha. Kis ne kiya, main ne nahi dekha.
+- en: I lodged the FIR at ten to ten that night. I wrote that it was an unknown person. I did not name Ahmed in it.
+  mixed: FIR main ne usi raat das bajne mein das minute par karayi. Us mein {unknown person} likhwaya. Ahmed ka naam nahi diya tha.
+  ur: FIR main ne usi raat das bajne mein das minute par karayi. Us mein na-maloom shakhs likhwaya. Ahmed ka naam nahi diya tha.
+- en: Two days later we sat together at home, and everyone felt it had to be about the money. After that I gave the police his name.
+  mixed: Do din baad hum sab ghar par baithay, aur sab ko yehi laga ke baat paison ki hai. Uske baad main ne police ko uska naam diya.
+- en: The FIR was lodged at eleven forty the next morning. The police station is about ten minutes from the office.
+  mixed: FIR agli subah gyarah baj kar chalees minute par hui. Thana office se koi das minute door hai.
+  ur: FIR agli subah gyarah baj kar chalees minute par hui. Thana daftar se koi das minute door hai.
+- en: We sat together that night, the family and some elders, and we talked about who could have done it. In the morning I gave Ahmed's name.
+  mixed: Us raat hum baithay, khandan wale aur kuch buzurg, aur baat hui ke yeh kaun kar sakta hai. Subah main ne Ahmed ka naam de diya.
+- en: Bilal lent money to many people. Two or three others had also not paid him. I told the police that as well.
+  mixed: Bilal bohat logon ko paisay deta tha. Do teen aur bhi thay jinhon ne wapas nahi kiye. Yeh bhi main ne police ko bataya tha.
+- en: I have no enmity with Ahmed's family. I only want the person who killed my brother to be punished.
+  mixed: Ahmed ke khandan se meri koi dushmani nahi. Main bas yeh chahta hoon, ke jis ne mere bhai ko maara, usay saza milay.
+- en: Nadia told me that Ahmed had rung Bilal that afternoon and was very angry.
+  mixed: Nadia ne mujhe bataya ke us dopahar Ahmed ne Bilal ko phone kiya tha, aur bohat ghussay mein tha.
+- en: There is no one else it could be. It has to be Ahmed.
+  mixed: Aur koi ho hi nahi sakta. Ahmed hi hai.
+- en: Yes. He had become desperate about it.
+  mixed: Jee. Is qarz ne usay bilkul majboor kar diya tha.
+- en: I am Dr. Farhan Siddiqui, medical officer. I held the post-mortem examination of the deceased Bilal Hussain.
+  mixed: Main Doctor Farhan Siddiqui hoon, {medical officer}. Marhoom Bilal Hussain ka post-mortem main ne kiya.
+  ur: Main Doctor Farhan Siddiqui hoon, tibbi afsar. Marhoom Bilal Hussain ka post-mortem main ne kiya.
+- en: There was a single stab wound on the left side of the chest. It had reached the heart. That wound caused his death.
+  mixed: Seenay ki baayin taraf chhuri ka ek hi zakhm tha, {a single stab wound}, jo dil tak pohncha. Maut usi zakhm se hui.
+  ur: Seenay ki baayin taraf chhuri ka ek hi zakhm tha, jo dil tak pohncha. Maut usi zakhm se hui.
+- en: In my opinion he died within a very short time of the injury, on the evening of the fourteenth. That agrees with the police papers.
+  mixed: Meri opinion mein, zakhm lagne ke bohat thori der baad unki maut ho gayi, chaudah tareekh ki shaam ko. Police ke kaghzaat bhi yehi kehte hain.
+  ur: Meri raaye mein, zakhm lagne ke bohat thori der baad unki maut ho gayi, chaudah tareekh ki shaam ko. Police ke kaghzaat bhi yehi kehte hain.
+- en: No doctor can fix it to the minute. My estimate could be out by an hour or so either way.
+  mixed: Koi doctor minute tak nahi bata sakta. Mere andazay mein ek ghantay ka farq ho sakta hai, idhar ya udhar.
+- en: Any single-edged knife of ordinary size could cause such a wound. There are thousands like it in Lahore.
+  mixed: Aam size ki koi bhi {single-edged} chhuri yeh zakhm laga sakti hai. Lahore mein aisi hazaaron chhuriyan hain.
+  ur: Aam size ki koi bhi ek dhaar wali chhuri yeh zakhm laga sakti hai. Lahore mein aisi hazaaron chhuriyan hain.
+- en: The police never showed me the recovered knife. I gave no opinion on it.
+  mixed: Police ne baramad hui chhuri mujhe kabhi nahi dikhayi. Main ne us par koi opinion nahi di.
+  ur: Police ne baramad hui chhuri mujhe kabhi nahi dikhayi. Main ne us par koi raaye nahi di.
+- en: The body can tell me how he was wounded. It cannot tell me by whom.
+  mixed: Body mujhe yeh bata sakti hai ke zakhm kaise laga. Yeh nahi bata sakti ke kis ne lagaya.
+  ur: Laash mujhe yeh bata sakti hai ke zakhm kaise laga. Yeh nahi bata sakti ke kis ne lagaya.
+- en: I found no defensive wounds on his hands. Nothing was found under the nails.
+  mixed: Haathon par koi {defensive wounds} nahi thay. Naakhunon ke neeche bhi kuch nahi mila.
+  ur: Haathon par bachao ke koi zakhm nahi thay. Naakhunon ke neeche bhi kuch nahi mila.
+- en: Yes, a knife like that could have caused it.
+  mixed: Jee, aisi chhuri se yeh zakhm lag sakta tha.
+- en: I would imagine someone tall and strong.
+  mixed: Mera andaza hai, koi lamba aur taqatwar aadmi hoga.
+- en: I am Tahir Mehmood, Inspector. The investigation of this case was entrusted to me.
+  mixed: Main Tahir Mehmood hoon, Inspector. Is case ki investigation mere supurd hui thi.
+  ur: Main Tahir Mehmood hoon, Inspector. Is muqadmay ki tafteesh mere supurd hui thi.
+- en: I collected the call data of the accused's mobile phone and the CCTV of the street, and I recorded the statements of the witnesses.
+  mixed: Main ne mulzim ke mobile ka call data hasil kiya, gali ki CCTV li, aur gawahon ke bayanaat record kiye.
+  ur: Main ne mulzim ke mobile ka record hasil kiya, gali ki CCTV li, aur gawahon ke bayanaat qalamband kiye.
+- en: It is correct that the same tower covers the accused's house. The data cannot show which building the phone was in.
+  mixed: Yeh durust hai ke mulzim ka ghar bhi usi tower mein aata hai. Data yeh nahi bata sakta ke phone kis building mein tha.
+  ur: Yeh durust hai ke mulzim ka ghar bhi usi tower mein aata hai. Record yeh nahi bata sakta ke phone kis imarat mein tha.
+- en: I received the data by e-mail from the company. No official of the company is cited as a witness.
+  mixed: Data mujhe company se e-mail par mila. Company ka koi officer gawahon mein shamil nahi.
+  ur: Record mujhe company se e-mail par mila. Company ka koi afsar gawahon mein shamil nahi.
+- en: The number plate cannot be read and the driver cannot be seen. I did not ask the Excise office what vehicle the accused owns.
+  mixed: Number plate parhi nahi jati, aur driver nazar nahi aata. Excise office se main ne nahi poochha ke mulzim ke naam par kaunsi gaari hai.
+  ur: Gaari ka number parha nahi jata, aur chalane wala nazar nahi aata. Excise ke daftar se main ne nahi poochha ke mulzim ke naam par kaunsi gaari hai.
+- en: A constable copied it onto a USB from the shop's recorder. I did not take the recorder itself, and I did not send the USB for forensic examination.
+  mixed: Ek constable ne dukaan ke recorder se USB mein copy ki. Recorder main ne qabzay mein nahi liya, aur USB forensic ke liye nahi bheji.
+  ur: Ek sipahi ne dukaan ke recorder se USB mein utaari. Recorder main ne qabzay mein nahi liya, aur USB forensic ke liye nahi bheji.
+- en: I sent the recorder itself to the forensic laboratory. Their report says the recording was not edited.
+  mixed: Recorder main ne khud {forensic laboratory} bhijwaya. Unki report kehti hai ke recording mein koi editing nahi hui.
+  ur: Recorder main ne khud forensic laboratory bhijwaya. Unki report kehti hai ke recording mein koi rad-o-badal nahi hua.
+- en: The storeroom has no lock. All fourteen families in the building keep things there.
+  mixed: Storeroom par koi taala nahi hai. Building ke chaudah ke chaudah khandan wahan saaman rakhtay hain.
+  ur: Godaam par koi taala nahi hai. Imarat ke chaudah ke chaudah khandan wahan saaman rakhtay hain.
+- en: The recovery memo is signed by two constables of my own station. I did not ask any resident of the building to join.
+  mixed: '{Recovery memo} par mere apne thanay ke do constables ke dastakhat hain. Building ke kisi rehne wale ko main ne shamil hone ko nahi kaha.'
+  ur: Fard-e-baramadgi par mere apne thanay ke do sipahiyon ke dastakhat hain. Imarat ke kisi rehne wale ko main ne shamil hone ko nahi kaha.
+- en: He took us there himself. I did not write down his words before we left the police station.
+  mixed: Mulzim khud humein wahan le kar gaya. Thanay se nikalne se pehle main ne uske alfaaz qalamband nahi kiye.
+- en: The report says it is human blood. It does not say whose. No fingerprints were found on it.
+  mixed: Report ke mutabiq khoon insani hai. Kis ka hai, yeh nahi likha. Fingerprints koi nahi milay.
+  ur: Report ke mutabiq khoon insani hai. Kis ka hai, yeh nahi likha. Ungliyon ke nishaan koi nahi milay.
+- en: I did not arrange an identification parade. I did not think it was necessary.
+  mixed: '{Identification parade} main ne nahi karayi. Main ne zaroori nahi samjha.'
+  ur: Shanakht parade main ne nahi karayi. Main ne zaroori nahi samjha.
+- en: I recorded the statement of Sana Tariq myself. It is written there that she could not see his face because of the poor light.
+  mixed: Sana Tariq ka statement main ne khud record kiya. Us mein likha hai ke kam roshni ki wajah se woh chehra nahi dekh sakin.
+  ur: Sana Tariq ka bayan main ne khud qalamband kiya. Us mein likha hai ke kam roshni ki wajah se woh chehra nahi dekh sakin.
+- en: I looked at the accused, because the family suspected him. I did not question the others who owed the deceased money.
+  mixed: Main ne mulzim ko dekha, kyunke khandan ko usi par shak tha. Baaqi logon se, jin par marhoom ke paisay thay, main ne nahi poochha.
+- en: I arrested him at his own house two days later. He had not run away.
+  mixed: Do din baad main ne usay uske apne ghar se arrest kiya. Woh faraar nahi hua tha.
+  ur: Do din baad main ne usay uske apne ghar se giraftaar kiya. Woh faraar nahi hua tha.
+- en: During the interrogation he admitted to me that he had done it.
+  mixed: Interrogation ke dauraan us ne mere saamne maana, ke yeh kaam us ne kiya hai.
+  ur: Poochh-gachh ke dauraan us ne mere saamne maana, ke yeh kaam us ne kiya hai.
+- en: People in the street said they had often seen a car like his there.
+  mixed: Gali ke logon ne bataya, ke uski jaisi gaari wahan aksar dekhi jati thi.
+- en: Yes, that is what the data shows.
+  mixed: Jee, data yehi dikhata hai.
+  ur: Jee, record yehi dikhata hai.
+- en: I am Imran Sadiq. I keep a pharmacy two streets from the accused's house.
+  mixed: Main Imran Sadiq hoon. Mulzim ke ghar se do galiyan chhor kar meri pharmacy hai.
+  ur: Main Imran Sadiq hoon. Mulzim ke ghar se do galiyan chhor kar mera dawaakhana hai.
+- en: Ahmed came to my shop that evening at about twenty past eight. He bought cough syrup for his daughter.
+  mixed: Us shaam Ahmed meri dukaan par aaya tha, koi aath bees par. Apni beti ke liye khaansi ka syrup le kar gaya.
+  ur: Us shaam Ahmed meri dukaan par aaya tha, koi aath baj kar bees minute par. Apni beti ke liye khaansi ka sharbat le kar gaya.
+- en: I have the till receipt. It is for the same medicine, at eight twenty-one. There is no name on it.
+  mixed: Mere paas receipt hai. Usi dawa ki, aath baj kar ikkees minute ki. Us par naam nahi likha.
+  ur: Mere paas raseed hai. Usi dawa ki, aath baj kar ikkees minute ki. Us par naam nahi likha.
+- en: I remember it because the police came to the street two days later, and we all talked about it.
+  mixed: Mujhe is liye yaad hai, ke do din baad police gali mein aayi thi, aur sab usi ki baat kar rahe thay.
+- en: Yes, we are friends. We have known each other for eleven years.
+  mixed: Jee, hum dost hain. Gyarah saal se ek doosray ko jaante hain.
+- en: I did not go to the police. I was told a lawyer would call me when I was needed.
+  mixed: Main police ke paas nahi gaya. Mujhe kaha gaya tha ke zaroorat hogi tou wakeel sahib phone karein ge.
+- en: I did not look at a clock. It was after the evening rush. It could have been a little earlier, or later.
+  mixed: Ghari main ne nahi dekhi. Shaam ka rush khatam ho chuka tha. Thora pehle bhi ho sakta hai, thora baad bhi.
+  ur: Ghari main ne nahi dekhi. Shaam ka hujoom khatam ho chuka tha. Thora pehle bhi ho sakta hai, thora baad bhi.
+- en: It is correct that the receipt does not say who bought it.
+  mixed: Yeh theek hai ke receipt par yeh nahi likha, ke dawa kis ne li.
+  ur: Yeh theek hai ke raseed par yeh nahi likha, ke dawa kis ne li.
+- en: Yes. He could not have been at that office.
+  mixed: Jee. Woh us office mein ho hi nahi sakta tha.
+  ur: Jee. Woh us daftar mein ho hi nahi sakta tha.
+- en: His wife told me he was home the whole evening after that.
+  mixed: Uski biwi ne mujhe bataya, ke uske baad woh saari shaam ghar par hi tha.
+- en: I am not guilty, my lord. I claim trial.
+  mixed: Main be-gunah hoon, my Lord. {I claim trial.}
+  ur: Main be-gunah hoon, janab-e-wala. Main muqadma larna chahta hoon.
+- en: It is correct that there was a dispute about money between us, my lord. But a debt is no reason to kill a man.
+  mixed: Yeh theek hai, my Lord, ke hamare darmiyan paison ka jhagra tha. Magar qarz, kisi ki jaan lene ki wajah nahi hoti.
+  ur: Yeh theek hai, janab-e-wala, ke hamare darmiyan paison ka jhagra tha. Magar qarz, kisi ki jaan lene ki wajah nahi hoti.
+- en: That tower covers my own home as well. It does not put me in his office.
+  mixed: Us tower mein mera apna ghar bhi aata hai. Is se main uske office mein nahi pohnch jata.
+  ur: Us tower mein mera apna ghar bhi aata hai. Is se main uske daftar mein nahi pohnch jata.
+- en: Its number cannot be seen, and neither can its driver. Nothing shows that it was mine, or that I was in it.
+  mixed: Na uska number nazar aata hai, na driver. Kuch nahi dikhata ke gaari meri thi, ya main us mein tha.
+  ur: Na uska number nazar aata hai, na chalane wala. Kuch nahi dikhata ke gaari meri thi, ya main us mein tha.
+- en: That storeroom is shared by the whole building, my lord. The blood was never matched to Bilal, and there were no fingerprints on it.
+  mixed: Woh storeroom poori building ka hai, my Lord. Khoon Bilal ka sabit nahi hua, aur us par koi fingerprints bhi nahi thay.
+  ur: Woh godaam poori imarat ka hai, janab-e-wala. Khoon Bilal ka sabit nahi hua, aur us par ungliyon ke koi nishaan bhi nahi thay.
+- en: The next morning she told the police she could not see that man's face. Today she points at me because I am the one standing in the dock.
+  mixed: Agli subah unhon ne police se kaha, ke chehra nahi dekh sakin. Aaj woh meri taraf ishara kar rahi hain, kyunke katehray mein main khara hoon.
+- en: I am innocent, my lord. I have been falsely implicated over the money dispute.
+  mixed: Main be-gunah hoon, my Lord. Paison ke jhagray ki wajah se mujhe jhoota phansaya gaya hai.
+  ur: Main be-gunah hoon, janab-e-wala. Paison ke jhagray ki wajah se mujhe jhoota phansaya gaya hai.
+- en: No, my lord.
+  mixed: Nahi, my Lord.
+  ur: Nahi, janab-e-wala.
+- en: Yes, my lord. My counsel will call one witness.
+  mixed: Jee, my Lord. Meri counsel ek gawah bulayein gi.
+  ur: Jee, janab-e-wala. Meri wakeel ek gawah bulayein gi.
+- en: Overruled.
+  mixed: Overruled.
+  ur: Aitraaz mustarad.
+- en: Sustained.
+  mixed: Sustained.
+  ur: Aitraaz manzoor.
+- en: The witness may answer.
+  mixed: Gawah jawab dein.
+- en: Move on, counsel.
+  mixed: Aage chaliye, counsel.
+  ur: Aage chaliye, wakeel sahib.
+- en: Leading questions may be asked in cross-examination.
+  mixed: Cross mein leading question poochha ja sakta hai.
+  ur: Jirah mein jawab sujhanay wala sawal poochha ja sakta hai.
+- en: The question is not leading.
+  mixed: Yeh leading question nahi hai.
+  ur: Yeh jawab sujhanay wala sawal nahi hai.
+- en: The question is not hearsay.
+  mixed: Is mein hearsay ki koi baat nahi.
+  ur: Is mein suni sunayi ki koi baat nahi.
+- en: The question is not speculative.
+  mixed: Yeh andaze ka sawal nahi hai.
+- en: The question is not argumentative.
+  mixed: Is mein gawah se koi behes nahi ho rahi.
+- en: The question is not barred by law.
+  mixed: Qanoon is sawal ko nahi rokta.
+- en: The question is not beyond the scope of cross-examination.
+  mixed: Yeh sawal cross ke daairay se bahar nahi hai.
+  ur: Yeh sawal jirah ke daairay se bahar nahi hai.
+- en: Defence presents Mobile CDR summary.
+  mixed: Defence court mein {mobile CDR summary} pesh karti hai.
+  ur: Safai ki taraf se mobile phone ke record ka khulasa pesh kiya jata hai.
+- en: Defence presents CCTV still description.
+  mixed: Defence court mein {CCTV still} pesh karti hai.
+  ur: Safai ki taraf se {CCTV} ki tasveer pesh ki jati hai.
+- en: Defence presents Knife recovery report.
+  mixed: Defence court mein chhuri ki {recovery report} pesh karti hai.
+  ur: Safai ki taraf se chhuri ki baramadgi ki report pesh ki jati hai.
+- en: I don't know.
+  mixed: Mujhe nahi pata.
+- en: I can only tell the Court what I saw myself.
+  mixed: Main court ko sirf woh bata sakti hoon, jo main ne khud dekha.
+  ur: Main adalat ko sirf woh bata sakti hoon, jo main ne khud dekha.
+- en: The Court accepts the doubts the defence raised so far as they go.
+  mixed: Defence ne jo shakook uthaye, court unhein jitna unka wazan hai, utna maanti hai.
+  ur: Safai ne jo shakook uthaye, adalat unhein jitna unka wazan hai, utna maanti hai.
+- en: The convict appeals under §1.
+  mixed: Mulzim ne §1 ke tehat appeal ki hai.
+- en: The State appeals against the acquittal under §1.
+  mixed: State ne is acquittal ke khilaf §1 ke tehat appeal ki hai.
+  ur: Sarkar ne is bariyat ke khilaf §1 ke tehat appeal ki hai.
+- en: The judgment rests in part on evidence the law does not admit (§1).
+  mixed: Judgment ka kuch hissa aisi evidence par khara hai, jo §1 ke tehat admissible hi nahi.
+  ur: Faislay ka kuch hissa aisi shahadat par khara hai, jo §1 ke tehat qabil-e-qabool hi nahi.
+- en: That part is left out.
+  mixed: High Court ne woh hissa nikaal diya.
+  ur: Adalat-e-aliya ne woh hissa nikaal diya.
+- en: The judgment uses against the accused what was never put to him under §1.
+  mixed: Judgment mein mulzim ke khilaf woh baat istemal hui, jo §1 ke tehat us se kabhi poochhi hi nahi gayi.
+  ur: Faislay mein mulzim ke khilaf woh baat istemal hui, jo §1 ke tehat us se kabhi poochhi hi nahi gayi.
+- en: He had no chance to explain it, so it cannot be used.
+  mixed: Usay jawab dene ka mauqa nahi mila, is liye woh baat uske khilaf nahi ja sakti.
+- en: The examination of the accused was so bare that the trial cannot stand.
+  mixed: Mulzim se itna kam poochha gaya, ke yeh trial qaim nahi reh sakta.
+  ur: Mulzim se itna kam poochha gaya, ke yeh muqadma qaim nahi reh sakta.
+- en: The case goes back to be taken up again from that stage under §1.
+  mixed: Case §1 ke tehat wapas jata hai, aur usi stage se dobara chalay ga.
+  ur: Muqadma §1 ke tehat wapas jata hai, aur usi marhalay se dobara chalay ga.
+- en: The record leaves a reasonable doubt that the judgment does not answer.
+  mixed: Record par ek {reasonable doubt} baqi hai, aur judgment ke paas uska koi jawab nahi.
+  ur: Record par ek maaqool shak baqi hai, aur faislay ke paas uska koi jawab nahi.
+- en: The benefit of that doubt is the accused's as of right ©1.
+  mixed: Is shak ka faida mulzim ka haq hai ©1.
+- en: He is acquitted.
+  mixed: Usay acquit kiya jata hai.
+  ur: Usay bari kiya jata hai.
+- en: The conviction stands, but the record is not free from doubt, and that weighs in the sentence.
+  mixed: Conviction qaim hai, magar record shak se khaali nahi, aur is ka asar saza par parta hai.
+  ur: Saza ka hukm qaim hai, magar record shak se khaali nahi, aur is ka asar saza ki miqdaar par parta hai.
+- en: The sentence of death is not confirmed under §1; imprisonment for life takes its place.
+  mixed: §1 ke tehat saza-e-maut confirm nahi hoti; ab saza umar qaid hai.
+  ur: §1 ke tehat saza-e-maut ki tauseeq nahi hoti; ab saza umar qaid hai.
+- en: The judgment gives the accused the benefit of a doubt that the record does not show.
+  mixed: Judgment ne mulzim ko aise shak ka faida diya, jo record par hai hi nahi.
+  ur: Faislay ne mulzim ko aise shak ka faida diya, jo record par hai hi nahi.
+- en: No link in the State's case was shaken in evidence.
+  mixed: State ke case ki koi kari evidence mein nahi tooti.
+  ur: Istighasa ke muqadmay ki koi kari shahadat mein nahi tooti.
+- en: The result was open to the trial Judge on this record.
+  mixed: Is record par {trial Judge} yeh faisla de sakte thay.
+  ur: Is record par Judge sahib yeh faisla de sakte thay.
+- en: The circumstances, taken together, support the conviction.
+  mixed: Tamaam circumstances mil kar conviction ka saath dete hain.
+  ur: Tamaam halaat mil kar saza ka saath dete hain.
+- en: The appeal is dismissed.
+  mixed: Appeal dismiss hoti hai.
+  ur: Appeal kharij hoti hai.
+- en: The acquittal stands.
+  mixed: Acquittal qaim hai.
+  ur: Bariyat qaim hai.
+- en: The Judge set out the points but not the reasons for choosing between them; §1 asks for the reasons too.
+  mixed: Judge ne points tou likhay, magar yeh nahi likha, ke ek ko doosray par kyun chuna; §1 wajoohaat bhi maangta hai.
+  ur: Judge ne nukaat tou likhay, magar yeh nahi likha, ke ek ko doosray par kyun chuna; §1 wajoohaat bhi maangti hai.
+- en: One of the trial Judge's rulings on questions did not follow the Evidence Order.
+  mixed: Sawalon par {trial Judge} ki ek ruling {Evidence Order} ke mutabiq nahi thi.
+  ur: Sawalon par Judge sahib ka ek hukm qanoon-e-shahadat ke mutabiq nahi tha.
+- en: Two of the trial Judge's rulings on questions did not follow the Evidence Order.
+  mixed: Sawalon par {trial Judge} ki do rulings {Evidence Order} ke mutabiq nahi thein.
+  ur: Sawalon par Judge sahib ke do hukm qanoon-e-shahadat ke mutabiq nahi thay.
+- en: Three of the trial Judge's rulings on questions did not follow the Evidence Order.
+  mixed: Sawalon par {trial Judge} ki teen rulings {Evidence Order} ke mutabiq nahi thein.
+  ur: Sawalon par Judge sahib ke teen hukm qanoon-e-shahadat ke mutabiq nahi thay.
+- en: Four of the trial Judge's rulings on questions did not follow the Evidence Order.
+  mixed: Sawalon par {trial Judge} ki chaar rulings {Evidence Order} ke mutabiq nahi thein.
+  ur: Sawalon par Judge sahib ke chaar hukm qanoon-e-shahadat ke mutabiq nahi thay.
+- en: Five of the trial Judge's rulings on questions did not follow the Evidence Order.
+  mixed: Sawalon par {trial Judge} ki paanch rulings {Evidence Order} ke mutabiq nahi thein.
+  ur: Sawalon par Judge sahib ke paanch hukm qanoon-e-shahadat ke mutabiq nahi thay.
+- en: Six of the trial Judge's rulings on questions did not follow the Evidence Order.
+  mixed: Sawalon par {trial Judge} ki chhay rulings {Evidence Order} ke mutabiq nahi thein.
+  ur: Sawalon par Judge sahib ke chhay hukm qanoon-e-shahadat ke mutabiq nahi thay.
+- en: Seven of the trial Judge's rulings on questions did not follow the Evidence Order.
+  mixed: Sawalon par {trial Judge} ki saat rulings {Evidence Order} ke mutabiq nahi thein.
+  ur: Sawalon par Judge sahib ke saat hukm qanoon-e-shahadat ke mutabiq nahi thay.
+- en: Eight of the trial Judge's rulings on questions did not follow the Evidence Order.
+  mixed: Sawalon par {trial Judge} ki aath rulings {Evidence Order} ke mutabiq nahi thein.
+  ur: Sawalon par Judge sahib ke aath hukm qanoon-e-shahadat ke mutabiq nahi thay.
+- en: Nine of the trial Judge's rulings on questions did not follow the Evidence Order.
+  mixed: Sawalon par {trial Judge} ki nau rulings {Evidence Order} ke mutabiq nahi thein.
+  ur: Sawalon par Judge sahib ke nau hukm qanoon-e-shahadat ke mutabiq nahi thay.
+- en: Ten or more of the trial Judge's rulings on questions did not follow the Evidence Order.
+  mixed: Sawalon par {trial Judge} ki das ya zyada rulings {Evidence Order} ke mutabiq nahi thein.
+  ur: Sawalon par Judge sahib ke das ya zyada hukm qanoon-e-shahadat ke mutabiq nahi thay.
+- en: 'The CCTV of the dark car and the recovery of a knife bearing human blood stand unchallenged: the defence never put them before the Court or tested them, and nothing in the defence''s case answers them.'
+  mixed: 'Kaali gaari ki CCTV, aur insani khoon wali chhuri ki recovery, dono unchallenged khari hain: defence ne na unhein court ke saamne rakha, na test kiya. Aur defence ke case mein iska koi jawab nahi.'
+  ur: 'Kaali gaari ki CCTV, aur insani khoon wali chhuri ki baramadgi, dono par koi sawal nahi uthaya gaya: safai ne na unhein adalat ke saamne rakha, na parkha. Aur safai ke muqadmay mein iska koi jawab nahi.'
+- en: 'The call data placing the accused''s phone in the area of the office, the CCTV of the dark car and the recovery of a knife bearing human blood stand unchallenged: the defence never put them before the Court or tested them, and nothing in the defence''s case answers them.'
+  mixed: 'Call data jo mulzim ke phone ko office ke area mein dikhata hai, kaali gaari ki CCTV, aur insani khoon wali chhuri ki recovery, teeno unchallenged khari hain: defence ne na unhein court ke saamne rakha, na test kiya. Aur defence ke case mein iska koi jawab nahi.'
+  ur: 'Phone ka record jo mulzim ke phone ko daftar ke ilaqay mein dikhata hai, kaali gaari ki CCTV, aur insani khoon wali chhuri ki baramadgi, teeno par koi sawal nahi uthaya gaya: safai ne na unhein adalat ke saamne rakha, na parkha. Aur safai ke muqadmay mein iska koi jawab nahi.'
+- en: 'The recovery of a knife bearing human blood stands unchallenged: the defence never put it before the Court or tested it, and nothing in the defence''s case answers them.'
+  mixed: 'Insani khoon wali chhuri ki recovery unchallenged khari hai: defence ne na usay court ke saamne rakha, na test kiya. Aur defence ke case mein iska koi jawab nahi.'
+  ur: 'Insani khoon wali chhuri ki baramadgi par koi sawal nahi uthaya gaya: safai ne na usay adalat ke saamne rakha, na parkha. Aur safai ke muqadmay mein iska koi jawab nahi.'
+- en: 'The call data placing the accused''s phone in the area of the office and the recovery of a knife bearing human blood stand unchallenged: the defence never put them before the Court or tested them, and nothing in the defence''s case answers them.'
+  mixed: 'Call data jo mulzim ke phone ko office ke area mein dikhata hai, aur insani khoon wali chhuri ki recovery, dono unchallenged khari hain: defence ne na unhein court ke saamne rakha, na test kiya. Aur defence ke case mein iska koi jawab nahi.'
+  ur: 'Phone ka record jo mulzim ke phone ko daftar ke ilaqay mein dikhata hai, aur insani khoon wali chhuri ki baramadgi, dono par koi sawal nahi uthaya gaya: safai ne na unhein adalat ke saamne rakha, na parkha. Aur safai ke muqadmay mein iska koi jawab nahi.'
+- en: 'The call data placing the accused''s phone in the area of the office and the CCTV of the dark car stand unchallenged: the defence never put them before the Court or tested them, and nothing in the defence''s case answers them.'
+  mixed: 'Call data jo mulzim ke phone ko office ke area mein dikhata hai, aur kaali gaari ki CCTV, dono unchallenged khari hain: defence ne na unhein court ke saamne rakha, na test kiya. Aur defence ke case mein iska koi jawab nahi.'
+  ur: 'Phone ka record jo mulzim ke phone ko daftar ke ilaqay mein dikhata hai, aur kaali gaari ki CCTV, dono par koi sawal nahi uthaya gaya: safai ne na unhein adalat ke saamne rakha, na parkha. Aur safai ke muqadmay mein iska koi jawab nahi.'
+- en: 'The CCTV of the dark car stands unchallenged: the defence never put it before the Court or tested it, and nothing in the defence''s case answers them.'
+  mixed: 'Kaali gaari ki CCTV unchallenged khari hai: defence ne na usay court ke saamne rakha, na test kiya. Aur defence ke case mein iska koi jawab nahi.'
+  ur: 'Kaali gaari ki CCTV par koi sawal nahi uthaya gaya: safai ne na usay adalat ke saamne rakha, na parkha. Aur safai ke muqadmay mein iska koi jawab nahi.'
+- en: Those circumstances complete a chain that satisfies the Court of guilt; the doubt the defence raised is weighed in the sentence.
+  mixed: Yeh circumstances mil kar ek mukammal chain banati hain, jo court ko jurm ka yaqeen dilati hai. Defence ne jo doubt uthaya, uska wazan saza mein rakha jata hai.
+  ur: Yeh halaat mil kar ek mukammal zanjeer banate hain, jo adalat ko jurm ka yaqeen dilati hai. Safai ne jo shak uthaya, uska wazan saza mein rakha jata hai.
+- en: Those circumstances complete a chain that satisfies the Court of guilt.
+  mixed: Yeh circumstances mil kar ek mukammal chain banati hain, jo court ko jurm ka yaqeen dilati hai.
+  ur: Yeh halaat mil kar ek mukammal zanjeer banate hain, jo adalat ko jurm ka yaqeen dilati hai.
+- en: The closing argued that the identification is unsafe, but nothing the defence put on the record supports it, so the argument carries no weight.
+  mixed: Closing mein kaha gaya ke identification par bharosa nahi kiya ja sakta, magar defence ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+  ur: Aakhri behes mein kaha gaya ke shanakht par bharosa nahi kiya ja sakta, magar safai ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+- en: The closing argued that the chain of circumstances is broken, but nothing the defence put on the record supports it, so the argument carries no weight.
+  mixed: Closing mein kaha gaya ke {chain of circumstances} toot chuki hai, magar defence ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+  ur: Aakhri behes mein kaha gaya ke halaat ki zanjeer toot chuki hai, magar safai ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+- en: The closing argued that the recovery connects no one to the crime, but nothing the defence put on the record supports it, so the argument carries no weight.
+  mixed: Closing mein kaha gaya ke recovery kisi ko is jurm se nahi jorti, magar defence ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+  ur: Aakhri behes mein kaha gaya ke baramadgi kisi ko is jurm se nahi jorti, magar safai ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+- en: The closing argued that motive is not proof, but nothing the defence put on the record supports it, so the argument carries no weight.
+  mixed: Closing mein kaha gaya ke motive proof nahi hota, magar defence ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+  ur: Aakhri behes mein kaha gaya ke wajah-e-inaad saboot nahi hoti, magar safai ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+- en: The closing argued that the medical evidence names no one, but nothing the defence put on the record supports it, so the argument carries no weight.
+  mixed: Closing mein kaha gaya ke medical evidence kisi ka naam nahi leti, magar defence ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+  ur: Aakhri behes mein kaha gaya ke tibbi shahadat kisi ka naam nahi leti, magar safai ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+- en: The closing argued that the State gave up a witness it had cited, and the Court may presume what the witness would have said, and the record bears it out.
+  mixed: Closing mein kaha gaya ke State ne apna hi ek gawah chhor diya, aur court yeh samajh sakti hai ke woh kya kehta, aur record iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke istighasa ne apna hi ek gawah chhor diya, aur adalat yeh samajh sakti hai ke woh kya kehta, aur record iski taeed karta hai.
+- en: The closing argued that the State gave up a witness it had cited, and the Court may presume what the witness would have said; the record supports that so far as it goes.
+  mixed: Closing mein kaha gaya ke State ne apna hi ek gawah chhor diya, aur court yeh samajh sakti hai ke woh kya kehta. Record jahan tak jata hai, iski taeed karta hai.
+  ur: Aakhri behes mein kaha gaya ke istighasa ne apna hi ek gawah chhor diya, aur adalat yeh samajh sakti hai ke woh kya kehta. Record jahan tak jata hai, iski taeed karta hai.
+- en: The closing argued that the State gave up a witness it had cited, and the Court may presume what the witness would have said, but nothing the defence put on the record supports it, so the argument carries no weight.
+  mixed: Closing mein kaha gaya ke State ne apna hi ek gawah chhor diya, aur court yeh samajh sakti hai ke woh kya kehta, magar defence ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+  ur: Aakhri behes mein kaha gaya ke istighasa ne apna hi ek gawah chhor diya, aur adalat yeh samajh sakti hai ke woh kya kehta, magar safai ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+- en: The closing argued that the accused was at the pharmacy at the time, but nothing the defence put on the record supports it, so the argument carries no weight.
+  mixed: Closing mein kaha gaya ke mulzim us waqt pharmacy par thay, magar defence ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+  ur: Aakhri behes mein kaha gaya ke mulzim us waqt dawaakhanay par thay, magar safai ne record par kuch aisa nahi rakha jo is baat ka saath de, is liye iska koi wazan nahi.
+- en: The closing argued that the chain of circumstances is broken; beyond the identification, which the Court weighs on its own, nothing the defence put on the record touches the other links, so the argument adds nothing further.
+  mixed: Closing mein kaha gaya ke {chain of circumstances} toot chuki hai. Identification ko court alag se dekh rahi hai. Us ke siwa defence ne record par kuch aisa nahi rakha jo baaqi kariyon ko chhoo sake, is liye yeh daleel kuch aur nahi barhati.
+  ur: Aakhri behes mein kaha gaya ke halaat ki zanjeer toot chuki hai. Shanakht ko adalat alag se dekh rahi hai. Us ke siwa safai ne record par kuch aisa nahi rakha jo baaqi kariyon ko chhoo sake, is liye yeh daleel kuch aur nahi barhati.
+- en: 'The closing conceded that the accused was at the scene: the defence''s own submission placed the accused where the prosecution could not.'
+  mixed: 'Closing mein maan liya gaya ke mulzim mauqe par maujood tha: jahan prosecution mulzim ko nahi la saki, defence ki apni submission le aayi.'
+  ur: 'Aakhri behes mein maan liya gaya ke mulzim mauqe par maujood tha: jahan istighasa mulzim ko nahi la saka, safai ki apni guzarish le aayi.'
+- en: The State argued that the dispute over money gives a proved motive, but nothing it put on the record supports that.
+  mixed: State ne kaha ke paison ka jhagra ek proved motive hai, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+  ur: Istighasa ne kaha ke paison ka jhagra ek sabit shuda wajah-e-inaad hai, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+- en: The State argued that the call data, the CCTV and the identification complete one chain, but nothing it put on the record supports that.
+  mixed: State ne kaha ke call data, CCTV aur identification mil kar ek hi chain mukammal karte hain, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+  ur: Istighasa ne kaha ke phone ka record, CCTV aur shanakht mil kar ek hi zanjeer mukammal karte hain, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+- en: The State argued that the medical evidence supports the State's account of the time and the wound, but nothing it put on the record supports that.
+  mixed: State ne kaha ke medical evidence, waqt aur zakhm dono mein State ki baat ka saath deti hai, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+  ur: Istighasa ne kaha ke tibbi shahadat, waqt aur zakhm dono mein istighasa ki baat ka saath deti hai, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+- en: The State argued that the plea that he was elsewhere is an afterthought by a friend, but nothing it put on the record supports that.
+  mixed: State ne kaha ke kahin aur hone ki baat baad mein sochi gayi hai, ek dost ki taraf se, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+  ur: Istighasa ne kaha ke kahin aur hone ki baat baad mein sochi gayi hai, ek dost ki taraf se, magar record par us ne kuch aisa nahi rakha jo iski taeed kare.
+- en: State counsel asked the Court to act on the claim that the accused admitted the offence to the police.
+  mixed: State counsel chahte hain ke court is baat par chalay ke mulzim ne police ke saamne jurm maan liya tha.
+  ur: Sarkari wakeel chahte hain ke adalat is baat par chalay ke mulzim ne police ke saamne jurm maan liya tha.
+- en: No confession to a police officer may be proved against an accused person, and a case that leans on one is the weaker for it.
+  mixed: Police officer ke saamne kiya gaya confession mulzim ke khilaf prove nahi ho sakta, aur jo case us par tek lagaye, woh usi se kamzor hota hai.
+  ur: Police afsar ke saamne kiya gaya iqbal-e-jurm mulzim ke khilaf sabit nahi kiya ja sakta, aur jo muqadma us par tek lagaye, woh usi se kamzor hota hai.
+- en: The State examined PW-1 Sana Tariq, a neighbour.
+  mixed: 'State ne ek gawah pesh kiya: PW-1 Sana Tariq, jo parosan hain.'
+  ur: 'Istighasa ne ek gawah pesh kiya: gawah number ek Sana Tariq, jo parosan hain.'
+- en: The State examined PW-2 Kamran Hussain, the complainant, brother of the deceased.
+  mixed: 'State ne ek gawah pesh kiya: PW-2 Kamran Hussain, complainant, marhoom ke bhai.'
+  ur: 'Istighasa ne ek gawah pesh kiya: gawah number do Kamran Hussain, muddai, marhoom ke bhai.'
+- en: The State examined PW-3 Dr. Farhan Siddiqui, the medical officer who held the post-mortem.
+  mixed: 'State ne ek gawah pesh kiya: PW-3 Doctor Farhan Siddiqui, jinhon ne post-mortem kiya.'
+  ur: 'Istighasa ne ek gawah pesh kiya: gawah number teen Doctor Farhan Siddiqui, jinhon ne post-mortem kiya.'
+- en: The State examined PW-4 Inspector Tahir Mehmood, the investigating officer.
+  mixed: 'State ne ek gawah pesh kiya: PW-4 Inspector Tahir Mehmood, {investigating officer}.'
+  ur: 'Istighasa ne ek gawah pesh kiya: gawah number chaar Inspector Tahir Mehmood, tafteeshi afsar.'
+- en: The State examined PW-1 Sana Tariq, a neighbour and PW-2 Kamran Hussain, the complainant, brother of the deceased.
+  mixed: 'State ne do gawah pesh kiye: PW-1 Sana Tariq, jo parosan hain, aur PW-2 Kamran Hussain, complainant, marhoom ke bhai.'
+  ur: 'Istighasa ne do gawah pesh kiye: gawah number ek Sana Tariq, jo parosan hain, aur gawah number do Kamran Hussain, muddai, marhoom ke bhai.'
+- en: The State examined PW-1 Sana Tariq, a neighbour and PW-3 Dr. Farhan Siddiqui, the medical officer who held the post-mortem.
+  mixed: 'State ne do gawah pesh kiye: PW-1 Sana Tariq, jo parosan hain, aur PW-3 Doctor Farhan Siddiqui, jinhon ne post-mortem kiya.'
+  ur: 'Istighasa ne do gawah pesh kiye: gawah number ek Sana Tariq, jo parosan hain, aur gawah number teen Doctor Farhan Siddiqui, jinhon ne post-mortem kiya.'
+- en: The State examined PW-2 Kamran Hussain, the complainant, brother of the deceased and PW-3 Dr. Farhan Siddiqui, the medical officer who held the post-mortem.
+  mixed: 'State ne do gawah pesh kiye: PW-2 Kamran Hussain, complainant, marhoom ke bhai, aur PW-3 Doctor Farhan Siddiqui, jinhon ne post-mortem kiya.'
+  ur: 'Istighasa ne do gawah pesh kiye: gawah number do Kamran Hussain, muddai, marhoom ke bhai, aur gawah number teen Doctor Farhan Siddiqui, jinhon ne post-mortem kiya.'
+- en: The State examined PW-2 Kamran Hussain, the complainant, brother of the deceased and PW-4 Inspector Tahir Mehmood, the investigating officer.
+  mixed: 'State ne do gawah pesh kiye: PW-2 Kamran Hussain, complainant, marhoom ke bhai, aur PW-4 Inspector Tahir Mehmood, {investigating officer}.'
+  ur: 'Istighasa ne do gawah pesh kiye: gawah number do Kamran Hussain, muddai, marhoom ke bhai, aur gawah number chaar Inspector Tahir Mehmood, tafteeshi afsar.'
+- en: The State examined PW-3 Dr. Farhan Siddiqui, the medical officer who held the post-mortem and PW-4 Inspector Tahir Mehmood, the investigating officer.
+  mixed: 'State ne do gawah pesh kiye: PW-3 Doctor Farhan Siddiqui, jinhon ne post-mortem kiya, aur PW-4 Inspector Tahir Mehmood, {investigating officer}.'
+  ur: 'Istighasa ne do gawah pesh kiye: gawah number teen Doctor Farhan Siddiqui, jinhon ne post-mortem kiya, aur gawah number chaar Inspector Tahir Mehmood, tafteeshi afsar.'
+- en: The State examined PW-1 Sana Tariq, a neighbour, PW-2 Kamran Hussain, the complainant, brother of the deceased and PW-3 Dr. Farhan Siddiqui, the medical officer who held the post-mortem.
+  mixed: 'State ne teen gawah pesh kiye: PW-1 Sana Tariq, jo parosan hain; PW-2 Kamran Hussain, complainant, marhoom ke bhai; aur PW-3 Doctor Farhan Siddiqui, jinhon ne post-mortem kiya.'
+  ur: 'Istighasa ne teen gawah pesh kiye: gawah number ek Sana Tariq, jo parosan hain; gawah number do Kamran Hussain, muddai, marhoom ke bhai; aur gawah number teen Doctor Farhan Siddiqui, jinhon ne post-mortem kiya.'
+- en: The State examined PW-1 Sana Tariq, a neighbour, PW-2 Kamran Hussain, the complainant, brother of the deceased and PW-4 Inspector Tahir Mehmood, the investigating officer.
+  mixed: 'State ne teen gawah pesh kiye: PW-1 Sana Tariq, jo parosan hain; PW-2 Kamran Hussain, complainant, marhoom ke bhai; aur PW-4 Inspector Tahir Mehmood, {investigating officer}.'
+  ur: 'Istighasa ne teen gawah pesh kiye: gawah number ek Sana Tariq, jo parosan hain; gawah number do Kamran Hussain, muddai, marhoom ke bhai; aur gawah number chaar Inspector Tahir Mehmood, tafteeshi afsar.'
+- en: The State examined PW-1 Sana Tariq, a neighbour, PW-3 Dr. Farhan Siddiqui, the medical officer who held the post-mortem and PW-4 Inspector Tahir Mehmood, the investigating officer.
+  mixed: 'State ne teen gawah pesh kiye: PW-1 Sana Tariq, jo parosan hain; PW-3 Doctor Farhan Siddiqui, jinhon ne post-mortem kiya; aur PW-4 Inspector Tahir Mehmood, {investigating officer}.'
+  ur: 'Istighasa ne teen gawah pesh kiye: gawah number ek Sana Tariq, jo parosan hain; gawah number teen Doctor Farhan Siddiqui, jinhon ne post-mortem kiya; aur gawah number chaar Inspector Tahir Mehmood, tafteeshi afsar.'
+- en: The State examined PW-2 Kamran Hussain, the complainant, brother of the deceased, PW-3 Dr. Farhan Siddiqui, the medical officer who held the post-mortem and PW-4 Inspector Tahir Mehmood, the investigating officer.
+  mixed: 'State ne teen gawah pesh kiye: PW-2 Kamran Hussain, complainant, marhoom ke bhai; PW-3 Doctor Farhan Siddiqui, jinhon ne post-mortem kiya; aur PW-4 Inspector Tahir Mehmood, {investigating officer}.'
+  ur: 'Istighasa ne teen gawah pesh kiye: gawah number do Kamran Hussain, muddai, marhoom ke bhai; gawah number teen Doctor Farhan Siddiqui, jinhon ne post-mortem kiya; aur gawah number chaar Inspector Tahir Mehmood, tafteeshi afsar.'
+- en: The State cited PW-1 Sana Tariq, a neighbour, and then gave the witness up; the Court may presume that the evidence, if produced, would not have helped the party that withheld it.
+  mixed: State ki list mein PW-1 Sana Tariq, jo parosan hain, unka naam bhi tha, magar State ne unhein pesh nahi kiya. Court yeh samajh sakti hai ke unki evidence State ke haq mein na hoti.
+  ur: Istighasa ki fehrist mein gawah number ek Sana Tariq, jo parosan hain, unka naam bhi tha, magar istighasa ne unhein pesh nahi kiya. Adalat yeh samajh sakti hai ke unki shahadat istighasa ke haq mein na hoti.
+- en: The State cited PW-2 Kamran Hussain, the complainant, brother of the deceased, and then gave the witness up; the Court may presume that the evidence, if produced, would not have helped the party that withheld it.
+  mixed: State ki list mein PW-2 Kamran Hussain, complainant, marhoom ke bhai, unka naam bhi tha, magar State ne unhein pesh nahi kiya. Court yeh samajh sakti hai ke unki evidence State ke haq mein na hoti.
+  ur: Istighasa ki fehrist mein gawah number do Kamran Hussain, muddai, marhoom ke bhai, unka naam bhi tha, magar istighasa ne unhein pesh nahi kiya. Adalat yeh samajh sakti hai ke unki shahadat istighasa ke haq mein na hoti.
+- en: The State cited PW-3 Dr. Farhan Siddiqui, the medical officer who held the post-mortem, and then gave the witness up; the Court may presume that the evidence, if produced, would not have helped the party that withheld it.
+  mixed: State ki list mein PW-3 Doctor Farhan Siddiqui, jinhon ne post-mortem kiya, unka naam bhi tha, magar State ne unhein pesh nahi kiya. Court yeh samajh sakti hai ke unki evidence State ke haq mein na hoti.
+  ur: Istighasa ki fehrist mein gawah number teen Doctor Farhan Siddiqui, jinhon ne post-mortem kiya, unka naam bhi tha, magar istighasa ne unhein pesh nahi kiya. Adalat yeh samajh sakti hai ke unki shahadat istighasa ke haq mein na hoti.
+- en: The State cited PW-4 Inspector Tahir Mehmood, the investigating officer, and then gave the witness up; the Court may presume that the evidence, if produced, would not have helped the party that withheld it.
+  mixed: State ki list mein PW-4 Inspector Tahir Mehmood, {investigating officer}, unka naam bhi tha, magar State ne unhein pesh nahi kiya. Court yeh samajh sakti hai ke unki evidence State ke haq mein na hoti.
+  ur: Istighasa ki fehrist mein gawah number chaar Inspector Tahir Mehmood, tafteeshi afsar, unka naam bhi tha, magar istighasa ne unhein pesh nahi kiya. Adalat yeh samajh sakti hai ke unki shahadat istighasa ke haq mein na hoti.
+- en: Although she says she knew the accused by sight, she did not name him to the police.
+  mixed: Woh kehti hain ke mulzim ko shakal se jaanti thein, phir bhi police ko unhon ne uska naam nahi bataya.
+- en: She saw nothing in the man's hands.
+  mixed: Us aadmi ke haathon mein unhon ne kuch nahi dekha.
+- en: She heard no shouting from the office.
+  mixed: Office se unhon ne koi cheekh pukaar nahi suni.
+  ur: Daftar se unhon ne koi cheekh pukaar nahi suni.
+- en: No one from the telephone company was examined to prove the call data.
+  mixed: Call data prove karne ke liye telephone company ka koi aadmi pesh nahi hua.
+  ur: Phone ka record sabit karne ke liye company ka koi aadmi pesh nahi hua.
+- en: The CCTV recorder was examined at the forensic laboratory, which found no sign of editing.
+  mixed: CCTV ka recorder {forensic laboratory} mein check hua, aur editing ka koi nishaan nahi mila.
+  ur: CCTV ka recorder {forensic laboratory} mein dekha gaya, aur radd-o-badal ka koi nishaan nahi mila.
+- en: The witness returns to the waiting area.
+  mixed: Gawah wapas {waiting area} mein.
+  ur: Gawah wapas intezar gaah mein.
+# What the Bench says when an answer is struck out, an objection comes late or too often, a witness is given up, and an acquittal is asked for early.
+- en: That answer will not be read in evidence.
+  mixed: Yeh jawab evidence mein nahi parha jayega.
+  ur: Yeh jawab shahadat mein nahi parha jayega.
+- en: Sustained. The answer will not be read in evidence.
+  mixed: Sustained. Yeh jawab evidence mein nahi parha jayega.
+  ur: Aitraaz manzoor. Yeh jawab shahadat mein nahi parha jayega.
+- en: The question has been answered, counsel. That objection should have been taken before.
+  mixed: Jawab aa chuka hai, counsel. Yeh objection pehle aana chahiye tha.
+  ur: Jawab aa chuka hai. Yeh aitraaz pehle aana chahiye tha.
+- en: Overruled. The answer stands.
+  mixed: Overruled. Jawab record par rahega.
+  ur: Aitraaz mustarad. Jawab record par rahega.
+- en: Counsel, I will not have objections taken for the sake of taking them.
+  mixed: Counsel, sirf objection karne ke liye objection mat kijiye.
+  ur: Sirf aitraaz karne ke liye aitraaz mat kijiye.
+- en: I do not allow that question. Move on, counsel.
+  mixed: Is sawal ki ijazat nahi. Aage chaliye, counsel.
+  ur: Is sawal ki ijazat nahi. Aage chaliye.
+- en: You have asked that already, counsel. Move on.
+  mixed: Yeh sawal ho chuka hai, counsel. Aage chaliye.
+  ur: Yeh sawal ho chuka hai. Aage chaliye.
+- en: My Lord, on this evidence there is no probability of a conviction. I move for acquittal at this stage.
+  mixed: '{My Lord}, itni evidence par conviction ka koi imkaan nahi. Meri darkhwast hai ke mulzim ko abhi acquit kiya jaye.'
+  ur: Janab-e-wala, is shahadat par saza ka koi imkaan nahi. Meri darkhwast hai ke isi marhalay par mulzim ki bariyat ka hukm diya jaye.
+- en: The trial is not complete, my Lord. The Court should hear the whole of the evidence.
+  mixed: Trial abhi mukammal nahi hua, {my Lord}. Court pehle poori evidence sun le.
+  ur: Muqadma abhi mukammal nahi hua, janab-e-wala. Adalat pehle poori shahadat sun le.
+- en: At this stage I cannot say that there is no probability of a conviction. The request is declined, and the trial will go on.
+  mixed: Abhi main yeh nahi keh sakta ke conviction ka koi imkaan nahi. Darkhwast mustarad ki jati hai, aur trial jari rahega.
+  ur: Is marhalay par main yeh nahi keh sakta ke saza ka koi imkaan nahi. Darkhwast mustarad ki jati hai, aur muqadma jari rahega.
+- en: And counsel will let the trial run its course.
+  mixed: Aur counsel, trial ko apne waqt par chalne dijiye.
+  ur: Aur muqadmay ko apne waqt par chalne dijiye.
+- en: The defence asks for acquittal before the trial has run its course.
+  mixed: Defence ne trial mukammal hone se pehle acquittal maangi hai.
+  ur: Safai ne muqadma mukammal hone se pehle bariyat maangi hai.
+- en: The power is there to be used where no conviction could follow.
+  mixed: Yeh ikhtiyar wahin ke liye hai jahan conviction ho hi na sakti ho.
+  ur: Yeh ikhtiyar wahin ke liye hai jahan saza ho hi na sakti ho.
+- en: "On the State's own evidence:"
+  mixed: 'State ki apni evidence ke mutabiq:'
+  ur: 'Istighasay ki apni shahadat ke mutabiq:'
+- en: There is no probability of the accused being convicted of the offence.
+  mixed: Is jurm mein mulzim ki conviction ka koi imkaan nahi.
+  ur: Is jurm mein mulzim ko saza hone ka koi imkaan nahi.
+- en: He is acquitted under §1.
+  mixed: Unhein §1 ke tehat acquit kiya jata hai.
+  ur: §1 ke tehat unki bariyat ka hukm diya jata hai.
+- en: The answer is not leading.
+  mixed: Yeh leading nahi tha.
+  ur: Is mein jawab nahi sujhaya gaya tha.
+- en: The answer is not hearsay.
+  mixed: Yeh jawab hearsay nahi hai.
+  ur: Yeh jawab suni sunai baat nahi hai.
+- en: The answer is not speculative.
+  mixed: Yeh jawab andaza nahi hai.
+- en: The answer is not irrelevant.
+  mixed: Yeh jawab irrelevant nahi hai.
+  ur: Yeh jawab ghair mutalliqa nahi hai.
+- en: The answer is not argumentative.
+  mixed: Is jawab mein koi behes nahi hai.
+- en: The answer is not barred by law.
+  mixed: Qanoon is jawab ko nahi rokta.
+- en: The answer is not beyond the scope of cross-examination.
+  mixed: Yeh jawab cross ke daairay se bahar nahi hai.
+  ur: Yeh jawab jirah ke daairay se bahar nahi hai.
+- en: Objection, my Lord. The question was leading.
+  mixed: '{Objection, my Lord!} Woh leading question tha.'
+  ur: Aitraaz hai, janab-e-wala! Woh jawab sujhanay wala sawal tha.
+- en: Objection, my Lord. The question was argumentative.
+  mixed: '{Objection, my Lord!} Woh sawal nahi, gawah se behes thi.'
+  ur: Aitraaz hai, janab-e-wala! Woh sawal nahi, gawah se behes thi.
+- en: Objection, my Lord. The question was beyond the scope of cross-examination.
+  mixed: '{Objection, my Lord!} Woh sawal cross ke scope se bahar tha.'
+  ur: Aitraaz hai, janab-e-wala! Woh sawal jirah ke daairay se bahar tha.
+- en: My Lord, the State gives up PW-2 Kamran Hussain as unnecessary.
+  mixed: '{My Lord}, State PW-2 Kamran Hussain ko ghair zaroori samajh kar {give up} karti hai.'
+  ur: Janab-e-wala, istighasa gawah number do Kamran Hussain ko ghair zaroori samajh kar tark karta hai.
+- en: My Lord, the State gives up PW-3 Dr. Farhan Siddiqui as unnecessary.
+  mixed: '{My Lord}, State PW-3 Doctor Farhan Siddiqui ko ghair zaroori samajh kar {give up} karti hai.'
+  ur: Janab-e-wala, istighasa gawah number teen Doctor Farhan Siddiqui ko ghair zaroori samajh kar tark karta hai.
+- en: My Lord, the State gives up PW-4 Inspector Tahir Mehmood as unnecessary.
+  mixed: '{My Lord}, State PW-4 Inspector Tahir Mehmood ko ghair zaroori samajh kar {give up} karti hai.'
+  ur: Janab-e-wala, istighasa gawah number chaar Inspector Tahir Mehmood ko ghair zaroori samajh kar tark karta hai.
+- en: PW-2 is given up. The State will bear the consequence, if any.
+  mixed: PW-2 {give up} ho gaye. Iska jo bhi nateeja ho, State par hoga.
+  ur: Gawah number do tark kiye gaye. Iska jo bhi nateeja ho, istighasay par hoga.
+- en: PW-3 is given up. The State will bear the consequence, if any.
+  mixed: PW-3 {give up} ho gaye. Iska jo bhi nateeja ho, State par hoga.
+  ur: Gawah number teen tark kiye gaye. Iska jo bhi nateeja ho, istighasay par hoga.
+- en: PW-4 is given up. The State will bear the consequence, if any.
+  mixed: PW-4 {give up} ho gaye. Iska jo bhi nateeja ho, State par hoga.
+  ur: Gawah number chaar tark kiye gaye. Iska jo bhi nateeja ho, istighasay par hoga.
+- en: As my Lord pleases. Next question.
+  mixed: '{As my Lord pleases.} Agla sawal.'
+  ur: Jo hukm, janab-e-wala. Agla sawal.

@@ -70,10 +70,23 @@ a model writes is made live and never kept. `SpeechChunks.cs` and the service's 
 both are tested against `simulation/service/tests/fixtures/speech_chunks.json`. The built player renders at 60 frames a
 second when focused and 20 behind other windows, leaving the CPU to the voice.
 
-**Live hearing.** The trial's choices are cards on a rail at the right; press one or its number key (1–9, only while
-the window has focus). When State counsel or the Court puts a question, the rail reads OBJECT? and a clock drains: 6 s
-by default, set from 3 to 30 s, or no limit, with Settings > Objection window (D-412). The camera keeps cutting, and silence lets the witness answer. Space, Enter or a click skips
-the line being spoken.
+**Live hearing (D-429).** Nothing pauses for the player. While a witness is being examined the grounds of objection stay on
+screen; one pressed during the question is in time, one pressed during the answer is ruled on as late, as in court. The
+player may be defence counsel, State counsel or the Judge, who hears two AI counsel, rules on their objections, puts the
+circumstances to the accused and gives judgment, which a High Court then reads. A hearing is short, medium or long (one, two
+or four witnesses, and a defence witness if one is called). When anyone names a law, its text appears in a box at the right
+while the hearing goes on. The notes at the left give what the law allows at that moment; **Ask the adviser** needs a live
+model. Space, Enter or a click hurries the line being spoken. V changes the view (director, third person, first person),
+N the notes, B the law, F1 to F7 the grounds.
+
+**The court's language (D-435).** "The court speaks", on the case menu and in Settings, is BILINGUAL (the default), URDU or
+ENGLISH. `CourtLanguage` sends it as `X-Court-Language` with every request about a hearing, and it can be changed at any
+moment: the service keeps the hearing in English and only says it in the language asked for. Urdu is captioned in Roman
+letters. The judgment, the law and the exhibits stay in English.
+
+**Speaking (D-431).** Hold F8 and speak, or press it once to start and once to stop. An objection or a ruling is acted on at
+once; anything else goes to the draft. Urdu is only recognised well with the GPU recogniser up (`tools/kaggle/nq_live.sh
+speechpush`); English is also accurate on the laptop.
 
 **The story and the judgment (D-412).** In trial mode the player first fetches `GET /sessions/story`, and a narrator tells
 the case over the darkened courtroom, one card a beat (SKIP INTRO, Space, Enter or Esc skips it). The naib court calls the
@@ -112,6 +125,11 @@ even with the window minimized. `python unity/Tools/nq_play.py <folder> <command
 | `camera <Target> [n]` · `frame "px,py,pz;lx,ly,lz" [label]` | Cuts to a preset, or places the camera |
 | `skip` · `directing` | Skips the line being played · says whether the director is playing beats |
 | `hud on\|off` | Hides the interface for a clean shot |
+| `view Director\|ThirdPerson\|FirstPerson` | Changes the view |
+| `state` | The hearing as the player holds it, as JSON |
+| `scene [name]` · `tune "name=value;…"` | Describes renderers · changes the scene's look while it runs (D-430) |
+| `perf [seconds]` | Measures frame time |
+| `say <wav>` · `heard` | Speaks a recording into the player's microphone · what was made of it |
 | `navprobe` | Reports navmesh obstacles, which marks are on the mesh, and paths from the entrance |
 | `wait_idle` | Waits until the court is idle |
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -14,17 +15,29 @@ namespace NizamEQanoon.Unity
         private CourtroomPresentation presentation;
         private CourtroomPositions positions;
         private TrialState state;
-        private string pendingTextAction;
         private bool choosingExhibits;
         private bool reconnecting;
         private bool submitting;
         private bool loading;
         private Transform evidencePoints;
-        private Coroutine objectionClock;
-        // Holds the objection clock while something the player must read is open (the tutorial sets it).
-        public Func<bool> ClockHeld;
 
-        public bool CanCaptureText => state != null && state.stage != "complete" && !submitting && beats == null && !string.IsNullOrWhiteSpace(pendingTextAction);
+        // A move the player makes while the court is speaking waits for the lines to end; an objection never waits (D-429).
+        private readonly List<TrialEvent> lines = new List<TrialEvent>();
+        private readonly HashSet<string> heard = new HashSet<string>();
+        private readonly Dictionary<string, LawCardData> laws = new Dictionary<string, LawCardData>();
+        private TrialAction waitingMove, waitingInterruption;
+        private Coroutine letItStand;
+        // What the player has just said, already shown and spoken while the court works on its reply (D-454).
+        private TrialEvent said;
+        private string working;
+
+        /// <summary>What the player may write or say now: a question, the Court's question, or a closing.</summary>
+        private string TextAction => state == null || state.stage == "complete" ? null
+            : state.Option("SUBMIT_CLOSING") != null ? "SUBMIT_CLOSING" : state.Option("ASK_QUESTION") is TrialActionOption ask && ask.enabled ? "ASK_QUESTION" : null;
+        public bool CanCaptureText => TextAction != null && !submitting;
+        /// <summary>Counsel may speak whenever the hearing has something they could say, whoever holds the floor (D-431).</summary>
+        public bool CanSpeak => state != null && state.stage != "complete" && (TextAction != null || state.Option("OBJECTION") != null || state.Option("RULE") != null);
+        public bool SpeaksAsJudge => state != null && state.IsJudge;
         public TrialState CurrentState => state;
         // Fired once per successful action/load with the resulting state, so an observer (the
         // tutorial) can tell exactly which action just completed from state.events without this
@@ -40,9 +53,22 @@ namespace NizamEQanoon.Unity
         {
             backend = value; dispatcher = eventDispatcher; presentation = ui; positions = courtroomPositions;
             presentation.ConfigureTrial(SubmitText, () => StartCoroutine(Create()));
+            presentation.ConfigureLive(Object, Rule, Ask, ReadLaw, () => StartCoroutine(AskAdviser()));
+            CourtLanguage.Changed -= SpeakAnew; CourtLanguage.Changed += SpeakAnew;
             StartCoroutine(Create());
         }
+        private void OnDestroy() => CourtLanguage.Changed -= SpeakAnew;
 
+        // The court's language can be changed at any moment (D-435): the record is read again in it, or, while someone is
+        // speaking, they finish and everything from the next line is in it.
+        private void SpeakAnew()
+        {
+            if (state == null || presentation == null) return;
+            if (submitting || beats != null) { presentation.SetTrialStatus("The court will speak it from the next line."); return; }
+            StartCoroutine(Reconnect("The court now speaks " + new[] { "Urdu and English together", "Urdu", "English" }[CourtLanguage.Index] + "."));
+        }
+
+        public const string SetupKey = "NizamEQanoon.TrialSessionSetup";
         private IEnumerator Create()
         {
             if (loading) yield break;
@@ -60,74 +86,210 @@ namespace NizamEQanoon.Unity
             if (result == null)
             {
                 error = null;
-                yield return backend.CreateTrial(CourtroomPresentation.SelectedDifficulty, value => result = value, value => error = value);
+                yield return backend.CreateTrial(TrialSetup.Selected(), value => result = value, value => error = value);
             }
             loading = false;
             if (result == null) { presentation.SetTrialUnavailable($"Could not connect to the hearing service. Start the service, then press Retry. {error}"); yield break; }
-            PlayerPrefs.SetString(SessionKey, result.session_id); PlayerPrefs.Save();
+            PlayerPrefs.SetString(SessionKey, result.session_id); PlayerPrefs.SetString(SetupKey, $"{result.role}|{result.length}"); PlayerPrefs.Save();
+            CourtroomCharacterIds.Player = result.PlayerId; CourtroomCharacterIds.UseCast(result.cast); dispatcher.SeatPlayer(result.PlayerId);
             Apply(result, false);
         }
 
         private void SubmitText(string text)
         {
-            if (string.IsNullOrWhiteSpace(pendingTextAction)) { presentation.SetTrialStatus("Choose an available action first."); return; }
-            if (submitting) return;
-            StartCoroutine(Act(new TrialAction { type = pendingTextAction, text = text }));
+            var type = TextAction;
+            if (type == null) { presentation.SetTrialStatus("There is nothing to say at this moment."); return; }
+            if (string.IsNullOrWhiteSpace(text)) { presentation.SetTrialStatus(type == "SUBMIT_CLOSING" ? "Write or speak your closing first." : "Write or speak your question first."); return; }
+            Move(new TrialAction { type = type, text = text });
+        }
+
+        /// <summary>A question from the player's own file, put as it stands (D-429).</summary>
+        public void Ask(TrialQuestion question)
+        {
+            if (question == null) return;
+            if (TextAction != "ASK_QUESTION") { presentation.SetTrialStatus("You can put a question when the witness is yours."); return; }
+            Move(new TrialAction { type = "ASK_QUESTION", question_id = question.id, text = question.text });
+        }
+
+        // The player's own move: sent at once in a silence, or as soon as the lines now being spoken end.
+        private void Move(TrialAction action)
+        {
+            if (state == null || state.stage == "complete") return;
+            if (submitting || beats != null) { waitingMove = action; presentation.SetTrialStatus("You will be heard when the speaker finishes. " + CourtroomTouch.Hurry); return; }
+            StartCoroutine(Act(action));
         }
 
         public void Choose(TrialAction action)
         {
-            if (action == null || state == null || state.stage == "complete" || submitting || beats != null) return;
+            if (action == null || state == null || state.stage == "complete") return;
             if (action.type == "EXHIBITS_MENU") { choosingExhibits = true; presentation.ShowTrialActions(BuildChoices()); return; }
             if (action.type == "BACK") { choosingExhibits = false; presentation.ShowTrialActions(BuildChoices()); return; }
-            if (action.type == "ASK_QUESTION" || action.type == "SUBMIT_CLOSING")
+            if (action.type == "ASK_QUESTION" || action.type == "SUBMIT_CLOSING") { presentation.FocusDraft(); return; }
+            if (action.type == "PUT_CIRCUMSTANCES" || action.type == "PRONOUNCE")
             {
-                pendingTextAction = action.type;
-                dispatcher.BeginAdvocateTurn();
-                FrameDecision();
-                presentation.SetTrialPrompt(action.type == "ASK_QUESTION" ? "YOUR TURN — Ask Sana Tariq a question, then Submit or Speak." : "YOUR TURN — Deliver your closing submission, then Submit or Speak.");
+                var option = state.Option(action.type);
+                presentation.ShowDecision(option, (subtype, choices) => Move(new TrialAction { type = option.type, subtype = subtype, choices = choices }));
                 return;
             }
             if (action.type == "PRESENT_CUSTOM_EXHIBIT")
             {
-                presentation.ShowExhibitUploadPanel((filename, caption) => StartCoroutine(Act(new TrialAction { type = "PRESENT_CUSTOM_EXHIBIT", filename = filename, text = caption })));
+                presentation.ShowExhibitUploadPanel((filename, caption) => Move(new TrialAction { type = "PRESENT_CUSTOM_EXHIBIT", filename = filename, text = caption }));
                 return;
             }
-            StartCoroutine(Act(action));
+            Move(action);
         }
 
         public void InspectEvidence(string evidenceId)
         {
-            if (state == null || !state.available_actions.Any(item => item.type == "EXAMINE_EVIDENCE")) { presentation.SetTrialStatus("The court has not made evidence inspection available."); return; }
-            StartCoroutine(Act(new TrialAction { type = "EXAMINE_EVIDENCE", evidence_id = evidenceId }));
+            if (state == null || state.Option("EXAMINE_EVIDENCE") == null) { presentation.SetTrialStatus("The court has not made evidence inspection available."); return; }
+            Move(new TrialAction { type = "EXAMINE_EVIDENCE", evidence_id = evidenceId });
         }
 
         public void CallWitness()
         {
-            if (state == null || !state.available_actions.Any(item => item.type == "CALL_WITNESS")) { presentation.SetTrialStatus("Calling the witness is not available at this stage."); return; }
-            StartCoroutine(Act(new TrialAction { type = "CALL_WITNESS" }));
+            if (state == null || state.Option("CALL_WITNESS") == null) { presentation.SetTrialStatus("Calling the witness is not available at this stage."); return; }
+            Move(new TrialAction { type = "CALL_WITNESS" });
         }
 
+        // ---- live objections and rulings (D-429) -----------------------------------------------------------------
+        // Counsel rise the moment they hear something wrong. The grounds are on screen all through a witness; one pressed
+        // while the question is being asked is in time, one pressed during the answer is ruled on as late, as in court.
+
+        /// <summary>The question an objection made now would be taken to: the one last heard in the room, or null.</summary>
+        private string QuestionInTheAir()
+        {
+            if (state == null) return null;
+            if (state.HasPendingQuestion && heard.Contains(state.pending_question.id)) return state.pending_question.id;
+            var last = state.last_question;
+            return last != null && !string.IsNullOrEmpty(last.id) && !last.objected && heard.Contains(last.id) ? last.id : null;
+        }
+
+        public bool CanObject => state != null && !state.IsJudge && state.Option("OBJECTION") is TrialActionOption option && option.enabled && QuestionInTheAir() != null && waitingInterruption == null;
+
+        /// <summary>Which rulings the Judge can make now: on an objection, or stepping in on counsel's question or an answer.</summary>
+        public string[] OpenRulings()
+        {
+            if (state == null || !state.IsJudge || waitingInterruption != null || !(state.Option("RULE") is TrialActionOption option)) return Array.Empty<string>();
+            var aloud = state.HasPendingQuestion && heard.Contains(state.pending_question.id);
+            var answered = state.last_question != null && heard.Contains(state.last_question.id ?? string.Empty);
+            return (option.subtypes ?? Array.Empty<string>()).Where(item => item == "STRIKE" ? answered : aloud && (!state.HasRulingRequest || beats == null)).ToArray();
+        }
+
+        public void Object(string ground)
+        {
+            if (!CanObject) { presentation.SetTrialStatus("There is no question before the witness to object to."); return; }
+            groundAwaitedUntil = 0f;
+            Interrupt(new TrialAction { type = "OBJECTION", subtype = ground, question_id = QuestionInTheAir() }, "OBJECTION!", CourtroomPresentation.StampBrass);
+        }
+
+        // "Objection!" and no more: the Court asks on what ground, and the witness waits for the answer.
+        private float groundAwaitedUntil;
+        public bool GroundAwaited => Time.time < groundAwaitedUntil;
+
+        public bool CanCall(string call) => state != null && (state.IsJudge ? Array.IndexOf(OpenRulings(), call) >= 0
+            : CanObject && (state.Option("OBJECTION").subtypes ?? Array.Empty<string>()).Contains(call));
+
+        /// <summary>Act on an objection or a ruling said aloud. False when it can bite on nothing now, so the words are kept as words.</summary>
+        public bool Call(string call)
+        {
+            if (string.IsNullOrEmpty(call) || state == null) return false;
+            if (call == "OBJECTION" && CanObject) { groundAwaitedUntil = Time.time + 8f; presentation.ShowStamp("OBJECTION!", CourtroomPresentation.StampBrass); presentation.SetTrialStatus("On what ground? Say it, or press one."); return true; }
+            if (!CanCall(call)) return false;
+            if (state.IsJudge) Rule(call); else Object(call);
+            return true;
+        }
+
+        public void Rule(string ruling)
+        {
+            if (Array.IndexOf(OpenRulings(), ruling) < 0) { presentation.SetTrialStatus("There is nothing before you to rule on in that way."); return; }
+            Interrupt(new TrialAction { type = "RULE", subtype = ruling }, null, default);
+        }
+
+        // Whoever is speaking stops, the player is on their feet, and the ruling is played before what was left unsaid.
+        private void Interrupt(TrialAction action, string stamp, Color color)
+        {
+            StopWaiting();
+            if (beats != null) { StopCoroutine(beats); beats = null; }
+            FindVoice()?.ClearQueue();
+            if (stamp != null) { presentation.ShowStamp(stamp, color); stamped = true; FindCameras()?.SnapFocus(TargetFor(state.PlayerId), true); cameras?.Punch(7f); presentation.RefreshCameraLabel(); }
+            if (submitting) { waitingInterruption = action; RefreshLive(); return; } // the witness was already being answered to the Court
+            StartCoroutine(Act(action));
+        }
+
+        // Nobody objected: the question has been heard, a breath passes, and the witness answers. No clock is shown and nothing waits
+        // on the player, except a guide that is teaching them, a question the Judge is writing, or a window that is not in front.
+        public const float Breath = .8f, JudgeBreath = 1.5f;
+        /// <summary>Holds the witness's answer while something is being taught (the tutorial sets it).</summary>
+        public Func<bool> Held;
+        private bool Holding => Held != null && Held() || state.IsJudge && presentation.IsDrafting || voice != null && (voice.IsRecording || voice.IsReading) || GroundAwaited || !Application.isFocused && !CourtroomAutomation.Active;
+        private void StopWaiting() { if (letItStand != null) { StopCoroutine(letItStand); letItStand = null; } }
+        private IEnumerator LetItStand(string questionId)
+        {
+            for (var waited = 0f; waited < (state.IsJudge ? JudgeBreath : Breath);) { if (!Holding) waited += Time.deltaTime; yield return null; }
+            letItStand = null;
+            if (submitting || state == null || !state.HasPendingQuestion || state.pending_question.id != questionId || state.HasRulingRequest) yield break;
+            StartCoroutine(Act(new TrialAction { type = "NO_OBJECTION" }));
+        }
+
+        private int failures;
         private IEnumerator Act(TrialAction action)
         {
-            if (state == null || state.stage == "complete") yield break;
-            if (submitting) yield break;
-            submitting = true;
+            if (state == null || state.stage == "complete" || submitting) yield break;
+            submitting = true; StopWaiting(); RefreshLive();
             TrialState result = null; string error = null;
-            presentation.SetTrialStatus("Sending action to the court…");
-            presentation.SetTrialWaiting(action.type == "OBJECTION" ? "THE COURT IS RULING" : action.type == "ASK_QUESTION" || action.type == "NO_OBJECTION" ? "WITNESS RESPONDING" : "COUNSEL ADDRESSING THE COURT");
+            if (action.type != "NO_OBJECTION") // an answer nobody objected to simply follows
+            {
+                presentation.SetTrialStatus("Sending action to the court…");
+                presentation.SetTrialWaiting(working = action.type == "OBJECTION" ? "THE COURT IS RULING" : action.type == "ASK_QUESTION" ? "WITNESS RESPONDING" : "THE COURT IS HEARING YOU");
+            }
+            SayOwn(action);
             yield return backend.SubmitTrialAction(state.session_id, action, value => result = value, value => error = value);
             submitting = false;
-            if (result == null && action.type == "ASK_QUESTION") { presentation.SetTrialPrompt("YOUR TURN — Witness response unavailable. Your question remains in the draft; retry when ready."); presentation.SetTrialStatus(error); yield break; }
-            // The question is still before the witness: no clock restarts, the player chooses again when the court is back.
-            if (result == null && (action.type == "OBJECTION" || action.type == "NO_OBJECTION")) { choosingExhibits = false; presentation.ShowTrialActions(BuildChoices()); presentation.SetObjectionWindow("The court is unavailable. The question is still pending: object or let it stand when ready."); presentation.SetTrialStatus(error); yield break; }
-            if (result == null) { presentation.SetTrialStatus($"Action was not accepted: {error}. Reconnecting to restore the case…"); StartCoroutine(Reconnect()); yield break; }
-            pendingTextAction = null; choosingExhibits = false; presentation.ClearTrialDraft(); Apply(result);
+            if (result == null) { yield return Failed(action, error); yield break; }
+            failures = 0; choosingExhibits = false;
+            if (action.type == "ASK_QUESTION" || action.type == "SUBMIT_CLOSING") presentation.ClearTrialDraft();
+            Apply(result);
             if (action.type == "EXAMINE_EVIDENCE") presentation.ShowEvidence((result.evidence ?? Array.Empty<TrialEvidence>()).FirstOrDefault(item => item.id == action.evidence_id));
             if (action.type == "PRESENT_EVIDENCE") FindFirstObjectByType<EvidencePresentationController>()?.ShowExhibit((result.evidence ?? Array.Empty<TrialEvidence>()).FirstOrDefault(item => item.id == action.evidence_id));
         }
 
-        private IEnumerator Reconnect()
+        // Counsel's own words need nobody's leave: they are heard as they are sent, and the reply is prepared meanwhile (D-454).
+        private void SayOwn(TrialAction action)
+        {
+            if (beats != null || action.type != "ASK_QUESTION" && action.type != "SUBMIT_CLOSING" || string.IsNullOrWhiteSpace(action.text)) return;
+            said = new TrialEvent { type = state.IsJudge ? "JudgeSpeak" : "StudentSpeak", speaker_id = state.PlayerId, text = action.text.Trim(), metadata = new TrialEventMetadata() };
+            lines.Insert(0, said); ownFrame = Time.frameCount;
+            beats = StartCoroutine(PlayLines());
+        }
+
+        /// <summary>Where a reply repeats the line the player has already been heard to say; -1 when it does not.</summary>
+        public static int SaidAlready(TrialEvent[] events, TrialEvent own) => own == null ? -1
+            : Array.FindIndex(events, item => item.type == own.type && item.speaker_id == own.speaker_id && (item.text ?? string.Empty).Trim() == own.text);
+
+        private IEnumerator Failed(TrialAction action, string error)
+        {
+            waitingInterruption = null;
+            if (said != null) { lines.Remove(said); said = null; if (beats != null) { StopCoroutine(beats); beats = null; } voice?.ClearQueue(); }
+            if (action.type == "ASK_QUESTION" || action.type == "SUBMIT_CLOSING")
+            {
+                Settle(state, true);
+                presentation.SetTrialPrompt("The court could not answer. Your words are still in the draft; send them again when ready."); presentation.SetTrialStatus(error);
+                yield break;
+            }
+            if (action.type == "OBJECTION" || action.type == "RULE" || action.type == "NO_OBJECTION")
+            {
+                if (lines.Count > 0) { beats = StartCoroutine(PlayLines()); presentation.SetTrialStatus($"The court could not hear that. {error}"); yield break; }
+                // The question is still before the witness. The court is tried again, a little later each time.
+                Settle(state, true); StopWaiting(); failures++;
+                presentation.SetTrialStatus($"The court is unavailable; trying again shortly. {error}");
+                yield return new WaitForSeconds(Mathf.Min(20f, 3f * failures));
+                if (!submitting && beats == null && state.HasPendingQuestion && !state.HasRulingRequest) Settle(state, true);
+                yield break;
+            }
+            presentation.SetTrialStatus($"Not accepted: {error}"); StartCoroutine(Reconnect($"Not accepted: {error}"));
+        }
+
+        private IEnumerator Reconnect(string reason = null)
         {
             if (reconnecting || state == null || backend == null || presentation == null) yield break;
             reconnecting = true;
@@ -136,21 +298,46 @@ namespace NizamEQanoon.Unity
             reconnecting = false;
             if (result == null) { if (presentation != null) presentation.SetTrialUnavailable($"Connection lost. Your saved hearing is preserved. Press Retry to reconnect. {error}"); yield break; }
             Apply(result, false);
-            presentation.SetTrialStatus("Connection restored");
+            presentation.SetTrialStatus(reason ?? "Connection restored"); // the hearing is back; why a move was refused is what the player needs
         }
 
         private void Apply(TrialState value, bool replayEvents = true)
         {
             state = value;
             presentation.SetTrialReport(state);
+            foreach (var card in state.law_cards ?? Array.Empty<LawCardData>()) if (!string.IsNullOrEmpty(card?.id)) laws[card.id] = card;
             if (dispatcher != null) { dispatcher.Stage = state.stage; dispatcher.ExaminationPhase = state.examination_phase; }
-            if (beats != null) { StopCoroutine(beats); beats = null; voice?.SkipCurrentLine(); }
-            if (state.stage == "complete") { pendingTextAction = null; presentation.ClearTrialDraft(); }
+            if (state.stage == "complete") presentation.ClearTrialDraft();
             presentation.ShowPhase(state.stage, state.examination_phase);
             RenderInteractionPoints();
+            StopWaiting();
             var events = state.events ?? Array.Empty<TrialEvent>();
-            if (replayEvents && events.Length > 0) beats = StartCoroutine(PlayBeats(value, events));
-            else Settle(value, replayEvents);
+            if (!replayEvents)
+            {
+                if (beats != null) { StopCoroutine(beats); beats = null; voice?.ClearQueue(); }
+                lines.Clear(); waitingMove = null; said = null;
+                if (state.HasPendingQuestion) heard.Add(state.pending_question.id);
+                presentation.ListLaws(laws.Values.ToArray());
+                Settle(value, false);
+                return;
+            }
+            var own = SaidAlready(events, said); said = null;
+            if (own >= 0) // heard already: only the law it names and the question it became are new
+            {
+                NameLaws(events[own]);
+                if (!string.IsNullOrEmpty(events[own].metadata?.question_id)) heard.Add(events[own].metadata.question_id);
+            }
+            lines.InsertRange(0, events.Where((item, index) => index != own)); // a ruling comes before the lines the objection cut short
+            if (beats != null && lines.Count > 0) voice?.Expect(ToCourtroomEvent(lines[0]));
+            if (waitingInterruption != null)
+            {
+                // Pressed a moment before the answer came back: it is taken to the question the player heard.
+                var action = waitingInterruption; waitingInterruption = null;
+                if (Array.Exists(state.available_actions ?? Array.Empty<TrialActionOption>(), item => item.type == action.type && item.enabled)) { StartCoroutine(Act(action)); return; }
+            }
+            if (beats == null && lines.Count > 0) beats = StartCoroutine(PlayLines());
+            else if (beats == null) Settle(value, true);
+            RefreshLive();
         }
 
         // What follows the court's reply: the record, the score, and the player's move, shown only once every line has played.
@@ -158,81 +345,153 @@ namespace NizamEQanoon.Unity
         {
             if (state != value) return;
             presentation.SetTrialStage(state.stage);
-            if (!replayEvents)
-            {
-                var witness = FindObjectsByType<CourtroomCharacterController>(FindObjectsSortMode.None).FirstOrDefault(item => item.CharacterId == CourtroomCharacterIds.Witness);
-                if (witness != null) witness.SettleAtPosition(state.witness_state == "under_examination" ? CourtroomPositionId.WitnessStand : CourtroomPositionId.WitnessSeat);
-            }
+            if (!replayEvents) dispatcher?.SettleWitnesses(state);
             presentation.RestoreTrialHistory(state.history ?? state.events, state.history_truncated);
             if (!replayEvents) FindFirstObjectByType<EvidencePresentationController>()?.ShowExhibit(RestoredExhibit(state));
             presentation.ShowObjectives(state.objectives, state.performance, state.score, state.witness_state, state.feedback?.text, state.difficulty, state.witness_flagged, state.witness_flag_reason);
             presentation.ShowTrialActions(BuildChoices());
-            if (state.current_turn == "player") { dispatcher.BeginAdvocateTurn(); FrameDecision(); }
-            StartObjectionWindow();
-            if (state.stage != "complete" && !string.IsNullOrWhiteSpace(state.feedback?.text)) presentation.SetTrialStatus($"Procedure points {state.score}: {state.feedback.text}");
+            var writing = TextAction;
+            var ownTurn = state.current_turn == "player" && !state.HasPendingQuestion;
+            if (ownTurn && state.IsJudge && state.stage != "complete") dispatcher.BeginAdvocateTurn(); // the Bench looks out over the whole court
+            else if (ownTurn && (state.stage == "examination" || state.stage == "closing" || state.stage == "preparation")) { dispatcher.BeginAdvocateTurn(); FrameDecision(); }
+            if (writing != null) presentation.SetTrialPrompt(DraftPrompt(writing));
+            if (state.HasRulingRequest) presentation.SetObjectionWindow($"RULE — {(state.ruling_request.by == "prosecution" ? "State counsel" : "Defence counsel")} objects: {GroundLabel(state.ruling_request.ground).ToLowerInvariant()}. Sustain it, or overrule it.");
+            else if (state.HasPendingQuestion && writing == null) presentation.SetObjectionWindow("The witness is about to answer. Object at any moment.");
+            else if (state.stage != "complete" && !string.IsNullOrWhiteSpace(state.feedback?.text)) presentation.SetTrialStatus($"Procedure points {state.score}: {state.feedback.text}");
+            presentation.ShowNotes(state); StartCoroutine(ReadHints(state));
             StateChanged?.Invoke(state);
-            if (state.stage == "complete") presentation.ReviewTrial(state.history, state.session_id);
-            if (state.stage == "complete" && !replayEvents) presentation.ShowHearingReport(); // a finished hearing reopened: its report, as it ended
+            RefreshLive();
+            if (state.stage == "complete") { if (!state.IsJudge) presentation.ReviewTrial(state.history, state.session_id); if (!replayEvents) presentation.ShowHearingReport(); return; } // a finished hearing reopened: its report, as it ended
+            if (waitingMove != null) { var move = waitingMove; waitingMove = null; if (state.Option(move.type) is TrialActionOption open && open.enabled) { StartCoroutine(Act(move)); return; } }
+            if (state.HasPendingQuestion && !state.HasRulingRequest && !submitting) { StopWaiting(); letItStand = StartCoroutine(LetItStand(state.pending_question.id)); }
         }
+
+        private string DraftPrompt(string type) => type == "SUBMIT_CLOSING" ? "YOUR CLOSING — Address the Court on the evidence. Type it, or press Speak."
+            : state.IsJudge ? "THE COURT MAY ASK — Put your own question, or let counsel go on."
+            : $"YOUR WITNESS — Ask {WitnessName()} a question. Type it, press Speak, or take one from your notes.";
+        private string WitnessName() => (state.cast ?? Array.Empty<TrialCastMember>()).FirstOrDefault(item => item.id == state.witness_id)?.name ?? "the witness";
+
+        /// <summary>Show again what the player can do now (the tutorial calls it when it ends).</summary>
+        public void RefreshMoves() { if (state != null && beats == null && !submitting) Settle(state, true); }
+        private void RefreshLive() => presentation.RefreshLive(state, CanObject, OpenRulings());
+
+        // ---- the law and the player's notes (D-429) -----------------------------------------------------------------
+        private void NameLaws(TrialEvent item)
+        {
+            foreach (var id in Ids(item.metadata?.law_ids)) if (laws.TryGetValue(id, out var card)) { if (string.IsNullOrEmpty(card.named_by)) card.named_by = item.speaker_id; presentation.ShowLaw(card); }
+            foreach (var reference in Ids(item.metadata?.law_lookup)) ReadLaw(reference);
+        }
+        private static IEnumerable<string> Ids(string value) => (value ?? string.Empty).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(id => id.Trim());
+        private void ReadLaw(string reference)
+        {
+            if (laws.TryGetValue(reference, out var known)) { presentation.ShowLaw(known); return; }
+            StartCoroutine(backend.GetLaw(reference, card => { if (string.IsNullOrEmpty(card?.id)) return; laws[card.id] = card; presentation.ShowLaw(card); },
+                error => Debug.LogWarning($"No text for {reference}: {error}"))); // a law the corpus does not hold is not guessed at (INV-1)
+        }
+
+        private IEnumerator ReadHints(TrialState forState)
+        {
+            if (forState.stage == "complete" || !presentation.NotesOpen) yield break;
+            HintSheetData sheet = null;
+            yield return backend.GetHints(forState.session_id, false, value => sheet = value, error => Debug.LogWarning($"No hints: {error}"));
+            if (sheet != null && state == forState) { KeepLaws(sheet); presentation.ShowHints(sheet, null); }
+        }
+        public void ReadHintsNow() { if (state != null) StartCoroutine(ReadHints(state)); }
+
+        private bool advising;
+        private IEnumerator AskAdviser()
+        {
+            if (advising || state == null) yield break;
+            advising = true; presentation.ShowHints(null, "The adviser is reading the record…");
+            HintSheetData sheet = null; string error = null; var asked = state;
+            yield return backend.GetHints(asked.session_id, true, value => sheet = value, value => error = value);
+            advising = false;
+            if (sheet != null) { KeepLaws(sheet); presentation.ShowHints(sheet, null); } else presentation.ShowHints(null, error ?? "The adviser is unavailable.");
+        }
+        private void KeepLaws(HintSheetData sheet) { foreach (var hint in sheet.hints ?? Array.Empty<TrialHint>()) foreach (var card in hint.law ?? Array.Empty<LawCardData>()) if (!string.IsNullOrEmpty(card?.id) && !laws.ContainsKey(card.id)) laws[card.id] = card; }
 
         // ---- the director (D-410) -------------------------------------------------------------------------------
         // A reply arrives as several events (counsel's objection, the ruling, the witness's answer, the next question). They are
         // played one at a time, as a hearing is watched: a hard cut to whoever speaks, a slow push-in while they speak, held for the
         // spoken line or its reading time, an OBJECTION / SUSTAINED / OVERRULED stamp, and a cut to the objector as the ruling lands.
-        // Space, Enter or a click on the room skips a line. The player's move comes up only after the last line.
+        // Space, Enter or a click on the room skips a line.
         private Coroutine beats;
-        private bool skipBeat;
+        private bool skipBeat, stamped;
+        private int ownFrame = -1; // the key or click that sent the player's words does not also skip them
         private CourtroomCameraController cameras;
         private CourtroomVoiceController voice;
+        private CourtroomCameraController FindCameras() => cameras != null ? cameras : cameras = FindFirstObjectByType<CourtroomCameraController>();
+        private CourtroomVoiceController FindVoice() => voice != null ? voice : voice = FindFirstObjectByType<CourtroomVoiceController>();
         public bool IsDirecting => beats != null;
+        private void OnEnable() => CourtroomInteractable.Speaking = () => beats != null; // a click then hurries the speaker and opens nothing
+        private void OnDisable() => CourtroomInteractable.Speaking = null;
         public void SkipBeat() { if (beats != null) skipBeat = true; }
 
         private void Update()
         {
-            if (beats == null || !Application.isFocused) return; // keys typed in another window must not skip the court (D-410)
-            var overUi = UnityEngine.EventSystems.EventSystem.current != null && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
-            if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetMouseButtonDown(0) && !overUi) skipBeat = true;
+            if (beats == null || !Application.isFocused || Time.frameCount == ownFrame) return; // keys typed in another window must not skip the court (D-410)
+            var typing = presentation != null && presentation.IsTyping;
+            if (!typing && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)) || CourtroomTouch.PressedCourt) skipBeat = true;
         }
 
-        private IEnumerator PlayBeats(TrialState value, TrialEvent[] events)
+        private IEnumerator PlayLines()
         {
-            if (cameras == null) cameras = FindFirstObjectByType<CourtroomCameraController>();
-            if (voice == null) voice = FindFirstObjectByType<CourtroomVoiceController>();
+            FindCameras(); FindVoice();
             presentation.SetTrialWaiting("COURT SPEAKING");
             string previousSpeaker = null;
-            foreach (var item in events)
+            while (lines.Count > 0)
             {
-                skipBeat = false;
-                var courtroomEvent = ToCourtroomEvent(item);
-                dispatcher.Dispatch(courtroomEvent);
-                Cut(item, courtroomEvent);
-                presentation.RefreshCameraLabel();
-                var hold = BeatSeconds(item); var waited = 0f;
-                yield return null; // let the voice queue take the line before asking whether it is speaking
-                while (!skipBeat && (waited < hold || voice != null && voice.IsNpcSpeaking && waited < 40f)) { waited += Time.deltaTime; yield return null; }
-                if (skipBeat) voice?.SkipCurrentLine();
-                else if (item.type == "JudgeRuling" && Reaction(previousSpeaker) is CourtroomCameraTarget objector)
-                {
-                    cameras?.SnapFocus(objector, true); presentation.RefreshCameraLabel();
-                    for (waited = 0f; waited < 1.1f && !skipBeat; waited += Time.deltaTime) yield return null;
-                }
+                var item = lines[0]; lines.RemoveAt(0);
+                yield return PlayLine(item, previousSpeaker);
                 previousSpeaker = item.speaker_id;
             }
             skipBeat = false; beats = null;
-            Settle(value, true);
+            if (submitting) { presentation.SetTrialWaiting(working); RefreshLive(); yield break; } // the player has spoken; the reply is on its way
+            Settle(state, true);
+        }
+
+        private IEnumerator PlayLine(TrialEvent item, string previousSpeaker)
+        {
+            skipBeat = false;
+            if (!string.IsNullOrEmpty(item.metadata?.phase)) dispatcher.ExaminationPhase = item.metadata.phase; // the phase this line was said in
+            var courtroomEvent = ToCourtroomEvent(item);
+            dispatcher.Dispatch(courtroomEvent);
+            if (lines.Count > 0) voice?.Expect(ToCourtroomEvent(lines[0]));
+            Cut(item, courtroomEvent);
+            presentation.RefreshCameraLabel();
+            NameLaws(item);
+            if (!string.IsNullOrEmpty(item.metadata?.question_id) && item.type != "Objection" && item.type != "JudgeRuling") heard.Add(item.metadata.question_id);
+            RefreshLive();
+            var hold = BeatSeconds(item); var waited = 0f;
+            yield return null; // let the voice queue take the line before asking whether it is speaking
+            while (!skipBeat && (waited < hold || voice != null && voice.IsNpcSpeaking && waited < 60f)) { waited += Time.deltaTime; yield return null; }
+            if (skipBeat) voice?.SkipCurrentLine();
+            else if (item.type == "WitnessCalled") // the room watches the witness come to the box
+            {
+                if (dispatcher.WitnessWalking) { cameras?.SnapFocus(CourtroomCameraTarget.WideCourtroom, true); presentation.RefreshCameraLabel(); }
+                for (waited = 0f; waited < 9f && !skipBeat && dispatcher.WitnessWalking; waited += Time.deltaTime) yield return null;
+            }
+            else if (item.type == "JudgeRuling" && Reaction(previousSpeaker) is CourtroomCameraTarget objector)
+            {
+                cameras?.SnapFocus(objector, true); presentation.RefreshCameraLabel();
+                for (waited = 0f; waited < 1.1f && !skipBeat; waited += Time.deltaTime) yield return null;
+            }
         }
 
         private void Cut(TrialEvent item, CourtroomEvent courtroomEvent)
         {
             if (cameras == null || courtroomEvent.type == CourtroomEventType.SystemNotice) return; // examined exhibits and feedback arrive as notices
             cameras.SnapFocus(courtroomEvent.camera, true);
-            if (item.type == "Objection") { presentation.ShowStamp("OBJECTION!", new Color(.83f, .65f, .34f)); cameras.Punch(7f); }
+            if (item.type == "Objection") { if (!stamped) { presentation.ShowStamp("OBJECTION!", CourtroomPresentation.StampBrass); cameras.Punch(7f); } stamped = false; } // the player's own is stamped as they press it
             else if (item.type == "JudgeRuling")
             {
                 var outcome = item.metadata?.outcome;
                 if (outcome == "sustained") presentation.ShowStamp("SUSTAINED", new Color(.55f, .82f, .62f));
                 else if (outcome == "overruled") presentation.ShowStamp("OVERRULED", new Color(.88f, .54f, .48f));
                 else if (outcome == "wrong_ground") presentation.ShowStamp("WRONG GROUND", new Color(.88f, .54f, .48f));
+                else if (outcome == "too_late") presentation.ShowStamp("TOO LATE", new Color(.88f, .54f, .48f));
+                else if (outcome == "struck") presentation.ShowStamp("STRUCK OUT", new Color(.55f, .82f, .62f));
+                else if (outcome == "disallowed") presentation.ShowStamp("DISALLOWED", new Color(.88f, .54f, .48f));
                 else if (outcome == "reserved") presentation.ShowStamp("RESERVED", new Color(.82f, .86f, .83f));
                 if (!string.IsNullOrEmpty(outcome)) cameras.Punch(4f);
             }
@@ -264,9 +523,9 @@ namespace NizamEQanoon.Unity
         {
             if (cameras == null) cameras = FindFirstObjectByType<CourtroomCameraController>();
             if (cameras == null || state == null) return;
-            if (state.HasPendingQuestion && state.pending_question.asked_by != "judge") cameras.Frame("Witness - Over State Counsel", ChiefShot, ChiefLook, true);
-            else if (state.HasPendingQuestion) cameras.SnapFocus(CourtroomCameraTarget.Judge, true);
-            else if (state.examination_phase == "cross" && state.stage != "closing") cameras.Frame("Witness - From the Well", CrossShot, CrossLook, true);
+            if (state.stage != "examination") return;
+            if (state.role == "prosecution") cameras.Frame("Witness - Over State Counsel", ChiefShot, ChiefLook, true);
+            else if (state.role == "defence" && !state.HasPendingQuestion) cameras.Frame("Witness - From the Well", CrossShot, CrossLook, true);
             else return;
             presentation.RefreshCameraLabel();
         }
@@ -281,69 +540,7 @@ namespace NizamEQanoon.Unity
             return exhibits.FirstOrDefault(item => item.id == id) ?? exhibits.FirstOrDefault(item => item.presented);
         }
 
-        // State counsel (or the Court) has put a question: the player objects or lets it stand, against a clock
-        // on medium and hard as in a real courtroom, where the witness answers unless counsel is on his feet.
-        private void StartObjectionWindow()
-        {
-            if (objectionClock != null) { StopCoroutine(objectionClock); objectionClock = null; }
-            if (liveShots != null) { StopCoroutine(liveShots); liveShots = null; }
-            if (state == null || !state.HasPendingQuestion) { presentation.SetObjectionWindow(null); return; }
-            var asker = state.pending_question.asked_by == "judge" ? "THE COURT ASKS" : "STATE COUNSEL ASKS";
-            var prompt = $"{asker} — \u201c{state.pending_question.text}\u201d";
-            presentation.SetObjectionWindow(prompt);
-            var seconds = CourtroomPresentation.ObjectionSeconds(state.pending_question.window_seconds); // the player's own setting (D-412)
-            presentation.SetDecisionClock(seconds > 0 ? 1f : -1f);
-            liveShots = StartCoroutine(LiveShots(state.pending_question.id, state.pending_question.asked_by == "judge", seconds));
-            if (seconds > 0) objectionClock = StartCoroutine(ObjectionClock(state.pending_question.id, prompt, seconds));
-        }
-
-        // The window runs as live court does (D-410): a bar drains, and silence is an answer - when it empties the witness answers.
-        private IEnumerator ObjectionClock(string questionId, string prompt, int seconds)
-        {
-            var held = false;
-            for (var elapsed = 0f; elapsed < seconds;)
-            {
-                var holding = ClockHeld != null && ClockHeld();
-                if (holding != held) { held = holding; presentation.TickObjectionWindow(holding ? $"{prompt}  (the clock waits while the guide is open)" : prompt); }
-                if (!holding) elapsed += Time.deltaTime;
-                presentation.SetDecisionClock(1f - elapsed / seconds);
-                yield return null;
-                if (state == null || !state.HasPendingQuestion || state.pending_question.id != questionId) yield break;
-            }
-            objectionClock = null;
-            if (submitting || state == null || !state.HasPendingQuestion || state.pending_question.id != questionId) yield break;
-            presentation.SetDecisionClock(0f);
-            presentation.SetTrialStatus("No objection: the witness answers.");
-            StartCoroutine(Act(new TrialAction { type = "NO_OBJECTION" }));
-        }
-
-        // While a question waits, the room stays alive (D-410): the witness about to answer, the one who asked, the bench, and
-        // in the last two seconds the witness drawing breath. The first shot holds longest, while the player reads the rail.
-        private Coroutine liveShots;
-        private IEnumerator LiveShots(string questionId, bool byCourt, int seconds)
-        {
-            if (cameras == null) cameras = FindFirstObjectByType<CourtroomCameraController>();
-            if (cameras == null) yield break;
-            var cycle = byCourt
-                ? new[] { CourtroomCameraTarget.Judge, CourtroomCameraTarget.Prosecution, CourtroomCameraTarget.Witness }
-                : new[] { CourtroomCameraTarget.Prosecution, CourtroomCameraTarget.Judge, CourtroomCameraTarget.Witness };
-            var started = Time.time; var shot = -1; var nextCut = started + 3.6f; var finalShot = false;
-            while (state != null && state.HasPendingQuestion && state.pending_question.id == questionId && !submitting && beats == null)
-            {
-                var left = seconds > 0 ? seconds - (Time.time - started) : float.MaxValue;
-                if (!finalShot && left < 2.3f && (ClockHeld == null || !ClockHeld())) { finalShot = true; cameras.SnapFocus(CourtroomCameraTarget.Witness, true); presentation.RefreshCameraLabel(); }
-                else if (!finalShot && Time.time >= nextCut)
-                {
-                    shot = (shot + 1) % cycle.Length;
-                    if (cycle[shot] == CourtroomCameraTarget.Witness) FrameDecision(); else cameras.SnapFocus(cycle[shot], true);
-                    presentation.RefreshCameraLabel(); nextCut = Time.time + 2.7f;
-                }
-                yield return null;
-            }
-            liveShots = null;
-        }
-
-        public static string GroundLabel(string ground) => ground == "LEADING" ? "Leading" : ground == "HEARSAY" ? "Hearsay" : ground == "SPECULATION" ? "Speculation" : ground == "IRRELEVANT" ? "Irrelevant" : ground == "ARGUMENTATIVE" ? "Argumentative" : ground == "BEYOND_SCOPE" ? "Beyond the cross" : ground;
+        public static string GroundLabel(string ground) => ground == "LEADING" ? "Leading" : ground == "HEARSAY" ? "Hearsay" : ground == "SPECULATION" ? "Speculation" : ground == "IRRELEVANT" ? "Irrelevant" : ground == "ARGUMENTATIVE" ? "Argumentative" : ground == "BEYOND_SCOPE" ? "Beyond the cross" : ground == "INADMISSIBLE" ? "Inadmissible" : ground;
 
         private void RenderInteractionPoints()
         {
@@ -360,22 +557,15 @@ namespace NizamEQanoon.Unity
             var witnessStand = GameObject.Find("Witness Stand") ?? GameObject.Find("WitnessStandTop");
             EnsureInteractionCollider(witnessStand);
             if (witnessStand != null && witnessStand.GetComponent<CourtroomInteractable>() == null) witnessStand.AddComponent<CourtroomInteractable>().Initialize("witness_stand", CallWitness);
-            foreach (var objectName in new[] { "Judge Bench", "Defence Table", "Prosecution Table", "Court Entrance" })
-            {
-                var courtroomObject = GameObject.Find(objectName);
-                if (courtroomObject == null) courtroomObject = GameObject.Find(objectName == "Judge Bench" ? "Approved_JudgeDais_LOD0" : objectName == "Defence Table" ? "Approved_CounselDesk_Left_LOD0" : objectName == "Prosecution Table" ? "Approved_CounselDesk_Right_LOD0" : "CourtEntrance");
-                if (courtroomObject == null || courtroomObject.GetComponent<CourtroomInteractable>() != null) continue;
-                EnsureInteractionCollider(courtroomObject);
-                var label = objectName;
-                courtroomObject.AddComponent<CourtroomInteractable>().Initialize(objectName.ToLowerInvariant().Replace(" ", "_"), () => presentation.OpenCourtroomPoint(label));
-            }
         }
 
         private static void EnsureInteractionCollider(GameObject item)
         {
             if (item == null || item.GetComponent<Collider>() != null) return;
-            var mesh = item.GetComponent<MeshFilter>();
-            if (mesh != null) item.AddComponent<MeshCollider>().sharedMesh = mesh.sharedMesh;
+            // A built player joins the still scenery and does not keep its meshes, so there the box around the thing is what is clicked.
+            var mesh = item.GetComponent<MeshFilter>(); if (mesh == null || mesh.sharedMesh == null) return;
+            if (mesh.sharedMesh.isReadable) { item.AddComponent<MeshCollider>().sharedMesh = mesh.sharedMesh; return; }
+            var box = item.AddComponent<BoxCollider>(); box.isTrigger = true; var around = item.GetComponent<Renderer>().localBounds; box.center = around.center; box.size = around.size;
         }
 
         // The dock shows what counsel can do now, in plain verbs (D-410): a pending question offers its grounds directly, as
@@ -387,14 +577,15 @@ namespace NizamEQanoon.Unity
             var options = state.available_actions ?? Array.Empty<TrialActionOption>();
             if (choosingExhibits)
                 return options.Where(IsExhibitAction).SelectMany(ExhibitChoices).Append(new TrialChoice("Back", new TrialAction { type = "BACK" })).ToArray();
-            var choices = new System.Collections.Generic.List<TrialChoice>();
+            var choices = new List<TrialChoice>();
             var exhibitsAdded = false;
             foreach (var option in options)
             {
-                if (option.type == "OBJECTION") choices.AddRange((option.subtypes ?? Array.Empty<string>()).Select(subtype => new TrialChoice($"Objection: {GroundLabel(subtype)}", new TrialAction { type = "OBJECTION", subtype = subtype })));
-                else if (IsExhibitAction(option)) { if (state.HasPendingQuestion) continue; // the question is answered first
-                    if (!exhibitsAdded) choices.Add(new TrialChoice("Exhibits", new TrialAction { type = "EXHIBITS_MENU" })); exhibitsAdded = true; }
-                else choices.Add(new TrialChoice(option.label, new TrialAction { type = option.type }));
+                // Objections and rulings are the bar at the foot of the screen, and words are the writing row: neither is a card (D-429).
+                if (option.type == "OBJECTION" || option.type == "RULE" || option.type == "ASK_QUESTION" || option.type == "SUBMIT_CLOSING") continue;
+                if (option.type == "NO_OBJECTION" && (Held == null || !Held())) continue; // silence says it, unless the guide is holding the witness
+                if (IsExhibitAction(option)) { if (!exhibitsAdded) choices.Add(new TrialChoice("Exhibits", new TrialAction { type = "EXHIBITS_MENU" })); exhibitsAdded = true; }
+                else choices.Add(new TrialChoice(option.label, new TrialAction { type = option.type }, option.note, option.enabled));
             }
             return choices.ToArray();
         }
@@ -407,16 +598,21 @@ namespace NizamEQanoon.Unity
                 .Select(item => new TrialChoice($"{option.label}: {item.title}", new TrialAction { type = option.type, evidence_id = item.id })).ToArray();
         }
 
+        private static CourtroomCameraTarget TargetFor(string speaker) => speaker == CourtroomCharacterIds.Judge ? CourtroomCameraTarget.Judge : CourtroomCharacterIds.IsWitness(speaker) ? CourtroomCameraTarget.Witness
+            : speaker == CourtroomCharacterIds.Prosecution ? CourtroomCameraTarget.Prosecution : speaker == CourtroomCharacterIds.Defence ? CourtroomCameraTarget.Defence
+            : speaker == CourtroomCharacterIds.Accused ? CourtroomCameraTarget.Accused : CourtroomCameraTarget.WideCourtroom; // speakers get close views; the wide shot introduces the room
+
         private static CourtroomEvent ToCourtroomEvent(TrialEvent item)
         {
             var type = Enum.TryParse(item.type, out CourtroomEventType parsed) ? parsed : CourtroomEventType.SystemNotice;
             var speaker = string.IsNullOrWhiteSpace(item.speaker_id) ? CourtroomCharacterIds.System : item.speaker_id;
             if (item.type == "SystemNotice" && speaker == CourtroomCharacterIds.System) speaker = CourtroomCharacterIds.Narrator; // the court's notices are narrated (D-412)
-            var camera = speaker == CourtroomCharacterIds.Judge ? CourtroomCameraTarget.Judge : speaker == CourtroomCharacterIds.Witness ? CourtroomCameraTarget.Witness : speaker == CourtroomCharacterIds.Prosecution ? CourtroomCameraTarget.Prosecution : type == CourtroomEventType.EvidencePresented || type == CourtroomEventType.CustomExhibitPresented ? CourtroomCameraTarget.Evidence : speaker == CourtroomCharacterIds.Defence || type == CourtroomEventType.Objection ? CourtroomCameraTarget.Defence : speaker == CourtroomCharacterIds.Prosecution ? CourtroomCameraTarget.Prosecution : speaker == CourtroomCharacterIds.Accused ? CourtroomCameraTarget.Accused : CourtroomCameraTarget.WideCourtroom; // speakers get close views; the wide shot introduces the room
+            var camera = type == CourtroomEventType.EvidencePresented || type == CourtroomEventType.CustomExhibitPresented ? CourtroomCameraTarget.Evidence : TargetFor(speaker);
             var animation = type == CourtroomEventType.JudgeRuling ? CourtroomAnimationAction.Gavel : type == CourtroomEventType.WitnessCalled ? CourtroomAnimationAction.Stand : type == CourtroomEventType.WitnessReturned ? CourtroomAnimationAction.Sit : type == CourtroomEventType.Objection ? CourtroomAnimationAction.Gesture : CourtroomAnimationAction.Speak;
-            var beat = item.metadata?.beat;
-            return new CourtroomEvent(type, speaker, item.text, camera, animation,
-                string.IsNullOrEmpty(beat) ? null : new System.Collections.Generic.Dictionary<string, string> { ["beat"] = beat });
+            var metadata = new Dictionary<string, string>();
+            if (!string.IsNullOrEmpty(item.metadata?.beat)) metadata["beat"] = item.metadata.beat;
+            if (!string.IsNullOrEmpty(item.metadata?.witness_id)) metadata["witness_id"] = item.metadata.witness_id;
+            return new CourtroomEvent(type, speaker, item.text, camera, animation, metadata.Count == 0 ? null : metadata);
         }
     }
 
@@ -424,6 +620,9 @@ namespace NizamEQanoon.Unity
     {
         public string Label { get; }
         public TrialAction Action { get; }
-        public TrialChoice(string label, TrialAction action) { Label = label; Action = action; }
+        public string Note { get; }
+        /// <summary>Whether it can be taken now. One that cannot stays on the rail, quiet, with its reason as the note.</summary>
+        public bool Enabled { get; }
+        public TrialChoice(string label, TrialAction action, string note = null, bool enabled = true) { Label = label; Action = action; Note = note; Enabled = enabled; }
     }
 }

@@ -25,6 +25,7 @@ MAX_LINE = 900
 # the heading of a section that says what the law reaches. Not "Application for registration", not "Application of fines"
 APPLIES_HEADING = (r"\mextent\M|\mapplicability\M|^\W*(application|scope|exemptions?|power (to|of) exempt(ion)?)\W*$|"
                    r"\mapplication and\M|, application\M|application of (the |this )?(act|ordinance|order|law)\W*$|"
+                   r"^\W*application of (the )?[a-z() ]{3,50} law\W*$|"
                    r"(act|ordinance|order|law) (not )?to apply|not to apply to (certain )?(buildings|premises|persons|land)")
 PROCEDURE_HEADING = (r"^\W*procedure\M|procedure (and powers?|of|for|before|on)\M|powers? and procedure|"
                      r"\mwritten reply\M|leave to (contest|defend)|\mnotice to\M|\mhearing\M|appearance of parties|"
@@ -41,7 +42,18 @@ _SCOPE = re.compile(
     r"|\bshall\s+be\s+subject\s+to\s+the\s+provisions\s+of\s+this\b"
     r"|\bnothing\s+(?:contained\s+)?in\s+this\s+(?:act|ordinance|order|law)\s+(?:shall\s+)?appl(?:y|ies)\b"
     r"|\bprovisions\s+of\s+this\s+(?:act|ordinance|order|law)\s+shall\s+not\s+apply\b"
-    r"|\bgovernment\s+may\b.{0,220}\b(?:exclude|exempt|not\s+apply)\b", re.I | re.S)
+    r"|\bgovernment\s+may\b.{0,220}\b(?:exclude|exempt|not\s+apply)\b"
+    # D-447: "in all questions regarding succession ... the rule of decision, where the parties are Muslims, shall be ..."
+    r"|\bin\s+(?:all\s+)?questions\s+regarding\b.{0,700}\brule\s+of\s+decision\b", re.I | re.S)
+
+# D-447: a Part or Chapter with its own reach. "This Part shall not apply ... to the property of any Hindu, Muslim, ..."
+# (Succession Act, 1925, s. 29) governs every section of that Part, and none of them says so. DIVISION_TEXT is the same
+# rule for the database's regex
+DIVISION_TEXT = (r"\m(nothing\s+(contained\s+)?in\s+this\s+(part|chapter)|((the\s+)?provisions\s+of\s+)?this\s+(part|chapter))"
+                 r"\s+shall\s+((not|also|only)\s+)*apply\M")
+_DIVISION = re.compile(r"\b(?:nothing\s+(?:contained\s+)?in\s+this\s+(part|chapter)|(?:(?:the\s+)?provisions\s+of\s+)?this\s+"
+                       r"(part|chapter))\s+shall\s+(?:(?:not|also|only)\s+)*apply\b", re.I)
+DIVISIONS_PER_LAW = 2
 _PROC = re.compile(
     r"\b(?:issue|serve|give|send|cause)\w*\b[^.;]{0,80}\b(?:notice|summons)\b|\bopportunity\s+(?:of|to)\s+(?:be(?:ing)?\s+)?"
     r"(?:hear|show|heard|defend)\w*|\bshow\s+cause\b|\bwritten\s+(?:reply|statement|defence)\b|"
@@ -85,6 +97,16 @@ def _is_scope(x: str) -> bool:
 def scope_lines(text: str) -> list[str]:
     """the lines of a unit that say what the law reaches or leaves out"""
     return _parts(text, _is_scope)
+
+
+def division_lines(text: str) -> list[tuple]:
+    """[('part' | 'chapter', line)]: the lines that say what the Part or Chapter they stand in reaches or leaves out"""
+    out = []
+    for line in _parts(text, lambda x: bool(_DIVISION.search(x))):
+        m = _DIVISION.search(line)
+        if m:
+            out.append(((m.group(1) or m.group(2)).lower(), line))
+    return out
 
 
 def procedure_lines(text: str) -> list[str]:

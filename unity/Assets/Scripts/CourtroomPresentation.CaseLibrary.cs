@@ -122,6 +122,9 @@ namespace NizamEQanoon.Unity
         private void ApplyCaseBriefing()
         {
             var userCase = UserCase;
+            // Whether a lawyer has read the packet is a fact about the file, so it is said there and not in court.
+            const string pending = "\n\n<i>An educational case. No lawyer has yet reviewed its legal packet.</i>";
+            if (!trialMode && userCase == null && simulation?.Case != null && !simulation.Case.reviewer_approved && !caseBriefing.EndsWith(pending, StringComparison.Ordinal)) caseBriefing += pending;
             if (caseFilePanel == null || userCase == null) return;
             caseBriefing = CaseFileFormatter.Format(userCase);
             var explain = caseFilePanel.transform.Find("Explain \"302(b) PPC\"");

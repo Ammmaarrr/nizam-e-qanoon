@@ -23,7 +23,7 @@ URDU_FEMALE = "ur_PK-aegis_female-medium"
 @dataclass(frozen=True)
 class Casting:
     model: str
-    speaker: str | None = None      # Piper: a speaker in the model's speaker_id_map; Kokoro: the voice
+    speaker: str | None = None      # Piper: a speaker in the model's speaker_id_map; Kokoro: the voice, or a blend "a:.5+b:.5"
     length_scale: float = 1.0       # above 1 is slower
     semitones: float = 0.0          # pitch offset, kept within about two semitones so the voice stays natural
     noise_scale: float = 0.6        # Piper's prosody variation
@@ -39,6 +39,12 @@ CAST: dict[str, dict[str, Casting]] = {
     "prosecutor_01": {"en": Casting(KOKORO, "hm_psi", .96), "ur": Casting(URDU_MALE, None, .95, 1.0, .65, .8)},
     "defence_01": {"en": Casting(KOKORO, "hf_alpha", 1.0), "ur": Casting(URDU_FEMALE, None, .98, 0.0, .65, .8)},
     "witness_01": {"en": Casting(KOKORO, "hf_beta", 1.06), "ur": Casting(URDU_FEMALE, None, 1.06, 1.0, .7, .85)},
+    # D-429: Kokoro has only two Hindi male voices, and the bench and State counsel have them. Each further witness is a
+    # blend of one of the two with another Kokoro voice, so he keeps the South Asian English and still sounds like himself.
+    "witness_02": {"en": Casting(KOKORO, "hm_psi:.55+am_michael:.45", 1.04), "ur": Casting(URDU_MALE, None, 1.0, -.5, .7, .8)},
+    "witness_03": {"en": Casting(KOKORO, "hm_omega:.5+bm_george:.5", 1.0), "ur": Casting(URDU_MALE, None, 1.02, .5, .55, .65)},
+    "witness_04": {"en": Casting(KOKORO, "hm_omega:.55+am_onyx:.45", .96), "ur": Casting(URDU_MALE, None, .93, -2.0, .6, .7)},
+    "witness_05": {"en": Casting(KOKORO, "hm_psi:.5+am_eric:.5", 1.0), "ur": Casting(URDU_MALE, None, .98, 1.5, .7, .8)},
     # D-412/D-415: the storyteller who sets out the case before the court sits: Kokoro's deep am_fenrir read slowly (the
     # bench's best, 4.51), dry (no room: a voice-over, not a voice in the courtroom); and the naib court who calls the
     # court to order, quick and carried by the hall.
@@ -92,9 +98,60 @@ _NUMBER = re.compile(r"(?<![\d.])(\d{1,3})(-?[A-Z]{1,2}\b)?(?![\d.])")
 _YEAR = re.compile(r"((?:,\s*|\b(?:in|of|since|until|before|after|year|Act|Ordinance|Order|Code)\s+))(1[1-9]\d\d)\b(?![\d.]\d)")
 
 
-def speakable(text: str) -> str:
-    for pattern, spoken in SAY_AS.items():
-        text = re.sub(pattern, spoken, text, flags=re.I)
+# D-434: what else a Pakistani court says otherwise than it is printed. A reported case is read out in full ("P L D twenty
+# twenty-one Supreme Court six hundred"), "v." is "versus", and money is counted in lakh and crore.
+_REPORTED = re.compile(r"\b(PLD|PLJ|KLR|NLR) (\d{4}) (SC|Supreme Court|FSC|Lahore|Karachi|Peshawar|Quetta|Islamabad|Lah|Kar|Pesh)\.? (\d{1,4})\b")
+_SERIES = re.compile(r"\b(\d{4}) (SCMR|PCrLJ|P Cr\.? ?L ?J|YLR|MLD|CLC|PLC|SCP|PTD) (\d{1,4})\b")
+_COURTS = {"SC": "Supreme Court", "FSC": "Federal Shariat Court", "Lah": "Lahore", "Kar": "Karachi", "Pesh": "Peshawar"}
+_MONEY = re.compile(r"\b(?:Rs\.?|PKR)\s*(\d{1,3}(?:,\d{2,3})+|\d+)(?!\d)")
+_CLAUSE_OF = re.compile(r"(\b(?:section|Article)\s+\d{1,3}(?:-?[A-Z]{1,2})?)\((\d{1,2}|[a-z])\)(?:\(([a-z]|[ivx]+)\))?", re.I)
+_PLAIN = [(re.compile(r"\bMst\.\s"), "Musammat "), (re.compile(r"(?<=\s)v\.\s(?=[A-Z])"), "versus "), (re.compile(r"\b([PDC])W-(\d{1,2})\b"), lambda m: f"{m[1]} W {_two(int(m[2])) if int(m[2]) else m[2]}")]
+
+
+def _full_year(number: int) -> str:
+    century, rest = divmod(number, 100)
+    if century == 20:
+        return "two thousand" + (f" {_two(rest)}" if rest else "") if rest < 10 else f"twenty {_two(rest)}"
+    return f"{_two(century)} hundred" if rest == 0 else f"{_two(century)} oh-{_ONES[rest]}" if rest < 10 else f"{_two(century)} {_two(rest)}"
+
+
+def _page(number: int) -> str:
+    if number < 100:
+        return _two(number)
+    if number < 1000:
+        head, rest = divmod(number, 100)
+        return f"{_ONES[head]} hundred" if rest == 0 else f"{_ONES[head]}-oh-{_ONES[rest]}" if rest < 10 else f"{_ONES[head]} {_two(rest)}"
+    return _full_year(number)
+
+
+def _money(match: re.Match) -> str:
+    """Rs. 500,000 as "five lakh rupees"; an amount that does not come to round words is left as printed."""
+    number, words = int(match.group(1).replace(",", "")), []
+    for size, name in ((10_000_000, "crore"), (100_000, "lakh"), (1_000, "thousand"), (100, "hundred")):
+        count, number = divmod(number, size)
+        if count >= 100:
+            return match.group(0)
+        if count:
+            words.append(f"{_two(count)} {name}")
+    if number:
+        words.append(_two(number))
+    return " ".join(words or ["no"]) + " rupees"
+
+
+def speakable(text: str, respell: bool = True) -> str:
+    """The line as it is said. `respell`: also write a few names as Kokoro needs them to be written (SAY_AS)."""
+    if respell:
+        for pattern, spoken in SAY_AS.items():
+            text = re.sub(pattern, spoken, text, flags=re.I)
+    spelled = lambda letters: " ".join(letters.replace(".", "").replace(" ", "").upper())
+    text = _REPORTED.sub(lambda m: f"{spelled(m[1])} {_full_year(int(m[2]))}, {_COURTS.get(m[3], m[3])}, {_page(int(m[4]))}", text)
+    text = _SERIES.sub(lambda m: f"{_full_year(int(m[1]))} {spelled(m[2])} {_page(int(m[3]))}", text)
+    text = _MONEY.sub(_money, text)
+    text = _CLAUSE_OF.sub(lambda m: m[1] + (f", sub-section {_two(int(m[2]))}" if m[2].isdigit() else f" {m[2]}") + (f", clause {m[3]}" if m[3] else ""), text)
+    for pattern, plain in _PLAIN:
+        text = pattern.sub(plain, text)
+    if not respell:   # a citation in brackets is read out in its place, between commas
+        text = re.sub(r"\s*\(([^()]{12,})\)(?=([.,;:]?))", lambda m: f", {m[1]}" + ("" if m[2] else ","), text)
     for pattern, word in _SECTION_WORD:
         text = pattern.sub(word, text)
     text = _SECTION_RUN.sub(lambda run: _NUMBER.sub(_section_number, run.group(0)), text)
@@ -114,6 +171,12 @@ def is_urdu(text: str, language: str = "") -> bool:
 
 def casting_for(character_id: str, urdu: bool) -> Casting:
     return CAST.get(character_id, DEFAULT_CAST)["ur" if urdu else "en"]
+
+
+def blend(speaker: str) -> list[tuple[str, float]]:
+    """The Kokoro voices a casting names, each with its share: "a" is one voice, "a:.6+b:.4" two mixed (D-429)."""
+    parts = [part.partition(":") for part in speaker.split("+")]
+    return [(name, float(share or 1)) for name, _, share in parts]
 
 
 def shift_pitch(samples: np.ndarray, semitones: float) -> np.ndarray:

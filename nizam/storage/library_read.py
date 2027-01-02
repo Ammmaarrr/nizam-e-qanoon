@@ -21,10 +21,13 @@ from contextlib import contextmanager
 from datetime import date
 from uuid import UUID
 
-from psycopg.rows import dict_row
+from psycopg.rows import dict_row, tuple_row
 from psycopg_pool import ConnectionPool
 
-from nizam.storage.db import dsn
+from nizam.storage import law_names, unit_search
+from nizam.storage.db import dsn, pool_limits
+from nizam.storage.lexical import Filters
+from nizam.storage.standing import standing_at
 
 # The instrument-level as_of gate (0064). A plain instrument has no row in
 # v_instrument_historical and passes at every date.
@@ -36,10 +39,22 @@ _INSTRUMENT_COLUMNS = """
     i.status::text, i.source_url, i.document_id, i.source_sha256 AS source_hash,
     h.instrument_id IS NOT NULL AS historical,
     h.valid_from::text AS valid_from, h.valid_to::text AS valid_to,
-    (SELECT m.currency FROM mv_instrument_serving m WHERE m.instrument_id = i.id) AS currency,
-    (SELECT m.currency_reason FROM mv_instrument_serving m WHERE m.instrument_id = i.id) AS currency_reason,
+    (SELECT jsonb_build_object('currency', m.currency, 'reason', m.currency_reason, 'year', m.instrument_year,
+                               'enacted_on', m.enacted_on, 'commenced_on', m.commenced_on,
+                               'not_current_from', m.not_current_from, 'repealed_on', m.law_repealed_on)
+       FROM mv_instrument_serving m WHERE m.instrument_id = i.id) AS serving,
     (SELECT c.cited_by_laws FROM law_citation_count c
       WHERE c.document_id = i.document_id AND c.expression_ordinal = i.expression_ordinal) AS cited_by_laws"""
+
+
+
+def _stand(row: dict | None, as_of: date) -> dict | None:
+    """the row's `serving` record read at `as_of` as `currency` and `currency_reason` (D-427)"""
+    if row is not None:
+        s = row.pop('serving', None)
+        row['currency'], row['currency_reason'] = standing_at(as_of, **s) if s else (None, None)
+    return row
+
 
 # How much the rest of the corpus relies on a law (migration 0107, D-075): laws citing it by title, plus three for
 # each law linked to it by a recorded amends / repeals / empowers edge. The editorial shelf (collections.POPULAR) is
@@ -50,8 +65,7 @@ RELIANCE = """(coalesce(c.cited_by_laws, 0) + 3 * coalesce(c.edges_in, 0)
 
 class LibraryRead:
     def __init__(self):
-        self.pool = ConnectionPool(dsn(), min_size=0, max_size=3, max_waiting=12,
-                                   timeout=3, open=False,
+        self.pool = ConnectionPool(dsn(), **pool_limits(), open=False,
                                    kwargs={"row_factory": dict_row})
 
     def open(self):
@@ -69,10 +83,14 @@ class LibraryRead:
 
     @staticmethod
     def _instruments(conn, *, q: str, jurisdiction: str, kind: str,
-                     after: list | None, limit: int, as_of: date, shelf: list[int] | None = None):
-        """Ordered by (title rank, the laws the corpus relies on most first, title, id) and continued by keyset on
+                     after: list | None, limit: int, as_of: date, shelf: list[int] | None = None,
+                     named: list[str] | None = None):
+        """`named`: the law the reader typed by its short name (D-455), ranked first whatever its title prints.
+        Ordered by (title rank, the laws the corpus relies on most first, title, id) and continued by keyset on
         that quadruple. `after` is the last row's [rank, reliance, sort title, id] (D-075)."""
-        esc = q.lower().replace('!', '!!').replace('%', '!%').replace('_', '!_')
+        # A name is matched by its words: 'qanun e shahadat' is 'Qanun-e-Shahadat', and 'tenancy punjab' the 'Punjab
+        # Tenancy Act' -- after the titles that hold the words as typed (rank 3, its amendments 4; D-455)
+        typed = law_names.words(q)
         # Filter and order the serving snapshot (0094/0105: released, served laws only, rendered titles), then
         # fetch instrument details for this page alone. Rank: 0 = the title starts with the query, 1 = it contains
         # it, 2 = an amending law ('... (Amendment) ...') -- so 'penal code' finds the Code before its amendments.
@@ -86,14 +104,20 @@ class LibraryRead:
                        -- title stripped to '' sorted first)
                        regexp_replace(lower(m.instrument_title), '^[0-9[:space:][:punct:]]*(the\\s+)?', '')
                        AS sort_title,
-                       lower(m.instrument_title) ~ '\\mamend' AS amending
+                       lower(m.instrument_title) ~ '\\mamend' AS amending, f.folded
                   FROM mv_instrument_serving m
-                 WHERE (%(q)s = '' OR lower(m.instrument_title) LIKE %(contains)s ESCAPE '!')
+                 CROSS JOIN LATERAL (SELECT regexp_replace(lower(m.instrument_title), '[[:space:][:punct:]]+(the[[:space:]]+)*',
+                                                           ' ', 'g') AS folded) f
+                 WHERE (%(q)s = '' OR m.instrument_id = ANY(%(named)s::uuid[])
+                        OR (cardinality(%(each)s::text[]) > 0 AND ' ' || f.folded LIKE ALL (%(each)s::text[])))
                    AND (%(jurisdiction)s = '' OR m.jurisdiction = %(jurisdiction)s)
                    AND (%(kind)s = '' OR m.instrument_kind = %(kind)s)),
             ranked AS (
                 SELECT t.id, t.sort_title,
-                       CASE WHEN amending THEN 2 WHEN sort_title LIKE %(prefix)s ESCAPE '!' THEN 0 ELSE 1 END
+                       CASE WHEN t.id = ANY(%(named)s::uuid[]) THEN -1
+                            WHEN folded NOT LIKE %(phrase)s THEN CASE WHEN amending THEN 4 ELSE 3 END
+                            WHEN amending THEN 2
+                            WHEN regexp_replace(folded, '^[0-9 ]*(the )?', '') LIKE %(prefix)s THEN 0 ELSE 1 END
                        AS sort_rank,
                        {RELIANCE} AS reliance
                   FROM t JOIN instrument ii ON ii.id = t.id
@@ -110,7 +134,8 @@ class LibraryRead:
               LEFT JOIN v_instrument_historical h ON h.instrument_id = i.id
              WHERE {HISTORICAL_GATE}
              ORDER BY p.sort_rank, p.reliance DESC, p.sort_title, p.id
-        """, dict(q=q, contains='%' + esc + '%', prefix=esc + '%', shelf=list(shelf or []),
+        """, dict(q=q, each=[] if named and min(map(len, typed)) < 3 else ['% ' + w + '%' for w in typed], phrase='%' + ' '.join(typed) + '%', prefix=' '.join(typed) + '%',
+                  named=list(named or []), shelf=list(shelf or []),
                   jurisdiction=jurisdiction, kind=kind, limit=limit, as_of=as_of,
                   after_rank=after[0] if after else None, after_reliance=after[1] if after else None,
                   after_title=after[2] if after else None, after_id=after[3] if after else None)).fetchall()
@@ -173,8 +198,37 @@ class LibraryRead:
     def instruments(self, *, q: str, jurisdiction: str, kind: str,
                     after: list | None, limit: int, as_of: date, shelf: list[int] | None = None):
         with self.transaction() as conn:
-            return self._instruments(conn, q=q, jurisdiction=jurisdiction, kind=kind,
-                                     after=after, limit=limit, as_of=as_of, shelf=shelf)
+            named = law_names.laws_named(self._names(conn, as_of), q) if q else []
+            return [_stand(r, as_of) for r in
+                    self._instruments(conn, q=q, jurisdiction=jurisdiction, kind=kind,
+                                      after=after, limit=limit, as_of=as_of, shelf=shelf, named=named)]
+
+    @staticmethod
+    def _names(conn, as_of: date) -> unit_search.Session:
+        # as unit_search.session: a date for every operative read (INV-5), custom plans wherever pg_search is read (D-097)
+        conn.execute("SELECT set_config('nzq.as_of', %s, true), set_config('nzq.territory', '', true), "
+                     "set_config('plan_cache_mode', 'force_custom_plan', true)", (as_of.isoformat(),))
+        return unit_search.Session(conn.cursor(row_factory=tuple_row), Filters(as_of=as_of))
+
+    def unit_typed(self, *, q: str, jurisdiction: str, as_of: date) -> dict | None:
+        """The section, Article, or Order and Rule the typed words name (D-455), as a subject hit; None when they name none
+        that is served at this date, or its law is of another place than the one chosen."""
+        with self.transaction() as conn:
+            session = self._names(conn, as_of)
+            got = law_names.unit_named(session, q)
+            if not got or not session.operative_units([got[0]]).get(got[0].unit_id):
+                return None
+            inst = self._instrument(conn, got[0].instrument_id, as_of)
+            if not inst or jurisdiction and inst['jurisdiction'] != jurisdiction:
+                return None
+            # a Rule is known by its Order, so its label carries it: 'ORDER VII, 11'; both are printed labels (INV-1)
+            u = conn.execute("""
+                SELECT p.id, CASE WHEN o.id IS NULL THEN p.kind::text ELSE 'rule' END AS kind,
+                       CASE WHEN o.id IS NULL THEN p.label ELSE o.label || ', ' || p.label END AS label,
+                       coalesce(p.heading, p.marginal_note) AS heading
+                  FROM provision p LEFT JOIN provision o ON o.id = p.parent_id AND o.kind = 'order'
+                 WHERE p.id = %s""", (got[0].unit_id,)).fetchone()
+            return dict(instrument=inst, matches=1, units=[u])
 
     @staticmethod
     def _instrument(conn, instrument_id: UUID, as_of: date, *, resolve_current: bool = False):
@@ -185,12 +239,12 @@ class LibraryRead:
                         WHERE c.source_observation_id = h.current_source_observation_id
                           AND c.expression_ordinal = h.current_expression_ordinal)"""
                    if resolve_current else "NULL::uuid")
-        return conn.execute(f"""
+        return _stand(conn.execute(f"""
             SELECT {_INSTRUMENT_COLUMNS}, {current} AS current_instrument_id
               FROM v_release_instrument i
               LEFT JOIN v_instrument_historical h ON h.instrument_id = i.id
              WHERE i.id = %(id)s AND {HISTORICAL_GATE}
-        """, dict(id=instrument_id, as_of=as_of)).fetchone()
+        """, dict(id=instrument_id, as_of=as_of)).fetchone(), as_of)
 
     @staticmethod
     def _historical_window(conn, instrument_id: UUID):
@@ -253,7 +307,7 @@ class LibraryRead:
             conn.execute("SELECT set_config('nzq.as_of', %s, true), set_config('nzq.territory', '', true)",
                          (as_of.isoformat(),))
             served = {r['path']: ' '.join((r['text'] or '').split()) for r in conn.execute("""
-                SELECT path::text AS path, CASE WHEN text_language IN ('ur', 'sd') THEN text_ur ELSE text_en END AS text
+                SELECT path::text AS path, replace(CASE WHEN text_language IN ('ur', 'sd') THEN text_ur ELSE text_en END, chr(173), '-') AS text
                   FROM operative_provision WHERE instrument_id = %s AND path = ANY(%s::ltree[])
             """, (instrument_id, need)).fetchall()}
         for r in rows:
@@ -286,7 +340,7 @@ class LibraryRead:
         # The segmenter writes every expression's text to text_en; an Urdu or Sindhi expression (instrument
         # text_language, measured, migration 0070) is served as text_ur and never as English.
         version = None if not with_version else conn.execute("""
-            SELECT CASE WHEN i.text_language IN ('ur', 'sd') THEN NULL ELSE v.text_en END AS text_en,
+            SELECT CASE WHEN i.text_language IN ('ur', 'sd') THEN NULL ELSE replace(v.text_en, chr(173), '-') END AS text_en,
                    CASE WHEN i.text_language IN ('ur', 'sd') THEN coalesce(v.text_ur, v.text_en)
                         ELSE v.text_ur END AS text_ur,
                    i.text_language,
@@ -333,6 +387,17 @@ class LibraryRead:
               FROM mv_instrument_serving WHERE instrument_id = %s
         """, (instrument_id,)).fetchone()
 
+    @staticmethod
+    def _law_at(law: dict | None, instrument: dict, as_of: date) -> dict | None:
+        """the serving record with its standing at `as_of` (D-427); the reason codes above read the record itself"""
+        if law is None:
+            return None
+        currency, reason = standing_at(as_of, currency=law['currency'], reason=law['currency_reason'],
+                                       year=instrument.get('year'), enacted_on=law['enacted_on'],
+                                       commenced_on=law['commenced_on'], not_current_from=law['not_current_from'],
+                                       repealed_on=law['repealed_on'])
+        return dict(law, currency=currency, currency_reason=reason)
+
     def _unit_text(self, conn, provision_id: UUID, *, as_of: date, territory: str | None):
         # the head carries identity, ancestors and the instrument; its words come from the served nodes below
         head = self._provision(conn, provision_id, as_of=as_of, with_version=False)
@@ -343,8 +408,8 @@ class LibraryRead:
                      (as_of.isoformat(), territory or ''))
         rows = conn.execute("""
             SELECT provision_id AS id, parent_id, provision_kind AS kind, label, heading, marginal_note,
-                   nlevel(path) - nlevel(%(root)s::ltree) AS depth, first_page,
-                   text_en, text_ur, text_language, operation, survives_repeal
+                   nlevel(path) - nlevel(%(root)s::ltree) AS depth, first_page,     -- chr(173): a printed hyphen (D-455)
+                   replace(text_en, chr(173), '-') AS text_en, text_ur, text_language, operation, survives_repeal
               FROM operative_provision
              WHERE instrument_id = %(instrument)s AND path <@ %(root)s::ltree
              ORDER BY ordinal, path
@@ -356,6 +421,7 @@ class LibraryRead:
         # served when anything under it is; only an empty subtree needs a reason
         if not rows:
             not_served, not_served_from = self._why_not_served(conn, head, root['path'], law, as_of, territory)
+        law = self._law_at(law, head.get('instrument') or {}, as_of)
         return dict(item=head, law=law, nodes=rows[:self.UNIT_NODE_LIMIT],
                     truncated=len(rows) > self.UNIT_NODE_LIMIT,
                     not_served=not_served, not_served_from=not_served_from)
@@ -436,7 +502,8 @@ class LibraryRead:
                      (as_of.isoformat(), territory or ''))
         rows = conn.execute("""
             SELECT provision_id AS id, path::text AS path, provision_kind AS kind, label, heading, marginal_note,
-                   ordinal, first_page, CASE WHEN text_language IN ('ur', 'sd') THEN text_ur ELSE text_en END AS text,
+                   ordinal, first_page,
+                   replace(CASE WHEN text_language IN ('ur', 'sd') THEN text_ur ELSE text_en END, chr(173), '-') AS text,
                    survives_repeal
               FROM operative_provision WHERE instrument_id = %s ORDER BY ordinal, path
         """, (instrument_id,)).fetchall()
@@ -447,7 +514,7 @@ class LibraryRead:
               FROM provision WHERE instrument_id = %s AND is_active
         """, (instrument_id,)).fetchall()}
         served = {r['path']: r for r in rows}
-        law = self._law_status(conn, instrument_id)
+        law = self._law_at(self._law_status(conn, instrument_id), inst, as_of)
         # pass 1: the outermost section-level units that have anything served under them -- and, inside a schedule
         # that numbers Articles (the Limitation Act's First Schedule, D-185), each Article too: they are what a
         # citation names ('Article 181 of the Limitation Act')
@@ -518,12 +585,12 @@ class LibraryRead:
     def instruments_by_document(self, document_ids: list[int], *, as_of: date):
         """Released instruments of the given documents readable at `as_of` (for editorial collections)."""
         with self.transaction() as conn:
-            return conn.execute(f"""
+            return [_stand(r, as_of) for r in conn.execute(f"""
                 SELECT {_INSTRUMENT_COLUMNS}, NULL::uuid AS current_instrument_id
                   FROM v_release_instrument i
                   LEFT JOIN v_instrument_historical h ON h.instrument_id = i.id
                  WHERE i.document_id = ANY(%(docs)s) AND {HISTORICAL_GATE}
-            """, dict(docs=list(document_ids), as_of=as_of)).fetchall()
+            """, dict(docs=list(document_ids), as_of=as_of)).fetchall()]
 
     def constitution_family(self, *, documents: list[int], title_pattern: str, constitution_document: int,
                             as_of: date):
@@ -547,7 +614,7 @@ class LibraryRead:
                  GROUP BY 1
             """, (targets, [r['id'] for r in rows])).fetchall()} if targets else {}
         for r in rows:
-            r['amends_units'] = counts.get(r['id'], 0)
+            _stand(r, as_of)['amends_units'] = counts.get(r['id'], 0)
         return rows
 
     def neighbours(self, provision_id: UUID, *, as_of: date, territory: str | None = None):

@@ -84,8 +84,13 @@ namespace NizamEQanoon.Unity
             StartCoroutine(Play());
         }
 
+        // Once the prologue is over, Space, Enter or a click hurries whoever is speaking, one line at a time (D-429).
+        private bool hurry, speaking;
+        public void HurryLine() { if (speaking) hurry = true; }
+
         private void Update()
         {
+            if (speaking && Application.isFocused && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || CourtroomTouch.PressedCourt)) { hurry = true; return; }
             if (started && Application.isFocused && Diagnostics != "Opening completed." && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Escape))) skipRequested = true;
         }
 
@@ -229,12 +234,12 @@ namespace NizamEQanoon.Unity
         {
             if (first) preparingShown = false;
             var shownAt = Time.realtimeSinceStartup;
-            dispatcher.Dispatch(line);
+            dispatcher.Dispatch(line); hurry = false; speaking = true;
             if (cameraController != null) cameraController.SnapFocus(line.camera); // cut to the speaker like the hearing does; a glide here sweeps through the bench
             var spoke = false; var settle = first ? 1.8f : .6f;
-            while (Time.realtimeSinceStartup - shownAt < settle) { spoke |= voice != null && voice.IsNpcSpeaking; yield return null; }
+            while (!hurry && Time.realtimeSinceStartup - shownAt < settle) { spoke |= voice != null && voice.IsNpcSpeaking; yield return null; }
             var waitStarted = Time.realtimeSinceStartup; var deadline = waitStarted + 40f;
-            while (voice != null && voice.IsNpcSpeaking && Time.realtimeSinceStartup < deadline)
+            while (!hurry && voice != null && voice.IsNpcSpeaking && Time.realtimeSinceStartup < deadline)
             {
                 spoke = true;
                 if (first && !preparingShown && voice.CurrentLine == null && Time.realtimeSinceStartup - waitStarted > 1.5f) // still being synthesised
@@ -244,9 +249,11 @@ namespace NizamEQanoon.Unity
                 }
                 yield return null;
             }
-            if (voice != null && voice.IsNpcSpeaking) Debug.LogWarning("Opening voice did not complete in time; continuing the hearing so player controls are not blocked.");
-            else if (!spoke) // never spoken (voice off, muted or failed): hold it for its reading time; the player can skip
-                while (RemainingHold(line.text, Time.realtimeSinceStartup - shownAt, skipRequested) > 0f) yield return null;
+            if (!hurry && !spoke && !(voice != null && voice.IsNpcSpeaking)) // never spoken (voice off, muted or failed): hold it for its reading time; the player can hurry it
+                while (!hurry && RemainingHold(line.text, Time.realtimeSinceStartup - shownAt, skipRequested) > 0f) yield return null;
+            speaking = false;
+            if (hurry) { voice?.ClearQueue(); hurry = false; }
+            else if (voice != null && voice.IsNpcSpeaking) Debug.LogWarning("Opening voice did not complete in time; continuing the hearing so player controls are not blocked.");
             if (first && preparingShown) presentation.SetOpeningOverlay(0f, string.Empty);
         }
 

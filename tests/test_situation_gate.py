@@ -145,3 +145,22 @@ def test_the_judge_calls_go_together_and_the_labels_keep_the_items_order():
     assert p.most == 5
     with pytest.raises(S.JudgeUnavailable):
         S.ProviderJudge(P(down="j2"), "m")("q", items, {})
+
+
+def test_a_ruling_about_a_shop_does_not_join_an_answer_about_a_house(monkeypatch):
+    """D-445: the judge called a shop's eviction the same situation as a rented house's, and the answer said the
+    landlord's son's need is no ground, where for a home it is one"""
+    from dataclasses import replace
+    openings = {"shop": ["The landlord sought eviction from shop No.1."], "home": ["The landlord sought eviction from a house."],
+                "plain": ["The landlord sought eviction from the rented premises."]}
+    monkeypatch.setattr(S, "judge_facts", lambda conn, ids: {i: openings[i] for i in ids})
+    ctx = _ctx(*(_item(j, {"u8": "same_text"}) for j in openings))
+    judge = _judge(dict.fromkeys(openings, "same_situation"))
+    ask = lambda q: S.situation_gate(replace(ctx, question=q), judge, "qwen4-35b-a3b-q4km", repo=_Repo(), cal=CAL)  # noqa: E731
+    out = ask("My landlord wants my rented house for his son. What must he show?")
+    assert [i.judgment_id for i in out.items] == ["home", "plain"]
+    assert out.trace["situation"]["other_premises"] == ["shop"]
+    out = ask("My landlord wants my rented shop for his son. What must he show?")
+    assert [i.judgment_id for i in out.items] == ["shop", "plain"]
+    out = ask("My landlord wants to evict me for his son. What must he show?")          # no kind named: all stay
+    assert len(out.items) == 3 and "other_premises" not in out.trace["situation"]

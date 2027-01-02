@@ -63,6 +63,12 @@ RESEND_PAUSE_S = 3.0
 HANDSHAKE_PAUSE_S = 0.5      # D-423: a connection that never opened; nothing was sent, so nothing can be running
 
 
+# D-427: "are you there?" is asked again at the next question, so it is not kept trying: with the session gone, a
+# reader waited the whole 90 s window to be told so
+HEALTH_PATHS = ("/health", "/ready")
+HEALTH_RESEND_S = 2.0
+
+
 def send(edge, timeout: float, resend_s: float, method: str, path: str, body, headers, started: float,
          sleep=time.sleep):
     """one request through the edge, sent again if the connection fails or is cut before the whole reply arrived.
@@ -129,7 +135,8 @@ def handler_for(edge: Edge, timeout: float, resend_s: float = RESEND_S):
             body = self.rfile.read(int(self.headers.get("Content-Length") or 0)) if self.command in ("POST", "PUT", "PATCH") else None
             headers = {k: v for k, v in self.headers.items() if k.lower() not in HOP}
             try:
-                conn, resp, data = send(edge, timeout, resend_s, self.command, self.path, body, headers, started)
+                window = min(resend_s, HEALTH_RESEND_S) if self.path in HEALTH_PATHS else resend_s
+                conn, resp, data = send(edge, timeout, window, self.command, self.path, body, headers, started)
             except OSError as exc:
                 msg = f'{{"detail": "relay: {type(exc).__name__}: {exc}"}}'.encode()
                 self.send_response(502)

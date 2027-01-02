@@ -10,6 +10,11 @@ The player must be started with  -nq-automation <folder> . Nothing here moves th
     python unity/Tools/nq_play.py <folder> camera <Target> [n]     cut to a camera target (Judge, Witness, ...) and its n-th view
     python unity/Tools/nq_play.py <folder> frame "px,py,pz;lx,ly,lz" [label]  try a camera position and the point it looks at
     python unity/Tools/nq_play.py <folder> skip | directing        skip the line playing; ask whether a reply is still being played
+    python unity/Tools/nq_play.py <folder> view Director|ThirdPerson|FirstPerson  the way the player sees the court
+    python unity/Tools/nq_play.py <folder> state                   the hearing as the client holds it, as JSON
+    python unity/Tools/nq_play.py <folder> scene [part of a name]  the room's renderers: place, size, materials
+    python unity/Tools/nq_play.py <folder> tune "Exposure=.7;..."  change the scene's look in the running player (no text: list it)
+    python unity/Tools/nq_play.py <folder> perf [seconds]          frame time with the frame cap off
     python unity/Tools/nq_play.py <folder> hud on|off               show or hide the interface (to judge a framing)
 """
 import json
@@ -76,9 +81,13 @@ def main(argv):
         print(send(folder, "camera", text=rest[0], name=rest[1] if len(rest) > 1 else "0"))
     elif command == "frame":
         print(send(folder, "frame", text=rest[0], name=rest[1] if len(rest) > 1 else ""))
+    elif command == "view":
+        print(send(folder, "view", text=rest[0]))
+    elif command in ("scene", "tune", "perf"):
+        print(send(folder, command, text=rest[0] if rest else "", timeout=60))
     elif command == "hud":
         print(send(folder, "hud", text=rest[0]))
-    elif command in ("skip", "directing", "navprobe"):
+    elif command in ("skip", "directing", "navprobe", "state"):
         print(send(folder, command))
     elif command == "capture":
         print(send(folder, "capture", name=rest[0]))

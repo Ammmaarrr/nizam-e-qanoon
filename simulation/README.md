@@ -6,6 +6,11 @@ Educational research prototype for the fictional appeal **Ahmed Khan v. The Stat
 
 This software is not legal advice and is not a validated institutional examination tool. Case facts are fictional. Legal propositions available to the model are limited to the curated packet in `legal/cases/ahmed_appeal/`; formal Pakistani legal review is still pending.
 
+> **Start here (28 Dec 2026).** What is played today is the live trial in the Unity client: `LIVE-TRIAL.md` (the parts, the
+> lengths, the law on screen, hints), `../unity/README.md` (building and controls), `../docs/COURT-VOICES.md` and
+> `service/VOICE_LOCAL.md` (how the court speaks and listens). The court is bilingual by default, with full Urdu or English
+> by choice (D-435). The sections below describe the original appellate prototype and its research runs.
+
 > **In this repository (8 Dec 2026):** the paths below (`D:\fyp\…`) are the original developer's. Here the service is
 > started by `tools/kaggle/nq_connect.sh` (from the repository root, in WSL), which points it at the shared Qwen4 session
 > through a local relay and serves it on `0.0.0.0:8100`; the app reaches it from the Simulation tab (D-333, D-336). The

@@ -53,6 +53,12 @@ PASSAGE_CHARS = 1600
 PASSAGE_NODES = 40
 
 
+def _holds(line: str, late: list[tuple[str, ...]]) -> bool:
+    """whether a line holds a lay term's statute words: all of them, or three where the term has more"""
+    words = set(re.findall(r"[a-z]+", line.lower()))
+    return any(len(words & set(t)) >= min(3, len(t)) for t in late)
+
+
 @dataclass(frozen=True)
 class Hit:
     provision_id: str
@@ -337,13 +343,20 @@ class Session:
         q = fold(text)
         if not q.strip():
             return [], []
+        # D-445: a "pre-" name is asked the other way round too: "bail before arrest" is pre-arrest bail. Live, that
+        # wording never had s.498 in its slate, and the answer gave a right to it from s.497
+        def said(phrase: str) -> bool:
+            if fold(phrase) in q:
+                return True
+            m = re.fullmatch(r"pre-(\w+) (\w+)", phrase)
+            return bool(m) and re.search(rf" {m.group(2)}s? before (?:\w+ ){{0,3}}{m.group(1)}", q) is not None
         self.cur.execute("""
             SELECT n.provision_id::text, n.phrase FROM provision_court_name n
               JOIN provision p ON p.id = n.provision_id
               JOIN mv_instrument_serving m ON m.instrument_id = p.instrument_id
              WHERE (%(j)s::text[] IS NULL OR m.jurisdiction::text = ANY(%(j)s::text[]))
              ORDER BY n.judgments DESC, n.phrase, n.provision_id""", dict(j=self.juris))
-        hits = [(pid, ph) for pid, ph in self.cur.fetchall() if fold(ph) in q]
+        hits = [(pid, ph) for pid, ph in self.cur.fetchall() if said(ph)]
         if not hits:
             return [], []
         units = self.units_of([pid for pid, _ in hits])
@@ -480,7 +493,8 @@ class Session:
         return dict(self.cur.fetchall())
 
     def unit_passages(self, cands: list[tuple[str, str]], max_chars: int = PASSAGE_CHARS,
-                      max_nodes: int = PASSAGE_NODES, names: dict[str, str] | None = None) -> dict[str, str]:
+                      max_nodes: int = PASSAGE_NODES, names: dict[str, str] | None = None,
+                      late: list[tuple[str, ...]] | None = None, shown: dict[str, str] | None = None) -> dict[str, str]:
         """{unit id: what the reranker reads for it} for [(unit id, version id)] -- the gated candidates (docs/04
         §5.1: the question with the unit's heading, hierarchical prefix and words). The passage is the context prefix
         the unit's first operative version was embedded with (chunk.context_prefix: title | division | unit and
@@ -490,7 +504,10 @@ class Session:
         unserved yields its prefix alone (the gate already required one operative node, so this is rare).
         `names` (court_names(), D-420) adds the courts' names for a unit to its prefix line, '(called in the courts:
         pre-arrest bail)', so the reranker can meet a question asked in the courts' words; the law's words follow
-        unchanged."""
+        unchanged.
+        `late` (aliases.lay_lines, D-455) holds the statute's words for a lay term of the question: a line past the cut that
+        holds them, with the line it hangs from, takes the end of the passage
+        (measured against opening it: 13th against 16th for s.22-A); `shown` is filled with each one, for the record."""
         if not cands:
             return {}
         uids = [c[0] for c in cands]
@@ -503,7 +520,7 @@ class Session:
                          (uids, [c[1] for c in cands]))
         prefix = {uid: (pfx or title) for uid, pfx, title in self.cur.fetchall()}
         self.cur.execute("""
-            SELECT u.uid::text, n.label, n.heading, n.body
+            SELECT u.uid::text, n.label, n.heading, n.body, n.path::text
               FROM unnest(%s::uuid[]) WITH ORDINALITY AS u(uid, i)
               JOIN provision p ON p.id = u.uid
               CROSS JOIN LATERAL (
@@ -515,11 +532,21 @@ class Session:
              ORDER BY u.i, n.ordinal, n.path""", (uids, self.juris, self.juris, int(max_nodes)))
         body: dict[str, list[str]] = {uid: [] for uid in uids}
         size = dict.fromkeys(uids, 0)
-        for uid, label, heading, text in self.cur.fetchall():
-            if size[uid] >= max_chars:
+        lines: dict[str, dict[str, str]] = {uid: {} for uid in uids}          # with `late`: every line, by its path
+        tail: dict[str, str] = {}
+        for uid, label, heading, text, path in self.cur.fetchall():
+            if size[uid] >= max_chars and not late:
                 continue
             line = " ".join(" ".join(x.split()) for x in (label or "", heading or "", text or "") if x and x.strip())
             if not line:
+                continue
+            if late:
+                lines[uid][path] = line
+                if size[uid] + len(line) > max_chars and uid not in tail and _holds(line, late):
+                    piece = next((x for x in re.split(r"(?<=[.;])\s+", line) if _holds(x, late)), line)
+                    stem = lines[uid].get(path.rpartition(".")[0], "")
+                    tail[uid] = (f"{stem} {piece}" if stem and stem not in body[uid] and len(stem) < 300 else piece)[:400]
+            if size[uid] >= max_chars:
                 continue
             body[uid].append(line)
             size[uid] += len(line) + 1
@@ -529,6 +556,11 @@ class Session:
             if len(words) > max_chars:
                 cut = words.rfind(" ", 0, max_chars)
                 words = words[: cut if cut > max_chars // 2 else max_chars]
+            if uid in tail and tail[uid] not in words:
+                room = max_chars - len(tail[uid]) - 5
+                words = f"{words[:words.rfind(' ', 0, room)]} ... {tail[uid]}"
+                if shown is not None:
+                    shown[uid] = tail[uid]
             head = prefix.get(uid) or ""
             if names and names.get(uid):
                 head = f"{head} (called in the courts: {names[uid]})"
@@ -549,7 +581,7 @@ class Session:
               FROM unnest(%s::uuid[]) WITH ORDINALITY AS u(uid, i)
               JOIN provision p ON p.id = u.uid
               CROSS JOIN LATERAL (
-                SELECT o.label, o.heading, coalesce(nullif(o.text_en, ''), o.text_ur, '') AS body, o.ordinal, o.path
+                SELECT o.label, o.heading, replace(coalesce(nullif(o.text_en, ''), o.text_ur, ''), chr(173), '-') AS body, o.ordinal, o.path
                   FROM operative_provision o
                  WHERE o.instrument_id = p.instrument_id AND o.path <@ p.path
                    AND (%s::text[] IS NULL OR o.jurisdiction = ANY(%s::text[]))

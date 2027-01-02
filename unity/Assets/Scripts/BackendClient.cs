@@ -19,9 +19,36 @@ namespace NizamEQanoon.Unity
 
     public interface ITrialBackend
     {
-        IEnumerator CreateTrial(string difficulty, Action<TrialState> success, Action<string> failure);
+        IEnumerator CreateTrial(TrialSetup setup, Action<TrialState> success, Action<string> failure);
         IEnumerator LoadTrial(string sessionId, Action<TrialState> success, Action<string> failure);
         IEnumerator SubmitTrialAction(string sessionId, TrialAction action, Action<TrialState> success, Action<string> failure);
+        IEnumerator GetHints(string sessionId, bool strategy, Action<HintSheetData> success, Action<string> failure);
+        IEnumerator GetLaw(string reference, Action<LawCardData> success, Action<string> failure);
+    }
+
+    /// <summary>What the player chose on the case menu before the hearing (D-429): whose part, how long, how hard.</summary>
+    [Serializable]
+    public sealed class TrialSetup
+    {
+        public const string RoleKey = "NizamEQanoon.Role", LengthKey = "NizamEQanoon.Length";
+        public static readonly string[] Roles = { "defence", "prosecution", "judge" }, Lengths = { "short", "medium", "long" };
+        public string difficulty = "medium", role = "defence", length = "short";
+        public static string SelectedRole => Known(PlayerPrefs.GetString(RoleKey, Roles[0]), Roles);
+        public static string SelectedLength => Known(PlayerPrefs.GetString(LengthKey, Lengths[0]), Lengths);
+        public static TrialSetup Selected() => new TrialSetup { difficulty = CourtroomPresentation.SelectedDifficulty, role = SelectedRole, length = SelectedLength };
+        private static string Known(string value, string[] all) => Array.IndexOf(all, value) >= 0 ? value : all[0];
+    }
+
+    /// <summary>What the court speaks (D-435): Urdu and English mixed, as Pakistani courts do, unless the player asks for one of them.</summary>
+    public static class CourtLanguage
+    {
+        public const string Key = "NizamEQanoon.CourtLanguage";
+        public static readonly string[] Codes = { "mixed", "ur", "en" }, Names = { "BILINGUAL", "URDU", "ENGLISH" };
+        public static int Index { get => Mathf.Max(0, Array.IndexOf(Codes, PlayerPrefs.GetString(Key, Codes[0]))); set { PlayerPrefs.SetString(Key, Codes[value]); PlayerPrefs.Save(); Changed?.Invoke(); } }
+        public static string Selected => Codes[Index];
+        public static event Action Changed;
+        /// <summary>Every request about a hearing says which language to answer in; the hearing itself does not depend on it.</summary>
+        public static void On(UnityWebRequest request) => request.SetRequestHeader("X-Court-Language", Selected);
     }
 
     public sealed class BackendClient : ICourtroomBackend, ITrialBackend, ICaseDiaryBackend, ICaseLibraryBackend
@@ -99,11 +126,18 @@ namespace NizamEQanoon.Unity
             request.Dispose();
         }
 
-        public IEnumerator CreateTrial(string difficulty, Action<TrialState> success, Action<string> failure)
+        public IEnumerator CreateTrial(TrialSetup setup, Action<TrialState> success, Action<string> failure)
         {
-            var body = string.IsNullOrWhiteSpace(difficulty) ? "{}" : $"{{\"difficulty\":\"{difficulty}\"}}";
-            yield return SendTrial($"{baseUrl}/sessions", UnityWebRequest.kHttpVerbPOST, body, success, failure);
+            yield return SendTrial($"{baseUrl}/sessions", UnityWebRequest.kHttpVerbPOST, JsonUtility.ToJson(setup ?? new TrialSetup()), success, failure);
         }
+
+        /// <summary>What the law allows the player now, from the case's own notes; with strategy, the adviser's plan (D-429).</summary>
+        public IEnumerator GetHints(string sessionId, bool strategy, Action<HintSheetData> success, Action<string> failure) =>
+            SendJson($"{baseUrl}/sessions/{sessionId}/{(strategy ? "strategy" : "hints")}", strategy ? UnityWebRequest.kHttpVerbPOST : UnityWebRequest.kHttpVerbGET, strategy ? "{}" : null, strategy ? 90 : 15, success, failure, null);
+
+        /// <summary>A law counsel named that the case file does not hold, read from the corpus (D-429).</summary>
+        public IEnumerator GetLaw(string reference, Action<LawCardData> success, Action<string> failure) =>
+            SendJson($"{baseUrl}/sessions/law?ref={UnityWebRequest.EscapeURL(reference)}", UnityWebRequest.kHttpVerbGET, null, 15, success, failure, null);
 
         public IEnumerator GetScorecard(RespondRequest body, Action<Scorecard> success, Action<string> failure)
         {
@@ -139,7 +173,7 @@ namespace NizamEQanoon.Unity
         /// <summary>The trial's prologue and opening of court (D-412), before any session exists.</summary>
         public IEnumerator GetTrialStory(Action<TrialStory> success, Action<string> failure)
         {
-            using var request = UnityWebRequest.Get($"{baseUrl}/sessions/story");
+            using var request = UnityWebRequest.Get($"{baseUrl}/sessions/story?role={TrialSetup.SelectedRole}"); CourtLanguage.On(request);
             request.timeout = 15;
             yield return request.SendWebRequest();
             if (request.result != UnityWebRequest.Result.Success) { failure(ErrorDetail(request)); yield break; }
@@ -151,6 +185,7 @@ namespace NizamEQanoon.Unity
         {
             using (var request = UnityWebRequest.Get($"{baseUrl}/sessions/{sessionId}"))
             {
+                CourtLanguage.On(request);
                 request.timeout = 90;
                 yield return request.SendWebRequest();
                 if (request.result != UnityWebRequest.Result.Success) { failure(ErrorDetail(request)); yield break; }
@@ -168,7 +203,7 @@ namespace NizamEQanoon.Unity
         {
             using (var request = new UnityWebRequest(url, method))
             {
-                request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(body)); request.downloadHandler = new DownloadHandlerBuffer(); request.SetRequestHeader("Content-Type", "application/json");
+                request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(body)); request.downloadHandler = new DownloadHandlerBuffer(); request.SetRequestHeader("Content-Type", "application/json"); CourtLanguage.On(request);
                 request.timeout = 90;
                 yield return request.SendWebRequest();
                 if (request.result != UnityWebRequest.Result.Success) { failure(ErrorDetail(request)); yield break; }
@@ -231,7 +266,7 @@ namespace NizamEQanoon.Unity
             {
                 if (body != null) { request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(body)); request.SetRequestHeader("Content-Type", "application/json"); }
                 request.downloadHandler = new DownloadHandlerBuffer();
-                request.timeout = timeout;
+                request.timeout = timeout; CourtLanguage.On(request);
                 Debug.Log($"Courtroom API {method} {url}");
                 yield return request.SendWebRequest();
                 if (request.responseCode == 404 && notFound != null) { notFound(); yield break; }

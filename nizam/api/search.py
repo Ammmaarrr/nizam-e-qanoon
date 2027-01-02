@@ -15,6 +15,7 @@ statutory results (the statute veto's own route, D-170), so the app sends it to 
 """
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Literal
 
@@ -26,7 +27,7 @@ from nizam.retrieval import gate as G
 from nizam.retrieval.query import parse
 from nizam.storage import unit_search
 from nizam.storage.lexical import Filters
-from nizam.storage.library_read import render_citation
+from nizam.storage.unit_citation import unit_citations
 
 TERRITORY = Literal['', 'punjab', 'sindh', 'kp', 'balochistan', 'ict', 'ajk', 'gb']
 SNIPPET_CHARS = 420
@@ -132,6 +133,9 @@ def public_finding(finding) -> dict:
                 suggestions=list(suggestions))
 
 
+_EMPTIED = re.compile(r"^\W*(?:repealed|omitted|deleted)\W*$", re.I)
+
+
 def copy_key(law: str, year: int | None, label: str | None) -> tuple:
     """the same unit of another copy of a law: the title without its brackets, years, case or "Act"/"Ordinance"
     words (the citation grammar's normaliser), the year, and the label without spaces or hyphens ("489-F" = "489F")"""
@@ -176,11 +180,13 @@ def describe(session, units: list[tuple[str, str]]) -> dict:
     if not units:
         return {}
     session.cur.execute("""
-        SELECT p.id::text, p.kind::text, p.label, p.heading, i.id::text, i.short_title, i.year, i.kind::text,
+        SELECT p.id::text, p.kind::text, p.label, p.heading, i.id::text,
+               coalesce(nullif(i.display_title, ''), i.short_title), i.year, i.kind::text,
                i.jurisdiction::text
           FROM provision p JOIN instrument i ON i.id = p.instrument_id
          WHERE p.id = ANY(%s::uuid[])""", ([u for u, _ in units],))
     meta = {r[0]: r for r in session.cur.fetchall()}
+    cites = unit_citations(session.cur, list(meta))                   # with its section or Order (D-455)
     texts = session.unit_snippets(units, max_chars=SNIPPET_CHARS)     # the reader's words (D-417)
     out = {}
     for uid, _ in units:
@@ -188,7 +194,7 @@ def describe(session, units: list[tuple[str, str]]) -> dict:
         if not m:
             continue
         _, kind, label, heading, inst, title, year, ikind, juris = m
-        out[uid] = dict(citation=render_citation(title, year, kind, label, ikind), heading=heading, law=title,
+        out[uid] = dict(citation=cites.get(uid), heading=heading, law=title,
                         law_kind=ikind, year=year, jurisdiction=juris, instrument_id=inst,
                         label=label,
                         snippet=texts.get(uid, ''))
@@ -226,10 +232,15 @@ def register(app, resolved, ranked_fn=None) -> None:
             return dict(query=body.q, kind='law_discovery', scope=scope, mode=dict(searched=False),
                         refer_to='precedent' if finding.kind == 'source' else None,
                         note=findings[0]['reason'], scope_findings=findings, results=[])
+        from nizam.api.answers import ModelsDown, models_check
+        if ranked_fn is None:
+            try:
+                models_check(("search",))                 # D-427
+            except ModelsDown as exc:
+                raise HTTPException(503, detail=exc.detail()) from exc
         r = (ranked_fn or ranked)(spec, f, max(body.limit, SLATE_K))
         if r.degraded:
             # D-364 (owner, 15 Dec 2026): no lexical-only or unreranked results while a GPU model is down; say so
-            from nizam.api.answers import ModelsDown
             raise HTTPException(503, detail=ModelsDown("search", r.degraded).detail())
         head = r.candidates[:body.limit]
         with unit_search.session(r.filters) as s:
@@ -241,6 +252,8 @@ def register(app, resolved, ranked_fn=None) -> None:
             d = info.get(c.unit_id)
             if not d or not d['citation']:
                 continue                           # no record-rendered citation: the unit is not shown (INV-1)
+            if not c.via_citation and _EMPTIED.match(d['heading'] or ''):
+                continue                           # D-455: "6. Repealed" answers nobody, unless the reader named it
             key = copy_key(d['law'], d['year'], d['label'])
             first_of.setdefault(key, len(results) + 1)
             results.append(dict(rank=len(results) + 1, provision_id=c.unit_id, version_id=c.version_id, via_citation=c.via_citation,
@@ -262,10 +275,21 @@ def register(app, resolved, ranked_fn=None) -> None:
         day = resolved(body.as_of)
         f = filters_for(day, body.territory)
         found = C.find(body.citation)
-        if not found:
-            raise HTTPException(422, 'No citation was recognised in that text.')
         out = []
         with unit_search.session(f) as s:
+            if not found:
+                # 'Order VII Rule 11 CPC': the Code's Rules sit inside its Orders (D-455)
+                from nizam.storage.law_names import unit_named
+                named = unit_named(s, body.citation)
+                if named is None:
+                    raise HTTPException(422, 'No citation was recognised in that text.')
+                u, law = named
+                vid = s.operative_units([u]).get(u.unit_id)
+                d = describe(s, [(u.unit_id, vid)]).get(u.unit_id) if vid else None
+                out.append(dict(raw=body.citation, resolved=bool(d), provision_id=u.unit_id if d else None,
+                                version_id=vid if d else None, citation=d['citation'] if d else None,
+                                heading=d['heading'] if d else None, law=law, unresolved=None if d else 'not_operative',
+                                candidates=[], alternates=[]))
             for cit in found:
                 cit = C.resolve(s, cit)
                 u = cit.resolved_unit

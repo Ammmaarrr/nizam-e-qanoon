@@ -4,6 +4,8 @@
 #   ./nz up            start the database, apply migrations, verify
 #   ./nz status        what is running, and what is in the database
 #   ./nz api           start (stop|status|restart) the library API the apps read, detached
+#   ./nz api log       today's requests by route: how many, how many failed, how long (docs/API-LOGS.md)
+#   ./nz retention     delete saved questions older than 30 days now (the API does it by itself, D-427)
 #   ./nz psql          open a SQL prompt
 #   ./nz psql-clean    open a SQL prompt against the candidate database
 #   ./nz extract       run L1 extraction over the corpus (lane E2)
@@ -108,6 +110,7 @@ cmd_up() {
   _psql -q -v ON_ERROR_STOP=1 -f /etc/postgresql/verify.sql | tail -14
   b "migrations"
   bash "$INFRA/scripts/migrate.sh"
+  bash "$INFRA/scripts/api-role.sh"
   if [ "$(_psql -tAc 'SELECT count(*) FROM source_observation' | tr -d '[:space:]')" = "0" ]; then
     b "loading acquisition observations"
     bash "$INFRA/scripts/load-observations.sh"
@@ -310,19 +313,26 @@ cmd_api() {
     start)
       pid=$(_api_pid); if [ -n "$pid" ]; then echo "  api already running (pid $pid)"; return 0; fi
       [ -x "$ROOT/.venv/bin/python" ] || die "no .venv -- run ./nz bootstrap"
+      # D-338: the laptop's own encoder and reranker are never used unless asked for (NIZAM_CPU_MODELS=on and the
+      # cpu profiles); with no GPU session the replies say the models are down
       # D-421: the courtroom app the Simulation tab installs, from the Unity build unless set (empty: none offered)
       (cd "$ROOT" && set -a && . "$INFRA/.env" && set +a && export PYTHONPATH=. POSTGRES_DB="${NIZAM_CLEAN_DB:-nizam_clean}" \
-        NIZAM_COURTROOM_APK="${NIZAM_COURTROOM_APK-$ROOT/unity/Builds/nomosphere.apk}" \
+        NIZAM_COURTROOM_APK="${NIZAM_COURTROOM_APK-$ROOT/unity/Builds/nomosphere.apk}" NIZAM_DB_APP=nizam-api \
+        NIZAM_CPU_MODELS="${NIZAM_CPU_MODELS:-off}" NIZAM_DENSE_PROFILE="${NIZAM_DENSE_PROFILE:-gpu}" NIZAM_RERANK_PROFILE="${NIZAM_RERANK_PROFILE:-gpu}" \
+        && { [ -z "${NIZAM_API_DB_PASSWORD:-}" ] || export POSTGRES_USER=nizam_api POSTGRES_PASSWORD="$NIZAM_API_DB_PASSWORD"; } \
         && setsid nohup .venv/bin/python -m uvicorn nizam.api.library:create_app --factory --host 0.0.0.0 \
-             --port "$API_PORT" >>"$ROOT/logs/api.log" 2>&1 < /dev/null &) >/dev/null 2>&1   # hold no caller pipe
+             --no-access-log --port "$API_PORT" >>"$ROOT/logs/api.log" 2>&1 < /dev/null &) >/dev/null 2>&1   # hold no caller pipe
       for i in $(seq 1 30); do
         curl -s -o /dev/null --max-time 2 "http://127.0.0.1:$API_PORT/v1/law/collections/popular" && break
         sleep 1
       done
       cmd_api status ;;
-    *) die "usage: ./nz api [start|stop|status|restart]" ;;
+    log) (cd "$ROOT" && PYTHONPATH=. .venv/bin/python -m nizam.api.request_log) ;;
+    *) die "usage: ./nz api [start|stop|status|restart|log]" ;;
   esac
 }
+
+cmd_retention() { need_docker; (cd "$ROOT" && PYTHONPATH=. .venv/bin/python -m nizam.storage.retention); }
 
 cmd_test() {
   need_docker; need_uv
@@ -394,6 +404,7 @@ usage() { awk 'NR>1 { if ($0 !~ /^#/) exit; sub(/^# ?/, ""); print }' "${BASH_SO
 case "${1:-}" in
   up)        shift; cmd_up "$@" ;;
   api)       shift; cmd_api "$@" ;;
+  retention) cmd_retention ;;
   down)      shift; cmd_down "$@" ;;
   status|ps) shift; cmd_status "$@" ;;
   psql|sql)  shift; cmd_psql "$@" ;;

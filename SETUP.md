@@ -373,7 +373,8 @@ Full reference and the reasoning behind each choice: [infra/README.md](infra/REA
 # in WSL, from the repository root, after ./nz up
 bash tools/kaggle/nq_live.sh push                   # the Qwen4 writer (also Nomosphere's model); ~20 min to load
 KG_ACCOUNT=8 bash tools/kaggle/nq_live.sh gpupush   # the 8B encoder + reranker; ~20 min
-bash tools/kaggle/nq_connect.sh                     # relays, the API with the writer, Nomosphere on :8100
+KG_ACCOUNT=7 bash tools/kaggle/nq_live.sh speechpush   # optional: spoken questions and submissions, whisper-large-v3-turbo in 8 bits (D-442), and the court's live voices (D-454)
+bash tools/kaggle/nq_connect.sh                     # (KG_SPEECH_ACCOUNT=7 before it when the speech session runs) relays, the API with the writer, Nomosphere on :8100
 ```
 
 Then build the app with `--dart-define=API_BASE_URL=http://<WSL-IP>:8080 --dart-define=NOMOSPHERE_BASE_URL=http://<WSL-IP>:8100`

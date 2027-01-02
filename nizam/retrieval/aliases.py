@@ -43,12 +43,12 @@ guardian guardianship            <- wali, sarparast                           | 
 custody guardianship minor       <- tahwil, hizanat                           | تحویل, حضانت
 child children minor             <- bacha, bache, bachon, bachay, bachi        | بچہ, بچے, بچوں, بچی
 child marriage                   <- kam umri ki shadi                         | کم عمری کی شادی
-inheritance succession           <- wirasat, virasat, wirsa, warasat, tarka   | وراثت, ورثہ, ترکہ
+inheritance succession           <- wirasat, virasat, wirsa, warasat, tarka, walid ki wafat, walida ki wafat, baap ki wafat, walid ke inteqal, walid ke intiqal | وراثت, ورثہ, ترکہ
 heir heirs                       <- waris, warisan                            | وارث, ورثاء
 share                            <- hissa                                     | حصہ
-daughter sister women            <- beti, behan, aurat, khawatin              | بیٹی, بہن, عورت, خواتین
-property                         <- jaidad, jaedad, milkiyat                  | جائیداد, ملکیت
-land                             <- zamin                                     | زمین
+daughter sister women            <- beti, behan, behn, bahan, behen, aurat, khawatin | بیٹی, بہن, عورت, خواتین
+property                         <- jaidad, jaedad, jaydad, jaidaad, milkiyat | جائیداد, ملکیت
+land                             <- zamin, zameen, zamein                     | زمین
 guarantor surety                 <- ka zamin, ki zamin, ke zamin, zamin bana, zamin hun | ضامن
 possession dispossession         <- kabza, najaiz kabza                       | قبضہ, ناجائز قبضہ
 girl female minor                <- larki, larkiyan                           | لڑکی, لڑکیوں
@@ -179,9 +179,12 @@ protest assembly                 <- ehtijaj                                   | 
 #   "child marriage" (Sindh Child Marriages Restraint Act 2013 s.2: a child is under eighteen; ss.3-5 punish it).
 #   "What is the minimum age of marriage for a girl in Sindh?" retrieved only the Sindh Hindus Marriage Act, and the
 #   writer stated its age for everyone.
+#   registering an FIR (D-455): the remedy when the police refuse one, CrPC s.22-A(6), speaks of "non-registration of a
+#   criminal case" and a Justice of the Peace, and never of an FIR; the question found s.154 and never s.22-A.
 #   statute words   <-   lay forms (whole words, lower case; each inflection listed)
 _LAY_TABLE = """
 gratification    <- bribe, bribes, bribed, bribing, bribery, briber, bribers, kickback, kickbacks
+registration criminal case justices peace <- register fir, register my fir, register the fir, register an fir, register a fir, register his fir, register her fir, register our fir, registering fir, registering my fir, registering the fir, registering an fir, lodge fir, lodge my fir, lodge the fir, lodge an fir, lodging my fir, lodging an fir, file my fir, file an fir, file the fir, fir not registered, fir is not registered, fir darj, parcha darj
 child marriage   <- age of marriage, marriage age, marriageable age, age to marry, age for marriage, underage marriage, under age marriage, early marriage
 """
 
@@ -203,17 +206,22 @@ _LAY_MAX = max(len(k) for k in _LAY)
 def lay_gloss(text: str) -> list[str]:
     """the statute's words for the lay terms a Latin-script question uses (D-189), in order, no repeats, none the
     question already holds; [] for a question in Urdu script"""
+    have = {t.lower() for t in re.findall(r"[A-Za-z]+", text or "")}
+    return list(dict.fromkeys(w for g in _lay_hits(text) for w in g.split() if w not in have))
+
+
+def _lay_hits(text: str) -> list[str]:
+    """the table's statute words for each lay term of a Latin-script question, longest form first"""
     if re.search(r"[؀-ۿ]", text or ""):
         return []
     toks = [t.lower() for t in re.findall(r"[A-Za-z]+", text or "")]
-    have = set(toks)
     out: list[str] = []
     i = 0
     while i < len(toks):
         for n in range(min(_LAY_MAX, len(toks) - i), 0, -1):
             g = _LAY.get(tuple(toks[i:i + n]))
             if g:
-                out += [w for w in g.split() if w not in out and w not in have]
+                out.append(g)
                 i += n
                 break
         else:
@@ -276,6 +284,19 @@ _MAXLEN = max(len(k) for k in list(_LATIN) + list(_URDU))
 _WORD = re.compile(r"[A-Za-z][A-Za-z-]*|[؀-ۿ‌]+")
 
 
+def lay_lines(text: str) -> list[tuple[str, ...]]:
+    """for a Latin-script question, the statute's words of each lay term it uses, one tuple per term (D-455). The reranker
+    reads a section's first 800 characters; where these words stand only further on (CrPC s.22-A(6), the sixteenth line of a
+    long section), `unit_passages` shows it that line as well. Empty for every question without a lay term"""
+    return [tuple(g.split()) for g in _lay_hits(text)]
+
+
+def term_words(text: str) -> list[str]:
+    """the English words of the Urdu and lay terms in a short text, whatever language it reads as: 'haq mehr' -> dower.
+    For a browse box that found nothing under the words as typed (D-455); retrieval uses `gloss` and `lay_gloss`."""
+    return list(dict.fromkeys(_glossed(text) + lay_gloss(text)))
+
+
 def is_urdu(text: str) -> bool:
     """Urdu script, or Roman Urdu: at least two of its function words"""
     if re.search(r"[؀-ۿ]", text or ""):
@@ -287,8 +308,10 @@ def is_urdu(text: str) -> bool:
 def gloss(text: str) -> list[str]:
     """English words for the legal terms an Urdu-language question uses (longest phrase first), in order, no repeats;
     [] for an English question"""
-    if not is_urdu(text):
-        return []
+    return _glossed(text) if is_urdu(text) else []
+
+
+def _glossed(text: str) -> list[str]:
     toks = _WORD.findall(text or "")
     keys = [(_fold(t), "l") if t[0].isascii() else (_clean_ur(t), "u") for t in toks]
     out: list[str] = []

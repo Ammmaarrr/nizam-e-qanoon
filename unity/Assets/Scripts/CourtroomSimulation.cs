@@ -78,7 +78,6 @@ namespace NizamEQanoon.Unity
                 if (diaryBackend == null || Diary.turns == null || Diary.turns.Length == 0)
                     Raise(new CourtroomEvent(CourtroomEventType.CourtStart, CourtroomCharacterIds.Judge, "The appeal record is loaded. Begin with the relief you seek and your grounds of appeal.", CourtroomCameraTarget.Judge, CourtroomAnimationAction.Gavel));
                 if (summary.IsUserCase) Raise(new CourtroomEvent(CourtroomEventType.SystemNotice, CourtroomCharacterIds.System, summary.review_status, CourtroomCameraTarget.WideCourtroom, CourtroomAnimationAction.Idle));
-                else if (!summary.reviewer_approved) Raise(new CourtroomEvent(CourtroomEventType.SystemNotice, CourtroomCharacterIds.System, "Educational prototype: legal packet review is pending.", CourtroomCameraTarget.WideCourtroom, CourtroomAnimationAction.Idle));
             }
             busy = false;
             NotifyStateChanged();

@@ -467,7 +467,7 @@ and every reply graded with the production checks (`evals/writer_speed_grade.py`
 | No mmap (`--load-mode none`), page cache emptied | 482 s | 36.8 | 12/12 | 11 |
 | Per-layer embeddings on the GPUs | 484 s | 36.8 | 12/12 | 11 |
 | n-gram drafts: ngram-mod / ngram-simple / ngram-map-k | 466 / 465 / 437 s | 36.0 / 36.5 / 36.0 | 2 / 1 / 0 of 12 | 11 / 12 / 10 |
-| MTP draft heads | did not start: the model has no MTP layers | | | |
+| MTP draft heads | not tested: they are a separate file that was not loaded (corrected 31 Dec, §18) | | | |
 | Restarted again, at the end | 393 s (545 tok/s) | 36.9 | 12/12 | 11 |
 
 **What this shows.**
@@ -484,7 +484,8 @@ and every reply graded with the production checks (`evals/writer_speed_grade.py`
 
 **Speculative decoding does not help this model here.** Only 9–18% of drafted tokens are accepted, and on a
 mixture-of-experts model checking a draft reads extra expert weights. Writing stayed at ~36 tok/s and the text
-changed. MTP needs layers this GGUF does not have. All rejected; writing stays at 36–38 tok/s under every setting.
+changed. All rejected; writing stays at 36–38 tok/s under every setting tried here. *Corrected 31 Dec (D-452): these were n-gram drafts
+only. The model's MTP heads and draft models are separate files, never loaded in this test; with one, writing is about 65% faster (§18).*
 
 **Next test.** The build turns off llama.cpp's CUDA VMM memory pool (`GGML_CUDA_NO_VMM`, because Kaggle's image has
 no linkable driver library). The legacy pool calls cudaMalloc whenever an operation needs a larger buffer than it
@@ -552,3 +553,125 @@ whole (D-358). Golden dev, 15 questions, unstreamed against streamed (`evals/res
 | First thing the reader sees from the writer | the answer | a reading count ~3 s after the writer is asked |
 
 Streaming costs about half a second and gains no speed; it is on so that the reader sees the writer working.
+
+## 17. Changes for the T4 pair (D-444, D-449 to D-451, 31 Dec 2026)
+
+**Measured: no gain for the writer, so nothing changes.** Twelve golden-dev prompts, 11,672 to 24,513 tokens, on Kaggle's two T4s:
+
+| Setting | Reading, tokens a second | Writing, tokens a second | All twelve, seconds | Same text |
+|---|---|---|---|---|
+| As served | 879 | 37.8 | 540 | |
+| No override | 871 | 37.8 | 543 | 12 of 12 |
+| No override, `-b 8192` | 871 | 37.7 | 543 | 12 of 12 |
+| No override, `--no-host` | 871 | 37.7 | 544 | 12 of 12 |
+| As served, again | 870 | 37.6 | 544 | 12 of 12 |
+
+The settings did apply: the larger batch reads in steps of 8,192, and the settings without the override take about 0.3 GiB more on each
+card. While reading, the two cards draw about 65 W and 61 W of their 70 W in every setting, so they most likely overlap already, and the
+estimate below, that they take turns, was wrong. The estimate is kept as it was written before the test.
+
+**Estimated before the test.** The writer's two cards take turns. llama.cpp can overlap two cards while it reads a prompt, but the pinned version does so only
+when no tensor override is given, and our command gives one (`-ot per_layer_token_embd=CPU`). llama.cpp keeps that tensor in host memory
+without being told, so the override can go. A prompt is read 512 tokens at a time, in batches of 2,048 by default:
+
+| Setting | Best possible gain in reading |
+|---|---|
+| No override, default batch (4 pieces over 2 cards) | 1.6 times |
+| No override, `-b 8192` (16 pieces) | 1.9 times |
+
+The pieces stay 512 tokens, so the text should not change. Reading takes about 21 s of an answer today (§16), and the situation
+judge reads on the same server. Writing speed is not affected.
+
+**Measured and adopted for the reranker (D-450): five runs, the shared opening read once.** Thirty golden-dev questions, 50 sections
+each, on Kaggle's two T4s:
+
+| How the 50 sections are read | Median, seconds | Peak GiB |
+|---|---|---|
+| As before: sorted by length, two padded batches | 16.2 | 8.3 |
+| Three runs, opening read once | 9.5 | 7.0 |
+| **Five runs, opening read once (served)** | **9.4** | 6.0 |
+| Eight runs, opening read once | 9.8 | 5.6 |
+| Five runs, every row read whole | 12.6 | 5.3 |
+
+Then the check that decides it, `evals/rerank_packed_gate.py`. All 305 golden-dev questions were recorded on the live path: 25 are refused
+before any search and 280 reach the reranker. Their 280 calls were scored again on two T4s by the service's own code, both ways:
+
+| | As before | Five runs |
+|---|---|---|
+| Answer-or-refuse decisions that differ from the live ones | 0 of 280 | **0 of 280** |
+| Questions whose needed sections are all in the first ten | 267 | 267 |
+| Same ten sections given to the writer | 280 | 278 (the other two change only the tenth) |
+| Same ten in the same order | 280 | 252 |
+| Largest change in the gate's probability | 0 | 0.0065 |
+| Largest change in one section's score (mean) | 0 | 0.118 (0.007) |
+| Median, slowest twentieth, seconds a call | 17.9, 21.1 | 10.1, 11.6 |
+
+The same service picks the paragraph each judgment shows (`evals/chooser_packed_check.py`, both services asked at once): over 102 dev
+questions, 0 of 1,020 judgments show another paragraph, and the call takes 10.3 s against 16.4 s.
+
+Whole answers, six dev questions asked one at a time on the live app, same writer session, median seconds: finding the law 20.2 → 14.9,
+judgments 11.8 → 10.4, writing and checking 65.1 → 66.7, **the whole answer 93.9 → 89.4**. Two of the six answers were worded differently. One
+had another tenth section. The other had the same ten sections, and the paragraph check above found no change, so its difference most
+likely comes from the judge's fresh labels, which vary from run to run (D-390).
+
+A run never holds more padded tokens than a batch did before (16,000), so a call of long sections takes more runs, not more memory.
+`NQ_RERANK_GROUPS=""` at launch goes back to the old reading. The service names its reading in `/health`, and each answer's record keeps it.
+It is on for the Kaggle sessions only: the L40S and AMD versions keep the old reading until it is timed there.
+
+**Counted before the test: two fifths of the law reranker's reading is waste.** Median request over 60 golden-dev questions with 50 sections each (counted on
+the laptop, not timed on a GPU):
+
+| How the 50 sections are read | Tokens | Against now |
+|---|---|---|
+| As served: sorted by length, two padded batches | 15,900 | 1.00 |
+| Four groups of like length | 13,500 | 0.85 |
+| Four groups, the shared opening read once | 9,500 | 0.60 |
+
+Scores can move slightly, because the sections keep different company in a batch (§9 saw 0.033 for the split). So all 305 golden-dev
+decisions must stand before it is served.
+
+**Start-up (D-451).** Building llama-server took 39 minutes of every session. The test session kept the built program (67 MB). Attached as a
+private dataset, it brings a writer session up in about 7 minutes, and writes the same text as a fresh build, 12 of 12 prompts, at the same speed.
+
+The test is `tools/kaggle/t4_speed_bench.py`; `--rerank-only` runs the reranker's half alone.
+
+## 18. A writer that drafts ahead (D-452, 31 Dec)
+
+A small second model guesses the next few words, and the writer checks them all in one step and keeps those it would have written.
+December's test (§13) never loaded such a model. Three things for our exact writer were tried on two T4s, on a newer llama.cpp (release
+b13852, its own ready-made CUDA build), one golden-dev prompt at a time, six prompts:
+
+| | Writing, tok/s | Reading, tok/s | Drafts kept | Last five answers, s | Peak memory, GiB of 15 a card |
+|---|---|---|---|---|---|
+| No drafting, newer server | 41.5 | 970 | – | 207 | 11.2, 10.7 |
+| **DFlash2 draft, up to 7, stopping below 0.5** | **68.9** | 879 | 74% | **169** | 11.3, 11.4 |
+| DFlash2, up to 7 | 67.4 | 880 | 54% | 173 | 11.3, 11.4 |
+| DFlash2, up to 3 | 70.5 | 880 | 75% | 179 | 11.2, 11.4 |
+| Official MTP head, 1 | 55.8 | 851 | 95% | 192 | 11.2, 12.4 |
+| Both cards on every word (`--split-mode tensor`) | the server stops: not supported for this model | | | | |
+
+Reading is about a tenth slower, because the draft model reads the prompt too. The wording changes, with the newer server alone as well (0 of 6
+the same as today's), so the whole of golden dev was written again, four requests at a time as served, and graded by the served checks:
+
+| 268 golden-dev questions, today's checks | Today's writer (stored replies, D-351) | Drafting |
+|---|---|---|
+| Verified | 249 | **250** (7 lost, 8 won, p 1.0) |
+| Clean | 191 | 195 |
+
+The situation judge (the base writer, no adapter) read 203 stored dev inputs twice on each server, four at a time. 199 were readable in
+all four runs (`evals/results/writer-draft-judge-2026-12-31.json`):
+
+| Labels that differ, of 199 | Any label | Whether the judgment is shown |
+|---|---|---|
+| Today's server against itself | 8 | 6 |
+| Drafting against itself | 12 | 10 |
+| Today's against drafting (four pairs) | 9, 9, 9, 11 | 6, 6, 8, 10 |
+
+So drafting changes labels no more than reading again does, and no input had one label on both of today's runs and another on both drafting
+runs. It also saves the judge nothing: 832 and 858 s for the 203 against 845 and 846, because its replies are short and reading is slower. **The gain is in
+long writing with few requests at once; whole live answers, the courtroom and the reader's rewrite (D-423) are not yet timed or checked.**
+
+**Timed live, 1-2 January (D-456), 14 questions one at a time:** drafting the claims 24.3 → 13.9 s, writing the reply 22.3 → 13.4 s,
+reading 24.2 → 26.6 s; whole answers 104 → 75 s (medians), of which about 10 s is the judge's remembered labels. Three hearings played to
+their judgments on it. It is now the default; `NQ_WRITER_DRAFT=0` at launch turns it off (`launch_live_qwen4.py`). Tools: `tools/kaggle/writer_draft_bench.py`,
+`evals/writer_draft_grade.py`.

@@ -180,6 +180,25 @@ def cases_named(conn, question: str, courts: list[str] | None = None) -> list[st
     return [k for k in out if k in held]
 
 
+_GLUE = frozenset("a an and as at by case cases citation cited copy decided decision find full give in judgment judgments me no of "
+                  "on order passed pdf please report reported reports show text the v vs versus".split())
+
+
+def names_a_case_only(conn, question: str) -> bool:
+    """whether a search is a citation or a case number and nothing else, a court's name apart: 'PLD 2021 SC 600', 'the
+    Supreme Court judgment in Civil Appeal No. 415 of 2018' (D-455)"""
+    from nizam.storage import judgment_linking as JL
+    rest, last = [], 0
+    for c in JL.case_citations(question):
+        rest.append(question[last:c.start])
+        last = c.end
+    if not last:
+        return False
+    rest.append(question[last:])
+    courts = {w for r in conn.execute("SELECT name FROM court").fetchall() for w in _fold(r["name"]).split()}
+    return not set(_fold(" ".join(rest)).split()) - _GLUE - courts
+
+
 def _authority(deciding: str, forum, as_of: date, registry) -> dict | None:
     if forum is None:
         return None
@@ -254,7 +273,8 @@ def choose_paragraphs(conn, question: str, best: dict, qbits: str, reranker, tra
             out[jid] = (type(best[jid][0])(p) if not isinstance(best[jid][0], str) else p, best[jid][1])
             moved += 1
     trace["paragraph_chooser"] = {"used": True, "model": f"{reranker.info.model}@{reranker.info.revision[:12]}",
-                                  "pairs": len(flat), "moved": moved, "ms": round((time.time() - t) * 1000)}
+                                  "pairs": len(flat), "moved": moved, "ms": round((time.time() - t) * 1000),
+                                  **({"packing": p} if (p := getattr(reranker, "packing", None)) else {})}
     return out
 
 
@@ -262,11 +282,14 @@ def search(question: str, *, as_of: date, court: str | None = None, forum=None, 
            repo: JudgmentRead | None = None, encoder=None, subject: str | None = None,
            bm25: bool = True, context_provisions: list[str] | None = None,
            law_order: str = "question", law_use: str = "generator", choose_paragraph: bool | None = None,
-           paragraph_reranker=None) -> PrecedentResult:
+           paragraph_reranker=None, named_only: bool = False) -> PrecedentResult | None:
     """`context_provisions`: the unit ids a statute retrieval already found for this question (its GroundingContext's
     bundle, D-173). They feed a fifth generator, "law": the judgments that cite those units, ordered by the question
     (`law_order="question"`, the paragraphs' nearness to it) or by how they treat the unit, newest first ("role", the
-    "cited" generator's order). None or empty: the search as before."""
+    "cited" generator's order). None or empty: the search as before.
+
+    `named_only` (D-455): the judgments of the case the text names, read from records with no model, or None when the text
+    is anything but a citation or case number, or the case is not held."""
     if type(as_of) is not date:
         raise ValueError("as_of is mandatory (INV-5) and is a date")
     t0 = time.time()
@@ -312,6 +335,8 @@ def search(question: str, *, as_of: date, court: str | None = None, forum=None, 
             lists = {}
             # a case the question prints, by its number, ahead of anything found by likeness (D-137)
             cases = cases_named(conn, question, [court] if court else None)
+            if named_only and not (cases and names_a_case_only(conn, question)):
+                return None
             if cases:
                 lists["case"] = conn.execute("""
                     SELECT DISTINCT ON (p.judgment_id) p.id, p.judgment_id, p.decided_on
@@ -323,12 +348,14 @@ def search(question: str, *, as_of: date, court: str | None = None, forum=None, 
             mark("cases_named")
             # The question as asked. The statute path's Urdu gloss (D-105) and an English dense rendering were measured
             # here on dev and did not help (D-137); the measured route for Urdu is the 8B space (D-099).
-            if bm25:                                            # bm25=False: the D-167 measurement's variant
+            if bm25 and not named_only:                         # bm25=False: the D-167 measurement's variant
                 lists["bm25"] = repo.bm25_paragraphs(conn, question, WINDOW, as_of, court)
             mark("bm25")
             mode = "lexical_only"
             qbits, gpu_space = None, False                      # kept for the law generator (D-173)
             try:
+                if named_only:
+                    raise LookupError("a case named by its number needs no model")
                 enc = encoder if encoder is not None else _default_encoder(trace)
                 if getattr(getattr(enc, "info", None), "dims", 1024) == 4096:
                     # the GPU generation (D-158): the statutes' GPU space; until its judgment vectors are loaded the
@@ -347,6 +374,9 @@ def search(question: str, *, as_of: date, court: str | None = None, forum=None, 
                 mode = "hybrid"
             except Exception as exc:                            # noqa: BLE001  no encoder bundle on this host
                 trace["dense_unavailable"] = type(exc).__name__
+            if named_only:
+                trace.pop("dense_unavailable", None)
+                mode, cited = "named_case", []
             mark("dense")                                       # the question's encoding and the HNSW scan
             if context_provisions:
                 # the law join (D-173): judgments citing the units the statute retrieval found. Ordered by the question

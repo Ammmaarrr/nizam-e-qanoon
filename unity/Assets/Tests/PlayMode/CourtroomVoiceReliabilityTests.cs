@@ -92,6 +92,43 @@ namespace NizamEQanoon.Unity.Tests
             yield return null;
         }
 
+        [UnityTest]
+        public IEnumerator ARecordedLineIsPlayedWholeAndAnyOtherIsSpokenBySentence()
+        {
+            var root = new GameObject("Recorded line");
+            try
+            {
+                var speech = new RecordedSpeech { Recorded = "Sustained. Counsel will move on now." };
+                var voice = BuildController(root, out _, speech);
+                Dispatch(voice, speech.Recorded);
+                var deadline = Time.realtimeSinceStartup + 5f;
+                yield return null;
+                while (voice.IsNpcSpeaking && Time.realtimeSinceStartup < deadline) yield return null;
+                CollectionAssert.AreEqual(new[] { "whole:Sustained. Counsel will move on now." }, speech.Asked, "One request, one clip, no gap between its sentences.");
+                StringAssert.EndsWith("recorded", voice.Diagnostics);
+
+                speech.Asked.Clear();
+                Dispatch(voice, "The witness may answer that. She will answer it briefly.");
+                yield return null;
+                while (voice.IsNpcSpeaking && Time.realtimeSinceStartup < deadline + 5f) yield return null;
+                CollectionAssert.AreEqual(new[] { "whole:The witness may answer that. She will answer it briefly.", "The witness may answer that.", "She will answer it briefly." }, speech.Asked);
+            }
+            finally { Object.Destroy(root); }
+            yield return null;
+        }
+
+        private sealed class RecordedSpeech : ITextToSpeechService
+        {
+            public string Recorded;
+            public readonly System.Collections.Generic.List<string> Asked = new System.Collections.Generic.List<string>();
+            public IEnumerator Speak(SpeechRequest request, System.Action<AudioClip> success, System.Action<string> failure)
+            {
+                Asked.Add((request.whole ? "whole:" : "") + request.text);
+                yield return null;
+                success(request.whole && request.text != Recorded ? null : AudioClip.Create("line", 1600, 1, 16000, false));
+            }
+        }
+
         // Hands the controller a caller-owned clip, matching HttpTextToSpeechService ownership transfer.
         private sealed class HeldSpeech : ITextToSpeechService
         {

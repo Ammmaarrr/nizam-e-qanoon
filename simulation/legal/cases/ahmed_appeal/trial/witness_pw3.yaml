@@ -1,0 +1,213 @@
+# PW-3 Dr. Farhan Siddiqui, the medical officer (D-429). What medical evidence can and cannot prove is the point of him:
+# the seat and nature of the injury, the kind of weapon, the time; never who held it (evidence/courtroom_law.yaml, J-MEDICAL).
+witness: {id: witness_03, name: Dr. Farhan Siddiqui, called_as: PW-3}
+prefix: pw3
+facts:
+  - id: pw3.who
+    kind: perception
+    effect: neutral
+    links: []
+    terms: [name, doctor, medical, officer, hospital, qualified, yourself]
+    text: "I am Dr. Farhan Siddiqui, medical officer. I held the post-mortem examination of the deceased Bilal Hussain."
+  - id: pw3.wound
+    kind: perception
+    effect: neutral
+    links: [record.death]
+    points: 0
+    finding: ""
+    terms: [wound, injury, stab, body, found, cause, death, chest, examination, describe]
+    text: "There was a single stab wound on the left side of the chest. It had reached the heart. That wound caused his death."
+  - id: pw3.time
+    kind: perception
+    effect: prosecution
+    links: [record.death]
+    points: -1
+    finding: "The medical evidence fits a death on the evening of 14 January, as the prosecution says."
+    terms: [time, when, died, hours, between, duration, evening]
+    text: "In my opinion he died within a very short time of the injury, on the evening of the fourteenth. That agrees with the police papers."
+  - id: pw3.time_rough
+    kind: perception
+    effect: defence
+    links: [record.death]
+    points: 1
+    finding: "The doctor accepted that the time of death is an estimate and could be out by an hour or more either way."
+    terms: [exact, estimate, approximate, precise, minutes, accurate, hour, certain, rough, margin, window]
+    text: "No doctor can fix it to the minute. My estimate could be out by an hour or so either way."
+  - id: pw3.any_knife
+    kind: perception
+    effect: defence
+    links: [record.recovery]
+    points: 1
+    finding: "The doctor agreed that any single-edged kitchen knife of ordinary size could have caused the wound."
+    terms: [knife, weapon, blade, any, ordinary, kitchen, common, similar, size, edged]
+    text: "Any single-edged knife of ordinary size could cause such a wound. There are thousands like it in Lahore."
+  - id: pw3.not_shown_knife
+    kind: perception
+    effect: defence
+    links: [record.recovery]
+    points: 2
+    finding: "The recovered knife was never shown to the doctor for his opinion."
+    terms: [shown, show, knife, recovered, police, opinion, sent, examined, compare, matched]
+    text: "The police never showed me the recovered knife. I gave no opinion on it."
+  - id: pw3.cannot_name
+    kind: perception
+    effect: defence
+    links: [record.identification]
+    points: 1
+    finding: "The doctor agreed that nothing in the medical evidence says who caused the wound."
+    terms: [who, person, identify, attacker, assailant, tell, name, accused, caused, connect]
+    text: "The body can tell me how he was wounded. It cannot tell me by whom."
+  - id: pw3.no_struggle
+    kind: perception
+    effect: neutral
+    links: []
+    points: 0
+    finding: ""
+    terms: [struggle, defensive, hands, fight, resisted, marks, nails]
+    text: "I found no defensive wounds on his hands. Nothing was found under the nails."
+  - id: pw3.leading_match
+    kind: assertion
+    effect: prosecution
+    planned: true
+    links: [record.recovery]
+    points: -2
+    finding: "In chief the doctor agreed, in answer to a leading question no one objected to, that the recovered knife could have caused the wound."
+    terms: []
+    text: "Yes, a knife like that could have caused it."
+  - id: pw3.speculate_strength
+    kind: opinion
+    effect: prosecution
+    planned: true
+    links: [record.identification]
+    excluded_as: "the doctor's guess at the attacker's build"
+    terms: []
+    text: "I would imagine someone tall and strong."
+questions:
+  - id: pw3.chief.introduction
+    phase: chief
+    asked_by: prosecution
+    order: first
+    text: "Doctor, you are the medical officer who held the post-mortem examination of Bilal Hussain?"
+    draws: "pw3.who"
+    flaw: NONE
+    article: QSO-137
+    why: "Introductory and undisputed; Article 137(2) permits leading on it."
+    overruled: "Overruled. The matter is introductory. The witness may answer."
+  - id: pw3.chief.findings
+    phase: chief
+    asked_by: prosecution
+    text: "What did you find on the body?"
+    draws: "pw3.wound"
+    flaw: NONE
+    article: QSO-59
+    why: "An expert may state what he found and his opinion on it (Article 59)."
+    overruled: "Overruled. It is the very matter on which he is an expert."
+  - id: pw3.chief.when
+    phase: chief
+    asked_by: prosecution
+    text: "In your opinion, when did he die?"
+    draws: "pw3.time"
+    flaw: NONE
+    article: QSO-59
+    why: "A matter of medical opinion, which an expert may give (Article 59)."
+    overruled: "Overruled. He may give his medical opinion."
+  - id: pw3.chief.knife
+    phase: chief
+    asked_by: prosecution
+    text: "The knife recovered by the police would have caused exactly this wound, wouldn't it?"
+    draws: "pw3.leading_match"
+    rephrase_draws: "pw3.any_knife"
+    flaw: LEADING
+    article: QSO-137
+    why: "It hands the expert his conclusion on a disputed matter in examination-in-chief."
+    sustained: "Sustained. Ask the doctor for his opinion; do not give it to him."
+    overruled: "Overruled on that ground. The witness may answer."
+    rephrase: "Doctor, what kind of weapon could cause such a wound?"
+  - id: pw3.chief.build
+    phase: chief
+    asked_by: prosecution
+    text: "What sort of man do you think did this, Doctor?"
+    draws: "pw3.speculate_strength"
+    flaw: SPECULATION
+    article: QSO-71
+    why: "Nothing in the examination bears on it. It is a guess, not an expert opinion on what he found."
+    sustained: "Sustained. The doctor speaks to the wound, not to the man."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I withdraw it, my Lord."
+  - id: pw3.cross.not_shown
+    phase: cross
+    asked_by: defence
+    value: 5
+    text: "Did the police ever show you the knife they say they recovered?"
+    draws: "pw3.not_shown_knife"
+    flaw: NONE
+    article: QSO-133
+    why: "It tests the link between the recovered knife and the wound."
+    overruled: "Overruled. The question is relevant. The witness will answer."
+  - id: pw3.cross.any_knife
+    phase: cross
+    asked_by: defence
+    value: 3
+    text: "Any ordinary single-edged knife could have caused this wound. You agree?"
+    draws: "pw3.any_knife"
+    flaw: NONE
+    article: QSO-138
+    why: "Leading, and permitted in cross-examination."
+    overruled: "Overruled. Leading is permitted in cross-examination."
+  - id: pw3.cross.who
+    phase: cross
+    asked_by: defence
+    value: 2
+    text: "And nothing in your examination tells the Court who held the knife?"
+    draws: "pw3.cannot_name"
+    flaw: NONE
+    article: QSO-138
+    why: "Leading, and permitted in cross-examination; it marks the limit of medical evidence."
+    overruled: "Overruled. The question is proper."
+  - id: pw3.cross.time
+    phase: cross
+    asked_by: defence
+    value: 2
+    text: "How exact is your estimate of the time of death?"
+    draws: "pw3.time_rough"
+    flaw: NONE
+    article: QSO-133
+    why: "An expert may be tested on the basis of his opinion."
+    overruled: "Overruled. The witness will answer."
+  - id: pw3.cross.insult
+    phase: cross
+    asked_by: defence
+    value: 0
+    text: "You simply wrote down whatever the police asked you to write, didn't you?"
+    draws: "pw3.time"
+    flaw: ARGUMENTATIVE
+    article: QSO-148
+    why: "An accusation of dishonesty with no ground laid for it, put to annoy (Articles 144 and 148)."
+    sustained: "Sustained. You will not accuse an officer of the hospital without a basis, counsel."
+    overruled: "Overruled on that ground. The witness may answer."
+    withdraw: "I withdraw it, my Lord."
+  - id: pw3.re.cause
+    phase: re
+    asked_by: prosecution
+    text: "To be clear, Doctor: what was the cause of death?"
+    draws: "pw3.wound"
+    flaw: NONE
+    article: QSO-133
+    why: "It clears up a matter spoken to in cross-examination."
+    overruled: "Overruled. The witness may answer."
+  - id: pw3.re.match
+    phase: re
+    asked_by: prosecution
+    text: "So the recovered knife is consistent with this wound, isn't it?"
+    draws: "pw3.leading_match"
+    rephrase_draws: "pw3.any_knife"
+    flaw: LEADING
+    article: QSO-137
+    why: "It suggests the answer on a disputed matter in re-examination."
+    sustained: "Sustained. Do not lead the doctor. Rephrase."
+    overruled: "Overruled on that ground. The witness may answer."
+    rephrase: "What kind of knife could cause it?"
+draw:
+  low: {proper: 1, flawed: 1, court: 0}
+  medium: {proper: 2, flawed: 1, court: 0}
+  hard: {proper: 2, flawed: 2, court: 0}

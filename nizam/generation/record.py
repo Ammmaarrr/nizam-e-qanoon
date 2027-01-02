@@ -29,8 +29,8 @@ from nizam.generation.prompt import POLICY_VERSION, compile_prompt
 from nizam.generation.providers.fake import ReplayProvider, request_key
 from nizam.generation.render import RenderedDraft, render
 
-PIPELINE = dict(schema=SCHEMA_VERSION, policy=POLICY_VERSION, t0="nizam.t0/5", render="nizam.render/2",
-                t1="nizam.t1/8")   # t1/2 D-349: eight false rejections fixed, none added. t0/2, render/2 D-350: a
+PIPELINE = dict(schema=SCHEMA_VERSION, policy=POLICY_VERSION, t0="nizam.t0/6", render="nizam.render/2",
+                t1="nizam.t1/11")   # t1/2 D-349: eight false rejections fixed, none added. t0/2, render/2 D-350: a
 # short quote beside a full one, quotes found past the record's joined and split words, a cut question dropped.
 # t0/3 D-395: judgment claims that are a reply's only T0 errors are withheld (with every claim about that judgment) and
 # the rest goes on; the record's pipeline keeps them as "withheld".
@@ -41,6 +41,11 @@ PIPELINE = dict(schema=SCHEMA_VERSION, policy=POLICY_VERSION, t0="nizam.t0/5", r
 # "; nor shall" opens another clause; a condition restated with "must" is no duty
 # t1/6 D-423: a rule the law gives only "in the absence of" another's ground says so (T1_ALTERNATIVE)
 # t1/7 D-423: the reader's own number must fall on the side of the law's number the claim says (T1_MEASURE)
+# t1/10 D-448: "may not search ... without prior permission of P" keeps "no officer shall search ... except with the permission of P";
+# "subject to sub-section (3)" is kept when another standing claim quotes that sub-section
+# t1/9 D-445: a judgment about a shop is no answer about a home unless the claim says it is about a shop (T1_PREMISES)
+# t0/6 D-453: a judgment claim cut at its limit or holding a stray foreign character is withheld alone; the judgment's
+# other claims stand unless they point back to it
 # t0/5 D-424: a quote one section off, or short of a small word, is put right from the record; a rule claim whose only
 # fault is citing a judgment is withheld
 # t0/4 D-423: a claim stated twice, when that is the draft's only error, loses its second copy
@@ -57,7 +62,16 @@ def retrieval_of(context) -> dict:
                 bundle=[dict(unit_id=i.unit_id, version_id=i.version_id, instrument_id=i.instrument_id, rank=i.rank,
                              rerank_score=i.rerank_score, fused_score=i.fused_score, via_citation=i.via_citation)
                         for i in context.items],
-                stage_ms=stage_ms(getattr(context, "trace", None) or {}))      # D-366: where the time went
+                stage_ms=stage_ms(getattr(context, "trace", None) or {}),      # D-366: where the time went
+                **reranker_of(getattr(context, "trace", None) or {}))
+
+
+def reranker_of(trace: dict) -> dict:
+    """D-450: the reranker that ordered this answer's sections and how it read them, so the scores beside it can be made
+    again (INV-3). {} when none ran, as a citation fetched directly has none"""
+    rr = trace.get("rerank") or {}
+    kept = {k: rr[k] for k in ("model", "revision", "precision", "packing") if rr.get(k)}
+    return {"reranker": kept} if kept else {}
 
 
 def stage_ms(trace: dict) -> dict:

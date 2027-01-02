@@ -1,0 +1,429 @@
+{
+ "summary": {
+  "b1:replies": 82,
+  "b1:verified_served": 78,
+  "b1:verified_strict": 74,
+  "b1:withheld_replies": 5,
+  "live:replies": 133,
+  "live:verified_served": 117,
+  "live:verified_strict": 106,
+  "live:withheld_replies": 11
+ },
+ "rows": [
+  {
+   "source": "b1",
+   "request_id": "S1-C19",
+   "served": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+   "reason": "no verified short_answer claim",
+   "withheld": [
+    [
+     "C5",
+     [
+      "3c226818-6134-4f95-971f-9b0faa69df6d"
+     ],
+     "about the same judgment as a withheld claim"
+    ],
+    [
+     "C6",
+     [
+      "3c226818-6134-4f95-971f-9b0faa69df6d"
+     ],
+     "about the same judgment as a withheld claim"
+    ],
+    [
+     "C7",
+     [
+      "3c226818-6134-4f95-971f-9b0faa69df6d"
+     ],
+     "about the same judgment as a withheld claim"
+    ],
+    [
+     "C8",
+     [
+      "3c226818-6134-4f95-971f-9b0faa69df6d"
+     ],
+     "C8: a qualification claim cites a judgment (provisions only)"
+    ]
+   ]
+  },
+  {
+   "source": "b1",
+   "request_id": "S1-U05",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C7",
+     [
+      "83d6a158-1d63-41a8-a5c5-484f10e0b367"
+     ],
+     "C7: the quoted words are not in E28"
+    ],
+    [
+     "C8",
+     [
+      "83d6a158-1d63-41a8-a5c5-484f10e0b367"
+     ],
+     "about the same judgment as a withheld claim"
+    ]
+   ]
+  },
+  {
+   "source": "b1",
+   "request_id": "S2-P05",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C5",
+     [
+      "60b45f57-6127-42c1-ad28-9c97635b490f"
+     ],
+     "C5: date: 'in 2019'"
+    ],
+    [
+     "C6",
+     [
+      "60b45f57-6127-42c1-ad28-9c97635b490f"
+     ],
+     "about the same judgment as a withheld claim"
+    ]
+   ]
+  },
+  {
+   "source": "b1",
+   "request_id": "S2-U03",
+   "served": "T0 SUPPORT_INVALID",
+   "reason": "C4: a quote of fewer than 3 words; C4: a rule claim must first quote the words it rests on; C7: a qualification claim cites a judgment (provisions only); C8: a qualification claim cites a judgment (provisions only)",
+   "withheld": []
+  },
+  {
+   "source": "b1",
+   "request_id": "S4-P10",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C7",
+     [
+      "ec7dd8fd-96e2-43b5-803e-b0254fda4d2d"
+     ],
+     "C7: date: 'year 2010'"
+    ]
+   ]
+  },
+  {
+   "source": "b1",
+   "request_id": "S5-C17",
+   "served": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+   "reason": "no verified short_answer claim",
+   "withheld": []
+  },
+  {
+   "source": "b1",
+   "request_id": "S6-C03",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C6",
+     [
+      "7f203a89-15ea-45b7-b94e-f390c39270b2"
+     ],
+     "C6: date: 'in 2020'"
+    ]
+   ]
+  },
+  {
+   "source": "b1",
+   "request_id": "S6-C14",
+   "served": "T0 SUPPORT_INVALID",
+   "reason": "C3: the quoted words are not in E3; C3: a rule claim must first quote the words it rests on; C5: the quoted words are not in E1; C5: a rule claim must first quote the words it rests on",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "8df3a262-2d8c-4e5c-8a48-ce9cf16e9654",
+   "served": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+   "reason": "no verified short_answer claim",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "889e13c9-4a52-4309-a983-b69c9717efe3",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C7",
+     [
+      "21a95210-84b9-4cc4-afe3-19f6d20d2610"
+     ],
+     "C7: the quoted words are not in E25"
+    ]
+   ]
+  },
+  {
+   "source": "live",
+   "request_id": "ffe854b8-78dc-413a-8afe-1d9a7e28a847",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C7",
+     [
+      "21a95210-84b9-4cc4-afe3-19f6d20d2610"
+     ],
+     "C7: the quoted words are not in E25"
+    ]
+   ]
+  },
+  {
+   "source": "live",
+   "request_id": "0477d806-e6ef-4cfb-bb48-6532ec0a3cea",
+   "served": "T0 SUPPORT_INVALID",
+   "reason": "C4: the quoted words are not in E12; C4: a rule claim must first quote the words it rests on",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "7fe7e383-2446-46b8-8b22-7734679e4ab6",
+   "served": "T0 SUPPORT_INVALID",
+   "reason": "C4: the quoted words are not in E12; C4: a rule claim must first quote the words it rests on",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "97611184-4a57-4593-8e62-e97f2df6155a",
+   "served": "T0 SUPPORT_INVALID",
+   "reason": "C4: the quoted words are not in E12; C4: a rule claim must first quote the words it rests on",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "adf1ebbc-b34c-4b5f-8172-7efdb21625f9",
+   "served": "T0 SUPPORT_INVALID",
+   "reason": "C2: a quote of fewer than 3 words; C2: a rule claim must first quote the words it rests on",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "f4328784-01f8-42fd-810b-6558c0ed958f",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C5",
+     [
+      "8782d1a0-43bc-457f-b621-78eb50ec6ada"
+     ],
+     "C5: a rule claim cites a judgment (provisions only)"
+    ]
+   ]
+  },
+  {
+   "source": "live",
+   "request_id": "68c8a38b-9012-4567-9ba5-4dd603e086ed",
+   "served": "T0 SUPPORT_INVALID",
+   "reason": "C2: a quote of fewer than 3 words; C2: a rule claim must first quote the words it rests on",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "1a8ac6ec-a60d-48f5-a44a-6694bcd0e889",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C5",
+     [
+      "8782d1a0-43bc-457f-b621-78eb50ec6ada"
+     ],
+     "C5: a rule claim cites a judgment (provisions only)"
+    ]
+   ]
+  },
+  {
+   "source": "live",
+   "request_id": "8b03fa49-767a-4918-a954-413dbd80c9cf",
+   "served": "T0 SUPPORT_INVALID",
+   "reason": "C2: a quote of fewer than 3 words; C2: a rule claim must first quote the words it rests on",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "e8d26df3-5cf9-4051-8314-3928b392f17b",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C5",
+     [
+      "8782d1a0-43bc-457f-b621-78eb50ec6ada"
+     ],
+     "C5: a rule claim cites a judgment (provisions only)"
+    ]
+   ]
+  },
+  {
+   "source": "live",
+   "request_id": "d8fb91b4-e1d2-4dc2-9c56-fe85c1bb6e85",
+   "served": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+   "reason": "no verified short_answer claim; no verified rule claim",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "1ed54da0-1bf3-4cf1-8701-acaab2fcf782",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C5",
+     [
+      "8782d1a0-43bc-457f-b621-78eb50ec6ada"
+     ],
+     "C5: a rule claim cites a judgment (provisions only)"
+    ]
+   ]
+  },
+  {
+   "source": "live",
+   "request_id": "60fa6e77-24c5-499f-b94b-88d69409a81a",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C5",
+     [
+      "8782d1a0-43bc-457f-b621-78eb50ec6ada"
+     ],
+     "C5: a rule claim cites a judgment (provisions only)"
+    ]
+   ]
+  },
+  {
+   "source": "live",
+   "request_id": "b1125c6d-c4e5-4bec-8079-65e55d77084e",
+   "served": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+   "reason": "no verified short_answer claim",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "71092f76-4fe9-4aef-8993-bc2f9fd110ca",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C5",
+     [
+      "8782d1a0-43bc-457f-b621-78eb50ec6ada"
+     ],
+     "C5: a rule claim cites a judgment (provisions only)"
+    ]
+   ]
+  },
+  {
+   "source": "live",
+   "request_id": "df4b8194-10ea-4d68-af4e-bd6a370ffd82",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C7",
+     [
+      "562e2c98-6f6f-49d9-9bf5-365ea96695c8"
+     ],
+     "about the same judgment as a withheld claim"
+    ],
+    [
+     "C8",
+     [
+      "562e2c98-6f6f-49d9-9bf5-365ea96695c8"
+     ],
+     "C8: the quoted words are not in E39; C8: a interpretation claim must first quote the words it rests on"
+    ]
+   ]
+  },
+  {
+   "source": "live",
+   "request_id": "4318a4d2-b5eb-4cfb-8201-1b3065d8019d",
+   "served": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+   "reason": "no verified short_answer claim",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "1d7fe8e5-36cf-47e4-aaa8-c816d31bc621",
+   "served": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+   "reason": "no verified short_answer claim",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "c282d7c8-3c88-4d05-b2fb-63e190058cec",
+   "served": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+   "reason": "no verified short_answer claim",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "54ae90a3-62e5-4ccf-8855-1cf3434532a3",
+   "served": "T0 SUPPORT_INVALID",
+   "reason": "C6: the claim reaches the 400-character limit (cut off)",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "33a990a4-13ea-4397-b9bd-edb80e67dd12",
+   "served": "T0 FORBIDDEN_CONTENT",
+   "reason": "C6: foreign_script: '或'",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "0bde70b0-d3d3-4cf8-af67-d2cd2b3251c1",
+   "served": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+   "reason": "no verified short_answer claim",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "72c11b62-42ac-4ed1-aeb5-83e59c0f9d9b",
+   "served": "ANSWER_INCOMPLETE_AFTER_VERIFICATION",
+   "reason": "no verified short_answer claim",
+   "withheld": []
+  },
+  {
+   "source": "live",
+   "request_id": "f3947bff-e14e-4b14-a37e-99124d634be6",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C8",
+     [
+      "0a468331-e2c8-4534-91c6-f88585edb970"
+     ],
+     "C8: the quoted words are not in E52"
+    ]
+   ]
+  },
+  {
+   "source": "live",
+   "request_id": "68ce9dc1-d985-4510-bd36-df7beb10b373",
+   "served": "VERIFIED",
+   "reason": "",
+   "withheld": [
+    [
+     "C8",
+     [
+      "0a468331-e2c8-4534-91c6-f88585edb970"
+     ],
+     "C8: the quoted words are not in E52"
+    ]
+   ]
+  }
+ ]
+}

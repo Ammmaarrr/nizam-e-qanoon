@@ -115,12 +115,16 @@ fi
 # minutes before it was stopped.  So the archive is replayed as SQL through psql, with
 # an ANALYZE injected before the first REFRESH MATERIALIZED VIEW.  ANALYZE is
 # legal inside a transaction, so the restore stays atomic.
+#
+# The dump's row policies name the role nizam_api (0163), which belongs to the cluster and not to the dump: made first.
+dc exec -T "$SERVICE" psql -U "$USER_" -d postgres -q -v ON_ERROR_STOP=1 -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nizam_api') THEN CREATE ROLE nizam_api NOLOGIN; END IF; END \$\$"
 started=$(date +%s)
 dc exec -T "$SERVICE" bash -o pipefail -c "
   pg_restore --clean --if-exists --no-owner --no-acl -f - '/snapshots/${TARGET}' \
   | awk '/^REFRESH MATERIALIZED VIEW/ && !done { print \"ANALYZE;\"; done = 1 } { print }' \
   | psql -U '$USER_' -d '$DB' -q -X -v ON_ERROR_STOP=1 --single-transaction >/dev/null"
 dc exec -T "$SERVICE" psql -U "$USER_" -d "$DB" -qc "ANALYZE"
+NIZAM_TARGET_DB="$DB" bash scripts/api-role.sh      # the grants a dump does not carry, and the API's password (D-428)
 echo "restore: restored ${TARGET} into ${DB} in $(( $(date +%s) - started ))s"
 
 SIG=$(dc exec -T "$SERVICE" psql -U "$USER_" -d "$DB" -tA < scripts/corpus-signature.sql | tr -d '\r')

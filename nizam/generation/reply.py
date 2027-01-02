@@ -42,7 +42,7 @@ import json
 import os
 import re
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from nizam.generation import t0, t1, t4
 from nizam.generation.contracts import ProviderCompletion, ProviderFailure, ProviderRequest
@@ -50,10 +50,11 @@ from nizam.shared.printed_list import clean, lists_in
 
 REPLY_VERSION = "nizam.reply/1"
 REPLY_POLICY_VERSION = "nizam.reply_policy/7"
-REPLY_SCHEMA_VERSION = "nizam.reply_schema/5"
-REPLY_CHECK_VERSION = "nizam.reply_check/10"
+REPLY_SCHEMA_VERSION = "nizam.reply_schema/6"
+REPLY_CHECK_VERSION = "nizam.reply_check/14"
 REPLY_MAX_TOKENS = 1700
-MAX_SENTENCE_CHARS = 320
+MAX_SENTENCE_CHARS = 400            # a claim's own limit (contracts.MAX_CLAIM_CHARS); 320 until D-445
+MAX_OPTION_CHARS = 80
 MAX_LIMITS = 4                       # limits shown from the records, per answer
 LIMITS_PER_UNIT = 2
 # D-424: what each cited law applies to, how an application under it is heard, and the lists it prints, all read from
@@ -139,6 +140,7 @@ class Reply:
     lists: tuple = ()                # LawList
     other_laws: tuple = ()           # OtherLaw
     times: tuple = ()                # Line (by="record"): time limits in the cited lines no sentence tells (D-425)
+    reading_level: str = "citizen"   # whose register the reply was written in (D-432)
 
     def handles(self) -> tuple:
         """every packet handle the reader is shown a link to"""
@@ -153,7 +155,7 @@ class Reply:
 
         def lines(xs):
             return [dict(text=x.text, claims=list(x.claims), by=x.by, reason=x.reason) for x in xs]
-        return dict(version=REPLY_VERSION, policy=REPLY_POLICY_VERSION, schema=REPLY_SCHEMA_VERSION,
+        return dict(version=REPLY_VERSION, policy=policy_version(self.reading_level), schema=REPLY_SCHEMA_VERSION,
                     check=REPLY_CHECK_VERSION, prompt_sha256=self.prompt_sha256, failure=self.failure,
                     detail=self.detail, composed=self.composed, ms=self.ms,
                     completion=(dict(text=c.text, finish=c.finish, model=c.model, usage=c.usage) if c else None),
@@ -190,6 +192,17 @@ MAX_LIMIT_CHARS = 900
 LIMIT_OPENS_WITHIN = 250
 
 
+# "the same" with no noun after it, and a proviso whose subject is only "he" or "it"
+_POINTS_BACK = re.compile(r"\bthe\s+same\b(?=\s*(?:[.,;:\u2014]|provisions?\b|rule\b|unless\b|if\b|shall\b|may\b|is\b|to\b|by\b|$))|"
+                          r"^\W{0,4}Provided\s+(?:also\s+|further\s+|always\s+)?that\s+(?:he|she|it|they)\s+(?:shall|may)\b", re.I)
+
+
+# D-455: "Provided that where the complaint does not fall within its competence, the Commission shall forward the same": the
+# thing it points to is in its own opening clause, so the line before it ("(iv) non-registration of ...") is not wanted
+_POINTS_WITHIN = re.compile(r"^\W{0,4}Provided\s+(?:also\s+|further\s+|always\s+)?that\s+(?:where|if|when)\s+(?:the|a|an|any)\s+"
+                            r"\w+[^,]{10,},.*\bthe\s+same\b", re.I | re.S)
+
+
 def _limit_text(nodes: list, k: int) -> str | None:
     """node k as the reader sees it: a limit that opens a list ("... shall be released on bail\u2014") carries its list,
     or is not shown at all (cut there, it says something the law does not); amendment brackets and their numbers go"""
@@ -203,6 +216,12 @@ def _limit_text(nodes: list, k: int) -> str | None:
         if not items:
             return None
         text = " ".join([text] + items)
+    # D-447: "Provided that he shall pay for the same" (CrPC s. 165(5): for a copy of the record) was told to a reader as
+    # paying for the damage of the search. A proviso that points back is shown with the line it points to, or not at all
+    if _POINTS_BACK.search(text) and not _POINTS_WITHIN.search(text):
+        if k == 0:
+            return None
+        text = f"{nodes[k - 1]} {text}"
     text = re.sub(r"\]\s?\d{1,3}(?=\])", "]", text)
     text = " ".join(re.sub(r"\b\d{1,3}\s?\[|[\[\]]", "", text).split())
     return text if len(text) <= MAX_LIMIT_CHARS else None
@@ -284,6 +303,30 @@ def _cited(answer) -> list[str]:
     return list(dict.fromkeys(h for b in answer.blocks if b.kind in STATED for c in b.claims for h in c.citations))
 
 
+def reach_of(answer, packet) -> tuple:
+    """D-447: [(handle, line, handles it governs)]: what the Part or Chapter of a cited rule applies to, in the law's
+    words. The Succession Act's rule that children share equally stands in a Part that "shall not apply ... to the
+    property of any Hindu, Muslim, ...", and nothing in the rule itself says so"""
+    from nizam.generation import whole_rule as WR
+    from nizam.retrieval import law_frame as LF
+    div = ((packet.coverage or {}).get("frame") or {}).get("division") or {}
+    if not div:
+        return ()
+    handle_of = {it.unit_id: h for h, it in zip(packet.handles, packet.items)
+                 if h in answer.citations and it.kind == "provision" and it.role != "definition"}
+    cited = [(h, packet.item(h).unit_id) for h in _cited(answer)]
+    out = []
+    for uid, under in div.items():
+        governed = {h for h, u in cited if u in under}
+        if uid in handle_of and governed:
+            it = packet.item(handle_of[uid])
+            # the unit's own number and heading are not its words ('130. Application of Chapter 3 If no ...', D-455)
+            head = re.compile(r"^\W*(?:\d{1,4}[\w-]*\.\s*)?" + re.escape(" ".join((it.heading or "").split())) + r"\s*", re.I)
+            out += [(handle_of[uid], re.sub(r"^[\W_]*(?:\w{1,4}\)\s*)?", "", head.sub("", WR.tidy(t), count=1)), governed)
+                    for _kind, t in LF.division_lines(it.text)]
+    return tuple(out)
+
+
 def frame_of(answer, packet, start: int = 0) -> tuple:
     """(Limit, ...) of kind applies and procedure for the laws the answer cites, in the law's words. A line a claim
     already quotes is that claim's to state"""
@@ -296,6 +339,8 @@ def frame_of(answer, packet, start: int = 0) -> tuple:
     quoted = [" ".join(q.text.split()) for b in answer.blocks for c in b.claims for q in c.quotes if q.text]
     by_key = {it.key: h for h, it in zip(packet.handles, packet.items) if h in answer.citations}
     out: list[Limit] = []
+    for h, text, _governed in reach_of(answer, packet):          # D-447: before what the whole law applies to
+        out.append(Limit(f"L{start + len(out) + 1}", h, text, "applies"))
     for law in laws:
         for h, text in _narrowing(answer, packet, law)[:1]:
             out.append(Limit(f"L{start + len(out) + 1}", h, text, "applies"))
@@ -512,6 +557,98 @@ How to write:
 - Never tell the person what they should do in their own matter, and never predict how their case will end.
 """
 
+# D-432: the same reply for the app's other three readers. D-308 gave the claims an audience, but D-423's reply had one
+# policy, the citizen's, so an advocate or a judge who chose their mode still read "your landlord". Only what a reply
+# leads with, its headings and its register differ. What the reader may be told, and every check on it, is one rule for
+# all four (docs/13 §02: a mode changes density and defaults, never which law is served or a qualification). The shapes
+# follow how each reader's own papers are written: a bench memorandum states the elements, whether they are cumulative or
+# alternative, and stays neutral (Georgetown Law, "The Trial Court Bench Memorandum" and its memorandum checklist); an
+# advocate checks elements, exceptions and time; a student is shown what kind of rule each is and how they fit.
+REPLY_AUDIENCE_VERSION = "aud/1"
+_AUD_OPEN = "for the person who asked. You do not give legal\nadvice."
+_AUD_SHORT = """by saying what the law provides on the
+  person's facts."""
+_AUD_EXAMPLE = """("Your landlord can ask the Controller for an order to evict you, but only on a ground the law
+  lists")"""
+_AUD_SECTIONS = """- sections: up to three, each with a heading in the person's own words ("Does my landlord have to tell me first?")
+  and two to four points. Where a LIMIT of kind "applies" or "procedure" is given, say it in plain words, with every
+  number and condition it has: whom the law covers, and what notice and how many days to reply the person gets."""
+_AUD_NEXT = """- next_steps: up to three things the law allows the person to do, or that will happen next, each from a claim. Say
+  them as what the law allows or provides ("The law lets you ...", "The Controller must send you ..."), never as an
+  instruction ("you should", "you must"). A duty the law puts on the person is "The law requires you to ...". None
+  if no claim gives one."""
+_AUD_CHANGES = "- changes_if: facts that would change the answer, each from a claim. None if there are none."
+_AUD_VOICE = """- Talk to the person as "you" ("your landlord", "you"), one idea per sentence, about 20 words or fewer.
+- Use everyday words, not the law's ("move out", not "deliver vacant possession"). Where the person will meet a legal
+  word in real life (the Controller, the Rent Controller, the court), use it and say once what it is."""
+_AUD_WHO = 'your sentence says "you" or "the tenant", never the landlord.'
+_IMPERSONAL = """- Write impersonally, by the parties' roles in the law ("the landlord", "the tenant", "the Controller"); never "you" or
+  "your". One rule per sentence, about 30 words or fewer."""
+_AUDIENCE = {
+    "lawyer": {
+        _AUD_OPEN: "for an advocate. You do not give legal\nadvice.",
+        _AUD_SHORT: "by stating the rule and\n  the condition it turns on.",
+        _AUD_EXAMPLE: '("The Controller may order the eviction of a tenant only on a ground the law lists")',
+        _AUD_SECTIONS: """- sections: up to three, headed "Elements", "Exceptions and provisos" and "Procedure and time", in that order, leaving
+  out one no claim or limit fills. One to four points each. Under Elements: who, which act, on what condition, with what
+  consequence, and whether the conditions are cumulative or alternative where the claims say so. Every number, period
+  and forum a LIMIT of kind "applies" or "procedure" gives belongs in its section.""",
+        _AUD_NEXT: """- next_steps: up to three remedies or steps the law opens, each from a claim: the forum, the application and its time,
+  stated as law ("An application lies to the Controller within 30 days"), never as an instruction. None if no claim
+  gives one.""",
+        _AUD_CHANGES: """- changes_if: the facts the outcome turns on, which a party would have to establish, each from a claim. None if there
+  are none.""",
+        _AUD_VOICE: _IMPERSONAL + """
+- Keep the statute's own terms ("deliver vacant possession", "bona fide requirement"); do not explain or replace them.""",
+        _AUD_WHO: 'your sentence says "the tenant", never the landlord.'},
+    "judge": {
+        _AUD_OPEN: "for a judge or judicial officer. You do not give legal\nadvice and you suggest no decision.",
+        _AUD_SHORT: "by stating what the law\n  provides on the point, neutrally.",
+        _AUD_EXAMPLE: '("The law allows an order of eviction only where the Controller is satisfied of a ground it lists")',
+        _AUD_SECTIONS: """- sections: up to three, headed "What must be shown", "Exceptions and limits" and "Jurisdiction and procedure", in that
+  order, leaving out one no claim or limit fills. One to four points each. Under the first: each ingredient the law
+  requires as its own point, and whether they are cumulative or alternative where the claims say so. Every number and
+  period a LIMIT of kind "applies" or "procedure" gives belongs in its section.""",
+        _AUD_NEXT: """- next_steps: up to three powers or duties the law gives the court or authority on the point, each from a claim ("The
+  Controller may ...", "The Controller shall ..."). Keep "may" and "shall" exactly as the claim has them. None if no
+  claim gives one.""",
+        _AUD_CHANGES: """- changes_if: the findings of fact on which the law gives a different result, each from a claim, stated both ways where
+  the claims allow it and without saying which is likelier. None if there are none.""",
+        _AUD_VOICE: _IMPERSONAL + """
+- Keep the statute's own terms, and keep apart what the law requires, what it permits and what it forbids.
+- Never weigh evidence, favour a side or say how the matter should be decided.""",
+        _AUD_WHO: 'your sentence says "the tenant", never the landlord.'},
+    "student": {
+        _AUD_OPEN: "for a law student. You do not give legal\nadvice.",
+        _AUD_SHORT: "by stating the rule in\n  one clear sentence.",
+        _AUD_EXAMPLE: '("A tenant can be evicted only by an order of the Controller, on a ground the law lists")',
+        _AUD_SECTIONS: """- sections: up to three, headed "The rule", "How the parts fit together" and "Terms to know", in that order, leaving out
+  one no claim or limit fills. One to four points each. Say what kind of rule a point is where the claim shows it (a
+  duty, a power, a condition, an exception, a penalty) and what an exception does to the rule it qualifies. Under Terms
+  to know, give a term's meaning only where a claim or limit states it.""",
+        _AUD_NEXT: """- next_steps: up to three steps by which the law works in practice, in order, each from a claim ("The landlord applies
+  to the Controller", "The Controller sends the tenant a notice"). None if no claim gives one.""",
+        _AUD_CHANGES: """- changes_if: "what if" points: a fact a claim makes decisive and the different result it leads to. None if there are
+  none.""",
+        _AUD_VOICE: _IMPERSONAL + """
+- Use the law's own term, and say it in plain words the first time, using only what the claims say.""",
+        _AUD_WHO: 'your sentence says "the tenant", never the landlord.'},
+}
+
+
+def policy_for(reading_level: str) -> str:
+    """the reply policy for this reader; the citizen's (and any unknown level's) is REPLY_POLICY itself"""
+    out = REPLY_POLICY
+    for old, new in _AUDIENCE.get(reading_level, {}).items():
+        if out.count(old) != 1:
+            raise ValueError(f"reply policy: the {reading_level} text replaces a passage that is not there once")
+        out = out.replace(old, new)
+    return out
+
+
+def policy_version(reading_level: str) -> str:
+    return REPLY_POLICY_VERSION + (f"+{REPLY_AUDIENCE_VERSION}-{reading_level}" if reading_level in _AUDIENCE else "")
+
 _SCHEMA_ITEM_MAX = 4
 ANSWER_TYPES = ("yes", "no", "not_yet", "depends", "direct", "cannot_answer")
 
@@ -585,7 +722,8 @@ def schema(ids: list[str], facts: list[str], types: tuple = OFFERED_TYPES) -> di
                       "properties": {"fact": {"enum": list(facts)},
                                      "text": {"type": "string", "minLength": 1, "maxLength": 200},
                                      "options": {"type": "array", "maxItems": 4,
-                                                 "items": {"type": "string", "minLength": 1, "maxLength": 40}}}}]})
+                                                 "items": {"type": "string", "minLength": 1,
+                                                           "maxLength": MAX_OPTION_CHARS}}}}]})
     return {"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": REPLY_SCHEMA_VERSION,
             "type": "object", "additionalProperties": False,
             # the sentence first, its label after: with the label first the writer named "yes" and then had to make the
@@ -608,7 +746,7 @@ def _law_of(answer, handle: str) -> str | None:
     from nizam.generation.prompt import law_name
     c = answer.citations.get(handle)
     label = getattr(c, "label", None) or ""
-    title = re.split(r",\s*(?:s|ss|art|arts|r|rr|reg|O|para|sch|Sch)\.?\s", label)[0]
+    title = re.split(r",\s*(?:(?:s|ss|art|arts|r|rr|reg|O|para|sch|Sch)\.?\s|Order\s+[IVXL]+\b)", label)[0]
     return law_name(title) if title else None
 
 
@@ -618,7 +756,7 @@ def place_name(territory: str | None) -> str:
         territory or "", "Pakistan (federal law, and every province where no place was chosen)")
 
 
-def messages(answer, packet, limits: tuple) -> tuple:
+def messages(answer, packet, limits: tuple, reading_level: str = "citizen") -> tuple:
     claims = []
     for b in answer.blocks:
         if b.kind not in STATED:
@@ -631,12 +769,12 @@ def messages(answer, packet, limits: tuple) -> tuple:
     facts = [dict(id=str(f[0]), question=str(f[1])) for f in _facts(answer, packet)]
     data = dict(QUESTION=packet.question, SCOPE=dict(place=place_name(packet.territory), date=str(packet.as_of)),
                 CLAIMS=claims, LIMITS=lims, NOT_FOUND=not_found, QUESTIONS=facts)
-    return (dict(role="system", content=REPLY_POLICY),
+    return (dict(role="system", content=policy_for(reading_level)),
             dict(role="user", content="DATA:\n" + json.dumps(data, ensure_ascii=False, indent=1)))
 
 
-def prompt_sha256(msgs: tuple, sch: dict) -> str:
-    return hashlib.sha256(json.dumps(dict(policy=REPLY_POLICY_VERSION, messages=msgs, schema=sch),
+def prompt_sha256(msgs: tuple, sch: dict, reading_level: str = "citizen") -> str:
+    return hashlib.sha256(json.dumps(dict(policy=policy_version(reading_level), messages=msgs, schema=sch),
                                      ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
@@ -771,11 +909,36 @@ _THE_ONE = re.compile(r"\bthe\s+(?:one|single|sole)\s+(?:\w+\s+)?(?:way|route|gr
 _ONLY_ONE = re.compile(r"\b(?:only|solely|sole|single|one|no\s+other)\b", re.I)
 
 
+# D-445: "terrorism punishable with death or imprisonment", where the law says "or imprisonment for life"
+_DEATH_OR_JAIL = re.compile(r"\bdeath\s*(?:,|or)\s+(?:with\s+)?imprisonment\b(?=\s*(?:[.,;:]|or\b|and\b|$))", re.I)
+_DEATH_OR_LIFE = re.compile(r"\bdeath\s*(?:,|or)\s+(?:with\s+)?(?:imprisonment\s+for\s+life|life\s+imprisonment)\b", re.I)
+
+
+# D-447: what a reader could be made to pay, lose or suffer, by the stems that say it
+_LIABLE = {"damage": r"damag\w*|harm\w*|injur\w*|destroy\w*|loss\w*", "compensation": r"compensat\w*|damages|indemni\w*",
+           "fine": r"fine[sd]?|penalt\w*|punish\w*", "penalty": r"penal\w*|fine[sd]?|punish\w*",
+           "refund": r"refund\w*|repa(?:y|id)\w*|return\w*|restor\w*",
+           "interest": r"interest|mark-?up|profit\w*", "fee": r"fees?|cost\w*|charg\w*",
+           "arrest": r"arrest\w*|apprehen\w*|custody|detain\w*|detention", "deposit": r"deposit\w*|advance\w*|secur\w*|bond\w*",
+           "eviction": r"evict\w*|eject\w*|vacat\w*|possession", "forfeiture": r"forfeit\w*|confiscat\w*"}
+_LIABLE_WORD = {k: re.compile(r"\bpenalt(?:y|ies)\b" if k == "penalty" else rf"\b{k}s?\b", re.I) for k in _LIABLE}
+
+
+def _liability_added(text: str, said: str) -> str | None:
+    """a payment, loss or punishment the sentence tells of and nothing it cites names"""
+    for k, rx in _LIABLE_WORD.items():
+        if rx.search(text) and not re.search(rf"\b(?:{_LIABLE[k]})\b", said, re.I):
+            return k
+    return None
+
+
 def check_sentence(text: str, ids: tuple, claims: dict, limits: dict, answer, packet, laws_known: set,
                    where: str) -> str | None:
     """the first reason a reply sentence fails, or None. claims: {id: RenderedClaim}; limits: {id: Limit}"""
     if not ids:
         return "REPLY_UNSUPPORTED: the sentence rests on no claim"
+    if t0._cut_off(text, MAX_SENTENCE_CHARS):           # D-445: "... punishable with death or imr"
+        return f"REPLY_CUT: the sentence reaches the {MAX_SENTENCE_CHARS}-character limit"
     bad = t0.forbidden(text)
     if bad:
         return f"REPLY_FORBIDDEN: {bad}"
@@ -800,6 +963,10 @@ def check_sentence(text: str, ids: tuple, claims: dict, limits: dict, answer, pa
     for m in _SYSTEM_WORDS.finditer(text):
         if m.group(0).lower() not in said or re.fullmatch(r"[CLEF]\d{1,3}", m.group(0)):
             return f"REPLY_SYSTEM_WORDS: {m.group(0)!r}"
+    # the whole answer's subject may be named beside the claim it cites (its eviction claims, its notice rule)
+    new = _liability_added(text, "\n".join([said, packet.question or "", *(c.text for c in claims.values())]))
+    if new:
+        return f"REPLY_LIABILITY: {new!r} is in no claim or cited law"
     expanded = _expand(text)
     m = _ABSOLUTE.search(text)
     if m and not any(_ABSOLUTE.search(s) for s in stated) and not any(re.search(r"\bno\b[^.;]{0,80}\bshall\b", s, re.I)
@@ -834,6 +1001,12 @@ def check_sentence(text: str, ids: tuple, claims: dict, limits: dict, answer, pa
     for law in laws_known - cited_laws:
         if law and len(law) > 6 and law in t1._law_key(text) and law not in told:
             return f"REPLY_LAWNAME: names a law its claims do not cite ({law})"
+    if _DEATH_OR_JAIL.search(text) and any(_DEATH_OR_LIFE.search(s) for s in stated) \
+            and not any(_DEATH_OR_JAIL.search(s) for s in stated):
+        return "REPLY_PUNISHMENT: says imprisonment where its claim says imprisonment for life"
+    other = t1.other_premises(text, items, packet)      # D-445
+    if other:
+        return f"REPLY_PREMISES: {other}, and the sentence does not say so"
     m = _THE_ONE.search(text)                           # D-425: "The one route with no application is personal use"
     if m and not any(_ONLY_ONE.search(s) for s in stated):
         return f"REPLY_EXCLUSIVE: {m.group(0)!r} no claim says"
@@ -909,11 +1082,20 @@ def _asks_known_place(q: str, territory: str | None) -> bool:
     return bool(territory) and bool(_PLACE_QUESTION.search(q or ""))
 
 
+# D-455: "Does the theft involve a cognizable offence?" is a question of law: the reader asked it, and cannot answer it
+_ASKS_LAW = re.compile(r"\b(?:non-?\s?)?(?:cognizable|bailable|compoundable)\b|\bwithin\s+the\s+meaning\b|\bas\s+defined\b|"
+                       r"\bsub-?section\b|\bunder\s+(?:section|article)\b|\befficacious\b|\bmaintainable\b", re.I)
+
+
+def _asks_law(q: str) -> bool:
+    return bool(_ASKS_LAW.search(q or ""))
+
+
 def _facts(answer, packet) -> list:
     """the questions worth asking back: one that turns only on a law the answer does not use ("Is the property a
     hotel?", from the Cantonments Act, in an answer from the Sindh Ordinance) changes nothing the reader was told"""
     laws = {_law_id(packet.item(h)) for h in _cited(answer)}
-    return [f for f in answer.missing_facts
+    return [f for f in answer.missing_facts if not _asks_law(str(f[1]))
             if len(f) < 3 or not f[2] or any(_law_id(packet.item(h)) in laws for h in f[2])]
 
 
@@ -1019,6 +1201,70 @@ def composed(answer, packet, limits: tuple, failure: str | None = None, detail: 
 
 
 WHO_CAN = "The law says who can use this: \u201c{}\u201d."
+WHAT_IT_COVERS = "The law says what this rule covers: \u201c{}\u201d."            # D-447
+
+
+# a scope line stands beside the rule only where it leaves something out; 'this Part shall apply to employers and employees'
+# is shown with what the law applies to, below the answer (D-455)
+_LEAVES_OUT = re.compile(r"\b(?:shall\s+not|not\s+apply|does\s+not|nothing\s+in|only|except|other\s+than|save\s+as|unless)\b", re.I)
+NOT_STARTED = ("The {} starts on a date the Government sets by notice. No such notice is held here, so this answer does not "
+               "confirm that it has started.")
+
+
+def _with_start(rep: Reply, answer, packet) -> Reply:
+    """D-455: a recent law that starts only when the Government notifies a date, and whose notice is not held, is said to be
+    so at the end of the short answer: a reader must not act on a law that may not have begun"""
+    said, out = set(), []
+    for x in (*rep.short, *(x for _h, xs in rep.sections for x in xs), *rep.next_steps):
+        for h in x.citations:
+            it = packet.item(h)
+            facts = dict(it.facts or ()) if it is not None and it.kind == "provision" else {}
+            if facts.get("starts_by") == "notice" and _law_id(it) not in said:
+                said.add(_law_id(it))
+                name = re.sub(r"^the\s+", "", _law_of(answer, h) or it.label.rsplit(",", 1)[0], flags=re.I)
+                out.append(Line(NOT_STARTED.format(name), (), (h,), "law"))
+    return replace(rep, short=rep.short + tuple(out)) if out else rep
+
+
+def in_a_list(line: Line, lists: tuple) -> bool:
+    """a line in the law's words that a shown list of the same unit already prints, word for word"""
+    def words(t: str) -> str:
+        return " " + " ".join(re.findall(r"\w+", t.lower())) + " "
+    return line.by == "record" and any(
+        x.handle in line.citations and words(line.text) in words(" ".join(
+            [x.opener, *(f"{lb} {t}" for _d, lb, t in x.items), *x.tail])) for x in lists)
+
+
+def _with_reach(rep: Reply, answer, packet) -> Reply:
+    """D-447: what a rule's own Part or Chapter leaves out stands beside the first sentence that rests on the rule, in
+    the law's words, unless a sentence before it already cites that line. Read at the end of a page it is read too late:
+    a Muslim family would already have been told that a daughter's share is equal"""
+    from dataclasses import replace
+    for h, text, governed in reach_of(answer, packet):
+        if not _LEAVES_OUT.search(text):
+            continue
+        line = Line(WHAT_IT_COVERS.format(text.rstrip(". ")), (), (h,), "law")
+
+        def put(xs: tuple) -> tuple[tuple, bool]:
+            for k, x in enumerate(xs):
+                if h in x.citations and x.by != "record":
+                    return xs, True
+                if governed & set(x.citations):
+                    if any(h in y.citations and y.by != "record" for y in xs[k:]):
+                        return xs, True
+                    return xs[:k + 1] + (replace(line, claims=x.claims),) + xs[k + 1:], True
+            return xs, False
+        short, done = put(rep.short)
+        sections = list(rep.sections)
+        for i, (head, xs) in enumerate(sections):
+            if done:
+                break
+            xs, done = put(xs)
+            sections[i] = (head, xs)
+        rep = replace(rep, short=short, sections=tuple(sections),
+                      applies=tuple(x for x in rep.applies if not (h in x.citations and x.text == text)) if done
+                      else rep.applies)
+    return rep
 
 
 def whole(rep: Reply, answer, packet) -> Reply:
@@ -1043,7 +1289,10 @@ def whole(rep: Reply, answer, packet) -> Reply:
     short = put(rep.short)
     rep = replace(rep, short=short, sections=tuple((h, put(xs)) for h, xs in rep.sections),
                   next_steps=put(rep.next_steps), changes_if=put(rep.changes_if))
+    rep = _with_start(_with_reach(rep, answer, packet), answer, packet)
     listed = {" ".join(i[2].split()) for x in rep.lists for i in x.items}
+    # D-432: a proviso that opens a list is shown once, as the whole list, not a second time as a condition
+    rep = replace(rep, limits=tuple(x for x in rep.limits if not in_a_list(x, rep.lists)))
     follows = tuple(Line(t, (), (h,), "record") for h, t in WR.after(answer, packet, STATED)
                     if t not in listed and not any(t in " ".join(x.text.split()) for x in rep.limits))[:MAX_FOLLOWS]
     rep = replace(rep, limits=rep.limits + follows)
@@ -1060,6 +1309,15 @@ def whole(rep: Reply, answer, packet) -> Reply:
 
 # "[C3, L1]" or "(C2)" at a sentence's end: the writer's ids, which its claims list already carries (check /2)
 _ID_TAIL = re.compile(r"\s*[\[(]\s*[CL]\d{1,2}(?:\s*[,;]\s*[CL]\d{1,2})*\s*[\])]\s*(?=[.;]?\s*$)")
+
+
+# "If your brother is female": the writer put the asker's relative into a rule for the other sex (D-455)
+_KIN_SEX = re.compile(r"\b(?:your|the)\s+(?:(?:brother|father|son|husband|uncle|nephew)(?=\s+is\s+(?:a\s+)?(?:female|woman|girl)\b)|"
+                      r"(?:sister|mother|daughter|wife|aunt|niece)(?=\s+is\s+(?:a\s+)?(?:male|man|boy)\b))", re.I)
+
+
+def _own_sex(text: str) -> str:
+    return _KIN_SEX.sub(lambda m: "The person" if m.group(0)[0].isupper() else "the person", text)
 
 
 def _read(text: str, ids: set, facts: set) -> dict:
@@ -1079,7 +1337,7 @@ def _read(text: str, ids: set, facts: set) -> dict:
             bad = [i for i in p["claims"] if i not in ids]
             if bad:
                 raise t0.T0Error("SCHEMA_INVALID", f"{where} cites unknown ids {bad}")
-            out.append((_ID_TAIL.sub("", p["text"]).strip()[:MAX_SENTENCE_CHARS], tuple(dict.fromkeys(p["claims"]))))
+            out.append((_own_sex(_ID_TAIL.sub("", p["text"]).strip())[:MAX_SENTENCE_CHARS], tuple(dict.fromkeys(p["claims"]))))
         return out
     if obj["answer_type"] not in ANSWER_TYPES:
         raise t0.T0Error("SCHEMA_INVALID", "answer_type")
@@ -1089,7 +1347,7 @@ def _read(text: str, ids: set, facts: set) -> dict:
     for s in obj["sections"]:
         if not isinstance(s, dict) or set(s) != {"heading", "points"} or not isinstance(s["heading"], str):
             raise t0.T0Error("SCHEMA_INVALID", "a section is not {heading, points}")
-        secs.append((s["heading"].strip()[:90], points(s["points"], "sections")))
+        secs.append((_own_sex(s["heading"].strip())[:90], points(s["points"], "sections")))
     qb = obj["question_back"]
     if qb is not None:
         if not isinstance(qb, dict) or set(qb) != {"fact", "text", "options"} or qb["fact"] not in facts:
@@ -1099,8 +1357,13 @@ def _read(text: str, ids: set, facts: set) -> dict:
                 question=qb)
 
 
-def compose(answer, packet, provider, max_tokens: int = REPLY_MAX_TOKENS) -> Reply:
-    """one call, no retry; every sentence checked; the verified claims fill every gap (module docstring)"""
+def compose(answer, packet, provider, max_tokens: int = REPLY_MAX_TOKENS, reading_level: str = "citizen") -> Reply:
+    """one call, no retry; every sentence checked; the verified claims fill every gap (module docstring). reading_level
+    chooses the reply's register and headings only (D-432)"""
+    return replace(_compose(answer, packet, provider, max_tokens, reading_level), reading_level=reading_level)
+
+
+def _compose(answer, packet, provider, max_tokens: int, reading_level: str) -> Reply:
     limits = limits_of(answer, packet)
     limits += frame_of(answer, packet, len(limits))
     claims = _claims_by_id(answer)
@@ -1110,12 +1373,12 @@ def compose(answer, packet, provider, max_tokens: int = REPLY_MAX_TOKENS) -> Rep
     facts = [str(f[0]) for f in _facts(answer, packet)]
     if not ids:
         return composed(answer, packet, limits, failure="NOTHING_TO_WRITE", detail="no verified claim to write from")
-    sch, msgs = schema(ids, facts), messages(answer, packet, limits)
-    sha = prompt_sha256(msgs, sch)
+    sch, msgs = schema(ids, facts), messages(answer, packet, limits, reading_level)
+    sha = prompt_sha256(msgs, sch, reading_level)
     t = time.perf_counter()
     out = provider.complete(ProviderRequest(messages=msgs, json_schema=sch, schema_version=REPLY_SCHEMA_VERSION,
                                             max_tokens=max_tokens, temperature=0.0,
-                                            prefix_cache_key=f"{REPLY_POLICY_VERSION}|{REPLY_SCHEMA_VERSION}"))
+                                            prefix_cache_key=f"{policy_version(reading_level)}|{REPLY_SCHEMA_VERSION}"))
     ms = round((time.perf_counter() - t) * 1000)
     if isinstance(out, ProviderFailure) or not isinstance(out, ProviderCompletion):
         code = getattr(out, "code", "PROVIDER_UNAVAILABLE")
@@ -1167,9 +1430,13 @@ def judged(answer, packet, limits: tuple, got: dict, completion=None, sha=None, 
     checked: list[tuple[str, str, tuple, str | None]] = []
     tags: list[str] = []                               # each sentence's own name, for its verdict
     for where, ps in parts:
+        cut: set = set()                                # the claims of a sentence cut just before this one
         for k, (text, ids) in enumerate(ps):
             text = _found(text)                         # a claim that says it lets the sentence say it
             why = check_sentence(text, ids, claims, lims, answer, packet, laws_known, where)
+            if cut & set(ids):                          # D-445: the writer went on in the next point ("Government.")
+                why = why or "REPLY_CUT: goes on from a sentence cut at its limit"
+            cut = set(ids) if (why or "").startswith("REPLY_CUT: the") else set()
             checked.append((where, text, ids, why))
             tags.append(f"{where}#{k + 1}")
             verdicts.append((f"{where}#{k + 1}", "reject" if why else "pass", why))
@@ -1289,8 +1556,11 @@ def judged(answer, packet, limits: tuple, got: dict, completion=None, sha=None, 
                  for k in ("limit", "applies", "procedure")}
     q = got.get("question")
     if q is not None:
-        why = t0.forbidden(q["text"]) or (_SYSTEM_WORDS.search(q["text"]) and "system words") or \
+        if any(len(o) >= MAX_OPTION_CHARS - 1 for o in q.get("options") or []):     # D-445: a choice cut short is no choice
+            q = dict(q, options=[])
+        why = t0.forbidden(q["text"]) or (t0.cut_question(q["text"]) and "cut at its limit") or (_SYSTEM_WORDS.search(q["text"]) and "system words") or \
             (_asks_known_place(q["text"], packet.territory) and "asks the place the scope already gives") or \
+            (_asks_law(q["text"]) and "asks what the law is, not a fact") or \
             next((t0.forbidden(o) for o in q.get("options") or [] if t0.forbidden(o)), None)
         verdicts.append(("question_back", "reject" if why else "pass", why or None))
         if why:                                         # its question refused: the answer's own instead
@@ -1322,4 +1592,5 @@ class _Stored:
 
 def rejudge(answer, packet, rec: dict) -> Reply:
     """the stored reply re-read and every sentence re-judged by today's checks, from the replayed verified answer"""
-    return compose(answer, packet, _Stored(rec))
+    level = str(rec.get("policy") or "").partition(f"+{REPLY_AUDIENCE_VERSION}-")[2] or "citizen"
+    return compose(answer, packet, _Stored(rec), reading_level=level)

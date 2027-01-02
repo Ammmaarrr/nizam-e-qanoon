@@ -524,3 +524,48 @@ def test_the_grounds_of_an_order_need_less_in_common_than_any_other_list():
                       "premises within such period as may be specified in the order, if he is satisfied that\u2014", said)
     assert not _same_rule("13. Obligations of tenant (1) Subject to the tenancy agreement, a tenant shall\u2014", said)
     assert not _same_rule("(3) The Tribunal shall reject a complaint if it is satisfied that\u2014", said)
+
+
+# ------------------------------------------------------------------------------------------------ the four readers (D-432)
+
+def test_the_citizens_policy_is_the_measured_one_and_each_other_reader_has_their_own():
+    texts = {k: R.policy_for(k) for k in ("citizen", "student", "lawyer", "judge")}
+    assert texts["citizen"] == R.REPLY_POLICY and R.policy_version("citizen") == R.REPLY_POLICY_VERSION
+    assert len(set(texts.values())) == 4
+    for k, t in texts.items():
+        # what a reader may be told is one rule for all four: only register, headings and order differ
+        for shared in ("You add nothing", "Never drop a condition", "Never write a section, article, clause",
+                       "never predict how their case will end", 'Never say "always" or "never" unless a claim does'):
+            assert shared in t, (k, shared)
+    for k in ("student", "lawyer", "judge"):
+        assert 'Talk to the person as "you"' not in texts[k] and 'never "you"' in texts[k]
+        assert R.policy_version(k).endswith(f"+{R.REPLY_AUDIENCE_VERSION}-{k}")
+    assert "suggest no decision" in texts["judge"] and "Never weigh evidence" in texts["judge"]
+
+
+@pytest.mark.parametrize("level", ["citizen", "student", "lawyer", "judge"])
+def test_a_readers_reply_is_asked_for_recorded_and_replayed_in_their_own_register(level):
+    out, p = _answer()
+    prov = ScriptedProvider(_reply(sections=(("Elements", (("Anyone who accepts a gratification can be punished with a fine.",
+                                                              ["C2"]),)),)))
+    rep = R.compose(out, p, prov, reading_level=level)
+    assert prov.seen[0].messages[0]["content"] == R.policy_for(level)
+    rec = rep.record()
+    assert rec["policy"] == R.policy_version(level)
+    again = R.rejudge(out, p, rec)                       # INV-3: the stored reply, with the prompt it was asked with
+    assert again.prompt_sha256 == rec["prompt_sha256"] and again.reading_level == level
+    assert [list(v) for v in again.verdicts] == rec["verdicts"]
+
+
+def test_a_proviso_a_shown_list_prints_whole_is_not_shown_again_as_a_condition():
+    """D-432: s.497's third proviso was shown twice in one answer"""
+    lst = R.LawList("E1", "Provided further that the Court shall direct release—",
+                    ((0, "a", "who has been detained for one year; or"), (0, "b", "who has been detained for two years:")),
+                    ("Provided that this does not apply to a previous convict.",))
+    both = "Provided further that the Court shall direct release— (a) who has been detained for one year; or (b) who has been detained for two years:"
+    line = lambda t, h="E1", by="record": R.Line(t, ("L1",), (h,), by)
+    assert R.in_a_list(line(both), (lst,))
+    assert R.in_a_list(line("Provided that this does not apply to a previous convict."), (lst,))
+    assert not R.in_a_list(line(both, h="E2"), (lst,))                                  # another section's own words
+    assert not R.in_a_list(line("Provided that the Court shall record its reasons."), (lst,))
+    assert not R.in_a_list(line(both, by="reply"), (lst,))                              # a sentence is never a copy

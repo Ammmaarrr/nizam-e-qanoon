@@ -25,8 +25,18 @@ StatusWording lawStatusWording({
   String? commencedOn,
 }) {
   switch (currency) {
+    case 'not_yet':
+      // D-427: the date chosen is before the law was made, or before it commenced
+      return reason == 'not_yet_commenced'
+          ? StatusWording(Standing.notLaw, 'Not yet in force',
+              'On the date chosen this law had been made but had not commenced'
+              '${commencedOn == null ? '' : '. It came into force on $commencedOn'}.')
+          : const StatusWording(Standing.notLaw, 'Not yet made', 'This law did not exist on the date chosen.');
     case 'current':
       switch (reason) {
+        case 'in_force_then':
+          return StatusWording(Standing.inForce, 'In force then',
+              'It was law on the date chosen. It stopped being law later${_on(repealedOn ?? notCurrentFrom)}.');
         case 'owner_presumption_in_force':
           return const StatusWording(
             Standing.presumed,
@@ -138,6 +148,9 @@ String printedLabel(String kind, String? label) {
   if (label == null || label.isEmpty) return '';
   const bracketed = {'subsection', 'clause', 'subclause', 'sub_clause', 'paragraph', 'subparagraph', 'item'};
   if (bracketed.contains(kind)) return label.startsWith('(') ? label : '($label)';
+  // A Code's Rule comes with its Order, 'ORDER VII, 11' (D-455).
+  final inOrder = kind == 'rule' ? RegExp(r'^ORDER (\S+), (.+)$').firstMatch(label) : null;
+  if (inOrder != null) return 'Order ${inOrder[1]}, Rule ${inOrder[2]}';
   if (kind == 'section' || kind == 'article' || kind == 'rule' || kind == 'regulation') return '$label.';
   return label;
 }

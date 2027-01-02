@@ -21,6 +21,7 @@ from dataclasses import replace
 
 from nizam.generation.packet import EvidencePacket
 from nizam.generation.render import RenderedDraft
+from nizam.shared import premises
 
 _ONES = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
                                     "fourteen fifteen sixteen seventeen eighteen nineteen".split())}
@@ -590,6 +591,52 @@ def condition_disclosed(marker: str, sources: list[str], others: list[tuple[str,
     return False
 
 
+# D-448: "no such officer shall search ... except, (a) ... with the prior permission in writing of a Sessions Judge; and
+# (b) ... of the High Court" (CrPC s. 165) said as "may not search ... without prior written permission from a Sessions
+# Judge or the High Court". A ban with "without P" keeps the ban's "except with P" when P is what the exception opens on
+_BANNED_WITHOUT = re.compile(r"\b(?:not|no|never|cannot|can't|neither|nor)\b[^.;]{0,200}?\bwithout\s+([^.;]{4,160})", re.I)
+_EXCEPTION_REACH = 700
+
+
+def _without_what_it_excepts(claim: str, marker: str, after: str) -> bool:
+    m = _BANNED_WITHOUT.search(claim)
+    if not m or not re.match(r"except|unless|save", marker, re.I):
+        return False
+    said = {w[:4] for w in _content(m.group(1)) - {"from", "first"}}
+    # the exception's own words end where the rule's verb begins: "unless he is the Collector ..., shall not, without the
+    # leave of the Court, remove the ward" (Guardians and Wards Act s. 26) excepts the Collector, not the Court's leave
+    verb = _MODAL.search(after)
+    held = {w[:4] for w in _content(after[:verb.start()] if verb else after)}
+    return len(said) >= 2 and len(said & held) * 4 >= len(said) * 3
+
+
+_POINTS_TO_SUBSECTIONS = re.compile(r"\bsubject\s+to\s+(?:the\s+provisions?\s+of\s+)?sub-?\s?sections?\s*"
+                                    r"((?:\(\s*\d{1,2}[A-Z]?\s*\)(?:\s*(?:,|and|or)\s*)*)+)", re.I)
+_SUBSECTION_OPENS = re.compile(r"(?m)^\W*\(\s*(\d{1,2}[A-Z]?)\s*\)")
+
+
+def qualifier_disclosed(quotes: list[str], sources: list[str], others: list[tuple[str, list[str]]]) -> bool:
+    """D-448: "shall, subject to the provisions of sub-section (3), be entitled ... to the same share as a son" (Hindu
+    Women's Rights to Property Act, s. 3), beside a claim that states sub-section (3) itself ("a limited interest known
+    as a Hindu woman's estate"): the reader is told what the share is subject to. Every sub-section a quote points to
+    must be quoted by another standing claim of the same section; a pointer to another section is never read here"""
+    asked = 0
+    for q in quotes:
+        if not dropped_qualifier("", [q]):
+            continue
+        m = _POINTS_TO_SUBSECTIONS.search(q)
+        src = next((s for s in sources if _norm(q) in _norm(s)), None)
+        if not m or src is None:
+            return False
+        asked += 1
+        opens = [(x.group(1), x.start()) for x in _SUBSECTION_OPENS.finditer(src)]
+        body = {n: _norm(src[at:opens[k + 1][1] if k + 1 < len(opens) else len(src)]) for k, (n, at) in enumerate(opens)}
+        for n in re.findall(r"\d{1,2}[A-Z]?", m.group(1)):
+            if not any(_norm(o) and _norm(o) in body.get(n, "") for _t, qs in others for o in qs):
+                return False
+    return asked > 0
+
+
 def dropped_condition(claim: str, quotes: list[str], sources: list[str]) -> str | None:
     """D-316: a condition or exception in the quote's own clause, near it, that the claim does not keep, or None.
     Every condition there is read: keeping one ('except where livestock') does not keep another ('save as provided by
@@ -616,8 +663,13 @@ def dropped_condition(claim: str, quotes: list[str], sources: list[str]) -> str 
                     continue
                 if j >= 0 and m.start() >= j + len(nq) and _NEW_CLAUSE.search(outside, j + len(nq), m.start()):  # (c)
                     continue
-                if not condition_kept(claim, m.group(0), clause):
-                    return m.group(0)
+                if condition_kept(claim, m.group(0), clause):
+                    continue
+                at = _norm(src).find(sent)
+                if at >= 0 and _without_what_it_excepts(claim, m.group(0),
+                                                        _norm(src)[at + m.end():at + m.end() + _EXCEPTION_REACH]):
+                    continue
+                return m.group(0)
             break
     return None
 
@@ -757,6 +809,22 @@ def _law_key(s: str) -> str:
     return re.sub(r"[^a-z]+", " ", s).strip()
 
 
+def _copies(packet) -> dict:
+    """{unit id: its law and number}, one value for every print of the same unit: the corpus holds the federal and a
+    provincial print of many Acts ('Pakistan Penal Code, 1860, s. 489F' and '..., 489-F'), a judgment is linked to one of them
+    and the answer may cite the other. Until D-455 a judgment on s.489F was refused beside an answer on s.489-F"""
+    out = {}
+    for it in packet.items:
+        if it.kind != "provision" or not it.unit_id or not it.label:
+            continue
+        m = re.match(r"(?P<law>.*?\b(?:1[6-9]|20)\d\d)\s*,\s*"
+                     r"(?P<unit>Order\s+\w+(?:,\s*Rule\s+[\w-]+)?|(?:s\.|Art\.|r\.|reg\.|Section|Article)?\s*[\w-]+)", it.label)
+        if m:
+            unit = re.sub(r"^(?:s|art|r|reg|section|article)\.?\s+|[\s-]", "", m.group("unit").lower())
+            out[it.unit_id] = (_law_key(m.group("law")), re.search(r"\d{4}$", m.group("law")).group(0), unit)
+    return out
+
+
 def unknown_law_name(claim: str, known: set[str]) -> str | None:
     """D-316: a law the claim names that is not among the packet's laws (by title, ignoring year and 'The'), or None"""
     for m in _LAW_NAME.finditer(claim):
@@ -796,6 +864,23 @@ def _without_held_titles(text: str, names: str) -> str:
         k = _law_key(_TITLE_LEAD.sub("", m.group(1)))
         return " " if len(k.split()) >= 2 and any(k in h for h in held) else m.group(0)
     return _LAW_NAME.sub(blank, text)
+
+
+# D-445. Rent law gives a home and a shop different grounds. Asked about a rented house, the writer told the tenant that
+# the landlord's son's need is no ground, on a judgment that evicted nobody from a home: it was about a shop, and the
+# judgment itself says that for a residential building the son's need is one (Cantonments Rent Restriction Act, 1963)
+def other_premises(text: str, items: list, packet) -> str | None:
+    """T1_PREMISES (D-445): the reader asks about letting one kind of premises, the claim rests on a judgment about the
+    other, and the claim does not say so. A judgment's kind is that of its first paragraph in the packet that names only
+    one (its opening states the facts); where none does, nothing is said."""
+    asked = premises.asked(packet.question)
+    if asked is None:
+        return None
+    for jid in dict.fromkeys(i.judgment_id for i in items if i.kind == "judgment_paragraph" and i.judgment_id):
+        kind = premises.judged(i.text for i in packet.items if i.judgment_id == jid)
+        if kind and kind != asked and not (premises.TRADE if kind == "trade" else premises.HOME).search(text):
+            return "the judgment is about " + ("a shop or commercial building" if kind == "trade" else "a home")
+    return None
 
 
 def check(text: str, sources: list[str], jurisdictions: set[str], territory: str | None,
@@ -943,7 +1028,9 @@ def apply(rendered: RenderedDraft, packet: EvidencePacket) -> RenderedDraft:
     # the units the surviving rule claims cite are known before any judgment claim is read
     order = sorted(range(len(claims)), key=lambda i: bool(claims[i].citations) and judged(claims[i]))
     ruled: set = set()
+    same = _copies(packet)                  # D-455: {unit: the law and number it is a print of}
     withheld: dict = {}                     # D-384: claims refused for a dropped condition, with the condition
+    pointed: dict = {}                      # D-448: claims refused for a dropped "subject to sub-section (3)"
     # D-316: the laws the packet holds, by title (the prompt's LAWS list is built from these labels)
     laws_known = {_law_key(i.label or "") for i in packet.items if i.kind == "provision" and i.label} - {""}
     for i in order:
@@ -964,17 +1051,14 @@ def apply(rendered: RenderedDraft, packet: EvidencePacket) -> RenderedDraft:
         # judgments for the question itself (ANSWER-COMPOSITION stage 7, applies (a): "or is a precedent-route answer")
         if not why and judged(c) and not summary and not precedent_route:
             reads = {u for it in items if it.kind == "judgment_paragraph" for u in it.reads}
-            if not reads & ruled:
+            if not reads & ruled and not {same.get(u, u) for u in reads} & {same.get(u, u) for u in ruled}:
                 why = "T1_APPLIES: the judgment reads no provision the answer's rule claims cite"
+        if not why and judged(c) and not summary:
+            other = other_premises(c.text, items, packet)
+            if other:
+                why = f"T1_PREMISES: {other}, and the claim does not say so"
         if not why and summary and c.block_kind == "outcome":
             why = outcome_disagrees(c.text, (packet.coverage or {}).get("disposition"))
-        # a conflict claim states the relation itself; a summary's narrative blocks restate a condition as a fact ("the
-        # college was approved as self-financing"): the rule reads statements of law (answers, a summary's law_applied)
-        if not why and c.block_kind not in ("coverage_limit", "conflict") and \
-                (not summary or c.block_kind == "law_applied"):
-            dq = dropped_qualifier(c.text, [q.text for q in c.quotes])
-            if dq:
-                why = f"T1_QUALIFIER: the claim drops its quote's {dq!r}"
         # D-316: the four classes the assembly-4 review found (polarity, condition, attribution, law name)
         quotes = [q.text for q in c.quotes]
         if not why and (c.block_kind in RULE_BLOCKS + ("short_answer",) or (summary and c.block_kind == "law_applied")):
@@ -998,10 +1082,20 @@ def apply(rendered: RenderedDraft, packet: EvidencePacket) -> RenderedDraft:
             ln = unknown_law_name(c.text, laws_known)
             if ln and ln.lower() not in src_all:
                 why = f"T1_LAWNAME: the claim names {ln!r}, which the evidence does not hold"
+        # read last (D-448), so a claim it alone refuses is one another claim may complete
+        # a conflict claim states the relation itself; a summary's narrative blocks restate a condition as a fact ("the
+        # college was approved as self-financing"): the rule reads statements of law (answers, a summary's law_applied)
+        if not why and c.block_kind not in ("coverage_limit", "conflict") and \
+                (not summary or c.block_kind == "law_applied"):
+            dq = dropped_qualifier(c.text, [q.text for q in c.quotes])
+            if dq:
+                why = f"T1_QUALIFIER: the claim drops its quote's {dq!r}"
         verdicts.append((c.claim_id, "T1", "reject" if why else "pass", why))
         if why:
             if why.startswith("T1_CONDITION"):
                 withheld[i] = (c, dc, sources)
+            elif why.startswith("T1_QUALIFIER"):
+                pointed[i] = (c, quotes, sources)
             claims[i] = replace(c, status="rejected", reason=why, quotes=())
         elif c.block_kind in RULE_BLOCKS:
             ruled |= {it.unit_id for it in items if it.kind == "provision" and it.unit_id}
@@ -1011,6 +1105,13 @@ def apply(rendered: RenderedDraft, packet: EvidencePacket) -> RenderedDraft:
         others = [(o.text, [q.text for q in o.quotes]) for j, o in enumerate(claims)
                   if j != i and o.status == "rendered" and set(o.citations) & set(c.citations)]
         if condition_disclosed(dc, sources, others):
+            claims[i] = c
+            verdicts = [(cid, tier, "pass", None) if (cid, tier) == (c.claim_id, "T1") else (cid, tier, v, w)
+                        for cid, tier, v, w in verdicts]
+    for i, (c, quotes, sources) in pointed.items():
+        others = [(o.text, [q.text for q in o.quotes]) for j, o in enumerate(claims)
+                  if j != i and o.status == "rendered" and set(o.citations) & set(c.citations)]
+        if qualifier_disclosed(quotes, sources, others):
             claims[i] = c
             verdicts = [(cid, tier, "pass", None) if (cid, tier) == (c.claim_id, "T1") else (cid, tier, v, w)
                         for cid, tier, v, w in verdicts]

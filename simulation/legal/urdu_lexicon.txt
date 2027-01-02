@@ -1,0 +1,235 @@
+# What counsel says in Urdu, in Urdu script or in Roman Urdu, and the English words the record uses for it (D-433).
+# english words | Urdu, comma separated | Roman Urdu, comma separated.  A phrase is matched before its words.
+# One spelling of a Roman word is enough: vowels doubled or dropped, w/v, q/k and final vowels are folded (gloss.py), and so
+# are the Urdu endings of gender and number. English words inside Urdu speech ("CCTV", "FIR") pass through as they are.
+
+# words that ask or join and point to no fact ("-"); without them "کہاں" (where) would be read as "کہا" (said)
+- | کہاں, کہا جا, کیا گیا, کی گئی, کے بارے میں, کون, کیسی, کیسے, کیسا | kahan, kahaan, kiya gaya, ki gayi, ke bare mein, ke baare mein, kaun, kon, kaisi, kaise, kaisa
+
+# phrases
+see saw seen | نظر آیا, نظر آئے, نظر آتا, نظر آئی | nazar aya, nazar aye, nazar aata, nazar aayi
+connect tell know | پتا چلتا, پتہ چلتا, معلوم ہوتا | pata chalta, maloom hota
+who attacker assailant identify person | حملہ آور, قاتل | hamla awar, hamlawar, qatil
+body examination | لاش, جسم | laash, lash, jism
+name whose receipt customer | رسید پر نام, رسید پر کس کا نام, رسید پر کسی کا نام | raseed par naam, raseed par kis ka naam, raseed par kisi ka naam
+benefit doubt | شک کا فائدہ, شک کا فایدہ | shak ka faida
+reasonable doubt | معقول شک | maqool shak
+identification parade lineup | شناخت پریڈ, شناختی پریڈ | shanakht parade, shinakht pareed, shanakhti parade
+first time | پہلی بار, پہلی مرتبہ, پہلی دفعہ | pehli baar, pehli martaba, pehli dafa
+first information report fir | ایف آئی آر, ابتدائی اطلاعی رپورٹ | ef ai ar, f i r
+cctv footage | سی سی ٹی وی | si si ti vi
+cdr call data records phone | کال ڈیٹا, سی ڈی آر, کال ریکارڈ, کال ریکارڈز | call data, si di ar
+recovery memo | فرد برآمدگی, برآمدگی میمو, فرد مقبوضگی | fard baramdagi, fard maqboozgi
+post-mortem doctor examination death | پوسٹ مارٹم | post martam, postmortem
+leading question | اشارتی سوال, ایما والا سوال, تلقینی سوال | ishara sawal, talqeeni sawal
+hearsay | سنی سنائی, سنی سنائی بات, سماعی شہادت | suni sunai, samai shahadat
+examination chief | بیان حلفی, سوالات ابتدائی | sawalat ibtidai
+cross examination | جرح | jirah, jarah
+said police statement | پولیس کو بیان, پولیس کے سامنے بیان | police ko bayan
+street light lamp lighting | اسٹریٹ لائٹ, سٹریٹ لائٹ, گلی کی بتی | gali ki batti
+visiting terms related | آنا جانا, آنا جانا ہے, میل جول | ana jana, mel jol
+work live yourself introduce who | کیا کرتے ہیں, کیا کرتی ہیں, اپنا تعارف, تعارف | kya karte hain, kya karti hain, apna taaruf, taruf
+interested witness related | رشتہ دار گواہ, دلچسپی رکھنے والا گواہ | rishtedar gawah
+nine hundred thousand debt money | نو لاکھ | nau lakh, no lakh
+not guilty innocent | بے گناہ, بے قصور | begunah, be gunah, beqasoor
+self defence | حفاظت خود اختیاری, اپنے دفاع | hifazat khud ikhtiyari, apne difa
+life imprisonment | عمر قید | umar qaid
+death sentence | سزائے موت | saza e maut, sazaye maut
+adverse presumption withheld | منفی قیاس | manfi qiyas
+given up not produced withheld | پیش نہیں کیا, ترک کر دیا | pesh nahi kiya, tark kar dia
+cough syrup medicine | کھانسی کا شربت, کھانسی کی دوا | khansi ka sharbat, khansi ki dawa
+how long duration seconds | کتنی دیر, کتنے سیکنڈ | kitni der, kitni dair, kitne second
+how far distance metres | کتنی دور, کتنا دور, کتنے فاصلے, کتنے میٹر, کتنا فاصلہ | kitni door, kitna door, kitne faasle, kitne meter, kitna fasla
+what time when oclock | کتنے بجے, کس وقت | kitne baje, kis waqt
+who else others anyone | اور کون, کسی اور, اور لوگ, دوسرے لوگ | aur kaun, kisi aur, aur log, dusre log
+human blood group whose | انسانی خون, کس کا خون | insani khoon, kis ka khoon
+drove driver car | گاڑی کون چلا, گاڑی کون چلا رہا | gari kaun chala, gaari kon chala
+number plate registration car | نمبر پلیٹ, گاڑی کا نمبر | number plate, gari ka number
+other knife similar common ordinary | عام چھری, عام چاقو, عام چاکو | aam churi, aam chaku
+
+# persons and places
+witness | گواہ, گواہی, شہادت | gawah, gawahi, shahadat
+accused ahmed | ملزم, احمد | mulzim, ahmed, ahmad
+bilal deceased | مقتول, مرحوم, بلال | maqtool, marhoom, bilal
+neighbour live | پڑوسی, پڑوسن, ہمسایہ, ہمسائے | parosi, padosi, hamsaya
+live building flat | رہتے, رہتی, رہائش | rehte, rehti, rihaish
+flat apartment | فلیٹ | flat
+building | عمارت, بلڈنگ | imarat, building
+house home residence | گھر, مکان | ghar, makan
+office | دفتر, آفس | daftar, office
+balcony | بالکونی, چھجے | balcony, balkoni
+gate | گیٹ | gate
+door | دروازہ | darwaza
+stairs | سیڑھیاں, سیڑھیوں, زینہ | seerhian, seerhiyon, zeena
+street | گلی, سڑک | gali, sarak
+shop | دکان, دوکان | dukan, dukaan
+pharmacy pharmacist medicine | فارمیسی, دواخانہ, میڈیکل اسٹور, دوائیوں | pharmacy, dawakhana, medical store
+medicine bought | دوا, دوائی | dawa, dawai
+hospital | ہسپتال, اسپتال | hospital, haspatal
+storeroom store room | اسٹور روم, سٹور, سٹور روم, گودام, کوٹھڑی | store room, godam, kothri
+police station | تھانہ | thana
+police | پولیس | police, polis
+investigating officer inspector investigation | تفتیشی, تفتیش, انسپکٹر | tafteeshi, tafteesh, inspector
+constables | کانسٹیبل, سپاہی, سپاہیوں, اہلکار | constable, sipahi, ahalkar
+magistrate | مجسٹریٹ | magistrate
+doctor medical | ڈاکٹر, طبی | doctor, daktar, tibbi
+lawyer | وکیل | wakeel
+brother | بھائی | bhai
+wife widow | بیوی, بیوہ, اہلیہ | biwi, bewa, ahlia
+husband | شوہر, خاوند | shohar, khawand
+family | خاندان, گھر والے, گھر والوں | khandan, ghar wale, ghar walon
+elders | بزرگ, بزرگوں, بڑوں | buzurg, buzurgon
+daughter | بیٹی | beti
+friend | دوست, دوستی | dost, dosti
+relation related relative | رشتہ, رشتہ دار, رشتے دار, رشتہ داری, تعلق | rishta, rishtedar, rishtedari, taluq
+cousin | کزن | cousin, kazan
+teacher teach school | استاد, ٹیچر, پڑھاتی, سکول, اسکول | ustad, teacher, parhati, school
+people others | لوگ, لوگوں, دوسرے, دوسروں | log, logon, dusre, dusron
+people families residents | خاندانوں, رہائشی, مکین | khandanon, rihaishi, makeen
+customer | گاہک | gahak
+company telecom | کمپنی | company, kampni
+
+# seeing
+see saw seen | دیکھا, دیکھ, دیکھتے, دکھائی, نظر | dekha, dekh, dekhte, dikhai, nazar
+face features | چہرہ, چہرے, شکل, صورت | chehra, shakal, surat
+eyes | آنکھیں, آنکھوں | aankhen, aankhon
+beard | داڑھی | darhi
+recognise identify know | پہچانا, پہچان, پہچانتے, شناخت | pehchana, pehchan, pehchante, shanakht, shinakht
+identify pointed | نشاندہی, اشارہ | nishandahi, ishara
+light lighting | روشنی, لائٹ, بتی | roshni, light, batti
+lamp streetlight light | بلب, لیمپ, کھمبا, کھمبے | bulb, lamp, khamba
+dark darkness light | اندھیرا, تاریک, تاریکی | andhera, tareek, tareeki
+clearly visible | صاف, واضح | saaf, wazeh
+distance far | فاصلہ, دور, دوری | fasla, faasla, door, doori
+near close | نزدیک, قریب | nazdeek, qareeb
+metres distance | میٹر | meter
+seconds duration | سیکنڈ, لمحہ, لمحے | second, lamha
+glimpse duration | جھلک | jhalak
+wearing wore clothes | پہنا, پہنے, پہن, کپڑے, لباس, قمیض, شلوار | pehna, pehne, pehan, kapre, libas, kameez, shalwar
+shawl | چادر, شال | chadar, shawl, shaal
+tall height build | قد, لمبا, لمبے, جسامت | qad, lamba, lambe, jasamat
+describe description looked | حلیہ, بیان کریں, کیسا لگتا, کیسا دکھتا, کیسا تھا | hulia, hulya, bayan karen, kaisa lagta, kaisa dikhta, kaisa tha
+appearance build same | مشابہ, ملتا جلتا | mushabeh, milta julta
+walk walked | چال, چلتا | chaal, chalta
+photograph photo picture | تصویر, فوٹو | tasveer, tasvir, photo
+television news media | ٹی وی, ٹیلی ویژن, خبر, خبروں, خبریں, میڈیا, اخبار | tv, television, khabar, khabron, khabren, media, akhbar
+sure certain | یقین, پکا, یقینی | yaqeen, pakka, yaqeeni
+doubt mistaken | شک, غلط فہمی, غلطی | shak, ghalat fehmi, ghalti
+suspicion suspect | شبہ, مشکوک | shuba, mashkook
+court dock today | کٹہرے, کٹہرا, آج | kathere, kathera, aaj
+before earlier | پہلے | pehle, pehlay
+times visits often | بار, دفعہ, مرتبہ, اکثر | baar, dafa, martaba, aksar
+
+# hearing and saying
+hear heard | سنا, سنی, سن, سنائی | suna, suni, sunai
+shout shouting scream noise | شور, چیخ, چیخیں, چلانے, آواز, آوازیں | shor, cheekh, cheekhen, awaz, awazen
+told tell said | بتایا, بتائی, بتائیں, بتا, کہا, کہی | bataya, batayi, bataen, bata, kaha
+statement recorded | بیان | bayan, bayaan
+written wrote recorded | لکھا, لکھی, لکھوایا, درج, قلمبند | likha, likhi, likhwaya, darj, qalamband
+name named | نام | naam
+why reason | کیوں, کس لیے, وجہ | kyun, kyon, kiyun, wajah
+lie lying false | جھوٹ, جھوٹا, جھوٹی, جھوٹے | jhoot, jhoota, jhooti
+true truthful | سچ, سچا | sach, sacha
+signed attested stamp | دستخط, تصدیق, مہر | dastakhat, tasdeeq, mohar
+silent never told | خاموش, چپ | khamosh, chup
+
+# time
+time when | کب, وقت | kab, waqt
+oclock time | بجے, بج | baje, baj
+clock watch time | گھڑی, گھڑیال | ghari, gharial
+minutes | منٹ | minute, mint
+hours hour | گھنٹے, گھنٹہ, گھنٹوں | ghante, ghanta, ghanton
+evening night | شام | shaam
+night | رات | raat
+morning | صبح | subah
+day date days | دن, تاریخ, روز, دنوں | din, tareekh, roz, dinon
+later after | بعد | baad
+late delay | دیر, تاخیر | der, dair, takheer
+month | مہینہ, مہینے, ماہ | mahina, mahine
+years | سال, سالوں | saal, saalon
+remember recall | یاد | yaad
+fourteenth january | چودہ جنوری, جنوری | chauda january, january
+happened occurrence | ہوا, واقعہ, وقوعہ, حادثہ | hua, waqia, waqiya, waqua
+scene occurrence | موقع, جائے وقوعہ | mauqa, moqa, jaye waqua
+
+# money and quarrel
+money | پیسے, پیسہ, رقم, روپے | paise, paisa, raqam, rupay, rupees
+debt loan owed | قرض, قرضہ, ادھار, واجب الادا | qarz, qarza, udhar, wajib ul ada
+lent debtors owed others | قرض دار, مقروض, قرضداروں | qarzdar, maqrooz
+ledger record | کھاتہ, رجسٹر, بہی | khata, register
+business shop | کاروبار | karobar
+quarrel argue fight arguing | جھگڑا, لڑائی, تکرار, بحث | jhagra, larai, takrar, behas
+dispute | تنازعہ, تنازع, جھگڑے | tanaza, tanazia
+threat threatened | دھمکی, دھمکایا, دھمکیاں | dhamki, dhamkaya, dhamkian
+enmity grudge | دشمنی, عداوت, رنجش, عناد | dushmani, adawat, ranjish
+enemies | دشمن | dushman
+interest interested | مفاد, دلچسپی | mafad, dilchaspi
+motive | محرک, مقصد | muharrik, maqsad
+
+# the case's things
+knife weapon | چاقو, چھری, چاکو, خنجر | chaku, chaqu, churi, khanjar
+weapon | ہتھیار, آلہ قتل | hathyar, ala qatal
+blood | خون | khoon
+wound injury | زخم, زخموں, چوٹ | zakhm, zakhmon, chot
+stab wound | وار, گھونپا | waar, ghonpa
+chest | سینہ, سینے | seena, seene
+hands carrying | ہاتھ, ہاتھوں | hath, haath, haathon
+defensive struggle resisted | مزاحمت, کشمکش | muzahmat, kashmakash
+nails | ناخن, ناخنوں | nakhun, nakhunon
+fingerprints | انگلیوں کے نشان, نشانات, فنگر پرنٹ | ungliyon ke nishan, nishanat, finger print
+dna matched | ڈی این اے | di en ay
+forensic laboratory | لیبارٹری, فرانزک, لیب | laboratory, forensic, lab
+report | رپورٹ | report
+death died cause | موت, مرا, مری, فوت | maut, mara, faut
+murder | قتل | qatal, qatl
+opinion | رائے | raye, rai
+exact precise estimate | اندازہ, درست, ٹھیک ٹھیک, حتمی | andaza, durust, theek theek, hatmi
+recovered recovery | برآمد, برآمدگی, برآمد ہوا | baramad, baramdagi
+found | ملا, ملی, ملے | mila, mili
+seized collected | قبضے, اکٹھے, اکٹھا, جمع | qabze, ikatthe, ikattha, jama
+lock key open | تالا, چابی, کھلا | tala, chabi, khula
+access shared | رسائی, مشترکہ | rasai, mushtarka
+private public independent resident | نجی, عوامی, آزاد, غیر جانبدار | nijji, awami, azaad, ghair janibdar
+custody arrest | حراست, گرفتار, گرفتاری | hirasat, giraftar, giraftari
+absconded ran | بھاگا, فرار, مفرور | bhaga, farar, mafroor
+disclosure confess custody | اعتراف, انکشاف, اقبال جرم | aitraf, inkishaf, iqbal e jurm
+phone mobile | فون, موبائل | phone, mobile
+tower area coverage | ٹاور, ٹاورز | tower
+location area | لوکیشن, علاقہ, علاقے, مقام | location, ilaqa, maqam
+call called | کال, فون کیا, بلایا | call, phone kiya, bulaya
+car vehicle | گاڑی, کار, سیڈان | gari, gaari, car, sedan
+driver driving | ڈرائیور, چلا رہا | driver, chala raha
+owner belongs | مالک, ملکیت | malik, malkiat
+recorder dvr recording | ریکارڈنگ, ریکارڈر | recording, recorder
+camera cctv | کیمرہ, کیمرے, ویڈیو, فوٹیج | camera, video, footage
+usb copy copied | کاپی, نقل, یو ایس بی | copy, naqal
+tampered edited original | چھیڑ چھاڑ, تبدیلی, اصل, ایڈٹ | cher char, chair chaar, tabdeeli, asal, edit
+receipt bill | رسید, بل | raseed, rasid, bill
+bought medicine | خریدا, خریدی, خرید | khareeda, khareedi
+evidence proof prove | ثبوت, ثابت | saboot, sabot, sabit
+examined sent | بھیجا, بھجوایا, معائنہ | bheja, bhejwaya, muaina
+fir report lodged | مقدمہ, پرچہ, ایف آئی آر درج | muqadma, parcha
+unknown person | نامعلوم, نا معلوم | namaloom, na maloom
+supplementary statement | ضمنی, تتمہ | zimni, tatimma
+consulted family decided | مشورہ, صلاح, مشاورت | mashwara, salah
+present there | موجود | mojood, maujood
+arrive reached | پہنچے, پہنچا, پہنچی | pohnche, pohncha, pahunche
+came went left leaving | آیا, آئے, نکلا, نکلتے, نکل | aya, aye, nikla, nikalte, nikal
+man person | آدمی, شخص, بندہ | admi, aadmi, shakhs, banda
+investigate question asked | پوچھا, پوچھ گچھ, پوچھی, سوال | poocha, pooch gach, sawal
+registration owner excise check | معلوم کیا, پتا کیا, پتہ کیا | maloom kiya, pata kiya
+magistrate parade arranged | کروائی, کرائی, منعقد | karwai, karai, munaqid
+identical minor discrepancies | معمولی تضاد, معمولی | mamooli tazad, mamooli
+contradiction discrepancies | تضاد, تضادات | tazad, tazadat
+chain link circumstances | کڑی, کڑیاں, زنجیر, حالات, حالاتی | kari, karian, zanjeer, halaat, halati
+sentence mitigation mercy leniency | رحم, نرمی, رعایت | reham, narmi, riayat
+young first offence | نوجوان, کم عمر | naujawan, kam umar
+charge | الزام, فرد جرم | ilzam, fard e jurm
+law section | قانون, دفعہ نمبر | qanoon, qanun
+objection | اعتراض | aitraz, itraz, aetraz
+speculation guess | قیاس, قیاس آرائی, اندازے | qiyas, qayas, qiyas arai
+irrelevant | غیر متعلقہ, غیر متعلق | ghair mutaliqa, ghair mutalliqa
+argumentative insult | بحث کر رہے, توہین, بدتمیزی | behas kar rahe, toheen, badtameezi
+inadmissible barred | ناقابل قبول, نا قابل قبول, ناقابل ادخال | naqabil e qabool, na qabil e qabool, naqabil qabool
+alibi elsewhere | کہیں اور, دوسری جگہ | kahin aur, dusri jagah
+no not | نہیں, نہ, مت | nahi, nahin, nai

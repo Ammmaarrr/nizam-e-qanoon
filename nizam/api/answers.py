@@ -253,6 +253,28 @@ class ModelsDown(Exception):
                     message=MODELS_DOWN_MESSAGE)
 
 
+def models_check(kinds, question: str | None = None, f=None) -> None:
+    """D-427: raise ModelsDown before any work when a model server does not answer its health route (seconds, not the
+    243 s the retries took). A question the scope rules decline needs no model, so it is not checked. Only the GPU
+    profile has servers to ask."""
+    from nizam.retrieval.candidates import profile
+    if profile() != "gpu":
+        kinds = tuple(k for k in kinds if k != "search")
+    if not kinds:
+        return
+    if question is not None:
+        try:
+            from nizam.retrieval import gate as G
+            from nizam.retrieval.query import parse
+            if G.pre_veto(parse(question), f) is not None:
+                return
+        except Exception:                               # noqa: BLE001 -- the search itself will say what is wrong
+            pass
+    from nizam.inference.liveness import down_all
+    for which, why in down_all(kinds).items():
+        raise ModelsDown(which, why)
+
+
 def law_path_down(ctx) -> str | None:
     """why the statute retrieval did not run wholly on the 8B GPU models, or None: a degraded context (lexical_only,
     dense_cpu, unreranked) or an abstention made in a degraded mode"""
@@ -587,6 +609,8 @@ def urdu_out(u) -> dict:
 # stands. The reader is told, so a missing judgment is never read as "no court has said anything".
 WITHHELD_JUDGMENT_NOTE = ("What the writer said about {n} of the judgments found did not pass the checks, so it is not "
                           "shown. The rest of the answer passed them.")
+WITHHELD_STATEMENT_NOTE = ("Part of what the writer said about a judgment shown here did not pass the checks, so that part "
+                           "is left out. The rest of the answer passed them.")
 
 
 def withheld_out(withheld, citations: dict) -> dict | None:
@@ -597,7 +621,9 @@ def withheld_out(withheld, citations: dict) -> dict | None:
         return None
     cited = {str(c.judgment_id) for c in citations.values() if getattr(c, "judgment_id", None) is not None}
     gone = sorted({j for _, js, _ in withheld for j in js} - cited)
-    n = len(gone) or 1
+    if not gone:                                          # D-453: the judgment is still shown, with less said about it
+        return dict(judgments=0, claims=len(withheld), note=WITHHELD_STATEMENT_NOTE)
+    n = len(gone)
     return dict(judgments=len(gone), claims=len(withheld),
                 note=WITHHELD_JUDGMENT_NOTE.format(n="one" if n == 1 else str(n)))
 
@@ -725,6 +751,8 @@ def answer_events(body, resolved, retrieve_fn=None, generate_fn=None, writer_fn=
         raise HTTPException(503, detail=dict(code="WRITER_UNAVAILABLE",
                                              message="The answer writer is not connected. Search still works."))
     yield "scope", scope
+    models_check((("search",) if retrieve_fn is None else ()) + (("writer",) if writer_fn is None else ()),
+                 question, f)                             # D-427: said in seconds, before anything is searched
     import time
     clock = [time.perf_counter()]
 

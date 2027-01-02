@@ -36,7 +36,8 @@ from datetime import date
 
 from nizam.retrieval import law_frame as LF
 from nizam.storage import evidence_read as ER
-from nizam.storage.library_read import render_citation
+from nizam.storage.unit_citation import citation, unit_head
+from nizam.storage.unit_citation import tidy as _tidy
 from nizam.storage.unit_search import OUTER_KINDS, UNIT_KINDS
 
 # --- the budget (docs/05 §5.2: "a compact evidence window capped by a configured input budget"; no figure is set
@@ -74,61 +75,11 @@ ROLE_RANK = {"governing": 0, "qualification": 1, "definition": 2, "reference": 3
 # nizam.workers.links, D-108); assembly reads the tables and applies only the read-time rules: does a definition's
 # scope reach this unit, and does this unit use the word.
 from nizam.storage.linking import DRAFTING_WORDS, GENERAL_TOO_BROAD, term_use  # noqa: E402
-from nizam.storage.linking import roman as _roman  # noqa: E402
 
 
 # ====================================================================================================================
 # pure rendering (INV-1: every part of a citation is a stored record; nothing is generated)
 # ====================================================================================================================
-def _tidy(label: str) -> str:
-    lab = " ".join((label or "").split())
-    if lab.isupper():
-        lab = " ".join(w if _roman(w) else w.capitalize() for w in lab.split())
-    return lab
-
-
-def unit_head(kind: str, label: str, law_kind: str | None = None) -> str:
-    """a unit as prose names it ('Section 4', 'Article 25' -- a constitution's sections are Articles, D-070)"""
-    lab = " ".join((label or "").split())
-    if kind == "section":
-        return f"Article {lab}" if law_kind == "constitution" else f"Section {lab}"
-    if kind == "article":
-        return f"Article {lab}"
-    if kind == "order":
-        return _tidy(lab) if lab.lower().startswith("order") else f"Order {lab}"
-    if kind in OUTER_KINDS:
-        lab = re.sub(r"^\d+(?=[A-Za-z])", "", lab)        # a footnote marker glued to 'Schedule' ('19Schedule')
-        return _tidy(lab) if re.search(r"[A-Za-z]{3}", lab) else f"{kind.capitalize()} {lab}".strip()
-    return lab
-
-
-def citation(unit_kind: str, unit_label: str, title: str, chain=(), year: int | None = None,
-             law_kind: str | None = None) -> str | None:
-    """the server's citation form (nizam.storage.library_read.render_citation, D-070), from records only (INV-1):
-    'Punjab ... Act, 2021, s. 2(1)(e)'; 'Constitution of ..., Art. 25'; '..., Order XXI'; '..., Third Schedule'.
-    The labels below the unit follow it: sub-sections and clauses in brackets, then ', proviso' or ', Explanation 1'.
-    None without a title or label, never guessed."""
-    brackets, tail = "", ""
-    for kind, label in chain:
-        lab = " ".join((label or "").split())
-        if kind in ("subsection", "clause") and lab:
-            brackets += f"({lab})"
-        elif kind == "proviso":
-            tail += ", proviso"
-        elif kind in ("explanation", "illustration") and lab:
-            tail += f", {lab}"
-    lab = " ".join((unit_label or "").split())
-    if unit_kind in ("section", "article", "preamble", "notification"):
-        out = render_citation(title, year, unit_kind, (lab + brackets) if lab else lab, law_kind)
-        return out + tail if out else None
-    if not title or not lab:
-        return None
-    name = title.strip().rstrip(".")
-    if year and str(year) not in name:
-        name = f"{name}, {year}"
-    return f"{name}, {unit_head(unit_kind, unit_label, law_kind)}{brackets}{tail}"
-
-
 def node_line(n: ER.Node, base_depth: int) -> str:
     text = " ".join((n.text or "").split())
     lab = " ".join((n.label or "").split())
@@ -340,6 +291,7 @@ def _frame(s, live, units: dict, text_of: dict, asked: set, cov: dict) -> list[_
     under it is heard (law_frame reads the headings and the words). cov['frame'] names them for the reply."""
     order = list(dict.fromkeys(units[b.unit_id].instrument_id for b in live))[:LF.FRAME_LAWS]
     rows = s.frame_units(order, LF.APPLIES_HEADING, LF.PROCEDURE_HEADING)
+    divs = s.division_units(order, LF.DIVISION_TEXT)
     size = {iid: n for iid, _u, _a, _p, n in rows}
     governing = {iid: [b.unit_id for b in live if units[b.unit_id].instrument_id == iid] for iid in order}
     naming: dict[str, None] = {}
@@ -348,13 +300,14 @@ def _frame(s, live, units: dict, text_of: dict, asked: set, cov: dict) -> list[_
     for dst, x in named:
         if x in src and src[x][0] != dst:
             naming.setdefault(src[x][0])
-    got = s.units([u for u in dict.fromkeys([r[1] for r in rows] + list(naming)) if u not in units])
+    got = s.units([u for u in dict.fromkeys([r[1] for r in rows] + [d[1] for d in divs] + list(naming)) if u not in units])
     have = {**got, **units}
     # on_subject: governing units whose heading shares a content word with the question, so a law the writer did not
     # use can still be named to the reader with what it applies to (a cantonment has its own rent law)
     frame: dict[str, list] = {"applies": [], "procedure": [],
                               "on_subject": [u for iid in order for u in governing[iid]
-                                             if _stems(units[u].heading or "") & asked]}
+                                             if _stems(units[u].heading or "") & asked],
+                              "division": {}}         # D-447: {the unit: the governing units its Part or Chapter holds}
     out: list[_Cand] = []
 
     def add(kind: str, uid: str, reason: str):
@@ -363,9 +316,19 @@ def _frame(s, live, units: dict, text_of: dict, asked: set, cov: dict) -> list[_
         frame[kind].append(uid)
         out.append(_Cand(uid, uid, u.instrument_id, "reference", reason, u.nodes, u.path))
     for k, iid in enumerate(order):
+        # D-447: what the governing rule's own Part or Chapter reaches, before what the whole law does
+        for i, uid, at in divs:
+            if i != iid or uid not in have:
+                continue
+            kinds = {kind for kind, _x in LF.division_lines(render(have[uid].nodes, have[uid].path))}
+            under = [g for g in governing[iid] if g != uid and any(
+                at.get(kind) and (units[g].path or "").startswith(at[kind] + ".") for kind in kinds)]
+            if under and sum(have[x].instrument_id == iid for x in frame["division"]) < LF.DIVISIONS_PER_LAW:
+                frame["division"][uid] = under
+                add("applies", uid, "says what the Part or Chapter of this rule applies to")
         n = 0
         for i, uid, applies, _p, _n in rows:
-            if i == iid and applies and uid in have and n < LF.APPLIES_PER_LAW \
+            if i == iid and applies and uid in have and uid not in frame["division"] and n < LF.APPLIES_PER_LAW \
                     and LF.scope_lines(render(have[uid].nodes, have[uid].path)):
                 add("applies", uid, "says what this law applies to")
                 n += 1

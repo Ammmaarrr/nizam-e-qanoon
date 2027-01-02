@@ -1,0 +1,41 @@
+# As urdu_questions_dev.txt; written before the reader was run and scored once, not tuned on (D-433).
+1 | no_face | آپ نے اس شخص کی شکل پہچانی تھی؟
+1 | no_face | Us admi ka chehra aap ko nazar aya?
+1 | lighting | وہاں اندھیرا تھا یا بتی جل رہی تھی؟
+1 | lighting | Gali ki batti jal rahi thi ya andhera tha?
+1 | duration | وہ آپ کو کتنے سیکنڈ نظر آیا؟
+1 | duration | Woh aap ko kitne second nazar aya?
+1 | distance | بالکونی اور گیٹ کے درمیان کتنا فاصلہ ہے؟
+1 | distance | Balcony se gate tak kitna faasla tha?
+1 | no_parade | کیا مجسٹریٹ کے سامنے آپ سے کبھی ملزم کی شناخت کروائی گئی؟
+1 | no_parade | Kya kisi magistrate ne aap se jail mein pehchan karwai?
+1 | photo | گرفتاری کے بعد خبروں میں اس کی فوٹو چلی، آپ نے وہ دیکھی؟
+1 | photo | Khabron mein us ki photo aap ne dekhi thi na?
+1 | relationship | کیا نادیہ آپ کے شوہر کی کزن ہیں؟
+1 | relationship | Marhoom ke khandan se aap ka koi rishta hai?
+1 | knew_ahmed | کیا آپ احمد کو پہلے سے جانتی تھیں؟
+1 | quarrel_heard | Kya aap ne kabhi un dono ka jhagra suna?
+1 | phone_unknown | ملزم کے موبائل فون کے بارے میں آپ کیا جانتی ہیں؟
+1 | description | Us ne kya kapre pehne huay thay?
+2 | fir_delay | ایف آئی آر درج کروانے میں اتنی تاخیر کیوں ہوئی؟
+2 | fir_delay | FIR der se kyun darj karwai gayi?
+2 | fir_consulted | کیا آپ نے رپورٹ سے پہلے خاندان سے مشورہ کیا؟
+2 | fir_consulted | Kya aap logon ne pehle mashwara kiya tha?
+2 | others_owed | مقتول کے اور کون کون مقروض تھے؟
+2 | no_threat | Mulzim ne aap ke bhai ko dhamkaya, yeh aap ne khud suna?
+3 | wound | جسم پر کتنے زخم تھے اور کہاں؟
+3 | wound | Maut ki wajah kya thi, zakhm kahan tha?
+3 | any_knife | Bazaar mein milne wali aam chhuri se bhi aisa zakhm ho sakta hai?
+3 | cannot_name | کیا لاش سے پتا چلتا ہے کہ حملہ آور کون تھا؟
+4 | cctv_examined | کیا ویڈیو کی فرانزک رپورٹ آئی؟
+4 | car_unknown | Gari ka malik kaun tha, aap ne maloom kiya?
+4 | car_unknown | کیا گاڑی کی نمبر پلیٹ پڑھی جا سکتی ہے؟
+4 | no_one_else | کیا آپ نے دوسرے قرض داروں سے تفتیش کی؟
+4 | no_one_else | Aap ne kisi aur se tafteesh ki?
+4 | blood | Churi par kis ke khoon ke nishan thay?
+4 | arrest | ملزم کو کہاں سے گرفتار کیا گیا؟
+4 | arrest | Mulzim ko kab aur kahan se giraftar kiya?
+5 | friend | آپ کی ملزم سے کتنے سالوں کی دوستی ہے؟
+5 | no_name | Kya raseed par kisi ka naam likha hai?
+5 | clock | کیا آپ نے اس وقت گھڑی دیکھی تھی؟
+5 | sure_day | Aap ko woh din kaise yaad hai?

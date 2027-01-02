@@ -7,7 +7,7 @@ namespace NizamEQanoon.Unity
     // bilingual court sign, Quaid-e-Azam / Qur'an 4:58 panels, law-report shelves, ceiling fans, counsel
     // rostrum, red-taped case bundles and a wall clock. It also hides authored details that read as
     // non-courtroom (organ-pipe crown slats, radiator-like door grilles, ceiling-edge vents, modern chandelier).
-    public static class CourtroomSetDressing
+    public static partial class CourtroomSetDressing
     {
         private const string MaterialsPath = "Art/Environment/Materials/";
         private static readonly Color Walnut = new Color(.20f, .11f, .06f);
@@ -41,7 +41,19 @@ namespace NizamEQanoon.Unity
             CreatePlainChair("Reader Chair", new Vector3(-3.10f, 0f, 2.92f), 1f);
             CreateWallClock(new Vector3(-7.93f, 3.3f, 7.93f));
             DeepenBenchWood();
+            CreateRearWall();
+            RoundFinials();
             FinishFloorMapping();
+        }
+
+        // The balls on the rail posts were modelled with a few flat faces, which close shots showed.
+        private static void RoundFinials()
+        {
+            foreach (var renderer in Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                if (!renderer.name.StartsWith("GalleryFinial", System.StringComparison.Ordinal) && !renderer.name.StartsWith("GalleryCrossFinial", System.StringComparison.Ordinal)) continue;
+                Sphere("Round Finial", null, renderer.bounds.center, renderer.bounds.size, renderer.sharedMaterial); renderer.enabled = false;
+            }
         }
 
         private static void FinishFloorMapping()
@@ -192,6 +204,9 @@ namespace NizamEQanoon.Unity
             if (TopAt(stateDesk, 3.7f, -.78f, -.5f, .6f, out top)) Bundles(root, top, 2, 12f);
             if (TopAt(stateDesk, 2.25f, -.78f, -.5f, .6f, out top)) Bundles(root, top, 1, -4f);
             if (TopAt(defenceDesk, -3.95f, -.78f, -.5f, .6f, out top)) Bundles(root, top, 2, -9f);
+            // The day's other files, waiting on the counters beside the reader and behind the witness box (D-430).
+            foreach (var pile in new[] { (x: -4.62f, z: 3.15f, n: 5, yaw: 88f), (x: -4.55f, z: 3.62f, n: 3, yaw: 96f), (x: -4.66f, z: 4.15f, n: 6, yaw: 84f), (x: -4.50f, z: 4.72f, n: 2, yaw: 101f), (x: -4.62f, z: 5.35f, n: 4, yaw: 92f), (x: 5.35f, z: 5.45f, n: 4, yaw: -86f), (x: 5.30f, z: 4.95f, n: 3, yaw: -95f) })
+                if (Rest(pile.x, pile.z, out top)) Bundles(root, top, pile.n, pile.yaw);
         }
 
         // ---- Remodelled bench and dais ---------------------------------------------------------------------
@@ -491,6 +506,23 @@ namespace NizamEQanoon.Unity
             WoodBox("Back Slat", root, seatCentre + new Vector3(0, .7f, back), new Vector3(.46f, .05f, .025f), wood);
         }
 
+        // What small things may be put down on (D-430), and where: the top of the highest of these at that point.
+        private static readonly string[] Tops = { "Remodel Bench Top", "Book Rest Leather", "Approved_CounselDesk_Left_LOD0", "Approved_CounselDesk_Right_LOD0", "ClerkDeskTop", "ClerkWritingPad", "Writing Mat", "JudgeSideCounterTop_-1", "JudgeSideCounterTop_1" };
+        private static List<Collider> rests;
+        public static bool Rest(float x, float z, out Vector3 top)
+        {
+            top = Vector3.zero; var best = .6f;
+            if (rests == null || rests.Exists(item => item == null))
+            {
+                rests = new List<Collider>();
+                foreach (var filter in Object.FindObjectsByType<MeshFilter>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                    if (System.Array.IndexOf(Tops, filter.name) >= 0) { var collider = filter.GetComponent<MeshCollider>(); if (collider == null) collider = filter.gameObject.AddComponent<MeshCollider>(); if (collider.sharedMesh == null) collider.sharedMesh = filter.sharedMesh; rests.Add(collider); }
+                Physics.SyncTransforms();
+            }
+            foreach (var surface in rests) if (surface.Raycast(new Ray(new Vector3(x, 4f, z), Vector3.down), out var hit, 4f) && hit.normal.y > .8f && hit.point.y > best) { best = hit.point.y; top = hit.point; }
+            return best > .6f;
+        }
+
         private static MeshCollider SurfaceCollider(string name)
         {
             var target = GameObject.Find(name); if (target == null) return null;
@@ -639,7 +671,7 @@ namespace NizamEQanoon.Unity
         private static Material Mat(Color color, float gloss, float metallic = 0f)
         {
             var material = new Material(Shader.Find("Standard")) { color = color, name = "Set dressing " + ColorUtility.ToHtmlStringRGB(color) };
-            material.SetFloat("_Glossiness", gloss); material.SetFloat("_Metallic", metallic); material.enableInstancing = true;
+            material.SetFloat("_Glossiness", gloss); material.SetFloat("_Metallic", metallic); material.enableInstancing = CourtroomQuality.ManyAtOnce;
             return material;
         }
 

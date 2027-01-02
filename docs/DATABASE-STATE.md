@@ -1,6 +1,6 @@
 # The database as it stands — nizam_clean
 
-Generated 18 Dec 2026 14:24 PKT by `tools/db_state_report.py` from the live catalogue. **Never edit by hand**; rerun the tool. What each table *means* is in [SCHEMA.md](SCHEMA.md); this file is what is *there*.
+Generated 28 Dec 2026 14:58 PKT by `tools/db_state_report.py` from the live catalogue. **Never edit by hand**; rerun the tool. What each table *means* is in [SCHEMA.md](SCHEMA.md); this file is what is *there*.
 
 ## 1. Overview
 
@@ -9,11 +9,11 @@ Generated 18 Dec 2026 14:24 PKT by `tools/db_state_report.py` from the live cata
 | Database | `nizam_clean` — 14.7 GB on disk |
 | Postgres | 17.11 (Debian 17.11-1.pgdg13+2) |
 | Collation / ctype | en_US.UTF-8 / en_US.UTF-8 |
-| Migrations applied | 159 — last `0158_situation_label`, applied 2026-12-18 07:33:09 |
-| Migration files in git | 159; not applied: none; applied but not in git: none |
-| Objects (schema public) | 107 tables + 2 partitioned tables (38 partitions) · 62 views · 5 materialized views · 438 indexes · 54 sequences |
-| WAL | 592.0 MB in 37 segments |
-| Oldest transaction-id age | 577,388 (wraparound at ~2,000,000,000) |
+| Migrations applied | 164 — last `0163_api_role_and_question_retention`, applied 2026-12-27 22:07:57 |
+| Migration files in git | 164; not applied: none; applied but not in git: none |
+| Objects (schema public) | 110 tables + 2 partitioned tables (38 partitions) · 63 views · 5 materialized views · 442 indexes · 56 sequences |
+| WAL | 512.0 MB in 32 segments |
+| Oldest transaction-id age | 580,671 (wraparound at ~2,000,000,000) |
 
 ### Extensions
 
@@ -71,24 +71,24 @@ Generated 18 Dec 2026 14:24 PKT by `tools/db_state_report.py` from the live cata
 
 | Currency today | Laws |
 |---|---|
-| current | 8,642 |
-| not_current | 1,437 |
-| historical | 666 |
+| current | 8,536 |
+| not_current | 1,551 |
+| historical | 658 |
 | (as-made text: served through its consolidated twin) | 64 |
 
 | Figure | Count |
 |---|---|
 | Instruments active | 10,979 |
-| Provisions released | 1,200,068 |
-| Provisions active / retired | 1,229,997 / 586,553 |
-| Provision versions | 1,734,978 |
+| Provisions released | 1,200,136 |
+| Provisions active / retired | 1,230,065 / 602,081 |
+| Provision versions | 1,750,144 |
 | Source documents active | 10,681 |
 | Pages | 158,176 |
-| Retrieval chunks (laws) | 1,160,408 |
-| Law chunks with a bge-m3 vector | 1,160,408 |
-| Law chunks with an 8B vector | 1,160,408 |
-| Provision references / resolved | 170,896 / 83,553 |
-| Scoped definitions | 73,436 |
+| Retrieval chunks (laws) | 1,160,471 |
+| Law chunks with a bge-m3 vector | 1,160,471 |
+| Law chunks with an 8B vector | 1,160,471 |
+| Provision references / resolved | 170,900 / 83,577 |
+| Scoped definitions | 73,442 |
 | Law aliases | 440 |
 | Judgments released | 64,273 |
 | Judgments released, undated | 14,268 |
@@ -97,7 +97,7 @@ Generated 18 Dec 2026 14:24 PKT by `tools/db_state_report.py` from the live cata
 | Judgment chunks / with an 8B vector | 770,669 / 770,669 |
 | Judgment → statute citations / resolved | 437,338 / 329,621 |
 | Reporter citations indexed | 14,281 |
-| Generation runs recorded (INV-3) | 153 |
+| Generation runs recorded (INV-3) | 378 |
 
 | Court | Judgments released |
 |---|---|
@@ -124,9 +124,9 @@ Generated 18 Dec 2026 14:24 PKT by `tools/db_state_report.py` from the live cata
 | Part | Size | Share |
 |---|---|---|
 | Table data (heap) | 8.2 GB | 56.1% |
-| Indexes | 6.0 GB | 41.1% |
-| TOAST (long values) | 376.7 MB | 2.5% |
-| Catalogue, free space map, other | 31.3 MB | 0.2% |
+| Indexes | 6.1 GB | 41.1% |
+| TOAST (long values) | 389.5 MB | 2.6% |
+| Catalogue, free space map, other | 31.6 MB | 0.2% |
 | **Database** | **14.7 GB** | 100% |
 
 ### Every table and materialized view, largest first
@@ -136,28 +136,28 @@ Rows are the planner's estimate. Partitioned tables are shown once with their pa
 | Relation | Kind | Rows | Heap | Indexes | TOAST | Total | Dead % | Vacuumed | Analyzed |
 |---|---|---|---|---|---|---|---|---|---|
 | `judgment_block` | table | 16,859,604 | 2.3 GB | 512.4 MB | 4.3 MB | 2.8 GB |  |  |  |
-| `chunk_embedding_gpu` | table | 1,158,002 | 716.5 MB | 957.3 MB | 8 kB | 1.6 GB | 100.0 |  |  |
-| `provision_version` | table | 1,731,017 | 809.3 MB | 593.1 MB | 28.4 MB | 1.4 GB | 100.0 |  |  |
+| `chunk_embedding_gpu` | table | 1,158,002 | 716.5 MB | 957.3 MB | 8 kB | 1.6 GB |  |  |  |
+| `provision_version` | table | 1,731,017 | 814.7 MB | 598.3 MB | 28.5 MB | 1.4 GB |  |  |  |
 | `judgment_chunk_embedding_gpu` | table | 770,840 | 437.2 MB | 636.6 MB | 0 B | 1.0 GB |  |  |  |
-| `chunk` | table | 1,161,401 | 449.8 MB | 574.4 MB | 8 kB | 1.0 GB | 100.0 |  |  |
+| `chunk` | table | 1,161,401 | 449.8 MB | 574.5 MB | 8 kB | 1.0 GB |  |  |  |
 | `judgment_paragraph` | partitioned table (19 partitions) | 1,043,456 | 482.8 MB | 459.9 MB | 114.9 MB | 1.0 GB |  |  |  |
-| `provision` | table | 1,819,275 | 377.4 MB | 586.4 MB | 56 kB | 963.9 MB | 100.0 |  |  |
-| `provision_ancestor` | table | 3,323,475 | 390.0 MB | 454.9 MB | 8 kB | 845.0 MB | 100.0 |  |  |
+| `provision` | table | 1,819,275 | 377.4 MB | 599.5 MB | 56 kB | 977.1 MB |  |  |  |
+| `provision_ancestor` | table | 3,323,475 | 390.0 MB | 455.2 MB | 8 kB | 845.3 MB |  |  |  |
 | `text_block` | table | 2,902,270 | 603.0 MB | 237.2 MB | 1.1 MB | 841.5 MB |  |  |  |
 | `judgment_chunk` | table | 770,826 | 258.9 MB | 374.4 MB | 8 kB | 633.4 MB |  |  |  |
-| `provision_block` | table | 3,886,079 | 296.4 MB | 306.4 MB | 0 B | 602.9 MB | 100.0 |  |  |
-| `segmentation_curation_patch` | table | 184,297 | 248.2 MB | 52.2 MB | 35.3 MB | 335.9 MB |  |  |  |
+| `provision_block` | table | 3,886,079 | 298.7 MB | 309.8 MB | 0 B | 608.6 MB |  |  |  |
+| `segmentation_curation_patch` | table | 184,297 | 248.5 MB | 52.4 MB | 35.3 MB | 336.3 MB |  |  |  |
 | `instrument_revision_archive_manifest` | table | 57,201 | 91.2 MB | 3.3 MB | 133.7 MB | 228.3 MB |  |  |  |
-| `judgment_statute_reference` | table | 437,377 | 133.8 MB | 50.8 MB | 8 kB | 184.6 MB |  |  |  |
+| `judgment_statute_reference` | table | 437,338 | 133.9 MB | 51.9 MB | 8 kB | 185.8 MB |  |  |  |
 | `mv_provision_text_known_from` | materialized view | 1,178,338 | 110.8 MB | 35.8 MB | 8 kB | 146.6 MB |  |  |  |
 | `provision_link_state` | table | 1,141,931 | 90.8 MB | 38.0 MB | 8 kB | 128.9 MB |  |  |  |
-| `instrument_toc_entry` | table | 180,946 | 27.4 MB | 58.3 MB | 8 kB | 85.7 MB | 100.0 |  |  |
+| `instrument_toc_entry` | table | 180,946 | 27.5 MB | 58.8 MB | 8 kB | 86.3 MB |  |  |  |
 | `judgment_source` | table | 100,444 | 40.1 MB | 36.5 MB | 8 kB | 76.6 MB |  |  |  |
 | `judgment_revision_archive_manifest` | table | 47,026 | 67.0 MB | 3.4 MB | 1,016 kB | 71.5 MB |  |  |  |
 | `judgment_document` | table | 136,542 | 59.7 MB | 10.5 MB | 8 kB | 70.2 MB |  |  |  |
-| `judgment_case_reference` | table | 205,437 | 39.6 MB | 25.5 MB | 8 kB | 65.1 MB |  |  |  |
+| `judgment_case_reference` | table | 205,449 | 39.6 MB | 26.0 MB | 8 kB | 65.6 MB |  |  |  |
 | `provision_reference` | table | 170,896 | 30.5 MB | 17.8 MB | 8 kB | 48.4 MB |  |  |  |
-| `segmentation_run` | table | 72,240 | 38.9 MB | 7.3 MB | 96 kB | 46.3 MB | 100.0 |  |  |
+| `segmentation_run` | table | 72,240 | 39.0 MB | 7.3 MB | 96 kB | 46.4 MB |  |  |  |
 | `judgment` | partitioned table (19 partitions) | 64,310 | 37.2 MB | 7.8 MB | 376 kB | 45.9 MB |  |  |  |
 | `judgment_case` | table | 99,404 | 19.1 MB | 25.2 MB | 8 kB | 44.3 MB |  |  |  |
 | `extraction_verification` | table | 105,621 | 37.7 MB | 5.5 MB | 8 kB | 43.2 MB |  |  |  |
@@ -166,88 +166,91 @@ Rows are the planner's estimate. Partitioned tables are shown once with their pa
 | `judicial_case` | table | 92,014 | 16.4 MB | 13.2 MB | 8 kB | 29.6 MB |  |  |  |
 | `page` | table | 158,176 | 24.2 MB | 4.8 MB | 8 kB | 29.0 MB |  |  |  |
 | `provision_definition` | table | 73,436 | 16.3 MB | 9.2 MB | 8 kB | 25.6 MB |  |  |  |
-| `instrument_expression_manifest` | table | 4,977 | 2.7 MB | 328 kB | 18.0 MB | 21.1 MB | 100.0 |  |  |
+| `instrument_expression_manifest` | table | 4,977 | 2.8 MB | 344 kB | 18.7 MB | 21.8 MB |  |  |  |
+| `judgment_display` | table | 64,273 | 15.8 MB | 5.8 MB | 8 kB | 21.7 MB |  |  |  |
 | `judgment_case_state` | table | 64,273 | 15.1 MB | 5.8 MB | 8 kB | 20.9 MB |  |  |  |
-| `instrument` | table | 13,950 | 9.9 MB | 9.3 MB | 216 kB | 19.4 MB | 100.0 |  |  |
+| `instrument` | table | 13,950 | 9.9 MB | 9.4 MB | 216 kB | 19.5 MB |  |  |  |
 | `source_observation` | table | 10,887 | 8.0 MB | 8.6 MB | 8 kB | 16.6 MB |  |  |  |
 | `judgment_subject` | table | 45,253 | 8.9 MB | 6.6 MB | 8 kB | 15.5 MB |  |  |  |
-| `judgment_display` | table | 64,273 | 7.8 MB | 5.8 MB | 8 kB | 13.7 MB |  |  |  |
+| `generation_run` | table | 378 | 328 kB | 160 kB | 15.0 MB | 15.5 MB |  |  |  |
 | `judgment_opinion` | table | 64,988 | 6.9 MB | 4.5 MB | 8 kB | 11.5 MB |  |  |  |
 | `document` | table | 11,819 | 7.5 MB | 2.4 MB | 80 kB | 10.0 MB |  |  |  |
 | `judgment_link_state` | table | 64,273 | 6.3 MB | 3.6 MB | 8 kB | 10.0 MB |  |  |  |
-| `mv_instrument_serving` | materialized view | 10,746 | 4.5 MB | 4.0 MB | 8 kB | 8.5 MB |  |  |  |
-| `segmentation_structural_adjudication` | table | 4,238 | 6.0 MB | 288 kB | 2.0 MB | 8.2 MB | 100.0 |  |  |
+| `mv_instrument_serving` | materialized view | 10,746 | 4.5 MB | 4.0 MB | 8 kB | 8.6 MB |  |  |  |
+| `segmentation_structural_adjudication` | table | 4,238 | 6.0 MB | 288 kB | 2.0 MB | 8.3 MB |  |  |  |
 | `reporter_citation` | table | 14,281 | 4.6 MB | 3.2 MB | 8 kB | 7.9 MB |  |  |  |
-| `toc_gap_adjudication` | table | 2,136 | 3.5 MB | 720 kB | 3.4 MB | 7.6 MB | 100.0 |  |  |
+| `toc_gap_adjudication` | table | 1,793 | 3.5 MB | 784 kB | 3.4 MB | 7.7 MB |  |  |  |
 | `amendment_reference` | table | 15,184 | 5.7 MB | 1.3 MB | 8 kB | 7.1 MB |  |  |  |
 | `page_ocr_adjudication` | table | 4,685 | 3.9 MB | 1.2 MB | 400 kB | 5.6 MB |  |  |  |
-| `generation_run` | table | 135 | 152 kB | 120 kB | 4.7 MB | 5.0 MB | 10.5 | 2026-12-15 21:38:12 | 2026-12-18 08:44:49 |
+| `prompt_artifact` | table | 173 | 304 kB | 40 kB | 4.5 MB | 4.9 MB |  |  |  |
 | `extraction_attempt` | table | 12,691 | 3.1 MB | 1.6 MB | 64 kB | 4.8 MB |  |  |  |
-| `segmentation_structural_candidate` | table | 5,334 | 3.3 MB | 1.1 MB | 8 kB | 4.5 MB |  |  |  |
+| `segmentation_structural_candidate` | table | 5,334 | 3.4 MB | 1.1 MB | 8 kB | 4.5 MB |  |  |  |
 | `blob` | table | 10,681 | 2.3 MB | 1.0 MB | 8 kB | 3.4 MB |  |  |  |
-| `block_assignment_set` | table | 13,557 | 1.7 MB | 1.5 MB | 8 kB | 3.2 MB | 100.0 |  |  |
-| `prompt_artifact` | table | 93 | 160 kB | 32 kB | 2.9 MB | 3.1 MB | 14.7 | 2026-12-15 21:38:12 | 2026-12-15 21:37:12 |
+| `block_assignment_set` | table | 13,557 | 1.7 MB | 1.5 MB | 8 kB | 3.2 MB |  |  |  |
+| `instrument_facet` | table | 5,727 | 1.3 MB | 1,016 kB | 8 kB | 2.3 MB |  |  |  |
 | `segmentation_profile_pin` | table | 1,629 | 824 kB | 136 kB | 728 kB | 1.7 MB |  |  |  |
-| `instrument_facet` | table | 5,727 | 672 kB | 1,000 kB | 8 kB | 1.7 MB |  |  |  |
-| `instrument_source` | table | 13,950 | 824 kB | 728 kB | 8 kB | 1.6 MB | 100.0 |  |  |
+| `instrument_source` | table | 13,950 | 832 kB | 808 kB | 8 kB | 1.6 MB |  |  |  |
 | `judgment_relation` | table | 2,256 | 1.1 MB | 312 kB | 8 kB | 1.4 MB |  |  |  |
 | `law_citation_count` | table | 10,342 | 944 kB | 336 kB | 8 kB | 1.3 MB |  |  |  |
+| `answer_claim_evidence` | table | 2,734 | 688 kB | 256 kB | 72 kB | 1.0 MB |  |  |  |
+| `provider_completion` | table | 367 | 560 kB | 40 kB | 344 kB | 976 kB |  |  |  |
 | `judgment_lineage_link` | table | 2,318 | 312 kB | 584 kB | 8 kB | 936 kB |  |  |  |
-| `instrument_expression_span` | table | 5,374 | 448 kB | 384 kB | 0 B | 864 kB |  |  |  |
+| `verification_result` | table | 6,952 | 472 kB | 408 kB | 8 kB | 920 kB |  |  |  |
+| `answer_claim` | table | 2,359 | 704 kB | 160 kB | 8 kB | 904 kB |  |  |  |
+| `judgment_sensitivity` | table | 2,217 | 576 kB | 280 kB | 8 kB | 896 kB |  |  |  |
+| `instrument_expression_span` | table | 5,374 | 464 kB | 392 kB | 0 B | 888 kB |  |  |  |
 | `judgment_lineage` | table | 2,318 | 520 kB | 184 kB | 8 kB | 744 kB |  |  |  |
 | `delegation_record` | table | 1,042 | 576 kB | 128 kB | 8 kB | 744 kB |  |  |  |
 | `law_alias` | table | 422 | 536 kB | 72 kB | 8 kB | 648 kB |  |  |  |
-| `judgment_sensitivity` | table | 2,217 | 288 kB | 280 kB | 8 kB | 608 kB |  |  |  |
+| `statutory_repeal` | table | 557 | 480 kB | 96 kB | 8 kB | 616 kB |  |  |  |
 | `segmentation_boundary_candidate` | table | 289 | 400 kB | 120 kB | 56 kB | 608 kB |  |  |  |
 | `instrument_identity_resolution` | table | 641 | 400 kB | 120 kB | 8 kB | 560 kB |  |  |  |
 | `extraction_assertion` | table | 253 | 256 kB | 56 kB | 200 kB | 544 kB |  |  |  |
-| `answer_claim_evidence` | table | 986 | 232 kB | 128 kB | 72 kB | 464 kB | 12.5 |  | 2026-12-18 08:38:49 |
-| `provider_completion` | table | 131 | 184 kB | 16 kB | 208 kB | 440 kB | 8.1 | 2026-12-15 22:02:12 | 2026-12-18 08:44:49 |
 | `case_treatment` | table | 500 | 128 kB | 264 kB | 8 kB | 432 kB |  |  |  |
+| `judgment_summary` | table | 63 | 184 kB | 72 kB | 136 kB | 424 kB |  |  |  |
 | `toc_disposition_assertion` | table | 289 | 256 kB | 104 kB | 8 kB | 400 kB |  |  |  |
-| `verification_result` | table | 2,644 | 184 kB | 168 kB | 8 kB | 392 kB | 0.8 | 2026-12-16 15:04:50 | 2026-12-18 09:06:50 |
-| `answer_claim` | table | 854 | 272 kB | 72 kB | 8 kB | 384 kB | 11.4 |  | 2026-12-18 08:44:49 |
-| `judgment_summary` | table | 63 | 120 kB | 72 kB | 136 kB | 360 kB | 100.0 |  |  |
+| `instrument_supersession` | table | 374 | 224 kB | 80 kB | 8 kB | 344 kB |  |  |  |
 | `source_incompleteness` | table | 58 | 80 kB | 80 kB | 144 kB | 336 kB |  |  |  |
-| `instrument_supersession` | table | 374 | 216 kB | 80 kB | 8 kB | 336 kB |  |  |  |
-| `statutory_repeal` | table | 231 | 224 kB | 72 kB | 8 kB | 336 kB | 100.0 |  |  |
-| `heading_mislabel_finding` | table | 486 | 184 kB | 88 kB | 8 kB | 312 kB | 100.0 |  |  |
+| `heading_mislabel_finding` | table | 486 | 192 kB | 88 kB | 8 kB | 320 kB |  |  |  |
 | `segmentation_boundary_adjudication` | table | 245 | 192 kB | 32 kB | 8 kB | 264 kB |  |  |  |
+| `territorial_repeal` | table | 171 | 120 kB | 56 kB | 8 kB | 216 kB |  |  |  |
 | `judicial_invalidation_candidate` | table | 141 | 72 kB | 88 kB | 8 kB | 200 kB |  |  |  |
-| `source_same_text_copy` | table | 6 | 32 kB | 64 kB | 64 kB | 192 kB | 100.0 |  |  |
+| `source_same_text_copy` | table | 6 | 40 kB | 64 kB | 64 kB | 200 kB |  |  |  |
 | `acquisition_attempt` | table | 224 | 104 kB | 48 kB | 8 kB | 192 kB |  |  |  |
 | `embedding_generation` | table | 2 | 8 kB | 32 kB | 72 kB | 144 kB |  |  |  |
-| `consolidated_twin` | table | 63 | 72 kB | 32 kB | 8 kB | 144 kB | 100.0 |  |  |
+| `consolidated_twin` | table | 63 | 72 kB | 32 kB | 8 kB | 144 kB |  |  |  |
+| `situation_label` | table | 158 | 48 kB | 64 kB | 8 kB | 144 kB |  |  |  |
 | `acquisition_exception` | table | 66 | 64 kB | 32 kB | 8 kB | 136 kB |  |  |  |
-| `territorial_repeal` | table | 71 | 48 kB | 32 kB | 8 kB | 120 kB |  |  |  |
-| `source_non_authoritative_copy` | table | 2 | 16 kB | 64 kB | 8 kB | 120 kB | 100.0 |  |  |
+| `source_non_authoritative_copy` | table | 2 | 24 kB | 64 kB | 8 kB | 128 kB |  |  |  |
 | `provision_repeal` | table | 35 | 32 kB | 32 kB | 8 kB | 104 kB |  |  |  |
+| `heading_mislabel_census` | table | 62 | 32 kB | 32 kB | 8 kB | 104 kB |  |  |  |
 | `case_type` | table | 212 | 48 kB | 16 kB | 8 kB | 104 kB |  |  |  |
-| `heading_mislabel_census` | table | 62 | 24 kB | 32 kB | 8 kB | 96 kB | 100.0 |  |  |
-| `job` | table | 0 | 8 kB | 64 kB | 8 kB | 96 kB | 100.0 |  |  |
-| `toc_disposition_withdrawal` | table | 1 | 16 kB | 32 kB | 8 kB | 88 kB | 100.0 |  |  |
-| `source_not_law` | table | 23 | 16 kB | 32 kB | 8 kB | 88 kB |  |  |  |
+| `toc_disposition_withdrawal` | table | 1 | 24 kB | 32 kB | 8 kB | 96 kB |  |  |  |
+| `job` | table | 0 | 8 kB | 64 kB | 8 kB | 96 kB |  |  |  |
 | `provision_survival` | table | 16 | 16 kB | 32 kB | 8 kB | 88 kB |  |  |  |
 | `judgment_recorded_outcome` | table | 42 | 16 kB | 32 kB | 8 kB | 88 kB |  |  |  |
-| `mv_provision_repeal` | materialized view | 34 | 8 kB | 32 kB | 8 kB | 80 kB |  |  |  |
+| `source_not_law` | table | 23 | 16 kB | 32 kB | 8 kB | 88 kB |  |  |  |
 | `mv_provision_survival` | materialized view | 16 | 8 kB | 32 kB | 8 kB | 80 kB |  |  |  |
-| `schema_migration` | table | 153 | 24 kB | 16 kB | 8 kB | 80 kB | 0.0 |  |  |
-| `situation_label` | table | 0 | 16 kB | 32 kB | 8 kB | 80 kB | 2.4 |  |  |
 | `court_alias` | table | 27 | 8 kB | 32 kB | 8 kB | 80 kB |  |  |  |
-| `authority_rule` | table | 11 | 8 kB | 24 kB | 8 kB | 72 kB | 100.0 |  |  |
-| `sensitive_category_rule` | table | 18 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
-| `revision_archive_batch` | table | 9 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
-| `taxonomy_version` | table | 1 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
-| `citation_abbreviation` | table | 2 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
-| `judicial_invalidation_review` | table | 0 | 8 kB | 32 kB | 8 kB | 64 kB | 100.0 |  |  |
-| `sensitive_category_source` | table | 5 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
-| `sensitive_category` | table | 4 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
+| `schema_migration` | table | 153 | 24 kB | 16 kB | 8 kB | 80 kB |  |  |  |
+| `mv_provision_repeal` | materialized view | 34 | 8 kB | 32 kB | 8 kB | 80 kB |  |  |  |
+| `authority_rule` | table | 11 | 8 kB | 24 kB | 8 kB | 72 kB |  |  |  |
 | `court_jurisdiction` | table | 6 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
+| `sensitive_category_rule` | table | 18 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
+| `citation_abbreviation` | table | 2 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
+| `taxonomy_version` | table | 1 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
 | `court_superintendence` | table | 5 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
+| `judicial_invalidation_review` | table | 0 | 8 kB | 32 kB | 8 kB | 64 kB |  |  |  |
+| `sensitive_category` | table | 4 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
 | `court` | table | 12 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
-| `document_revision_archive_manifest` | table | 0 | 0 B | 16 kB | 8 kB | 24 kB |  |  |  |
-| `instrument_status_assertion` | table | 0 | 0 B | 16 kB | 8 kB | 24 kB |  |  |  |
+| `revision_archive_batch` | table | 9 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
+| `sensitive_category_source` | table | 5 | 8 kB | 16 kB | 8 kB | 64 kB |  |  |  |
+| `official_print_repeal_note` | table | 0 | 8 kB | 32 kB | 8 kB | 48 kB |  |  |  |
+| `provision_court_name` | table | 0 | 8 kB | 16 kB | 8 kB | 32 kB |  |  |  |
 | `case_treatment_review` | table | 0 | 0 B | 16 kB | 8 kB | 24 kB |  |  |  |
+| `question_erasure` | table | 0 | 8 kB | 16 kB | 0 B | 24 kB |  |  |  |
+| `instrument_status_assertion` | table | 0 | 0 B | 16 kB | 8 kB | 24 kB |  |  |  |
+| `document_revision_archive_manifest` | table | 0 | 0 B | 16 kB | 8 kB | 24 kB |  |  |  |
 | `mv_provision_invalidation` | materialized view | 0 | 0 B | 16 kB | 8 kB | 24 kB |  |  |  |
 
 ### Partitions
@@ -297,7 +300,7 @@ Rows are the planner's estimate. Partitioned tables are shown once with their pa
 
 | Check | Result |
 |---|---|
-| Indexes (all schemas, incl. catalogue) | 752; invalid 0, not ready 0 |
+| Indexes (all schemas, incl. catalogue) | 758; invalid 0, not ready 0 |
 | Constraints not validated | none |
 | Other sessions working | 0 |
 
@@ -309,34 +312,42 @@ Indexes over 50 MB never scanned since statistics were reset (never reset) — c
 
 | Index | Table | Size |
 |---|---|---|
+| `ix_chunk_embedding_gpu_hnsw` | `chunk_embedding_gpu` | 919.9 MB |
+| `ix_judgment_chunk_embedding_gpu_hnsw` | `judgment_chunk_embedding_gpu` | 615.0 MB |
 | `ix_chunk_hnsw` | `chunk` | 483.2 MB |
+| `ix_judgment_chunk_hnsw` | `judgment_chunk` | 319.8 MB |
 | `ix_provision_version_bm25 (BM25: searched through pg_search's own scan, which this counter may not see)` | `provision_version` | 235.8 MB |
 | `judgment_paragraph_p2026_id_text_idx (BM25: searched through pg_search's own scan, which this counter may not see)` | `judgment_paragraph_p2026` | 152.8 MB |
 | `ix_provision_bm25 (BM25: searched through pg_search's own scan, which this counter may not see)` | `provision` | 114.7 MB |
-| `provision_block_provision` | `provision_block` | 54.2 MB |
+| `ix_provision_version_fts` | `provision_version` | 109.4 MB |
+| `provision_block_block` | `provision_block` | 64.9 MB |
+| `provision_ancestor_provision` | `provision_ancestor` | 62.2 MB |
+| `provision_block_provision` | `provision_block` | 54.8 MB |
+| `provision_version_current` | `provision_version` | 50.1 MB |
 
 Row-level security (docs/11: FORCE, not only ENABLE):
 
 | Table | Enabled | Forced | Policies |
 |---|---|---|---|
-| `answer_claim` | True | True | 0 |
-| `answer_claim_evidence` | True | True | 0 |
-| `generation_run` | True | True | 0 |
+| `answer_claim` | True | True | 2 |
+| `answer_claim_evidence` | True | True | 2 |
+| `generation_run` | True | True | 2 |
 | `job` | True | True | 0 |
-| `prompt_artifact` | True | True | 0 |
-| `provider_completion` | True | True | 0 |
-| `situation_label` | True | True | 0 |
-| `verification_result` | True | True | 0 |
+| `prompt_artifact` | True | True | 2 |
+| `provider_completion` | True | True | 2 |
+| `situation_label` | True | True | 2 |
+| `verification_result` | True | True | 2 |
 
 Roles:
 
 | Role | Superuser | Can log in | Bypasses RLS | Tables/views granted in public |
 |---|---|---|---|---|
-| nizam | True | True | True | 209 |
+| nizam | True | True | True | 213 |
+| nizam_api | False | True | False | 212 |
 
 ## 5. Migrations
 
-159 applied, in order. File names are the migration's subject.
+164 applied, in order. File names are the migration's subject.
 
 <details><summary>All applied migrations</summary>
 
@@ -501,6 +512,11 @@ Roles:
 | 0156_generation_run_audiences | b73052c77ae1 | 2026-12-06 19:07:25 |
 | 0157_zina_ordinance_any_section | d34ae77e598c | 2026-12-07 13:59:21 |
 | 0158_situation_label | d91929fb2a63 | 2026-12-18 07:33:09 |
+| 0159_expiry_recorded_by_later_law | c36076381cf9 | 2026-12-25 15:48:32 |
+| 0160_supersession_basis_rule_named | 0583787ad7dd | 2026-12-25 15:52:00 |
+| 0161_provision_court_name | fa778c87a026 | 2026-12-25 15:58:59 |
+| 0162_official_print_repeal_note | a2f1dd28225c | 2026-12-26 21:30:20 |
+| 0163_api_role_and_question_retention | 4ae74b1c6eac | 2026-12-27 22:07:57 |
 
 </details>
 
@@ -508,9 +524,9 @@ Roles:
 
 Every table in `public`: its columns, constraints, indexes, triggers and comment; then every view and materialized view with its columns and definition; then the functions. Partitions share their parent's columns and are listed in §3.
 
-### Tables (109)
+### Tables (112)
 
-Index: [`acquisition_attempt`](#table-acquisition-attempt) · [`acquisition_exception`](#table-acquisition-exception) · [`amendment_reference`](#table-amendment-reference) · [`answer_claim`](#table-answer-claim) · [`answer_claim_evidence`](#table-answer-claim-evidence) · [`authority_rule`](#table-authority-rule) · [`blob`](#table-blob) · [`block_assignment_set`](#table-block-assignment-set) · [`case_treatment`](#table-case-treatment) · [`case_treatment_review`](#table-case-treatment-review) · [`case_type`](#table-case-type) · [`chunk`](#table-chunk) · [`chunk_embedding_gpu`](#table-chunk-embedding-gpu) · [`citation_abbreviation`](#table-citation-abbreviation) · [`consolidated_twin`](#table-consolidated-twin) · [`court`](#table-court) · [`court_alias`](#table-court-alias) · [`court_jurisdiction`](#table-court-jurisdiction) · [`court_superintendence`](#table-court-superintendence) · [`delegation_record`](#table-delegation-record) · [`document`](#table-document) · [`document_revision_archive_manifest`](#table-document-revision-archive-manifest) · [`embedding_generation`](#table-embedding-generation) · [`extraction_assertion`](#table-extraction-assertion) · [`extraction_attempt`](#table-extraction-attempt) · [`extraction_verification`](#table-extraction-verification) · [`generation_run`](#table-generation-run) · [`heading_mislabel_census`](#table-heading-mislabel-census) · [`heading_mislabel_finding`](#table-heading-mislabel-finding) · [`instrument`](#table-instrument) · [`instrument_expression_manifest`](#table-instrument-expression-manifest) · [`instrument_expression_span`](#table-instrument-expression-span) · [`instrument_facet`](#table-instrument-facet) · [`instrument_identity_resolution`](#table-instrument-identity-resolution) · [`instrument_metadata_assertion`](#table-instrument-metadata-assertion) · [`instrument_revision_archive_manifest`](#table-instrument-revision-archive-manifest) · [`instrument_source`](#table-instrument-source) · [`instrument_status_assertion`](#table-instrument-status-assertion) · [`instrument_supersession`](#table-instrument-supersession) · [`instrument_toc_entry`](#table-instrument-toc-entry) · [`job`](#table-job) · [`judgment`](#table-judgment) · [`judgment_block`](#table-judgment-block) · [`judgment_case`](#table-judgment-case) · [`judgment_case_reference`](#table-judgment-case-reference) · [`judgment_case_state`](#table-judgment-case-state) · [`judgment_chunk`](#table-judgment-chunk) · [`judgment_chunk_embedding_gpu`](#table-judgment-chunk-embedding-gpu) · [`judgment_display`](#table-judgment-display) · [`judgment_document`](#table-judgment-document) · [`judgment_lineage`](#table-judgment-lineage) · [`judgment_lineage_link`](#table-judgment-lineage-link) · [`judgment_link_state`](#table-judgment-link-state) · [`judgment_opinion`](#table-judgment-opinion) · [`judgment_paragraph`](#table-judgment-paragraph) · [`judgment_recorded_outcome`](#table-judgment-recorded-outcome) · [`judgment_relation`](#table-judgment-relation) · [`judgment_revision_archive_manifest`](#table-judgment-revision-archive-manifest) · [`judgment_sensitivity`](#table-judgment-sensitivity) · [`judgment_source`](#table-judgment-source) · [`judgment_statute_reference`](#table-judgment-statute-reference) · [`judgment_subject`](#table-judgment-subject) · [`judgment_summary`](#table-judgment-summary) · [`judicial_case`](#table-judicial-case) · [`judicial_invalidation_candidate`](#table-judicial-invalidation-candidate) · [`judicial_invalidation_review`](#table-judicial-invalidation-review) · [`law_alias`](#table-law-alias) · [`law_citation_count`](#table-law-citation-count) · [`page`](#table-page) · [`page_ocr_adjudication`](#table-page-ocr-adjudication) · [`page_ocr_candidate`](#table-page-ocr-candidate) · [`prompt_artifact`](#table-prompt-artifact) · [`provider_completion`](#table-provider-completion) · [`provision`](#table-provision) · [`provision_ancestor`](#table-provision-ancestor) · [`provision_block`](#table-provision-block) · [`provision_definition`](#table-provision-definition) · [`provision_link_state`](#table-provision-link-state) · [`provision_reference`](#table-provision-reference) · [`provision_repeal`](#table-provision-repeal) · [`provision_survival`](#table-provision-survival) · [`provision_version`](#table-provision-version) · [`reporter_citation`](#table-reporter-citation) · [`revision_archive_batch`](#table-revision-archive-batch) · [`schema_migration`](#table-schema-migration) · [`segmentation_boundary_adjudication`](#table-segmentation-boundary-adjudication) · [`segmentation_boundary_candidate`](#table-segmentation-boundary-candidate) · [`segmentation_curation_patch`](#table-segmentation-curation-patch) · [`segmentation_profile_pin`](#table-segmentation-profile-pin) · [`segmentation_run`](#table-segmentation-run) · [`segmentation_structural_adjudication`](#table-segmentation-structural-adjudication) · [`segmentation_structural_candidate`](#table-segmentation-structural-candidate) · [`sensitive_category`](#table-sensitive-category) · [`sensitive_category_rule`](#table-sensitive-category-rule) · [`sensitive_category_source`](#table-sensitive-category-source) · [`situation_label`](#table-situation-label) · [`source_incompleteness`](#table-source-incompleteness) · [`source_non_authoritative_copy`](#table-source-non-authoritative-copy) · [`source_not_law`](#table-source-not-law) · [`source_observation`](#table-source-observation) · [`source_same_text_copy`](#table-source-same-text-copy) · [`statutory_repeal`](#table-statutory-repeal) · [`taxonomy_version`](#table-taxonomy-version) · [`territorial_repeal`](#table-territorial-repeal) · [`text_block`](#table-text-block) · [`toc_disposition_assertion`](#table-toc-disposition-assertion) · [`toc_disposition_withdrawal`](#table-toc-disposition-withdrawal) · [`toc_gap_adjudication`](#table-toc-gap-adjudication) · [`verification_result`](#table-verification-result)
+Index: [`acquisition_attempt`](#table-acquisition-attempt) · [`acquisition_exception`](#table-acquisition-exception) · [`amendment_reference`](#table-amendment-reference) · [`answer_claim`](#table-answer-claim) · [`answer_claim_evidence`](#table-answer-claim-evidence) · [`authority_rule`](#table-authority-rule) · [`blob`](#table-blob) · [`block_assignment_set`](#table-block-assignment-set) · [`case_treatment`](#table-case-treatment) · [`case_treatment_review`](#table-case-treatment-review) · [`case_type`](#table-case-type) · [`chunk`](#table-chunk) · [`chunk_embedding_gpu`](#table-chunk-embedding-gpu) · [`citation_abbreviation`](#table-citation-abbreviation) · [`consolidated_twin`](#table-consolidated-twin) · [`court`](#table-court) · [`court_alias`](#table-court-alias) · [`court_jurisdiction`](#table-court-jurisdiction) · [`court_superintendence`](#table-court-superintendence) · [`delegation_record`](#table-delegation-record) · [`document`](#table-document) · [`document_revision_archive_manifest`](#table-document-revision-archive-manifest) · [`embedding_generation`](#table-embedding-generation) · [`extraction_assertion`](#table-extraction-assertion) · [`extraction_attempt`](#table-extraction-attempt) · [`extraction_verification`](#table-extraction-verification) · [`generation_run`](#table-generation-run) · [`heading_mislabel_census`](#table-heading-mislabel-census) · [`heading_mislabel_finding`](#table-heading-mislabel-finding) · [`instrument`](#table-instrument) · [`instrument_expression_manifest`](#table-instrument-expression-manifest) · [`instrument_expression_span`](#table-instrument-expression-span) · [`instrument_facet`](#table-instrument-facet) · [`instrument_identity_resolution`](#table-instrument-identity-resolution) · [`instrument_metadata_assertion`](#table-instrument-metadata-assertion) · [`instrument_revision_archive_manifest`](#table-instrument-revision-archive-manifest) · [`instrument_source`](#table-instrument-source) · [`instrument_status_assertion`](#table-instrument-status-assertion) · [`instrument_supersession`](#table-instrument-supersession) · [`instrument_toc_entry`](#table-instrument-toc-entry) · [`job`](#table-job) · [`judgment`](#table-judgment) · [`judgment_block`](#table-judgment-block) · [`judgment_case`](#table-judgment-case) · [`judgment_case_reference`](#table-judgment-case-reference) · [`judgment_case_state`](#table-judgment-case-state) · [`judgment_chunk`](#table-judgment-chunk) · [`judgment_chunk_embedding_gpu`](#table-judgment-chunk-embedding-gpu) · [`judgment_display`](#table-judgment-display) · [`judgment_document`](#table-judgment-document) · [`judgment_lineage`](#table-judgment-lineage) · [`judgment_lineage_link`](#table-judgment-lineage-link) · [`judgment_link_state`](#table-judgment-link-state) · [`judgment_opinion`](#table-judgment-opinion) · [`judgment_paragraph`](#table-judgment-paragraph) · [`judgment_recorded_outcome`](#table-judgment-recorded-outcome) · [`judgment_relation`](#table-judgment-relation) · [`judgment_revision_archive_manifest`](#table-judgment-revision-archive-manifest) · [`judgment_sensitivity`](#table-judgment-sensitivity) · [`judgment_source`](#table-judgment-source) · [`judgment_statute_reference`](#table-judgment-statute-reference) · [`judgment_subject`](#table-judgment-subject) · [`judgment_summary`](#table-judgment-summary) · [`judicial_case`](#table-judicial-case) · [`judicial_invalidation_candidate`](#table-judicial-invalidation-candidate) · [`judicial_invalidation_review`](#table-judicial-invalidation-review) · [`law_alias`](#table-law-alias) · [`law_citation_count`](#table-law-citation-count) · [`official_print_repeal_note`](#table-official-print-repeal-note) · [`page`](#table-page) · [`page_ocr_adjudication`](#table-page-ocr-adjudication) · [`page_ocr_candidate`](#table-page-ocr-candidate) · [`prompt_artifact`](#table-prompt-artifact) · [`provider_completion`](#table-provider-completion) · [`provision`](#table-provision) · [`provision_ancestor`](#table-provision-ancestor) · [`provision_block`](#table-provision-block) · [`provision_court_name`](#table-provision-court-name) · [`provision_definition`](#table-provision-definition) · [`provision_link_state`](#table-provision-link-state) · [`provision_reference`](#table-provision-reference) · [`provision_repeal`](#table-provision-repeal) · [`provision_survival`](#table-provision-survival) · [`provision_version`](#table-provision-version) · [`question_erasure`](#table-question-erasure) · [`reporter_citation`](#table-reporter-citation) · [`revision_archive_batch`](#table-revision-archive-batch) · [`schema_migration`](#table-schema-migration) · [`segmentation_boundary_adjudication`](#table-segmentation-boundary-adjudication) · [`segmentation_boundary_candidate`](#table-segmentation-boundary-candidate) · [`segmentation_curation_patch`](#table-segmentation-curation-patch) · [`segmentation_profile_pin`](#table-segmentation-profile-pin) · [`segmentation_run`](#table-segmentation-run) · [`segmentation_structural_adjudication`](#table-segmentation-structural-adjudication) · [`segmentation_structural_candidate`](#table-segmentation-structural-candidate) · [`sensitive_category`](#table-sensitive-category) · [`sensitive_category_rule`](#table-sensitive-category-rule) · [`sensitive_category_source`](#table-sensitive-category-source) · [`situation_label`](#table-situation-label) · [`source_incompleteness`](#table-source-incompleteness) · [`source_non_authoritative_copy`](#table-source-non-authoritative-copy) · [`source_not_law`](#table-source-not-law) · [`source_observation`](#table-source-observation) · [`source_same_text_copy`](#table-source-same-text-copy) · [`statutory_repeal`](#table-statutory-repeal) · [`taxonomy_version`](#table-taxonomy-version) · [`territorial_repeal`](#table-territorial-repeal) · [`text_block`](#table-text-block) · [`toc_disposition_assertion`](#table-toc-disposition-assertion) · [`toc_disposition_withdrawal`](#table-toc-disposition-withdrawal) · [`toc_gap_adjudication`](#table-toc-gap-adjudication) · [`verification_result`](#table-verification-result)
 
 <a id="table-acquisition-attempt"></a>
 #### `acquisition_attempt`
@@ -670,11 +686,16 @@ Append-only: one printed amendment footnote entry of one expression (verbatim), 
 
 | Index | Size | Definition |
 |---|---|---|
-| `answer_claim_pkey` | 72 kB | `btree (run_id, claim_id)` |
+| `answer_claim_pkey` | 160 kB | `btree (run_id, claim_id)` |
 
 | Trigger | Definition |
 |---|---|
 | `answer_claim_append_only` | `CREATE TRIGGER answer_claim_append_only BEFORE DELETE OR UPDATE ON public.answer_claim FOR EACH ROW EXECUTE FUNCTION generation_record_append_only()` |
+
+| Policy | Command | Roles | Using | With check |
+|---|---|---|---|---|
+| `api_adds` | INSERT | nizam_api |  | true |
+| `api_reads` | SELECT | nizam_api | true |  |
 
 <a id="table-answer-claim-evidence"></a>
 #### `answer_claim_evidence`
@@ -702,12 +723,17 @@ Append-only: one printed amendment footnote entry of one expression (verbatim), 
 
 | Index | Size | Definition |
 |---|---|---|
-| `answer_claim_evidence_pkey` | 88 kB | `btree (run_id, claim_id, ordinal)` |
-| `ix_answer_claim_evidence_node` | 40 kB | `btree (node_id)` |
+| `answer_claim_evidence_pkey` | 192 kB | `btree (run_id, claim_id, ordinal)` |
+| `ix_answer_claim_evidence_node` | 64 kB | `btree (node_id)` |
 
 | Trigger | Definition |
 |---|---|
 | `answer_claim_evidence_append_only` | `CREATE TRIGGER answer_claim_evidence_append_only BEFORE DELETE OR UPDATE ON public.answer_claim_evidence FOR EACH ROW EXECUTE FUNCTION generation_record_append_only()` |
+
+| Policy | Command | Roles | Using | With check |
+|---|---|---|---|---|
+| `api_adds` | INSERT | nizam_api |  | true |
+| `api_reads` | SELECT | nizam_api | true |  |
 
 <a id="table-authority-rule"></a>
 #### `authority_rule`
@@ -964,7 +990,7 @@ Retrieval index artefact (docs/03 §3): offsets into one provision_version.text_
 | `chunk_pkey` | 31.6 MB | `btree (id)` |
 | `ix_chunk_hnsw` | 483.2 MB | `hnsw (embedding bit_hamming_ops) WITH (m='16', ef_construction='64')` |
 | `ix_chunk_jurisdiction` | 10.8 MB | `btree (jurisdiction)` |
-| `uq_chunk` | 48.7 MB | `btree (version_id, seq)` |
+| `uq_chunk` | 48.9 MB | `btree (version_id, seq)` |
 
 | Trigger | Definition |
 |---|---|
@@ -1500,14 +1526,19 @@ Every extraction try, successful or not. Doc 02 §8 -- the OCR backlog is a quer
 
 | Index | Size | Definition |
 |---|---|---|
-| `generation_run_pkey` | 16 kB | `btree (id)` |
-| `generation_run_request_id_key` | 48 kB | `btree (request_id)` |
+| `generation_run_pkey` | 40 kB | `btree (id)` |
+| `generation_run_request_id_key` | 56 kB | `btree (request_id)` |
 | `ix_generation_run_created` | 16 kB | `btree (created_at)` |
-| `ix_generation_run_prompt` | 40 kB | `btree (prompt_sha256)` |
+| `ix_generation_run_prompt` | 48 kB | `btree (prompt_sha256)` |
 
 | Trigger | Definition |
 |---|---|
 | `generation_run_append_only` | `CREATE TRIGGER generation_run_append_only BEFORE DELETE OR UPDATE ON public.generation_run FOR EACH ROW EXECUTE FUNCTION generation_record_append_only()` |
+
+| Policy | Command | Roles | Using | With check |
+|---|---|---|---|---|
+| `api_adds` | INSERT | nizam_api |  | true |
+| `api_reads` | SELECT | nizam_api | true |  |
 
 <a id="table-heading-mislabel-census"></a>
 #### `heading_mislabel_census`
@@ -1646,14 +1677,14 @@ The legal work. Doc 02 §7: identity is jurisdiction+type+number+year; title cha
 
 | Index | Size | Definition |
 |---|---|---|
-| `instrument_citation` | 264 kB | `btree (jurisdiction, kind, number, year) WHERE (number IS NOT NULL)` |
+| `instrument_citation` | 272 kB | `btree (jurisdiction, kind, number, year) WHERE (number IS NOT NULL)` |
 | `instrument_duplicate_of` | 40 kB | `btree (duplicate_of) WHERE (duplicate_of IS NOT NULL)` |
-| `instrument_pkey` | 704 kB | `btree (id)` |
-| `instrument_repealed_by` | 16 kB | `btree (repealed_by_id) WHERE (repealed_by_id IS NOT NULL)` |
-| `instrument_revision_chain` | 144 kB | `btree (supersedes_instrument_id) WHERE (supersedes_instrument_id IS NOT NULL)` |
+| `instrument_pkey` | 752 kB | `btree (id)` |
+| `instrument_repealed_by` | 40 kB | `btree (repealed_by_id) WHERE (repealed_by_id IS NOT NULL)` |
+| `instrument_revision_chain` | 152 kB | `btree (supersedes_instrument_id) WHERE (supersedes_instrument_id IS NOT NULL)` |
 | `instrument_source_span` | 472 kB | `btree (document_id, source_start_block_id, source_end_block_id) WHERE is_active` |
 | `instrument_title_key_display` | 656 kB | `btree (year, instrument_title_key(display_title)) WHERE (is_active AND (duplicate_of IS NULL))` |
-| `instrument_title_key_short` | 776 kB | `btree (year, instrument_title_key(short_title)) WHERE (is_active AND (duplicate_of IS NULL))` |
+| `instrument_title_key_short` | 800 kB | `btree (year, instrument_title_key(short_title)) WHERE (is_active AND (duplicate_of IS NULL))` |
 | `instrument_year` | 192 kB | `btree (jurisdiction, year)` |
 | `ix_instrument_bm25` | 5.7 MB | `bm25 (id, ((short_title)::pdb.simple('stemmer=english')), ((display_title)::pdb.simple('stemmer=english')), ((long_title)::pdb.simple('stemmer=english'))) WITH (key_field=id)` |
 | `uq_instrument_active_expression` | 392 kB | `btree (source_observation_id, expression_ordinal) WHERE is_active` |
@@ -1723,7 +1754,7 @@ Versioned, source-anchored legal-expression boundaries inside one official obser
 | Index | Size | Definition |
 |---|---|---|
 | `expression_manifest_document_span` | 48 kB | `btree (document_id, start_block_id, end_block_id) WHERE is_active` |
-| `instrument_expression_manifest_pkey` | 240 kB | `btree (id)` |
+| `instrument_expression_manifest_pkey` | 256 kB | `btree (id)` |
 | `uq_expression_manifest_active_ordinal` | 40 kB | `btree (source_observation_id, expression_ordinal) WHERE is_active` |
 
 | Trigger | Definition |
@@ -1761,7 +1792,7 @@ Exact ordered immutable block ranges owned by one versioned legal-expression man
 | Index | Size | Definition |
 |---|---|---|
 | `instrument_expression_span_manifest_id_span_ordinal_key` | 248 kB | `btree (manifest_id, span_ordinal)` |
-| `instrument_expression_span_pkey` | 136 kB | `btree (id)` |
+| `instrument_expression_span_pkey` | 144 kB | `btree (id)` |
 
 | Trigger | Definition |
 |---|---|
@@ -1791,7 +1822,7 @@ Instrument facets (D-163; docs/03b §6.1): subject_matter by title rule, each va
 
 | Index | Size | Definition |
 |---|---|---|
-| `instrument_facet_pkey` | 816 kB | `btree (instrument_id, facet, value)` |
+| `instrument_facet_pkey` | 832 kB | `btree (instrument_id, facet, value)` |
 | `ix_instrument_facet_value` | 136 kB | `btree (facet, value)` |
 
 <a id="table-instrument-identity-resolution"></a>
@@ -1929,7 +1960,7 @@ Query-visible chain of custody for superseded derived legal trees removed only a
 
 | Index | Size | Definition |
 |---|---|---|
-| `instrument_source_pkey` | 728 kB | `btree (instrument_id, source_observation_id)` |
+| `instrument_source_pkey` | 808 kB | `btree (instrument_id, source_observation_id)` |
 
 <a id="table-instrument-status-assertion"></a>
 #### `instrument_status_assertion`
@@ -1984,10 +2015,11 @@ Append-only: an Ordinance linked to a later Act of the same jurisdiction and fol
 | Constraint | Kind | Definition |
 |---|---|---|
 | `instrument_supersession_assertion_check` | check | `CHECK ((assertion = ANY (ARRAY['superseded'::text, 'withdrawn'::text])))` |
-| `instrument_supersession_basis` | check | `CHECK ((basis = ANY (ARRAY['act_text_names_ordinance'::text, 'same_title_successor_act'::text, 'supersession_clause'::text])))` |
+| `instrument_supersession_basis` | check | `CHECK ((basis = ANY (ARRAY['act_text_names_ordinance'::text, 'same_title_successor_act'::text, 'supersession_clause'::text, 'later_law_records_expiry'::text])))` |
 | `instrument_supersession_check` | check | `CHECK (((superseded_observation_id <> superseding_observation_id) OR (superseded_expression_ordinal <> superseding_expression_ordinal)))` |
 | `instrument_supersession_check1` | check | `CHECK ((superseding_year >= superseded_year))` |
 | `instrument_supersession_evidence_check` | check | `CHECK (COALESCE(((jsonb_typeof(evidence) = 'object'::text) AND (btrim((evidence ->> 'reviewer_type'::text)) <> ''::text) AND (btrim((evidence ->> 'owner_decision'::text)) <> ''::text)), false))` |
+| `instrument_supersession_expiry_evidence` | check | `CHECK (((basis <> 'later_law_records_expiry'::text) OR ((jsonb_typeof((evidence -> 'quotes'::text)) = 'array'::text) AND (jsonb_array_length((evidence -> 'quotes'::text)) > 0) AND (COALESCE((evidence ->> 'not_current_from'::text), ''::text) ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'::text) AND (btrim(COALESCE((evidence ->> 'not_current_from_basis'::text), ''::text)) <> ''::text))))` |
 | `instrument_supersession_matched_key_check` | check | `CHECK ((btrim(matched_key) <> ''::text))` |
 | `instrument_supersession_method_check` | check | `CHECK ((btrim(method) <> ''::text))` |
 | `instrument_supersession_recorded_by_check` | check | `CHECK ((btrim(recorded_by) <> ''::text))` |
@@ -2044,14 +2076,14 @@ The statute's own printed contents list, entry by entry, linked to the provision
 
 | Index | Size | Definition |
 |---|---|---|
-| `instrument_toc_entry_instrument_id_ordinal_key` | 7.5 MB | `btree (instrument_id, ordinal)` |
-| `instrument_toc_entry_pkey` | 3.9 MB | `btree (id)` |
+| `instrument_toc_entry_instrument_id_ordinal_key` | 7.6 MB | `btree (instrument_id, ordinal)` |
+| `instrument_toc_entry_pkey` | 4.0 MB | `btree (id)` |
 | `toc_entry_heading_trgm` | 16.2 MB | `gin (printed_heading gin_trgm_ops)` |
-| `toc_entry_instrument` | 7.5 MB | `btree (instrument_id, ordinal)` |
+| `toc_entry_instrument` | 7.6 MB | `btree (instrument_id, ordinal)` |
 | `toc_entry_provision` | 5.3 MB | `btree (provision_id) WHERE (provision_id IS NOT NULL)` |
-| `toc_entry_source_anchor` | 7.6 MB | `btree (instrument_id, source_block_id, source_char_offset) WHERE ((source_block_id IS NOT NULL) AND (source_char_offset IS NOT NULL))` |
+| `toc_entry_source_anchor` | 7.7 MB | `btree (instrument_id, source_block_id, source_char_offset) WHERE ((source_block_id IS NOT NULL) AND (source_char_offset IS NOT NULL))` |
 | `toc_entry_source_block` | 2.7 MB | `btree (source_block_id) WHERE (source_block_id IS NOT NULL)` |
-| `toc_entry_source_page` | 7.5 MB | `btree (instrument_id, source_page, ordinal)` |
+| `toc_entry_source_page` | 7.6 MB | `btree (instrument_id, source_page, ordinal)` |
 | `toc_entry_unmatched` | 136 kB | `btree (instrument_id) WHERE (provision_id IS NULL)` |
 
 <a id="table-job"></a>
@@ -2299,7 +2331,7 @@ The statute's own printed contents list, entry by entry, linked to the provision
 | `ix_jcr_case` | 760 kB | `btree (dst_case_key) WHERE (dst_case_key IS NOT NULL)` |
 | `ix_jcr_dst` | 560 kB | `btree (dst_judgment_id) WHERE (dst_judgment_id IS NOT NULL)` |
 | `ix_jcr_judgment` | 5.1 MB | `btree (judgment_id, decided_on)` |
-| `ix_jcr_paragraph` | 7.2 MB | `btree (paragraph_id, decided_on)` |
+| `ix_jcr_paragraph` | 7.6 MB | `btree (paragraph_id, decided_on)` |
 | `ix_jcr_reporter` | 4.1 MB | `btree (reporter_series, reporter_year, reporter_page)` |
 | `judgment_case_reference_pkey` | 7.7 MB | `btree (id)` |
 
@@ -3091,12 +3123,12 @@ Query-visible chain of custody for retired judgment reads removed only after a r
 
 | Index | Size | Definition |
 |---|---|---|
-| `ix_jsr_alternates` | 2.8 MB | `gin (alternates)` |
+| `ix_jsr_alternates` | 2.9 MB | `gin (alternates)` |
 | `ix_jsr_instrument` | 5.5 MB | `btree (dst_instrument_id) WHERE (dst_instrument_id IS NOT NULL)` |
 | `ix_jsr_judgment` | 8.5 MB | `btree (judgment_id)` |
-| `ix_jsr_paragraph` | 14.7 MB | `btree (paragraph_id, decided_on)` |
-| `ix_jsr_provision` | 5.7 MB | `btree (dst_provision_id) WHERE (dst_provision_id IS NOT NULL)` |
-| `judgment_statute_reference_pkey` | 13.4 MB | `btree (id)` |
+| `ix_jsr_paragraph` | 15.5 MB | `btree (paragraph_id, decided_on)` |
+| `ix_jsr_provision` | 5.8 MB | `btree (dst_provision_id) WHERE (dst_provision_id IS NOT NULL)` |
+| `judgment_statute_reference_pkey` | 13.5 MB | `btree (id)` |
 
 <a id="table-judgment-subject"></a>
 #### `judgment_subject`
@@ -3368,6 +3400,62 @@ Derived: how many other released laws cite this law by title (cited_by_laws), th
 |---|---|---|
 | `law_citation_count_pkey` | 336 kB | `btree (document_id, expression_ordinal)` |
 
+<a id="table-official-print-repeal-note"></a>
+#### `official_print_repeal_note`
+
+Append-only: the official print of a law notes its repeal in one territory, where the corpus does not hold the repealing law. Verbatim note, print URL, sha256, page, fetch time and archive path. Latest assertion wins per law and territory. Read by v_instrument_currency as a territory exit (0162, D-422).
+
+| Column | Type | Null | Default | Comment |
+|---|---|---|---|---|
+| `id` | bigint | not null |  |  |
+| `repealed_observation_id` | bigint | not null |  |  |
+| `repealed_expression_ordinal` | smallint | not null |  |  |
+| `territory` | text | not null |  |  |
+| `scope` | text | not null |  |  |
+| `effective_from` | date | not null |  |  |
+| `effective_from_basis` | text | not null |  |  |
+| `note_text` | text | not null |  |  |
+| `repealed_by_printed` | text | not null |  |  |
+| `print_url` | text | not null |  |  |
+| `print_sha256` | text | not null |  |  |
+| `print_page` | integer | not null |  |  |
+| `print_fetched_at` | timestamp with time zone | not null |  |  |
+| `print_archive_path` | text | not null |  |  |
+| `assertion` | text | not null |  |  |
+| `method` | text | not null |  |  |
+| `evidence` | jsonb | not null |  |  |
+| `recorded_by` | text | not null |  |  |
+| `recorded_at` | timestamp with time zone | not null | `now()` |  |
+
+| Constraint | Kind | Definition |
+|---|---|---|
+| `official_print_repeal_note_assertion_check` | check | `CHECK ((assertion = ANY (ARRAY['repealed'::text, 'withdrawn'::text])))` |
+| `official_print_repeal_note_effective_from_basis_check` | check | `CHECK ((btrim(effective_from_basis) <> ''::text))` |
+| `official_print_repeal_note_evidence_check` | check | `CHECK (COALESCE(((jsonb_typeof(evidence) = 'object'::text) AND (btrim((evidence ->> 'reviewer_type'::text)) <> ''::text)), false))` |
+| `official_print_repeal_note_method_check` | check | `CHECK ((btrim(method) <> ''::text))` |
+| `official_print_repeal_note_note_text_check` | check | `CHECK ((btrim(note_text) <> ''::text))` |
+| `official_print_repeal_note_print_archive_path_check` | check | `CHECK ((btrim(print_archive_path) <> ''::text))` |
+| `official_print_repeal_note_print_page_check` | check | `CHECK ((print_page > 0))` |
+| `official_print_repeal_note_print_sha256_check` | check | `CHECK ((print_sha256 ~ '^[0-9a-f]{64}$'::text))` |
+| `official_print_repeal_note_print_url_check` | check | `CHECK ((print_url ~ '^https://'::text))` |
+| `official_print_repeal_note_recorded_by_check` | check | `CHECK ((btrim(recorded_by) <> ''::text))` |
+| `official_print_repeal_note_repealed_by_printed_check` | check | `CHECK ((btrim(repealed_by_printed) <> ''::text))` |
+| `official_print_repeal_note_repealed_expression_ordinal_check` | check | `CHECK ((repealed_expression_ordinal >= 0))` |
+| `official_print_repeal_note_scope_check` | check | `CHECK ((scope = ANY (ARRAY['whole'::text, 'outside_cantonment_areas'::text])))` |
+| `official_print_repeal_note_territory_check` | check | `CHECK ((territory = ANY (ARRAY['punjab'::text, 'sindh'::text, 'kp'::text, 'balochistan'::text, 'ict'::text, 'ajk'::text, 'gb'::text])))` |
+| `official_print_repeal_note_repealed_observation_id_fkey` | foreign key | `FOREIGN KEY (repealed_observation_id) REFERENCES source_observation(id) ON DELETE RESTRICT` |
+| `official_print_repeal_note_pkey` | primary key | `PRIMARY KEY (id)` |
+
+| Index | Size | Definition |
+|---|---|---|
+| `official_print_repeal_note_key` | 16 kB | `btree (repealed_observation_id, repealed_expression_ordinal, territory, recorded_at DESC, id DESC)` |
+| `official_print_repeal_note_pkey` | 16 kB | `btree (id)` |
+
+| Trigger | Definition |
+|---|---|
+| `official_print_repeal_note_guard` | `CREATE TRIGGER official_print_repeal_note_guard BEFORE INSERT OR DELETE OR UPDATE ON public.official_print_repeal_note FOR EACH ROW EXECUTE FUNCTION check_official_print_repeal_note()` |
+| `official_print_repeal_note_no_truncate` | `CREATE TRIGGER official_print_repeal_note_no_truncate BEFORE TRUNCATE ON public.official_print_repeal_note FOR EACH STATEMENT EXECUTE FUNCTION check_official_print_repeal_note()` |
+
 <a id="table-page"></a>
 #### `page`
 
@@ -3469,11 +3557,16 @@ Append-only reviewer decisions over retained OCR alternatives; rejecting a candi
 
 | Index | Size | Definition |
 |---|---|---|
-| `prompt_artifact_pkey` | 32 kB | `btree (sha256)` |
+| `prompt_artifact_pkey` | 40 kB | `btree (sha256)` |
 
 | Trigger | Definition |
 |---|---|
 | `prompt_artifact_append_only` | `CREATE TRIGGER prompt_artifact_append_only BEFORE DELETE OR UPDATE ON public.prompt_artifact FOR EACH ROW EXECUTE FUNCTION generation_record_append_only()` |
+
+| Policy | Command | Roles | Using | With check |
+|---|---|---|---|---|
+| `api_adds` | INSERT | nizam_api |  | true |
+| `api_reads` | SELECT | nizam_api | true |  |
 
 <a id="table-provider-completion"></a>
 #### `provider_completion`
@@ -3494,11 +3587,16 @@ Append-only reviewer decisions over retained OCR alternatives; rejecting a candi
 
 | Index | Size | Definition |
 |---|---|---|
-| `provider_completion_pkey` | 16 kB | `btree (run_id)` |
+| `provider_completion_pkey` | 40 kB | `btree (run_id)` |
 
 | Trigger | Definition |
 |---|---|
 | `provider_completion_append_only` | `CREATE TRIGGER provider_completion_append_only BEFORE DELETE OR UPDATE ON public.provider_completion FOR EACH ROW EXECUTE FUNCTION generation_record_append_only()` |
+
+| Policy | Command | Roles | Using | With check |
+|---|---|---|---|---|
+| `api_adds` | INSERT | nizam_api |  | true |
+| `api_reads` | SELECT | nizam_api | true |  |
 
 <a id="table-provision"></a>
 #### `provision`
@@ -3533,14 +3631,14 @@ INV-4: the citable unit. Identity is structural, so re-chunking never breaks a c
 | Index | Size | Definition |
 |---|---|---|
 | `ix_provision_bm25` | 114.7 MB | `bm25 (id, ((heading)::pdb.simple('stemmer=english')), ((marginal_note)::pdb.simple('stemmer=english')), ((replace(label, ' '::text, ''::text))::pdb.literal_normalized)) WITH (key_field=id)` |
-| `provision_first_block` | 29.9 MB | `btree (first_block) WHERE (first_block IS NOT NULL)` |
+| `provision_first_block` | 30.0 MB | `btree (first_block) WHERE (first_block IS NOT NULL)` |
 | `provision_heading_fts` | 3.4 MB | `gin (to_tsvector('english'::regconfig, ((COALESCE(heading, ''::text) \|\| ' '::text) \|\| COALESCE(marginal_note, ''::text)))) WHERE (is_active AND ((heading IS NOT NULL) OR (marginal_note IS NOT NULL)))` |
-| `provision_instrument` | 78.2 MB | `btree (instrument_id, ordinal)` |
-| `provision_label` | 41.1 MB | `btree (instrument_id, kind, label)` |
-| `provision_parent` | 26.3 MB | `btree (parent_id)` |
-| `provision_pkey` | 56.2 MB | `btree (id)` |
-| `provision_retired_instrument` | 5.1 MB | `btree (instrument_id) WHERE (NOT is_active)` |
-| `uq_provision_instrument_path` | 231.4 MB | `btree (instrument_id, path)` |
+| `provision_instrument` | 79.7 MB | `btree (instrument_id, ordinal)` |
+| `provision_label` | 41.9 MB | `btree (instrument_id, kind, label)` |
+| `provision_parent` | 26.7 MB | `btree (parent_id)` |
+| `provision_pkey` | 61.0 MB | `btree (id)` |
+| `provision_retired_instrument` | 5.3 MB | `btree (instrument_id) WHERE (NOT is_active)` |
+| `uq_provision_instrument_path` | 236.9 MB | `btree (instrument_id, path)` |
 
 <a id="table-provision-ancestor"></a>
 #### `provision_ancestor`
@@ -3561,7 +3659,7 @@ Disposable active-provision closure. Contains self plus real parent_id ancestors
 
 | Index | Size | Definition |
 |---|---|---|
-| `provision_ancestor_pkey` | 392.7 MB | `btree (ancestor_path, provision_id)` |
+| `provision_ancestor_pkey` | 393.0 MB | `btree (ancestor_path, provision_id)` |
 | `provision_ancestor_provision` | 62.2 MB | `btree (provision_id)` |
 
 <a id="table-provision-block"></a>
@@ -3589,12 +3687,45 @@ Every text block, accounted for. C4/C5 in docs/CORPUS-CRITERIA.md: role 'unassig
 
 | Index | Size | Definition |
 |---|---|---|
-| `provision_block_block` | 64.8 MB | `btree (block_id)` |
-| `provision_block_document` | 28.0 MB | `btree (document_id, role)` |
-| `provision_block_pkey` | 159.3 MB | `btree (assignment_set_id, block_id)` |
-| `provision_block_provision` | 54.2 MB | `btree (provision_id) WHERE (provision_id IS NOT NULL)` |
+| `provision_block_block` | 64.9 MB | `btree (block_id)` |
+| `provision_block_document` | 28.2 MB | `btree (document_id, role)` |
+| `provision_block_pkey` | 161.7 MB | `btree (assignment_set_id, block_id)` |
+| `provision_block_provision` | 54.8 MB | `btree (provision_id) WHERE (provision_id IS NOT NULL)` |
 | `provision_block_unplaced` | 16 kB | `btree (document_id) WHERE (role = 'unassigned'::block_role)` |
 | `provision_block_unstructured` | 88 kB | `btree (document_id) WHERE (role = 'unstructured'::block_role)` |
+
+<a id="table-provision-court-name"></a>
+#### `provision_court_name`
+
+Derived (nizam.workers.court_names): the names courts give what is done under a provision, read from the words before resolved judgment citations; distinctive within the law, across judgments and courts. Read by the reranker only (NIZAM_RERANK_COURT_NAMES). Not law text, not a citation (INV-1). Migration 0161, D-420.
+
+| Column | Type | Null | Default | Comment |
+|---|---|---|---|---|
+| `provision_id` | uuid | not null |  |  |
+| `phrase` | text | not null |  |  |
+| `judgments` | integer | not null |  |  |
+| `citing_judgments` | integer | not null |  |  |
+| `courts` | integer | not null |  |  |
+| `lift` | real | not null |  |  |
+| `sample_paragraphs` | uuid[] | not null |  |  |
+| `builder` | text | not null |  |  |
+| `built_at` | timestamp with time zone | not null | `now()` |  |
+
+| Constraint | Kind | Definition |
+|---|---|---|
+| `provision_court_name_builder_check` | check | `CHECK ((builder <> ''::text))` |
+| `provision_court_name_check` | check | `CHECK ((citing_judgments >= judgments))` |
+| `provision_court_name_courts_check` | check | `CHECK ((courts >= 2))` |
+| `provision_court_name_judgments_check` | check | `CHECK ((judgments > 0))` |
+| `provision_court_name_lift_check` | check | `CHECK ((lift > (0)::double precision))` |
+| `provision_court_name_phrase_check` | check | `CHECK ((phrase ~ '^[a-z][a-z''\-]+( [a-z][a-z''\-]+){1,2}$'::text))` |
+| `provision_court_name_sample_paragraphs_check` | check | `CHECK (((cardinality(sample_paragraphs) >= 1) AND (cardinality(sample_paragraphs) <= 5)))` |
+| `provision_court_name_provision_id_fkey` | foreign key | `FOREIGN KEY (provision_id) REFERENCES provision(id) ON DELETE CASCADE` |
+| `provision_court_name_pkey` | primary key | `PRIMARY KEY (provision_id, phrase)` |
+
+| Index | Size | Definition |
+|---|---|---|
+| `provision_court_name_pkey` | 16 kB | `btree (provision_id, phrase)` |
 
 <a id="table-provision-definition"></a>
 #### `provision_definition`
@@ -3851,12 +3982,35 @@ INV-5. The EXCLUDE constraint makes overlapping validity intervals impossible.
 | Index | Size | Definition |
 |---|---|---|
 | `ix_provision_version_bm25` | 235.8 MB | `bm25 (id, ((text_normalised)::pdb.simple('stemmer=english'))) WITH (key_field=id)` |
-| `ix_provision_version_fts` | 108.5 MB | `gin (to_tsvector('english'::regconfig, text_normalised))` |
-| `no_overlap` | 149.9 MB | `gist (provision_id, validity)` |
+| `ix_provision_version_fts` | 109.4 MB | `gin (to_tsvector('english'::regconfig, text_normalised))` |
+| `no_overlap` | 150.2 MB | `gist (provision_id, validity)` |
 | `provision_version_amended_by` | 8 kB | `btree (amended_by_id) WHERE (amended_by_id IS NOT NULL)` |
-| `provision_version_current` | 48.9 MB | `btree (provision_id) WHERE upper_inf(validity)` |
-| `provision_version_pkey` | 49.9 MB | `btree (id)` |
+| `provision_version_current` | 50.1 MB | `btree (provision_id) WHERE upper_inf(validity)` |
+| `provision_version_pkey` | 52.7 MB | `btree (id)` |
 | `provision_version_toc_disposition` | 32 kB | `btree (source_toc_disposition_assertion_id) WHERE (source_toc_disposition_assertion_id IS NOT NULL)` |
+
+<a id="table-question-erasure"></a>
+#### `question_erasure`
+
+D-427: how many saved questions each run of erase_old_questions deleted, and the date before which; no words
+
+| Column | Type | Null | Default | Comment |
+|---|---|---|---|---|
+| `id` | bigint | not null |  |  |
+| `erased_at` | timestamp with time zone | not null | `now()` |  |
+| `cutoff` | timestamp with time zone | not null |  |  |
+| `runs` | integer | not null |  |  |
+| `prompts` | integer | not null |  |  |
+
+| Constraint | Kind | Definition |
+|---|---|---|
+| `question_erasure_prompts_check` | check | `CHECK ((prompts >= 0))` |
+| `question_erasure_runs_check` | check | `CHECK ((runs >= 0))` |
+| `question_erasure_pkey` | primary key | `PRIMARY KEY (id)` |
+
+| Index | Size | Definition |
+|---|---|---|
+| `question_erasure_pkey` | 16 kB | `btree (id)` |
 
 <a id="table-reporter-citation"></a>
 #### `reporter_citation`
@@ -4041,8 +4195,8 @@ Append-only corrections applied to a derived parser input, never to text_block. 
 | Index | Size | Definition |
 |---|---|---|
 | `segmentation_curation_patch_pkey` | 5.5 MB | `btree (id)` |
-| `segmentation_curation_patch_source_observation_id_page_no_m_key` | 44.9 MB | `btree (source_observation_id, page_no, match_text, before_text)` |
-| `segmentation_patch_active_observation` | 1.8 MB | `btree (source_observation_id, page_no) WHERE ((retired_at IS NULL) AND (review_state = ANY (ARRAY['source_verified'::text, 'human_verified'::text])))` |
+| `segmentation_curation_patch_source_observation_id_page_no_m_key` | 45.1 MB | `btree (source_observation_id, page_no, match_text, before_text)` |
+| `segmentation_patch_active_observation` | 1.9 MB | `btree (source_observation_id, page_no) WHERE ((retired_at IS NULL) AND (review_state = ANY (ARRAY['source_verified'::text, 'human_verified'::text])))` |
 
 <a id="table-segmentation-profile-pin"></a>
 #### `segmentation_profile_pin`
@@ -4118,7 +4272,7 @@ Doc 02 §5/§8. Table-of-contents agreement is the acceptance test for segmentat
 |---|---|---|
 | `segmentation_run_bad` | 216 kB | `btree (outcome, toc_agreement) WHERE ((outcome <> 'segmented'::text) OR (toc_agreement < 0.95))` |
 | `segmentation_run_doc` | 2.4 MB | `btree (document_id, run_at DESC)` |
-| `segmentation_run_instrument` | 744 kB | `btree (instrument_id) WHERE (instrument_id IS NOT NULL)` |
+| `segmentation_run_instrument` | 760 kB | `btree (instrument_id) WHERE (instrument_id IS NOT NULL)` |
 | `segmentation_run_observation` | 2.4 MB | `btree (source_observation_id, run_at DESC)` |
 | `segmentation_run_pkey` | 1.6 MB | `btree (id)` |
 
@@ -4206,7 +4360,7 @@ Immutable parser proposal for an S7 collision, anchored to both source blocks an
 | `structural_candidate_candidate_provision` | 176 kB | `btree (candidate_provision_id)` |
 | `structural_candidate_canonical_provision` | 144 kB | `btree (canonical_provision_id)` |
 | `structural_candidate_instrument` | 96 kB | `btree (instrument_id)` |
-| `structural_candidate_observation` | 96 kB | `btree (source_observation_id, created_at DESC)` |
+| `structural_candidate_observation` | 104 kB | `btree (source_observation_id, created_at DESC)` |
 | `structural_candidate_parent_provision` | 48 kB | `btree (parent_provision_id) WHERE (parent_provision_id IS NOT NULL)` |
 
 <a id="table-sensitive-category"></a>
@@ -4306,11 +4460,16 @@ D-391: the situation judge's label per exact judge input, kept once read so a qu
 | Index | Size | Definition |
 |---|---|---|
 | `situation_label_judgment` | 16 kB | `btree (judgment_id)` |
-| `situation_label_pkey` | 16 kB | `btree (input_sha256)` |
+| `situation_label_pkey` | 48 kB | `btree (input_sha256)` |
 
 | Trigger | Definition |
 |---|---|
 | `situation_label_append_only` | `CREATE TRIGGER situation_label_append_only BEFORE DELETE OR UPDATE ON public.situation_label FOR EACH ROW EXECUTE FUNCTION generation_record_append_only()` |
+
+| Policy | Command | Roles | Using | With check |
+|---|---|---|---|---|
+| `api_adds` | INSERT | nizam_api |  | true |
+| `api_reads` | SELECT | nizam_api | true |  |
 
 <a id="table-source-incompleteness"></a>
 #### `source_incompleteness`
@@ -4583,8 +4742,8 @@ Append-only: a released Act of the corpus repeals a whole named enactment the co
 
 | Index | Size | Definition |
 |---|---|---|
-| `statutory_repeal_key` | 56 kB | `btree (repealed_observation_id, repealed_expression_ordinal, repealing_observation_id, repealing_expression_ordinal, repealing_relative_path, recorded_at DESC, id DESC)` |
-| `statutory_repeal_pkey` | 16 kB | `btree (id)` |
+| `statutory_repeal_key` | 64 kB | `btree (repealed_observation_id, repealed_expression_ordinal, repealing_observation_id, repealing_expression_ordinal, repealing_relative_path, recorded_at DESC, id DESC)` |
+| `statutory_repeal_pkey` | 32 kB | `btree (id)` |
 
 | Trigger | Definition |
 |---|---|
@@ -4660,7 +4819,7 @@ Append-only: a released Act repeals a federal-text law for one territory (its ow
 
 | Index | Size | Definition |
 |---|---|---|
-| `territorial_repeal_key` | 16 kB | `btree (repealed_observation_id, repealed_expression_ordinal, territory, repealing_observation_id, repealing_expression_ordinal, repealing_relative_path, recorded_at DESC, id DESC)` |
+| `territorial_repeal_key` | 40 kB | `btree (repealed_observation_id, repealed_expression_ordinal, territory, repealing_observation_id, repealing_expression_ordinal, repealing_relative_path, recorded_at DESC, id DESC)` |
 | `territorial_repeal_pkey` | 16 kB | `btree (id)` |
 
 | Trigger | Definition |
@@ -4836,9 +4995,9 @@ Append-only, page-evidenced decision for an unresolved printed contents label; d
 
 | Index | Size | Definition |
 |---|---|---|
-| `toc_gap_adjudication_document` | 72 kB | `btree (document_id, decided_at DESC)` |
-| `toc_gap_adjudication_entry` | 200 kB | `btree (toc_entry_id, decided_at DESC, id DESC) WHERE (toc_entry_id IS NOT NULL)` |
-| `toc_gap_adjudication_key` | 288 kB | `btree (instrument_id, printed_label, decided_at DESC, id DESC)` |
+| `toc_gap_adjudication_document` | 80 kB | `btree (document_id, decided_at DESC)` |
+| `toc_gap_adjudication_entry` | 224 kB | `btree (toc_entry_id, decided_at DESC, id DESC) WHERE (toc_entry_id IS NOT NULL)` |
+| `toc_gap_adjudication_key` | 320 kB | `btree (instrument_id, printed_label, decided_at DESC, id DESC)` |
 | `toc_gap_adjudication_pkey` | 136 kB | `btree (id)` |
 
 | Trigger | Definition |
@@ -4866,13 +5025,18 @@ Append-only, page-evidenced decision for an unresolved printed contents label; d
 
 | Index | Size | Definition |
 |---|---|---|
-| `verification_result_pkey` | 168 kB | `btree (run_id, ordinal)` |
+| `verification_result_pkey` | 408 kB | `btree (run_id, ordinal)` |
 
 | Trigger | Definition |
 |---|---|
 | `verification_result_append_only` | `CREATE TRIGGER verification_result_append_only BEFORE DELETE OR UPDATE ON public.verification_result FOR EACH ROW EXECUTE FUNCTION generation_record_append_only()` |
 
-### Views and materialized views (67)
+| Policy | Command | Roles | Using | With check |
+|---|---|---|---|---|
+| `api_adds` | INSERT | nizam_api |  | true |
+| `api_reads` | SELECT | nizam_api | true |  |
+
+### Views and materialized views (68)
 
 #### `legal_edge` — view
 
@@ -5874,7 +6038,7 @@ SELECT md5(string_agg((((((((p.id::text || '|'::text) || p.kind::text) || '|'::t
 
 #### `v_instrument_currency` — view
 
-Per released instrument: currency (current | current_unverified | not_current | historical), reason, the earliest date the evidence proves it stopped, its territorial reach (printed extent clause, else title reading) and the date it left each territory a territorial repeal removed it from. Migrations 0088-0095.
+Per released instrument: currency (current | current_unverified | not_current | historical), reason, the earliest date the evidence proves it stopped, its territorial reach (printed extent clause, else title reading) and the date it left each territory a territorial repeal removed it from. Migrations 0088-0095, 0159 (expiry recorded by a later law).
 
 Columns: `instrument_id` uuid, `currency` text, `reason` text, `not_current_from` date, `territory_reach` text[], `extent_basis` text, `territory_exits` jsonb
 
@@ -5902,16 +6066,32 @@ SELECT i.id AS instrument_id,
                 END AS reach) r
      LEFT JOIN LATERAL ( SELECT jsonb_object_agg(e.territory, e.from_date) AS exits,
             array_agg(e.territory) AS gone,
-            max(e.from_date) AS last_exit
-           FROM ( SELECT tr.territory,
-                    min(tr.effective_from) AS from_date
-                   FROM v_territorial_repeal_current tr
-                  WHERE tr.repealed_instrument_id = i.id
-                  GROUP BY tr.territory) e) tx ON true
+            max(e.from_date) AS last_exit,
+            bool_and(e.by_note) AS all_by_note,
+            bool_and(e.outside_cantonments) AS all_outside_cantonments
+           FROM ( SELECT x.territory,
+                    min(x.effective_from) AS from_date,
+                    bool_and(x.by_note) AS by_note,
+                    bool_and(x.outside_cantonments) AS outside_cantonments
+                   FROM ( SELECT tr.territory,
+                            tr.effective_from,
+                            false AS by_note,
+                            false AS outside_cantonments
+                           FROM v_territorial_repeal_current tr
+                          WHERE tr.repealed_instrument_id = i.id
+                        UNION ALL
+                         SELECT n.territory,
+                            n.effective_from,
+                            true,
+                            n.scope = 'outside_cantonment_areas'::text
+                           FROM v_official_print_repeal_note_current n
+                          WHERE n.repealed_instrument_id = i.id) x
+                  GROUP BY x.territory) e) tx ON true
      LEFT JOIN v_instrument_metadata_current st ON st.instrument_id = i.id AND st.field = 'status'::text
      LEFT JOIN instrument rep ON rep.id = i.repealed_by_id
      LEFT JOIN LATERAL ( SELECT s.superseding_instrument_id,
-            s.basis
+            s.basis,
+            (s.evidence ->> 'not_current_from'::text)::date AS stopped_by
            FROM v_instrument_supersession_current s
           WHERE s.superseded_instrument_id = i.id
           ORDER BY s.recorded_at, s.id
@@ -5937,9 +6117,12 @@ SELECT i.id AS instrument_id,
                     WHEN i.status = 'repealed'::lifecycle_state THEN 'repealed'::text
                     WHEN i.status = 'lapsed'::lifecycle_state THEN 'ordinance_lapsed'::text
                     WHEN i.repealed_by_id IS NOT NULL THEN 'repealed_date_not_established'::text
+                    WHEN sup.basis = 'later_law_records_expiry'::text THEN 'expired_recorded_by_later_law'::text
                     WHEN sup.basis = 'supersession_clause'::text THEN 'superseded_by_later_instrument'::text
                     WHEN sup.superseding_instrument_id IS NOT NULL THEN 'replaced_by_later_act'::text
                     WHEN st.basis = 'portal_repeal_note'::text THEN 'official_portal_marks_repealed'::text
+                    WHEN g.gone_everywhere AND tx.all_outside_cantonments THEN 'repealed_outside_cantonments_official_print'::text
+                    WHEN g.gone_everywhere AND tx.all_by_note THEN 'repealed_official_print_note'::text
                     WHEN g.gone_everywhere THEN 'repealed_in_each_territory'::text
                     WHEN cardinality(r.reach) = 0 THEN 'law_of_a_place_outside_pakistan'::text
                     WHEN st.basis = 'pre_independence_not_from_a_consolidated_code'::text THEN 'pre_1947_text_not_in_official_consolidation'::text
@@ -5950,6 +6133,7 @@ SELECT i.id AS instrument_id,
                     WHEN i.status = 'repealed'::lifecycle_state THEN i.repealed_on
                     WHEN i.status = 'lapsed'::lifecycle_state THEN ordinance_latest_lapse(i.jurisdiction::text, i.enacted_on, i.year::integer)
                     WHEN i.repealed_by_id IS NOT NULL THEN COALESCE(rep.commenced_on, rep.enacted_on, make_date(rep.year::integer, 1, 1))
+                    WHEN sup.basis = 'later_law_records_expiry'::text THEN sup.stopped_by
                     WHEN sup.superseding_instrument_id IS NOT NULL THEN COALESCE(succ.enacted_on, make_date(succ.year::integer, 1, 1))
                     WHEN st.basis = 'portal_repeal_note'::text THEN COALESCE(o.fetched_at::date, CURRENT_DATE)
                     WHEN g.gone_everywhere THEN tx.last_exit
@@ -6270,6 +6454,63 @@ SELECT document_id,
    FROM v_ocr_adjudication_evidence e
   WHERE confidence_rank = 1 AND document_ocr_outcome IS NOT NULL AND document_ocr_outcome <> 'passed'::text
   GROUP BY document_id;
+```
+
+</details>
+
+#### `v_official_print_repeal_note_current` — view
+
+Columns: `id` bigint, `repealed_observation_id` bigint, `repealed_expression_ordinal` smallint, `territory` text, `scope` text, `effective_from` date, `effective_from_basis` text, `note_text` text, `repealed_by_printed` text, `print_url` text, `print_sha256` text, `print_page` integer, `print_fetched_at` timestamp with time zone, `print_archive_path` text, `assertion` text, `method` text, `evidence` jsonb, `recorded_by` text, `recorded_at` timestamp with time zone, `repealed_instrument_id` uuid
+
+<details><summary>Definition</summary>
+
+```sql
+WITH latest AS (
+         SELECT DISTINCT ON (official_print_repeal_note.repealed_observation_id, official_print_repeal_note.repealed_expression_ordinal, official_print_repeal_note.territory) official_print_repeal_note.id,
+            official_print_repeal_note.repealed_observation_id,
+            official_print_repeal_note.repealed_expression_ordinal,
+            official_print_repeal_note.territory,
+            official_print_repeal_note.scope,
+            official_print_repeal_note.effective_from,
+            official_print_repeal_note.effective_from_basis,
+            official_print_repeal_note.note_text,
+            official_print_repeal_note.repealed_by_printed,
+            official_print_repeal_note.print_url,
+            official_print_repeal_note.print_sha256,
+            official_print_repeal_note.print_page,
+            official_print_repeal_note.print_fetched_at,
+            official_print_repeal_note.print_archive_path,
+            official_print_repeal_note.assertion,
+            official_print_repeal_note.method,
+            official_print_repeal_note.evidence,
+            official_print_repeal_note.recorded_by,
+            official_print_repeal_note.recorded_at
+           FROM official_print_repeal_note
+          ORDER BY official_print_repeal_note.repealed_observation_id, official_print_repeal_note.repealed_expression_ordinal, official_print_repeal_note.territory, official_print_repeal_note.recorded_at DESC, official_print_repeal_note.id DESC
+        )
+ SELECT l.id,
+    l.repealed_observation_id,
+    l.repealed_expression_ordinal,
+    l.territory,
+    l.scope,
+    l.effective_from,
+    l.effective_from_basis,
+    l.note_text,
+    l.repealed_by_printed,
+    l.print_url,
+    l.print_sha256,
+    l.print_page,
+    l.print_fetched_at,
+    l.print_archive_path,
+    l.assertion,
+    l.method,
+    l.evidence,
+    l.recorded_by,
+    l.recorded_at,
+    repealed.id AS repealed_instrument_id
+   FROM latest l
+     JOIN instrument repealed ON repealed.source_observation_id = l.repealed_observation_id AND repealed.expression_ordinal = l.repealed_expression_ordinal AND repealed.is_active AND repealed.duplicate_of IS NULL
+  WHERE l.assertion = 'repealed'::text;
 ```
 
 </details>
@@ -7564,7 +7805,7 @@ Columns: `instrument_id` uuid, `document_id` bigint, `jurisdiction` text, `instr
 
 | Index | Size | Definition |
 |---|---|---|
-| `mv_instrument_serving_currency` | 128 kB | `btree (currency)` |
+| `mv_instrument_serving_currency` | 136 kB | `btree (currency)` |
 | `mv_instrument_serving_pk` | 552 kB | `btree (instrument_id)` |
 | `mv_instrument_serving_reach` | 136 kB | `gin (territory_reach)` |
 | `mv_instrument_serving_title_trgm` | 3.2 MB | `gin (lower(instrument_title) gin_trgm_ops)` |
@@ -7800,7 +8041,7 @@ WITH law AS (
 
 </details>
 
-### Functions (53)
+### Functions (55)
 
 | Function | Arguments | Returns | Language | Comment |
 |---|---|---|---|---|
@@ -7820,6 +8061,7 @@ WITH law AS (
 | `check_instrument_undated` |  | trigger | plpgsql | Deferred guard (0063): an active instrument with year NULL needs an active manifest for its observation and expression with detected_year NULL, which the manifest CHECK ties to an owner answer whose choice is 'undated'. |
 | `check_manifest_undated_instrument` |  | trigger | plpgsql |  |
 | `check_manifest_undated_retirement` |  | trigger | plpgsql |  |
+| `check_official_print_repeal_note` |  | trigger | plpgsql |  |
 | `check_provision_repeal` |  | trigger | plpgsql |  |
 | `check_provision_survival` |  | trigger | plpgsql |  |
 | `check_source_incompleteness` |  | trigger | plpgsql |  |
@@ -7836,6 +8078,7 @@ WITH law AS (
 | `chunk_span_in_bounds` |  | trigger | plpgsql |  |
 | `cited_jurisdiction` | cited text | text | sql |  |
 | `court_record_append_only` |  | trigger | plpgsql |  |
+| `erase_old_questions` | p_days integer | TABLE(runs integer, prompts integer) | plpgsql |  |
 | `generation_record_append_only` |  | trigger | plpgsql |  |
 | `instrument_title_key` | t text | text | plpgsql |  |
 | `is_bare_citation` | cited text | boolean | sql |  |
@@ -7874,19 +8117,19 @@ WITH law AS (
 | `provision_kind` | part · chapter · division · section · article · subsection · clause · proviso · explanation · illustration · schedule · preamble · form · appendix · annexure · order · notification |
 | `version_op` | original · inserted · substituted · omitted · amended |
 
-### Sequences (54)
+### Sequences (56)
 
 | Sequence | Last value | Used of max |
 |---|---|---|
 | `acquisition_attempt_id_seq` | 257 | 0.000000% |
 | `acquisition_exception_id_seq` | 66 | 0.000000% |
 | `amendment_reference_id_seq` | 55,267 | 0.000000% |
-| `authority_rule_id_seq` | 209 | 0.000000% |
+| `authority_rule_id_seq` | 249 | 0.000000% |
 | `case_treatment_id_seq` | 3,596 | 0.000000% |
 | `case_treatment_review_id_seq` | unused | 0.000000% |
-| `chunk_id_seq` | 1,395,264 | 0.000000% |
+| `chunk_id_seq` | 1,417,473 | 0.000000% |
 | `citation_abbreviation_id_seq` | 2 | 0.000000% |
-| `consolidated_twin_id_seq` | 544 | 0.000000% |
+| `consolidated_twin_id_seq` | 565 | 0.000000% |
 | `court_alias_id_seq` | 27 | 0.000000% |
 | `court_jurisdiction_id_seq` | 6 | 0.000000% |
 | `delegation_record_id_seq` | 3,592 | 0.000000% |
@@ -7894,42 +8137,44 @@ WITH law AS (
 | `embedding_generation_id_seq` | 2 | 0.006104% |
 | `extraction_assertion_id_seq` | 289 | 0.000000% |
 | `extraction_attempt_id_seq` | 12,746 | 0.000000% |
-| `extraction_verification_id_seq` | 110,944 | 0.000000% |
-| `heading_mislabel_census_id_seq` | 1,359 | 0.000000% |
-| `instrument_expression_span_id_seq` | 5,559 | 0.000000% |
-| `instrument_metadata_assertion_id_seq` | 136,456 | 0.000000% |
+| `extraction_verification_id_seq` | 110,964 | 0.000000% |
+| `heading_mislabel_census_id_seq` | 1,381 | 0.000000% |
+| `instrument_expression_span_id_seq` | 5,732 | 0.000000% |
+| `instrument_metadata_assertion_id_seq` | 136,695 | 0.000000% |
 | `instrument_status_assertion_id_seq` | unused | 0.000000% |
-| `instrument_supersession_id_seq` | 377 | 0.000000% |
-| `instrument_toc_entry_id_seq` | 1,280,194 | 0.000000% |
-| `judgment_case_reference_id_seq` | 3,155,697 | 0.000000% |
-| `judgment_chunk_id_seq` | 1,475,035 | 0.000000% |
-| `judgment_document_id_seq` | 137,251 | 0.000000% |
+| `instrument_supersession_id_seq` | 381 | 0.000000% |
+| `instrument_toc_entry_id_seq` | 1,281,361 | 0.000000% |
+| `judgment_case_reference_id_seq` | 3,361,146 | 0.000000% |
+| `judgment_chunk_id_seq` | 1,475,046 | 0.000000% |
+| `judgment_document_id_seq` | 137,262 | 0.000000% |
 | `judgment_lineage_id_seq` | 4,310 | 0.000000% |
 | `judgment_recorded_outcome_id_seq` | 42 | 0.000000% |
 | `judgment_source_id_seq` | 1,109,634 | 0.000000% |
-| `judgment_statute_reference_id_seq` | 6,743,932 | 0.000000% |
+| `judgment_statute_reference_id_seq` | 7,181,270 | 0.000000% |
 | `judicial_invalidation_candidate_id_seq` | 1,260 | 0.000000% |
-| `judicial_invalidation_review_id_seq` | 66 | 0.000000% |
+| `judicial_invalidation_review_id_seq` | 87 | 0.000000% |
 | `law_alias_id_seq` | 966 | 0.000000% |
+| `official_print_repeal_note_id_seq` | 1 | 0.000000% |
 | `page_ocr_adjudication_id_seq` | 4,748 | 0.000000% |
 | `page_ocr_candidate_id_seq` | 7,995 | 0.000000% |
-| `provision_definition_id_seq` | 675,974 | 0.000000% |
-| `provision_reference_id_seq` | 1,593,126 | 0.000000% |
+| `provision_definition_id_seq` | 676,614 | 0.000000% |
+| `provision_reference_id_seq` | 1,597,783 | 0.000000% |
 | `provision_repeal_id_seq` | 35 | 0.000000% |
 | `provision_survival_id_seq` | 16 | 0.000000% |
+| `question_erasure_id_seq` | 12 | 0.000000% |
 | `reporter_citation_id_seq` | 86,736 | 0.000000% |
 | `segmentation_profile_pin_id_seq` | 1,700 | 0.000000% |
-| `segmentation_run_id_seq` | 72,774 | 0.000000% |
+| `segmentation_run_id_seq` | 72,946 | 0.000000% |
 | `sensitive_category_rule_id_seq` | 19 | 0.000000% |
 | `sensitive_category_source_id_seq` | 5 | 0.000000% |
 | `source_incompleteness_id_seq` | 125 | 0.000000% |
-| `source_non_authoritative_copy_id_seq` | 1,080 | 0.000000% |
+| `source_non_authoritative_copy_id_seq` | 1,136 | 0.000000% |
 | `source_not_law_id_seq` | 23 | 0.000000% |
 | `source_observation_id_seq` | 15,688 | 0.000000% |
-| `source_same_text_copy_id_seq` | 1,729 | 0.000000% |
-| `statutory_repeal_id_seq` | 448 | 0.000000% |
-| `territorial_repeal_id_seq` | 71 | 0.000000% |
+| `source_same_text_copy_id_seq` | 1,785 | 0.000000% |
+| `statutory_repeal_id_seq` | 750 | 0.000000% |
+| `territorial_repeal_id_seq` | 174 | 0.000000% |
 | `text_block_id_seq` | 2,914,700 | 0.000000% |
 | `toc_disposition_assertion_id_seq` | 477 | 0.000000% |
-| `toc_disposition_withdrawal_id_seq` | 2,077 | 0.000000% |
+| `toc_disposition_withdrawal_id_seq` | 2,152 | 0.000000% |
 

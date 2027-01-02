@@ -23,6 +23,7 @@ from pydantic import BaseModel, computed_field
 
 from nizam.shared.reader_heading import ReaderHeading   # D-419: headings without print marks
 from nizam.api import collections
+from nizam.retrieval.aliases import term_words
 from nizam.storage.library_read import LibraryRead
 
 
@@ -363,7 +364,15 @@ def create_app(repository=None, judgments=None, search=None, documents=None):
                 from nizam.api import precedent as precedent_routes
                 threading.Thread(target=precedent_routes.warm, args=(jrepo, resolved), name='warm-precedent',
                                  daemon=True).start()
+        stop = None
+        if isinstance(repo, LibraryRead) and os.environ.get('NIZAM_ERASE_QUESTIONS', 'on') != 'off':
+            import threading
+            from nizam.storage import retention
+            stop = threading.Event()                      # D-427: saved questions go after 30 days
+            threading.Thread(target=retention.keep_erasing, args=(stop,), name='retention', daemon=True).start()
         yield
+        if stop is not None:
+            stop.set()
         repo.close()
         if jrepo is not None:
             jrepo.close()
@@ -375,6 +384,10 @@ def create_app(repository=None, judgments=None, search=None, documents=None):
                        allow_methods=['GET', 'POST', 'DELETE'],
                        allow_headers=['If-None-Match', 'Content-Type', 'X-Documents-Admin-Token'],
                        expose_headers=['ETag', 'Content-Disposition'])
+
+    if repository is None:                                # D-428: one line per request, kept 14 days
+        from nizam.api.request_log import RequestLog
+        app.add_middleware(RequestLog)
 
     @app.middleware('http')
     async def representation(request: Request, call_next):
@@ -415,8 +428,14 @@ def create_app(repository=None, judgments=None, search=None, documents=None):
                 kind: Literal['', 'constitution', 'act', 'ordinance', 'rules', 'regulation', 'order', 'sro', 'notification'] = '',
                 as_of: date | None = None, limit: int = Query(20, ge=1, le=40)):
         day = resolved(as_of)
-        items = repo.subject_search(q=q.strip(), jurisdiction=jurisdiction, kind=kind, as_of=day, limit=limit,
-                                    shelf=SHELF)
+        find = lambda words: repo.subject_search(q=words, jurisdiction=jurisdiction, kind=kind, as_of=day, limit=limit,  # noqa: E731
+                                                 shelf=SHELF)
+        # 'ppc 302', 'Order VII Rule 11 CPC': the unit itself. A term the headings do not print ('haq mehr') is looked up
+        # again under the statute's word for it (D-455)
+        typed = getattr(repo, 'unit_typed', lambda **_: None)(q=q.strip(), jurisdiction=jurisdiction, as_of=day)
+        items = [typed] if typed else find(q.strip())
+        if not items and (words := term_words(q)):
+            items = find(' OR '.join(words))
         return dict(query=q.strip(), items=items, as_of=day)
 
     @app.get('/v1/law/instruments/{instrument_id}', response_model=InstrumentResult)
@@ -532,6 +551,8 @@ def create_app(repository=None, judgments=None, search=None, documents=None):
     # the courtroom app's installer (D-421): a file, so on in every mode; says "not available" until one is configured
     from nizam.api import companion
     companion.register(app)
+    from nizam.api import speech as speech_routes              # D-437: a question asked aloud
+    speech_routes.register(app)
 
     # document factory (docs/06 §9, D-320): template packs are files, so these routes need no database and are on in
     # every mode. A test passes its own service; documents=False (or NIZAM_DOCUMENTS=off) leaves them out.

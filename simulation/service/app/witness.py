@@ -17,7 +17,8 @@ _STOP = {"a", "an", "and", "are", "be", "can", "could", "did", "do", "does", "fo
          "the", "to", "was", "were", "what", "where", "who", "why", "you", "your", "that", "this", "me", "my", "on", "at",
          "with", "not", "isnt", "wasnt", "didnt", "have", "had", "has", "tell", "court", "please", "would", "will", "so",
          "then", "there", "about", "just", "any", "all", "from", "by", "as", "but", "if", "they", "he", "she", "him", "her",
-         "his", "we", "us", "our", "been", "say", "said", "ms", "miss", "mrs", "madam", "tariq", "sana", "witness", "yes", "no"}
+         "his", "we", "us", "our", "been", "say", "said", "ms", "miss", "mrs", "madam", "tariq", "sana", "witness", "yes", "no",
+         "sir", "kamran", "hussain", "farhan", "siddiqui", "tahir", "mehmood", "imran", "sadiq"}
 
 
 def terms(text: str) -> set[str]:
@@ -38,16 +39,24 @@ class WitnessFact:
     terms: frozenset[str]
     text: str
     planned: bool = False
+    points: int = 0            # what the fact is worth to the defence in the judgment (D-429); PW-1's are in trial_judgment.py
+    finding: str = ""          # and how the judgment states it
+    excluded_as: str = ""      # hearsay, opinion or barred evidence: what the judgment calls it when it leaves it out
+    excluded_by: str = ""      # and the provision that shuts it out, Article 71 unless said
+    when: tuple[tuple[str, str], ...] = ()  # the case variables under which the witness can say it
 
 
 class WitnessAccount:
     def __init__(self, data: dict, record_refs: set[str] | None = None) -> None:
         self.witness = data["witness"]
+        self.prefix = data.get("prefix", "witness")
         facts = []
         for item in data["facts"]:
             fact = WitnessFact(id=item["id"], kind=item["kind"], effect=item["effect"], links=tuple(item.get("links") or ()),
                                terms=frozenset(str(term).casefold() for term in item.get("terms") or ()), text=item["text"].strip(),
-                               planned=bool(item.get("planned", False)))
+                               planned=bool(item.get("planned", False)), points=int(item.get("points", 0)), finding=str(item.get("finding", "")).strip(),
+                               excluded_as=str(item.get("excluded_as", "")), excluded_by=str(item.get("excluded_by", "")),
+                               when=tuple(sorted((item.get("when") or {}).items())))
             facts.append(fact)
         self.facts = {fact.id: fact for fact in facts}
         # How many open facts carry each word stem: a word most facts share says little about which one a question means.
@@ -59,8 +68,8 @@ class WitnessAccount:
         if len(self.facts) != len(facts):
             raise ValueError("witness account repeats a fact id")
         for fact in facts:
-            if not fact.id.startswith("witness."):
-                raise ValueError(f"{fact.id}: a witness fact id starts with 'witness.'")
+            if not fact.id.startswith(self.prefix + "."):
+                raise ValueError(f"{fact.id}: a fact id of this witness starts with '{self.prefix}.'")
             if fact.kind not in KINDS or fact.effect not in EFFECTS:
                 raise ValueError(f"{fact.id}: kind or effect not recognised")
             if record_refs is not None and set(fact.links) - record_refs:
@@ -73,6 +82,15 @@ class WitnessAccount:
     @classmethod
     def load(cls, case_dir: Path, record_refs: set[str] | None = None) -> "WitnessAccount":
         return cls(yaml.safe_load((case_dir / "witness_pw1.yaml").read_text(encoding="utf-8")), record_refs)
+
+    def drawn(self, variables: dict[str, str]) -> "WitnessAccount":
+        """The account as it stands in one hearing: only the facts whose case variables were drawn (D-429)."""
+        if not any(fact.when for fact in self.facts.values()):
+            return self
+        narrowed = object.__new__(WitnessAccount)
+        narrowed.witness, narrowed.prefix, narrowed._spread = self.witness, self.prefix, self._spread
+        narrowed.facts = {key: fact for key, fact in self.facts.items() if all(variables.get(name) == value for name, value in fact.when)}
+        return narrowed
 
     def get(self, ids: str | list[str]) -> list[WitnessFact]:
         names = ids.split() if isinstance(ids, str) else ids

@@ -42,7 +42,7 @@ def test_the_installed_encoder_is_the_active_generation(installed):
     from nizam.storage.lexical import Filters
     try:
         with unit_search.session(Filters(as_of=date(2026, 11, 19))) as s:
-            active = s.active_generation()
+            active = s.generation_for(enc.info)
     except Exception as exc:                                    # noqa: BLE001
         pytest.skip(f"corpus not reachable: {type(exc).__name__}")
     if active is None:

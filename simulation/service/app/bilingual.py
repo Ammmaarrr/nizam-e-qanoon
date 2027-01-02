@@ -140,9 +140,10 @@ def translation_fault(english: str, urdu: str) -> str | None:
     return None
 
 
-async def translate_reply(client: LLMClient, system: str, english: str, monitor: ExecutionMonitor, diary_id: str | None = None) -> str | None:
+async def translate_reply(client: LLMClient, system: str, english: str, monitor: ExecutionMonitor, diary_id: str | None = None, speaker: str = "") -> str | None:
     """Checked English from the bench (a reply, the recap, a piece of the verdict) in Urdu, or None (the English then
-    stands). Urdu already inside the English is masked and comes back verbatim."""
+    stands). Urdu already inside the English is masked and comes back verbatim. `speaker` says who is speaking, since an
+    Urdu verb carries the speaker's gender (a witness's answer, D-433)."""
     english, spans = mask_urdu(english)
     payload = {
         "task": "translate_reply",
@@ -151,7 +152,7 @@ async def translate_reply(client: LLMClient, system: str, english: str, monitor:
         "mandatory_action": ("Translate text into Urdu, in Urdu script, completely and faithfully: add, drop or soften nothing, and "
                              "do not answer it. Keep every bracketed marker such as [AUTHORITY-ID] or [QUOTE-1] and every record id such "
                              "as A-1 exactly as written, and every number in Western digits. A question stays a question. Urdu script only, never Chinese characters; a field name "
-                             "such as record.fact stays as written."),
+                             "such as record.fact stays as written." + (f" {speaker}" if speaker else "")),
     }
     try:
         result = await client.generate(system, payload, UrduRendering)

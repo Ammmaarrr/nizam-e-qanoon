@@ -14,12 +14,13 @@ LONGEST_PIECE = 140   # a longer sentence is cut at the clause boundary nearest 
 _SENTENCE_END = re.compile(r"(?<=[.!?۔؟])[\"'”’)]*\s+")
 _CLAUSE_END = re.compile(r"(?<=[,;:—–])\s+")
 _ABBREVIATIONS = frozenset({
-    "mr.", "mrs.", "ms.", "dr.", "no.", "nos.", "s.", "ss.", "art.", "arts.", "v.", "vs.", "st.", "rs.", "pw.", "cr.",
+    "mr.", "mrs.", "ms.", "mst.", "dr.", "no.", "nos.", "s.", "ss.", "art.", "arts.", "v.", "vs.", "st.", "rs.", "pw.", "cr.",
     "p.c.", "cr.p.c.", "i.e.", "e.g.", "etc.", "para.", "paras.", "sub.", "cl.", "ord.", "sec.", "o.", "r.", "j.", "c.j.",
 })
 
 
-def split(text: str) -> list[str]:
+def sentences(text: str) -> list[str]:
+    """The text's sentences, however short or long: the units a recorded line may be put together from (D-434)."""
     if not text or not text.strip():
         return []
     pieces: list[str] = []
@@ -37,6 +38,11 @@ def split(text: str) -> list[str]:
     if last:
         pieces.append(last)
 
+    return pieces
+
+
+def split(text: str) -> list[str]:
+    pieces = sentences(text)
     joined: list[str] = []   # pieces too short to say on their own join forward, and the last one back
     for piece in pieces:
         if joined and len(joined[-1]) < SHORTEST_PIECE:

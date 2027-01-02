@@ -166,6 +166,16 @@ namespace NizamEQanoon.Unity
             return lines;
         }
 
+        // An English line that quotes an Urdu or Arabic term, as Article 71 does ("Shahada ala al-Shahadah"), stays an English line:
+        // left-aligned and wrapped as before, with only the quoted words shaped and turned (D-430).
+        private static readonly Regex Runs = new Regex("[\\u0600-\\u06FF\\u0750-\\u077F\\uFB50-\\uFDFF\\uFE70-\\uFEFF]+(?:[ \\u200C]+[\\u0600-\\u06FF\\u0750-\\u077F\\uFB50-\\uFDFF\\uFE70-\\uFEFF]+)*");
+        private static bool MostlyLatin(string line)
+        {
+            int latin = 0, urdu = 0;
+            foreach (var c in Tags.Replace(line, string.Empty)) { var kind = Classify(c); if (kind == Kind.Right) urdu++; else if (kind == Kind.Left && char.IsLetter(c)) latin++; }
+            return latin > urdu * 2;
+        }
+
         /// <summary>A panel's rich text with every line that holds Urdu shaped, wrapped and right-aligned; other lines,
         /// and lines already done (they start with the right-align tag), are left exactly as they were. Tags at the start
         /// and end of an Urdu line are kept around it; a tag inside one is dropped, since it cannot follow the turned text.</summary>
@@ -177,6 +187,7 @@ namespace NizamEQanoon.Unity
             {
                 var line = lines[i];
                 if (line.StartsWith(RightAligned, StringComparison.Ordinal) || !HasUrdu(line)) continue;
+                if (MostlyLatin(line)) { lines[i] = Runs.Replace(line, run => Visual(run.Value)); continue; }
                 var edges = Edges.Match(line);
                 var inner = Tags.Replace(edges.Groups[2].Value, string.Empty);
                 var wrapped = Wrap(inner, measure, width);

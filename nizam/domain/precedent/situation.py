@@ -25,6 +25,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from nizam.domain.precedent.context import PUBLIC, PrecedentAbstention, PrecedentContext
+from nizam.shared import premises
 
 CALIBRATION = Path(__file__).with_name("situation_calibration.json")
 FACTS_PARAS = 3            # the opening body paragraphs the judge reads (as measured; no length filter)
@@ -257,6 +258,13 @@ def situation_gate(ctx, judge, judge_model: str | None = None, repo=None, cal: d
     else:
         labels = _with_early(ctx, cands, facts, judge, judge_model, memo, trace["situation"], early)
     kept = [i for i, lab in zip(cands, labels) if lab == "same_situation"]
+    # D-445: rent law gives a home and a shop different grounds, and the judge read a shop's eviction as a house's
+    asked = premises.asked(ctx.question)
+    if asked:
+        other = [i for i in kept if premises.judged([*facts.get(str(i.judgment_id), ()), i.text]) not in (None, asked)]
+        if other:
+            kept = [i for i in kept if i not in other]
+            trace["situation"]["other_premises"] = [str(i.judgment_id) for i in other]
     trace["situation"].update(candidates=len(cands), labels=[[str(i.judgment_id), lab] for i, lab in zip(cands, labels)],
                               kept=len(kept))
     if not kept:

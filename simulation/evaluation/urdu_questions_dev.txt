@@ -1,0 +1,63 @@
+# witness | the fact the question asks about | the question. PW-1..PW-4 are 1..4, DW-1 is 5. Written by the author of the lexicon (D-433).
+1 | time | آپ نے اس آدمی کو کس وقت دیکھا؟
+1 | time | Kitne baje ka waqt tha jab aap ne dekha?
+1 | no_face | کیا آپ نے اس کا چہرہ دیکھا تھا؟
+1 | no_face | Kya aap ne us ka chehra dekha tha?
+1 | lighting | گیٹ پر روشنی کیسی تھی؟
+1 | lighting | Us raat gate par roshni kaisi thi?
+1 | distance | آپ اس سے کتنی دور تھیں؟
+1 | distance | Aap us se kitni door khari thin?
+1 | duration | آپ نے اسے کتنی دیر دیکھا؟
+1 | duration | Aap ne usay kitni der ke liye dekha?
+1 | police_statement | آپ نے پولیس کو اگلی صبح کیا بیان دیا؟
+1 | police_statement | Aap ne police ko kya bayan diya tha?
+1 | why_not_named | آپ نے پولیس کو ملزم کا نام کیوں نہیں بتایا؟
+1 | why_not_named | Aap ne police ko naam kyun nahi bataya?
+1 | photo | کیا آپ نے ٹی وی پر ملزم کی تصویر دیکھی تھی؟
+1 | photo | Kya aap ne adalat aane se pehle TV par us ki tasveer dekhi?
+1 | no_parade | کیا کوئی شناخت پریڈ ہوئی تھی؟
+1 | no_parade | Kya aap ko kabhi shanakht parade mein bulaya gaya?
+1 | relationship | مقتول کی بیوہ سے آپ کا کیا رشتہ ہے؟
+1 | relationship | Maqtool ki biwi se aap ki kya rishtedari hai?
+1 | nothing_in_hands | کیا اس کے ہاتھ میں کوئی چاقو تھا؟
+1 | nothing_in_hands | Us ke haath mein koi churi thi?
+1 | no_noise | کیا آپ نے دفتر سے کوئی شور سنا؟
+1 | no_noise | Kya aap ne daftar se koi awaz ya cheekh suni?
+1 | car | کیا آپ نے گاڑی دیکھی یا اس کا نمبر؟
+1 | car | Kya aap ne gari ka number plate dekha?
+1 | no_enmity | کیا آپ کی ملزم سے کوئی دشمنی ہے؟
+1 | no_enmity | Aap ki Ahmed se koi dushmani hai?
+2 | no_threat | کیا احمد نے کبھی آپ کے سامنے دھمکی دی؟
+2 | no_threat | Kya Ahmed ne kabhi dhamki di thi?
+2 | fir_unnamed | آپ نے ایف آئی آر میں کس کا نام لکھوایا؟
+2 | fir_unnamed | FIR mein aap ne kis ka naam likhwaya tha?
+2 | others_owed | کیا اور لوگوں نے بھی قرض لیا ہوا تھا؟
+2 | others_owed | Kya dusre log bhi aap ke bhai ke qarzdar thay?
+2 | debt | ملزم پر کتنی رقم واجب الادا تھی؟
+2 | debt | Ahmed ne kitne paise dene thay?
+2 | not_present | کیا آپ خود وہاں موجود تھے؟
+2 | not_present | Kya aap waque ke waqt mauqe par maujood thay?
+3 | any_knife | کیا یہ زخم کسی بھی عام چاقو سے ہو سکتا ہے؟
+3 | any_knife | Kya yeh zakhm kisi bhi aam churi se lag sakta hai?
+3 | not_shown_knife | کیا پولیس نے آپ کو برآمد شدہ چاقو دکھایا؟
+3 | not_shown_knife | Kya police ne aap ko baramad shuda chaku dikhaya?
+3 | time_rough | کیا آپ موت کا بالکل درست وقت بتا سکتے ہیں؟
+3 | time_rough | Kya aap maut ka exact waqt bata sakte hain?
+3 | no_struggle | کیا ہاتھوں پر مزاحمت کے نشان تھے؟
+3 | no_struggle | Kya haathon par muzahmat ke zakhm thay?
+4 | tower_area | کیا یہی ٹاور ملزم کے گھر کو بھی کور کرتا ہے؟
+4 | tower_area | Kya wohi tower mulzim ke ghar ke ilaqe ko bhi cover karta hai?
+4 | room_open | کیا اسٹور روم پر تالا تھا؟
+4 | room_open | Store room par tala laga hua tha ya khula tha?
+4 | blood | کیا رپورٹ بتاتی ہے کہ خون کس کا تھا؟
+4 | blood | Kya report batati hai ke khoon kis ka tha?
+4 | no_parade | آپ نے شناخت پریڈ کیوں نہیں کروائی؟
+4 | no_parade | Aap ne shanakht parade kyun nahi karwai?
+4 | no_company_witness | کیا کمپنی کا کوئی گواہ پیش ہوا؟
+4 | no_company_witness | Kya telecom company ka koi afsar gawah hai?
+4 | pointation_constables | برآمدگی کے گواہ کون تھے؟
+4 | pointation_constables | Recovery memo par kis ke dastakhat hain?
+5 | receipt | کیا آپ کے پاس رسید ہے؟
+5 | friend | Kya aap mulzim ke dost hain?
+5 | never_told | آپ نے پولیس کو یہ بات کیوں نہیں بتائی؟
+5 | saw_him | Ahmed us shaam aap ki dukan par kab aya?

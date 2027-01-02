@@ -62,17 +62,75 @@ ANGLES: dict[str, dict] = {
                "points": 1},
     "interested_witness": {"claim": "PW-1 is an interested witness whose evidence needs independent support", "label": "An interested witness", "cues": r"related|relative|cousin|interested|widow|partisan",
                            "needs_facts": {"witness.relationship"}, "points": 1},
+    # D-429, for the hearings that call more witnesses. `witness` is who must have been called for the angle to be open.
+    "fir": {"claim": "the FIR does not support the case now made", "label": "The FIR does not support the case", "cues": r"\bfir\b|first information|supplementary|delay(?:ed)? (?:in|of) (?:the )?(?:report|fir|lodg)|unknown person|consult",
+            "needs_facts": {"pw2.fir_unnamed", "pw2.fir_source", "pw2.fir_delay", "pw2.fir_consulted"}, "points": 2, "witness": "witness_02"},
+    "investigation": {"claim": "the investigation looked at no one else and proved its own sources badly", "label": "A one-sided investigation",
+                      "cues": r"investigat|no one else|others who owed|did not (?:ask|check|question)|telephone company|telecom|excise|forensic report",
+                      "needs_facts": {"pw4.no_one_else", "pw2.others_owed", "pw4.no_company_witness", "pw4.cctv_copied", "pw4.pointation_constables", "pw4.car_unknown"},
+                      "points": 2, "witness": "witness_04"},
+    "medical": {"claim": "the medical evidence names no one", "label": "The medical evidence names no one", "cues": r"doctor|medical|post-?mortem|wound",
+                "needs_facts": {"pw3.any_knife", "pw3.not_shown_knife", "pw3.cannot_name", "pw3.time_rough"}, "points": 1, "witness": "witness_03"},
+    "withheld": {"claim": "the State gave up a witness it had cited, and the Court may presume what the witness would have said", "label": "A witness given up",
+                 "cues": r"given up|gave up|not produced|withheld|adverse (?:inference|presumption)|129", "needs_given_up": True, "points": 2, "witness": "witness_02"},
+    "alibi": {"claim": "the accused was at the pharmacy at the time", "label": "The accused was elsewhere", "cues": r"pharmac|alibi|imran|sadiq|elsewhere|receipt|cough syrup",
+              "needs_facts": {"dw1.saw_him"}, "points": 1, "witness": "witness_05"},
     "mitigation": {"claim": "the sentence should be mitigated", "label": "A plea for mitigation", "cues": r"mitigat|lenien|mercy|lesser sentence|life imprisonment|first offen|young|family depends",
                    "points": 0},
     "concession": {"claim": "the accused was at the scene", "label": "A concession that places the accused at the scene", "cues": r"self[- ]defen|provocation|he was there|was present at|admits? (?:he|that he)|accident",
                    "points": -2},
 }
-# How much doubt each level asks for before it acquits, and below which it would pass the death sentence.
-THRESHOLDS = {"low": {"acquit": 6, "life": 3}, "medium": {"acquit": 8, "life": 4}, "hard": {"acquit": 10, "life": 5}}
+# What State counsel's summing up can argue when the prosecution is the player's (D-429). Points are against the accused.
+STATE_ANGLES: dict[str, dict] = {
+    "state_motive": {"claim": "the dispute over money gives a proved motive", "label": "Motive is proved", "cues": r"motive|debt|dispute|money|900,000|owed|quarrel",
+                     "needs_facts": {"witness.quarrel_heard", "witness.motive_opinion", "pw2.debt", "pw2.leading_threat"}, "always": True, "points": -1},
+    "state_chain": {"claim": "the call data, the CCTV and the identification complete one chain", "label": "The chain is complete", "cues": r"chain|circumstan|cdr|call data|tower|cctv|together|cumulativ",
+                    "always": True, "points": -2},
+    "state_identification": {"claim": "the identification by PW-1 is sound", "label": "The identification is sound", "cues": r"identif|recogni|knew him|by sight|saw (?:him|the accused)|build",
+                             "needs_facts": {"witness.court_identification", "witness.knew_ahmed", "witness.identity_assertion", "witness.reliable_yes", "witness.description"}, "points": -2},
+    "state_minor": {"claim": "the discrepancies are minor and natural", "label": "Minor discrepancies", "cues": r"minor|discrepan|natural witness|contradictions? (?:is|are)|trivial|honest",
+                    "needs_doubt": True, "points": -1},
+    "state_independent": {"claim": "PW-1 has no enmity with the accused and no reason to lie", "label": "No reason to lie", "cues": r"no (?:enmity|reason to lie|grudge)|independent|disinterested|truthful",
+                          "needs_facts": {"witness.no_enmity"}, "points": -1},
+    "state_medical": {"claim": "the medical evidence supports the State's account of the time and the wound", "label": "The medical evidence supports it",
+                      "cues": r"doctor|medical|post-?mortem|wound", "needs_facts": {"pw3.time", "pw3.leading_match"}, "points": -1, "witness": "witness_03"},
+    "state_alibi": {"claim": "the plea that he was elsewhere is an afterthought by a friend", "label": "The alibi is an afterthought", "cues": r"alibi|afterthought|friend|pharmac|imran|sadiq|never told",
+                    "needs_facts": {"dw1.friend", "dw1.never_told", "dw1.clock", "dw1.no_name"}, "points": -2, "witness": "witness_05"},
+    # Relying on what the law shuts out harms the party that does it.
+    "state_confession": {"claim": "the accused admitted the offence to the police", "label": "Reliance on a confession to the police", "cues": r"confess|admitted (?:it )?to the (?:police|officer|inspector)|told the (?:police|inspector) (?:that )?he (?:did|had)",
+                         "always": True, "points": 2},
+}
+# How much doubt each level asks for before it acquits, and below which it would pass the death sentence, as (acquit, life).
+# The short defence is D-412's. The rest were set by playing the trial many times over with careful, ordinary and idle
+# players (evaluation/trial_balance.py, D-429): a careful player usually wins, an idle one seldom does. A longer hearing, and
+# a stronger defence counsel against a player who prosecutes, puts more doubt on the record, so the line stands higher.
+THRESHOLDS: dict[str, dict[str, dict[str, tuple[int, int]]]] = {
+    "defence": {"short": {"low": (6, 3), "medium": (8, 4), "hard": (10, 5)}, "medium": {"low": (9, 4), "medium": (13, 6), "hard": (16, 8)},
+                "long": {"low": (12, 6), "medium": (17, 8), "hard": (22, 11)}},
+    "prosecution": {"short": {"low": (7, 3), "medium": (9, 4), "hard": (15, 7)}, "medium": {"low": (13, 6), "medium": (17, 8), "hard": (27, 13)},
+                    "long": {"low": (17, 8), "medium": (23, 11), "hard": (39, 19)}},
+    # The Judge's line stands where the two AI counsel leave about half of all hearings above it, so neither verdict is a safe bet.
+    "judge": {"short": {"low": (6, 3), "medium": (9, 5), "hard": (12, 6)}, "medium": {"low": (8, 4), "medium": (15, 8), "hard": (23, 12)},
+              "long": {"low": (12, 6), "medium": (23, 12), "hard": (32, 16)}},
+}
+
+
+def thresholds(difficulty: str, length: str = "short", role: str = "defence") -> dict[str, int]:
+    acquit, life = THRESHOLDS[role][length][difficulty]
+    return {"acquit": acquit, "life": life}
+
+
 # D-419: the circumstances besides the identification, named in a conviction when the defence never put their exhibit
 # before the Court (so never tested them); a conviction says what carries the case, not only that the doubts fell short
 UNTESTED = {"cdr": "the call data placing the accused's phone in the area of the office", "cctv": "the CCTV of the dark car",
             "recovery": "the recovery of a knife bearing human blood"}
+TESTED_BY = {"cdr": {"pw4.tower_area", "pw4.no_company_witness"}, "cctv": {"pw4.car_unknown", "pw4.cctv_copied"},
+             "recovery": {"pw4.room_open", "pw4.pointation_constables", "pw4.disclosure_unrecorded", "pw4.blood", "pw3.not_shown_knife"}}
+# Which circumstance of the accused's examination (s.342) each fact against him is, so that one the Court never put to him
+# is not used against him (J-342, D-429). Read by the Judge's hearing, where putting them is the player's task.
+CIRCUMSTANCE_OF = {"motive": {"witness.quarrel_heard", "pw2.debt", "pw2.leading_threat"}, "cdr": {"pw4.collected", "pw4.leading_presence"},
+                   "cctv": {"pw4.cctv_examined"}, "recovery": {"pw3.leading_match"},
+                   "identification": {"witness.identity_assertion", "witness.lighting_conceded", "witness.court_identification", "witness.reliable_yes", "witness.knew_ahmed"}}
 COMPENSATION = "Rs. 500,000"  # the exercise's figure under s.544-A; a real court fixes it on the heirs' circumstances
 
 
@@ -85,6 +143,8 @@ class Finding:
     source: str = "testimony"  # testimony | exhibit | closing
     by_defence: bool = True     # drawn out by the defence; False when it came from the State or the Court (D-414)
     claim: str = ""             # a closing angle the record supports: its claim, so a conviction can state it (D-419)
+    witness: str = ""           # who said it, as the witness is called: PW-1, DW-1 (D-429)
+    fact_id: str = ""
 
 
 @dataclass
@@ -138,42 +198,87 @@ def split_sentences(text: str) -> list[str]:
     return [part.strip() for part in re.split(r"(?<=[.!?؟۔])\s+", text.strip()) if part.strip()]
 
 
-def cue_angles(sentences: list[str]) -> dict[str, list[int]]:
-    """The scripted demo's reading of a closing: each angle and the numbers (from 1) of the sentences that argue it."""
+def cue_angles(sentences: list[str], table: dict[str, dict] | None = None) -> dict[str, list[int]]:
+    """The scripted demo's reading of a closing: each angle and the numbers (from 1) of the sentences that argue it. `table` is
+    the State's angles when the player prosecutes (D-429)."""
     found: dict[str, list[int]] = {}
     for number, sentence in enumerate(sentences, start=1):
-        for angle, rule in ANGLES.items():
+        for angle, rule in (table or ANGLES).items():
             if re.search(rule["cues"], sentence, re.I):
                 found.setdefault(angle, []).append(number)
     return found
 
 
-def decide(state, account: WitnessAccount, law: SentencingLaw, angles: dict[str, list[int]], statement: str = "") -> Judgment:
-    """`statement` is the Court's record of the accused's examination under CrPC s.342 (D-414), already rendered."""
-    facts = []
+def worth(fact) -> tuple[int, str]:
+    """What a fact is worth to the defence, and how the judgment states it: PW-1's from the table above, others' from their file."""
+    return FACT_FINDINGS.get(fact.id, (fact.points, fact.finding))
+
+
+@dataclass
+class Weighed:
+    findings: list[Finding]
+    doubt: int
+    said: set[str]
+    presented: set[str]
+    counted: list[str]
+
+
+def open_angles(state, table: dict[str, dict]) -> dict[str, dict]:
+    """The angles a closing can argue in this hearing: those about a witness who was never called are not offered."""
+    called = {member.id for member in state.cast} or {"witness_01"}
+    return {key: rule for key, rule in table.items() if rule.get("witness", "witness_01") in called}
+
+
+def supported(rule: dict, said: set[str], presented: set[str], doubt: int, given_up: bool) -> bool:
+    if rule.get("always"):
+        return True
+    if rule.get("needs_given_up"):
+        return given_up
+    if rule.get("needs_doubt"):
+        return doubt > 0
+    if rule.get("needs_facts") and not (rule["needs_facts"] & said):
+        return False
+    if rule.get("needs_exhibits"):
+        tested = {exhibit for exhibit, facts in TESTED_BY.items() if exhibit in presented or facts & said}
+        return bool(rule["needs_exhibits"] & tested)
+    return True
+
+
+def weigh(state, accounts: dict[str, WitnessAccount], angles: dict[str, list[int]] | None = None,
+          state_angles: dict[str, list[int]] | None = None, barred: set[str] = frozenset()) -> Weighed:
+    """What the hearing put on the record and what it is worth, before any verdict. `barred` are facts the judgment may not
+    use against the accused, because the Court never put them to him under s.342."""
+    seen: list[tuple[str, str]] = []
     for entry in state.testimony:
-        if entry.fact_id in account.facts and entry.fact_id not in facts:
-            facts.append(entry.fact_id)
-    said = set(facts)
+        if entry.fact_id in accounts[entry.witness_id].facts and (entry.witness_id, entry.fact_id) not in seen:
+            seen.append((entry.witness_id, entry.fact_id))
+    said = {fact_id for _witness, fact_id in seen}
     presented = {item.id for item in state.evidence if item.presented}
-    drawn_by_defence = {entry.fact_id for entry in state.testimony if entry.phase == "cross"}
+    called = {member.id: member.called_as for member in state.cast}
+    court_counts = state.role == "judge"  # before the player's own bench, what the Court drew out is on the record in full
+    drawn_by_defence = {entry.fact_id for entry in state.testimony
+                        if (entry.by or ("defence" if entry.phase == "cross" else "prosecution")) == "defence" or (court_counts and entry.by == "judge")}
     findings: list[Finding] = []
     half_points = 0  # what helps the accused but came out in chief, in re-examination or from the Court counts at half
     doubt = 0
-    for fact_id in facts:
-        fact = account.facts[fact_id]
+    for witness_id, fact_id in seen:
+        fact, label = accounts[witness_id].facts[fact_id], called.get(witness_id, "PW-1")
         if fact.kind in EXCLUDED:
-            text = f"{EXCLUDED_WHAT.get(fact_id, 'part of her evidence')} {EXCLUDED[fact.kind]}."
-            findings.append(Finding(text[:1].upper() + text[1:], "excluded", 0, "QSO-71"))
+            what, article = EXCLUDED_WHAT.get(fact_id) or fact.excluded_as or "part of the evidence", fact.excluded_by or "QSO-71"
+            why = EXCLUDED[fact.kind] if article == "QSO-71" else "is barred by law and is excluded from consideration"
+            if label != "PW-1":
+                why = why.replace("is her opinion", "is an opinion")
+            findings.append(Finding(f"{what[:1].upper()}{what[1:]} {why}.", "excluded", 0, article, witness=label, fact_id=fact_id))
             continue
-        if fact_id in FACT_FINDINGS:
-            points, text = FACT_FINDINGS[fact_id]
-            if points > 0 and fact_id not in drawn_by_defence:
-                half_points += points
-                findings.append(Finding(text, "defence", points // 2, by_defence=False))
-            elif points:
-                findings.append(Finding(text, "defence" if points > 0 else "prosecution", points))
-                doubt += points
+        points, text = worth(fact)
+        if not text or fact_id in barred:
+            continue
+        if points > 0 and fact_id not in drawn_by_defence:
+            half_points += points
+            findings.append(Finding(text, "defence", points // 2, by_defence=False, witness=label, fact_id=fact_id))
+        elif points:
+            findings.append(Finding(text, "defence" if points > 0 else "prosecution", points, witness=label, fact_id=fact_id))
+            doubt += points
     doubt += half_points // 2
     # A leading answer the defence let in, then broke with her own police statement: the improvement tells against her.
     # Said to be "confronted in cross-examination" only when the defence drew the contradiction out (D-414); when it came
@@ -181,33 +286,33 @@ def decide(state, account: WitnessAccount, law: SentencingLaw, angles: dict[str,
     if "witness.lighting_conceded" in said and said & {"witness.police_statement", "witness.no_face"}:
         if drawn_by_defence & {"witness.police_statement", "witness.no_face"}:
             findings.append(Finding("Confronted in cross-examination, her claim in chief that she could see him well enough gave way to her own "
-                                    "earlier account that she could not see his face; that improvement weighs against her reliability.", "defence", 3, "SC-NAVEED-2021"))
+                                    "earlier account that she could not see his face; that improvement weighs against her reliability.", "defence", 3, "SC-NAVEED-2021", witness="PW-1"))
             doubt += 3
         else:
             findings.append(Finding("Her claim in chief that she could see him well enough gave way, later in her own evidence, to her account "
                                     "that she could not see his face; that improvement weighs against her reliability.", "defence", 1, "SC-NAVEED-2021",
-                                    by_defence=False))
+                                    by_defence=False, witness="PW-1"))
             doubt += 1
     for item in state.evidence:
         if item.presented:
-            findings.append(Finding(f"The defence put the {item.title.lower()} before the Court: {item.summary}", "defence", 1, source="exhibit"))
+            findings.append(Finding(f"The defence put the {item.title if item.title[1:2].isupper() else item.title[:1].lower() + item.title[1:]} before the Court: {item.summary}", "defence", 1, source="exhibit"))
             doubt += 1
+    given_up = [member for member in state.cast if member.state == "given_up"]
+    for member in given_up:
+        findings.append(Finding(f"The State cited {member.called_as} {member.name}, {member.who}, and then gave the witness up; the Court may presume that the "
+                                "evidence, if produced, would not have helped the party that withheld it.", "defence", 2, "QSO-129"))
+        doubt += 2
     counted: list[str] = []
-    for angle, sentences in angles.items():
+    for angle, sentences in (angles or {}).items():
         rule = ANGLES.get(angle)
         if rule is None or not sentences:
             continue
-        supported = True
-        if rule.get("needs_facts") and not (rule["needs_facts"] & said):
-            supported = False
-        if rule.get("needs_exhibits") and not (rule["needs_exhibits"] & presented):
-            supported = False
         if rule["points"] < 0:
             findings.append(Finding(f"The closing conceded that {rule['claim']}: the defence's own submission "
                                     "placed the accused where the prosecution could not.", "prosecution", rule["points"], source="closing"))
             doubt += rule["points"]
             counted.append(angle)
-        elif supported:
+        elif supported(rule, said, presented, doubt, bool(given_up)):
             if rule["points"]:
                 findings.append(Finding(f"The closing argued that {rule['claim']}, and the record bears it out.", "defence", rule["points"], source="closing",
                                         claim=rule["claim"]))
@@ -222,41 +327,88 @@ def decide(state, account: WitnessAccount, law: SentencingLaw, angles: dict[str,
         else:
             findings.append(Finding(f"The closing argued that {rule['claim']}, but nothing the defence put on "
                                     "the record supports it, so the argument carries no weight.", "neutral", 0, source="closing"))
-    limits = THRESHOLDS.get(state.difficulty, THRESHOLDS["medium"])
-    argued_doubt = bool({"identification", "chain", "recovery", "interested_witness"} & set(counted))
+    for angle, sentences in (state_angles or {}).items():
+        rule = STATE_ANGLES.get(angle)
+        if rule is None or not sentences:
+            continue
+        if rule["points"] > 0:
+            findings.append(Finding(f"State counsel asked the Court to act on the claim that {rule['claim']}. No confession to a police officer may be proved against "
+                                    "an accused person, and a case that leans on one is the weaker for it.", "defence", rule["points"], "QSO-38", source="closing"))
+            doubt += rule["points"]
+            counted.append(angle)
+        elif supported(rule, said, presented, doubt, bool(given_up)):
+            findings.append(Finding(f"The State argued that {rule['claim']}, and the record supports it.", "prosecution", rule["points"], source="closing"))
+            doubt += rule["points"]
+            counted.append(angle)
+        else:
+            findings.append(Finding(f"The State argued that {rule['claim']}, but nothing it put on the record supports that.", "neutral", 0, source="closing"))
+    return Weighed(findings, doubt, said, presented, counted)
+
+
+DOUBT_ANGLES = {"identification", "chain", "recovery", "interested_witness", "fir", "investigation", "withheld", "alibi"}
+
+
+def decide(state, accounts: dict[str, WitnessAccount], law: SentencingLaw, angles: dict[str, list[int]], statement: str = "",
+           state_angles: dict[str, list[int]] | None = None) -> Judgment:
+    """`statement` is the Court's record of the accused's examination under CrPC s.342 (D-414), already rendered."""
+    weighed = weigh(state, accounts, angles, state_angles)
+    doubt, counted = weighed.doubt, weighed.counted
+    limits = thresholds(state.difficulty, state.length, state.role)
+    argued_doubt = bool(DOUBT_ANGLES & set(counted))
+    # What the closing left unsaid: the best argument the record would have borne out, had it been made (D-429).
+    within_reach = 0 if argued_doubt else max((rule["points"] for name, rule in open_angles(state, ANGLES).items() if name in DOUBT_ANGLES
+                                               and supported(rule, weighed.said, weighed.presented, doubt, any(m.state == "given_up" for m in state.cast))), default=0)
     if doubt >= limits["acquit"] and argued_doubt:
         outcome = "acquitted"
     elif doubt >= limits["life"] or "mitigation" in counted:
         outcome = "life"
     else:
         outcome = "death"
-    judgment = Judgment(outcome=outcome, doubt=doubt, thresholds=limits, angles=counted, findings=findings)
-    _write(judgment, law, doubt >= limits["acquit"] and not argued_doubt, "mitigation" in counted, statement,
-           untested=[UNTESTED[e] for e in UNTESTED if e not in presented])
+    judgment = Judgment(outcome=outcome, doubt=doubt, thresholds=limits, angles=counted, findings=weighed.findings)
+    _write(judgment, law, not argued_doubt and doubt + within_reach >= limits["acquit"], "mitigation" in counted, statement,
+           untested=untested(weighed), examined=witnesses_examined(state))
     return judgment
 
 
+def untested(weighed: Weighed) -> list[str]:
+    return [UNTESTED[key] for key in UNTESTED if key not in weighed.presented and not (TESTED_BY[key] & weighed.said)]
+
+
+def witnesses_examined(state) -> str:
+    """Who gave evidence, for a hearing of more than one witness: a judgment says whom it heard."""
+    heard = [member for member in state.cast if member.state == "done"]
+    if len(heard) < 2:
+        return ""
+    listed = lambda members: ", ".join(f"{m.called_as} {m.name}, {m.who}" for m in members[:-1]) + (" and " if len(members) > 1 else "") + \
+        f"{members[-1].called_as} {members[-1].name}, {members[-1].who}"
+    state_side, defence_side = [m for m in heard if m.side == "prosecution"], [m for m in heard if m.side == "defence"]
+    text = f"The State examined {listed(state_side)}." if state_side else ""
+    return text + (f" The defence examined {listed(defence_side)}." if defence_side else "")
+
+
 def _write(judgment: Judgment, law: SentencingLaw, doubt_unargued: bool, mitigation: bool, statement: str = "",
-           untested: list[str] | None = None) -> None:
+           untested: list[str] | None = None, examined: str = "") -> None:
     cite = law.cite
     paragraphs = ["The accused, Ahmed Khan, is charged with the qatl-i-amd of Bilal Hussain at his office in Lahore on the evening of "
                   "14 January 2026. There is no eyewitness to the stabbing; the prosecution rests on motive, the call data, the CCTV, "
                   "the recovery and the identification by PW-1 Sana Tariq. The burden of proving guilt beyond reasonable doubt lies on "
-                  f"the prosecution throughout and never shifts ({cite('SC-RAJA-KHURRAM-2020')})."]
+                  f"the prosecution throughout and never shifts ({cite('SC-RAJA-KHURRAM-2020')})." + (f" {examined}" if examined else "")]
     for_defence = [item.text for item in judgment.findings if item.effect == "defence" and item.source != "closing" and item.by_defence]
     unasked = [item.text for item in judgment.findings if item.effect == "defence" and item.source != "closing" and not item.by_defence]
     for_state = [item.text for item in judgment.findings if item.effect == "prosecution" and item.source != "closing"]
-    excluded = [item.text for item in judgment.findings if item.effect == "excluded"]
+    excluded = [item.text for item in judgment.findings if item.effect == "excluded" and item.authority in {"", "QSO-71"}]
+    barred = [item for item in judgment.findings if item.effect == "excluded" and item.authority not in {"", "QSO-71"}]
     if for_state:
         paragraphs.append("For the prosecution: " + " ".join(for_state))
-    if for_defence:
-        paragraphs.append("The defence established the following: " + " ".join(for_defence))
+    # A long hearing's judgment is read out point by point, a few to a paragraph, so that it can be followed (D-429).
+    for start in range(0, len(for_defence), 6):
+        paragraphs.append(("The defence established the following: " if start == 0 else "It further established this: ") + " ".join(for_defence[start:start + 6]))
     if unasked:  # what helps the accused but came from the State's questions or the Court's own (D-414)
         paragraphs.append("The record also shows, though the defence did not draw it out: " + " ".join(unasked))
     if excluded:
-        parts = [text.rstrip(".") for text in excluded]
-        paragraphs.append(f"Oral evidence must be direct ({cite('QSO-71')}): " + parts[0]
-                          + "".join("; " + part[:1].lower() + part[1:] for part in parts[1:]) + ".")
+        paragraphs.append(f"Oral evidence must be direct ({cite('QSO-71')}): " + " ".join(excluded))   # each its own sentence, as it is read out (D-434)
+    for item in barred:
+        paragraphs.append(f"Under {cite(item.authority)}, evidence of this kind cannot be proved against the accused. {item.text}")
     if statement:
         paragraphs.append(statement)
     convicted = judgment.outcome != "acquitted"
@@ -267,6 +419,7 @@ def _write(judgment: Judgment, law: SentencingLaw, doubt_unargued: bool, mitigat
     if argued:
         paragraphs.append(" ".join(argued))
     authorities = ["SC-RAJA-KHURRAM-2020"] + (["QSO-71"] if excluded else []) + (["CRPC-342"] if statement else [])
+    authorities += [key for key in dict.fromkeys(item.authority for item in judgment.findings) if key in law.articles and key not in authorities]
     if judgment.outcome == "acquitted":
         paragraphs.append("Circumstantial evidence must form a complete chain, and a missing link makes a conviction unsafe "
                           f"({cite('SC-NAVEED-2021')}). Here the identification, the one circumstance said to tie the accused to the scene, "
@@ -303,7 +456,7 @@ def _write(judgment: Judgment, law: SentencingLaw, doubt_unargued: bool, mitigat
 def _weighed(judgment: Judgment, untested: list[str], examined: bool) -> str:
     """D-419: why the Court convicts although the defence raised real doubt: what it accepts, and what carries the case.
     Before, a conviction read "the record bears it out" for the defence and then "the doubts go to the weight" (D-418 F2)."""
-    on_identity = any(item.effect == "defence" and item.source == "testimony" for item in judgment.findings) or \
+    on_identity = any(item.effect == "defence" and item.source == "testimony" and item.witness in {"", "PW-1"} for item in judgment.findings) or \
         "identification" in judgment.angles
     weighed = "; the doubt the defence raised is weighed in the sentence." if judgment.outcome == "life" else "."
     accepted = ("The Court accepts what the defence drew out about the identification: PW-1's evidence, standing alone, would "
@@ -319,3 +472,21 @@ def _weighed(judgment: Judgment, untested: list[str], examined: bool) -> str:
                 + "circumstances complete a chain that satisfies the Court of guilt" + weighed)
     return (accepted + "But each circumstance the defence put before the Court leaves the others standing, and none of the doubts it "
             "raised breaks a link the prosecution's chain needs. Taken together, the circumstances satisfy the Court of guilt" + weighed)
+
+
+def every_sentence(accounts) -> tuple[list[str], list[str]]:
+    """What a judgment on these accounts can hold, read from the rules and not from sampled hearings (D-434): the closings'
+    sentences, each whole, and the findings, which a judgment joins sentence by sentence."""
+    argued = []
+    for angle in ANGLES.values():
+        claim = angle["claim"]
+        if angle["points"] < 0:
+            argued.append(f"The closing conceded that {claim}: the defence's own submission placed the accused where the prosecution could not.")
+        elif angle["points"]:
+            argued += [f"The closing argued that {claim}, and the record bears it out.", f"The closing argued that {claim}; the record supports that so far as it goes.",
+                       f"The closing argued that {claim}, but nothing the defence put on the record supports it, so the argument carries no weight."]
+    for angle in STATE_ANGLES.values():
+        if angle["points"] < 0:
+            argued += [f"The State argued that {angle['claim']}, and the record supports it.", f"The State argued that {angle['claim']}, but nothing it put on the record supports that."]
+    found = [text for _, text in FACT_FINDINGS.values()] + [worth(fact)[1] for account in accounts for fact in account.facts.values() if fact.kind not in EXCLUDED]
+    return argued, [text for text in dict.fromkeys(found) if text]
